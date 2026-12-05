@@ -15,6 +15,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Prism"
+rootProject.name = "Autix.Studio"
 include(":app")
 include(":baselineprofile")

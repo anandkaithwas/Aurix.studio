@@ -11,7 +11,7 @@ plugins {
 }
 
 android {
-    namespace = "com.prism.music.baselineprofile"
+    namespace = "com.autix.studio.baselineprofile"
     compileSdk = 37
 
     defaultConfig {
