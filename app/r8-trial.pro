@@ -4,11 +4,11 @@
 # (stack traces in crash logs stay readable).
 -dontobfuscate
 -keepattributes *
--keep class !com.autix.**,!androidx.compose.**,!kotlin.**,!kotlinx.coroutines.** { *; }
--keep interface !com.autix.**,!androidx.compose.**,!kotlin.**,!kotlinx.coroutines.** { *; }
+-keep class !com.aurix.**,!androidx.compose.**,!kotlin.**,!kotlinx.coroutines.** { *; }
+-keep interface !com.aurix.**,!androidx.compose.**,!kotlin.**,!kotlinx.coroutines.** { *; }
 
 # Prism's settings keys are listed by reflection (SettingsRepository.allKeyNames, used by LookTest).
--keepclassmembers class com.autix.studio.data.prefs.K { *; }
+-keepclassmembers class com.aurix.studio.data.prefs.K { *; }
 
 # Kept libraries refer to classes that aren't on Android (desktop Java, optional extras); they're never loaded.
 -ignorewarnings

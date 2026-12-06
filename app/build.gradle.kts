@@ -19,11 +19,11 @@ room {
 }
 
 android {
-    namespace = "com.autix.studio"
+    namespace = "com.aurix.studio"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.autix.studio"
+        applicationId = "com.aurix.studio"
         minSdk = 26
         targetSdk = 36
         versionCode = 71
@@ -35,11 +35,11 @@ android {
         manifestPlaceholders["profileable"] = "false"
         // In-app tests (app/src/androidTest, 1.7.9): Prism on a fixed offline setup, YouTube and lyrics answered from
         // recordings (PrismTestRunner), each test in a fresh app with its data cleared (the orchestrator).
-        testInstrumentationRunner = "com.autix.studio.PrismTestRunner"
+        testInstrumentationRunner = "com.aurix.studio.PrismTestRunner"
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
         // Tests that need the real internet (@Live) only run when asked for. Prism TV's (@TvTest, 1.8.0) are left out by
         // PrismTestRunner unless a run asks for them (a second name here only works without the orchestrator).
-        testInstrumentationRunnerArguments["notAnnotation"] = "com.autix.studio.Live"
+        testInstrumentationRunnerArguments["notAnnotation"] = "com.aurix.studio.Live"
         // Optional: `lastfm.apiKey=…` in local.properties lets genre detection ask Last.fm too.
         val localProps = Properties().apply {
             rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
@@ -73,7 +73,7 @@ android {
             // "Prism Dev". `-PsideBySide=name` installs as com.prism.music.name instead of .dev, beside an older dev copy.
             if (project.hasProperty("sideBySide")) {
                 applicationIdSuffix = "." + (project.property("sideBySide") as String).ifBlank { "dev" }
-                manifestPlaceholders["appLabel"] = (project.findProperty("sideByLabel") as String?) ?: "Autix.Studio Dev"
+                manifestPlaceholders["appLabel"] = (project.findProperty("sideByLabel") as String?) ?: "Aurix.Studio Dev"
             }
             // `-PsingBench`: not debuggable, so Sing's speed test (SingSpeedTest) times Prism's own code as a release
             // runs it (a debuggable app's Kotlin ran Sing's transforms several times slower on the A16).
@@ -95,7 +95,7 @@ android {
             if (project.hasProperty("sideBySide")) {
                 applicationIdSuffix = "." + (project.property("sideBySide") as String).ifBlank { "dev" }
                 // `-PsideByLabel="Prism Premium"`: a second test copy that reads differently on the home screen.
-                manifestPlaceholders["appLabel"] = (project.findProperty("sideByLabel") as String?) ?: "Autix.Studio Dev"
+                manifestPlaceholders["appLabel"] = (project.findProperty("sideByLabel") as String?) ?: "Aurix.Studio Dev"
                 manifestPlaceholders["profileable"] = "true"
                 signingConfig = signingConfigs.getByName("debug")
             }
@@ -570,7 +570,7 @@ abstract class GeneratePrismIcons : DefaultTask() {
         val generated = HashMap<String, Triple<Boolean, Int, List<GenPart>>>()
         val out = StringBuilder()
         out.append("// Generated from design/icons/*.svg by app/build.gradle.kts (GeneratePrismIcons). Edit the drawings, not this.\n")
-        out.append("package com.autix.studio.ui.theme\n\n")
+        out.append("package com.aurix.studio.ui.theme\n\n")
         out.append("internal object PrismIconData {\n")
         out.append("    /** [kind]: 0 a line, 1 filled, 2 a line the selected twin fills. [width] in grid units (24 a side). */\n")
         out.append("    class Part(val d: String, val kind: Int, val width: Float)\n")
@@ -763,8 +763,8 @@ tasks.withType<Test>().configureEach {
     // dead proxy, which shows any test that reaches the network without the mark.
     useJUnit {
         when {
-            project.hasProperty("liveOnly") -> includeCategories("com.autix.studio.LiveNetwork")
-            !project.hasProperty("live") -> excludeCategories("com.autix.studio.LiveNetwork")
+            project.hasProperty("liveOnly") -> includeCategories("com.aurix.studio.LiveNetwork")
+            !project.hasProperty("live") -> excludeCategories("com.aurix.studio.LiveNetwork")
         }
     }
     if (project.hasProperty("noNetwork")) {

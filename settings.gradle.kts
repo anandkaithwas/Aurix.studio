@@ -15,6 +15,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Autix.Studio"
+rootProject.name = "Aurix.Studio"
 include(":app")
 include(":baselineprofile")

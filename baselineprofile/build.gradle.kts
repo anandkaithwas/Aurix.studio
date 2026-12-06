@@ -11,7 +11,7 @@ plugins {
 }
 
 android {
-    namespace = "com.autix.studio.baselineprofile"
+    namespace = "com.aurix.studio.baselineprofile"
     compileSdk = 37
 
     defaultConfig {
