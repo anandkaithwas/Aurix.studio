@@ -1,0 +1,90 @@
+name: Sync Upstream (Prism -> Aurix.Studio)
+
+on:
+  schedule:
+    # Check daily at 06:00 UTC
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      synced: ${{ steps.merge.outputs.synced }}
+    steps:
+      - name: Checkout Aurix.Studio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config merge.renameLimit 999999
+
+      - name: Fetch upstream (Yigder/Prism)
+        run: |
+          git remote add upstream https://github.com/Yigder/Prism.git || git remote set-url upstream https://github.com/Yigder/Prism.git
+          git fetch upstream main --tags
+
+      - name: Check for new upstream commits
+        id: check
+        run: |
+          BEHIND=$(git rev-list --count HEAD..upstream/main)
+          echo "behind=$BEHIND" >> "$GITHUB_OUTPUT"
+          echo "Commits behind upstream/main: $BEHIND"
+
+      - name: Merge upstream/main (preserving Aurix.Studio branding)
+        id: merge
+        if: steps.check.outputs.behind != '0'
+        run: |
+          set +e
+          git merge upstream/main --no-commit --no-ff
+          MERGE_EXIT=$?
+          set -e
+
+          if [ $MERGE_EXIT -ne 0 ]; then
+            # Auto-resolve branding/config files in favor of Aurix.Studio if they conflicted
+            for f in settings.gradle.kts app/build.gradle.kts baselineprofile/build.gradle.kts app/r8-trial.pro \
+                     app/src/main/res/values/colors.xml \
+                     app/src/main/res/drawable/ic_launcher_background.xml \
+                     app/src/main/res/drawable/ic_launcher_foreground.xml \
+                     app/src/main/res/drawable/ic_launcher_fg_white.xml; do
+              if git diff --name-only --diff-filter=U | grep -qx "$f"; then
+                git checkout --ours "$f"
+                git add "$f"
+              fi
+            done
+
+            REMAINING=$(git diff --name-only --diff-filter=U)
+            if [ -n "$REMAINING" ]; then
+              echo "Unresolved conflicts:"
+              echo "$REMAINING"
+              git merge --abort
+              echo "conflict=true" >> "$GITHUB_OUTPUT"
+              echo "synced=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+
+          git commit -m "Sync upstream Yigder/Prism into Aurix.Studio"
+          git push origin main
+          echo "synced=true" >> "$GITHUB_OUTPUT"
+
+      - name: Open issue on unresolved conflict
+        if: steps.merge.outputs.conflict == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: 'Upstream sync conflict with Yigder/Prism',
+              body: 'Automatic merge from `Yigder/Prism` hit conflicts that need manual resolution (for example in `app/build.gradle.kts` version bump or renamed Kotlin files). Run `git fetch upstream && git merge upstream/main` locally, resolve conflicts, and push.'
+            });
