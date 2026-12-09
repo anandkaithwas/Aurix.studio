@@ -28,6 +28,7 @@ object DjSequencer {
     private val TEMPO_FAR = ln(1.25)
     /** A key that isn't clear: neither a neighbour nor a clash, but nothing to build a blend on either. */
     private const val KEY_UNKNOWN = 0.5
+    private const val DEFAULT_BPM = 110.0
 
     /**
      * The set's order: [tracks] (not [start], the song before them) arranged to follow on from [start] as smoothly
@@ -67,7 +68,7 @@ object DjSequencer {
      * #374: Shuffle with DJ mode on deals a new set. [window] is the stretch of the queue DJ mode orders, as it is now
      * (null: a song it can't place yet, not scanned, or not a song: those stay after the set, in their order), following
      * [start] (the song before it; null when unknown). Another song than the window's first leads, picked at random
-     * among the better-blending half of those that could follow [start], and the rest is the set that follows on from it
+     * among the better-blending half of those that could follow [start], and the rest are the set that follows on from it
      * ([order] with `first`). Returns the window's new order as indices into it, or null when there's no other order.
      */
     fun newSet(start: DjTrack?, window: List<DjTrack?>, flow: DjFlow, random: java.util.Random): List<Int>? {
@@ -122,22 +123,27 @@ object DjSequencer {
         return W_KEY * key + W_TEMPO * tempo + W_ENERGY * energy + W_ARTIST * artist
     }
 
-    /** How far apart two tempos are (|ln ratio|), octave-free; null when either is unknown. */
+    /** How far apart two tempos are (|ln ratio|), octave-free; null when either is unknown or invalid. */
     fun tempoGap(a: Double?, b: Double?): Double? {
-        if (a == null || b == null || a <= 0 || b <= 0) return null
-        return listOf(b, b * 2, b / 2).minOf { abs(ln(it / a)) }
+        if (a == null || b == null || !a.isFinite() || !b.isFinite() || a <= 0 || b <= 0) return null
+        // Compare in log space: multiplying an otherwise valid BPM by two can overflow.
+        val la = ln(a)
+        val lb = ln(b)
+        val octave = ln(2.0)
+        return minOf(abs(lb - la), abs(lb + octave - la), abs(lb - octave - la))
     }
 
     /**
      * Each song's energy within the set, 0 (calmest) to 1 (most intense): its loudness and tempo, ranked among the
      * set's songs (all but the first, the one playing, which is placed among them), so it's relative to the set rather
      * than an absolute scale. Unknown counts as the middle.
-     */
+         */
     fun energies(tracks: List<DjTrack>): DoubleArray {
         val raw = tracks.map { t ->
-            val loud = t.loudness?.toDouble()
+            val loud = t.loudness?.takeIf { it.isFinite() }?.toDouble()
             // ~10 BPM counts like 1 dB (a faster song feels more intense at the same loudness).
-            if (loud == null) null else loud + ((t.bpm ?: 110.0) - 110.0) / 10.0
+            val bpm = t.bpm?.takeIf { it.isFinite() && it > 0 } ?: DEFAULT_BPM
+            loud?.plus((bpm - DEFAULT_BPM) / 10.0)
         }
         val known = raw.withIndex().drop(1).filter { it.value != null }.sortedBy { it.value }
         val out = DoubleArray(tracks.size) { 0.5 }
