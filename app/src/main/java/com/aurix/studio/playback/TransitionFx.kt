@@ -160,7 +160,7 @@ class TransitionFx(private val shiftMs: () -> Long = { 0L }) : BaseAudioProcesso
         channels = f.channelCount
         float = f.encoding == C.ENCODING_PCM_FLOAT
         fadeLength = (rate * FADE_MS / 1000).coerceAtLeast(1)
-        z = Array(channels) { DoubleArray(10) }
+        z = Array(channels) { DoubleArray(14) }
         delay = Array(channels) { FloatArray(0) }
         return true
     }
