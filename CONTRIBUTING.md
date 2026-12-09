@@ -1,4 +1,4 @@
-# Contributing to Prism
+# Contributing to Aurix
 
 Thanks for wanting to help. Bug reports, ideas and pull requests are all welcome.
 
@@ -6,7 +6,7 @@ Thanks for wanting to help. Bug reports, ideas and pull requests are all welcome
 
 Open an [issue](../../issues/new/choose) and pick **Bug report**. The most useful things to include:
 
-- Prism version (Settings → About) and your Android version and phone
+- Aurix version (Settings → About) and your Android version and phone
 - Whether you're signed in
 - What you did, what you expected, and what happened instead
 - For playback or lyric problems: the song (a link is perfect)
@@ -21,7 +21,7 @@ You need JDK 17+ and the Android SDK (compile SDK 37). On Windows use `.\gradlew
 ./gradlew :app:assembleDebug
 ```
 
-To try your build without touching an installed Prism, build a side-by-side copy. It installs as `com.prism.music.dev` with its own data:
+To try your build without touching an installed Aurix, build a side-by-side copy. It installs as `com.Aurix.music.dev` with its own data:
 
 ```bash
 ./gradlew :app:assembleDebug -PsideBySide
@@ -33,18 +33,18 @@ For a release build, the APK lands in `app/build/outputs/apk/release/`:
 ./gradlew :app:assembleRelease
 ```
 
-Without a `keystore.properties` (and its keystore) in the project root, release builds are signed with the debug key so they install directly. Official releases use Prism's own key, so to install a self-built APK you first need to uninstall the official one. Release builds are deliberately unminified, because NewPipe Extractor and Rhino rely on reflection.
+Without a `keystore.properties` (and its keystore) in the project root, release builds are signed with the debug key so they install directly. Official releases use Aurix's own key, so to install a self-built APK you first need to uninstall the official one. Release builds are deliberately unminified, because NewPipe Extractor and Rhino rely on reflection.
 
 ## Where things are
 
-| Area | Where (`app/src/main/java/com/prism/music/`) |
+| Area | Where (`app/src/main/java/com/Aurix/music/`) |
 |---|---|
 | YouTube Music API, parsing and search ranking | `data/innertube/` |
 | Stream resolving | `data/stream/` |
 | Lyric providers and TTML / LRC / QRC / YRC / KRC parsers | `data/lyrics/` |
 | Made for you, Blend and song recognition | `data/foryou/`, `data/blend/`, `data/recognize/` |
 | Playback service, audio effects, Sing, DJ mode, Android Auto | `playback/` |
-| Prism Connect (casting, browser remote, handoff) | `connect/` |
+| Aurix Connect (casting, browser remote, handoff) | `connect/` |
 | Downloads and Smart Downloads | `download/` |
 | Compose UI and design kit | `ui/` |
 
@@ -69,7 +69,7 @@ If you change a screen background, run `BackdropRenderTest` and look at the cont
 
 ## Translations
 
-Prism's text lives in `app/src/main/res/values/strings.xml` (English) and one `values-xx/strings.xml` per language. The translations were made by Claude, an AI, so some words will read oddly. Corrections are very welcome:
+Aurix's text lives in `app/src/main/res/values/strings.xml` (English) and one `values-xx/strings.xml` per language. The translations were made by Claude, an AI, so some words will read oddly. Corrections are very welcome:
 
 - Edit that language's `strings.xml` and open a pull request. Change only the text between the tags, never the `name="…"`.
 - Keep every placeholder (`%1$s`, `%2$s`, `%s`, `%%`) in the translation. You can move them around in the sentence. Write an apostrophe as `\'`.
@@ -78,10 +78,10 @@ Prism's text lives in `app/src/main/res/values/strings.xml` (English) and one `v
 
 ## Ground rules
 
-- **Privacy.** Prism has no server and no telemetry, and that's not going to change. Listening history, Replay and settings stay on the phone. Pull requests that add analytics, crash reporting services or tracking won't be merged.
-- **Your YouTube session stays in Prism.** Never send Prism's YouTube cookies or account details to any third-party service.
-- Prism is unofficial and not affiliated with Google or YouTube. Keep it that way in names, icons and wording.
+- **Privacy.** Aurix has no server and no telemetry, and that's not going to change. Listening history, Replay and settings stay on the phone. Pull requests that add analytics, crash reporting services or tracking won't be merged.
+- **Your YouTube session stays in Aurix.** Never send Aurix's YouTube cookies or account details to any third-party service.
+- Aurix is unofficial and not affiliated with Google or YouTube. Keep it that way in names, icons and wording.
 
 ## License
 
-Prism is licensed under the [GNU General Public License v3.0 or later](LICENSE). By sending a contribution you agree that it's licensed the same way.
+Aurix is licensed under the [GNU General Public License v3.0 or later](LICENSE). By sending a contribution you agree that it's licensed the same way.
