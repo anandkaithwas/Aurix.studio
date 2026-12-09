@@ -44,6 +44,7 @@ object RetiredSpotifyIntegration {
 
         // The old mirror/sync cache is retired. Room playlists are deliberately preserved as local playlists.
         runCatching { File(context.filesDir, "spotify").deleteRecursively() }
+        runCatching { File(context.filesDir, "spotify_canvas.json").delete() }
 
         marker.parentFile?.mkdirs()
         marker.createNewFile()

@@ -73,6 +73,7 @@ class CanvasRepository(private val http: OkHttpClient) {
     var hiddenPrefs: android.content.SharedPreferences? = null
         set(v) {
             field = v
+            v?.edit()?.remove("spotify")?.apply()
             hidden.value = v?.getStringSet("ids", emptySet())?.toSet() ?: emptySet()
             hiddenLoops.value = v?.getStringSet("loops", emptySet())?.toSet() ?: emptySet()
         }
