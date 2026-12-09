@@ -3705,6 +3705,8 @@ private const val LENGTH_MISMATCH_SEC = 8
 private const val RADIO_REST_MS = 4 * 3_600_000L
 /** How long after a spoken request found its songs they may still come in and start playing. */
 private const val VOICE_START_MS = 10_000L
+/** How far into a song DJ mode may still seek forward to its prepared excerpt without interrupting heard audio. */
+private const val DJ_SEGMENT_LATE_SEEK_LIMIT_MS = 5_000L
 /** How many songs ahead DJ mode scans and orders (a quick scan each: three stretches of the song, a few at once). */
 private const val DJ_WINDOW = 40
 /** How long DJ mode waits for more scans before putting the queue in order again. */
