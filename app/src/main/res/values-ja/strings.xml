@@ -38,7 +38,7 @@
     <string name="widget_recognize_listen">曲を認識</string>
     <string name="widget_recognize_open">認識した曲</string>
     <string name="widget_recognize_play">認識した曲を再生</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">再生中</string>
     <string name="widget_nothing">再生していません</string>
     <string name="widget_tap_to_play">再生をタップすると続きから再生します</string>
@@ -73,7 +73,7 @@
     <string name="paste_a_look_code">ルックのコードを貼り付け</string>
     <string name="a_code_someone_sent_you">誰かから送られてきたコード</string>
     <string name="open_a_look_file">ルックのファイルを開く</string>
-    <string name="a_prismlook_file_with_its_photos">写真とフォントを含む .prismlook ファイル</string>
+    <string name="a_prismlook_file_with_its_photos">写真とフォントを含む .aurixlook ファイル</string>
     <string name="name">名前</string>
     <string name="my_look">マイルック</string>
     <string name="saved">「%1$s」を保存しました</string>
@@ -1252,8 +1252,8 @@
     <string name="dh_dm" formatted="false">%,d 時間 %d 分</string>
     <string name="show_minutes">分で表示</string>
     <string name="show_hours">時間で表示</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">先月の同じ時期</string>
     <string name="the_month_before">その前の月</string>
     <string name="the_30_days_before">その前の 30 日間</string>
@@ -1437,7 +1437,7 @@
     <string name="photo_s_color">写真の色</string>
     <string name="artist_album_playlist_page_color_color">アーティスト アルバム プレイリスト ページ 色 写真 アクセント 画像</string>
     <string name="font">フォント</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">書体 フォント カスタム ttf otf outfit prism システム clean manrope geometric plus jakarta sans airy urbanist rounded nunito editorial serif セリフ fraunces mono 等幅 geist legible atkinson hyperlegible ディスレクシア dyslexia opendyslexic アクセシビリティ</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">書体 フォント カスタム ttf otf outfit Aurix システム clean manrope geometric plus jakarta sans airy urbanist rounded nunito editorial serif セリフ fraunces mono 等幅 geist legible atkinson hyperlegible ディスレクシア dyslexia opendyslexic アクセシビリティ</string>
     <string name="type">見出しのスタイル</string>
     <string name="classic_1_6_bold_headings_titles">クラシック 1.6 太字 見出し タイトル 以前の見た目</string>
     <string name="classic_type">クラシックな文字</string>
@@ -1604,7 +1604,7 @@
     <string name="autoplay">自動再生</string>
     <string name="radio_continue_similar">ラジオ 続ける 似た曲</string>
     <string name="autoplay_from">自動再生の曲の選び方</string>
-    <string name="radio_your_music_prism_radio_youtube">ラジオ あなたの音楽 prism ラジオ youtube オフライン ローカル</string>
+    <string name="radio_your_music_prism_radio_youtube">ラジオ あなたの音楽 Aurix ラジオ youtube オフライン ローカル</string>
     <string name="music_videos_audio">ミュージック ビデオ 音声</string>
     <string name="everywhere">どこでも</string>
     <string name="songs_not_videos_music_videos_audio">曲 動画ではなく ミュージック ビデオ 音声</string>
@@ -1737,9 +1737,9 @@
     <string name="merge_liked_music_video_duplicate_same">まとめる いいね ミュージック ビデオ 重複 同じ曲 2 回</string>
     <string name="hide_the_status_bar">ステータスバーを非表示</string>
     <string name="status_bar_clock_notifications_full_screen">ステータスバー 時計 通知 全画面 没入</string>
-    <string name="volume_independent_app_volume_prism_s">音量 独立 アプリ 音量 prism 独自 システム メディア</string>
+    <string name="volume_independent_app_volume_prism_s">音量 独立 アプリ 音量 Aurix 独自 システム メディア</string>
     <string name="lyrics_style">歌詞のスタイル</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism クラシック カラオケ ボールド カード グロー タイプライター カーム アニメーション スイープ 塗り</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix クラシック カラオケ ボールド カード グロー タイプライター カーム アニメーション スイープ 塗り</string>
     <string name="lyrics_bold_thin_light_heavy_font">歌詞 太字 細い 太い フォント 太さ</string>
     <string name="lyrics_gap_room_between_lines">歌詞 間隔 行間</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">歌詞 暗く 薄く 明るさ 不透明度 非アクティブ</string>
@@ -1783,7 +1783,7 @@
     <string name="android_auto_car_buttons_shuffle_like">android auto 車 ボタン シャッフル いいね ラジオ</string>
     <string name="connections">接続</string>
     <string name="speakers_tvs_browser">スピーカー、テレビ、ブラウザ</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect キャスト リモート handoff</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect キャスト リモート handoff</string>
     <string name="rich_presence_status">リッチプレゼンス ステータス rich presence</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">lastfm last.fm スクロブル scrobble</string>
     <string name="sharing_and_links">共有とリンク</string>
@@ -1816,7 +1816,7 @@
     <string name="content_country">コンテンツの国</string>
     <string name="region_location_gl">地域 場所 国 gl</string>
     <string name="cast_casting_google_cast_google_tv">キャスト google cast google tv dlna upnp テレビ スピーカー レシーバー avr sonos chromecast nest 再生 出力</string>
-    <string name="web_remote_computer_laptop_tablet_browser">ウェブ リモート パソコン ノートパソコン タブレット ブラウザ 操作 prism connect</string>
+    <string name="web_remote_computer_laptop_tablet_browser">ウェブ リモート パソコン ノートパソコン タブレット ブラウザ 操作 Aurix connect</string>
     <string name="web_remote_url_link_ip">ウェブ リモート url リンク ip</string>
     <string name="web_remote_pair_code_browser">ウェブ リモート ペア設定 コード ブラウザ</string>
     <string name="browser_pairing_code">ブラウザのペア設定コード</string>
@@ -3994,7 +3994,7 @@
     <string name="lyrics_animation_keywords">歌詞 アニメーション 動き モーション 流れる 塗る 太く タイプライター カラオケ 静止 なし</string>
     <string name="lyrics_word_by_word_keywords">行同期 行単位 カラオケ 塗る 単語 タイミング</string>
     <string name="lyrics_glow_keywords">グロー 光 輝き 光彩 ネオン 言葉のまわり</string>
-    <string name="lyrics_start_from_keywords">テンプレート プリセット ベース 出発点 prism クラシック カラオケ ボールド カード グロー タイプライター カーム</string>
+    <string name="lyrics_start_from_keywords">テンプレート プリセット ベース 出発点 Aurix クラシック カラオケ ボールド カード グロー タイプライター カーム</string>
     <string name="lyrics_animation">歌詞のアニメーション</string>
     <string name="lyrics_word_by_word">すべての行の歌詞を単語ごとに</string>
     <string name="lyrics_on_bold_card">ボールド カードの歌詞</string>
@@ -4618,7 +4618,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">Aurix.Studio は、あなたがよく聴くアーティストを中心に、YouTube Music のものを少し混ぜて作ります。YouTube Music は、アカウントに届いたものをそのまま表示します。</string>
-    <string name="quick_picks_from_keywords">クイック ピック 提供元 ソース youtube music おすすめ レコメンド prism</string>
+    <string name="quick_picks_from_keywords">クイック ピック 提供元 ソース youtube music おすすめ レコメンド Aurix</string>
     <string name="rss_add_a_podcast">RSS でポッドキャストを追加</string>
     <string name="rss_your_shows">RSS で追加した番組</string>
     <string name="rss_feed_address">番組のフィードのアドレス</string>
