@@ -99,6 +99,7 @@ class LookTest {
         )
         val code = LookCode.encode(look)
         assertTrue(code.startsWith(LookCode.PREFIX))
+        assertNotNull(LookCode.decode(code.replace(LookCode.PREFIX, "PRISMLOOK1:"), kinds))
         val back = LookCode.decode("Here you go:\n$code\nenjoy", kinds)
         assertNotNull(back)
         assertEquals("My  Look", back!!.name)
