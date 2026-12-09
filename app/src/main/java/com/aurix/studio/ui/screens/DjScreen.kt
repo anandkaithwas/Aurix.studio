@@ -97,6 +97,13 @@ fun DjScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
+                    if (upNext.size >= 2) {
+                        PrismOutlinedButton(onClick = { c.dj.newSet() }) {
+                            Icon(PrismIcons.Shuffle, null, Modifier.size(18.dp))
+                            Spacer(Modifier.size(6.dp))
+                            Text(tr(R.string.dj_screen_new_set))
+                        }
+                    }
                     if (status.second) {
                         PrismTextButton(onClick = { c.dj.rescan(allowData = true) }) {
                             Icon(PrismIcons.Refresh, null, Modifier.size(18.dp))
@@ -162,7 +169,7 @@ fun DjScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
             } else nextSongs.forEachIndexed { index, song ->
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text((index + 1).toString(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Artwork(song.thumbnailUrl, Modifier.size(48.dp))
+                    Artwork(song.thumbnail, Modifier.size(48.dp))
                     Column(Modifier.weight(1f)) {
                         Text(song.title, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
                         Text(song.artists.joinToString { it.name }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
