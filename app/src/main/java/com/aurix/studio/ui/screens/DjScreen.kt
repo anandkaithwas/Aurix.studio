@@ -29,6 +29,7 @@ import com.aurix.studio.ui.components.Artwork
 import com.aurix.studio.ui.components.PrismButton
 import com.aurix.studio.ui.components.PrismOutlinedButton
 import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.PrismSwitch
 import com.aurix.studio.ui.components.SectionHeader
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.PrismIcons
@@ -71,7 +72,7 @@ fun DjScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    androidx.compose.material3.Switch(
+                    PrismSwitch(
                         checked = enabled,
                         onCheckedChange = { player.setDjMode(it) },
                         enabled = hasQueue || enabled,
@@ -134,19 +135,19 @@ fun DjScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
             SectionHeader(tr(R.string.dj_screen_now_playing))
             if (current != null) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Artwork(current?.thumbnailUrl, Modifier.size(72.dp))
+                    Artwork(current?.thumbnail, Modifier.size(72.dp))
                     Column(Modifier.weight(1f)) {
                         Text(current!!.title, style = MaterialTheme.typography.titleMedium, maxLines = 2)
                         Text(current!!.artists.joinToString { it.name }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    PrismOutlinedButton(onClick = { player.previous() }) { Icon(PrismIcons.Previous, null); Text(tr(R.string.previous)) }
+                    PrismOutlinedButton(onClick = { player.previous() }) { Icon(PrismIcons.Previous, null); Text(tr(R.string.widget_previous)) }
                     PrismButton(onClick = { player.togglePlay() }) {
                         Icon(if (playing) PrismIcons.Pause else PrismIcons.Play, null)
-                        Text(if (playing) tr(R.string.pause) else tr(R.string.play))
+                        Text(if (playing) tr(R.string.widget_pause) else tr(R.string.widget_play))
                     }
-                    PrismOutlinedButton(onClick = { player.next() }) { Icon(PrismIcons.Next, null); Text(tr(R.string.next)) }
+                    PrismOutlinedButton(onClick = { player.next() }) { Icon(PrismIcons.Next, null); Text(tr(R.string.widget_next)) }
                 }
             } else {
                 Text(tr(R.string.dj_screen_nothing_playing), color = MaterialTheme.colorScheme.onSurfaceVariant)
