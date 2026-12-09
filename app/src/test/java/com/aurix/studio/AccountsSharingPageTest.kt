@@ -292,7 +292,18 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
 
     @Test fun theLinksLeadToTheirOwnScreens() {
         val source = File("src/main/java/com/prism/music/ui/screens/settings/AccountsSharingPage.kt").readText()
+        assertTrue("{ nav.go(Routes.ACCOUNT) }" in source)
+        assertTrue("{ nav.go(if (s.isLoggedIn) Routes.LOGIN_ADD else Routes.LOGIN) }" in source)
+        assertTrue("{ nav.go(Routes.BRING_HISTORY) }" in source)
+        assertTrue("{ LinkHandling.openSettings(context) }" in source)
+        for (old in listOf("InterimPage(", "SpotifyPage(", "SharingGroup(", "LastFmGroup(")) assertTrue(old, old !in source)
+        show(over = { it.copy(cookie = "SAPISID=x", accountName = "Mina") })
+        assertEquals(t(R.string.cn_signed_in_as, "Mina"), value(youtubeMusic))
+        assertTrue(value(history) == t(R.string.ytlive_connection_off) || value(history) == t(R.string.ytlive_connection_on))
+        assertBudgets("signed in")
+    }
 
+    /**
      * §2.7: Spotify's set-up is a "How to connect" sheet behind its row: the six steps in order, the dashboard's link,
      * the redirect address to copy, the Client ID's field and Connect. Its words: the official API through the
      * listener's own developer app; never "sign in with Spotify"; nothing about a web player.
