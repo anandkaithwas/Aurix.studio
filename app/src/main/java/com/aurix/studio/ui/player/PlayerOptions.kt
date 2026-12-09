@@ -112,7 +112,6 @@ fun PlayerOptionsSheet(
     // The song's two Canvas switches: its animated cover off ([hidden]), its loop from the music video off ([hiddenLoops]).
     val hidden by c.canvas.hidden.collectAsState()
     val hiddenLoops by c.canvas.hiddenLoops.collectAsState()
-    val hiddenSpotify by c.canvas.hiddenSpotify.collectAsState()
     val saved by c.canvas.saved.collectAsState()
     val sleepAt by c.player.sleepAt.collectAsState()
     val sleepEnd by c.player.sleepEndOfSong.collectAsState()
@@ -155,7 +154,7 @@ fun PlayerOptionsSheet(
     if (editing) { MenuEditorSheet { editing = false }; return }
     if (canvasParts) { CanvasPartsSheet(song) { canvasParts = false; onDismiss() }; return }
     if (canvasVideos) { CanvasVideosSheet(song, clipRow?.videoId) { canvasVideos = false; onDismiss() }; return }
-    if (canvasUse) { CanvasUseSheet(song, canvasUseNow(c.settings.current, clipRow, spotifys = c.canvas.spotifyAsked() && song.id !in hiddenSpotify && c.canvas.cached(song, spotifyOk = true, prismOk = false) != null)) { canvasUse = false; onDismiss() }; return }
+    if (canvasUse) { CanvasUseSheet(song, canvasUseNow(c.settings.current, clipRow)) { canvasUse = false; onDismiss() }; return }
 
     val isLiked = song.id in liked
     val dl = downloads[song.id]
@@ -305,45 +304,20 @@ fun PlayerOptionsSheet(
     val isSong = com.aurix.studio.data.canvas.ClipGate.isSong(song)
     val coverOff = song.id in hidden
     val loopOff = song.id in hiddenLoops
-    val spotifyOff = song.id in hiddenSpotify
     val hasVideo = clipRow?.videoId != null
-    // 1.8.7.6 (owner, 2026-11-16): three switches for the song, each on its own. Spotify's canvas, Prism's animated
-    // cover (Apple Music, Tidal) and Prism Canvas (the loop from the music video); Spotify's shows first in the cover's
-    // place, and "Animated covers" and Canvas (Prism's own) may both be off while it does.
-    val spotifyCanvas = c.canvas.spotifyAsked()
-    val spotifyKnown = if (spotifyCanvas) c.canvas.cached(song, spotifyOk = true, prismOk = false) else null
-    val prismCover = c.canvas.cached(song, spotifyOk = false, prismOk = true)
-    // What the cover's place shows for this song: Spotify's canvas unless switched off, else Prism's animated cover.
-    val known = spotifyKnown.takeIf { !spotifyOff } ?: prismCover.takeIf { !coverOff }
+    val known = if (coverOff) null else c.canvas.cached(song)
     val hasCover = known != null
-    val prismCovers = com.aurix.studio.data.canvas.prismCoversOn(settings)
-    val coversKind = prismCovers || spotifyCanvas
-    val canvasOn = settings.behavior.canvas.enabled || spotifyCanvas
+    val coversKind = com.aurix.studio.data.canvas.prismCoversOn(settings)
+    val canvasOn = settings.behavior.canvas.enabled
     if (canvasVideoPickShown(settings.behavior.canvas.enabled, canvasPrefs.useVideos, isSong, loopOff)) {
         put(MenuAction.CANVAS_VIDEO, ActionItem(PrismIcons.Video, tr(R.string.canvas_pick_video), keepOpen = true) { canvasVideos = true })
     }
     // Each switch stays after it was switched off for the song, the only way back.
-    val spotifySwitch = canvasSpotifySwitchShown(spotifyCanvas, spotifyKnown != null, spotifyOff)
-    val coverSwitch = canvasCoverSwitchShown(settings.behavior.canvas.enabled, prismCovers, prismCover != null, coverOff)
+    val coverSwitch = canvasCoverSwitchShown(settings.behavior.canvas.enabled, coversKind, hasCover, coverOff)
     val loopSwitch = canvasLoopSwitchShown(settings.behavior.canvas.enabled, canvasPrefs.useVideos, isSong, hasVideo, loopOff)
-    if ((hasCanvas || spotifySwitch || coverSwitch || loopSwitch) && !local) {
+    if ((hasCanvas || coverSwitch || loopSwitch) && !local) {
         if (coverSwitch) put(MenuAction.ANIMATED_COVER, canvasToggleItem(!coverOff, tr(R.string.animated_cover), PrismIcons.AnimatedCover) { c.canvas.setHidden(song.id, !coverOff) })
-        if (spotifySwitch && loopSwitch && spotifyKnown != null) {
-            // With Spotify's canvas there, only the one of the two loops that shows is checked; turning one on makes it
-            // the song's choice, so the other reads as off without being switched off for the song.
-            val pair = canvasPairShown(spotifyOff, loopOff, canvasUseNow(settings, clipRow, spotifys = true))
-            put(MenuAction.SPOTIFY_CANVAS, canvasToggleItem(pair.spotify, tr(R.string.spotify_canvas), PrismIcons.AnimatedCover) {
-                if (pair.spotify) c.canvas.setSpotifyHidden(song.id, true)
-                else { c.canvas.setSpotifyHidden(song.id, false); c.scope.launch { c.canvasClips.setChoice(song.id, com.aurix.studio.data.canvas.CanvasSource.COVER) } }
-            })
-            put(MenuAction.CANVAS, canvasToggleItem(pair.prism) {
-                if (pair.prism) c.canvas.setLoopHidden(song.id, true)
-                else { c.canvas.setLoopHidden(song.id, false); c.scope.launch { c.canvasClips.setChoice(song.id, com.aurix.studio.data.canvas.CanvasSource.VIDEO) } }
-            })
-        } else {
-            if (spotifySwitch) put(MenuAction.SPOTIFY_CANVAS, canvasToggleItem(!spotifyOff, tr(R.string.spotify_canvas), PrismIcons.AnimatedCover) { c.canvas.setSpotifyHidden(song.id, !spotifyOff) })
-            if (loopSwitch) put(MenuAction.CANVAS, canvasToggleItem(!loopOff) { c.canvas.setLoopHidden(song.id, !loopOff) })
-        }
+        if (loopSwitch) put(MenuAction.CANVAS, canvasToggleItem(!loopOff) { c.canvas.setLoopHidden(song.id, !loopOff) })
         // A loop from the song's music video shows: another part of it, or not this video at all.
         if (shownClip != null && !loopOff) {
             put(MenuAction.CANVAS_PART, ActionItem(PrismIcons.Carousel, tr(R.string.canvas_pick_part), keepOpen = true) { canvasParts = true })
@@ -351,14 +325,11 @@ fun PlayerOptionsSheet(
                 c.scope.launch { c.canvasClips.rejectVideo(song.id) }
             })
         }
-        // The song has both an animated cover and a video loop: which one it uses, whatever "When a song has both" says.
-        if (canvasUseShown(canvasOn, coversKind, settings.behavior.canvas.enabled && canvasPrefs.useVideos, hasCover, hasVideo, coverOff = false, loopOff = loopOff)) {
-            val now = canvasUseNow(settings, clipRow, spotifys = known?.spotify == true)
+        if (canvasUseShown(canvasOn, coversKind, canvasPrefs.useVideos, hasCover, hasVideo, coverOff, loopOff)) {
+            val now = canvasUseNow(settings, clipRow)
             put(MenuAction.CANVAS_USE, ActionItem(PrismIcons.Video, tr(R.string.canvas_use), value = canvasSourceName(now), keepOpen = true) { canvasUse = true })
         }
-        // Only a song that has an animated cover (a loop from its video is kept by itself, and with its download). Not
-        // while Spotify's canvas is the one shown: it is never saved (1.8.7.6, plan D5).
-        if (known != null && !known.spotify) put(
+        if (known != null) put(
             MenuAction.SAVE_ANIMATED_COVER,
             if (saved.has(song.id, cover)) ActionItem(PrismIcons.Download, tr(R.string.animated_cover_saved), active = true, keepOpen = true) { c.canvasStore.unsave(song) }
             else ActionItem(PrismIcons.Download, tr(R.string.save_animated_cover), keepOpen = true) {
@@ -495,7 +466,6 @@ internal fun menuIcon(a: MenuAction): ImageVector = when (a) {
     MenuAction.VIDEO_DOWNLOAD -> PrismIcons.Video
     MenuAction.LISTEN_TOGETHER -> PrismIcons.Groups
     MenuAction.BEST_PART -> PrismIcons.Flame
-    MenuAction.SPOTIFY_CANVAS -> PrismIcons.AnimatedCover
     MenuAction.ANIMATED_COVER -> PrismIcons.AnimatedCover
     MenuAction.CANVAS -> PrismIcons.Video
     MenuAction.CANVAS_PART -> PrismIcons.Carousel
@@ -543,7 +513,6 @@ internal fun menuLabel(a: MenuAction): String = when (a) {
     MenuAction.VIDEO_DOWNLOAD -> tr(R.string.download_video)
     MenuAction.LISTEN_TOGETHER -> tr(R.string.listen_together)
     MenuAction.BEST_PART -> tr(R.string.your_best_part)
-    MenuAction.SPOTIFY_CANVAS -> tr(R.string.spotify_canvas)
     MenuAction.ANIMATED_COVER -> tr(R.string.animated_cover)
     MenuAction.CANVAS -> tr(R.string.prism_canvas)
     MenuAction.CANVAS_PART -> tr(R.string.canvas_pick_part)
