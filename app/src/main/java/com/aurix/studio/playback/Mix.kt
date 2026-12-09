@@ -348,13 +348,13 @@ class MixEngine(
         val dur = main.duration.takeIf { it != C.TIME_UNSET && it > 0 } ?: return 500
         // 1.8.8: the listener's own transition for this pair, planned by its own points (up to 90 s before the end).
         val saved = savedNext(item)?.fit(dur)
+        val segment = if (djMode()) djSegment(item.mediaId) else null
         // 1.8.8 Automix: only with Crossfade on (it's one of its choices).
-        val moves = chosen != null && automixOn() && !(djMode() && segment != null)
+        val moves = chosen != null && automixOn() && !(segment != null)
         // With Auto, plans are made as early as the longest blend could need (with Automix, the earliest a move starts).
         val length = saved?.lengthMs ?: if (moves) AUTOMIX_AHEAD_MS else if (auto()) AUTO_MAX_MS else chosen ?: run { state.mark.value = null; return 1000 }
         // Counted to where the music ends, not the file: a song with a long silent tail blends that much earlier (counted
         // from the file's end, the blend's moment had passed before it was even planned, and the song just stopped).
-        val segment = if (djMode()) djSegment(item.mediaId) else null
         val musicEnd = segment?.endMs ?: tempo.cached(item.mediaId)?.lastSoundMs?.takeIf { it in dur / 2..dur } ?: dur
         val left = (if (saved != null) saved.startMs + saved.lengthMs else musicEnd) - main.currentPosition
         val planAhead = length + LEAD_MS + PREPARE_MS + 5_000
@@ -571,7 +571,7 @@ class MixEngine(
         if (len < 1000 || dur < 30_000) return null
         val segment = if (djMode()) djSegment(item.mediaId) else null
         val start = (segment?.endMs ?: a?.lastSoundMs?.takeIf { it in dur / 2..dur } ?: dur) - len
-        return start.takeIf { it >= dur / 2 }?.let { BlendMark(item.mediaId, it, if (automatic) 0L else len) }
+        return start.takeIf { it >= (segment?.startMs ?: dur / 2) }?.let { BlendMark(item.mediaId, it, if (automatic) 0L else len) }
     }
 
     /** The blend's length before the songs' own lengths cap it: the listener's, or worked out for the pair; DJ mode's keys stretch or cut it. */
@@ -652,7 +652,8 @@ class MixEngine(
             item, if (dur < 30_000) MixWhy.SHORT else MixWhy.NEXT_SHORT,
             "a song too short to blend (${dur / 1000} s, next ${nextDur.takeIf { it != Long.MAX_VALUE }?.let { it / 1000 } ?: "?"} s)",
         )
-        val end = (a?.lastSoundMs?.takeIf { it in dur / 2..dur } ?: dur)
+        val endingSegment = if (djMode()) djSegment(item.mediaId) else null
+        val end = endingSegment?.endMs ?: (a?.lastSoundMs?.takeIf { it in dur / 2..dur } ?: dur)
         var start = end - len
         // Silence before the next song's music is skipped (up to 10 s; a quiet intro is music, and stays).
         val nextSegment = if (djMode()) djSegment(next.mediaId) else null
@@ -675,7 +676,7 @@ class MixEngine(
                 beatMs = beat * r
             }
         }
-        if (start < dur / 2) return noBlend(item, MixWhy.TOO_LONG, "the blend would start before the song's middle")
+        if (start < (endingSegment?.startMs ?: dur / 2)) return noBlend(item, MixWhy.TOO_LONG, "the blend would start before the selected DJ excerpt")
         return Plan(item.mediaId, next.mediaId, toIndex, start, inMs, len, ratio, beats, beatMs)
     }
 
