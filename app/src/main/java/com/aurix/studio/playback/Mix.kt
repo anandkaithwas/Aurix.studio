@@ -102,6 +102,10 @@ class MixEngine(
     private val shapeOf: (String) -> SongShape? = { null },
     /** Where [shapeOf] is read: never the main thread, where this engine's loop runs. */
     private val shapeReads: kotlinx.coroutines.CoroutineDispatcher = kotlinx.coroutines.Dispatchers.IO,
+    /** Selected short excerpt for a DJ track; null means play the complete track. */
+    private val djSegment: (String) -> DjSegment? = { null },
+    /** True only while the dedicated DJ mode is active. */
+    private val djMode: () -> Boolean = { false },
 ) {
     /** Wakes the loop early (a skip-blend just started: its first steps can't wait out a long idle look). */
     private val wakes = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
@@ -110,6 +114,17 @@ class MixEngine(
         skip?.wake = { wakes.trySend(Unit) }
         skip?.mixHeard = { blending }
         skip?.dropMix = { dropForSkip() }
+    }
+
+    /** A segment is usable only before it starts or while the listener is actually within that excerpt. */
+    private fun outgoingDjSegment(id: String): DjSegment? {
+        if (!djMode()) return null
+        val segment = djSegment(id) ?: return null
+        val position = main.currentPosition
+        return segment.takeIf {
+            position <= DJ_SEGMENT_START_TOLERANCE_MS ||
+                (position >= it.startMs - DJ_SEGMENT_START_TOLERANCE_MS && position < it.endMs - 1_000L)
+        }
     }
 
     /** The main player at [speed], in the music's key. */
@@ -344,13 +359,14 @@ class MixEngine(
         val dur = main.duration.takeIf { it != C.TIME_UNSET && it > 0 } ?: return 500
         // 1.8.8: the listener's own transition for this pair, planned by its own points (up to 90 s before the end).
         val saved = savedNext(item)?.fit(dur)
+        val segment = outgoingDjSegment(item.mediaId)
         // 1.8.8 Automix: only with Crossfade on (it's one of its choices).
-        val moves = chosen != null && automixOn()
+        val moves = chosen != null && automixOn() && !(segment != null)
         // With Auto, plans are made as early as the longest blend could need (with Automix, the earliest a move starts).
         val length = saved?.lengthMs ?: if (moves) AUTOMIX_AHEAD_MS else if (auto()) AUTO_MAX_MS else chosen ?: run { state.mark.value = null; return 1000 }
         // Counted to where the music ends, not the file: a song with a long silent tail blends that much earlier (counted
         // from the file's end, the blend's moment had passed before it was even planned, and the song just stopped).
-        val musicEnd = tempo.cached(item.mediaId)?.lastSoundMs?.takeIf { it in dur / 2..dur } ?: dur
+        val musicEnd = segment?.endMs ?: tempo.cached(item.mediaId)?.lastSoundMs?.takeIf { it in dur / 2..dur } ?: dur
         val left = (if (saved != null) saved.startMs + saved.lengthMs else musicEnd) - main.currentPosition
         val planAhead = length + LEAD_MS + PREPARE_MS + 5_000
         // Automix's pick reads both songs' shapes: read off the main thread a little before it's planned.
@@ -564,8 +580,9 @@ class MixEngine(
         val automatic = auto() || automixOn()
         val len = minOf(if (automatic) autoLengthMs(a, tempo.cached(next.mediaId)) else length, dur / 3, nextDur / 3)
         if (len < 1000 || dur < 30_000) return null
-        val start = (a?.lastSoundMs?.takeIf { it in dur / 2..dur } ?: dur) - len
-        return start.takeIf { it >= dur / 2 }?.let { BlendMark(item.mediaId, it, if (automatic) 0L else len) }
+        val segment = outgoingDjSegment(item.mediaId)
+        val start = (segment?.endMs ?: a?.lastSoundMs?.takeIf { it in dur / 2..dur } ?: dur) - len
+        return start.takeIf { it >= (segment?.startMs ?: dur / 2) }?.let { BlendMark(item.mediaId, it, if (automatic) 0L else len) }
     }
 
     /** The blend's length before the songs' own lengths cap it: the listener's, or worked out for the pair; DJ mode's keys stretch or cut it. */
@@ -646,10 +663,12 @@ class MixEngine(
             item, if (dur < 30_000) MixWhy.SHORT else MixWhy.NEXT_SHORT,
             "a song too short to blend (${dur / 1000} s, next ${nextDur.takeIf { it != Long.MAX_VALUE }?.let { it / 1000 } ?: "?"} s)",
         )
-        val end = (a?.lastSoundMs?.takeIf { it in dur / 2..dur } ?: dur)
+        val endingSegment = outgoingDjSegment(item.mediaId)
+        val end = endingSegment?.endMs ?: (a?.lastSoundMs?.takeIf { it in dur / 2..dur } ?: dur)
         var start = end - len
         // Silence before the next song's music is skipped (up to 10 s; a quiet intro is music, and stays).
-        var inMs = (b?.firstSoundMs ?: 0L).coerceIn(0, 10_000)
+        val nextSegment = if (djMode()) djSegment(next.mediaId) else null
+        var inMs = nextSegment?.startMs ?: (b?.firstSoundMs ?: 0L).coerceIn(0, 10_000)
         var ratio = 1f
         var beats = false
         var beatMs = 0.0
@@ -662,13 +681,13 @@ class MixEngine(
                 val beat = a.periodMs
                 val k = floor((start - a.outroBeatMs) / beat)
                 start = (a.outroBeatMs + k * beat).toLong()
-                inMs = b.firstBeatMs
+                inMs = nextSegment?.startMs ?: b.firstBeatMs
                 ratio = r.toFloat()
                 beats = true
                 beatMs = beat * r
             }
         }
-        if (start < dur / 2) return noBlend(item, MixWhy.TOO_LONG, "the blend would start before the song's middle")
+        if (start < (endingSegment?.startMs ?: dur / 2)) return noBlend(item, MixWhy.TOO_LONG, "the blend would start before the selected DJ excerpt")
         return Plan(item.mediaId, next.mediaId, toIndex, start, inMs, len, ratio, beats, beatMs)
     }
 
@@ -1216,6 +1235,7 @@ class MixEngine(
     }
 
     companion object {
+        private const val DJ_SEGMENT_START_TOLERANCE_MS = 5_000L
         private const val TAG = "PrismMix"
         /** Automix's moves kept as heard ([recentMoves]). */
         const val RECENT_MOVES = 16
