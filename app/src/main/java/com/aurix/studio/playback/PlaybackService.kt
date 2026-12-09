@@ -2637,11 +2637,18 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      * measured on-device energy profile is a fallback; this never starts a full-song download or scan.
      */
     private suspend fun prepareDjSegment(song: Song) {
-        if (!c.dj.onNow || song.isLive || song.isEpisode || song.isLocal || song.isRss) return
-        val tempo = c.mixTempo.cached(song.id)
+        if (!c.dj.onNow || song.isLive || song.isEpisode || song.isRss) return
         val duration = song.durationSec * 1000L
-        if (tempo == null || duration <= 0) return
-        val marker = runCatching { c.bestParts.automaticMs(song) }.getOrNull()
+        if (duration <= 0) return
+        // A full beat grid and energy shape are available only from a full scan. Never fetch/decode a whole
+        // streaming track just for DJ excerpts: scan only local or already-downloaded audio, with network disabled.
+        if (c.mixTempo.cached(song.id) == null &&
+            (song.isLocal || c.availableOffline(song.id) || c.downloads.isDownloaded(song.id))
+        ) {
+            runCatching { c.mixTempo.measure(song.id, network = false) }
+        }
+        val tempo = c.mixTempo.cached(song.id) ?: return
+        val marker = if (!song.isLocal) runCatching { c.bestParts.automaticMs(song) }.getOrNull() else null
         val segment = DjSegmentPlanner.aroundBestPart(marker, tempo, duration)
             ?: DjSegmentPlanner.choose(c.waves.shape(song.id), tempo, duration)
         if (segment != null) {
