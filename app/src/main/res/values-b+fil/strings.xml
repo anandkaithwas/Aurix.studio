@@ -38,7 +38,7 @@
     <string name="widget_recognize_listen">Kilalanin ang isang kanta</string>
     <string name="widget_recognize_open">Mga nakilalang kanta</string>
     <string name="widget_recognize_play">I-play ang nakilalang kanta</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">Nagpe-play ngayon</string>
     <string name="widget_nothing">Walang nagpe-play</string>
     <string name="widget_tap_to_play">I-tap ang play para ituloy kung saan ka huminto</string>
@@ -73,7 +73,7 @@
     <string name="paste_a_look_code">I-paste ang code ng Look</string>
     <string name="a_code_someone_sent_you">Code na ipinadala sa iyo ng iba</string>
     <string name="open_a_look_file">Magbukas ng Look file</string>
-    <string name="a_prismlook_file_with_its_photos">Isang .prismlook file, kasama ang mga larawan at font nito</string>
+    <string name="a_prismlook_file_with_its_photos">Isang .aurixlook file, kasama ang mga larawan at font nito</string>
     <string name="name">Pangalan</string>
     <string name="my_look">Aking Look</string>
     <string name="saved">Na-save ang \"%1$s\"</string>
@@ -1252,8 +1252,8 @@
     <string name="dh_dm" formatted="false">%,dh %dm</string>
     <string name="show_minutes">Ipakita ang minuto</string>
     <string name="show_hours">Ipakita ang oras</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">sa parehong panahon noong nakaraang buwan</string>
     <string name="the_month_before">sa buwan bago nito</string>
     <string name="the_30_days_before">sa 30 araw bago nito</string>
@@ -1308,7 +1308,7 @@
     <string name="smart_shuffle_finds_played">Mga tuklas ng Smart Shuffle na pinakinggan</string>
     <string name="songs_recognized">Mga kantang nakilala</string>
     <string name="release_radar_finds">Mga tuklas ng Release Radar</string>
-    <string name="your_year_in_prism">ANG TAON MO SA PRISM</string>
+    <string name="your_year_in_prism">ANG TAON MO SA AURIX</string>
     <string name="more_than_listening">HIGIT PA SA\nPAKIKINIG</string>
     <string name="more_music">MAS MARAMING MUSIKA</string>
     <string name="less_music">MAS KAUNTING MUSIKA</string>
@@ -1437,7 +1437,7 @@
     <string name="photo_s_color">Kulay ng larawan</string>
     <string name="artist_album_playlist_page_color_color">artist album playlist page kulay larawan accent picture</string>
     <string name="font">Font</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">typeface custom ttf otf outfit prism system clean malinis manrope geometric plus jakarta sans airy maaliwalas urbanist rounded bilugan nunito editorial serif fraunces mono geist legible atkinson hyperlegible dyslexia dyslexic opendyslexic accessibility</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">typeface custom ttf otf outfit Aurix system clean malinis manrope geometric plus jakarta sans airy maaliwalas urbanist rounded bilugan nunito editorial serif fraunces mono geist legible atkinson hyperlegible dyslexia dyslexic opendyslexic accessibility</string>
     <string name="type">Istilo ng heading</string>
     <string name="classic_1_6_bold_headings_titles">classic 1.6 bold makapal heading pamagat lumang itsura</string>
     <string name="classic_type">Classic na font</string>
@@ -1604,7 +1604,7 @@
     <string name="autoplay">Autoplay</string>
     <string name="radio_continue_similar">radio ituloy katulad</string>
     <string name="autoplay_from">Autoplay mula sa</string>
-    <string name="radio_your_music_prism_radio_youtube">radio musika mo prism radio youtube offline lokal</string>
+    <string name="radio_your_music_prism_radio_youtube">radio musika mo Aurix radio youtube offline lokal</string>
     <string name="music_videos_audio">mga music video audio</string>
     <string name="everywhere">Saanman</string>
     <string name="songs_not_videos_music_videos_audio">mga kanta hindi video mga music video audio</string>
@@ -1737,9 +1737,9 @@
     <string name="merge_liked_music_video_duplicate_same">pagsamahin liked music video doble parehong kanta dalawang beses</string>
     <string name="hide_the_status_bar">Itago ang status bar</string>
     <string name="status_bar_clock_notifications_full_screen">status bar orasan notification full screen immersive</string>
-    <string name="volume_independent_app_volume_prism_s">volume hiwalay app volume sariling volume ng prism system media</string>
+    <string name="volume_independent_app_volume_prism_s">volume hiwalay app volume sariling volume ng Aurix system media</string>
     <string name="lyrics_style">Istilo ng lyrics</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism classic karaoke bold card glow typewriter calm animation sweep fill</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix classic karaoke bold card glow typewriter calm animation sweep fill</string>
     <string name="lyrics_bold_thin_light_heavy_font">lyrics bold makapal manipis light heavy font kapal</string>
     <string name="lyrics_gap_room_between_lines">lyrics pagitan puwang sa pagitan ng mga linya</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">lyrics malamlam mahina liwanag opacity hindi aktibo</string>
@@ -1783,7 +1783,7 @@
     <string name="android_auto_car_buttons_shuffle_like">android auto kotse mga button shuffle like radio</string>
     <string name="connections">Mga koneksyon</string>
     <string name="speakers_tvs_browser">Mga speaker, TV at browser</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect cast remote handoff</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect cast remote handoff</string>
     <string name="rich_presence_status">rich presence status</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">lastfm last.fm scrobble scrobbling</string>
     <string name="sharing_and_links">Pag-share at mga link</string>
@@ -1816,7 +1816,7 @@
     <string name="content_country">Bansa ng content</string>
     <string name="region_location_gl">rehiyon lokasyon bansa gl</string>
     <string name="cast_casting_google_cast_google_tv">cast casting google cast google tv dlna upnp tv telebisyon speaker receiver avr sonos chromecast nest i-play sa output</string>
-    <string name="web_remote_computer_laptop_tablet_browser">web remote computer laptop tablet browser kontrol prism connect</string>
+    <string name="web_remote_computer_laptop_tablet_browser">web remote computer laptop tablet browser kontrol Aurix connect</string>
     <string name="web_remote_url_link_ip">web remote url link ip</string>
     <string name="web_remote_pair_code_browser">web remote pair code browser</string>
     <string name="browser_pairing_code">Pairing code ng browser</string>
@@ -4047,7 +4047,7 @@
     <string name="lyrics_animation_keywords">lyrics animation galaw gumagalaw sweep fill kapal bold typewriter karaoke tahimik wala</string>
     <string name="lyrics_word_by_word_keywords">line synced naka-time kada linya karaoke fill timing ng salita</string>
     <string name="lyrics_glow_keywords">glow halo liwanag paligid salita neon</string>
-    <string name="lyrics_start_from_keywords">template preset panimula prism classic karaoke bold card glow typewriter calm</string>
+    <string name="lyrics_start_from_keywords">template preset panimula Aurix classic karaoke bold card glow typewriter calm</string>
     <string name="lyrics_animation">Animation ng lyrics</string>
     <string name="lyrics_word_by_word">Lyrics na bawat salita sa bawat linya</string>
     <string name="lyrics_on_bold_card">Lyrics sa Bold card</string>
@@ -4683,7 +4683,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">Gumagawa ang Aurix.Studio ng sa iyo batay sa mga artist na pinapakinggan mo, na may halong ilan mula sa YouTube Music. Ang mga mula sa YouTube Music ay ang ipinapadala nito para sa account mo, ayon sa dating.</string>
-    <string name="quick_picks_from_keywords">mabilisang pinili pinagmulan youtube music sariling rekomendasyon prism</string>
+    <string name="quick_picks_from_keywords">mabilisang pinili pinagmulan youtube music sariling rekomendasyon Aurix</string>
     <string name="rss_add_a_podcast">Magdagdag ng podcast gamit ang RSS</string>
     <string name="rss_your_shows">Idinagdag gamit ang RSS</string>
     <string name="rss_feed_address">Address ng feed ng show</string>
