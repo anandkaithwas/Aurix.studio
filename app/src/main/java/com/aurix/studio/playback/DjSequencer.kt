@@ -126,7 +126,11 @@ object DjSequencer {
     /** How far apart two tempos are (|ln ratio|), octave-free; null when either is unknown or invalid. */
     fun tempoGap(a: Double?, b: Double?): Double? {
         if (a == null || b == null || !a.isFinite() || !b.isFinite() || a <= 0 || b <= 0) return null
-        return listOf(b, b * 2, b / 2).minOf { abs(ln(it / a)) }
+        // Compare in log space: multiplying an otherwise valid BPM by two can overflow.
+        val la = ln(a)
+        val lb = ln(b)
+        val octave = ln(2.0)
+        return minOf(abs(lb - la), abs(lb + octave - la), abs(lb - octave - la))
     }
 
     /**

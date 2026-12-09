@@ -29,7 +29,16 @@ class DjSequencerTest {
         assertTrue(score.isFinite())
     }
 
-    @Test fun invalidLoudnessAndTempoCountAsUnknownEnergy() {
+    @Test fun extremeFiniteTemposDoNotOverflowOctaveComparison() {
+        val high = Double.MAX_VALUE
+        val low = Double.MIN_VALUE
+        val gap = DjSequencer.tempoGap(high, low)
+        assertTrue(gap != null && gap.isFinite())
+        assertEquals(DjSequencer.tempoGap(low, high)!!, gap!!, 1e-9)
+        assertEquals(0.0, DjSequencer.tempoGap(high, high / 2)!!, 1e-9)
+    }
+
+    @Test fun invalidLoudnessAndTempoCountAsUnknownEnergy()
         val values = DjSequencer.energies(listOf(
             track("playing"),
             track("invalid", bpm = Double.NaN, loudness = Float.NaN),
