@@ -2155,7 +2155,7 @@
     <string name="smart_downloads_2">Smart Downloads %1$s</string>
     <string name="wi_fi_only">Wi-Fi only</string>
     <string name="any_network">Any network</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · speakers &amp; TVs · Discord &amp; Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · speakers &amp; TVs · Last.fm</string>
     <string name="browser_remote_on">Browser remote on</string>
     <string name="home_s_sections_and_top_library">Home\'s sections and top, Library\'s views</string>
     <string name="your_artists_new_releases">Your artists, new releases</string>
@@ -5687,7 +5687,7 @@
     <!-- 1.8.4 root lines -->
     <!-- old_cleanup -->
     <string name="root_looks_short">Whole looks, day and night</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm · Spotify</string>
     <string name="root_accounts_discord_on">Discord on · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · backup, updates</string>
     <string name="root_connect_short">Play on speakers and TVs</string>

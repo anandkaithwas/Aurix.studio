@@ -2828,7 +2828,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     private fun screenOn(): Boolean = (getSystemService(POWER_SERVICE) as? android.os.PowerManager)?.isInteractive != false
 
     /**
-     * The widgets (and Discord) brought up to date. [progressOnly]: only the playhead has moved since the last time,
+     * The widgets brought up to date. [progressOnly]: only the playhead has moved since the last time,
      * which waits while the screen is off (each refresh sends the launcher the cover again).
      */
     private fun pushWidgets(progressOnly: Boolean = false) {
@@ -2843,8 +2843,6 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 player.currentPosition, player.duration.takeIf { it > 0 },
             )
         }
-        // Discord shows what's playing too, when that's on (it only sends what changed).
-        c.discord.show(song, player.isPlaying, player.currentPosition, player.duration.takeIf { it > 0 } ?: 0)
     }
 
     /** A fresh shuffle order each time shuffle goes on, current song first. */

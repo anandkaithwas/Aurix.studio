@@ -534,7 +534,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         // Done button sat under the tab bar on phones, which it measures itself against when it's opened from Settings).
         val onboardingPicker = (route?.startsWith(Routes.PICK_ARTISTS) == true || route?.startsWith(Routes.ACCOUNT) == true) &&
             backStack?.arguments?.getBoolean("onboarding") == true
-        val showChrome = route != Routes.LOGIN && route != Routes.LOGIN_ADD && route != Routes.DISCORD_LOGIN &&
+        val showChrome = route != Routes.LOGIN && route != Routes.LOGIN_ADD &&
             route != Routes.SPOTIFY_BEFORE && route != Routes.SPOTIFY_LOGIN && route != Routes.WELCOME && !onboardingPicker
         val tabs = settings.navTabs.map { it.tab(settings.tabNames[it]) }
 
@@ -800,9 +800,6 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                                 onDone = goRoot,
                                 onBack = { navController.popBackStack() },
                             )
-                        }
-                        composable(Routes.DISCORD_LOGIN) {
-                            com.aurix.studio.ui.screens.DiscordLoginScreen(onBack = { navController.popBackStack() })
                         }
                         composable(Routes.SPOTIFY_BEFORE) {
                             com.aurix.studio.ui.screens.SpotifyBeforeScreen(
