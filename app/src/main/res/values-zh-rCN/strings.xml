@@ -38,7 +38,7 @@
     <string name="widget_recognize_listen">识别歌曲</string>
     <string name="widget_recognize_open">已识别的歌曲</string>
     <string name="widget_recognize_play">播放识别到的歌曲</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">正在播放</string>
     <string name="widget_nothing">未在播放</string>
     <string name="widget_tap_to_play">点按播放，从上次停下的地方继续</string>
@@ -73,7 +73,7 @@
     <string name="paste_a_look_code">粘贴风格代码</string>
     <string name="a_code_someone_sent_you">别人发给你的代码</string>
     <string name="open_a_look_file">打开风格文件</string>
-    <string name="a_prismlook_file_with_its_photos">.prismlook 文件，包含照片和字体</string>
+    <string name="a_prismlook_file_with_its_photos">.aurixlook 文件，包含照片和字体</string>
     <string name="name">名称</string>
     <string name="my_look">我的风格</string>
     <string name="saved">已保存“%1$s”</string>
@@ -1252,8 +1252,8 @@
     <string name="dh_dm" formatted="false">%,d 小时 %d 分钟</string>
     <string name="show_minutes">显示分钟</string>
     <string name="show_hours">显示小时</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">上月同期</string>
     <string name="the_month_before">前一个月</string>
     <string name="the_30_days_before">之前的 30 天</string>
@@ -1308,7 +1308,7 @@
     <string name="smart_shuffle_finds_played">播放的智能随机播放推荐</string>
     <string name="songs_recognized">识别的歌曲</string>
     <string name="release_radar_finds">新歌雷达发现</string>
-    <string name="your_year_in_prism">你在 PRISM 的一年</string>
+    <string name="your_year_in_prism">你在 AURIX 的一年</string>
     <string name="more_than_listening">不止\n聆听</string>
     <string name="more_music">更多音乐</string>
     <string name="less_music">更少音乐</string>
@@ -1437,7 +1437,7 @@
     <string name="photo_s_color">照片的颜色</string>
     <string name="artist_album_playlist_page_color_color">艺人 专辑 播放列表 页面 颜色 照片 强调色 图片</string>
     <string name="font">字体</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">字体 自定义 ttf otf outfit prism 系统 简洁 manrope 几何 plus jakarta sans 轻盈 urbanist 圆润 nunito 杂志 衬线 fraunces 等宽 mono geist 易读 atkinson hyperlegible 读写障碍 dyslexia opendyslexic 无障碍</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">字体 自定义 ttf otf outfit Aurix 系统 简洁 manrope 几何 plus jakarta sans 轻盈 urbanist 圆润 nunito 杂志 衬线 fraunces 等宽 mono geist 易读 atkinson hyperlegible 读写障碍 dyslexia opendyslexic 无障碍</string>
     <string name="type">标题样式</string>
     <string name="classic_1_6_bold_headings_titles">经典 1.6 粗体 标题 旧外观 classic</string>
     <string name="classic_type">经典文字</string>
@@ -1604,7 +1604,7 @@
     <string name="autoplay">自动播放</string>
     <string name="radio_continue_similar">电台 继续 类似</string>
     <string name="autoplay_from">自动播放来源</string>
-    <string name="radio_your_music_prism_radio_youtube">电台 你的音乐 prism 电台 youtube 离线 本地</string>
+    <string name="radio_your_music_prism_radio_youtube">电台 你的音乐 Aurix 电台 youtube 离线 本地</string>
     <string name="music_videos_audio">音乐视频 音频</string>
     <string name="everywhere">所有地方</string>
     <string name="songs_not_videos_music_videos_audio">歌曲 不要视频 音乐视频 音频</string>
@@ -1737,9 +1737,9 @@
     <string name="merge_liked_music_video_duplicate_same">合并 喜欢 音乐视频 重复 同一首歌 两次</string>
     <string name="hide_the_status_bar">隐藏状态栏</string>
     <string name="status_bar_clock_notifications_full_screen">状态栏 时钟 通知 全屏 沉浸</string>
-    <string name="volume_independent_app_volume_prism_s">音量 独立 应用音量 prism 自己的 系统 媒体</string>
+    <string name="volume_independent_app_volume_prism_s">音量 独立 应用音量 Aurix 自己的 系统 媒体</string>
     <string name="lyrics_style">歌词样式</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism 经典 卡拉ok 逐字 醒目卡片 发光 打字机 平静 动画 扫过 填充</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix 经典 卡拉ok 逐字 醒目卡片 发光 打字机 平静 动画 扫过 填充</string>
     <string name="lyrics_bold_thin_light_heavy_font">歌词 粗体 细 字体 字重</string>
     <string name="lyrics_gap_room_between_lines">歌词 间隙 行距 行间</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">歌词 调暗 淡 亮度 不透明度 未激活</string>
@@ -1783,7 +1783,7 @@
     <string name="android_auto_car_buttons_shuffle_like">android auto 车载 按钮 随机播放 喜欢 电台</string>
     <string name="connections">连接</string>
     <string name="speakers_tvs_browser">音箱、电视和浏览器</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect 投放 投屏 遥控 接力</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect 投放 投屏 遥控 接力</string>
     <string name="rich_presence_status">动态 状态 rich presence</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">lastfm last.fm scrobble 播放记录</string>
     <string name="sharing_and_links">分享和链接</string>
@@ -1816,7 +1816,7 @@
     <string name="content_country">内容所属国家/地区</string>
     <string name="region_location_gl">地区 位置 国家 gl</string>
     <string name="cast_casting_google_cast_google_tv">投放 投屏 google cast google tv dlna upnp 电视 音箱 接收器 功放 sonos chromecast nest 播放到 输出</string>
-    <string name="web_remote_computer_laptop_tablet_browser">网页 遥控 电脑 笔记本 平板 浏览器 控制 prism connect</string>
+    <string name="web_remote_computer_laptop_tablet_browser">网页 遥控 电脑 笔记本 平板 浏览器 控制 Aurix connect</string>
     <string name="web_remote_url_link_ip">网页 遥控 网址 链接 ip</string>
     <string name="web_remote_pair_code_browser">网页 遥控 配对 代码 浏览器</string>
     <string name="browser_pairing_code">浏览器配对代码</string>
@@ -3994,7 +3994,7 @@
     <string name="lyrics_animation_keywords">歌词 动画 动态 移动 扫过 填充 变粗 打字机 卡拉ok 逐字 静止 无</string>
     <string name="lyrics_word_by_word_keywords">逐行同步 按行计时 逐字 卡拉ok 填充 字 计时</string>
     <string name="lyrics_glow_keywords">发光 光晕 光 文字周围 霓虹</string>
-    <string name="lyrics_start_from_keywords">模板 预设 起点 prism 经典 逐字 卡拉ok 醒目卡片 发光 打字机 平静</string>
+    <string name="lyrics_start_from_keywords">模板 预设 起点 Aurix 经典 逐字 卡拉ok 醒目卡片 发光 打字机 平静</string>
     <string name="lyrics_animation">歌词动画</string>
     <string name="lyrics_word_by_word">每一行歌词都逐字显示</string>
     <string name="lyrics_on_bold_card">醒目卡片上的歌词</string>
@@ -4618,7 +4618,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">Aurix.Studio 会围绕你常听的艺人生成你的快速精选，并穿插一些 YouTube Music 的内容。YouTube Music 的则是它为你的账号发来的内容，原样显示。</string>
-    <string name="quick_picks_from_keywords">快速精选 来源 youtube music 推荐 自己 prism</string>
+    <string name="quick_picks_from_keywords">快速精选 来源 youtube music 推荐 自己 Aurix</string>
     <string name="rss_add_a_podcast">通过 RSS 添加播客</string>
     <string name="rss_your_shows">通过 RSS 添加的节目</string>
     <string name="rss_feed_address">节目的订阅源地址</string>
