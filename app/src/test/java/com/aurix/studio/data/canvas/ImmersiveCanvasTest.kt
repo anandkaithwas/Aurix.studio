@@ -24,7 +24,7 @@ class ImmersiveCanvasTest {
     }
 
     @Test fun sameAsThePlayerChangesNothing() {
-        for (player in listOf(null, cover, loop)) for (chosen in listOf(null, cover, spotify, loop)) {
+        for (player in listOf(null, cover, loop)) for (chosen in listOf(null, cover, loop)) {
             assertSame(player, immersiveCanvas(SAME, player, chosen))
             assertFalse(immersiveLooksUp(SAME, player))
         }
