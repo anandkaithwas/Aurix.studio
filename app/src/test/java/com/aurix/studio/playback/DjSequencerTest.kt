@@ -38,7 +38,7 @@ class DjSequencerTest {
         assertEquals(0.0, DjSequencer.tempoGap(high, high / 2)!!, 1e-9)
     }
 
-    @Test fun invalidLoudnessAndTempoCountAsUnknownEnergy()
+    @Test fun invalidLoudnessAndTempoCountAsUnknownEnergy() {
         val values = DjSequencer.energies(listOf(
             track("playing"),
             track("invalid", bpm = Double.NaN, loudness = Float.NaN),

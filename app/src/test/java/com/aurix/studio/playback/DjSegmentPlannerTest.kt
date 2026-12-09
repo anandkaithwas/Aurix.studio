@@ -77,7 +77,7 @@ class DjSegmentPlannerTest {
         assertNull(DjSegmentPlanner.aroundBestPart(-1L, tempo(), 240_000L))
     }
 
-    @Test fun bestPartExcerptRequiresMarkerAndReliableBeatGrid()
+    @Test fun bestPartExcerptRequiresMarkerAndReliableBeatGrid() {
         assertNull(DjSegmentPlanner.aroundBestPart(null, tempo(), 240_000L))
         assertNull(DjSegmentPlanner.aroundBestPart(120_000L, tempo().copy(confidence = 1.0), 240_000L))
         assertNull(DjSegmentPlanner.aroundBestPart(230_000L, tempo(), 240_000L, 105_000L))
