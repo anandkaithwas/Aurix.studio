@@ -361,7 +361,7 @@ class MixEngine(
         val saved = savedNext(item)?.fit(dur)
         val segment = outgoingDjSegment(item.mediaId)
         // 1.8.8 Automix: only with Crossfade on (it's one of its choices).
-        val moves = chosen != null && automixOn() && !(segment != null)
+        val moves = MixMoves.effectsEnabled(chosen, automixOn(), djMode(), segment != null)
         // With Auto, plans are made as early as the longest blend could need (with Automix, the earliest a move starts).
         val length = saved?.lengthMs ?: if (moves) AUTOMIX_AHEAD_MS else if (auto()) AUTO_MAX_MS else chosen ?: run { state.mark.value = null; return 1000 }
         // Counted to where the music ends, not the file: a song with a long silent tail blends that much earlier (counted
