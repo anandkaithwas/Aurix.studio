@@ -47,7 +47,7 @@ object RetiredSpotifyIntegration {
         runCatching { File(context.filesDir, "spotify_canvas.json").delete() }
 
         marker.parentFile?.mkdirs()
-        marker.createNewFile()
+        runCatching { marker.createNewFile() }
     }
 
     private fun clearSpotifyCookies() = runCatching {
