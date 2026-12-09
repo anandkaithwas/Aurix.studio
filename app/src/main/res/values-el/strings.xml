@@ -38,7 +38,7 @@
     <string name="widget_recognize_listen">Αναγνώρισε ένα τραγούδι</string>
     <string name="widget_recognize_open">Τραγούδια που αναγνωρίστηκαν</string>
     <string name="widget_recognize_play">Παίξε το τραγούδι που αναγνωρίστηκε</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">Παίζει τώρα</string>
     <string name="widget_nothing">Δεν παίζει τίποτα</string>
     <string name="widget_tap_to_play">Πάτα αναπαραγωγή για να συνεχίσεις από εκεί που σταμάτησες</string>
@@ -73,7 +73,7 @@
     <string name="paste_a_look_code">Επικόλληση κωδικού στυλ</string>
     <string name="a_code_someone_sent_you">Έναν κωδικό που σου έστειλε κάποιος</string>
     <string name="open_a_look_file">Άνοιγμα αρχείου στυλ</string>
-    <string name="a_prismlook_file_with_its_photos">Ένα αρχείο .prismlook, με τις φωτογραφίες και τη γραμματοσειρά του</string>
+    <string name="a_prismlook_file_with_its_photos">Ένα αρχείο .aurixlook, με τις φωτογραφίες και τη γραμματοσειρά του</string>
     <string name="name">Όνομα</string>
     <string name="my_look">Το στυλ μου</string>
     <string name="saved">Αποθηκεύτηκε το «%1$s»</string>
@@ -1252,8 +1252,8 @@
     <string name="dh_dm" formatted="false">%,d ώ. %d λ.</string>
     <string name="show_minutes">Εμφάνιση λεπτών</string>
     <string name="show_hours">Εμφάνιση ωρών</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">την ίδια περίοδο τον προηγούμενο μήνα</string>
     <string name="the_month_before">τον προηγούμενο μήνα</string>
     <string name="the_30_days_before">τις 30 προηγούμενες ημέρες</string>
@@ -1308,7 +1308,7 @@
     <string name="smart_shuffle_finds_played">Ανακαλύψεις της Έξυπνης τυχαίας αναπαραγωγής που έπαιξαν</string>
     <string name="songs_recognized">Τραγούδια που αναγνωρίστηκαν</string>
     <string name="release_radar_finds">Ανακαλύψεις του Release Radar</string>
-    <string name="your_year_in_prism">Η ΧΡΟΝΙΑ ΣΟΥ ΣΤΟ PRISM</string>
+    <string name="your_year_in_prism">Η ΧΡΟΝΙΑ ΣΟΥ ΣΤΟ AURIX</string>
     <string name="more_than_listening">ΚΑΤΙ ΠΑΡΑΠΑΝΩ\nΑΠΟ ΑΚΡΟΑΣΗ</string>
     <string name="more_music">ΠΕΡΙΣΣΟΤΕΡΗ ΜΟΥΣΙΚΗ</string>
     <string name="less_music">ΛΙΓΟΤΕΡΗ ΜΟΥΣΙΚΗ</string>
@@ -1437,7 +1437,7 @@
     <string name="photo_s_color">Χρώμα φωτογραφίας</string>
     <string name="artist_album_playlist_page_color_color">καλλιτέχνης άλμπουμ playlist σελίδα χρώμα φωτογραφία έμφαση εικόνα</string>
     <string name="font">Γραμματοσειρά</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">γραμματοσειρά font προσαρμοσμένη ttf otf outfit prism σύστημα καθαρή manrope γεωμετρική plus jakarta sans αέρινη urbanist στρογγυλή nunito εκδοτική serif fraunces mono geist ευανάγνωστη atkinson hyperlegible δυσλεξία opendyslexic προσβασιμότητα</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">γραμματοσειρά font προσαρμοσμένη ttf otf outfit Aurix σύστημα καθαρή manrope γεωμετρική plus jakarta sans αέρινη urbanist στρογγυλή nunito εκδοτική serif fraunces mono geist ευανάγνωστη atkinson hyperlegible δυσλεξία opendyslexic προσβασιμότητα</string>
     <string name="type">Στυλ τίτλων</string>
     <string name="classic_1_6_bold_headings_titles">κλασικό 1.6 έντονες επικεφαλίδες τίτλοι παλιά εμφάνιση</string>
     <string name="classic_type">Κλασική τυπογραφία</string>
@@ -1604,7 +1604,7 @@
     <string name="autoplay">Αυτόματη αναπαραγωγή</string>
     <string name="radio_continue_similar">ραδιόφωνο συνέχεια παρόμοια</string>
     <string name="autoplay_from">Αυτόματη αναπαραγωγή από</string>
-    <string name="radio_your_music_prism_radio_youtube">ραδιόφωνο η μουσική σου prism ραδιόφωνο youtube εκτός σύνδεσης τοπικό</string>
+    <string name="radio_your_music_prism_radio_youtube">ραδιόφωνο η μουσική σου Aurix ραδιόφωνο youtube εκτός σύνδεσης τοπικό</string>
     <string name="music_videos_audio">μουσικά βίντεο ήχος</string>
     <string name="everywhere">Παντού</string>
     <string name="songs_not_videos_music_videos_audio">τραγούδια όχι βίντεο μουσικά βίντεο ήχος</string>
@@ -1737,9 +1737,9 @@
     <string name="merge_liked_music_video_duplicate_same">συγχώνευση αγαπημένα μουσικό βίντεο διπλότυπο ίδιο τραγούδι δύο φορές</string>
     <string name="hide_the_status_bar">Απόκρυψη της γραμμής κατάστασης</string>
     <string name="status_bar_clock_notifications_full_screen">γραμμή κατάστασης ρολόι ειδοποιήσεις πλήρης οθόνη καθηλωτική</string>
-    <string name="volume_independent_app_volume_prism_s">ένταση ανεξάρτητη ένταση εφαρμογής του prism σύστημα πολυμέσα</string>
+    <string name="volume_independent_app_volume_prism_s">ένταση ανεξάρτητη ένταση εφαρμογής του Aurix σύστημα πολυμέσα</string>
     <string name="lyrics_style">Στυλ στίχων</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism κλασικό καραόκε έντονη κάρτα λάμψη γραφομηχανή ήρεμο κίνηση σάρωση γέμισμα</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix κλασικό καραόκε έντονη κάρτα λάμψη γραφομηχανή ήρεμο κίνηση σάρωση γέμισμα</string>
     <string name="lyrics_bold_thin_light_heavy_font">στίχοι έντονο λεπτό ελαφρύ βαρύ πάχος γραμματοσειράς</string>
     <string name="lyrics_gap_room_between_lines">στίχοι κενό απόσταση ανάμεσα στις γραμμές</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">στίχοι αχνό αμυδρό φωτεινότητα αδιαφάνεια ανενεργό</string>
@@ -1783,7 +1783,7 @@
     <string name="android_auto_car_buttons_shuffle_like">android auto αυτοκίνητο κουμπιά τυχαία μου αρέσει ραδιόφωνο</string>
     <string name="connections">Συνδέσεις</string>
     <string name="speakers_tvs_browser">Ηχεία, τηλεοράσεις &amp; πρόγραμμα περιήγησης</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect μετάδοση cast τηλεχειριστήριο μεταφορά handoff</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect μετάδοση cast τηλεχειριστήριο μεταφορά handoff</string>
     <string name="rich_presence_status">rich presence κατάσταση</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">lastfm last.fm scrobble scrobbling</string>
     <string name="sharing_and_links">Κοινοποίηση και σύνδεσμοι</string>
@@ -1816,7 +1816,7 @@
     <string name="content_country">Χώρα περιεχομένου</string>
     <string name="region_location_gl">περιοχή τοποθεσία χώρα gl</string>
     <string name="cast_casting_google_cast_google_tv">μετάδοση cast casting google cast google tv dlna upnp τηλεόραση tv ηχείο δέκτης avr sonos chromecast nest αναπαραγωγή σε έξοδος</string>
-    <string name="web_remote_computer_laptop_tablet_browser">τηλεχειριστήριο web υπολογιστής laptop tablet πρόγραμμα περιήγησης έλεγχος prism connect</string>
+    <string name="web_remote_computer_laptop_tablet_browser">τηλεχειριστήριο web υπολογιστής laptop tablet πρόγραμμα περιήγησης έλεγχος Aurix connect</string>
     <string name="web_remote_url_link_ip">τηλεχειριστήριο web url σύνδεσμος ip</string>
     <string name="web_remote_pair_code_browser">τηλεχειριστήριο web σύζευξη κωδικός πρόγραμμα περιήγησης</string>
     <string name="browser_pairing_code">Κωδικός σύζευξης προγράμματος περιήγησης</string>
@@ -4047,7 +4047,7 @@
     <string name="lyrics_animation_keywords">στίχοι κίνηση κινούμενοι σάρωση γέμισμα έντονα γραφομηχανή καραόκε ακίνητοι καμία</string>
     <string name="lyrics_word_by_word_keywords">συγχρονισμός γραμμής χρονισμός γραμμής καραόκε γέμισμα χρονισμός λέξεων λέξη προς λέξη</string>
     <string name="lyrics_glow_keywords">λάμψη φωτοστέφανο φως γύρω από τις λέξεις νέον</string>
-    <string name="lyrics_start_from_keywords">πρότυπο προεπιλογή σημείο εκκίνησης prism κλασικό καραόκε έντονη κάρτα λάμψη γραφομηχανή ήρεμο</string>
+    <string name="lyrics_start_from_keywords">πρότυπο προεπιλογή σημείο εκκίνησης Aurix κλασικό καραόκε έντονη κάρτα λάμψη γραφομηχανή ήρεμο</string>
     <string name="lyrics_animation">Κίνηση στίχων</string>
     <string name="lyrics_word_by_word">Στίχοι λέξη προς λέξη σε κάθε γραμμή</string>
     <string name="lyrics_on_bold_card">Στίχοι σε Έντονη κάρτα</string>
@@ -4683,7 +4683,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">Το Aurix.Studio φτιάχνει τις δικές σου γύρω από τους καλλιτέχνες που ακούς, με μερικές του YouTube Music ανάμεσά τους. Του YouTube Music είναι αυτές που στέλνει για τον λογαριασμό σου, όπως έρχονται.</string>
-    <string name="quick_picks_from_keywords">γρήγορες επιλογές πηγή youtube music δικές προτάσεις prism</string>
+    <string name="quick_picks_from_keywords">γρήγορες επιλογές πηγή youtube music δικές προτάσεις Aurix</string>
     <string name="rss_add_a_podcast">Προσθήκη podcast με RSS</string>
     <string name="rss_your_shows">Προστέθηκαν με RSS</string>
     <string name="rss_feed_address">Η διεύθυνση του feed της εκπομπής</string>
