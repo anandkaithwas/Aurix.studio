@@ -62,7 +62,7 @@ data class LookSchedule(
 )
 
 /**
- * Looks (1.7.3): the listener's own (files/looks/<id>.json, in backups), Prism's ([BuiltInLooks]), switching between
+ * Looks (1.7.3): the listener's own (files/looks/<id>.json, in backups), Aurix's ([BuiltInLooks]), switching between
  * them in one settings edit, sharing them as codes and `.aurixlook` files, the look's history for Undo, and the
  * day / night schedule. Photos and fonts a Look uses are kept in files/looks/assets by content hash.
  */
@@ -79,15 +79,15 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
 
     fun find(id: String): Look? = BuiltInLooks.of(id) ?: _mine.value.firstOrNull { it.id == id } ?: _other.value?.takeIf { it.id == id }
 
-    /** The last Look put on that's neither Prism's nor yours (from the gallery or a friend), so the page can name it. */
+    /** The last Look put on that's neither Aurix's nor yours (from the gallery or a friend), so the page can name it. */
     private val _other = MutableStateFlow<Look?>(null)
 
-    /** A Look shared into Prism (a code from a message or a QR code, or a file), shown with Apply and Save first. */
+    /** A Look shared into Aurix (a code from a message or a QR code, or a file), shown with Apply and Save first. */
     val pending = MutableStateFlow<Look?>(null)
 
     /**
      * The Look Day and night last switched to while the settings were the listener's own (kept as "Before <Look>"):
-     * Prism says so once ([LookUndoBar]'s neighbour in MainActivity), then clears it. Null when there's nothing to say.
+     * Aurix says so once ([LookUndoBar]'s neighbour in MainActivity), then clears it. Null when there's nothing to say.
      */
     val keptBySchedule = MutableStateFlow(prefs.getString(KEPT, null))
 
@@ -206,7 +206,7 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
         look
     }
 
-    /** Keeps [look] (a shared one, or a copy of Prism's own) as one of the listener's, under a new id. */
+    /** Keeps [look] (a shared one, or a copy of Aurix's own) as one of the listener's, under a new id. */
     suspend fun keep(look: Look, name: String = look.name): Look = withContext(Dispatchers.IO) {
         look.copy(id = newId(), name = name.trim().take(Look.MAX_NAME).ifBlank { look.name }, builtIn = false, note = "", created = System.currentTimeMillis())
             .also(::write)
@@ -255,7 +255,7 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
         assetDir.listFiles()?.forEach { f -> if (f.name !in used && paths.none { p -> p == f.absolutePath }) f.delete() }
     }
 
-    /** A copy of [file] kept by its content's hash (only Prism's own files); its hash, or null if it isn't there. */
+    /** A copy of [file] kept by its content's hash (only Aurix's own files); its hash, or null if it isn't there. */
     private fun keep(file: File): String? = runCatching {
         if (!file.canonicalPath.startsWith(app.filesDir.canonicalPath) || !file.isFile) return null
         val h = sha1(file.readBytes())
@@ -288,7 +288,7 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
         return v
     }
 
-    /** The settings Prism would have with [look] (for its card's preview). */
+    /** The settings Aurix would have with [look] (for its card's preview). */
     fun preview(look: Look) = settings.previewLook(resolved(look))
 
     /** What switching to [look] would change, in a line ("Changes your theme, colors and type"); null for nothing. */
@@ -311,8 +311,8 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
             val note = if (scheduled) tr(R.string.your_own_settings_from_before_day, look.name)
             else tr(R.string.your_own_settings_from_before_you, look.name)
             saveCurrent(tr(R.string.before, look.name), BEFORE_ID, note, repoint = false)
-            // GitHub #174: the schedule's turn put customizations out of sight, and it looked as if Prism had reset
-            // them. They're kept (as above); the next time Prism is open, it says so and where.
+            // GitHub #174: the schedule's turn put customizations out of sight, and it looked as if Aurix had reset
+            // them. They're kept (as above); the next time Aurix is open, it says so and where.
             if (scheduled) noteKept(look.name)
         }
         val values = resolved(look)
@@ -355,7 +355,7 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
     /** The icon style was changed in Settings (it's kept outside the settings, so Looks are told). */
     fun iconsChanged() { iconsVersion.value++ }
 
-    /** Whether the saved icon style differs from the one drawn (icons are built as Prism starts). */
+    /** Whether the saved icon style differs from the one drawn (icons are built as Aurix starts). */
     fun iconsNeedRestart(): Boolean {
         val (w, r) = IconStyle.saved(app)
         return w != IconStyle.weight || r != IconStyle.rounded || IconStyle.savedPack(app) != IconStyle.pack || IconStyle.savedLikeStar(app) != IconStyle.likeStar ||
@@ -449,7 +449,7 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
     // ---------------------------------------------------------------- Undo and history
 
     /**
-     * A change Prism is about to make itself: when the look lands exactly on [target] (within a few seconds), it reads as
+     * A change Aurix is about to make itself: when the look lands exactly on [target] (within a few seconds), it reads as
      * [label] ([silent]: not kept at all; [undo]: a step taken back). Anything else is the listener's own change, so a
      * Look picked again with nothing to change can't label the next real change as a switch.
      */
@@ -603,7 +603,7 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
         return changed
     }
 
-    /** Looks at the seasons as Prism starts, and again at each midnight (and at least hourly: the clock or zone may change). */
+    /** Looks at the seasons as Aurix starts, and again at each midnight (and at least hourly: the clock or zone may change). */
     private fun runSeasons() = scope.launch {
         while (true) {
             runCatching { endSeasons() }
@@ -617,7 +617,7 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
     /**
      * Once (1.8.7.6): the first run of 1.8.6 to 1.8.7.5 left a step in History nobody made ("Animated cover fills the
      * player → On and 4 more": exactly a new install's own defaults that are in a Look, none of them set before, not a
-     * Look's switch). It goes, and the settings get the marker that makes those defaults Prism's own Look on this phone
+     * Look's switch). It goes, and the settings get the marker that makes those defaults Aurix's own Look on this phone
      * ([SettingsRepository.repairNewInstallLook]). A missing or unreadable History is left as it is.
      */
     private fun repairFirstRun() {
