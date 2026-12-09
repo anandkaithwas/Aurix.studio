@@ -66,9 +66,9 @@ object DjSequencer {
 
     /**
      * #374: Shuffle with DJ mode on deals a new set. [window] is the stretch of the queue DJ mode orders, as it is now
-     * (null: a song it can't place yet, not scanned, or not a song: those stay after the set, in their order), following
-     * [start] (the song before it; null when unknown). Another song than the window's first leads, picked at random
-     * among the better-blending half of those that could follow [start], and the rest are the set that follows on from it
+     * (null: a song it can't place yet, not scanned, or not a song: those stay after the set), following [start]
+     * (the song before it; null when unknown). Another song than the window's first leads, picked at random among the
+     * better-blending half of those that could follow [start], and the rest are the set that follows on from it
      * ([order] with `first`). Returns the window's new order as indices into it, or null when there's no other order.
      */
     fun newSet(start: DjTrack?, window: List<DjTrack?>, flow: DjFlow, random: java.util.Random): List<Int>? {
@@ -77,7 +77,12 @@ object DjSequencer {
         val rest = window.indices.filter { window[it] == null }
         val from = start ?: DjTrack("", null, null, null, null)
         if (known.size < 2) {
-            // Nothing to order by: another song first, the rest as they were.
+            // With no analysis, shuffle freely. With one analysed track, never promote an unanalysed item ahead of it.
+            if (known.size == 1) {
+                val only = known.single()
+                if (only == 0) return null
+                return listOf(only) + window.indices.filter { it != only }
+            }
             val lead = (1 until window.size).random(kotlin.random.Random(random.nextLong()))
             return listOf(lead) + window.indices.filter { it != lead }
         }
@@ -133,7 +138,7 @@ object DjSequencer {
      * Each song's energy within the set, 0 (calmest) to 1 (most intense): its loudness and tempo, ranked among the
      * set's songs (all but the first, the one playing, which is placed among them), so it's relative to the set rather
      * than an absolute scale. Unknown counts as the middle.
-         */
+     */
     fun energies(tracks: List<DjTrack>): DoubleArray {
         val raw = tracks.map { t ->
             val loud = t.loudness?.takeIf { it.isFinite() }?.toDouble()

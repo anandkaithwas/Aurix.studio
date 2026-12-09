@@ -53,4 +53,22 @@ class DjSequencerTest {
         assertEquals(tracks.map { it.id }.toSet(), ordered.map { it.id }.toSet())
         assertFalse(ordered.any { it.id == "start" })
     }
+
+    @Test fun oneAnalysedTrackIsNeverPromotedBehindAnUnanalysedLead() {
+        val only = track("only")
+        val unknownA = null
+        val unknownB = null
+        assertNull(DjSequencer.newSet(track("start"), listOf(only, unknownA, unknownB), DjFlow.STEADY, java.util.Random(1)))
+        assertEquals(
+            listOf(2, 0, 1),
+            DjSequencer.newSet(track("start"), listOf(unknownA, unknownB, only), DjFlow.STEADY, java.util.Random(1)),
+        )
+    }
+
+    @Test fun newSetWithoutAnalysisCanStillShuffleTheWindow() {
+        val result = DjSequencer.newSet(null, listOf(null, null, null), DjFlow.STEADY, java.util.Random(4))
+        assertEquals(3, result!!.size)
+        assertEquals((0..2).toSet(), result.toSet())
+        assertTrue(result.first() != 0)
+    }
 }
