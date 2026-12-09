@@ -38,7 +38,7 @@
     <string name="widget_recognize_listen">Rozpoznat skladbu</string>
     <string name="widget_recognize_open">Rozpoznané skladby</string>
     <string name="widget_recognize_play">Přehrát rozpoznanou skladbu</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">Právě hraje</string>
     <string name="widget_nothing">Nic nehraje</string>
     <string name="widget_tap_to_play">Klepni na přehrát a pokračuj, kde jsi skončil(a)</string>
@@ -73,7 +73,7 @@
     <string name="paste_a_look_code">Vložit kód vzhledu</string>
     <string name="a_code_someone_sent_you">Kód, který ti někdo poslal</string>
     <string name="open_a_look_file">Otevřít soubor vzhledu</string>
-    <string name="a_prismlook_file_with_its_photos">Soubor .prismlook s fotkami a písmem</string>
+    <string name="a_prismlook_file_with_its_photos">Soubor .aurixlook s fotkami a písmem</string>
     <string name="name">Název</string>
     <string name="my_look">Můj vzhled</string>
     <string name="saved">Uloženo „%1$s“</string>
@@ -1252,8 +1252,8 @@
     <string name="dh_dm" formatted="false">%,d h %d min</string>
     <string name="show_minutes">Zobrazit minuty</string>
     <string name="show_hours">Zobrazit hodiny</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">stejné období minulý měsíc</string>
     <string name="the_month_before">předchozí měsíc</string>
     <string name="the_30_days_before">předchozích 30 dní</string>
@@ -1437,7 +1437,7 @@
     <string name="photo_s_color">Barva fotky</string>
     <string name="artist_album_playlist_page_color_color">interpret album playlist stránka barva fotka zvýraznění obrázek</string>
     <string name="font">Písmo</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">písmo font vlastní ttf otf outfit prism systém čisté manrope geometrické plus jakarta sans vzdušné urbanist zaoblené nunito redakční patkové serif fraunces mono geist čitelné atkinson hyperlegible dyslexie dyslektik opendyslexic přístupnost</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">písmo font vlastní ttf otf outfit Aurix systém čisté manrope geometrické plus jakarta sans vzdušné urbanist zaoblené nunito redakční patkové serif fraunces mono geist čitelné atkinson hyperlegible dyslexie dyslektik opendyslexic přístupnost</string>
     <string name="type">Styl nadpisů</string>
     <string name="classic_1_6_bold_headings_titles">klasické 1.6 tučné nadpisy názvy starý vzhled</string>
     <string name="classic_type">Klasické písmo</string>
@@ -1604,7 +1604,7 @@
     <string name="autoplay">Automatické přehrávání</string>
     <string name="radio_continue_similar">rádio pokračovat podobné</string>
     <string name="autoplay_from">Automaticky přehrávat z</string>
-    <string name="radio_your_music_prism_radio_youtube">rádio tvoje hudba prism rádio youtube offline místní</string>
+    <string name="radio_your_music_prism_radio_youtube">rádio tvoje hudba Aurix rádio youtube offline místní</string>
     <string name="music_videos_audio">hudební videa zvuk</string>
     <string name="everywhere">Všude</string>
     <string name="songs_not_videos_music_videos_audio">skladby ne videa hudební videa zvuk</string>
@@ -1739,7 +1739,7 @@
     <string name="status_bar_clock_notifications_full_screen">stavový řádek hodiny oznámení celá obrazovka pohlcující</string>
     <string name="volume_independent_app_volume_prism_s">hlasitost nezávislá hlasitost aplikace vlastní prismu systém média</string>
     <string name="lyrics_style">Styl textů</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism klasický karaoke výrazná karta záře psací stroj klidný animace přejezd vyplnění</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix klasický karaoke výrazná karta záře psací stroj klidný animace přejezd vyplnění</string>
     <string name="lyrics_bold_thin_light_heavy_font">texty tučné tenké slabé silné písmo tloušťka</string>
     <string name="lyrics_gap_room_between_lines">texty mezera místo mezi řádky</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">texty ztlumené slabé jas neprůhlednost neaktivní</string>
@@ -1783,7 +1783,7 @@
     <string name="android_auto_car_buttons_shuffle_like">android auto auto tlačítka náhodně líbí se mi rádio</string>
     <string name="connections">Připojení</string>
     <string name="speakers_tvs_browser">Reproduktory, televize a prohlížeč</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect odesílání cast dálkové ovládání předání</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect odesílání cast dálkové ovládání předání</string>
     <string name="rich_presence_status">rich presence stav</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">lastfm last.fm scrobble scrobblování</string>
     <string name="sharing_and_links">Sdílení a odkazy</string>
@@ -1816,7 +1816,7 @@
     <string name="content_country">Země obsahu</string>
     <string name="region_location_gl">oblast poloha země gl</string>
     <string name="cast_casting_google_cast_google_tv">odesílání cast google cast google tv dlna upnp tv televize reproduktor přijímač avr sonos chromecast nest přehrát na výstup</string>
-    <string name="web_remote_computer_laptop_tablet_browser">webové ovládání počítač notebook tablet prohlížeč ovládání prism connect</string>
+    <string name="web_remote_computer_laptop_tablet_browser">webové ovládání počítač notebook tablet prohlížeč ovládání Aurix connect</string>
     <string name="web_remote_url_link_ip">webové ovládání url odkaz ip adresa</string>
     <string name="web_remote_pair_code_browser">webové ovládání spárovat kód prohlížeč</string>
     <string name="browser_pairing_code">Párovací kód prohlížeče</string>
@@ -4153,7 +4153,7 @@
     <string name="lyrics_animation_keywords">texty animace pohyb pohyblivé přejíždění vyplňování ztučnění tučné psací stroj karaoke nehybné žádné</string>
     <string name="lyrics_word_by_word_keywords">synchronizované po řádcích časované po řádcích karaoke vyplňování časování slov slovo po slově</string>
     <string name="lyrics_glow_keywords">záře svatozář světlo kolem slov neon</string>
-    <string name="lyrics_start_from_keywords">šablona předvolba výchozí bod prism klasické karaoke výrazná karta záře psací stroj klid</string>
+    <string name="lyrics_start_from_keywords">šablona předvolba výchozí bod Aurix klasické karaoke výrazná karta záře psací stroj klid</string>
     <string name="lyrics_animation">Animace textů</string>
     <string name="lyrics_word_by_word">Texty slovo po slově na každém řádku</string>
     <string name="lyrics_on_bold_card">Texty na Výrazné kartě</string>
@@ -4813,7 +4813,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">Aurix.Studio sestavuje tvůj Rychlý výběr kolem interpretů, které posloucháš, a mezi ně přidává něco z nabídky YouTube Music. Ty z YouTube Music jsou takové, jaké posílá pro tvůj účet, tak jak přijdou.</string>
-    <string name="quick_picks_from_keywords">rychlý výběr zdroj youtube music vlastní doporučení prism</string>
+    <string name="quick_picks_from_keywords">rychlý výběr zdroj youtube music vlastní doporučení Aurix</string>
     <string name="rss_add_a_podcast">Přidat podcast přes RSS</string>
     <string name="rss_your_shows">Přidáno přes RSS</string>
     <string name="rss_feed_address">Adresa kanálu podcastu</string>
