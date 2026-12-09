@@ -436,7 +436,13 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // Smart Shuffle: picks go in when it's turned on, and leave when it's turned off.
         scope.launch { c.queue.smartOn.collect { on -> if (on) smartAhead() else dropSmartPicks() } }
         // DJ mode: the set is worked out when it's turned on, and again when its energy curve changes.
-        scope.launch { c.dj.on.collect { on -> if (on) djAhead() else { djJob?.cancel(); djSoon?.cancel() } } }
+        scope.launch { c.dj.on.collect { on ->
+            if (on) djAhead() else {
+                djJob?.cancel()
+                djSoon?.cancel()
+                djSegments.clear()
+            }
+        } }
         scope.launch { c.dj.rescan.drop(1).collect { if (c.dj.onNow) djAhead() } }
         scope.launch { c.dj.newSets.drop(1).collect { djNewSet() } }
         // Another network (or back online): songs that failed on the old one may play now (plan 4.4), and the one coming up
@@ -550,6 +556,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             mainFx = transitionFx,
             buildFxTail = { shift, fx -> buildTailPlayer(shift, normalizeGainDb, fx) },
             shapeOf = { id -> c.waves.shape(id) },
+            djSegment = { id -> djSegments[id] },
+            djMode = { c.dj.onNow },
         ).also { it.start() }
         if (com.aurix.studio.BuildConfig.DEBUG) PlaybackServices.mixForTest = mix
         // Prism Connect: the speaker or TV being cast to plays what this player plays, and its volume is the session's.
@@ -983,7 +991,21 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         c.streamDetails[song.id]?.let { applyStreamStats(song.id) }
         // Recently played (#296: not while history is paused).
         if (!com.aurix.studio.data.HistoryPause.paused(c.settings.current.behavior)) scope.launch(Dispatchers.IO) { c.library.recordPlayed(song) }
-        scope.launch { c.bestParts.onSongStarted(song) }
+        scope.launch {
+            c.bestParts.onSongStarted(song)
+            if (c.dj.onNow && player.currentMediaItem?.mediaId == song.id) {
+                prepareDjSegment(song)
+                val segment = djSegments[song.id]
+                // A transition plan may already have landed at this excerpt's start. Only correct a near-zero
+                // position; never override a listener's deliberate seek or rewind a song already under way.
+                if (segment != null && player.currentMediaItem?.mediaId == song.id &&
+                    player.currentPosition <= DJ_SEGMENT_LATE_SEEK_LIMIT_MS
+                ) {
+                    player.seekTo(segment.startMs)
+                    AudioDiagnostics.log("dj", "${song.id}: starting selected excerpt at ${segment.startMs} ms")
+                }
+            }
+        }
         singAhead()
         djAhead()
         smartAhead()
@@ -2027,7 +2049,12 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         if (next.startsWith(Song.LOCAL_PREFIX) || next.startsWith(Song.RSS_PREFIX)) return
         // Its "Most replayed" curve (for the best part), ready before it plays, and the one after's (a double skip).
         val coming = listOfNotNull(player.getMediaItemAt(i).toSong(), upcoming(2).getOrNull(1)?.toSong())
-        scope.launch { coming.forEach { s -> c.bestParts.prefetch(s) } }
+        scope.launch {
+            coming.forEach { s ->
+                c.bestParts.prefetch(s)
+                if (c.dj.onNow) prepareDjSegment(s)
+            }
+        }
         if (c.downloads.isDownloaded(next)) { armNextVideo(); return }
         // The song after it is resolved too (no audio fetched): skipping twice used to land on one that wasn't, which
         // took ~2 s to start. Each song is resolved once either way, only earlier.
@@ -2602,6 +2629,28 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     private var djSoon: kotlinx.coroutines.Job? = null
     /** DJ mode is moving songs itself (the timeline changes that causes aren't new songs). */
     private var djMoving = false
+    /** Cached excerpts are prepared only for the current and immediately upcoming DJ tracks. */
+    private val djSegments = java.util.concurrent.ConcurrentHashMap<String, DjSegment>()
+
+    /**
+     * Derives an excerpt from YouTube's Most Replayed curve / a synced-lyrics chorus when available. A previously
+     * measured on-device energy profile is a fallback; this never starts a full-song download or scan.
+     */
+    private suspend fun prepareDjSegment(song: Song) {
+        if (!c.dj.onNow || song.isLive || song.isEpisode || song.isLocal || song.isRss) return
+        val tempo = c.mixTempo.cached(song.id)
+        val duration = song.durationSec * 1000L
+        if (tempo == null || duration <= 0) return
+        val marker = runCatching { c.bestParts.automaticMs(song) }.getOrNull()
+        val segment = DjSegmentPlanner.aroundBestPart(marker, tempo, duration)
+            ?: DjSegmentPlanner.choose(c.waves.shape(song.id), tempo, duration)
+        if (segment != null) {
+            if (djSegments.size >= 64 && song.id !in djSegments) djSegments.clear()
+            djSegments[song.id] = segment
+        } else {
+            djSegments.remove(song.id)
+        }
+    }
 
     /**
      * DJ mode: the songs ahead get a quick scan each (key, tempo, loudness from three stretches of the song,
