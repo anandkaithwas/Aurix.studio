@@ -7,7 +7,7 @@ on:
     types: [completed]
     branches: [main]
   push:
-    branches: [aurix-rebrand-ai-dj, aurix-release-candidate]
+    branches: [aurix-rebrand-ai-dj, aurix-release-candidate, ai-dj-dedicated-entry]
     tags:
       - 'v*'
 
@@ -47,6 +47,9 @@ jobs:
           keyPassword=$KEY_PASSWORD
           EOF
           fi
+
+      - name: Run unit tests
+        run: ./gradlew :app:testDebugUnitTest --no-daemon
 
       - name: Build release APK
         run: ./gradlew :app:assembleRelease --no-daemon
