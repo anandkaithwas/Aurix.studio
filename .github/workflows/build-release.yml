@@ -3,7 +3,7 @@ name: Build & Release Aurix.Studio APK
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ["Sync Upstream (Prism -> Aurix.Studio)"]
+    workflows: ["Sync upstream source into Aurix.Studio"]
     types: [completed]
     branches: [main]
   push:
