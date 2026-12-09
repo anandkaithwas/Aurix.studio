@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">הורדות חכמות %1$s</string>
     <string name="wi_fi_only">Wi-Fi בלבד</string>
     <string name="any_network">כל רשת</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · רמקולים וטלוויזיות · Discord ו-Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · רמקולים וטלוויזיות</string>
     <string name="browser_remote_on">השלט בדפדפן מופעל</string>
     <string name="home_s_sections_and_top_library">הקטעים והראש של דף הבית, תצוגות הספרייה</string>
     <string name="your_artists_new_releases">האומנים שלך, הוצאות חדשות</string>
@@ -5302,7 +5302,7 @@
     <string name="root_accounts_sharing">חשבונות ושיתוף</string>
     <string name="root_crossfade_seconds">מעבר הדרגתי %1$d שנ׳</string>
     <string name="root_crossfade_off">מעבר הדרגתי כבוי</string>
-    <string name="root_accounts_value">Last.fm, Spotify, Discord, קישורים שאתה משתף</string>
+    <string name="root_accounts_value">Last.fmקישורים שאתה משתף</string>
     <string name="root_close_search">סגירת החיפוש</string>
     <string name="look_step_tap_to_undo">%1$s · הקשה לביטול</string>
     <string name="look_step_tap_to_go_back">%1$s · הקשה לחזרה למה שהיה לפני זה</string>
@@ -5350,7 +5350,7 @@
     <string name="tl_reset_everything">איפוס הכול</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">מראות שלמים, ביום ובלילה</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord מופעל · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · גיבוי, עדכונים</string>
     <string name="root_connect_short">השמעה ברמקולים ובטלוויזיות</string>

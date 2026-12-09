@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">スマートダウンロード %1$s</string>
     <string name="wi_fi_only">Wi-Fi のみ</string>
     <string name="any_network">すべてのネットワーク</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · スピーカーとテレビ · Discord と Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · スピーカーとテレビ</string>
     <string name="browser_remote_on">ブラウザ リモートがオン</string>
     <string name="home_s_sections_and_top_library">ホームのセクションと上部、ライブラリの表示</string>
     <string name="your_artists_new_releases">あなたのアーティスト、新作</string>
@@ -5152,7 +5152,7 @@
     <string name="root_accounts_sharing">アカウントと共有</string>
     <string name="root_crossfade_seconds">クロスフェード %1$d 秒</string>
     <string name="root_crossfade_off">クロスフェード オフ</string>
-    <string name="root_accounts_value">Last.fm、Spotify、Discord、共有するリンク</string>
+    <string name="root_accounts_value">Last.fm共有するリンク</string>
     <string name="root_close_search">検索を閉じる</string>
     <string name="look_step_tap_to_undo">%1$s · タップで元に戻す</string>
     <string name="look_step_tap_to_go_back">%1$s · タップでこの前の状態に戻る</string>
@@ -5198,7 +5198,7 @@
     <string name="tl_reset_everything">すべてリセット</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">昼も夜も、まるごとのルック</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord オン · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · バックアップ、アップデート</string>
     <string name="root_connect_short">スピーカーやテレビで再生</string>

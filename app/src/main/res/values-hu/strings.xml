@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">Okos letöltések %1$s</string>
     <string name="wi_fi_only">Csak Wi-Fi</string>
     <string name="any_network">Bármely hálózat</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · hangszórók és tévék · Discord és Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · hangszórók és tévék</string>
     <string name="browser_remote_on">Böngészős távirányító bekapcsolva</string>
     <string name="home_s_sections_and_top_library">A kezdőlap szakaszai és teteje, a Könyvtár nézetei</string>
     <string name="your_artists_new_releases">Előadóid, új megjelenések</string>
@@ -5227,7 +5227,7 @@
     <string name="root_accounts_sharing">Fiókok és megosztás</string>
     <string name="root_crossfade_seconds">Áttűnés %1$d mp</string>
     <string name="root_crossfade_off">Áttűnés ki</string>
-    <string name="root_accounts_value">Last.fm, Spotify, Discord, megosztott linkek</string>
+    <string name="root_accounts_value">Last.fmmegosztott linkek</string>
     <string name="root_close_search">Keresés bezárása</string>
     <string name="look_step_tap_to_undo">%1$s · koppints a visszavonáshoz</string>
     <string name="look_step_tap_to_go_back">%1$s · koppints, hogy visszatérj az ez előtti állapothoz</string>
@@ -5274,7 +5274,7 @@
     <string name="tl_reset_everything">Minden visszaállítása</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Teljes arculatok, éjjel-nappal</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord be · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · mentés, frissítések</string>
     <string name="root_connect_short">Lejátszás hangszórón és tévén</string>
