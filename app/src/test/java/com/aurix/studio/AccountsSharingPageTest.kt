@@ -105,11 +105,6 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         assertEquals(SettingsTags.ROW_LINK, type(openLinks))
         assertTrue(value(openLinks).isNotBlank())
 
-        // sentences that sat under the old rows.
-        for (id in listOf(
-        )) {
-            assertEquals(t(id), 0, compose.onAllNodes(hasText(t(id))).fetchSemanticsNodes().size)
-        }
     }
 
     /** The remaining stored setting on this page has its control here, and it stores it. */
@@ -131,7 +126,7 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
     }
 
     @Test fun theLinksLeadToTheirOwnScreens() {
-        val source = File("src/main/java/com/prism/music/ui/screens/settings/AccountsSharingPage.kt").readText()
+        val source = File("src/main/java/com/aurix/studio/ui/screens/settings/AccountsSharingPage.kt").readText()
         assertTrue("{ nav.go(Routes.ACCOUNT) }" in source)
         assertTrue("{ nav.go(if (s.isLoggedIn) Routes.LOGIN_ADD else Routes.LOGIN) }" in source)
         assertTrue("{ nav.go(Routes.BRING_HISTORY) }" in source)
