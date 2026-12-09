@@ -214,7 +214,7 @@ class MixMovesTest {
         assertTrue(ending.value(FxParam.MID_DB, piv) < 0f)
         assertEquals(0f, ending.value(FxParam.MID_DB, p.startMs + p.lengthMs.toDouble()), 0f)
         assertTrue(next.value(FxParam.TREBLE_DB, p.inMs.toDouble()) < 0f)
-        assertEquals(0f, next.value(FxParam.TREBLE_DB, p.nextAt(piv) + 1_000), 0.01f)
+        assertEquals(0f, next.value(FxParam.TREBLE_DB, p.nextAt((p.startMs + p.lengthMs).toDouble()) + 1), 0.01f)
         // Stronger cuts deeper.
         assertTrue(MixMoves.scripts(p, MixMoves.STRONG).first.value(FxParam.BASS_DB, piv + 300) < ending.value(FxParam.BASS_DB, piv + 300))
     }
