@@ -68,6 +68,12 @@ data class DjProgress(val looked: Int, val all: Int, val keyed: Int, val needNet
 
 /** How the Crossfade settings read while DJ mode is on. Pure, so each case is a plain unit test ([DjBlendTest]). */
 object DjBlend {
+    /** DJ mode owns its transition engine while active; ordinary playback follows the Crossfade switch. */
+    fun enabled(mixOn: Boolean, dj: Boolean): Boolean = mixOn || dj
+
+    /** DJ mode enables intelligent Automix independently of normal playback preferences. */
+    fun automixEnabled(mixOn: Boolean, automix: Boolean, dj: Boolean): Boolean = dj || (mixOn && automix)
+
     /**
      * Whether blends work out their own length ([MixEngine.autoLengthMs]): as the listener set it, and in DJ mode
      * unless they set a fixed length (#502: Crossfade on, not Automatic). With Crossfade off DJ mode blends anyway, at
