@@ -38,7 +38,7 @@
     <string name="widget_recognize_listen">Herken een nummer</string>
     <string name="widget_recognize_open">Herkende nummers</string>
     <string name="widget_recognize_play">Het herkende nummer afspelen</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">Wordt nu afgespeeld</string>
     <string name="widget_nothing">Er speelt niets</string>
     <string name="widget_tap_to_play">Tik op afspelen om verder te gaan waar je was</string>
@@ -73,7 +73,7 @@
     <string name="paste_a_look_code">Een Look-code plakken</string>
     <string name="a_code_someone_sent_you">Een code die iemand je stuurde</string>
     <string name="open_a_look_file">Een Look-bestand openen</string>
-    <string name="a_prismlook_file_with_its_photos">Een .prismlook-bestand, met de foto\'s en het lettertype</string>
+    <string name="a_prismlook_file_with_its_photos">Een .aurixlook-bestand, met de foto\'s en het lettertype</string>
     <string name="name">Naam</string>
     <string name="my_look">Mijn Look</string>
     <string name="saved">\"%1$s\" opgeslagen</string>
@@ -1252,8 +1252,8 @@
     <string name="dh_dm" formatted="false">%,du %dm</string>
     <string name="show_minutes">Minuten tonen</string>
     <string name="show_hours">Uren tonen</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">dezelfde periode vorige maand</string>
     <string name="the_month_before">de maand ervoor</string>
     <string name="the_30_days_before">de 30 dagen ervoor</string>
@@ -1308,7 +1308,7 @@
     <string name="smart_shuffle_finds_played">Vondsten van Slimme shuffle afgespeeld</string>
     <string name="songs_recognized">Nummers herkend</string>
     <string name="release_radar_finds">Vondsten van Release Radar</string>
-    <string name="your_year_in_prism">JE JAAR IN PRISM</string>
+    <string name="your_year_in_prism">JE JAAR IN AURIX</string>
     <string name="more_than_listening">MEER DAN\nLUISTEREN</string>
     <string name="more_music">MEER MUZIEK</string>
     <string name="less_music">MINDER MUZIEK</string>
@@ -1437,7 +1437,7 @@
     <string name="photo_s_color">Kleur van de foto</string>
     <string name="artist_album_playlist_page_color_color">artiest album playlist pagina kleur foto accent afbeelding</string>
     <string name="font">Lettertype</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">lettertype font eigen ttf otf outfit prism systeem strak manrope geometrisch plus jakarta sans luchtig urbanist afgerond nunito redactioneel serif fraunces mono geist leesbaar atkinson hyperlegible dyslexie dyslectisch opendyslexic toegankelijkheid</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">lettertype font eigen ttf otf outfit Aurix systeem strak manrope geometrisch plus jakarta sans luchtig urbanist afgerond nunito redactioneel serif fraunces mono geist leesbaar atkinson hyperlegible dyslexie dyslectisch opendyslexic toegankelijkheid</string>
     <string name="type">Kopstijl</string>
     <string name="classic_1_6_bold_headings_titles">klassiek 1.6 vet koppen titels oude stijl</string>
     <string name="classic_type">Klassieke letters</string>
@@ -1604,7 +1604,7 @@
     <string name="autoplay">Automatisch afspelen</string>
     <string name="radio_continue_similar">radio doorgaan vergelijkbaar autoplay</string>
     <string name="autoplay_from">Automatisch afspelen uit</string>
-    <string name="radio_your_music_prism_radio_youtube">radio jouw muziek prism radio youtube offline lokaal</string>
+    <string name="radio_your_music_prism_radio_youtube">radio jouw muziek Aurix radio youtube offline lokaal</string>
     <string name="music_videos_audio">muziekvideo\'s audio</string>
     <string name="everywhere">Overal</string>
     <string name="songs_not_videos_music_videos_audio">nummers geen video\'s muziekvideo\'s audio</string>
@@ -1737,9 +1737,9 @@
     <string name="merge_liked_music_video_duplicate_same">samenvoegen geliket muziekvideo dubbel hetzelfde nummer twee keer</string>
     <string name="hide_the_status_bar">De statusbalk verbergen</string>
     <string name="status_bar_clock_notifications_full_screen">statusbalk klok meldingen volledig scherm meeslepend</string>
-    <string name="volume_independent_app_volume_prism_s">volume onafhankelijk app volume prism eigen systeem media</string>
+    <string name="volume_independent_app_volume_prism_s">volume onafhankelijk app volume Aurix eigen systeem media</string>
     <string name="lyrics_style">Songtekststijl</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism klassiek karaoke opvallende kaart gloed typemachine kalm animatie veeg vullen</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix klassiek karaoke opvallende kaart gloed typemachine kalm animatie veeg vullen</string>
     <string name="lyrics_bold_thin_light_heavy_font">songtekst vet dun licht zwaar lettertype dikte</string>
     <string name="lyrics_gap_room_between_lines">songtekst ruimte tussen regels</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">songtekst dimmen vaag helderheid dekking inactief</string>
@@ -1783,7 +1783,7 @@
     <string name="android_auto_car_buttons_shuffle_like">android auto auto knoppen shuffle like radio</string>
     <string name="connections">Verbindingen</string>
     <string name="speakers_tvs_browser">Speakers, tv\'s &amp; browser</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect casten afstandsbediening doorgeven cast</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect casten afstandsbediening doorgeven cast</string>
     <string name="rich_presence_status">rich presence status</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">lastfm last.fm scrobble scrobbelen</string>
     <string name="sharing_and_links">Delen en links</string>
@@ -1816,7 +1816,7 @@
     <string name="content_country">Land voor content</string>
     <string name="region_location_gl">regio locatie land gl</string>
     <string name="cast_casting_google_cast_google_tv">casten cast google cast google tv dlna upnp tv televisie speaker receiver avr sonos chromecast nest afspelen op uitvoer</string>
-    <string name="web_remote_computer_laptop_tablet_browser">webbediening afstandsbediening computer laptop tablet browser bedienen prism connect</string>
+    <string name="web_remote_computer_laptop_tablet_browser">webbediening afstandsbediening computer laptop tablet browser bedienen Aurix connect</string>
     <string name="web_remote_url_link_ip">webbediening url link ip</string>
     <string name="web_remote_pair_code_browser">webbediening koppelen code browser</string>
     <string name="browser_pairing_code">Koppelcode voor browser</string>
@@ -4047,7 +4047,7 @@
     <string name="lyrics_animation_keywords">songtekst animatie beweging bewegen vegen vullen groeien vetter typemachine karaoke stil geen</string>
     <string name="lyrics_word_by_word_keywords">regel gesynchroniseerd per regel getimed karaoke vullen woordtiming</string>
     <string name="lyrics_glow_keywords">gloed halo licht rond de woorden neon</string>
-    <string name="lyrics_start_from_keywords">sjabloon voorinstelling beginpunt prism klassiek karaoke opvallende kaart gloed typemachine kalm</string>
+    <string name="lyrics_start_from_keywords">sjabloon voorinstelling beginpunt Aurix klassiek karaoke opvallende kaart gloed typemachine kalm</string>
     <string name="lyrics_animation">Animatie van de songtekst</string>
     <string name="lyrics_word_by_word">Songtekst woord voor woord op elke regel</string>
     <string name="lyrics_on_bold_card">Songtekst op Opvallende kaart</string>
@@ -4683,7 +4683,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">Aurix.Studio maakt de jouwe rond de artiesten die je afspeelt, met er tussendoor een paar van YouTube Music. Die van YouTube Music zijn de nummers die het voor je account stuurt, zoals ze binnenkomen.</string>
-    <string name="quick_picks_from_keywords">snelle keuzes bron herkomst youtube music eigen aanbevelingen prism</string>
+    <string name="quick_picks_from_keywords">snelle keuzes bron herkomst youtube music eigen aanbevelingen Aurix</string>
     <string name="rss_add_a_podcast">Podcast toevoegen via RSS</string>
     <string name="rss_your_shows">Toegevoegd via RSS</string>
     <string name="rss_feed_address">Het feedadres van de show</string>
