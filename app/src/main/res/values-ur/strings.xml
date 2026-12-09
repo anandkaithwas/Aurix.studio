@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">سمارٹ ڈاؤن لوڈز %1$s</string>
     <string name="wi_fi_only">صرف Wi-Fi</string>
     <string name="any_network">کوئی بھی نیٹ ورک</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · اسپیکرز اور TVs · Discord اور Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · اسپیکرز اور TVs</string>
     <string name="browser_remote_on">براؤزر ریموٹ آن</string>
     <string name="home_s_sections_and_top_library">ہوم کے سیکشنز اور اوپری حصہ، لائبریری کے منظر</string>
     <string name="your_artists_new_releases">آپ کے فنکار، نئی ریلیزز</string>
@@ -5227,7 +5227,7 @@
     <string name="root_accounts_sharing">اکاؤنٹس اور شیئرنگ</string>
     <string name="root_crossfade_seconds">کراس فیڈ %1$d سیکنڈ</string>
     <string name="root_crossfade_off">کراس فیڈ بند</string>
-    <string name="root_accounts_value">Last.fm، Spotify، Discord، آپ کے شیئر کیے گئے لنکس</string>
+    <string name="root_accounts_value">Last.fmآپ کے شیئر کیے گئے لنکس</string>
     <string name="root_close_search">تلاش بند کریں</string>
     <string name="look_step_tap_to_undo">%1$s · کالعدم کرنے کے لیے ٹیپ کریں</string>
     <string name="look_step_tap_to_go_back">%1$s · اس سے پہلے والی حالت پر واپس جانے کے لیے ٹیپ کریں</string>
@@ -5274,7 +5274,7 @@
     <string name="tl_reset_everything">سب کچھ ری سیٹ کریں</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">پوری لُکس، دن اور رات</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord آن · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · بیک اپ، اپ ڈیٹس</string>
     <string name="root_connect_short">اسپیکرز اور TVs پر چلائیں</string>
