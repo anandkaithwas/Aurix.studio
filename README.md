@@ -2,7 +2,7 @@
 
 <img src="docs/screenshots/icon.png" width="96" alt="Aurix app icon">
 
-# Aurix
+# Aurix.Studio
 
 **Your music, refracted.**<br>
 A free YouTube Music app for Android phones and TVs.<br>
@@ -12,11 +12,10 @@ Lyrics that light up word by word, mixes made on your phone, and no ads or track
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
-### [⬇ Download Aurix.apk](../../releases/latest/download/Aurix.apk)
+### [⬇ Download Aurix.Studio.apk](../../releases/latest/download/Aurix.Studio.apk)
 
-[What's new](../../releases/latest) · [All changes](CHANGELOG.md) · 
+[What's new](../../releases/latest) · [All changes](CHANGELOG.md)
 
-<a href="../../releases/download/v1.8.6/Aurix-1.8.6-film.mp4"><img src="docs/screenshots/canvas-loop.webp" width="720" alt="Aurix 1.8.6, Aurix Canvas: a music video's loop fills the player and the controls fade away. Click to watch the one-minute film."></a>
 
 <img src="docs/screenshots/home.jpg" width="24%" alt="Home with the Replay card, shortcuts and Made for you">
 <img src="docs/screenshots/player.jpg" width="24%" alt="Now playing, colored by the album art">
@@ -30,13 +29,13 @@ Lyrics that light up word by word, mixes made on your phone, and no ads or track
 
 ## Install
 
-1. Download **[Aurix.apk](../../releases/latest/download/Aurix.apk)** on your phone (Android 8.0 or newer).
+1. Download **[Aurix.Studio.apk](../../releases/latest/download/Aurix.Studio.apk)** on your phone (Android 8.0 or newer).
 2. Open it. Android will ask you to allow installs from your browser or file manager.
 3. That's it. You can sign in with your YouTube Music account to sync your library, or skip that.
 
 Updates: when there's a new version, tap the banner on Home. Your downloads, history and settings are kept.
 
-**On a TV** (Android TV or Google TV): type code **8986606** into the Downloader app on the TV. Or, on your phone, turn on Settings → Speakers, TVs & browser → Share Aurix with a TV, then type the address it shows into the TV.
+**On a TV** (Android TV or Google TV): type code **8986606** into the Downloader app on the TV. Or, on your phone, turn on Settings → Speakers, TVs & browser → Share Aurix.Studio with a TV, then type the address it shows into the TV.
 
 ### If Android says "App was denied access"
 
