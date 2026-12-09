@@ -38,7 +38,7 @@
     <string name="widget_recognize_listen">노래 인식하기</string>
     <string name="widget_recognize_open">인식한 노래</string>
     <string name="widget_recognize_play">인식한 노래 재생</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">지금 재생 중</string>
     <string name="widget_nothing">재생 중인 곡 없음</string>
     <string name="widget_tap_to_play">재생을 탭하면 듣던 곳부터 이어서 들을 수 있어요</string>
@@ -73,7 +73,7 @@
     <string name="paste_a_look_code">룩 코드 붙여넣기</string>
     <string name="a_code_someone_sent_you">누군가 보내 준 코드</string>
     <string name="open_a_look_file">룩 파일 열기</string>
-    <string name="a_prismlook_file_with_its_photos">사진과 글꼴이 담긴 .prismlook 파일</string>
+    <string name="a_prismlook_file_with_its_photos">사진과 글꼴이 담긴 .aurixlook 파일</string>
     <string name="name">이름</string>
     <string name="my_look">내 룩</string>
     <string name="saved">\"%1$s\" 저장됨</string>
@@ -1252,8 +1252,8 @@
     <string name="dh_dm" formatted="false">%,d시간 %d분</string>
     <string name="show_minutes">분으로 보기</string>
     <string name="show_hours">시간으로 보기</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">지난달 같은 기간</string>
     <string name="the_month_before">그 전달</string>
     <string name="the_30_days_before">그 전 30일</string>
@@ -1437,7 +1437,7 @@
     <string name="photo_s_color">사진 색상</string>
     <string name="artist_album_playlist_page_color_color">아티스트 앨범 재생목록 페이지 색상 사진 강조 그림</string>
     <string name="font">글꼴</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">서체 글꼴 폰트 사용자 지정 ttf otf outfit prism 시스템 깔끔한 manrope 기하학적 plus jakarta sans 산뜻한 urbanist 둥근 nunito 에디토리얼 세리프 fraunces 고정폭 mono geist 읽기 쉬운 atkinson hyperlegible 난독증 opendyslexic 접근성</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">서체 글꼴 폰트 사용자 지정 ttf otf outfit Aurix 시스템 깔끔한 manrope 기하학적 plus jakarta sans 산뜻한 urbanist 둥근 nunito 에디토리얼 세리프 fraunces 고정폭 mono geist 읽기 쉬운 atkinson hyperlegible 난독증 opendyslexic 접근성</string>
     <string name="type">제목 스타일</string>
     <string name="classic_1_6_bold_headings_titles">클래식 1.6 굵은 제목 예전 모양</string>
     <string name="classic_type">클래식 글자</string>
@@ -1739,7 +1739,7 @@
     <string name="status_bar_clock_notifications_full_screen">상태 표시줄 시계 알림 전체 화면 몰입</string>
     <string name="volume_independent_app_volume_prism_s">볼륨 독립 앱 볼륨 Aurix.Studio 자체 시스템 미디어</string>
     <string name="lyrics_style">가사 스타일</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism 클래식 노래방 볼드 카드 글로우 타자기 차분한 애니메이션 스윕 채우기</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix 클래식 노래방 볼드 카드 글로우 타자기 차분한 애니메이션 스윕 채우기</string>
     <string name="lyrics_bold_thin_light_heavy_font">가사 굵게 얇게 가늘게 두껍게 글꼴 굵기</string>
     <string name="lyrics_gap_room_between_lines">가사 간격 줄 사이</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">가사 흐리게 희미하게 밝기 투명도 비활성</string>
@@ -1783,7 +1783,7 @@
     <string name="android_auto_car_buttons_shuffle_like">안드로이드 오토 자동차 버튼 셔플 좋아요 라디오 android auto</string>
     <string name="connections">연결</string>
     <string name="speakers_tvs_browser">스피커, TV, 브라우저</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect 캐스트 리모컨 이어 듣기 원격</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect 캐스트 리모컨 이어 듣기 원격</string>
     <string name="rich_presence_status">활동 상태 rich presence</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">라스트fm lastfm last.fm 스크로블 scrobble</string>
     <string name="sharing_and_links">공유 및 링크</string>
@@ -1816,7 +1816,7 @@
     <string name="content_country">콘텐츠 국가</string>
     <string name="region_location_gl">지역 위치 국가 gl</string>
     <string name="cast_casting_google_cast_google_tv">캐스트 전송 google cast google tv 구글 dlna upnp tv 텔레비전 스피커 리시버 avr sonos chromecast 크롬캐스트 nest 출력에서 재생</string>
-    <string name="web_remote_computer_laptop_tablet_browser">웹 리모컨 컴퓨터 노트북 태블릿 브라우저 제어 prism connect</string>
+    <string name="web_remote_computer_laptop_tablet_browser">웹 리모컨 컴퓨터 노트북 태블릿 브라우저 제어 Aurix connect</string>
     <string name="web_remote_url_link_ip">웹 리모컨 url 링크 ip 주소</string>
     <string name="web_remote_pair_code_browser">웹 리모컨 페어링 코드 브라우저</string>
     <string name="browser_pairing_code">브라우저 페어링 코드</string>
@@ -3994,7 +3994,7 @@
     <string name="lyrics_animation_keywords">가사 애니메이션 움직임 모션 빛 채우기 굵게 타자기 노래방 카라오케 정지 없음</string>
     <string name="lyrics_word_by_word_keywords">줄 싱크 줄 단위 노래방 카라오케 채우기 단어 타이밍</string>
     <string name="lyrics_glow_keywords">글로우 빛 후광 단어 주위 네온 발광</string>
-    <string name="lyrics_start_from_keywords">템플릿 프리셋 시작 출발점 prism 클래식 노래방 볼드 카드 글로우 타자기 차분하게</string>
+    <string name="lyrics_start_from_keywords">템플릿 프리셋 시작 출발점 Aurix 클래식 노래방 볼드 카드 글로우 타자기 차분하게</string>
     <string name="lyrics_animation">가사 애니메이션</string>
     <string name="lyrics_word_by_word">모든 줄의 가사를 단어별로</string>
     <string name="lyrics_on_bold_card">볼드 카드의 가사</string>
@@ -4618,7 +4618,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">Aurix.Studio은 내가 재생한 아티스트를 중심으로 빠른 선곡을 만들고, 그 사이에 YouTube Music의 추천을 섞어요. YouTube Music 쪽은 내 계정으로 보내 주는 추천을 그대로 보여줘요.</string>
-    <string name="quick_picks_from_keywords">빠른 선곡 출처 유튜브 뮤직 youtube music 자체 추천 prism</string>
+    <string name="quick_picks_from_keywords">빠른 선곡 출처 유튜브 뮤직 youtube music 자체 추천 Aurix</string>
     <string name="rss_add_a_podcast">RSS로 팟캐스트 추가</string>
     <string name="rss_your_shows">RSS로 추가함</string>
     <string name="rss_feed_address">프로그램의 피드 주소</string>
