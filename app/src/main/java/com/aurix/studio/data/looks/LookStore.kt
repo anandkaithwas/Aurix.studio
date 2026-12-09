@@ -63,7 +63,7 @@ data class LookSchedule(
 
 /**
  * Looks (1.7.3): the listener's own (files/looks/<id>.json, in backups), Prism's ([BuiltInLooks]), switching between
- * them in one settings edit, sharing them as codes and `.prismlook` files, the look's history for Undo, and the
+ * them in one settings edit, sharing them as codes and `.aurixlook` files, the look's history for Undo, and the
  * day / night schedule. Photos and fonts a Look uses are kept in files/looks/assets by content hash.
  */
 class LookStore(private val app: Context, private val settings: SettingsRepository, private val scope: CoroutineScope) {
@@ -628,7 +628,7 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
             val firstRun = steps.filter { s -> !s.look && s.keys.toSet() == names && s.before.keys.none { it in names } }
             if (firstRun.isNotEmpty()) saveSteps(steps.filterNot { it in firstRun })
             settings.repairNewInstallLook(firstRunSeen = firstRun.isNotEmpty())
-        }.onFailure { android.util.Log.w("PrismLooks", "the first run's repair failed", it) }
+        }.onFailure { android.util.Log.w("AurixLooks", "the first run's repair failed", it) }
     }
 
     init {
@@ -663,7 +663,7 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
         const val BEFORE_ID = "my-before"
         /** Bigger files' photos and fonts aren't taken (8 MB). */
         const val MAX_FILE = 8L * 1024 * 1024
-        const val FILE_EXTENSION = "prismlook"
+        const val FILE_EXTENSION = "aurixlook"
         private const val FILE_CODE = "look.txt"
         private const val HISTORY = "history.json"
         private const val BASIS = "basis"
