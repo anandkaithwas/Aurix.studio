@@ -65,7 +65,7 @@
         android:label="${appLabel}"
         android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Prism"
+        android:theme="@style/Theme.Aurix"
         tools:targetApi="36">
 
         <!-- Profiling from adb: only the side-by-side test copy ("Aurix Dev", build.gradle.kts). -->
@@ -199,7 +199,7 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode"
             android:exported="true"
             android:launchMode="singleTask"
-            android:theme="@style/Theme.Prism">
+            android:theme="@style/Theme.Aurix">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
@@ -244,7 +244,7 @@
             android:screenOrientation="userPortrait"
             android:showWhenLocked="true"
             android:taskAffinity=""
-            android:theme="@style/Theme.Prism.LockScreen"
+            android:theme="@style/Theme.Aurix.LockScreen"
             tools:targetApi="27" />
 
         <!-- The playback service, once per app icon (Android Auto shows the media service's icon); only the one for the
@@ -426,7 +426,7 @@
             android:exported="true"
             android:excludeFromRecents="true"
             android:taskAffinity=""
-            android:theme="@style/Theme.Prism">
+            android:theme="@style/Theme.Aurix">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
         </activity>
 
