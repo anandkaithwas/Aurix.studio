@@ -90,4 +90,38 @@ object DjSegmentPlanner {
         }
         return best
     }
+    /**
+     * Builds an excerpt around a known best-part marker (YouTube's Most Replayed curve or a chorus from synced lyrics).
+     * The marker is kept inside the excerpt; its beginning is moved back to a 16-beat phrase boundary.
+     */
+    fun aroundBestPart(
+        bestPartMs: Long?,
+        tempo: Tempo?,
+        durationMs: Long,
+        lengthMs: Long = DEFAULT_LENGTH_MS,
+    ): DjSegment? {
+        if (bestPartMs == null || bestPartMs < 0 || durationMs <= 0 || tempo == null || !tempo.steady) return null
+        val beatMs = tempo.periodMs.takeIf { it.isFinite() && it > 0 } ?: return null
+        val phraseMs = (beatMs * MixMoves.PHRASE_BEATS).takeIf { it.isFinite() && it >= MIN_PHRASE_GAP_MS } ?: return null
+        val length = lengthMs.coerceIn(MIN_LENGTH_MS, MAX_LENGTH_MS).coerceAtMost(durationMs)
+        if (length < MIN_LENGTH_MS) return null
+
+        val first = tempo.firstSoundMs.coerceAtLeast(0)
+        val musicEnd = minOf(durationMs, tempo.lastSoundMs.takeIf { it > first } ?: durationMs)
+        val marker = bestPartMs.coerceIn(first, musicEnd)
+        val desired = (marker - length / 3).coerceAtLeast(first)
+        val anchor = tempo.firstBeatMs.toDouble()
+        val phraseIndex = floor((desired - anchor) / phraseMs).toLong()
+        var start = (anchor + phraseIndex * phraseMs).toLong().coerceAtLeast(first)
+        // A late marker may need the excerpt pulled back from the end, still on the same phrase grid.
+        if (start + length > musicEnd) {
+            val latest = musicEnd - length
+            val latestPhrase = floor((latest - anchor) / phraseMs).toLong()
+            start = (anchor + latestPhrase * phraseMs).toLong()
+        }
+        val end = start + length
+        if (start < first || end > musicEnd || marker !in start..end) return null
+        return DjSegment(start, end, 1.0)
+    }
+
 }
