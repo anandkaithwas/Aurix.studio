@@ -2043,7 +2043,12 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 for (id in ids) withContext(Dispatchers.IO) { c.warmUp(id, whole = true, cellular = c.settings.current.preloadCellular) }
             }
         }
-        if (next.startsWith(Song.LOCAL_PREFIX) || next.startsWith(Song.RSS_PREFIX)) return
+        if (next.startsWith(Song.LOCAL_PREFIX) || next.startsWith(Song.RSS_PREFIX)) {
+            if (c.dj.onNow) player.getMediaItemAt(i).toSong()?.let { song ->
+                scope.launch { prepareDjSegment(song) }
+            }
+            return
+        }
         // Its "Most replayed" curve (for the best part), ready before it plays, and the one after's (a double skip).
         val coming = listOfNotNull(player.getMediaItemAt(i).toSong(), upcoming(2).getOrNull(1)?.toSong())
         scope.launch {
