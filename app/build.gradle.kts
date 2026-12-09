@@ -29,15 +29,15 @@ android {
         versionCode = 71
         versionName = "1.8.9"
         vectorDrawables { useSupportLibrary = true }
-        // The name under the launcher icon; a side-by-side build (below) is called "Prism Dev" so it can't be mistaken for Prism.
+        // The name under the launcher icon; a side-by-side build (below) is called "Aurix Dev" so it can't be mistaken for Aurix.
         manifestPlaceholders["appLabel"] = "@string/app_name"
         // Only the side-by-side test copy can be profiled from adb (simpleperf / Perfetto), for chasing jank (1.7.4).
         manifestPlaceholders["profileable"] = "false"
-        // In-app tests (app/src/androidTest, 1.7.9): Prism on a fixed offline setup, YouTube and lyrics answered from
+        // In-app tests (app/src/androidTest, 1.7.9): Aurix on a fixed offline setup, YouTube and lyrics answered from
         // recordings (PrismTestRunner), each test in a fresh app with its data cleared (the orchestrator).
         testInstrumentationRunner = "com.aurix.studio.PrismTestRunner"
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
-        // Tests that need the real internet (@Live) only run when asked for. Prism TV's (@TvTest, 1.8.0) are left out by
+        // Tests that need the real internet (@Live) only run when asked for. Aurix TV's (@TvTest, 1.8.0) are left out by
         // PrismTestRunner unless a run asks for them (a second name here only works without the orchestrator).
         testInstrumentationRunnerArguments["notAnnotation"] = "com.aurix.studio.Live"
         // Optional: `lastfm.apiKey=…` in local.properties lets genre detection ask Last.fm too.
@@ -69,32 +69,32 @@ android {
             // en-XA (stretched, accented English) and ar-XB (mirrored, right to left) in the phone's language list: text
             // that gets cut off, or a layout that doesn't turn around, shows up before any translation does.
             isPseudoLocalesEnabled = true
-            // `-PsideBySide`: a debug Prism that installs next to the real one (for trying changes on your own phone), as
-            // "Prism Dev". `-PsideBySide=name` installs as com.prism.music.name instead of .dev, beside an older dev copy.
+            // `-PsideBySide`: a debug Aurix that installs next to the real one (for trying changes on your own phone), as
+            // "Aurix Dev". `-PsideBySide=name` installs as com.Aurix.music.name instead of .dev, beside an older dev copy.
             if (project.hasProperty("sideBySide")) {
                 applicationIdSuffix = "." + (project.property("sideBySide") as String).ifBlank { "dev" }
                 manifestPlaceholders["appLabel"] = (project.findProperty("sideByLabel") as String?) ?: "Aurix.Studio Dev"
             }
-            // `-PsingBench`: not debuggable, so Sing's speed test (SingSpeedTest) times Prism's own code as a release
+            // `-PsingBench`: not debuggable, so Sing's speed test (SingSpeedTest) times Aurix's own code as a release
             // runs it (a debuggable app's Kotlin ran Sing's transforms several times slower on the A16).
             if (project.hasProperty("singBench")) isDebuggable = false
         }
         release {
             // Kept unminified: NewPipeExtractor + Rhino rely on reflection.
             isMinifyEnabled = false
-            // `-Pr8` (1.7.4 trial, not for releases yet): R8 optimizes Prism's, Compose's and Kotlin's own code and keeps
+            // `-Pr8` (1.7.4 trial, not for releases yet): R8 optimizes Aurix's, Compose's and Kotlin's own code and keeps
             // every other library whole (r8-trial.pro), for measuring what it does to jank.
             if (project.hasProperty("r8")) {
                 isMinifyEnabled = true
                 proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "r8-trial.pro")
             }
             signingConfig = signingConfigs.getByName(if (useReleaseKey) "release" else "debug")
-            // `-PsideBySide` on a release build: the same "Prism Dev" test copy, but optimised like a release (debug
-            // builds run Prism's own audio code slower, which matters when chasing stutters). Always the debug key, so
-            // it can't be mistaken for (or installed over) the real Prism.
+            // `-PsideBySide` on a release build: the same "Aurix Dev" test copy, but optimised like a release (debug
+            // builds run Aurix's own audio code slower, which matters when chasing stutters). Always the debug key, so
+            // it can't be mistaken for (or installed over) the real Aurix.
             if (project.hasProperty("sideBySide")) {
                 applicationIdSuffix = "." + (project.property("sideBySide") as String).ifBlank { "dev" }
-                // `-PsideByLabel="Prism Premium"`: a second test copy that reads differently on the home screen.
+                // `-PsideByLabel="Aurix Premium"`: a second test copy that reads differently on the home screen.
                 manifestPlaceholders["appLabel"] = (project.findProperty("sideByLabel") as String?) ?: "Aurix.Studio Dev"
                 manifestPlaceholders["profileable"] = "true"
                 signingConfig = signingConfigs.getByName("debug")
@@ -113,12 +113,12 @@ android {
         buildConfig = true
     }
 
-    // Android 13+ lists Prism's languages (each values-xx folder) in the phone's own per-app language setting: since
+    // Android 13+ lists Aurix's languages (each values-xx folder) in the phone's own per-app language setting: since
     // 1.8.0 that list (xml/locales_config) comes from splitTranslations, as the build's own generator only reads src/.
     androidResources {
-        // Only Prism's own languages (1.8.0, #268): the libraries bring their few words in ~85, and every one of them
-        // costs ~19 KB of resources.arsc (which Android needs stored uncompressed) even where Prism shows English.
-        // A region is only kept when named (the libraries' own regional words for Prism's languages too).
+        // Only Aurix's own languages (1.8.0, #268): the libraries bring their few words in ~85, and every one of them
+        // costs ~19 KB of resources.arsc (which Android needs stored uncompressed) even where Aurix shows English.
+        // A region is only kept when named (the libraries' own regional words for Aurix's languages too).
         localeFilters += listOf(
             "en", "en-rGB", "en-rAU", "en-rCA", "en-rIN", "es", "es-rUS", "pt", "pt-rBR", "pt-rPT", "fr", "fr-rCA", "de",
             "it", "nl", "sv", "pl", "cs", "ro", "hu", "el", "ru", "uk", "tr", "ar", "fa", "iw", "hi", "bn", "ur", "in",
@@ -232,7 +232,7 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     // Window size and fold posture (tablets, foldables, landscape): Apache-2.0, brings androidx.window.
     implementation("androidx.compose.material3.adaptive:adaptive:1.3.0")
-    // Prism TV (1.8.0): Compose for TV's focus styling (cards that lift when focused, the side navigation), Google,
+    // Aurix TV (1.8.0): Compose for TV's focus styling (cards that lift when focused, the side navigation), Google,
     // Apache-2.0. Only the TV screens (ui/tv) use it.
     implementation("androidx.tv:tv-material:1.1.0")
 
@@ -245,7 +245,7 @@ dependencies {
     implementation("androidx.work:work-runtime-ktx:2.12.0")
     implementation("androidx.palette:palette-ktx:1.0.0")
     // Hands the APK's baseline profile (src/main/generated/baselineProfiles, written by :baselineprofile) to Android, so
-    // Prism's busiest code is compiled ahead instead of interpreted after an install or update (1.7.4). Apache-2.0.
+    // Aurix's busiest code is compiled ahead instead of interpreted after an install or update (1.7.4). Apache-2.0.
     implementation("androidx.profileinstaller:profileinstaller:1.4.1")
     baselineProfile(project(":baselineprofile"))
 
