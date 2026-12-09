@@ -38,7 +38,7 @@
     <string name="widget_recognize_listen">Känn igen en låt</string>
     <string name="widget_recognize_open">Igenkända låtar</string>
     <string name="widget_recognize_play">Spela den igenkända låten</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">Spelas nu</string>
     <string name="widget_nothing">Inget spelas</string>
     <string name="widget_tap_to_play">Tryck på spela för att fortsätta där du slutade</string>
@@ -73,7 +73,7 @@
     <string name="paste_a_look_code">Klistra in en Look-kod</string>
     <string name="a_code_someone_sent_you">En kod som någon har skickat till dig</string>
     <string name="open_a_look_file">Öppna en Look-fil</string>
-    <string name="a_prismlook_file_with_its_photos">En .prismlook-fil, med sina foton och sitt typsnitt</string>
+    <string name="a_prismlook_file_with_its_photos">En .aurixlook-fil, med sina foton och sitt typsnitt</string>
     <string name="name">Namn</string>
     <string name="my_look">Min Look</string>
     <string name="saved">Sparade \"%1$s\"</string>
@@ -1252,8 +1252,8 @@
     <string name="dh_dm" formatted="false">%,d h %d min</string>
     <string name="show_minutes">Visa minuter</string>
     <string name="show_hours">Visa timmar</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">samma tid förra månaden</string>
     <string name="the_month_before">månaden innan</string>
     <string name="the_30_days_before">de 30 dagarna innan</string>
@@ -1308,7 +1308,7 @@
     <string name="smart_shuffle_finds_played">Fynd från Smart blandning som spelats</string>
     <string name="songs_recognized">Igenkända låtar</string>
     <string name="release_radar_finds">Fynd från Release Radar</string>
-    <string name="your_year_in_prism">DITT ÅR I PRISM</string>
+    <string name="your_year_in_prism">DITT ÅR I AURIX</string>
     <string name="more_than_listening">MER ÄN\nLYSSNANDE</string>
     <string name="more_music">MER MUSIK</string>
     <string name="less_music">MINDRE MUSIK</string>
@@ -1437,7 +1437,7 @@
     <string name="photo_s_color">Fotots färg</string>
     <string name="artist_album_playlist_page_color_color">artist album spellista sida färg foto accent bild</string>
     <string name="font">Typsnitt</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">typsnitt font anpassad ttf otf outfit prism system ren manrope geometrisk plus jakarta sans luftig urbanist rundad nunito redaktionell serif fraunces mono geist läsbar atkinson hyperlegible dyslexi dyslektisk opendyslexic tillgänglighet</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">typsnitt font anpassad ttf otf outfit Aurix system ren manrope geometrisk plus jakarta sans luftig urbanist rundad nunito redaktionell serif fraunces mono geist läsbar atkinson hyperlegible dyslexi dyslektisk opendyslexic tillgänglighet</string>
     <string name="type">Rubrikstil</string>
     <string name="classic_1_6_bold_headings_titles">klassisk 1.6 fet rubriker titlar gammalt utseende</string>
     <string name="classic_type">Klassisk typografi</string>
@@ -1604,7 +1604,7 @@
     <string name="autoplay">Autouppspelning</string>
     <string name="radio_continue_similar">radio fortsätt liknande</string>
     <string name="autoplay_from">Autouppspelning från</string>
-    <string name="radio_your_music_prism_radio_youtube">radio din musik prism radio youtube offline lokal</string>
+    <string name="radio_your_music_prism_radio_youtube">radio din musik Aurix radio youtube offline lokal</string>
     <string name="music_videos_audio">musikvideor ljud</string>
     <string name="everywhere">Överallt</string>
     <string name="songs_not_videos_music_videos_audio">låtar inte videor musikvideor ljud</string>
@@ -1739,7 +1739,7 @@
     <string name="status_bar_clock_notifications_full_screen">statusfält klocka aviseringar helskärm uppslukande</string>
     <string name="volume_independent_app_volume_prism_s">volym oberoende appvolym prisms egen system media</string>
     <string name="lyrics_style">Stil för låttexter</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism klassisk karaoke fet kort glöd skrivmaskin lugn animation svep fyllning</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix klassisk karaoke fet kort glöd skrivmaskin lugn animation svep fyllning</string>
     <string name="lyrics_bold_thin_light_heavy_font">låttext fet tunn lätt kraftig typsnitt vikt</string>
     <string name="lyrics_gap_room_between_lines">låttext mellanrum utrymme mellan rader</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">låttext nedtonad svag ljusstyrka opacitet inaktiv</string>
@@ -1783,7 +1783,7 @@
     <string name="android_auto_car_buttons_shuffle_like">android auto bil knappar blanda gilla radio</string>
     <string name="connections">Anslutningar</string>
     <string name="speakers_tvs_browser">Högtalare, tv-apparater &amp; webbläsare</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect casta fjärrkontroll överlämning cast</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect casta fjärrkontroll överlämning cast</string>
     <string name="rich_presence_status">rich presence status</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">lastfm last.fm scrobbla scrobbling</string>
     <string name="sharing_and_links">Delning och länkar</string>
@@ -1816,7 +1816,7 @@
     <string name="content_country">Innehållsland</string>
     <string name="region_location_gl">region plats land gl</string>
     <string name="cast_casting_google_cast_google_tv">casta castning google cast google tv dlna upnp tv högtalare mottagare förstärkare sonos chromecast nest spela på utgång</string>
-    <string name="web_remote_computer_laptop_tablet_browser">webbfjärrkontroll dator laptop surfplatta webbläsare styr prism connect</string>
+    <string name="web_remote_computer_laptop_tablet_browser">webbfjärrkontroll dator laptop surfplatta webbläsare styr Aurix connect</string>
     <string name="web_remote_url_link_ip">webbfjärrkontroll url länk ip</string>
     <string name="web_remote_pair_code_browser">webbfjärrkontroll parkoppla kod webbläsare</string>
     <string name="browser_pairing_code">Parkopplingskod för webbläsare</string>
@@ -4047,7 +4047,7 @@
     <string name="lyrics_animation_keywords">låttext animation rörelse svep fyllning fyll växa fetare skrivmaskin karaoke stilla ingen</string>
     <string name="lyrics_word_by_word_keywords">radsynkad radtajmad karaoke fyllning ordtajming</string>
     <string name="lyrics_glow_keywords">glöd halo ljus runt orden neon</string>
-    <string name="lyrics_start_from_keywords">mall förinställning startpunkt prism klassisk karaoke fet kort glöd skrivmaskin lugn</string>
+    <string name="lyrics_start_from_keywords">mall förinställning startpunkt Aurix klassisk karaoke fet kort glöd skrivmaskin lugn</string>
     <string name="lyrics_animation">Låttextanimation</string>
     <string name="lyrics_word_by_word">Låttext ord för ord på varje rad</string>
     <string name="lyrics_on_bold_card">Låttext på Fet kort</string>
@@ -4683,7 +4683,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">Aurix.Studio gör dina kring de artister du spelar, med några från YouTube Music emellan. YouTube Musics är de som det skickar till ditt konto, som de kommer.</string>
-    <string name="quick_picks_from_keywords">snabbval källa ursprung youtube music egna rekommendationer prism</string>
+    <string name="quick_picks_from_keywords">snabbval källa ursprung youtube music egna rekommendationer Aurix</string>
     <string name="rss_add_a_podcast">Lägg till podd via RSS</string>
     <string name="rss_your_shows">Tillagda via RSS</string>
     <string name="rss_feed_address">Programmets flödesadress</string>
