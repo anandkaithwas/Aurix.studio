@@ -894,6 +894,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
 
     /** Id of the song being swapped in place (song ↔ video, audio ↔ live): the same listen goes on. */
     private var swappingInPlace: String? = null
+    /** Previous timeline item, used to leave listener-authored playlist transitions untouched in DJ mode. */
+    private var previousTransitionSongId: String? = null
 
     /** Replaces the item at [idx] with another form of the same song, without counting a new play. */
     private fun swapInPlace(idx: Int, item: MediaItem) {
@@ -902,6 +904,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     }
 
     override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+        val fromId = previousTransitionSongId
+        previousTransitionSongId = mediaItem?.mediaId
         // Song ↔ video and the like swap the item but it's still the same listen: the play time
         // keeps adding up, and nothing that starts a new song (history, lyrics, prefetch) runs again.
         if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_PLAYLIST_CHANGED && mediaItem != null &&
@@ -998,13 +1002,13 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         scope.launch {
             if (c.dj.onNow) {
                 prepareDjSegment(song)
-                startDjSegmentIfFresh(song)
+                startDjSegmentIfFresh(song, fromId)
             }
             c.bestParts.onSongStarted(song)
             if (c.dj.onNow) {
                 // onSongStarted may have fetched a new Most Replayed curve; refresh the cached excerpt too.
                 prepareDjSegment(song)
-                startDjSegmentIfFresh(song)
+                startDjSegmentIfFresh(song, fromId)
             }
         }
         singAhead()
@@ -2639,7 +2643,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     private val djSegments = java.util.concurrent.ConcurrentHashMap<String, DjSegment>()
 
     /** Apply a prepared excerpt only at the very beginning; never override a real seek or a song already heard. */
-    private fun startDjSegmentIfFresh(song: Song) {
+    private fun startDjSegmentIfFresh(song: Song, fromId: String?) {
+        val playlistId = c.queue.source.value.takeIf { it.kind == QueueKind.PLAYLIST }?.originId
+        if (playlistId != null && fromId != null && c.transitions.cached(playlistId, fromId, song.id) != null) return
         val segment = djSegments[song.id] ?: return
         if (player.currentMediaItem?.mediaId != song.id) return
         val position = player.currentPosition
