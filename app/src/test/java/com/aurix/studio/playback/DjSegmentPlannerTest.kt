@@ -19,7 +19,7 @@ class DjSegmentPlannerTest {
         val values = FloatArray(240) { 0.15f }
         // Two high-energy blocks; the later block is intentionally stronger.
         for (i in 64 until 160) values[i] = 0.65f
-        for (i in 160 until 230) values[i] = 0.95f
+        for (i in 160 until values.size) values[i] = 0.95f
 
         val result = DjSegmentPlanner.choose(shape(values), tempo(), 240_000L)
         assertNotNull(result)
