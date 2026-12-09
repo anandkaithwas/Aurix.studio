@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">스마트 다운로드 %1$s</string>
     <string name="wi_fi_only">Wi-Fi만</string>
     <string name="any_network">모든 네트워크</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · 스피커 및 TV · Discord 및 Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · 스피커 및 TV</string>
     <string name="browser_remote_on">브라우저 리모컨 사용 중</string>
     <string name="home_s_sections_and_top_library">홈의 섹션과 상단, 보관함 보기</string>
     <string name="your_artists_new_releases">내 아티스트, 새 음악</string>
@@ -5152,7 +5152,7 @@
     <string name="root_accounts_sharing">계정 및 공유</string>
     <string name="root_crossfade_seconds">크로스페이드 %1$d초</string>
     <string name="root_crossfade_off">크로스페이드 사용 안 함</string>
-    <string name="root_accounts_value">Last.fm, Spotify, Discord, 공유하는 링크</string>
+    <string name="root_accounts_value">Last.fm공유하는 링크</string>
     <string name="root_close_search">검색 닫기</string>
     <string name="look_step_tap_to_undo">%1$s · 탭해서 실행 취소</string>
     <string name="look_step_tap_to_go_back">%1$s · 탭해서 이 단계 이전으로 돌아가기</string>
@@ -5198,7 +5198,7 @@
     <string name="tl_reset_everything">모두 초기화</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">낮과 밤을 위한 전체 룩</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord 켜짐 · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · 백업, 업데이트</string>
     <string name="root_connect_short">스피커와 TV에서 재생</string>

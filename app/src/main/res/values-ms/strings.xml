@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">Muat Turun Pintar %1$s</string>
     <string name="wi_fi_only">Wi-Fi sahaja</string>
     <string name="any_network">Mana-mana rangkaian</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · pembesar suara &amp; TV · Discord &amp; Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · pembesar suara &amp; TV</string>
     <string name="browser_remote_on">Kawalan pelayar dihidupkan</string>
     <string name="home_s_sections_and_top_library">Bahagian dan atas Laman Utama, paparan Pustaka</string>
     <string name="your_artists_new_releases">Artis anda, keluaran baharu</string>
@@ -5152,7 +5152,7 @@
     <string name="root_accounts_sharing">Akaun &amp; perkongsian</string>
     <string name="root_crossfade_seconds">Pudar silang %1$d s</string>
     <string name="root_crossfade_off">Pudar silang mati</string>
-    <string name="root_accounts_value">Last.fm, Spotify, Discord, pautan yang anda kongsi</string>
+    <string name="root_accounts_value">Last.fmpautan yang anda kongsi</string>
     <string name="root_close_search">Tutup carian</string>
     <string name="look_step_tap_to_undo">%1$s · ketik untuk buat asal</string>
     <string name="look_step_tap_to_go_back">%1$s · ketik untuk kembali ke sebelum ini</string>
@@ -5198,7 +5198,7 @@
     <string name="tl_reset_everything">Tetapkan semula semuanya</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Gaya penuh, siang dan malam</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord hidup · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · sandaran, kemas kini</string>
     <string name="root_connect_short">Main pada pembesar suara dan TV</string>

@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">Slimme downloads %1$s</string>
     <string name="wi_fi_only">Alleen wifi</string>
     <string name="any_network">Elk netwerk</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · speakers &amp; tv\'s · Discord &amp; Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · speakers &amp; tv\'s</string>
     <string name="browser_remote_on">Browserbediening aan</string>
     <string name="home_s_sections_and_top_library">Secties en bovenkant van Home, weergaven van Bibliotheek</string>
     <string name="your_artists_new_releases">Je artiesten, nieuwe releases</string>
@@ -5227,7 +5227,7 @@
     <string name="root_accounts_sharing">Accounts &amp; delen</string>
     <string name="root_crossfade_seconds">Crossfade %1$d s</string>
     <string name="root_crossfade_off">Crossfade uit</string>
-    <string name="root_accounts_value">Last.fm, Spotify, Discord, links die je deelt</string>
+    <string name="root_accounts_value">Last.fmlinks die je deelt</string>
     <string name="root_close_search">Zoeken sluiten</string>
     <string name="look_step_tap_to_undo">%1$s · tik om ongedaan te maken</string>
     <string name="look_step_tap_to_go_back">%1$s · tik om terug te gaan naar vóór deze stap</string>
@@ -5274,7 +5274,7 @@
     <string name="tl_reset_everything">Alles herstellen</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Hele looks, dag en nacht</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord aan · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · back-up, updates</string>
     <string name="root_connect_short">Afspelen op speakers en tv\'s</string>
