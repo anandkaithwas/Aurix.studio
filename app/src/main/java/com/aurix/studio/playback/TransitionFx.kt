@@ -20,6 +20,10 @@ enum class FxParam(val neutral: Float, val logScale: Boolean) {
     LOW_PASS_HZ(22_000f, true),
     /** The bass's level (dB; a low shelf at [TransitionFx.BASS_SHELF_HZ]): 0 as it is, -30 all but gone. */
     BASS_DB(0f, false),
+    /** A gentle vocal-presence dip (dB) around 1.2 kHz. */
+    MID_DB(0f, false),
+    /** A high-shelf trim/restore (dB) around 6.5 kHz. */
+    TREBLE_DB(0f, false),
     /** The sound itself, before the echo is added (0 … 1). */
     DRY(1f, false),
     /** How much of the sound goes into the echo (0 … 1). */
@@ -101,10 +105,13 @@ class TransitionFx(private val shiftMs: () -> Long = { 0L }) : BaseAudioProcesso
     private var fadeLength = 1
 
     // Filter state per channel: high-pass ×2, low-pass ×2, bass shelf (z1, z2 each).
-    private var z = Array(2) { DoubleArray(10) }
+    private var z = Array(2) { DoubleArray(14) }
     private var hp: Biquad? = null; private var lp: Biquad? = null; private var shelf: Biquad? = null
+    private var mid: Biquad? = null; private var treble: Biquad? = null
     private var hpHz = Float.NaN; private var lpHz = Float.NaN; private var bassDb = Float.NaN
+    private var midDb = Float.NaN; private var trebleDb = Float.NaN
     private var hpOn = false; private var lpOn = false; private var shelfOn = false
+    private var midOn = false; private var trebleOn = false
     private var delay = Array(2) { FloatArray(0) }
     private var delayAt = 0
     private var delayFrames = 0
@@ -196,8 +203,9 @@ class TransitionFx(private val shiftMs: () -> Long = { 0L }) : BaseAudioProcesso
         delayAt = 0; echoLevel = 0f
         dry = 1f; send = 0f; feedback = 0f
         hpHz = Float.NaN; lpHz = Float.NaN; bassDb = Float.NaN
-        hpOn = false; lpOn = false; shelfOn = false
-        hp = null; lp = null; shelf = null
+        midDb = Float.NaN; trebleDb = Float.NaN
+        hpOn = false; lpOn = false; shelfOn = false; midOn = false; trebleOn = false
+        hp = null; lp = null; shelf = null; mid = null; treble = null
     }
 
     private fun stop() {
@@ -239,6 +247,8 @@ class TransitionFx(private val shiftMs: () -> Long = { 0L }) : BaseAudioProcesso
                 if (hpOn) { y = stage(hp!!, y, st, 0); y = stage(hp!!, y, st, 2) }
                 if (lpOn) { y = stage(lp!!, y, st, 4); y = stage(lp!!, y, st, 6) }
                 if (shelfOn) y = stage(shelf!!, y, st, 8)
+                if (midOn) y = stage(mid!!, y, st, 10)
+                if (trebleOn) y = stage(treble!!, y, st, 12)
                 var v = y * dry
                 if (delayFrames > 0) {
                     val line = delay[ch]
@@ -303,6 +313,18 @@ class TransitionFx(private val shiftMs: () -> Long = { 0L }) : BaseAudioProcesso
                 shelfOn = shelf != null
             }
         }
+        val m = s.value(FxParam.MID_DB, ms)
+        if (m != midDb) {
+            midDb = m
+            mid = Biquad.of(EqFilter(EqFilter.Type.PEAK, MID_EQ_HZ, m.toDouble(), MID_EQ_Q), rate)
+            midOn = mid != null && m != FxParam.MID_DB.neutral
+        }
+        val t = s.value(FxParam.TREBLE_DB, ms)
+        if (t != trebleDb) {
+            trebleDb = t
+            treble = Biquad.of(EqFilter(EqFilter.Type.HIGH_SHELF, TREBLE_SHELF_HZ, t.toDouble(), Q), rate)
+            trebleOn = treble != null && t != FxParam.TREBLE_DB.neutral
+        }
     }
 
     override fun onFlush(streamMetadata: AudioProcessor.StreamMetadata) {
@@ -350,6 +372,9 @@ class TransitionFx(private val shiftMs: () -> Long = { 0L }) : BaseAudioProcesso
     companion object {
         /** The bass cut's shelf. */
         const val BASS_SHELF_HZ = 150.0
+        const val MID_EQ_HZ = 1_200.0
+        const val MID_EQ_Q = 0.8
+        const val TREBLE_SHELF_HZ = 6_500.0
         /** Back to the dry sound over this long, so nothing clicks. */
         const val FADE_MS = 10
         /** The longest echo (a beat at 30 BPM). */
