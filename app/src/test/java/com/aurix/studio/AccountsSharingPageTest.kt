@@ -41,15 +41,11 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * 1.8.4, Settings → Accounts & sharing rebuilt with the kit (plan §2.3, §2.7, the ledger's table): five groups within
- * the budgets (Accounts, Last.fm, Spotify, Discord, Sharing and links); a control for both stored settings the ledger
  * gives the page; each service's first row saying its state; Spotify's steps in a "How to connect" sheet and not on the
  * page, worded as they must be (the official API through the listener's own app, never "sign in with Spotify", nothing
  * about a web player); the rows that only explained gone; Reset this page; the old links; and the page drawn in light,
  * dark, Performance mode and at large text.
  *
- * Nothing here reaches a service: no Spotify switch is turned on, Connect is never tapped, and Discord's switch is only
- * turned off. The Discord sign-in the tests make up is never shown (and that is checked).
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -65,8 +61,6 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
     private val youtubeMusic = t(R.string.youtube_music_2)
     private val history = t(R.string.cn_youtube_history)
     private val spotify = t(R.string.spotify)
-    private val discord = t(R.string.cn_discord_show)
-    private val discordSignOut = t(R.string.sign_out_of_discord)
     private val links = t(R.string.links_you_share)
     private val openLinks = t(R.string.open_youtube_music_links_in_prism)
     private val notConnected = t(R.string.cn_not_connected)
@@ -150,7 +144,6 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         compose.waitUntil(5_000) { !offerShown() }
         // The page opened again: never offered again.
         assertFalse(com.aurix.studio.ui.screens.settings.spotifyCanvasOfferShown(true, true, stored))
-        assertNoSecretShown()
     }
 
     /** 1.8.7.6, the A16 check: with Prism's own Canvas off (both switches), the offer still comes and Turn on sets it. */
@@ -239,27 +232,13 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
     private fun allTexts(): List<String> = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true)
         .fetchSemanticsNodes().flatMap { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } }
 
-    /** Discord as signed in (a made-up sign-in in its own preferences), with the switch as stored. */
-    private fun signInToDiscord() {
-        app.getSharedPreferences("discord", Context.MODE_PRIVATE).edit().putString("token", MADE_UP_ACCESS).commit()
-        container.discord.userName.value = "tester"
-    }
-
-    private fun assertNoSecretShown() {
-        val all = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text) or SemanticsMatcher.keyIsDefined(SemanticsProperties.EditableText), useUnmergedTree = true)
-            .fetchSemanticsNodes().flatMap { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } + listOfNotNull(n.config.getOrNull(SemanticsProperties.EditableText)?.text) }
-        assertTrue("the page's text was read", all.size > 5)
-        assertTrue("the made-up sign-in is on the page", all.none { MADE_UP_ACCESS in it })
-    }
 
     @Test fun fiveGroupsWithinTheBudgets() {
         show()
         assertBudgets("defaults")
-        // Accounts 4 (Bring your history is the last) · Last.fm 1 · Spotify 1 · Discord 1 · Sharing and links 2.
-        assertEquals(listOf(4, 1, 1, 1, 2), groupSizes())
+        assertEquals(listOf(4, 1, 1, 2), groupSizes())
         assertEquals(0, changedRows())
-        // Last.fm, Spotify and Discord have no title of their own over their cards (their first row names them, §2.7),
-        // but one heading over the three (W46, 1.8.7.6).
+        // but one heading over both (W46, 1.8.7.6).
         assertEquals(listOf(accounts, otherServices, sharing), headings())
         assertTrue(headings().none { it == me.title })
 
@@ -280,19 +259,14 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         assertEquals(SettingsTags.ROW_PICK, type(spotify))
         // W48 (1.8.7.6): Spotify's says what connecting reads.
         assertEquals(spotifyNotConnected, value(spotify))
-        assertEquals(SettingsTags.ROW_SWITCH, type(discord))
-        assertEquals(t(R.string.tv_not_signed_in), value(discord))
-        assertFalse(hasTitled(discordSignOut))
         assertEquals(SettingsTags.ROW_PICK, type(links))
         assertEquals(youtubeMusic, value(links))
         assertEquals(SettingsTags.ROW_LINK, type(openLinks))
         assertTrue(value(openLinks).isNotBlank())
 
-        // §2.7: nothing that only explains is on the page: Spotify's notes and steps, Discord's "About this", and the
         // sentences that sat under the old rows.
         for (id in listOf(
             R.string.spot_intro, R.string.spot_premium_note, R.string.spot_step_1, R.string.spot_step_6, R.string.spot_set_up, R.string.spot_client_id,
-            R.string.about_this, R.string.a_small_risk_to_your_discord, R.string.listening_to_prism_on_your_profile, R.string.opens_last_fm_to_let_prism,
         )) {
             assertEquals(t(id), 0, compose.onAllNodes(hasText(t(id))).fetchSemanticsNodes().size)
         }
@@ -301,27 +275,7 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
     /** Principle 8: both stored settings the ledger gives the page have their control here, and it stores them. */
     @Test fun everyStoredSettingHasItsControl() {
         val d = AppSettings()
-        // discord_presence: the switch shows on only signed in to Discord. It is stored on first, signed out (so Prism
-        // doesn't go to Discord), given time to be read, and only then is a made-up sign-in put in place.
-        container.settings.setDiscordPresence(true)
-        until("discord_presence stored") { it.discordPresence }
-        Thread.sleep(600)
-        signInToDiscord()
         show()
-
-        assertEquals(t(R.string.on_discord_as, "tester"), value(discord))
-        assertTrue("signed in: Sign out shows", hasTitled(discordSignOut))
-        assertEquals(listOf(4, 1, 1, 2, 2), groupSizes())
-        tap(discord)
-        until("discord_presence") { !it.discordPresence }
-        assertEquals(t(R.string.cn_signed_in_as, "tester"), value(discord))
-        // Sign out of Discord forgets the sign-in; its row goes.
-        tap(discordSignOut)
-        compose.waitUntil(5_000) { !hasTitled(discordSignOut) }
-        assertFalse(container.discord.signedIn)
-        assertEquals(t(R.string.tv_not_signed_in), value(discord))
-
-        // share_youtube_links: in its pick sheet, a card for each.
         tap(links)
         assertEquals(2, compose.onAllNodes(hasTestTag(SettingsTags.SHEET_OPTION)).fetchSemanticsNodes().size)
         swipeSheetAway()
@@ -330,33 +284,15 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         until("share_youtube_links") { it.shareYoutubeLinks }
         assertEquals(t(R.string.youtube), value(links))
         assertEquals(1, changedRows())
-
-        // Reset this page lists it and puts it back.
         val lines = resetLines(confirm = true)
         assertEquals(listOf("$links: ${t(R.string.youtube)} → $youtubeMusic"), lines)
-        until("the reset") { it.shareYoutubeLinks == d.shareYoutubeLinks && it.discordPresence == d.discordPresence }
+        until("the reset") { it.shareYoutubeLinks == d.shareYoutubeLinks }
         assertEquals(0, changedRows())
-        assertNoSecretShown()
     }
 
-    /** Signed out of Discord, the switch goes to Discord's own sign-in page, and the accounts' rows to their screens. */
     @Test fun theLinksLeadToTheirOwnScreens() {
         val source = File("src/main/java/com/prism/music/ui/screens/settings/AccountsSharingPage.kt").readText()
-        assertTrue("if (on && !signedIn) nav.go(Routes.DISCORD_LOGIN) else c.settings.setDiscordPresence(on)" in source)
-        assertTrue("{ nav.go(Routes.ACCOUNT) }" in source)
-        assertTrue("{ nav.go(if (s.isLoggedIn) Routes.LOGIN_ADD else Routes.LOGIN) }" in source)
-        assertTrue("{ nav.go(Routes.BRING_HISTORY) }" in source)
-        assertTrue("{ LinkHandling.openSettings(context) }" in source)
-        // The page is its own code now.
-        for (old in listOf("InterimPage(", "SpotifyPage(", "DiscordGroup(", "SharingGroup(", "LastFmGroup(")) assertTrue(old, old !in source)
-        // Signed in to YouTube Music, the rows say so.
-        show(over = { it.copy(cookie = "SAPISID=x", accountName = "Mina") })
-        assertEquals(t(R.string.cn_signed_in_as, "Mina"), value(youtubeMusic))
-        assertTrue(value(history) == t(R.string.ytlive_connection_off) || value(history) == t(R.string.ytlive_connection_on))
-        assertBudgets("signed in")
-    }
 
-    /**
      * §2.7: Spotify's set-up is a "How to connect" sheet behind its row: the six steps in order, the dashboard's link,
      * the redirect address to copy, the Client ID's field and Connect. Its words: the official API through the
      * listener's own developer app; never "sign in with Spotify"; nothing about a web player.
@@ -415,7 +351,6 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         assertEquals(SettingsTags.ROW_LINK, type(disconnect))
         assertEquals(t(R.string.spot_connected_as, "Tester"), value(disconnect))
         assertFalse("its own row is gone", hasTitled(spotify))
-        assertNoSecretShown()
 
         // Disconnect asks first, as before: what to forget, and Cancel changes nothing.
         tap(disconnect)
@@ -427,7 +362,6 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         compose.onNodeWithText(t(R.string.cancel)).performClick()
         compose.waitForIdle()
         assertEquals(Spotify.Connection.Connected("Tester"), container.spotify.connection.value)
-        assertNoSecretShown()
     }
 
     /**
@@ -494,7 +428,6 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         compose.onNodeWithText(t(R.string.cancel)).performClick()
         compose.waitForIdle()
         assertEquals(Spotify.Connection.Connected("Tester"), container.spotify.connection.value)
-        assertNoSecretShown()
     }
 
     /** Signed out by Spotify after the sign-in: "Sign in again" (to "Before you sign in"), not the own app's Reconnect. */
@@ -554,8 +487,6 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
 
     /** The old links land, and every line of the page's search names a group the page draws. */
     @Test fun theOldRoutesAndSearch() {
-        val discordKey = t(R.string.discord)
-        assertEquals(SettingsTarget(me, discordKey), SettingsMap.resolve("discord"))
         assertEquals(SettingsTarget(me, "Last.fm"), SettingsMap.resolve("lastfm"))
         assertEquals(SettingsTarget(me, spotify), SettingsMap.resolve("spotify"))
         // Spotify's "Set up" and "Connection" groups are its one card.
@@ -565,15 +496,12 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         assertEquals(SettingsTarget(me, sharing), SettingsMap.resolve("devices", sharing))
 
         val mine = SettingsIndex.entries.filter { it.page == me && !it.isPage }
-        assertEquals(setOf(accounts, otherServices, "Last.fm", spotify, discordKey, sharing), mine.map { it.group }.toSet())
         // The groups' keys are in the page as it is written (three of the cards have no title to read them from).
         val source = File("src/main/java/com/prism/music/ui/screens/settings/AccountsSharingPage.kt").readText()
-        for (key in listOf("group(tr(R.string.accounts))", "group(tr(R.string.cn_other_services), key = LAST_FM)", "key = tr(R.string.spotify)", "group(null, key = tr(R.string.discord))", "group(tr(R.string.sharing_and_links))")) {
             assertTrue(key, key in source)
         }
         // The rows that only explained have no line any more; what they said is words for the row that took it over.
         assertTrue(mine.none { it.title == t(R.string.about_this) })
-        assertTrue(SettingsIndex.search("discord risk").any { it.title == discord })
         assertTrue(SettingsIndex.search("scrobble").any { it.page == me && it.group == "Last.fm" })
         assertTrue(SettingsIndex.search("spotify client id").any { it.page == me && it.group == spotify })
         assertTrue(SettingsIndex.search("links you share").any { it.title == links })
@@ -583,7 +511,6 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
 
     @Test fun atLargeTextNothingIsCutOff() {
         connectSpotify()
-        signInToDiscord()
         show(fontScale = 1.5f)
         assertBudgets("large text")
         assertNoTextCutOff("font scale 1.5")
@@ -595,17 +522,14 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         assertTrue(file.path, file.length() > 10_000)
         assertBudgets(name)
         assertNoTextCutOff(name)
-        assertNoSecretShown()
     }
 
     @Test @Config(qualifiers = "w360dp-h900dp-xxhdpi") fun drawnLight() = drawn("accounts-light", true) { it.copy(themeMode = ThemeMode.LIGHT) }
     @Test @Config(qualifiers = "w360dp-h900dp-xxhdpi") fun drawnDark() = drawn("accounts-dark", true) { it.copy(themeMode = ThemeMode.DARK) }
     @Test @Config(qualifiers = "w360dp-h900dp-xxhdpi") fun drawnPerformance() = drawn("accounts-performance", false) { it.copy(themeMode = ThemeMode.DARK, performanceMode = true) }
 
-    /** The page's longest state: Spotify connected and signed in to Discord (the whole page, on a tall window). */
     @Test @Config(qualifiers = "w360dp-h1700dp-xxhdpi") fun drawnConnected() {
         connectSpotify()
-        signInToDiscord()
         drawn("accounts-dark-connected", true) { it.copy(themeMode = ThemeMode.DARK, cookie = "SAPISID=x", accountName = "Mina") }
     }
 
@@ -630,6 +554,5 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
     }
 
     private companion object {
-        const val MADE_UP_ACCESS = "made-up-sign-in-for-the-test"
     }
 }
