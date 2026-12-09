@@ -398,17 +398,10 @@ fun LibraryScreen(bottomPadding: Dp) {
             settings.isLoggedIn,
         )
     }
-    // Which playlists are Spotify's and which are still being matched: Library follows both by itself (no refresh).
-    val spotifyMirrored by c.spotify.mirroredPlaylists.collectAsState()
-    val spotifyFilling by c.spotify.playlistFilling.collectAsState()
-    val spotifyBringing by c.spotify.followedBringing.collectAsState()
-    val myPlaylists = remember(playlists, prismLists, savedPlaylists, shadowedCopies, settings.isLoggedIn, spotifyMirrored, spotifyFilling) {
-        // A Spotify playlist (1.8.1) says so where Prism's own say "Prism playlist"; one still being matched says how far.
-        prismLists.filterNot { it.id in shadowedCopies }.map { l -> l.item().let {
-            if (!c.spotify.isSpotifyPlaylist(l.id)) it
-            else it.copy(subtitle = spotifyFilling[l.id]?.let { f -> tr(R.string.spot_playlist_syncing, f.done, f.total) }
-                ?: tr(R.string.spot_playlist_subtitle, com.aurix.studio.data.model.songCount(l.songs.size)))
-        } } + (if (settings.isLoggedIn) emptyList() else savedPlaylists.map { it.item() }) + playlists.filter { it.id != "LM" }
+    val myPlaylists = remember(playlists, prismLists, savedPlaylists, shadowedCopies, settings.isLoggedIn) {
+        prismLists.filterNot { it.id in shadowedCopies }.map { it.item() } +
+            (if (settings.isLoggedIn) emptyList() else savedPlaylists.map { it.item() }) +
+            playlists.filter { it.id != "LM" }
     }
     // #666: drop playlist ids from Songs "From" that no longer exist in the listener's library once loaded.
     val knownPlaylistIds = remember(myPlaylists) { myPlaylists.mapTo(HashSet()) { it.id } }
@@ -430,12 +423,6 @@ fun LibraryScreen(bottomPadding: Dp) {
         songsFrom = chosen
         c.library.setSort(com.aurix.studio.data.SongsFrom.KEY, if (chosen.isDefault) null else chosen.encode())
     }
-    // Spotify playlists the listener follows or saved (1.8.1): named after the playlists, greyed, their songs not shared.
-    val spotifyFollowed by c.spotify.followedShown.collectAsState()
-    // Songs matched since the last look are in their Spotify playlists (and liked) by the time Library shows.
-    androidx.compose.runtime.LaunchedEffect(Unit) { c.spotify.placeMatched() }
-    var followedOpen by remember { mutableStateOf<com.aurix.studio.data.spotify.SpotifyPlaylist?>(null) }
-    followedOpen?.let { p -> SpotifyFollowedSheet(p) { followedOpen = null } }
     var openingLink by remember { mutableStateOf(false) }
     if (openingLink) OpenPlaylistLinkDialog({ openingLink = false }) { id -> openingLink = false; nav.go(Routes.playlist(id)) }
     // L7 (1.8.8.5): playlists hidden from here, and whether the Hidden chip shows them (and only them) instead.
@@ -496,9 +483,6 @@ fun LibraryScreen(bottomPadding: Dp) {
             val inList = sortedPlaylists.map { it.id }.toSet()
             pinnedFirst(sortedPlaylists + listed.filter { it.id !in inList }).filter { libraryMatches(playlistQuery, it.title) }
         }
-    }
-    val foundFollowed = remember(spotifyFollowed, playlistQuery, onlyHidden, onlyFolders, onlyDownloadedLists) {
-        if (onlyHidden || onlyFolders || onlyDownloadedLists) emptyList() else if (playlistQuery.isBlank()) spotifyFollowed else spotifyFollowed.filter { libraryMatches(playlistQuery, it.name) }
     }
     // Moving one (or starting to) saves the whole order as shown, and switches to it.
     fun saveOrder(list: List<com.aurix.studio.data.model.BrowseItem>) {
@@ -712,19 +696,10 @@ fun LibraryScreen(bottomPadding: Dp) {
                             items(foundPlaylists, key = { "p" + it.id }) { p ->
                                 LibraryItem(shown(p), asList, onLongClick = { menuFor = p }) { nav.open(p, onSong) }
                             }
-                            items(foundFollowed, key = { "sf" + it.id }) { p ->
-                                // With the sign-in a followed playlist can be brought in (a tap away), so it isn't dimmed.
-                                val bring = c.spotify.canBringFollowed
-                                val item = com.aurix.studio.data.model.PlaylistItem(
-                                    "spotify-followed:${p.id}", p.name,
-                                    tr(when { !bring -> R.string.spot_followed_subtitle; p.id in spotifyBringing -> R.string.spot_session_followed_bringing; else -> R.string.spot_session_followed_subtitle }, p.ownerName.ifBlank { tr(R.string.spotify) }), p.image,
-                                )
-                                Box(Modifier.alpha(if (bring) 1f else 0.6f)) { LibraryItem(item, asList) { followedOpen = p } }
-                            }
                       }
                       val playlistsPart: androidx.compose.foundation.lazy.grid.LazyGridScope.() -> Unit = {
                         // Signed out: playlists made here are kept on the phone; signing in brings YouTube Music's too.
-                        if (!settings.isLoggedIn && myPlaylists.isEmpty() && spotifyFollowed.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {
+                        if (!settings.isLoggedIn && myPlaylists.isEmpty() ) item(span = { GridItemSpan(maxLineSpan) }) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 EmptyState(PrismIcons.QueueMusic, tr(R.string.your_playlists), tr(R.string.make_one_with_new_playlist_or))
                                 PrismTextButton(onClick = { nav.go(Routes.LOGIN) }) { Text(tr(R.string.or_sign_in_to_bring_your)) }
@@ -778,13 +753,13 @@ fun LibraryScreen(bottomPadding: Dp) {
                             RearrangePlaylists(sortedPlaylists, ::saveOrder)
                         } else playlistRows()
                       }
-                      if (!rearranging) findField(playlistQuery, tr(R.string.search_playlists), myPlaylists.size + spotifyFollowed.size + folders.size) { playlistQuery = it }
+                      if (!rearranging) findField(playlistQuery, tr(R.string.search_playlists), myPlaylists.size + folders.size) { playlistQuery = it }
                       // L4: pinned folders lead, above the tiles, however the playlists are sorted.
                       if (!searchingPlaylists && !rearranging && !onlyHidden && !onlyFolders && !onlyDownloadedLists) items(topFolders, key = { "pf" + it.id }) { f -> folderTile(f) }
                       if (searchingPlaylists) {
                           // Only what matches: the tiles, the sort and the buttons are back when the search is cleared.
                           playlistRows()
-                          if (foundFolders.isEmpty() && foundPlaylists.isEmpty() && foundFollowed.isEmpty()) nothingFound(tr(R.string.playlists), playlistQuery)
+                          if (foundFolders.isEmpty() && foundPlaylists.isEmpty()) nothingFound(tr(R.string.playlists), playlistQuery)
                       } else
                       // Playlists above the tiles, or below them as Prism ships (Edit tiles → "Playlists first").
                       if (settings.library.playlistsFirst && myPlaylists.isNotEmpty()) {
