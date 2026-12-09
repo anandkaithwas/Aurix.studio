@@ -38,7 +38,7 @@
     <string name="widget_recognize_listen">זיהוי שיר</string>
     <string name="widget_recognize_open">שירים שזוהו</string>
     <string name="widget_recognize_play">השמעת השיר שזוהה</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">מתנגן עכשיו</string>
     <string name="widget_nothing">שום דבר לא מתנגן</string>
     <string name="widget_tap_to_play">הקש על הפעלה כדי להמשיך מאיפה שהפסקת</string>
@@ -73,7 +73,7 @@
     <string name="paste_a_look_code">הדבקת קוד מראה</string>
     <string name="a_code_someone_sent_you">קוד שמישהו שלח לך</string>
     <string name="open_a_look_file">פתיחת קובץ מראה</string>
-    <string name="a_prismlook_file_with_its_photos">קובץ ‎.prismlook, עם התמונות והגופן שלו</string>
+    <string name="a_prismlook_file_with_its_photos">קובץ ‎.aurixlook, עם התמונות והגופן שלו</string>
     <string name="name">שם</string>
     <string name="my_look">המראה שלי</string>
     <string name="saved">״%1$s״ נשמר</string>
@@ -1252,8 +1252,8 @@
     <string name="dh_dm" formatted="false">%,d שע׳ %d דק׳</string>
     <string name="show_minutes">הצגת דקות</string>
     <string name="show_hours">הצגת שעות</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">אותו זמן בחודש שעבר</string>
     <string name="the_month_before">החודש הקודם</string>
     <string name="the_30_days_before">30 הימים שלפני</string>
@@ -1308,7 +1308,7 @@
     <string name="smart_shuffle_finds_played">תגליות של ערבוב חכם שהושמעו</string>
     <string name="songs_recognized">שירים שזוהו</string>
     <string name="release_radar_finds">תגליות של Release Radar</string>
-    <string name="your_year_in_prism">השנה שלך ב-PRISM</string>
+    <string name="your_year_in_prism">השנה שלך ב-AURIX</string>
     <string name="more_than_listening">יותר\nמהאזנה</string>
     <string name="more_music">יותר מוזיקה</string>
     <string name="less_music">פחות מוזיקה</string>
@@ -1437,7 +1437,7 @@
     <string name="photo_s_color">צבע התמונה</string>
     <string name="artist_album_playlist_page_color_color">אומן אלבום פלייליסט דף צבע תמונה צבע הדגשה</string>
     <string name="font">גופן</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">גופן מותאם אישית ttf otf outfit prism מערכת נקי manrope גאומטרי plus jakarta sans אוורירי urbanist מעוגל nunito עיתונאי סריף fraunces mono geist קריא atkinson hyperlegible דיסלקציה opendyslexic נגישות font</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">גופן מותאם אישית ttf otf outfit Aurix מערכת נקי manrope גאומטרי plus jakarta sans אוורירי urbanist מעוגל nunito עיתונאי סריף fraunces mono geist קריא atkinson hyperlegible דיסלקציה opendyslexic נגישות font</string>
     <string name="type">סגנון כותרות</string>
     <string name="classic_1_6_bold_headings_titles">קלאסי 1.6 כותרות מודגשות שמות מראה ישן</string>
     <string name="classic_type">כתב קלאסי</string>
@@ -1604,7 +1604,7 @@
     <string name="autoplay">השמעה אוטומטית</string>
     <string name="radio_continue_similar">רדיו המשך דומים</string>
     <string name="autoplay_from">השמעה אוטומטית מתוך</string>
-    <string name="radio_your_music_prism_radio_youtube">רדיו המוזיקה שלך רדיו prism youtube אופליין מקומי</string>
+    <string name="radio_your_music_prism_radio_youtube">רדיו המוזיקה שלך רדיו Aurix youtube אופליין מקומי</string>
     <string name="music_videos_audio">קליפים אודיו</string>
     <string name="everywhere">בכל מקום</string>
     <string name="songs_not_videos_music_videos_audio">שירים לא סרטונים קליפים אודיו</string>
@@ -1737,9 +1737,9 @@
     <string name="merge_liked_music_video_duplicate_same">מיזוג אהבתי קליפ כפילות אותו שיר פעמיים</string>
     <string name="hide_the_status_bar">הסתרת שורת הסטטוס</string>
     <string name="status_bar_clock_notifications_full_screen">שורת הסטטוס שעון התראות מסך מלא סוחף</string>
-    <string name="volume_independent_app_volume_prism_s">עוצמת קול נפרדת עוצמת אפליקציה של prism מערכת מדיה</string>
+    <string name="volume_independent_app_volume_prism_s">עוצמת קול נפרדת עוצמת אפליקציה של Aurix מערכת מדיה</string>
     <string name="lyrics_style">סגנון המילים</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism קלאסי קריוקי כרטיס בולט זוהר מכונת כתיבה רגוע אנימציה מילוי</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix קלאסי קריוקי כרטיס בולט זוהר מכונת כתיבה רגוע אנימציה מילוי</string>
     <string name="lyrics_bold_thin_light_heavy_font">מילים מודגש דק עבה גופן עובי</string>
     <string name="lyrics_gap_room_between_lines">מילים רווח מקום בין שורות</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">מילים עמום חלש בהירות אטימות לא פעיל</string>
@@ -1783,7 +1783,7 @@
     <string name="android_auto_car_buttons_shuffle_like">android auto רכב כפתורים ערבוב לייק רדיו</string>
     <string name="connections">חיבורים</string>
     <string name="speakers_tvs_browser">רמקולים, טלוויזיות ודפדפן</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect העברה לטלוויזיה שלט העברה cast</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect העברה לטלוויזיה שלט העברה cast</string>
     <string name="rich_presence_status">סטטוס נוכחות rich presence</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">lastfm last.fm scrobble סקרובלינג</string>
     <string name="sharing_and_links">שיתוף וקישורים</string>
@@ -1816,7 +1816,7 @@
     <string name="content_country">מדינת התוכן</string>
     <string name="region_location_gl">אזור מיקום מדינה gl</string>
     <string name="cast_casting_google_cast_google_tv">העברה cast casting google cast google tv dlna upnp טלוויזיה רמקול מקלט avr sonos chromecast nest השמעה פלט</string>
-    <string name="web_remote_computer_laptop_tablet_browser">שלט אינטרנט מחשב לפטופ טאבלט דפדפן שליטה prism connect</string>
+    <string name="web_remote_computer_laptop_tablet_browser">שלט אינטרנט מחשב לפטופ טאבלט דפדפן שליטה Aurix connect</string>
     <string name="web_remote_url_link_ip">שלט אינטרנט כתובת קישור ip</string>
     <string name="web_remote_pair_code_browser">שלט אינטרנט התאמה קוד דפדפן</string>
     <string name="browser_pairing_code">קוד התאמה לדפדפן</string>
@@ -4100,7 +4100,7 @@
     <string name="lyrics_animation_keywords">מילים אנימציה תנועה זזות חולף מילוי מתעבה מודגש מכונת כתיבה קריוקי סטטי ללא</string>
     <string name="lyrics_word_by_word_keywords">מסונכרן לפי שורה מתוזמן לפי שורה קריוקי מילוי תזמון מילים</string>
     <string name="lyrics_glow_keywords">זוהר הילה אור סביב המילים ניאון</string>
-    <string name="lyrics_start_from_keywords">תבנית ערכה מוכנה נקודת התחלה prism קלאסי קריוקי כרטיס בולט זוהר מכונת כתיבה רגוע</string>
+    <string name="lyrics_start_from_keywords">תבנית ערכה מוכנה נקודת התחלה Aurix קלאסי קריוקי כרטיס בולט זוהר מכונת כתיבה רגוע</string>
     <string name="lyrics_animation">אנימציית מילים</string>
     <string name="lyrics_word_by_word">מילים מילה אחר מילה בכל שורה</string>
     <string name="lyrics_on_bold_card">מילים על כרטיס בולט</string>
@@ -4748,7 +4748,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">Aurix.Studio מכין את שלך סביב האמנים שאתה מאזין להם, עם כמה מהבחירות של YouTube Music באמצע. הבחירות של YouTube Music הן אלה שהוא שולח לחשבון שלך, כמו שהן מגיעות.</string>
-    <string name="quick_picks_from_keywords">בחירות מהירות מקור youtube music המלצות עצמיות prism</string>
+    <string name="quick_picks_from_keywords">בחירות מהירות מקור youtube music המלצות עצמיות Aurix</string>
     <string name="rss_add_a_podcast">הוספת פודקאסט באמצעות RSS</string>
     <string name="rss_your_shows">נוספו באמצעות RSS</string>
     <string name="rss_feed_address">כתובת ההזנה של התוכנית</string>
