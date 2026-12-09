@@ -207,7 +207,7 @@ class CanvasRepository(private val http: OkHttpClient) {
 
     /** The song's animated cover as known on the phone, without asking the network. */
     fun cached(song: Song, prismOk: Boolean = true): CanvasArtwork? =
-        if (!prismOk) null else synchronized(cache) { entry(song)?.art }
+        if (!prismOk) null else synchronized(cache) { entry(song)?.art?.takeUnless { it.spotify } }
 
     /** The song's animated cover, looked up when allowed. */
     suspend fun canvasFor(song: Song, prismOk: Boolean = true): CanvasArtwork? {
@@ -224,7 +224,7 @@ class CanvasRepository(private val http: OkHttpClient) {
         synchronized(cache) {
             entry(song)?.let { e ->
                 val fresh = isSaved(song) || !e.stale(now)
-                if (fresh && (e.art != null || e.hadAlbum || song.album == null)) return e.art
+                if (fresh && e.art?.spotify != true && (e.art != null || e.hadAlbum || song.album == null)) return e.art
             }
         }
         val job = synchronized(inFlight) {
@@ -250,7 +250,7 @@ class CanvasRepository(private val http: OkHttpClient) {
         }
         synchronized(cache) {
             // Offline or a source hiccup: keep the clip we already knew rather than forgetting it.
-            val known = entry(song)?.art
+            val known = entry(song)?.art?.takeUnless { it.spotify }
             if (found != null || known == null) cache[song.id] = Entry(found, album != null, now, albumKey(song), MATCHING)
         }
         scheduleWrite()
