@@ -1,4 +1,4 @@
-name: Sync Upstream (Prism -> Aurix.Studio)
+name: Sync upstream source into Aurix.Studio
 
 on:
   schedule:
