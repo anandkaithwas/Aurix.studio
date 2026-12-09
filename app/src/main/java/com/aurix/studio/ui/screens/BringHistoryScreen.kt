@@ -414,32 +414,7 @@ private fun YouTubeLiveGroup() {
             }
             Toggle(tr(R.string.ytlive_title), detail, on, icon = PrismIcons.History, info = tr(R.string.ytlive_info)) { c.imports.setYouTubeLive(it) }
         }
-        SpotifyLiveRow()
     }
-}
-
-/**
- * Spotify's live history beside YouTube Music's (owner, 1.8.1): its switch lives on the Spotify page (Recent plays,
- * with the connection), so here it says where it stands and opens that page.
- */
-@Composable
-private fun SpotifyLiveRow() {
-    val c = LocalContainer.current
-    val nav = LocalNavigator.current
-    val context = androidx.compose.ui.platform.LocalContext.current
-    // Spotify's connection is only built when it's connected (most never connect; see Spotify.pageOpened).
-    val connected = remember {
-        com.aurix.studio.data.spotify.SpotifyStore.connectedIn(
-            context.getSharedPreferences(com.aurix.studio.data.spotify.SpotifyStore.AUTH_PREFS, android.content.Context.MODE_PRIVATE),
-        )
-    }
-    val recent = if (connected) c.spotify.options.collectAsState().value.recent else false
-    val detail = when {
-        !connected -> tr(R.string.ytlive_spotify_connect)
-        recent -> tr(R.string.on_2)
-        else -> tr(R.string.ytlive_spotify_recent_off)
-    }
-    NavRow(PrismIcons.Library, tr(R.string.spotify_live_source), detail) { nav.go(Routes.settings(SettingsSection.SPOTIFY.key)) }
 }
 
 /** "Needs a look" (1.8.1): each song Prism wasn't sure of, with up to three candidates to play and pick, or none. */

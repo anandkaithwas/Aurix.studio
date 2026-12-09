@@ -18,13 +18,11 @@ import com.aurix.studio.data.imports.CountSources
 import com.aurix.studio.data.imports.ImportSource
 import com.aurix.studio.data.imports.LiveGuard
 import com.aurix.studio.data.prefs.AppSettings
-import com.aurix.studio.data.spotify.SpotifyStore
 import com.aurix.studio.tr
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.screens.Needs
 import com.aurix.studio.ui.screens.SettingEntry
-import com.aurix.studio.ui.screens.SettingsSection
 import com.aurix.studio.ui.screens.StoryTypeSample
 import com.aurix.studio.ui.screens.pausedUntilText
 import com.aurix.studio.ui.screens.worded
@@ -85,14 +83,10 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
     val teach by c.imports.teach.collectAsState()
     val counted by c.imports.counted.collectAsState()
     val ytLive by c.imports.youtubeLive.on.collectAsState()
-    // Spotify's connection is only built when it's connected (most never connect; see Spotify.pageOpened).
-    val spotifyConnected = remember { SpotifyStore.connectedIn(context.getSharedPreferences(SpotifyStore.AUTH_PREFS, Context.MODE_PRIVATE)) }
-    val spotifyLive = if (spotifyConnected) c.spotify.options.collectAsState().value.recent else false
     val sources = CountSources.rows(
         imported,
         buildSet {
             if (ytLive) add(ImportSource.YOUTUBE_LIVE)
-            if (spotifyLive) add(ImportSource.SPOTIFY_LIVE)
         },
         counted,
     )
@@ -198,8 +192,8 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
 
 /**
  * "Count history from" (1.8.1) as one row: it says what Replay counts (Prism's plays always, then each history that is
- * switched on), and a tap opens every source in a sheet. One with plays here (or a live one that's on) has its switch;
- * the others lead to where they are brought in (Bring your history) or turned on (Spotify's page), and never count.
+ * switched on), and a tap opens every source in a sheet. One with plays here has its switch; the others lead to where
+ * they are brought in (Bring your history), and never count.
  * The sheet is the kit's [RowsSheet].
  */
 @Composable
@@ -227,7 +221,7 @@ private fun RhCountHistoryFrom(sources: List<CountSources.Row>, value: String, c
             // Leaves for another screen: the sheet goes with it.
             else LinkRow(source.label, value = if (source.isLive) tr(R.string.off) else tr(R.string.imp_not_brought_in)) {
                 open = false
-                if (source == ImportSource.SPOTIFY_LIVE) nav.go(Routes.settings(SettingsSection.SPOTIFY.key)) else nav.go(Routes.BRING_HISTORY)
+                nav.go(Routes.BRING_HISTORY)
             }
         }
     }

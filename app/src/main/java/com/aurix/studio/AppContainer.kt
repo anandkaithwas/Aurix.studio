@@ -126,6 +126,7 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
         CrashLog.install(this)
         // Remove the retired Discord Rich Presence session token from older installations.
         getSharedPreferences("discord", Context.MODE_PRIVATE).edit().clear().apply()
+        com.aurix.studio.data.RetiredSpotifyIntegration.run(this)
         // A restore from a backup goes in before anything opens the files it replaces.
         com.aurix.studio.data.Backup.applyPending(this)
         // Before any icon is built: they're drawn in the style picked in Settings → Appearance → Icons.
@@ -408,28 +409,6 @@ class AppContainer(val app: Application) {
         hiddenPrefs = app.getSharedPreferences("canvas_hidden", android.content.Context.MODE_PRIVATE)
         savedPrefs = app.getSharedPreferences("canvas_saved", android.content.Context.MODE_PRIVATE)
         useIndex(File(app.filesDir, "canvas_index.json"))
-        // 1.8.7.6, "Spotify's canvas first": asked only with its switch on and the Spotify connection the web-player
-        // session (read from its file alone: nothing is built or unsealed for it), whatever Prism's own two Canvas
-        // switches say; Performance mode pauses it (the settings used read it as off).
-        prismCovers = { com.aurix.studio.data.canvas.prismCoversOn(settings.current) }
-        spotify = com.aurix.studio.data.canvas.SpotifyCanvasSource(
-            CoroutineScope(scope.coroutineContext + Dispatchers.IO),
-            enabled = {
-                com.aurix.studio.data.canvas.spotifyCanvasOn(settings.current, com.aurix.studio.data.spotify.SpotifyStore.sessionIn(spotifyAuthPrefs))
-            },
-            finder = { spotifyCanvasFinder },
-            quietUntil = { this@AppContainer.spotify.web.quietUntil },
-            file = File(app.filesDir, "spotify_canvas.json"),
-            log = { com.aurix.studio.playback.AudioDiagnostics.log("spotify", it) },
-        )
-    }
-    /** The Spotify connection's own file ([com.aurix.studio.data.spotify.SpotifyStore.AUTH_PREFS]), read without building it. */
-    private val spotifyAuthPrefs by lazy { app.getSharedPreferences(com.aurix.studio.data.spotify.SpotifyStore.AUTH_PREFS, android.content.Context.MODE_PRIVATE) }
-    /** Spotify's canvas through the session's reads; built on the first ask. */
-    private val spotifyCanvasFinder by lazy { com.aurix.studio.data.spotify.SpotifyCanvas { op, vars -> spotify.web.read(op, vars) } }
-    init {
-        // Whether the session sign-in is on, for the rows and search lines that show only then (read off the main thread).
-        scope.launch(Dispatchers.IO) { com.aurix.studio.data.spotify.SpotifySessionNow.watch(spotifyAuthPrefs) }
     }
     val videoSync by lazy { com.aurix.studio.playback.VideoSync(app, streamHttp, streams, scope) }
     /** Songs' tempo and edges, for Mix, and their loudness, for normalization. */
@@ -791,12 +770,6 @@ class AppContainer(val app: Application) {
      * plays through [com.aurix.studio.data.imports.HistoryImports.replay], the mixes through its `taste`.
      */
     val imports by lazy { com.aurix.studio.data.imports.HistoryImports(this) }
-
-    /**
-     * The optional Spotify connection (1.8.1): Spotify's official Web API through the listener's own developer app.
-     * Made when first asked (Settings, the mixes' taste); never connected, it only reads its own preferences.
-     */
-    val spotify by lazy { com.aurix.studio.data.spotify.Spotify(this) }
 
     /** Prism Connect: playback moving between Prism devices on the same Wi-Fi. */
     val handoff by lazy { com.aurix.studio.connect.Handoff(app, this) }
@@ -1276,7 +1249,7 @@ class AppContainer(val app: Application) {
             // 1.8.7.6: Spotify's canvas is not counted (nor asked) here: it is never kept with a download (plan D5), so a
             // downloaded song keeps its loop from the video for when Spotify can't be asked.
             override suspend fun hasCover(song: com.aurix.studio.data.model.Song) =
-                com.aurix.studio.data.canvas.canvasCoverWanted(settings.current, song.id in canvas.hidden.value) && canvas.canvasFor(song, spotifyOk = false) != null
+                com.aurix.studio.data.canvas.canvasCoverWanted(settings.current, song.id in canvas.hidden.value) && canvas.canvasFor(song) != null
             override suspend fun prepare(song: com.aurix.studio.data.model.Song, height: Int, saved: Boolean, allowed: () -> Boolean) =
                 canvasClips.prepare(song, height, saved, allowed)
             override suspend fun videoOf(songId: String) = canvasClips.row(songId)?.videoId

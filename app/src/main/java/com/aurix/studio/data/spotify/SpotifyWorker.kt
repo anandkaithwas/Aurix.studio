@@ -18,16 +18,7 @@ import java.util.concurrent.TimeUnit
  */
 class SpotifyWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
-        val c = applicationContext.container
-        // Not connected (any more): nothing to do, and no reason to come back.
-        if (!c.spotify.connected) { cancel(applicationContext); return Result.success() }
-        val unmetered = runCatching {
-            !(applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager).isActiveNetworkMetered
-        }.getOrDefault(false)
-        for (f in SpotifyFeature.entries) {
-            if (isStopped) break
-            c.spotify.run(f, scheduled = true, unmetered = unmetered)
-        }
+        // Retired integration: persisted work is cancelled by RetiredSpotifyIntegration on app startup.
         return Result.success()
     }
 
