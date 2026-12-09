@@ -6063,4 +6063,21 @@
     <string name="sleep_timer_minutes">Minutes</string>
     <string name="sleep_timer_increase">Increase</string>
     <string name="sleep_timer_decrease">Decrease</string>
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">A live DJ set, shaped by your music</string>
+    <string name="dj_screen_engine">DJ engine</string>
+    <string name="dj_screen_active">Active · sequencing and mixing this queue</string>
+    <string name="dj_screen_inactive">Off · regular playback</string>
+    <string name="dj_screen_queue_ready">%1$d songs in the current queue</string>
+    <string name="dj_screen_need_queue">Start a queue with at least two songs to enable DJ mode.</string>
+    <string name="dj_screen_analysis_counts">%1$d tracks with usable analysis · %2$d checked</string>
+    <string name="dj_screen_use_mobile_data">Use mobile data for analysis</string>
+    <string name="dj_screen_rescan">Scan the queue again</string>
+    <string name="dj_screen_energy_curve">Energy curve</string>
+    <string name="dj_screen_energy_info">Choose how the set should move from track to track.</string>
+    <string name="dj_screen_now_playing">Now playing</string>
+    <string name="dj_screen_nothing_playing">Nothing is playing. Start a playlist or queue first.</string>
+    <string name="dj_screen_up_next">Up next</string>
+    <string name="dj_screen_no_up_next">No upcoming tracks in this queue.</string>
+    <string name="dj_screen_footer">DJ mode works on the current queue. Analysis that needs network access waits for Wi-Fi unless you allow mobile data.</string>
 </resources>
