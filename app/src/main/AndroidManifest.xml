@@ -5,10 +5,10 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
-    <!-- Saving lyrics into your music files on Android 9 and older (newer ones ask per change instead). -->
+     Saving lyrics into your music files on Android 9 and older (newer ones ask per change instead). 
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- Aurix Connect: finding speakers and TVs on the Wi-Fi (SSDP multicast). -->
+     Aurix Connect: finding speakers and TVs on the Wi-Fi (SSDP multicast). 
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
@@ -16,26 +16,26 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Blend: scanning a friend's code (asked for only then). Phones without a camera can still paste one. -->
+     Blend: scanning a friend's code (asked for only then). Phones without a camera can still paste one. 
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
-    <!-- Song recognition: listens only while its screen is open (asked for on first use). -->
+     Song recognition: listens only while its screen is open (asked for on first use). 
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
-    <!-- Installing Aurix's own updates from GitHub (the listener confirms each in Android's installer). -->
+     Installing Aurix's own updates from GitHub (the listener confirms each in Android's installer). 
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
-    <!-- Only to open Android's "uninstall Aurix?" prompt when moving to the newly signed Aurix. -->
+     Only to open Android's "uninstall Aurix?" prompt when moving to the newly signed Aurix. 
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
-    <!-- Aurix's lock screen (off by default; asked for only when it's turned on). Android lets a screen start from the
+     Aurix's lock screen (off by default; asked for only when it's turned on). Android lets a screen start from the
          background only with "Display over other apps", which is the only reason it's here: Aurix never draws over
-         other apps. The full-screen intent is the fallback when that isn't allowed: it comes up later, as the phone wakes. -->
+         other apps. The full-screen intent is the fallback when that isn't allowed: it comes up later, as the phone wakes. 
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
 
-    <!-- Aurix TV (1.8.0): the same APK on Android TV and Google TV. A TV has no touchscreen, often no Wi-Fi (Ethernet),
-         camera or autofocus; none of them is needed (microphone and camera are declared above). -->
+     Aurix TV (1.8.0): the same APK on Android TV and Google TV. A TV has no touchscreen, often no Wi-Fi (Ethernet),
+         camera or autofocus; none of them is needed (microphone and camera are declared above). 
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-feature android:name="android.hardware.wifi" android:required="false" />
@@ -45,10 +45,10 @@
         <intent>
             <action android:name="android.media.action.DISPLAY_AUDIO_EFFECT_CONTROL_PANEL" />
         </intent>
-        <!-- Android Auto's "is the phone projecting to a car right now" provider. -->
+         Android Auto's "is the phone projecting to a car right now" provider. 
         <provider android:authorities="androidx.car.app.connection" />
-        <!-- The Pixel Watch / Wear OS companion relays the watch's media controls: the session has to be able to
-             see it to accept them as a known controller. -->
+         The Pixel Watch / Wear OS companion relays the watch's media controls: the session has to be able to
+             see it to accept them as a known controller. 
         <package android:name="com.google.android.apps.wear.companion" />
         <package android:name="com.google.android.wearable.app" />
     </queries>
@@ -68,12 +68,12 @@
         android:theme="@style/Theme.Aurix"
         tools:targetApi="36">
 
-        <!-- Profiling from adb: only the side-by-side test copy ("Aurix Dev", build.gradle.kts). -->
+         Profiling from adb: only the side-by-side test copy ("Aurix Dev", build.gradle.kts). 
         <profileable
             android:shell="${profileable}"
             tools:targetApi="29" />
 
-        <!-- The app's one screen. Its launcher entries are the aliases below, one per app icon (#20). -->
+         The app's one screen. Its launcher entries are the aliases below, one per app icon (#20). 
         <activity
             android:name=".PrismActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
@@ -82,13 +82,13 @@
             android:supportsPictureInPicture="true"
             android:resizeableActivity="true"
             android:windowSoftInputMode="adjustResize">
-            <!-- Holding the "Aurix" Quick Settings tile opens Aurix. -->
+             Holding the "Aurix" Quick Settings tile opens Aurix. 
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
             </intent-filter>
-            <!-- A music app for "Play music" and default-music-app pickers (#548): the MAIN + APP_MUSIC selector, and the
+             A music app for "Play music" and default-music-app pickers (#548): the MAIN + APP_MUSIC selector, and the
                  older MUSIC_PLAYER action. Here, on the screen itself, not on the icon aliases: no LAUNCHER category, so
-                 no second icon, and it works whichever icon is chosen. Aurix just opens. -->
+                 no second icon, and it works whichever icon is chosen. Aurix just opens. 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.APP_MUSIC" />
@@ -105,20 +105,20 @@
                 <data android:scheme="https" />
                 <data android:host="music.youtube.com" />
             </intent-filter>
-            <!-- YouTube / YouTube Music links shared from other apps ("Play in Aurix"). -->
+             YouTube / YouTube Music links shared from other apps ("Play in Aurix"). 
             <intent-filter android:label="@string/open_in_prism">
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
-            <!-- Looks (1.7.3): a .prismlook file (a zip) sent to Aurix or opened with it. -->
+             Looks (1.7.3): a .aurixlook file (a zip) sent to Aurix or opened with it. 
             <intent-filter android:label="@string/open_in_prism">
                 <action android:name="android.intent.action.SEND" />
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="application/zip" />
             </intent-filter>
-            <!-- An audio file opened from a file manager ("Open with Aurix", 1.8.5): it plays from the file (OpenedAudio). -->
+             An audio file opened from a file manager ("Open with Aurix", 1.8.5): it plays from the file (OpenedAudio). 
             <intent-filter android:label="@string/open_in_prism">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -128,20 +128,20 @@
                 <data android:mimeType="application/ogg" />
                 <data android:mimeType="application/x-flac" />
             </intent-filter>
-            <!-- Last.fm's sign-in page sends the browser back here with a token (1.7.8). -->
+             Last.fm's sign-in page sends the browser back here with a token (1.7.8). 
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="prism" android:host="lastfm" />
-                <!-- A Aurix TV's pairing QR code (1.8.0). -->
+                 A Aurix TV's pairing QR code (1.8.0). 
                 <data android:scheme="prism" android:host="pair" />
             </intent-filter>
         </activity>
 
-        <!-- App icons (Settings → Appearance → App icon, #20): exactly one of these launcher entries is enabled
+         App icons (Settings → Appearance → App icon, #20): exactly one of these launcher entries is enabled
              (`AppIcons`). The classic one keeps the old ".MainActivity" name, so home-screen icons from before
-             1.6.7 still point at it. -->
+             1.6.7 still point at it. 
         <activity-alias android:name=".MainActivity" android:targetActivity=".PrismActivity" android:exported="true"
             android:enabled="true" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
@@ -191,8 +191,8 @@
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
 
-        <!-- Aurix TV (1.8.0): the TV launcher's entry, with its own screens for a remote (ui/tv). On a TV the phone's
-             screen above sends itself here. -->
+         Aurix TV (1.8.0): the TV launcher's entry, with its own screens for a remote (ui/tv). On a TV the phone's
+             screen above sends itself here. 
         <activity
             android:name=".TvActivity"
             android:banner="@drawable/tv_banner"
@@ -206,7 +206,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Aurix's screensaver (1.8.0), where the TV or phone lets you pick one: the ambient screen. -->
+         Aurix's screensaver (1.8.0), where the TV or phone lets you pick one: the ambient screen. 
         <service
             android:name=".ui.tv.PrismDream"
             android:exported="true"
@@ -218,8 +218,8 @@
             </intent-filter>
         </service>
 
-        <!-- "Hey Google, play … on Aurix": Assistant only offers apps that take this as music sources (Gemini keeps its own
-             short list of linked services, and doesn't use it: #362). It runs over the lock screen (the phone sits locked in the car), where it shows nothing and closes at once. -->
+         "Hey Google, play … on Aurix": Assistant only offers apps that take this as music sources (Gemini keeps its own
+             short list of linked services, and doesn't use it: #362). It runs over the lock screen (the phone sits locked in the car), where it shows nothing and closes at once. 
         <activity
             android:name=".playback.VoicePlayActivity"
             android:exported="true"
@@ -247,8 +247,8 @@
             android:theme="@style/Theme.Aurix.LockScreen"
             tools:targetApi="27" />
 
-        <!-- The playback service, once per app icon (Android Auto shows the media service's icon); only the one for the
-             chosen icon is enabled (PlaybackServices.target). -->
+         The playback service, once per app icon (Android Auto shows the media service's icon); only the one for the
+             chosen icon is enabled (PlaybackServices.target). 
         <service
             android:name=".playback.PlaybackService"
             android:exported="true"
@@ -393,7 +393,7 @@
             </intent-filter>
         </service>
 
-        <!-- Headset / Bluetooth media buttons and system playback resumption. -->
+         Headset / Bluetooth media buttons and system playback resumption. 
         <receiver
             android:name="androidx.media3.session.MediaButtonReceiver"
             android:exported="true">
@@ -402,14 +402,14 @@
             </intent-filter>
         </receiver>
 
-        <!-- Cover art for Android Auto's browse lists (content:// only there). -->
+         Cover art for Android Auto's browse lists (content:// only there). 
         <provider
             android:name=".playback.ArtworkProvider"
             android:authorities="${applicationId}.artwork"
             android:exported="true"
             tools:ignore="ExportedContentProvider" />
 
-        <!-- Sharing Replay cards (images saved to the app's cache). -->
+         Sharing Replay cards (images saved to the app's cache). 
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.share"
@@ -420,7 +420,7 @@
                 android:resource="@xml/share_paths" />
         </provider>
 
-        <!-- A widget's own settings (1.7.7): when it's added, and from holding it -> Settings. -->
+         A widget's own settings (1.7.7): when it's added, and from holding it -> Settings. 
         <activity
             android:name=".ui.screens.WidgetConfigActivity"
             android:exported="true"
@@ -430,7 +430,7 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
         </activity>
 
-        <!-- Home screen widgets: one per look, so each shows up in the launcher's list. -->
+         Home screen widgets: one per look, so each shows up in the launcher's list. 
         <receiver
             android:name=".widget.PrismWidget"
             android:exported="false"
@@ -487,7 +487,7 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_recognize_info" />
         </receiver>
-        <!-- Replay (1.8.5): this week's top song (2×2), and the top song and artist (4×2). Home screen only. -->
+         Replay (1.8.5): this week's top song (2×2), and the top song and artist (4×2). Home screen only. 
         <receiver
             android:name=".widget.ReplayWidget"
             android:exported="false"
@@ -502,7 +502,7 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_replay_info" />
         </receiver>
-        <!-- The Recognize widget and Quick Settings tile's listening card, over whatever is on screen. -->
+         The Recognize widget and Quick Settings tile's listening card, over whatever is on screen. 
         <activity
             android:name=".ui.screens.RecognizeActivity"
             android:exported="false"
@@ -514,17 +514,17 @@
             android:name=".widget.WidgetActionReceiver"
             android:exported="false" />
 
-        <!-- The downloads notification's Cancel (1.7.8). -->
+         The downloads notification's Cancel (1.7.8). 
         <receiver
             android:name=".download.CancelDownloadsReceiver"
             android:exported="false" />
 
-        <!-- Results from Android's installer while Aurix updates itself. -->
+         Results from Android's installer while Aurix updates itself. 
         <receiver
             android:name=".data.UpdateInstallReceiver"
             android:exported="false" />
 
-        <!-- Android Auto -->
+         Android Auto 
         <meta-data
             android:name="com.google.android.gms.car.application"
             android:resource="@xml/automotive_app_desc" />
@@ -542,7 +542,7 @@
             </intent-filter>
         </service>
 
-        <!-- Quick Settings: "Aurix" plays or pauses what's lined up (1.7.8). -->
+         Quick Settings: "Aurix" plays or pauses what's lined up (1.7.8). 
         <service
             android:name=".playback.PlayTileService"
             android:exported="true"
@@ -553,7 +553,7 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
-        <!-- Quick Settings: "Recognize song" opens Aurix already listening. -->
+         Quick Settings: "Recognize song" opens Aurix already listening. 
         <service
             android:name=".data.recognize.RecognizeTileService"
             android:exported="true"
@@ -565,11 +565,11 @@
             </intent-filter>
         </service>
 
-        <!--
+        
              1.8.3 (#388's log): ONNX Runtime (Sing) brings a content provider that runs at every start-up to set up its
              telemetry, and fails there anyway (its native library is only downloaded with Sing). Aurix sends nothing
              anywhere and Sing loads the library itself when used, so the provider is left out.
-        -->
+        
         <provider
             android:name="ai.onnxruntime.TelemetryInitializer"
             android:authorities="${applicationId}.onnxruntime_telemetry_initializer"
