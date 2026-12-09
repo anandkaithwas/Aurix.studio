@@ -31,8 +31,8 @@ data class CanvasArtwork(
     /** 1.8.6: set when this is a loop cut from the song's music video; [url] is then the clip's own key ([VideoClip.key]). */
     val clip: VideoClip? = null,
     /**
-     * 1.8.7.6: Spotify's own canvas ("Spotify's canvas first", [SpotifyCanvasSource]): it shows where the animated cover
-     * would, is never saved with a song or its download (plan D5), and is never written to the animated covers' index.
+     * Legacy cache field from the retired Spotify Canvas source. Kept only so older cached artwork entries still decode;
+     * the app no longer creates or displays Spotify artwork.
      */
     val spotify: Boolean = false,
 )
@@ -75,7 +75,6 @@ class CanvasRepository(private val http: OkHttpClient) {
             field = v
             hidden.value = v?.getStringSet("ids", emptySet())?.toSet() ?: emptySet()
             hiddenLoops.value = v?.getStringSet("loops", emptySet())?.toSet() ?: emptySet()
-            hiddenSpotify.value = v?.getStringSet("spotify", emptySet())?.toSet() ?: emptySet()
         }
     val hidden = kotlinx.coroutines.flow.MutableStateFlow<Set<String>>(emptySet())
     val hiddenLoops = kotlinx.coroutines.flow.MutableStateFlow<Set<String>>(emptySet())
@@ -217,8 +216,7 @@ class CanvasRepository(private val http: OkHttpClient) {
     }
 
     /**
-     * Prism's own animated cover, never Spotify's: what the player shows when Spotify has none, and what saved covers
-     * and downloads keep (Spotify's loops are not saved, plan D5).
+     * Prism's animated cover: what the player shows, and what saved covers and downloads keep.
      */
     suspend fun prismCoverFor(song: Song): CanvasArtwork? {
         if (song.isRss) return null
