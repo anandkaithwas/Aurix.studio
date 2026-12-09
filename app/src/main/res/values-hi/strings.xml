@@ -38,7 +38,7 @@
     <string name="widget_recognize_listen">गाना पहचानें</string>
     <string name="widget_recognize_open">पहचाने गए गाने</string>
     <string name="widget_recognize_play">पहचाना गया गाना चलाएं</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">अभी चल रहा है</string>
     <string name="widget_nothing">कुछ नहीं चल रहा</string>
     <string name="widget_tap_to_play">जहां छोड़ा था वहीं से सुनने के लिए प्ले पर टैप करें</string>
@@ -73,7 +73,7 @@
     <string name="paste_a_look_code">लुक कोड पेस्ट करें</string>
     <string name="a_code_someone_sent_you">किसी का भेजा हुआ कोड</string>
     <string name="open_a_look_file">लुक फ़ाइल खोलें</string>
-    <string name="a_prismlook_file_with_its_photos">.prismlook फ़ाइल, उसकी फ़ोटो और फ़ॉन्ट के साथ</string>
+    <string name="a_prismlook_file_with_its_photos">.aurixlook फ़ाइल, उसकी फ़ोटो और फ़ॉन्ट के साथ</string>
     <string name="name">नाम</string>
     <string name="my_look">मेरा लुक</string>
     <string name="saved">\"%1$s\" सेव किया गया</string>
@@ -1252,8 +1252,8 @@
     <string name="dh_dm" formatted="false">%,d घं %d मि</string>
     <string name="show_minutes">मिनट दिखाएं</string>
     <string name="show_hours">घंटे दिखाएं</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">पिछले महीने इसी समय</string>
     <string name="the_month_before">उससे पिछले महीने</string>
     <string name="the_30_days_before">उससे पहले के 30 दिन</string>
@@ -1437,7 +1437,7 @@
     <string name="photo_s_color">फ़ोटो का रंग</string>
     <string name="artist_album_playlist_page_color_color">कलाकार एल्बम प्लेलिस्ट पेज रंग फ़ोटो एक्सेंट तस्वीर</string>
     <string name="font">फ़ॉन्ट</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">टाइपफ़ेस फ़ॉन्ट कस्टम ttf otf outfit prism सिस्टम clean manrope geometric plus jakarta sans airy urbanist rounded nunito editorial serif fraunces mono geist legible atkinson hyperlegible डिस्लेक्सिया dyslexic opendyslexic सुलभता</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">टाइपफ़ेस फ़ॉन्ट कस्टम ttf otf outfit Aurix सिस्टम clean manrope geometric plus jakarta sans airy urbanist rounded nunito editorial serif fraunces mono geist legible atkinson hyperlegible डिस्लेक्सिया dyslexic opendyslexic सुलभता</string>
     <string name="type">हेडिंग स्टाइल</string>
     <string name="classic_1_6_bold_headings_titles">क्लासिक 1.6 बोल्ड हेडिंग टाइटल पुराना लुक</string>
     <string name="classic_type">क्लासिक टाइप</string>
@@ -1604,7 +1604,7 @@
     <string name="autoplay">ऑटोप्ले</string>
     <string name="radio_continue_similar">रेडियो जारी मिलते-जुलते</string>
     <string name="autoplay_from">ऑटोप्ले कहां से</string>
-    <string name="radio_your_music_prism_radio_youtube">रेडियो आपका संगीत prism रेडियो youtube ऑफ़लाइन लोकल</string>
+    <string name="radio_your_music_prism_radio_youtube">रेडियो आपका संगीत Aurix रेडियो youtube ऑफ़लाइन लोकल</string>
     <string name="music_videos_audio">म्यूज़िक वीडियो ऑडियो</string>
     <string name="everywhere">हर जगह</string>
     <string name="songs_not_videos_music_videos_audio">गाने वीडियो नहीं म्यूज़िक वीडियो ऑडियो</string>
@@ -1737,9 +1737,9 @@
     <string name="merge_liked_music_video_duplicate_same">मिलाएं पसंद किए म्यूज़िक वीडियो डुप्लिकेट एक ही गाना दो बार</string>
     <string name="hide_the_status_bar">स्टेटस बार छिपाएं</string>
     <string name="status_bar_clock_notifications_full_screen">स्टेटस बार घड़ी नोटिफ़िकेशन पूरी स्क्रीन इमर्सिव</string>
-    <string name="volume_independent_app_volume_prism_s">वॉल्यूम अलग ऐप वॉल्यूम prism का अपना सिस्टम मीडिया</string>
+    <string name="volume_independent_app_volume_prism_s">वॉल्यूम अलग ऐप वॉल्यूम Aurix का अपना सिस्टम मीडिया</string>
     <string name="lyrics_style">बोल की स्टाइल</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism क्लासिक कराओके बोल्ड कार्ड चमक टाइपराइटर शांत एनिमेशन स्वीप भरना</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix क्लासिक कराओके बोल्ड कार्ड चमक टाइपराइटर शांत एनिमेशन स्वीप भरना</string>
     <string name="lyrics_bold_thin_light_heavy_font">बोल बोल्ड पतला हल्का भारी फ़ॉन्ट मोटाई</string>
     <string name="lyrics_gap_room_between_lines">बोल अंतर लाइनों के बीच जगह</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">बोल धीमा हल्का चमक अपारदर्शिता निष्क्रिय</string>
@@ -1783,7 +1783,7 @@
     <string name="android_auto_car_buttons_shuffle_like">android auto कार बटन शफ़ल पसंद रेडियो</string>
     <string name="connections">कनेक्शन</string>
     <string name="speakers_tvs_browser">स्पीकर, टीवी &amp; ब्राउज़र</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect कास्ट रिमोट हैंडऑफ़ cast</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect कास्ट रिमोट हैंडऑफ़ cast</string>
     <string name="rich_presence_status">rich presence स्टेटस</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">lastfm last.fm स्क्रॉबल स्क्रॉबलिंग scrobble</string>
     <string name="sharing_and_links">शेयरिंग और लिंक</string>
@@ -1816,7 +1816,7 @@
     <string name="content_country">कॉन्टेंट का देश</string>
     <string name="region_location_gl">क्षेत्र जगह देश gl</string>
     <string name="cast_casting_google_cast_google_tv">कास्ट कास्टिंग google cast google tv dlna upnp टीवी टेलीविज़न स्पीकर रिसीवर avr sonos chromecast nest पर चलाएं आउटपुट</string>
-    <string name="web_remote_computer_laptop_tablet_browser">वेब रिमोट कंप्यूटर लैपटॉप टैबलेट ब्राउज़र कंट्रोल prism connect</string>
+    <string name="web_remote_computer_laptop_tablet_browser">वेब रिमोट कंप्यूटर लैपटॉप टैबलेट ब्राउज़र कंट्रोल Aurix connect</string>
     <string name="web_remote_url_link_ip">वेब रिमोट url लिंक ip</string>
     <string name="web_remote_pair_code_browser">वेब रिमोट पेयर कोड ब्राउज़र</string>
     <string name="browser_pairing_code">ब्राउज़र पेयरिंग कोड</string>
@@ -4047,7 +4047,7 @@
     <string name="lyrics_animation_keywords">बोल एनिमेशन हलचल चलना स्वीप भरना मोटा बोल्ड टाइपराइटर कराओके स्थिर कोई नहीं lyrics animation</string>
     <string name="lyrics_word_by_word_keywords">लाइन सिंक लाइन टाइम कराओके भरना शब्द टाइमिंग बोल karaoke</string>
     <string name="lyrics_glow_keywords">चमक आभा रोशनी शब्दों के आसपास नियॉन glow</string>
-    <string name="lyrics_start_from_keywords">टेम्पलेट प्रीसेट शुरुआत prism क्लासिक कराओके बोल्ड कार्ड चमक टाइपराइटर शांत</string>
+    <string name="lyrics_start_from_keywords">टेम्पलेट प्रीसेट शुरुआत Aurix क्लासिक कराओके बोल्ड कार्ड चमक टाइपराइटर शांत</string>
     <string name="lyrics_animation">बोल का एनिमेशन</string>
     <string name="lyrics_word_by_word">हर लाइन पर बोल शब्द-दर-शब्द</string>
     <string name="lyrics_on_bold_card">बोल्ड कार्ड पर बोल</string>
@@ -4683,7 +4683,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">Aurix.Studio आपके सुने कलाकारों के आसपास आपके क्विक पिक्स बनाता है, बीच-बीच में YouTube Music के कुछ गानों के साथ। YouTube Music वाले वे हैं जो वह आपके खाते के लिए भेजता है, जैसे वे आते हैं।</string>
-    <string name="quick_picks_from_keywords">क्विक पिक्स स्रोत youtube music अपनी सिफ़ारिशें prism</string>
+    <string name="quick_picks_from_keywords">क्विक पिक्स स्रोत youtube music अपनी सिफ़ारिशें Aurix</string>
     <string name="rss_add_a_podcast">RSS से पॉडकास्ट जोड़ें</string>
     <string name="rss_your_shows">RSS से जोड़े गए</string>
     <string name="rss_feed_address">शो का फ़ीड पता</string>
