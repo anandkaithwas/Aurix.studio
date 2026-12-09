@@ -4,21 +4,19 @@ import androidx.room.Dao
 import androidx.room.Query
 
 /**
- * What the Spotify connection asks of the imported plays (1.8.1): no table of its own (live plays are imported plays
- * from "spotify_live"), only the questions that keep a play from being counted twice.
+ * Compatibility queries for historical Spotify live-play rows. The account integration no longer creates new rows;
+ * downloaded Spotify exports still use these queries to deduplicate older live rows safely.
  */
 @Dao
 interface SpotifyDao {
     /**
-     * When a song was played in a data download's history ("spotify"), between two times: by its name, or by its Spotify
-     * URI (the extended history names a feature or a compilation's song by the album's artist, so its name can differ).
+     * When a song was played in a downloaded Spotify history ("spotify"), between two times: by name or Spotify URI.
      */
     @Query("SELECT timestamp FROM imported_plays WHERE origin = 'spotify' AND (songKey = :key OR sourceId = :uri) AND timestamp BETWEEN :from AND :to")
     suspend fun downloadTimes(key: String, uri: String, from: Long, to: Long): List<Long>
 
     /**
-     * Takes away live plays a data download brought later: the same song (by name or Spotify URI) within [slackMs] of the
-     * play's time, or of its end (whichever Spotify's two clocks name).
+     * Removes legacy live plays duplicated by a later downloaded history, using the same song key or source URI.
      */
     @Query(
         """DELETE FROM imported_plays WHERE origin = 'spotify_live' AND EXISTS (

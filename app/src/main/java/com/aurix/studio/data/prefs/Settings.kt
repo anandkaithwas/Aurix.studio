@@ -2074,7 +2074,6 @@ data class AppSettings(
             reduceMotion = reduceMotion || (canvas && moving && visualizerPaused),
             // 1.8.6: no loops cut from music videos either (Canvas is off here; this keeps a reader of the nested value honest).
             // 1.8.7 (#336): no fast refresh rate asked of the screen either.
-            // 1.8.7.6: Spotify's canvas first pauses too (it no longer hangs on Canvas being on).
             behavior = behavior.copy(
                 canvas = if (!canvas) behavior.canvas else behavior.canvas.copy(enabled = false, fillsBackground = false, useVideos = false),
                 smoothScrolling = false,

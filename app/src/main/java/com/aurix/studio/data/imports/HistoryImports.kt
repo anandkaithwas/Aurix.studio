@@ -273,7 +273,7 @@ class HistoryImports(private val c: AppContainer) {
                 }
                 // What the library adds is told apart from the plays (a repeat may bring only new likes or playlist songs).
                 val stats = session.finish().let { s -> if (library.isEmpty) s else s.copy(library = addLibrary(library, choice.library)) }
-                // Plays the Spotify connection read live that this download has too count once (the download's).
+                // Legacy Spotify live plays also present in this export count once (the export's).
                 if (source == ImportSource.SPOTIFY) runCatching { c.db.spotify().dropLiveTwins(2 * 60_000L) }
                 // And YouTube Music (live)'s that a Takeout has (Takeout is the complete history).
                 if (source == ImportSource.TAKEOUT) runCatching { c.db.imports().dropYouTubeLiveTwins(YouTubeLive.TWIN_MS) }

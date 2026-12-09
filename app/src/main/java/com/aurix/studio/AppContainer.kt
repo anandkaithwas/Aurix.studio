@@ -1246,8 +1246,6 @@ class AppContainer(val app: Application) {
             override fun savedById(songId: String) = canvas.saved.value.has(songId, null)
             override suspend fun choice(songId: String) = canvasClips.choice(songId)
             // Only an animated cover that may play counts ([canvasCoverWanted]): one that may not leaves room for the loop.
-            // 1.8.7.6: Spotify's canvas is not counted (nor asked) here: it is never kept with a download (plan D5), so a
-            // downloaded song keeps its loop from the video for when Spotify can't be asked.
             override suspend fun hasCover(song: com.aurix.studio.data.model.Song) =
                 com.aurix.studio.data.canvas.canvasCoverWanted(settings.current, song.id in canvas.hidden.value) && canvas.canvasFor(song) != null
             override suspend fun prepare(song: com.aurix.studio.data.model.Song, height: Int, saved: Boolean, allowed: () -> Boolean) =
