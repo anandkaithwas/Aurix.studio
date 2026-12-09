@@ -1235,6 +1235,7 @@ class MixEngine(
     }
 
     companion object {
+        private const val DJ_SEGMENT_START_TOLERANCE_MS = 5_000L
         private const val TAG = "PrismMix"
         /** Automix's moves kept as heard ([recentMoves]). */
         const val RECENT_MOVES = 16
