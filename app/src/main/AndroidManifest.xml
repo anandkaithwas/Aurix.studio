@@ -8,7 +8,7 @@
     <!-- Saving lyrics into your music files on Android 9 and older (newer ones ask per change instead). -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- Prism Connect: finding speakers and TVs on the Wi-Fi (SSDP multicast). -->
+    <!-- Aurix Connect: finding speakers and TVs on the Wi-Fi (SSDP multicast). -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
@@ -23,18 +23,18 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
-    <!-- Installing Prism's own updates from GitHub (the listener confirms each in Android's installer). -->
+    <!-- Installing Aurix's own updates from GitHub (the listener confirms each in Android's installer). -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
-    <!-- Only to open Android's "uninstall Prism?" prompt when moving to the newly signed Prism. -->
+    <!-- Only to open Android's "uninstall Aurix?" prompt when moving to the newly signed Aurix. -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
-    <!-- Prism's lock screen (off by default; asked for only when it's turned on). Android lets a screen start from the
-         background only with "Display over other apps", which is the only reason it's here: Prism never draws over
+    <!-- Aurix's lock screen (off by default; asked for only when it's turned on). Android lets a screen start from the
+         background only with "Display over other apps", which is the only reason it's here: Aurix never draws over
          other apps. The full-screen intent is the fallback when that isn't allowed: it comes up later, as the phone wakes. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
 
-    <!-- Prism TV (1.8.0): the same APK on Android TV and Google TV. A TV has no touchscreen, often no Wi-Fi (Ethernet),
+    <!-- Aurix TV (1.8.0): the same APK on Android TV and Google TV. A TV has no touchscreen, often no Wi-Fi (Ethernet),
          camera or autofocus; none of them is needed (microphone and camera are declared above). -->
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
@@ -68,7 +68,7 @@
         android:theme="@style/Theme.Prism"
         tools:targetApi="36">
 
-        <!-- Profiling from adb: only the side-by-side test copy ("Prism Dev", build.gradle.kts). -->
+        <!-- Profiling from adb: only the side-by-side test copy ("Aurix Dev", build.gradle.kts). -->
         <profileable
             android:shell="${profileable}"
             tools:targetApi="29" />
@@ -82,13 +82,13 @@
             android:supportsPictureInPicture="true"
             android:resizeableActivity="true"
             android:windowSoftInputMode="adjustResize">
-            <!-- Holding the "Prism" Quick Settings tile opens Prism. -->
+            <!-- Holding the "Aurix" Quick Settings tile opens Aurix. -->
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
             </intent-filter>
             <!-- A music app for "Play music" and default-music-app pickers (#548): the MAIN + APP_MUSIC selector, and the
                  older MUSIC_PLAYER action. Here, on the screen itself, not on the icon aliases: no LAUNCHER category, so
-                 no second icon, and it works whichever icon is chosen. Prism just opens. -->
+                 no second icon, and it works whichever icon is chosen. Aurix just opens. -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.APP_MUSIC" />
@@ -105,20 +105,20 @@
                 <data android:scheme="https" />
                 <data android:host="music.youtube.com" />
             </intent-filter>
-            <!-- YouTube / YouTube Music links shared from other apps ("Play in Prism"). -->
+            <!-- YouTube / YouTube Music links shared from other apps ("Play in Aurix"). -->
             <intent-filter android:label="@string/open_in_prism">
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
-            <!-- Looks (1.7.3): a .prismlook file (a zip) sent to Prism or opened with it. -->
+            <!-- Looks (1.7.3): a .prismlook file (a zip) sent to Aurix or opened with it. -->
             <intent-filter android:label="@string/open_in_prism">
                 <action android:name="android.intent.action.SEND" />
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="application/zip" />
             </intent-filter>
-            <!-- An audio file opened from a file manager ("Open with Prism", 1.8.5): it plays from the file (OpenedAudio). -->
+            <!-- An audio file opened from a file manager ("Open with Aurix", 1.8.5): it plays from the file (OpenedAudio). -->
             <intent-filter android:label="@string/open_in_prism">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -134,7 +134,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="prism" android:host="lastfm" />
-                <!-- A Prism TV's pairing QR code (1.8.0). -->
+                <!-- A Aurix TV's pairing QR code (1.8.0). -->
                 <data android:scheme="prism" android:host="pair" />
             </intent-filter>
         </activity>
@@ -191,7 +191,7 @@
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
 
-        <!-- Prism TV (1.8.0): the TV launcher's entry, with its own screens for a remote (ui/tv). On a TV the phone's
+        <!-- Aurix TV (1.8.0): the TV launcher's entry, with its own screens for a remote (ui/tv). On a TV the phone's
              screen above sends itself here. -->
         <activity
             android:name=".TvActivity"
@@ -206,7 +206,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Prism's screensaver (1.8.0), where the TV or phone lets you pick one: the ambient screen. -->
+        <!-- Aurix's screensaver (1.8.0), where the TV or phone lets you pick one: the ambient screen. -->
         <service
             android:name=".ui.tv.PrismDream"
             android:exported="true"
@@ -218,7 +218,7 @@
             </intent-filter>
         </service>
 
-        <!-- "Hey Google, play … on Prism": Assistant only offers apps that take this as music sources (Gemini keeps its own
+        <!-- "Hey Google, play … on Aurix": Assistant only offers apps that take this as music sources (Gemini keeps its own
              short list of linked services, and doesn't use it: #362). It runs over the lock screen (the phone sits locked in the car), where it shows nothing and closes at once. -->
         <activity
             android:name=".playback.VoicePlayActivity"
@@ -519,7 +519,7 @@
             android:name=".download.CancelDownloadsReceiver"
             android:exported="false" />
 
-        <!-- Results from Android's installer while Prism updates itself. -->
+        <!-- Results from Android's installer while Aurix updates itself. -->
         <receiver
             android:name=".data.UpdateInstallReceiver"
             android:exported="false" />
@@ -542,7 +542,7 @@
             </intent-filter>
         </service>
 
-        <!-- Quick Settings: "Prism" plays or pauses what's lined up (1.7.8). -->
+        <!-- Quick Settings: "Aurix" plays or pauses what's lined up (1.7.8). -->
         <service
             android:name=".playback.PlayTileService"
             android:exported="true"
@@ -553,7 +553,7 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
-        <!-- Quick Settings: "Recognize song" opens Prism already listening. -->
+        <!-- Quick Settings: "Recognize song" opens Aurix already listening. -->
         <service
             android:name=".data.recognize.RecognizeTileService"
             android:exported="true"
@@ -567,7 +567,7 @@
 
         <!--
              1.8.3 (#388's log): ONNX Runtime (Sing) brings a content provider that runs at every start-up to set up its
-             telemetry, and fails there anyway (its native library is only downloaded with Sing). Prism sends nothing
+             telemetry, and fails there anyway (its native library is only downloaded with Sing). Aurix sends nothing
              anywhere and Sing loads the library itself when used, so the provider is left out.
         -->
         <provider
