@@ -39,7 +39,7 @@
     <string name="widget_recognize_listen">Recognize a song</string>
     <string name="widget_recognize_open">Recognized songs</string>
     <string name="widget_recognize_play">Play the song recognized</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">Now playing</string>
     <string name="widget_nothing">Nothing playing</string>
     <string name="widget_tap_to_play">Tap play to pick up where you left off</string>
@@ -74,7 +74,7 @@
     <string name="paste_a_look_code">Paste a Look code</string>
     <string name="a_code_someone_sent_you">A code someone sent you</string>
     <string name="open_a_look_file">Open a Look file</string>
-    <string name="a_prismlook_file_with_its_photos">A .prismlook file, with its photos and font</string>
+    <string name="a_prismlook_file_with_its_photos">A .aurixlook file, with its photos and font</string>
     <string name="name">Name</string>
     <string name="my_look">My Look</string>
     <string name="saved">Saved \"%1$s\"</string>
@@ -502,7 +502,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">Aurix.Studio makes yours around the artists you play, with some of YouTube Music\'s in between. YouTube Music\'s are the ones it sends for your account, as they come.</string>
-    <string name="quick_picks_from_keywords">quick picks source youtube music own recommendations prism</string>
+    <string name="quick_picks_from_keywords">quick picks source youtube music own recommendations Aurix</string>
     <string name="without_the_albums_and_songs_prism">Without the albums and songs Aurix.Studio adds from your plays</string>
     <string name="speed_dial_starts_with_youtube_music">Speed dial starts with YouTube Music\'s own tiles and fills up with what you play most on this phone. On, it keeps to YouTube Music\'s. When YouTube Music has none (signed out, or offline), yours still show.</string>
     <string name="customize_button_on_home">Customize button on Home</string>
@@ -1357,8 +1357,8 @@
     <string name="dh_dm" formatted="false">%,dh %dm</string>
     <string name="show_minutes">Show minutes</string>
     <string name="show_hours">Show hours</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">the same time last month</string>
     <string name="the_month_before">the month before</string>
     <string name="the_30_days_before">the 30 days before</string>
@@ -1413,7 +1413,7 @@
     <string name="smart_shuffle_finds_played">Smart Shuffle finds played</string>
     <string name="songs_recognized">Songs recognized</string>
     <string name="release_radar_finds">Release Radar finds</string>
-    <string name="your_year_in_prism">YOUR YEAR IN PRISM</string>
+    <string name="your_year_in_prism">YOUR YEAR IN AURIX</string>
     <string name="more_than_listening">MORE THAN\nLISTENING</string>
     <string name="more_music">MORE MUSIC</string>
     <string name="less_music">LESS MUSIC</string>
@@ -1546,7 +1546,7 @@
     <string name="photo_s_color">Photo\'s color</string>
     <string name="artist_album_playlist_page_color_color">artist album playlist page color color photo accent picture</string>
     <string name="font">Font</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">typeface custom ttf otf outfit prism system clean manrope geometric plus jakarta sans airy urbanist rounded nunito editorial serif fraunces mono geist legible atkinson hyperlegible dyslexia dyslexic opendyslexic accessibility</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">typeface custom ttf otf outfit Aurix system clean manrope geometric plus jakarta sans airy urbanist rounded nunito editorial serif fraunces mono geist legible atkinson hyperlegible dyslexia dyslexic opendyslexic accessibility</string>
     <string name="type">Heading style</string>
     <string name="classic_1_6_bold_headings_titles">classic 1.6 bold headings titles old look</string>
     <string name="classic_type">Classic type</string>
@@ -1782,7 +1782,7 @@
     <string name="voice_search_offline">Aurix.Studio couldn\'t search: check the connection</string>
     <string name="radio_continue_similar">radio continue similar</string>
     <string name="autoplay_from">Autoplay from</string>
-    <string name="radio_your_music_prism_radio_youtube">radio your music prism radio youtube offline local</string>
+    <string name="radio_your_music_prism_radio_youtube">radio your music Aurix radio youtube offline local</string>
     <string name="music_videos_audio">music videos audio</string>
     <string name="everywhere">Everywhere</string>
     <string name="songs_not_videos_music_videos_audio">songs not videos music videos audio</string>
@@ -1934,9 +1934,9 @@
     <string name="merge_liked_music_video_duplicate_same">merge liked music video duplicate same song twice</string>
     <string name="hide_the_status_bar">Hide the status bar</string>
     <string name="status_bar_clock_notifications_full_screen">status bar clock notifications full screen immersive</string>
-    <string name="volume_independent_app_volume_prism_s">volume independent app volume prism\'s own system media</string>
+    <string name="volume_independent_app_volume_prism_s">volume independent app volume Aurix\'s own system media</string>
     <string name="lyrics_style">Lyrics style</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism classic karaoke bold card glow typewriter calm animation sweep fill</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix classic karaoke bold card glow typewriter calm animation sweep fill</string>
     <string name="lyrics_bold_thin_light_heavy_font">lyrics bold thin light heavy font weight</string>
     <string name="lyrics_gap_room_between_lines">lyrics gap room between lines</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">lyrics dim faint brightness opacity inactive</string>
@@ -1980,7 +1980,7 @@
     <string name="android_auto_car_buttons_shuffle_like">android auto car buttons shuffle like radio</string>
     <string name="connections">Connections</string>
     <string name="speakers_tvs_browser">Speakers, TVs &amp; browser</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect cast remote handoff</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect cast remote handoff</string>
     <string name="rich_presence_status">rich presence status</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">lastfm last.fm scrobble scrobbling</string>
     <string name="sharing_and_links">Sharing and links</string>
@@ -2078,7 +2078,7 @@
     <string name="content_country">Content country</string>
     <string name="region_location_gl">region location gl</string>
     <string name="cast_casting_google_cast_google_tv">cast casting google cast google tv dlna upnp tv television speaker receiver avr sonos chromecast nest play on output</string>
-    <string name="web_remote_computer_laptop_tablet_browser">web remote computer laptop tablet browser control prism connect</string>
+    <string name="web_remote_computer_laptop_tablet_browser">web remote computer laptop tablet browser control Aurix connect</string>
     <string name="web_remote_url_link_ip">web remote url link ip</string>
     <string name="web_remote_pair_code_browser">web remote pair code browser</string>
     <string name="browser_pairing_code">Browser pairing code</string>
@@ -4610,7 +4610,7 @@
     <string name="lyrics_animation_keywords">lyrics animation motion moving sweep fill grow bolder typewriter karaoke still none</string>
     <string name="lyrics_word_by_word_keywords">line synced line timed karaoke fill word timings</string>
     <string name="lyrics_glow_keywords">glow halo light around the words neon</string>
-    <string name="lyrics_start_from_keywords">template preset starting point prism classic karaoke bold card glow typewriter calm</string>
+    <string name="lyrics_start_from_keywords">template preset starting point Aurix classic karaoke bold card glow typewriter calm</string>
     <string name="lyrics_animation">Lyrics animation</string>
     <string name="lyrics_word_by_word">Lyrics word by word on every line</string>
     <string name="lyrics_on_bold_card">Lyrics on Bold card</string>
