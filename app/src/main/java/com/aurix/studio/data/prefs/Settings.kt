@@ -462,8 +462,6 @@ data class BehaviorPrefs(
      * all of them, as before. Read by [AppSettings.effective] and the lock screen's layout.
      */
     val performanceKeeps: Set<PerformancePart> = emptySet(),
-    /** I55 (1.8.9): re-read Spotify playlists and Liked Songs daily on mobile data too, not only Wi-Fi. Off by default. */
-    val spotifyMobileData: Boolean = false,
     /** 1.8.6: Canvas's choices beyond Off / On the cover / Full screen ([CanvasPrefs.enabled], [CanvasPrefs.fillsBackground]). */
     val canvas: CanvasPrefs = CanvasPrefs(),
     /**
@@ -512,14 +510,6 @@ data class CanvasPrefs(
     /** ...on mobile data as well (off: they're saved once on Wi-Fi). */
     val withDownloadsCellular: Boolean = false,
     /**
-     * 1.8.7.6, "Spotify's canvas first": signed in to Spotify with the web-player session, a song's canvas is asked of
-     * Spotify before Prism's animated covers ([com.aurix.studio.data.canvas.SpotifyCanvasSource]). Off by default, not
-     * part of a Look; unofficial.
-     */
-    val spotifyFirst: Boolean = false,
-    /** The one-time offer of [spotifyFirst] (after a session sign-in) was answered, or the switch was set by hand. */
-    val spotifyOffered: Boolean = false,
-    /**
      * #550 (1.8.8.5), "Move in battery saver": Canvas and animated covers keep moving with battery saver on (by default
      * they hold their frame then, [com.aurix.studio.ui.player.canvasMoves]). Heat, Reduce motion and Performance mode
      * still hold them. Off by default, not part of a Look.
@@ -534,12 +524,11 @@ data class CanvasPrefs(
 
 /** #596 (1.8.8.5): what Immersive mode's canvas is ([CanvasPrefs.immersiveSource]). */
 enum class ImmersiveCanvasSource {
-    SAME, SPOTIFY, COVER, VIDEO;
+    SAME, COVER, VIDEO;
 
     val label: String
         get() = when (this) {
             SAME -> tr(R.string.immersive_canvas_same)
-            SPOTIFY -> tr(R.string.spotify_canvas)
             COVER -> tr(R.string.animated_cover)
             VIDEO -> tr(R.string.immersive_canvas_video)
         }
@@ -1024,8 +1013,6 @@ enum class MenuAction(val group: MenuGroup, val fromPlayer: Boolean = false, val
     PREVIOUS(MenuGroup.PLAYING, true), NEXT(MenuGroup.PLAYING, true), DJ(MenuGroup.PLAYING, true), EQUALIZER(MenuGroup.PLAYING, true),
     SLEEP(MenuGroup.PLAYING), SPEED_PITCH(MenuGroup.PLAYING), OUTPUT(MenuGroup.PLAYING), IMMERSIVE(MenuGroup.PLAYING),
     VIDEO_DOWNLOAD(MenuGroup.PLAYING), LISTEN_TOGETHER(MenuGroup.PLAYING), BEST_PART(MenuGroup.PLAYING),
-    /** 1.8.7.6: "Spotify canvas" for this song, on or off: Spotify's own loop, apart from the animated cover and Prism Canvas. */
-    SPOTIFY_CANVAS(MenuGroup.PLAYING),
     /** "Animated cover" for this song, on or off (names are stored). */
     ANIMATED_COVER(MenuGroup.PLAYING),
     /** 1.8.6: "Canvas" for this song, on or off: its loop from the music video, apart from its animated cover. */
@@ -2089,7 +2076,7 @@ data class AppSettings(
             // 1.8.7 (#336): no fast refresh rate asked of the screen either.
             // 1.8.7.6: Spotify's canvas first pauses too (it no longer hangs on Canvas being on).
             behavior = behavior.copy(
-                canvas = if (!canvas) behavior.canvas else behavior.canvas.copy(enabled = false, fillsBackground = false, useVideos = false, spotifyFirst = false),
+                canvas = if (!canvas) behavior.canvas else behavior.canvas.copy(enabled = false, fillsBackground = false, useVideos = false),
                 smoothScrolling = false,
             ),
             visualizer = if (visualizerPaused) VisualizerStyle.OFF else visualizer,
@@ -2577,8 +2564,6 @@ class SettingsRepository(
         val smoothScrolling = booleanPreferencesKey("smooth_scrolling")
         /** #614 (1.8.8.5, [BehaviorPrefs.performanceKeeps]): part names, comma-separated. */
         val performanceKeeps = stringPreferencesKey("performance_keeps")
-        /** I55 (1.8.9, [BehaviorPrefs.spotifyMobileData]): daily Spotify re-read on mobile data too. */
-        val spotifyMobileData = booleanPreferencesKey("spotify_mobile_data")
         /** 1.8.7.6 ([BehaviorPrefs.supported]). */
         val supported = booleanPreferencesKey("supported")
         // 1.8.6 ([CanvasPrefs], in [BehaviorPrefs]).
@@ -2589,9 +2574,6 @@ class SettingsRepository(
         val canvasLyrics = booleanPreferencesKey("canvas_lyrics")
         val canvasLighter = booleanPreferencesKey("canvas_lighter")
         val canvasVideosCellular = booleanPreferencesKey("canvas_videos_cellular")
-        /** 1.8.7.6 ([CanvasPrefs.spotifyFirst], [CanvasPrefs.spotifyOffered]). */
-        val canvasSpotifyFirst = booleanPreferencesKey("canvas_spotify_first")
-        val canvasSpotifyOffered = booleanPreferencesKey("canvas_spotify_offered")
         /** 1.8.8.5 (#550, [CanvasPrefs.movesInSaver]). */
         val canvasMovesInSaver = booleanPreferencesKey("canvas_moves_in_saver")
         /** 1.8.8.5 (#596, [CanvasPrefs.immersiveSource]). */
@@ -2760,12 +2742,8 @@ class SettingsRepository(
                 "smooth_scrolling",
                 // 1.8.8.5 (#614): what Performance mode leaves running is about the phone, like the mode itself.
                 "performance_keeps",
-                // 1.8.9 (I55): whether Spotify's daily re-read runs on mobile data too is about data usage, not a look.
-                "spotify_mobile_data",
                 // 1.8.7.6: "I've supported Prism" is the listener's word, never a Look's.
                 "supported",
-                // 1.8.7.6: where a canvas comes from (Spotify, with the listener's own sign-in), and its one-time offer.
-                "canvas_spotify_first", "canvas_spotify_offered",
                 // 1.8.8: whether Sing's button shows on the lyrics is how you use Sing, not a look.
                 "lyrics_sing_button",
                 // 1.8.8.5 (#616): the screen in a car without Android Auto, and which Bluetooth device is the car: this phone's own.
@@ -3101,7 +3079,6 @@ class SettingsRepository(
                 smoothScrolling = p[K.smoothScrolling] ?: d.behavior.smoothScrolling,
                 performanceKeeps = p[K.performanceKeeps]?.let { v -> v.split(',').mapNotNull { n -> PerformancePart.entries.firstOrNull { it.name == n } }.toSet() }
                     ?: d.behavior.performanceKeeps,
-                spotifyMobileData = p[K.spotifyMobileData] ?: d.behavior.spotifyMobileData,
                 supported = p[K.supported] ?: d.behavior.supported,
                 canvas = CanvasPrefs(
                     covers = p[K.canvasCovers] ?: d.behavior.canvas.covers,
@@ -3116,8 +3093,6 @@ class SettingsRepository(
                     onCellular = p[K.canvasOnCellular] ?: d.behavior.canvas.onCellular,
                     withDownloads = p[K.canvasWithDownloads] ?: d.behavior.canvas.withDownloads,
                     withDownloadsCellular = p[K.canvasWithDownloadsCellular] ?: d.behavior.canvas.withDownloadsCellular,
-                    spotifyFirst = p[K.canvasSpotifyFirst] ?: d.behavior.canvas.spotifyFirst,
-                    spotifyOffered = p[K.canvasSpotifyOffered] ?: d.behavior.canvas.spotifyOffered,
                     movesInSaver = p[K.canvasMovesInSaver] ?: d.behavior.canvas.movesInSaver,
                     immersiveSource = p.enum(K.canvasImmersiveSource, d.behavior.canvas.immersiveSource),
                 ),
@@ -4008,7 +3983,6 @@ class SettingsRepository(
         it[K.performanceKeeps] = PerformancePart.entries.filter { p -> p.name in now }.joinToString(",") { p -> p.name }
     }
     fun setSupported(v: Boolean) = edit { it[K.supported] = v }
-    fun setSpotifyMobileData(v: Boolean) = edit { it[K.spotifyMobileData] = v }
     // 1.8.6 Canvas ([CanvasPrefs]).
     fun setCanvasCovers(v: Boolean) = edit { it[K.canvasCovers] = v }
     fun setCanvasUseVideos(v: Boolean) = edit { it[K.canvasUseVideos] = v }
@@ -4037,16 +4011,6 @@ class SettingsRepository(
     fun setCanvasMovesInSaver(v: Boolean) = edit { it[K.canvasMovesInSaver] = v }
     fun setCanvasImmersiveSource(v: ImmersiveCanvasSource) = edit { it[K.canvasImmersiveSource] = v.name }
     fun setCanvasVideosOnCellular(v: Boolean) = edit { it[K.canvasVideosCellular] = v }
-    /** 1.8.7.6, the switch in Canvas's sheet: set by hand, the one-time offer is never shown again. */
-    fun setCanvasSpotifyFirst(v: Boolean) = edit { it[K.canvasSpotifyFirst] = v; it[K.canvasSpotifyOffered] = true }
-    /**
-     * 1.8.7.6, the one-time offer after a Spotify sign-in: "Turn on" ([turnOn]) sets the switch; either answer means it
-     * is never offered again. (Not a setter: the switch's one home is Canvas's sheet on Player.)
-     */
-    fun answerSpotifyCanvasOffer(turnOn: Boolean) = edit {
-        if (turnOn) it[K.canvasSpotifyFirst] = true
-        it[K.canvasSpotifyOffered] = true
-    }
     fun setShuffleButton(v: ShuffleButton) = edit { it[K.shuffleButton] = v.name }
     fun setAddToQueue(v: AddToQueue) = edit { it[K.addToQueue] = v.name }
     fun setTapSong(v: TapSong) = edit { it[K.tapSong] = v.name }
