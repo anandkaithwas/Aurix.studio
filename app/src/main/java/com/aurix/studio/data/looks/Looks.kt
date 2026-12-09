@@ -87,12 +87,13 @@ object Backgrounds {
 }
 
 /**
- * Looks as text to share (`PRISMLOOK1:` and the Look deflated, in URL-safe Base64), like Blend codes: small enough for a
+ * Looks as text to share (`AURIXLOOK1:` and the Look deflated, in URL-safe Base64), like Blend codes: small enough for a
  * QR code when it has no photo or font of its own ([MAX_QR_CHARS]). Only the name, the look settings and the icon style
  * travel; reading one keeps only settings a Look may hold, each with the right kind of value ([sanitized]).
  */
 object LookCode {
-    const val PREFIX = "PRISMLOOK1:"
+    const val PREFIX = "AURIXLOOK1:"
+    private const val LEGACY_PREFIX = "PRISMLOOK1:"
     /** What fits in a QR code at medium error correction, with room to spare. */
     const val MAX_QR_CHARS = 1_800
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = false }
@@ -115,9 +116,12 @@ object LookCode {
     /** The Look code somewhere in [text] (a message, a scanned QR code), or null. */
     fun findIn(text: String?): String? {
         val t = text ?: return null
-        val at = t.indexOf(PREFIX)
-        if (at < 0) return null
-        val body = t.substring(at + PREFIX.length).takeWhile { it.isLetterOrDigit() || it == '-' || it == '_' }
+        // Accept codes made by older app versions, but normalize them to the current Aurix prefix.
+        val prefixes = listOf(PREFIX, LEGACY_PREFIX)
+        val match = prefixes.mapNotNull { prefix -> t.indexOf(prefix).takeIf { it >= 0 }?.let { it to prefix } }
+            .minByOrNull { it.first } ?: return null
+        val (at, prefix) = match
+        val body = t.substring(at + prefix.length).takeWhile { it.isLetterOrDigit() || it == '-' || it == '_' }
         return if (body.isEmpty()) null else PREFIX + body
     }
 
