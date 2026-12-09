@@ -274,7 +274,8 @@ private fun RhReplayNotices(rewindChanged: Boolean, recapChanged: Boolean, miles
 }
 
 /** The root's line for Recommendations & history: only what's on the page itself, and "History paused" while it is. */
-fun recommendationsHistoryValue(s: AppSettings, dark: Boolean): String = SettingsSection.LIBRARY.summary(s, dark)
+fun recommendationsHistoryValue(s: AppSettings, dark: Boolean): String =
+    if (HistoryPause.isPaused(s.behavior.historyPausedUntil)) pauseText(s.behavior.historyPausedUntil) else tr(R.string.tune_radios)
 
 /** The look settings "Reset this page" puts back: none (recommendations and history aren't part of a look; the page resets its rows itself). */
 val recommendationsHistoryLookKeys: List<String> = emptyList()

@@ -2675,7 +2675,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val segment = DjSegmentPlanner.aroundBestPart(marker, tempo, duration)
             ?: DjSegmentPlanner.choose(c.waves.shape(song.id), tempo, duration)
         if (segment != null) {
-            if (djSegments.size >= 64 && song.id !in djSegments) djSegments.clear()
+            if (djSegments.size >= 64 && !djSegments.containsKey(song.id)) djSegments.clear()
             djSegments[song.id] = segment
         } else {
             djSegments.remove(song.id)

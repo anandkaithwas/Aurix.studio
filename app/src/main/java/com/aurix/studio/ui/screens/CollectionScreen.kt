@@ -220,9 +220,6 @@ fun CollectionScreen(type: CollectionType, id: String, initialGenre: String?, bo
         }
     }
     val prismLists by c.prismLibrary.lists.collectAsState()
-    // A Spotify playlist's Prism playlist (1.8.1): kept in step with Spotify as it opens. Spotify itself is only built
-    // when it's connected (most never connect it).
-    if (type == CollectionType.PRISM) LaunchedEffect(id) { com.aurix.studio.data.spotify.Spotify.pageOpened(c.app, id) { c.spotify } }
     val page: Load<LiveCollection> = when (type) {
         CollectionType.PRISM -> {
             val list = prismLists.firstOrNull { it.id == id }

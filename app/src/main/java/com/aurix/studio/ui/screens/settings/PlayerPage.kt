@@ -355,17 +355,9 @@ internal fun CanvasOptions() {
     SwitchRow(
         tr(R.string.canvas_loops_from_videos), kinds.videos, info = tr(R.string.canvas_use_videos_info), changed = ch("canvas_use_videos"),
     ) { prefs.setCanvasKinds(covers = kinds.covers, videos = it) }
-    // 1.8.7.6 (owner, 2026-11-16): Spotify's own canvas first, for those signed in to Spotify with the session sign-in
-    // (hidden otherwise), whatever Canvas and "Animated covers" say: it works with both off. Its loops follow the
-    // mobile-data switch below, which then shows too.
-    val spotifySession by com.aurix.studio.data.spotify.SpotifySessionNow.on.collectAsState()
-    val spotifyShown = spotifySession
-    if (spotifyShown) SwitchRow(
-        tr(R.string.spot_canvas_first), c.spotifyFirst, info = tr(R.string.spot_canvas_first_info), changed = ch("canvas_spotify_first"),
-    ) { prefs.setCanvasSpotifyFirst(it) }
     // Its mobile-data switch sits with it (owner, 2026-11-13: everything Canvas under Canvas), not among the chips of
     // Downloads & data's "Use mobile data for".
-    if (kinds.videos || (spotifyShown && c.spotifyFirst)) SwitchRow(
+    if (kinds.videos) SwitchRow(
         tr(R.string.use_mobile_data), c.videosOnCellular, info = tr(R.string.canvas_from_videos_info), changed = ch("canvas_videos_cellular"),
     ) { prefs.setCanvasVideosOnCellular(it) }
     if (kinds.covers && kinds.videos) ChoiceRow(
@@ -387,15 +379,15 @@ internal fun CanvasOptions() {
     if (kinds.videos && s.behavior.canvas.fillsBackground) SwitchRow(
         tr(R.string.canvas_lyrics), c.lyrics, info = tr(R.string.canvas_lyrics_info), changed = ch("canvas_lyrics"),
     ) { prefs.setCanvasLyrics(it) }
-    // 1.8.8.5 (#550): for whatever moves (the loops, animated covers, Spotify's canvas), last in the sheet.
-    if (canvasAnyMoves(s, spotifyShown)) SwitchRow(
+    // 1.8.8.5 (#550): for the loops and animated covers, last in the sheet.
+    if (canvasAnyMoves(s)) SwitchRow(
         tr(R.string.canvas_moves_in_saver), c.movesInSaver, info = tr(R.string.canvas_moves_in_saver_info), changed = ch("canvas_moves_in_saver"),
     ) { prefs.setCanvasMovesInSaver(it) }
 }
 
 /** #550: anything Canvas shows can move (so "Move in battery saver" has something to do). */
-internal fun canvasAnyMoves(s: com.aurix.studio.data.prefs.AppSettings, spotifySession: Boolean): Boolean =
-    CanvasKinds.shown(s).let { it.covers || it.videos } || (spotifySession && s.behavior.canvas.spotifyFirst)
+internal fun canvasAnyMoves(s: com.aurix.studio.data.prefs.AppSettings): Boolean =
+    CanvasKinds.shown(s).let { it.covers || it.videos }
 
 // ---------------------------------------------------------------------------- On it
 
@@ -594,8 +586,7 @@ private fun ImmersiveOptions() {
         onPick = { prefs.setImmersiveBackground(it) },
     ) { LyricsSample(currentLook().withoutCard(s.lyricsOthersAlpha), Modifier.fillMaxWidth(), ground = backgroundSample(it, immersive = true), size = 0.7f, lines = 2) }
     // #596 (1.8.8.5): Immersive's own canvas, the player's as Prism comes; only while something of Canvas can show.
-    val spotifySession by com.aurix.studio.data.spotify.SpotifySessionNow.on.collectAsState()
-    if (canvasAnyMoves(s, spotifySession)) ChoiceRow(
+    if (canvasAnyMoves(s)) ChoiceRow(
         tr(R.string.immersive_canvas_source), com.aurix.studio.data.prefs.ImmersiveCanvasSource.entries, s.behavior.canvas.immersiveSource, { it.label },
         info = tr(R.string.immersive_canvas_source_info), changed = ch("canvas_immersive_source"),
     ) { prefs.setCanvasImmersiveSource(it) }
@@ -774,11 +765,6 @@ val playerIndex: List<SettingEntry> by lazy {
                 page, g.cover, tr(R.string.canvas_loops_from_videos),
                 tr(R.string.canvas) + " " + tr(R.string.canvas_use_videos) + " " + tr(R.string.canvas_use_videos_keywords) + " " + tr(R.string.music_videos_label),
             ),
-            // 1.8.7.6: only while signed in to Spotify with the session sign-in.
-            SettingEntry(
-                page, g.cover, tr(R.string.spot_canvas_first), tr(R.string.spot_canvas_first_keywords),
-                needs = Needs(tr(R.string.spot_signin_title)) { com.aurix.studio.data.spotify.SpotifySessionNow.on.value },
-            ),
             SettingEntry(page, g.cover, tr(R.string.use_mobile_data), tr(R.string.canvas_from_videos) + " " + tr(R.string.cellular_mobile_data) + " " + tr(R.string.canvas), needs = canvasVideos),
             SettingEntry(page, g.cover, tr(R.string.canvas_both), tr(R.string.canvas_both_keywords), needs = canvasBoth),
             SettingEntry(page, g.cover, tr(R.string.canvas_lighter), tr(R.string.canvas_lighter_keywords), needs = canvasVideos),
@@ -798,7 +784,7 @@ val playerIndex: List<SettingEntry> by lazy {
             // 1.8.8.5 (#550).
             SettingEntry(
                 page, g.cover, tr(R.string.canvas_moves_in_saver), tr(R.string.canvas_moves_in_saver_keywords),
-                needs = turnOn(tr(R.string.animated_covers) + " · " + tr(R.string.canvas)) { canvasAnyMoves(it, com.aurix.studio.data.spotify.SpotifySessionNow.on.value) },
+                needs = turnOn(tr(R.string.animated_covers) + " · " + tr(R.string.canvas)) { canvasAnyMoves(it) },
             ),
             // On it: one editor for what's on the player (found by each part's name too).
             SettingEntry(
