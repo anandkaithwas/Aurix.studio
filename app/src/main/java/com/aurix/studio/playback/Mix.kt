@@ -348,7 +348,7 @@ class MixEngine(
         val dur = main.duration.takeIf { it != C.TIME_UNSET && it > 0 } ?: return 500
         // 1.8.8: the listener's own transition for this pair, planned by its own points (up to 90 s before the end).
         val saved = savedNext(item)?.fit(dur)
-        val segment = if (djMode()) djSegment(item.mediaId) else null
+        val segment = if (djMode()) djSegment(item.mediaId)?.takeIf { main.currentPosition < it.endMs - 1_000L } else null
         // 1.8.8 Automix: only with Crossfade on (it's one of its choices).
         val moves = chosen != null && automixOn() && !(segment != null)
         // With Auto, plans are made as early as the longest blend could need (with Automix, the earliest a move starts).
@@ -652,7 +652,7 @@ class MixEngine(
             item, if (dur < 30_000) MixWhy.SHORT else MixWhy.NEXT_SHORT,
             "a song too short to blend (${dur / 1000} s, next ${nextDur.takeIf { it != Long.MAX_VALUE }?.let { it / 1000 } ?: "?"} s)",
         )
-        val endingSegment = if (djMode()) djSegment(item.mediaId) else null
+        val endingSegment = if (djMode()) djSegment(item.mediaId)?.takeIf { main.currentPosition < it.endMs - 1_000L } else null
         val end = endingSegment?.endMs ?: (a?.lastSoundMs?.takeIf { it in dur / 2..dur } ?: dur)
         var start = end - len
         // Silence before the next song's music is skipped (up to 10 s; a quiet intro is music, and stays).
