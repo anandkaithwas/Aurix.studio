@@ -594,24 +594,16 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     // The song's two switches in the ⋯ menu: its animated cover off, its loop from the video off. One leaves the other.
     val coverHidden = song.id in c.canvas.hidden.collectAsState().value
     val loopHidden = song.id in c.canvas.hiddenLoops.collectAsState().value
-    // 1.8.7.6, "Spotify's canvas first": Spotify's loop takes the animated cover's place. It is fetched only where Canvas's
-    // loops may be ("Use mobile data" in Canvas's sheet, Data saver), and the song's "Animated cover" switch hides it too.
-    val spotifyCanvas = c.canvas.spotifyAsked()
-    val spotifyNet = com.aurix.studio.data.canvas.canvasNetworkAllowed(settings, metered)
-    // The song's "Spotify canvas" switch, apart from its "Animated cover" (owner, 2026-11-16).
-    val spotifyHidden = song.id in c.canvas.hiddenSpotify.collectAsState().value
-    val coverWanted = com.aurix.studio.data.canvas.canvasCoverWanted(settings, coverHidden, spotify = spotifyCanvas, spotifyHidden = spotifyHidden)
-    val cachedCanvas = if (coverWanted) c.canvas.cached(song, spotifyOk = spotifyNet && !spotifyHidden, prismOk = !coverHidden) else null
+    val coverWanted = com.aurix.studio.data.canvas.canvasCoverWanted(settings, coverHidden)
+    val cachedCanvas = if (coverWanted) c.canvas.cached(song) else null
     val songCanvas = rememberSongCanvas(
         song.id, cachedCanvas, song.album?.title, settings.behavior.canvas.enabled,
         canvasPrefs.covers, canvasPrefs.useVideos, canvasPrefs.videoFirst, canvasPrefs.lighter, settings.behavior.canvas.fillsBackground,
-        spotifyCanvas,
-        // The song's own choices from the ⋯ menu (another part, "Use:", "Not this video"): looked at again.
+        // The song's own choices from the ⋯ menu ("Use:" and "Not this video"): looked at again.
         c.canvasClips.changes.collectAsState().value,
-        coverHidden, loopHidden, spotifyHidden,
+        coverHidden, loopHidden,
     ) { shown, show ->
-        // 1.8.7.6: Spotify's canvas plays with Prism's own Canvas off too (its own switch alone decides it).
-        if (!settings.behavior.canvas.enabled && !spotifyCanvas) { show(null); return@rememberSongCanvas }
+        if (!settings.behavior.canvas.enabled) { show(null); return@rememberSongCanvas }
         // Loops from music videos only while Canvas itself is on (both of Prism's switches off keeps their flags).
         val useVideos = settings.behavior.canvas.enabled && canvasPrefs.useVideos
         // 1.8.7: the wait for the loop, step by step, from here to its first frame drawn ([CanvasTimes]).
@@ -629,19 +621,17 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
         val coverAllowed = !(metered && (!settings.behavior.canvas.onCellular || settings.dataSaver)) || c.canvas.isSaved(song)
         val isSong = com.aurix.studio.data.canvas.ClipGate.isSong(song)
         val choice = if (useVideos) c.canvasClips.choice(song.id) else null
-        // 1.8.7: where the video comes first anyway, its loop is asked for beside the cover's lookup, not after it.
-        // 1.8.7.6: while Spotify's canvas is tried for the song, only the song's own choice puts its video first.
-        val loopFirst = useVideos && com.aurix.studio.data.canvas.playerLoopFirst(settings, metered, choice, loopHidden, isSong, spotifyTried = spotifyCanvas && spotifyNet && !spotifyHidden)
-        // The animated cover only when it may play ([canvasCoverWanted]), Spotify's canvas first in its place (1.8.7.6),
-        // and Spotify's loop shown when it comes even after Prism carried on ([playerCanvas]).
+        // Where the video comes first anyway, its loop is asked for beside the cover's lookup, not after it.
+        val loopFirst = useVideos && com.aurix.studio.data.canvas.playerLoopFirst(settings, metered, choice, loopHidden, isSong)
+        // The animated cover and the music-video loop use the same order as next-song preparation.
         com.aurix.studio.data.canvas.playerCanvas(
             settings, song, c.canvas, coverHidden = coverHidden, metered = metered, coverAllowed = coverAllowed, loopFirst = loopFirst,
             // 1.8.6: a loop from the song's music video, where the song has no animated cover or the listener put the
             // video first (the setting, or "Use:" for this song). It is only asked for when it is the one that would show:
             // [canvasWant], the rule the next-song preparation, downloads and diagnostics share.
-            loop = { hasCover, spotifys ->
+            loop = { hasCover ->
                 if (!useVideos) null else {
-                    val want = com.aurix.studio.data.canvas.canvasWant(if (spotifys) com.aurix.studio.data.canvas.spotifyBeforeVideo(settings) else settings, metered, hasCover = hasCover, songChoice = choice, hidden = loopHidden, isSong = isSong)
+                    val want = com.aurix.studio.data.canvas.canvasWant(settings, metered, hasCover = hasCover, songChoice = choice, hidden = loopHidden, isSong = isSong)
                     if (want.video) c.canvasClips.artworkFor(song, want.height, saved = c.canvas.isSaved(song), allowed = {
                         val onData = context.getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered == true
                         com.aurix.studio.data.canvas.canvasNetworkAllowed(settings, onData)
@@ -649,9 +639,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                     else { loopWait?.endNotAsked(want.notAsked?.text); null }
                 }
             },
-            shown = shown,
             show = show,
-            spotifyHidden = spotifyHidden,
         )
     }
     // What a song switched off from the ⋯ menu may show is decided above (its cover, its loop, each on its own).
@@ -885,14 +873,12 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     // player's canvas isn't, and only a kind whose own switch is on ([immersiveKindOn]); else the player's.
     val immersiveChoice = canvasPrefs.immersiveSource
     val immersiveLooks = settings.immersivePlayer && !videoMode && com.aurix.studio.data.canvas.immersiveLooksUp(immersiveChoice, canvas) &&
-        com.aurix.studio.data.canvas.immersiveKindOn(immersiveChoice, settings, spotifyCanvas)
+        com.aurix.studio.data.canvas.immersiveKindOn(immersiveChoice, settings)
     // Looked up only while the player is on screen, like the player's own ([rememberSongCanvas]).
-    val immersiveOwn = rememberSongCanvas(song.id, null, immersiveChoice, immersiveLooks, spotifyHidden, coverHidden, loopHidden, spotifyNet, metered) { _, show ->
+    val immersiveOwn = rememberSongCanvas(song.id, null, immersiveChoice, immersiveLooks, coverHidden, loopHidden, metered) { _, show ->
         if (!immersiveLooks) return@rememberSongCanvas
         val found = runCatching {
             when (immersiveChoice) {
-                com.aurix.studio.data.prefs.ImmersiveCanvasSource.SPOTIFY ->
-                    if (spotifyNet && !spotifyHidden) c.canvas.canvasFor(song, spotifyOk = true, prismOk = false)?.takeIf { it.spotify } else null
                 com.aurix.studio.data.prefs.ImmersiveCanvasSource.COVER -> {
                     val coverAllowed = !(metered && (!settings.behavior.canvas.onCellular || settings.dataSaver)) || c.canvas.isSaved(song)
                     if (coverAllowed && !coverHidden) c.canvas.prismCoverFor(song) else null
