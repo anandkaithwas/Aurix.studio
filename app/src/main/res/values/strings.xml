@@ -51,8 +51,8 @@
     <string name="widget_like">Like</string>
     <string name="your_prism">Your Aurix.Studio</string>
     <string name="home_the_player_and_lyrics_as">Home, the player and lyrics, as you change them</string>
-    <string name="that_isn_t_a_prism_look">That isn\'t a Aurix.Studio Look</string>
-    <string name="that_file_isn_t_a_prism">That file isn\'t a Aurix.Studio Look</string>
+    <string name="that_isn_t_a_prism_look">That isn\'t an Aurix.Studio Look</string>
+    <string name="that_file_isn_t_a_prism">That file isn\'t an Aurix.Studio Look</string>
     <string name="you_re_on_with_changes">You\'re on %1$s, with changes</string>
     <string name="you_re_on">You\'re on %1$s</string>
     <string name="you_re_on_your_own_mix">You\'re on your own mix of settings</string>
@@ -235,7 +235,7 @@
     <string name="copying">Copying \"%1$s\"…</string>
     <string name="loading_list">Loading \"%1$s\"…</string>
     <string name="has_no_songs_to_copy">\"%1$s\" has no songs to copy</string>
-    <string name="saved_as_a_prism_playlist">Saved \"%1$s\" as a Aurix.Studio playlist (%2$s)</string>
+    <string name="saved_as_a_prism_playlist">Saved \"%1$s\" as an Aurix.Studio playlist (%2$s)</string>
     <string name="no_mix">No mix</string>
     <string name="mix">%1$s Mix</string>
     <string name="drag_to_move">Drag to move</string>
@@ -423,10 +423,10 @@
     <string name="made_on_s_phone_too">Made on %1$s\'s phone too</string>
     <string name="couldn_t_reach_s_phone_on">Couldn\'t reach %1$s\'s phone (on another Wi-Fi?). Let them scan your code to have it too.</string>
     <string name="that_s_your_own_code">That\'s your own code</string>
-    <string name="that_isn_t_a_prism_blend">That isn\'t a Aurix.Studio Blend code</string>
+    <string name="that_isn_t_a_prism_blend">That isn\'t an Aurix.Studio Blend code</string>
     <string name="blend_with">Blend with %1$s?</string>
     <string name="not_a_blend_code">Not a Blend code</string>
-    <string name="that_message_didn_t_hold_a">That message didn\'t hold a Aurix.Studio Blend code.</string>
+    <string name="that_message_didn_t_hold_a">That message didn\'t hold an Aurix.Studio Blend code.</string>
     <string name="prism_makes_a_playlist_from_your">Aurix.Studio makes a playlist from your tastes together. Your code (what\'s under \"What you share\") goes straight back to their phone over Wi-Fi, so you both have it.</string>
     <string name="prism_makes_a_playlist_from_your_2">Aurix.Studio makes a playlist from your tastes together, on this phone. Only your code (what\'s under \"What you share\") goes to them, if you send it back.</string>
     <string name="make_the_blend">Make the Blend</string>
@@ -780,7 +780,7 @@
     <string name="hold_a_preset_to_share_or">Hold a preset to share or delete it</string>
     <string name="add_a_shared_preset">Add a shared preset</string>
     <string name="paste_a_code_someone_sent_you">Paste a code someone sent you</string>
-    <string name="copy_a_prism_equalizer_code_first">Copy a Aurix.Studio equalizer code first</string>
+    <string name="copy_a_prism_equalizer_code_first">Copy an Aurix.Studio equalizer code first</string>
     <string name="added">Added \"%1$s\"</string>
     <string name="for_text">For %1$s</string>
     <string name="whenever_plays_the_music_it_plays">Whenever %1$s plays the music, it plays through the preset picked here, whatever the equalizer is set to for everything else. \"As set\" follows the equalizer above.</string>
@@ -1083,7 +1083,7 @@
     <string name="the_page_came_back_empty">The page came back empty</string>
     <string name="couldn_t_reach_discord">Couldn\'t reach Discord</string>
     <string name="your_music_refracted">Your music, refracted.</string>
-    <string name="make_a_prism_account">Make a Aurix.Studio account</string>
+    <string name="make_a_prism_account">Make an Aurix.Studio account</string>
     <string name="kept_on_this_phone_no_email">Kept on this phone. No email, no password, no server.</string>
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="northern_lights">Northern Lights</string>
@@ -2815,7 +2815,7 @@
     <string name="everything_you_keep_with_or_without">Everything you keep, with or without a YouTube Music account.</string>
     <string name="liked_songs_downloads_and_the_music">Liked songs, Downloads and the music files on your phone</string>
     <string name="make_playlists_and_save_albums_without">Make playlists and save albums: without an account they\'re kept on this phone</string>
-    <string name="a_prism_account_settings_at_the">A Aurix.Studio Account (Settings, at the top) is your name and picture (a photo or one of Aurix.Studio\'s), all on this phone; it can keep a copy of your YouTube Music library</string>
+    <string name="a_prism_account_settings_at_the">an Aurix.Studio Account (Settings, at the top) is your name and picture (a photo or one of Aurix.Studio\'s), all on this phone; it can keep a copy of your YouTube Music library</string>
     <string name="blend_makes_a_playlist_of_two">Blend makes a playlist of two tastes with a friend: scan each other\'s code and both phones get it</string>
     <string name="listen_together_plays_in_step_with">Listen together plays in step with friends on the same Wi-Fi</string>
     <string name="your_listening_recapped_on_your_phone">Your listening, recapped on your phone.</string>
@@ -2952,7 +2952,7 @@
     <string name="shuffle">Shuffle</string>
     <string name="remove_from_library">Remove from library</string>
     <string name="play_as_a_dj_set">Play as a DJ set</string>
-    <string name="save_a_copy_as_a_prism">Save a copy as a Aurix.Studio playlist</string>
+    <string name="save_a_copy_as_a_prism">Save a copy as an Aurix.Studio playlist</string>
     <string name="unpin_from_home">Unpin from Home</string>
     <string name="pin_to_home">Pin to Home</string>
     <string name="copy_link">Copy link</string>
@@ -3172,7 +3172,7 @@
     <string name="that_look_code_couldn_t_be">That Look code couldn\'t be read</string>
     <string name="that_isn_t_a_youtube_or">That isn\'t a YouTube or YouTube Music link</string>
     <string name="couldn_t_start">Couldn\'t start %1$s</string>
-    <string name="point_at_a_prism_look_s">Point at a Aurix.Studio Look\'s code</string>
+    <string name="point_at_a_prism_look_s">Point at an Aurix.Studio Look\'s code</string>
     <string name="hosting_code">Hosting · code %1$s</string>
     <string name="t_1_listening">" · 1 listening"</string>
     <string name="with">With %1$s</string>
@@ -3614,7 +3614,7 @@
     <string name="your_youtube_music_sign_in_and">Your YouTube Music sign-in and your Aurix.Studio Account</string>
     <string name="downloaded_songs">Downloaded songs</string>
     <string name="the_audio_itself_otherwise_they_re">The audio itself (otherwise they\'re fetched again after restoring)</string>
-    <string name="that_file_isn_t_a_prism_2">That file isn\'t a Aurix.Studio backup</string>
+    <string name="that_file_isn_t_a_prism_2">That file isn\'t an Aurix.Studio backup</string>
     <string name="that_backup_is_from_a_newer">That backup is from a newer Aurix.Studio; update first</string>
     <string name="it_stopped_without_saying_why">It stopped without saying why</string>
     <string name="youtube_refused_the_download_link_403">YouTube refused the download link (403). Trying again gets a fresh one</string>
@@ -4157,7 +4157,7 @@
     <string name="couldn_t_load_the_song">%1$s couldn\'t load the song</string>
     <string name="load_failed">%1$s: load failed (%2$s %3$s)</string>
     <string name="one_song_at_a_time">%1$s: one song at a time</string>
-    <string name="a_prism_device">A Aurix.Studio device</string>
+    <string name="a_prism_device">an Aurix.Studio device</string>
     <string name="pairing_code_2">Pairing code: %1$s %2$s</string>
     <string name="wants_to_play_music_on_this">%1$s wants to play music on this device. Type this code on %2$s to pair them.</string>
     <string name="open_prism_on_first_android_only">Open Aurix.Studio on %1$s first: Android only lets it start playing there while it\'s open (or already playing)</string>
@@ -4186,7 +4186,7 @@
     <string name="failed_3">%1$s: %2$s failed (%3$s %4$s)</string>
     <string name="failed_http">%1$s: %2$s failed (HTTP %3$s)</string>
     <string name="a_friend">A friend</string>
-    <string name="a_prism_listener">A Aurix.Studio listener</string>
+    <string name="a_prism_listener">an Aurix.Studio listener</string>
     <string name="your_friend">Your friend</string>
     <string name="on_4">%1$s on %2$s</string>
     <string name="autoeq_s_file_for_had_no">AutoEq\'s file for %1$s had no filters in it</string>
