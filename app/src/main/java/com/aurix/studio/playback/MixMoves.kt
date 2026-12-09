@@ -52,6 +52,13 @@ data class MovePlace(
  * offline renderer of the listening round both use these, so what was judged by ear is what plays.
  */
 object MixMoves {
+    /**
+     * DJ mode always uses track-aware transition processing when a blend is available. Automix can enable
+     * the same moves during ordinary playback; a selected DJ excerpt keeps its segment-safe blend.
+     */
+    fun effectsEnabled(chosenLengthMs: Long?, automix: Boolean, djMode: Boolean, hasDjSegment: Boolean): Boolean =
+        chosenLengthMs != null && (automix || djMode) && !hasDjSegment
+
     /** How strong the effects are by default (0 … 1; the listening round sets it). */
     const val DEFAULT_STRENGTH = 0.6f
     const val STRONG = 1f
