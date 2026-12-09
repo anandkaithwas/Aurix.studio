@@ -38,7 +38,7 @@
     <string name="widget_recognize_listen">จดจำเพลง</string>
     <string name="widget_recognize_open">เพลงที่จดจำได้</string>
     <string name="widget_recognize_play">เล่นเพลงที่จดจำได้</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">กำลังเล่น</string>
     <string name="widget_nothing">ไม่มีเพลงที่กำลังเล่น</string>
     <string name="widget_tap_to_play">แตะเล่นเพื่อฟังต่อจากที่ค้างไว้</string>
@@ -73,7 +73,7 @@
     <string name="paste_a_look_code">วางรหัสลุค</string>
     <string name="a_code_someone_sent_you">รหัสที่มีคนส่งมาให้คุณ</string>
     <string name="open_a_look_file">เปิดไฟล์ลุค</string>
-    <string name="a_prismlook_file_with_its_photos">ไฟล์ .prismlook พร้อมรูปภาพและฟอนต์</string>
+    <string name="a_prismlook_file_with_its_photos">ไฟล์ .aurixlook พร้อมรูปภาพและฟอนต์</string>
     <string name="name">ชื่อ</string>
     <string name="my_look">ลุคของฉัน</string>
     <string name="saved">บันทึก \"%1$s\" แล้ว</string>
@@ -1252,8 +1252,8 @@
     <string name="dh_dm" formatted="false">%,d ชม. %d นาที</string>
     <string name="show_minutes">แสดงเป็นนาที</string>
     <string name="show_hours">แสดงเป็นชั่วโมง</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">ช่วงเดียวกันเดือนที่แล้ว</string>
     <string name="the_month_before">เดือนก่อนหน้า</string>
     <string name="the_30_days_before">30 วันก่อนหน้า</string>
@@ -1308,7 +1308,7 @@
     <string name="smart_shuffle_finds_played">เพลงที่สุ่มเพลงอัจฉริยะค้นพบและเล่น</string>
     <string name="songs_recognized">เพลงที่จดจำได้</string>
     <string name="release_radar_finds">เพลงที่ Release Radar ค้นพบ</string>
-    <string name="your_year_in_prism">ปีของคุณใน PRISM</string>
+    <string name="your_year_in_prism">ปีของคุณใน AURIX</string>
     <string name="more_than_listening">มากกว่า\nการฟัง</string>
     <string name="more_music">ฟังเพลงมากขึ้น</string>
     <string name="less_music">ฟังเพลงน้อยลง</string>
@@ -1437,7 +1437,7 @@
     <string name="photo_s_color">สีจากรูปภาพ</string>
     <string name="artist_album_playlist_page_color_color">ศิลปิน อัลบั้ม เพลย์ลิสต์ หน้า สี รูปภาพ สีเน้น รูป</string>
     <string name="font">ฟอนต์</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">แบบอักษร ฟอนต์ กำหนดเอง ttf otf outfit prism ระบบ คลีน manrope เรขาคณิต plus jakarta sans โปร่ง urbanist มน nunito บทความ serif fraunces mono geist อ่านง่าย atkinson hyperlegible ดิสเล็กเซีย dyslexia opendyslexic การช่วยเหลือพิเศษ</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">แบบอักษร ฟอนต์ กำหนดเอง ttf otf outfit Aurix ระบบ คลีน manrope เรขาคณิต plus jakarta sans โปร่ง urbanist มน nunito บทความ serif fraunces mono geist อ่านง่าย atkinson hyperlegible ดิสเล็กเซีย dyslexia opendyslexic การช่วยเหลือพิเศษ</string>
     <string name="type">สไตล์หัวข้อ</string>
     <string name="classic_1_6_bold_headings_titles">คลาสสิก 1.6 ตัวหนา หัวข้อ ชื่อ หน้าตาเก่า classic</string>
     <string name="classic_type">ตัวอักษรคลาสสิก</string>
@@ -1604,7 +1604,7 @@
     <string name="autoplay">เล่นอัตโนมัติ</string>
     <string name="radio_continue_similar">วิทยุ เล่นต่อ คล้ายกัน</string>
     <string name="autoplay_from">เล่นอัตโนมัติจาก</string>
-    <string name="radio_your_music_prism_radio_youtube">วิทยุ เพลงของคุณ วิทยุ prism youtube ออฟไลน์ ในเครื่อง</string>
+    <string name="radio_your_music_prism_radio_youtube">วิทยุ เพลงของคุณ วิทยุ Aurix youtube ออฟไลน์ ในเครื่อง</string>
     <string name="music_videos_audio">มิวสิกวิดีโอ เสียง</string>
     <string name="everywhere">ทุกที่</string>
     <string name="songs_not_videos_music_videos_audio">เพลง ไม่ใช่วิดีโอ มิวสิกวิดีโอ เสียง</string>
@@ -1737,9 +1737,9 @@
     <string name="merge_liked_music_video_duplicate_same">รวม ชอบ มิวสิกวิดีโอ ซ้ำ เพลงเดียวกัน สองครั้ง</string>
     <string name="hide_the_status_bar">ซ่อนแถบสถานะ</string>
     <string name="status_bar_clock_notifications_full_screen">แถบสถานะ นาฬิกา การแจ้งเตือน เต็มหน้าจอ อิมเมอร์ซีฟ</string>
-    <string name="volume_independent_app_volume_prism_s">ระดับเสียง แยก ระดับเสียงแอป ของ prism เอง ระบบ สื่อ</string>
+    <string name="volume_independent_app_volume_prism_s">ระดับเสียง แยก ระดับเสียงแอป ของ Aurix เอง ระบบ สื่อ</string>
     <string name="lyrics_style">สไตล์เนื้อเพลง</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism คลาสสิก คาราโอเกะ การ์ดสีสด เรืองแสง พิมพ์ดีด สงบ แอนิเมชัน กวาด เติม</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix คลาสสิก คาราโอเกะ การ์ดสีสด เรืองแสง พิมพ์ดีด สงบ แอนิเมชัน กวาด เติม</string>
     <string name="lyrics_bold_thin_light_heavy_font">เนื้อเพลง ตัวหนา บาง หนา ฟอนต์ น้ำหนัก</string>
     <string name="lyrics_gap_room_between_lines">เนื้อเพลง ช่องว่าง ระยะ ระหว่างบรรทัด</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">เนื้อเพลง หรี่ จาง ความสว่าง ความทึบ ไม่ทำงาน</string>
@@ -1783,7 +1783,7 @@
     <string name="android_auto_car_buttons_shuffle_like">android auto รถยนต์ ปุ่ม สุ่ม ชอบ วิทยุ</string>
     <string name="connections">การเชื่อมต่อ</string>
     <string name="speakers_tvs_browser">ลำโพง ทีวี และเบราว์เซอร์</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect แคสต์ รีโมต ส่งต่อ cast remote handoff</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect แคสต์ รีโมต ส่งต่อ cast remote handoff</string>
     <string name="rich_presence_status">rich presence สถานะ</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">lastfm last.fm scrobble สครอบเบิล</string>
     <string name="sharing_and_links">การแชร์และลิงก์</string>
@@ -1816,7 +1816,7 @@
     <string name="content_country">ประเทศของเนื้อหา</string>
     <string name="region_location_gl">ภูมิภาค ตำแหน่ง ประเทศ gl</string>
     <string name="cast_casting_google_cast_google_tv">แคสต์ การแคสต์ google cast google tv dlna upnp ทีวี โทรทัศน์ ลำโพง ตัวรับสัญญาณ avr sonos chromecast nest เล่นบน เอาต์พุต</string>
-    <string name="web_remote_computer_laptop_tablet_browser">รีโมตผ่านเว็บ คอมพิวเตอร์ แล็ปท็อป แท็บเล็ต เบราว์เซอร์ ควบคุม prism connect</string>
+    <string name="web_remote_computer_laptop_tablet_browser">รีโมตผ่านเว็บ คอมพิวเตอร์ แล็ปท็อป แท็บเล็ต เบราว์เซอร์ ควบคุม Aurix connect</string>
     <string name="web_remote_url_link_ip">รีโมตผ่านเว็บ url ลิงก์ ip</string>
     <string name="web_remote_pair_code_browser">รีโมตผ่านเว็บ จับคู่ รหัส เบราว์เซอร์</string>
     <string name="browser_pairing_code">รหัสจับคู่เบราว์เซอร์</string>
@@ -3994,7 +3994,7 @@
     <string name="lyrics_animation_keywords">เนื้อเพลง แอนิเมชัน การเคลื่อนไหว เคลื่อนที่ กวาด เติม หนาขึ้น ตัวหนา พิมพ์ดีด คาราโอเกะ นิ่ง ไม่มี lyrics animation</string>
     <string name="lyrics_word_by_word_keywords">ซิงค์ทีละบรรทัด ตั้งเวลาบรรทัด คาราโอเกะ เติม เวลาของคำ เนื้อเพลง karaoke</string>
     <string name="lyrics_glow_keywords">เรืองแสง รัศมี แสง รอบคำ นีออน glow</string>
-    <string name="lyrics_start_from_keywords">เทมเพลต พรีเซ็ต จุดเริ่มต้น prism คลาสสิก คาราโอเกะ การ์ดสีสด เรืองแสง พิมพ์ดีด สงบ</string>
+    <string name="lyrics_start_from_keywords">เทมเพลต พรีเซ็ต จุดเริ่มต้น Aurix คลาสสิก คาราโอเกะ การ์ดสีสด เรืองแสง พิมพ์ดีด สงบ</string>
     <string name="lyrics_animation">แอนิเมชันเนื้อเพลง</string>
     <string name="lyrics_word_by_word">เนื้อเพลงทีละคำในทุกบรรทัด</string>
     <string name="lyrics_on_bold_card">เนื้อเพลงบนการ์ดสีสด</string>
@@ -4618,7 +4618,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">Aurix.Studio สร้างรายการของคุณจากศิลปินที่คุณฟัง โดยสอดแทรกเพลงจาก YouTube Music บ้าง ส่วนของ YouTube Music คือรายการที่ส่งมาให้บัญชีของคุณ ตามที่ส่งมา</string>
-    <string name="quick_picks_from_keywords">เลือกด่วน แหล่งที่มา youtube music คำแนะนำของตัวเอง prism</string>
+    <string name="quick_picks_from_keywords">เลือกด่วน แหล่งที่มา youtube music คำแนะนำของตัวเอง Aurix</string>
     <string name="rss_add_a_podcast">เพิ่มพอดแคสต์ด้วย RSS</string>
     <string name="rss_your_shows">เพิ่มด้วย RSS</string>
     <string name="rss_feed_address">ที่อยู่ฟีดของรายการ</string>
