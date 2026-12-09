@@ -54,7 +54,7 @@ class DjSegmentPlannerTest {
         val result = DjSegmentPlanner.aroundBestPart(120_000L, tempo(), 240_000L)
         assertNotNull(result)
         result!!
-        assertTrue(120_000L in result.startMs..result.endMs)
+        assertTrue(120_000L in result.startMs until result.endMs)
         assertEquals(DjSegmentPlanner.DEFAULT_LENGTH_MS, result.durationMs)
         assertEquals(0L, result.startMs % 8_000L)
         assertTrue(result.startMs >= 8_000L)
@@ -64,9 +64,17 @@ class DjSegmentPlannerTest {
         val result = DjSegmentPlanner.aroundBestPart(225_000L, tempo(), 240_000L)
         assertNotNull(result)
         result!!
-        assertTrue(225_000L in result.startMs..result.endMs)
+        assertTrue(225_000L in result.startMs until result.endMs)
         assertTrue(result.endMs <= 240_000L)
         assertEquals(0L, result.startMs % 8_000L)
+    }
+
+    @Test fun rejectsBestPartMarkersOutsideAudibleTrackRange() {
+        val t = tempo().copy(firstSoundMs = 10_000L, lastSoundMs = 230_000L)
+        assertNull(DjSegmentPlanner.aroundBestPart(9_999L, t, 240_000L))
+        assertNull(DjSegmentPlanner.aroundBestPart(230_000L, t, 240_000L))
+        assertNull(DjSegmentPlanner.aroundBestPart(240_000L, tempo(), 240_000L))
+        assertNull(DjSegmentPlanner.aroundBestPart(-1L, tempo(), 240_000L))
     }
 
     @Test fun bestPartExcerptRequiresMarkerAndReliableBeatGrid() {
@@ -74,5 +82,4 @@ class DjSegmentPlannerTest {
         assertNull(DjSegmentPlanner.aroundBestPart(120_000L, tempo().copy(confidence = 1.0), 240_000L))
         assertNull(DjSegmentPlanner.aroundBestPart(230_000L, tempo(), 240_000L, 105_000L))
     }
-
 }
