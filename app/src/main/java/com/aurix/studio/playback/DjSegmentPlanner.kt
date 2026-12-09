@@ -109,10 +109,10 @@ object DjSegmentPlanner {
         val first = tempo.firstSoundMs.coerceAtLeast(0)
         val musicEnd = minOf(durationMs, tempo.lastSoundMs.takeIf { it > first } ?: durationMs)
         val marker = bestPartMs.coerceIn(first, musicEnd)
-        val desired = (marker - length / 3).coerceAtLeast(first)
+        val desired = maxOf(first + phraseMs.toLong(), marker - length / 3)
         val anchor = tempo.firstBeatMs.toDouble()
-        val phraseIndex = floor((desired - anchor) / phraseMs).toLong()
-        var start = (anchor + phraseIndex * phraseMs).toLong().coerceAtLeast(first)
+        val phraseIndex = ceil((desired - anchor) / phraseMs).toLong()
+        var start = (anchor + phraseIndex * phraseMs).toLong()
         // A late marker may need the excerpt pulled back from the end, still on the same phrase grid.
         if (start + length > musicEnd) {
             val latest = musicEnd - length
@@ -120,7 +120,7 @@ object DjSegmentPlanner {
             start = (anchor + latestPhrase * phraseMs).toLong()
         }
         val end = start + length
-        if (start < first || end > musicEnd || marker !in start..end) return null
+        if (start < first + phraseMs || end > musicEnd || marker !in start..end) return null
         return DjSegment(start, end, 1.0)
     }
 
