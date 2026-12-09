@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">Transferências inteligentes %1$s</string>
     <string name="wi_fi_only">Só Wi-Fi</string>
     <string name="any_network">Qualquer rede</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · altifalantes e TVs · Discord e Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · altifalantes e TVs</string>
     <string name="browser_remote_on">Comando no browser ativado</string>
     <string name="home_s_sections_and_top_library">Secções e topo do Início, vistas da Biblioteca</string>
     <string name="your_artists_new_releases">Os teus artistas, novos lançamentos</string>
@@ -5302,7 +5302,7 @@
     <string name="root_accounts_sharing">Contas e partilha</string>
     <string name="root_crossfade_seconds">Crossfade %1$d s</string>
     <string name="root_crossfade_off">Crossfade desligado</string>
-    <string name="root_accounts_value">Last.fm, Spotify, Discord, links que partilhas</string>
+    <string name="root_accounts_value">Last.fmlinks que partilhas</string>
     <string name="root_close_search">Fechar pesquisa</string>
     <string name="look_step_tap_to_undo">%1$s · toca para anular</string>
     <string name="look_step_tap_to_go_back">%1$s · toca para voltar a antes disto</string>
@@ -5350,7 +5350,7 @@
     <string name="tl_reset_everything">Repor tudo</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Visuais completos, dia e noite</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord ativado · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · cópia, atualizações</string>
     <string name="root_connect_short">Tocar em altifalantes e TVs</string>

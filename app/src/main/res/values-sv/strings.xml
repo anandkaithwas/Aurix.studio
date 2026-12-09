@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">Smarta nedladdningar %1$s</string>
     <string name="wi_fi_only">Endast Wi-Fi</string>
     <string name="any_network">Alla nätverk</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · högtalare &amp; tv-apparater · Discord &amp; Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · högtalare &amp; tv-apparater</string>
     <string name="browser_remote_on">Webbfjärrkontroll på</string>
     <string name="home_s_sections_and_top_library">Hems sektioner och överdel, Bibliotekets vyer</string>
     <string name="your_artists_new_releases">Dina artister, nya releaser</string>
@@ -5227,7 +5227,7 @@
     <string name="root_accounts_sharing">Konton &amp; delning</string>
     <string name="root_crossfade_seconds">Övertoning %1$d s</string>
     <string name="root_crossfade_off">Övertoning av</string>
-    <string name="root_accounts_value">Last.fm, Spotify, Discord, länkar du delar</string>
+    <string name="root_accounts_value">Last.fmlänkar du delar</string>
     <string name="root_close_search">Stäng sökningen</string>
     <string name="look_step_tap_to_undo">%1$s · tryck för att ångra</string>
     <string name="look_step_tap_to_go_back">%1$s · tryck för att gå tillbaka till innan detta</string>
@@ -5274,7 +5274,7 @@
     <string name="tl_reset_everything">Återställ allt</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Hela looks, dag och natt</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord på · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · säkerhetskopia, uppdateringar</string>
     <string name="root_connect_short">Spela på högtalare och tv</string>

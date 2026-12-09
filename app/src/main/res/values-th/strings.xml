@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">ดาวน์โหลดอัจฉริยะ %1$s</string>
     <string name="wi_fi_only">Wi-Fi เท่านั้น</string>
     <string name="any_network">เครือข่ายใดก็ได้</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · ลำโพงและทีวี · Discord และ Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · ลำโพงและทีวี</string>
     <string name="browser_remote_on">รีโมตผ่านเบราว์เซอร์เปิดอยู่</string>
     <string name="home_s_sections_and_top_library">ส่วนต่างๆ และด้านบนของหน้าแรก มุมมองของคลังเพลง</string>
     <string name="your_artists_new_releases">ศิลปินของคุณ เพลงใหม่</string>
@@ -5152,7 +5152,7 @@
     <string name="root_accounts_sharing">บัญชีและการแชร์</string>
     <string name="root_crossfade_seconds">ครอสเฟด %1$d วิ</string>
     <string name="root_crossfade_off">ครอสเฟดปิดอยู่</string>
-    <string name="root_accounts_value">Last.fm, Spotify, Discord, ลิงก์ที่คุณแชร์</string>
+    <string name="root_accounts_value">Last.fmลิงก์ที่คุณแชร์</string>
     <string name="root_close_search">ปิดการค้นหา</string>
     <string name="look_step_tap_to_undo">%1$s · แตะเพื่อเลิกทำ</string>
     <string name="look_step_tap_to_go_back">%1$s · แตะเพื่อกลับไปก่อนหน้านี้</string>
@@ -5198,7 +5198,7 @@
     <string name="tl_reset_everything">รีเซ็ตทั้งหมด</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">ลุคทั้งชุด ทั้งกลางวันและกลางคืน</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord เปิด · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · สำรองข้อมูล อัปเดต</string>
     <string name="root_connect_short">เล่นบนลำโพงและทีวี</string>

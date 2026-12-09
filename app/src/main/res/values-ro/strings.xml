@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">Descărcări inteligente %1$s</string>
     <string name="wi_fi_only">Doar Wi-Fi</string>
     <string name="any_network">Orice rețea</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · boxe și televizoare · Discord și Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · boxe și televizoare</string>
     <string name="browser_remote_on">Telecomanda din browser e pornită</string>
     <string name="home_s_sections_and_top_library">Secțiunile și partea de sus de pe Acasă, vizualizările din Bibliotecă</string>
     <string name="your_artists_new_releases">Artiștii tăi, lansări noi</string>
@@ -5302,7 +5302,7 @@
     <string name="root_accounts_sharing">Conturi și distribuire</string>
     <string name="root_crossfade_seconds">Tranziție %1$d s</string>
     <string name="root_crossfade_off">Tranziție dezactivată</string>
-    <string name="root_accounts_value">Last.fm, Spotify, Discord, linkurile pe care le distribui</string>
+    <string name="root_accounts_value">Last.fmlinkurile pe care le distribui</string>
     <string name="root_close_search">Închide căutarea</string>
     <string name="look_step_tap_to_undo">%1$s · atinge pentru a anula</string>
     <string name="look_step_tap_to_go_back">%1$s · atinge pentru a reveni la dinainte</string>
@@ -5350,7 +5350,7 @@
     <string name="tl_reset_everything">Resetează tot</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Look-uri întregi, zi și noapte</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord pornit · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · backup, actualizări</string>
     <string name="root_connect_short">Redă pe boxe și televizoare</string>
