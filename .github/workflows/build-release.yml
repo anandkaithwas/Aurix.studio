@@ -7,7 +7,7 @@ on:
     types: [completed]
     branches: [main]
   push:
-    branches: [aurix-rebrand-ai-dj]
+    branches: [aurix-rebrand-ai-dj, aurix-release-candidate]
     tags:
       - 'v*'
 
