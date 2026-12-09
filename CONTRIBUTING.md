@@ -21,7 +21,7 @@ You need JDK 17+ and the Android SDK (compile SDK 37). On Windows use `.\gradlew
 ./gradlew :app:assembleDebug
 ```
 
-To try your build without touching an installed Aurix, build a side-by-side copy. It installs as `com.Aurix.music.dev` with its own data:
+To try your build without touching an installed Aurix, build a side-by-side copy. It installs as `com.aurix.studio.dev` with its own data:
 
 ```bash
 ./gradlew :app:assembleDebug -PsideBySide
@@ -37,7 +37,7 @@ Without a `keystore.properties` (and its keystore) in the project root, release 
 
 ## Where things are
 
-| Area | Where (`app/src/main/java/com/Aurix/music/`) |
+| Area | Where (`app/src/main/java/com/aurix/studio/`) |
 |---|---|
 | YouTube Music API, parsing and search ranking | `data/innertube/` |
 | Stream resolving | `data/stream/` |
