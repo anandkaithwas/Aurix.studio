@@ -122,8 +122,7 @@ fun AccountsSharingPage(bottomPadding: Dp, find: String? = null, showBack: Boole
             LinkRow(tr(R.string.imp_title), value = tr(R.string.imp_row_detail), info = tr(R.string.imp_group_info)) { nav.go(Routes.BRING_HISTORY) }
         }
 
-        // 1.8.7.6: one heading over the three services' cards (they had none); each card keeps its own key for search
-        // and links.
+        // Last.fm has its own card and keeps its search key for older settings links.
         group(null, key = LAST_FM) {
             LastFmRows(
                 lastFm.available, lastFmUser, lastFmOptions, lastFmWaiting, scrobbleChanged, firstArtistChanged, loveChanged,
@@ -240,6 +239,11 @@ val accountsSharingIndex: List<SettingEntry> by lazy {
         SettingEntry(page, accounts, tr(R.string.youtube_music_2), tr(R.string.cn_youtube_keywords), shown = tr(R.string.sign_in_to_youtube_music)),
         SettingEntry(page, accounts, tr(R.string.cn_youtube_history), tr(R.string.cn_youtube_history_keywords)),
         SettingEntry(page, accounts, tr(R.string.imp_title), tr(R.string.imp_keywords)),
+        SettingEntry(page, LAST_FM, tr(R.string.connect_last_fm), tr(R.string.lastfm_last_fm_scrobble_scrobbling_account)),
+        SettingEntry(page, LAST_FM, tr(R.string.last_fm_scrobbling), tr(R.string.lastfm_last_fm_scrobble) + " " + tr(R.string.lastfm_scrobble_send_plays) + " " + tr(R.string.scrobble)),
+        SettingEntry(page, LAST_FM, tr(R.string.first_artist_only), tr(R.string.lastfm_featured_artists_main_artist)),
+        SettingEntry(page, LAST_FM, tr(R.string.love_when_i_like_a_song), tr(R.string.lastfm_love_like_heart)),
+        SettingEntry(page, LAST_FM, tr(R.string.cn_disconnect_lastfm), tr(R.string.lastfm_sign_out)),
         SettingEntry(page, sharing, sharing, tr(R.string.share_link)),
         SettingEntry(page, sharing, tr(R.string.links_you_share), tr(R.string.share_link_youtube_youtu_be_youtube)),
         SettingEntry(page, sharing, tr(R.string.open_youtube_music_links_in_prism), tr(R.string.open_by_default_supported_links_music)),
