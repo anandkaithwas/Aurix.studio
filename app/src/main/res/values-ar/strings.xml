@@ -38,7 +38,7 @@
     <string name="widget_recognize_listen">التعرّف على أغنية</string>
     <string name="widget_recognize_open">الأغاني التي تم التعرّف عليها</string>
     <string name="widget_recognize_play">تشغيل الأغنية التي تم التعرّف عليها</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">قيد التشغيل الآن</string>
     <string name="widget_nothing">لا شيء قيد التشغيل</string>
     <string name="widget_tap_to_play">انقر على تشغيل لتكمل من حيث توقفت</string>
@@ -73,7 +73,7 @@
     <string name="paste_a_look_code">لصق رمز مظهر</string>
     <string name="a_code_someone_sent_you">رمز أرسله إليك أحدهم</string>
     <string name="open_a_look_file">فتح ملف مظهر</string>
-    <string name="a_prismlook_file_with_its_photos">ملف ‎.prismlook، مع صوره وخطّه</string>
+    <string name="a_prismlook_file_with_its_photos">ملف ‎.aurixlook، مع صوره وخطّه</string>
     <string name="name">الاسم</string>
     <string name="my_look">مظهري</string>
     <string name="saved">تم حفظ «%1$s»</string>
@@ -1252,8 +1252,8 @@
     <string name="dh_dm" formatted="false">%,d س %d د</string>
     <string name="show_minutes">عرض الدقائق</string>
     <string name="show_hours">عرض الساعات</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">الفترة نفسها من الشهر الماضي</string>
     <string name="the_month_before">الشهر الذي قبله</string>
     <string name="the_30_days_before">الأيام الثلاثين التي قبلها</string>
@@ -1308,7 +1308,7 @@
     <string name="smart_shuffle_finds_played">اكتشافات الترتيب العشوائي الذكي التي شُغّلت</string>
     <string name="songs_recognized">أغانٍ تم التعرّف عليها</string>
     <string name="release_radar_finds">اكتشافات رادار الإصدارات</string>
-    <string name="your_year_in_prism">عامك في PRISM</string>
+    <string name="your_year_in_prism">عامك في AURIX</string>
     <string name="more_than_listening">أكثر من\nمجرد استماع</string>
     <string name="more_music">موسيقى أكثر</string>
     <string name="less_music">موسيقى أقل</string>
@@ -1437,7 +1437,7 @@
     <string name="photo_s_color">لون الصورة</string>
     <string name="artist_album_playlist_page_color_color">فنان ألبوم قائمة تشغيل صفحة لون صورة لون التمييز</string>
     <string name="font">الخط</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">نوع الخط مخصّص ttf otf outfit prism النظام نظيف manrope هندسي plus jakarta sans فسيح urbanist مستدير nunito تحريري serif fraunces mono geist سهل القراءة atkinson hyperlegible عسر القراءة dyslexic opendyslexic إمكانية الوصول</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">نوع الخط مخصّص ttf otf outfit Aurix النظام نظيف manrope هندسي plus jakarta sans فسيح urbanist مستدير nunito تحريري serif fraunces mono geist سهل القراءة atkinson hyperlegible عسر القراءة dyslexic opendyslexic إمكانية الوصول</string>
     <string name="type">نمط العناوين</string>
     <string name="classic_1_6_bold_headings_titles">كلاسيكي 1.6 عناوين عريضة عناوين المظهر القديم classic</string>
     <string name="classic_type">خطوط كلاسيكية</string>
@@ -1604,7 +1604,7 @@
     <string name="autoplay">التشغيل التلقائي</string>
     <string name="radio_continue_similar">راديو متابعة مشابه</string>
     <string name="autoplay_from">التشغيل التلقائي من</string>
-    <string name="radio_your_music_prism_radio_youtube">راديو موسيقاك راديو prism youtube دون اتصال محلي</string>
+    <string name="radio_your_music_prism_radio_youtube">راديو موسيقاك راديو Aurix youtube دون اتصال محلي</string>
     <string name="music_videos_audio">فيديوهات موسيقية صوت</string>
     <string name="everywhere">في كل مكان</string>
     <string name="songs_not_videos_music_videos_audio">أغانٍ لا فيديوهات فيديوهات موسيقية صوت</string>
@@ -1737,9 +1737,9 @@
     <string name="merge_liked_music_video_duplicate_same">دمج أعجبتني فيديو موسيقي مكرر الأغنية نفسها مرتين</string>
     <string name="hide_the_status_bar">إخفاء شريط الحالة</string>
     <string name="status_bar_clock_notifications_full_screen">شريط الحالة الساعة الإشعارات ملء الشاشة غامر</string>
-    <string name="volume_independent_app_volume_prism_s">مستوى الصوت مستقل مستوى صوت التطبيق الخاص بـ prism النظام الوسائط</string>
+    <string name="volume_independent_app_volume_prism_s">مستوى الصوت مستقل مستوى صوت التطبيق الخاص بـ Aurix النظام الوسائط</string>
     <string name="lyrics_style">نمط الكلمات</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism كلاسيكي كاريوكي بطاقة جريئة توهج آلة كاتبة هادئ حركة مسح ملء</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix كلاسيكي كاريوكي بطاقة جريئة توهج آلة كاتبة هادئ حركة مسح ملء</string>
     <string name="lyrics_bold_thin_light_heavy_font">كلمات عريض رفيع خفيف ثقيل سُمك الخط</string>
     <string name="lyrics_gap_room_between_lines">كلمات فجوة مسافة بين الأسطر</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">كلمات معتم خافت سطوع عتامة غير نشط</string>
@@ -1783,7 +1783,7 @@
     <string name="android_auto_car_buttons_shuffle_like">android auto سيارة أزرار ترتيب عشوائي إعجاب راديو</string>
     <string name="connections">الاتصالات</string>
     <string name="speakers_tvs_browser">مكبرات الصوت والتلفزيون والمتصفح</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect بث تحكم عن بُعد تسليم cast remote</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect بث تحكم عن بُعد تسليم cast remote</string>
     <string name="rich_presence_status">rich presence حالة</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">lastfm last.fm scrobble تسجيل الاستماع</string>
     <string name="sharing_and_links">المشاركة والروابط</string>
@@ -1816,7 +1816,7 @@
     <string name="content_country">بلد المحتوى</string>
     <string name="region_location_gl">منطقة موقع بلد gl</string>
     <string name="cast_casting_google_cast_google_tv">بث إرسال google cast google tv dlna upnp تلفزيون مكبر صوت جهاز استقبال avr sonos chromecast nest تشغيل على مخرج</string>
-    <string name="web_remote_computer_laptop_tablet_browser">تحكم عن بُعد عبر الويب كمبيوتر حاسوب محمول جهاز لوحي متصفح تحكم prism connect</string>
+    <string name="web_remote_computer_laptop_tablet_browser">تحكم عن بُعد عبر الويب كمبيوتر حاسوب محمول جهاز لوحي متصفح تحكم Aurix connect</string>
     <string name="web_remote_url_link_ip">تحكم عن بُعد عبر الويب عنوان رابط ip</string>
     <string name="web_remote_pair_code_browser">تحكم عن بُعد عبر الويب إقران رمز متصفح</string>
     <string name="browser_pairing_code">رمز إقران المتصفح</string>
@@ -4259,7 +4259,7 @@
     <string name="lyrics_animation_keywords">كلمات حركة تحريك متحرك مرور ملء زيادة عرض آلة كاتبة كاريوكي ثابت بلا</string>
     <string name="lyrics_word_by_word_keywords">متزامن بالسطر مؤقت بالسطر كاريوكي ملء توقيت الكلمات</string>
     <string name="lyrics_glow_keywords">توهج هالة ضوء حول الكلمات نيون</string>
-    <string name="lyrics_start_from_keywords">قالب إعداد مسبق نقطة بداية prism كلاسيكي كاريوكي بطاقة جريئة توهج آلة كاتبة هادئ</string>
+    <string name="lyrics_start_from_keywords">قالب إعداد مسبق نقطة بداية Aurix كلاسيكي كاريوكي بطاقة جريئة توهج آلة كاتبة هادئ</string>
     <string name="lyrics_animation">حركة الكلمات</string>
     <string name="lyrics_word_by_word">الكلمات كلمة بكلمة في كل سطر</string>
     <string name="lyrics_on_bold_card">الكلمات على البطاقة الجريئة</string>
@@ -4943,7 +4943,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">يصنع Aurix.Studio اختياراتك حول الفنانين الذين تشغّلهم، مع بعض اختيارات YouTube Music بينها. أما اختيارات YouTube Music فهي ما يرسله لحسابك كما يأتي.</string>
-    <string name="quick_picks_from_keywords">اختيارات سريعة مصدر youtube music توصيات خاصة prism</string>
+    <string name="quick_picks_from_keywords">اختيارات سريعة مصدر youtube music توصيات خاصة Aurix</string>
     <string name="rss_add_a_podcast">إضافة بودكاست عبر RSS</string>
     <string name="rss_your_shows">أُضيفت عبر RSS</string>
     <string name="rss_feed_address">عنوان موجز البرنامج</string>
