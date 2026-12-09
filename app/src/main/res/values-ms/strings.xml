@@ -38,7 +38,7 @@
     <string name="widget_recognize_listen">Kenal pasti lagu</string>
     <string name="widget_recognize_open">Lagu yang dikenal pasti</string>
     <string name="widget_recognize_play">Mainkan lagu yang dikenal pasti</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">Sedang dimainkan</string>
     <string name="widget_nothing">Tiada yang dimainkan</string>
     <string name="widget_tap_to_play">Ketik main untuk menyambung dari tempat anda berhenti</string>
@@ -73,7 +73,7 @@
     <string name="paste_a_look_code">Tampal kod Gaya</string>
     <string name="a_code_someone_sent_you">Kod yang dihantar kepada anda</string>
     <string name="open_a_look_file">Buka fail Gaya</string>
-    <string name="a_prismlook_file_with_its_photos">Fail .prismlook, dengan foto dan fonnya</string>
+    <string name="a_prismlook_file_with_its_photos">Fail .aurixlook, dengan foto dan fonnya</string>
     <string name="name">Nama</string>
     <string name="my_look">Gaya Saya</string>
     <string name="saved">\"%1$s\" disimpan</string>
@@ -1252,8 +1252,8 @@
     <string name="dh_dm" formatted="false">%,dj %dm</string>
     <string name="show_minutes">Tunjukkan minit</string>
     <string name="show_hours">Tunjukkan jam</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">masa yang sama bulan lalu</string>
     <string name="the_month_before">bulan sebelumnya</string>
     <string name="the_30_days_before">30 hari sebelumnya</string>
@@ -1308,7 +1308,7 @@
     <string name="smart_shuffle_finds_played">Penemuan Rombak Pintar dimainkan</string>
     <string name="songs_recognized">Lagu dikenal pasti</string>
     <string name="release_radar_finds">Penemuan Release Radar</string>
-    <string name="your_year_in_prism">TAHUN ANDA DALAM PRISM</string>
+    <string name="your_year_in_prism">TAHUN ANDA DALAM AURIX</string>
     <string name="more_than_listening">LEBIH DARIPADA\nMENDENGAR</string>
     <string name="more_music">LEBIH BANYAK MUZIK</string>
     <string name="less_music">KURANG MUZIK</string>
@@ -1437,7 +1437,7 @@
     <string name="photo_s_color">Warna foto</string>
     <string name="artist_album_playlist_page_color_color">artis album senarai main halaman warna foto aksen gambar</string>
     <string name="font">Fon</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">muka taip tersuai ttf otf outfit prism sistem kemas manrope geometri plus jakarta sans lapang urbanist bulat nunito editorial serif fraunces mono geist jelas atkinson hyperlegible disleksia dyslexic opendyslexic kebolehcapaian</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">muka taip tersuai ttf otf outfit Aurix sistem kemas manrope geometri plus jakarta sans lapang urbanist bulat nunito editorial serif fraunces mono geist jelas atkinson hyperlegible disleksia dyslexic opendyslexic kebolehcapaian</string>
     <string name="type">Gaya tajuk</string>
     <string name="classic_1_6_bold_headings_titles">klasik 1.6 tebal tajuk rupa lama classic</string>
     <string name="classic_type">Tulisan klasik</string>
@@ -1604,7 +1604,7 @@
     <string name="autoplay">Automain</string>
     <string name="radio_continue_similar">radio teruskan serupa</string>
     <string name="autoplay_from">Automain daripada</string>
-    <string name="radio_your_music_prism_radio_youtube">radio muzik anda radio prism youtube luar talian setempat</string>
+    <string name="radio_your_music_prism_radio_youtube">radio muzik anda radio Aurix youtube luar talian setempat</string>
     <string name="music_videos_audio">video muzik audio</string>
     <string name="everywhere">Di semua tempat</string>
     <string name="songs_not_videos_music_videos_audio">lagu bukan video video muzik audio</string>
@@ -1737,9 +1737,9 @@
     <string name="merge_liked_music_video_duplicate_same">gabung disukai video muzik pendua lagu sama dua kali</string>
     <string name="hide_the_status_bar">Sembunyikan bar status</string>
     <string name="status_bar_clock_notifications_full_screen">bar status jam pemberitahuan skrin penuh imersif</string>
-    <string name="volume_independent_app_volume_prism_s">kelantangan bebas kelantangan apl prism sendiri sistem media</string>
+    <string name="volume_independent_app_volume_prism_s">kelantangan bebas kelantangan apl Aurix sendiri sistem media</string>
     <string name="lyrics_style">Gaya lirik</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism klasik karaoke kad tebal cahaya mesin taip tenang animasi sapuan isi</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix klasik karaoke kad tebal cahaya mesin taip tenang animasi sapuan isi</string>
     <string name="lyrics_bold_thin_light_heavy_font">lirik tebal nipis berat fon ketebalan</string>
     <string name="lyrics_gap_room_between_lines">lirik jurang ruang antara baris</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">lirik malap samar kecerahan kelegapan tidak aktif</string>
@@ -1783,7 +1783,7 @@
     <string name="android_auto_car_buttons_shuffle_like">android auto kereta butang rombak suka radio</string>
     <string name="connections">Sambungan</string>
     <string name="speakers_tvs_browser">Pembesar suara, TV &amp; pelayar</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect hantar alat kawalan jauh serahan cast remote handoff</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect hantar alat kawalan jauh serahan cast remote handoff</string>
     <string name="rich_presence_status">rich presence status</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">lastfm last.fm scrobble scrobbling</string>
     <string name="sharing_and_links">Perkongsian dan pautan</string>
@@ -1816,7 +1816,7 @@
     <string name="content_country">Negara kandungan</string>
     <string name="region_location_gl">wilayah lokasi negara gl</string>
     <string name="cast_casting_google_cast_google_tv">hantar cast casting google cast google tv dlna upnp tv televisyen pembesar suara penerima avr sonos chromecast nest main pada output</string>
-    <string name="web_remote_computer_laptop_tablet_browser">alat kawalan jauh web komputer komputer riba tablet pelayar kawal prism connect remote</string>
+    <string name="web_remote_computer_laptop_tablet_browser">alat kawalan jauh web komputer komputer riba tablet pelayar kawal Aurix connect remote</string>
     <string name="web_remote_url_link_ip">alat kawalan jauh web url pautan ip</string>
     <string name="web_remote_pair_code_browser">alat kawalan jauh web gandingan kod pelayar</string>
     <string name="browser_pairing_code">Kod gandingan pelayar</string>
@@ -3994,7 +3994,7 @@
     <string name="lyrics_animation_keywords">lirik animasi gerakan bergerak sapu isi menebal tebal mesin taip karaoke pegun tiada</string>
     <string name="lyrics_word_by_word_keywords">segerak baris masa baris karaoke isi masa perkataan</string>
     <string name="lyrics_glow_keywords">cahaya sinar halo sekeliling perkataan neon glow</string>
-    <string name="lyrics_start_from_keywords">templat pratetap titik permulaan prism klasik karaoke kad tebal cahaya mesin taip tenang</string>
+    <string name="lyrics_start_from_keywords">templat pratetap titik permulaan Aurix klasik karaoke kad tebal cahaya mesin taip tenang</string>
     <string name="lyrics_animation">Animasi lirik</string>
     <string name="lyrics_word_by_word">Lirik perkataan demi perkataan pada setiap baris</string>
     <string name="lyrics_on_bold_card">Lirik pada Kad tebal</string>
@@ -4618,7 +4618,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">Aurix.Studio membuat pilihan anda berdasarkan artis yang anda main, diselangi beberapa daripada YouTube Music. Yang daripada YouTube Music ialah yang dihantar untuk akaun anda, seperti sedia ada.</string>
-    <string name="quick_picks_from_keywords">pilihan pantas sumber youtube music cadangan sendiri prism</string>
+    <string name="quick_picks_from_keywords">pilihan pantas sumber youtube music cadangan sendiri Aurix</string>
     <string name="rss_add_a_podcast">Tambah podcast melalui RSS</string>
     <string name="rss_your_shows">Ditambah melalui RSS</string>
     <string name="rss_feed_address">Alamat suapan rancangan</string>
