@@ -128,6 +128,7 @@ import com.aurix.studio.ui.screens.CatalogueScreen
 import com.aurix.studio.ui.screens.CollectionScreen
 import com.aurix.studio.ui.screens.CollectionType
 import com.aurix.studio.ui.screens.EqualizerScreen
+import com.aurix.studio.ui.screens.DjScreen
 import com.aurix.studio.ui.screens.HomeScreen
 import com.aurix.studio.ui.screens.LibraryScreen
 import com.aurix.studio.ui.screens.LoginScreen
@@ -774,6 +775,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                             }
                         }
                         composable(Routes.EQ) { ScreenBackdrop(BackdropScreen.SETTINGS) { EqualizerScreen(bottomPadding) } }
+                        composable(Routes.DJ) { ScreenBackdrop(BackdropScreen.HOME) { DjScreen(bottomPadding) } }
                         composable(Routes.CATALOGUE + "?find={find}", listOf(navArgument("find") { type = NavType.StringType; nullable = true; defaultValue = null })) { ScreenBackdrop(BackdropScreen.HOME) { CatalogueScreen(bottomPadding) } }
                         composable(Routes.MOODS) { ScreenBackdrop(BackdropScreen.SEARCH) { com.aurix.studio.ui.screens.MoodsScreen(bottomPadding) } }
                         composable(Routes.EXPLORE) { ScreenBackdrop(BackdropScreen.SEARCH) { com.aurix.studio.ui.screens.ExploreScreen(bottomPadding) } }
