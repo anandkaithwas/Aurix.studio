@@ -123,6 +123,7 @@ import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.player.MiniPlayer
 import com.aurix.studio.ui.player.NowPlayingScreen
 import com.aurix.studio.ui.screens.ArtistScreen
+import com.aurix.studio.ui.screens.AiDjScreen
 import com.aurix.studio.ui.screens.BrowseScreen
 import com.aurix.studio.ui.screens.CatalogueScreen
 import com.aurix.studio.ui.screens.CollectionScreen
@@ -774,6 +775,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                             }
                         }
                         composable(Routes.EQ) { ScreenBackdrop(BackdropScreen.SETTINGS) { EqualizerScreen(bottomPadding) } }
+                        composable(Routes.AI_DJ) { ScreenBackdrop(BackdropScreen.HOME) { AiDjScreen(bottomPadding) } }
                         composable(Routes.CATALOGUE + "?find={find}", listOf(navArgument("find") { type = NavType.StringType; nullable = true; defaultValue = null })) { ScreenBackdrop(BackdropScreen.HOME) { CatalogueScreen(bottomPadding) } }
                         composable(Routes.MOODS) { ScreenBackdrop(BackdropScreen.SEARCH) { com.aurix.studio.ui.screens.MoodsScreen(bottomPadding) } }
                         composable(Routes.EXPLORE) { ScreenBackdrop(BackdropScreen.SEARCH) { com.aurix.studio.ui.screens.ExploreScreen(bottomPadding) } }
