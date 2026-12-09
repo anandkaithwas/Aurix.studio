@@ -228,17 +228,12 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
 
     private fun route(): String? = navController?.currentDestination?.route
 
-    /** Every text on the screen (merged rows and dialogs too). */
-    private fun allTexts(): List<String> = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true)
-        .fetchSemanticsNodes().flatMap { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } }
-
-
     @Test fun fourGroupsWithinTheBudgets() {
         show()
         assertBudgets("defaults")
         assertEquals(listOf(4, 1, 1, 2), groupSizes())
         assertEquals(0, changedRows())
-        // but one heading over both (W46, 1.8.7.6).
+        // One heading covers Last.fm and Spotify (W46, 1.8.7.6).
         assertEquals(listOf(accounts, otherServices, sharing), headings())
         assertTrue(headings().none { it == me.title })
 
@@ -272,7 +267,7 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         }
     }
 
-    /** Principle 8: both stored settings the ledger gives the page have their control here, and it stores them. */
+    /** The remaining stored setting on this page has its control here, and it stores it. */
     @Test fun everyStoredSettingHasItsControl() {
         val d = AppSettings()
         show()
