@@ -28,6 +28,8 @@ object Routes {
     const val REPLAY = "replay"
     const val SETTINGS = "settings"
     const val EQ = "eq"
+    /** Dedicated AI DJ control room. */
+    const val AI_DJ = "ai_dj"
     const val CATALOGUE = "catalogue"
     const val LOGIN = "login"
     /** Signs another Google account in beside the current one (to switch between them). */

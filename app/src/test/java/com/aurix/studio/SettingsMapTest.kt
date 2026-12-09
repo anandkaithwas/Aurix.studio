@@ -359,7 +359,7 @@ class SettingsMapTest {
     @Test fun everyRootLineFitsOneLineAndNamesNoGoneGroup() {
         val fresh = AppSettings()
         val live = fresh.copy(
-            webRemote = true, handoffAvailable = true, discordPresence = true, mix = fresh.mix.copy(on = true), lossless = true, carLyrics = true, contentCountry = "DE",
+            webRemote = true, handoffAvailable = true, mix = fresh.mix.copy(on = true), lossless = true, carLyrics = true, contentCountry = "DE",
         )
         // Group names of before 1.8.4 that no page draws any more (an old link's name for a group, not a group now), and
         // that aren't a setting's own name either ("Crossfade" was a group and is what Playback's line says while it's on).

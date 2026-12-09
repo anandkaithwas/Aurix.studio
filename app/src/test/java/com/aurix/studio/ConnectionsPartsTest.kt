@@ -22,17 +22,13 @@ import com.aurix.studio.connect.ShownCode
 import com.aurix.studio.data.lastfm.LastFm
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.data.prefs.ThemeMode
-import com.aurix.studio.data.spotify.Spotify
-import com.aurix.studio.playback.DiscordPresence
 import com.aurix.studio.ui.screens.settings.LastFmRows
 import com.aurix.studio.ui.screens.settings.SettingsGroup
 import com.aurix.studio.ui.screens.settings.SettingsRowChanged
 import com.aurix.studio.ui.screens.settings.SettingsRowValue
 import com.aurix.studio.ui.screens.settings.SettingsTags
-import com.aurix.studio.ui.screens.settings.discordValue
 import com.aurix.studio.ui.screens.settings.pairedDevicesValue
 import com.aurix.studio.ui.screens.settings.sharedLinkLabel
-import com.aurix.studio.ui.screens.settings.spotifyValue
 import com.aurix.studio.ui.theme.PrismTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -46,8 +42,7 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * 1.8.4, the parts of Speakers, TVs & browser and Accounts & sharing that say a connection's state, tested without the
- * connection: what each service's row says ("Connected as …", "Not connected"), and Last.fm's rows in each of its
- * three states (this copy of Prism may be built without Last.fm's key, so the page's own test can't reach them all).
+ * connection: the paired-device row and Last.fm's rows in each of their supported states.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -56,32 +51,6 @@ class ConnectionsPartsTest {
     @get:Rule val compose = createComposeRule()
 
     private fun t(id: Int) = tr(id)
-
-    @Test fun discordsLineSaysItsState() {
-        val off = DiscordPresence.State.OFF
-        assertEquals("Not signed in", discordValue(signedIn = false, on = false, state = off, user = null))
-        // Stored on from before, but signed out: still not signed in.
-        assertEquals("Not signed in", discordValue(signedIn = false, on = true, state = DiscordPresence.State.SIGNED_OUT, user = null))
-        assertEquals("Signed in as mina", discordValue(signedIn = true, on = false, state = off, user = "mina"))
-        assertEquals(t(R.string.signed_in_2), discordValue(signedIn = true, on = false, state = off, user = null))
-        assertEquals("On as mina", discordValue(signedIn = true, on = true, state = DiscordPresence.State.CONNECTED, user = "mina"))
-        assertEquals(t(R.string.on_2), discordValue(signedIn = true, on = true, state = DiscordPresence.State.CONNECTED, user = null))
-        assertEquals(t(R.string.connecting_to_discord), discordValue(signedIn = true, on = true, state = DiscordPresence.State.CONNECTING, user = "mina"))
-        assertEquals("On Discord as mina", discordValue(signedIn = true, on = true, state = off, user = "mina"))
-        assertEquals(t(R.string.on_discord), discordValue(signedIn = true, on = true, state = off, user = null))
-    }
-
-    @Test fun spotifysLineSaysItsState() {
-        // W48 (1.8.7.6): what connecting reads, as Last.fm's row is only "Not connected".
-        assertEquals("Not connected · playlists and likes", spotifyValue(Spotify.Connection.None))
-        assertEquals(t(R.string.spot_waiting), spotifyValue(Spotify.Connection.Waiting))
-        assertEquals("Access taken back · reconnect", spotifyValue(Spotify.Connection.Revoked))
-        // Why the last try failed is said in the sheet, under Connect.
-        assertEquals("Not connected · playlists and likes", spotifyValue(Spotify.Connection.Failed("Couldn't reach Spotify.")))
-        assertEquals("Connected as Mina", spotifyValue(Spotify.Connection.Connected("Mina")))
-        // Never "sign in with Spotify".
-        for (c in listOf(Spotify.Connection.None, Spotify.Connection.Waiting, Spotify.Connection.Revoked)) assertFalse("sign in" in spotifyValue(c).lowercase())
-    }
 
     @Test fun theOtherLines() {
         assertEquals("YouTube Music", sharedLinkLabel(false))
@@ -127,7 +96,7 @@ class ConnectionsPartsTest {
 
     @Test fun lastFmNotConnectedIsOneLinkThatSaysSo() {
         showLastFm()
-        // W47 (1.8.7.6): the plain name, as Spotify's row ("Connect Last.fm" stays as a search line).
+        // The plain name; Connect Last.fm stays as a search line.
         assertEquals(listOf("Last.fm"), titles())
         assertEquals(SettingsTags.ROW_LINK, rows().single().config[SemanticsProperties.TestTag])
         assertEquals("Not connected", rows().single().config[SettingsRowValue])
