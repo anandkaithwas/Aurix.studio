@@ -6080,4 +6080,5 @@
     <string name="dj_screen_up_next">Up next</string>
     <string name="dj_screen_no_up_next">No upcoming tracks in this queue.</string>
     <string name="dj_screen_footer">DJ mode works on the current queue. Analysis that needs network access waits for Wi-Fi unless you allow mobile data.</string>
+    <string name="dj_screen_new_set">Deal a new DJ set</string>
 </resources>
