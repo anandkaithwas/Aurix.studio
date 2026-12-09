@@ -124,6 +124,8 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
         language = AppLanguage.shown(this)
         // A crash's details kept on the phone (Settings → About → Diagnostics), from the very start.
         CrashLog.install(this)
+        // Remove the retired Discord Rich Presence session token from older installations.
+        getSharedPreferences("discord", Context.MODE_PRIVATE).edit().clear().apply()
         // A restore from a backup goes in before anything opens the files it replaces.
         com.aurix.studio.data.Backup.applyPending(this)
         // Before any icon is built: they're drawn in the style picked in Settings → Appearance → Icons.
@@ -148,7 +150,6 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
                 runCatching { container.library.forgetAccount() }
                 runCatching { android.webkit.CookieManager.getInstance().removeAllCookies(null) }
                 runCatching { container.lastFm.signOut() }
-                runCatching { container.discord.signOut() }
             }
         }
         // Whether any of Prism's screens is showing: what Android 12+ allows depends on it (DownloadRepository).
@@ -763,14 +764,6 @@ class AppContainer(val app: Application) {
     /** Your own equalizer presets, and the one picked for each output (1.7.8, A3). */
     val eqPresets by lazy { com.aurix.studio.data.prefs.EqPresetStore(app) }
     val headphoneEq by lazy { com.aurix.studio.data.HeadphoneEq(app, http, scope, player.preferredOutput) }
-
-    /** "Listening to Prism" on the listener's Discord profile, when they've turned it on (Settings → Discord). */
-    val discord = com.aurix.studio.playback.DiscordPresence(app, http, scope)
-    init {
-        scope.launch {
-            settings.flow.collect { s -> discord.setEnabled(s.discordPresence && discord.signedIn) }
-        }
-    }
 
     /** Listen Together sessions on the local network. */
     val together by lazy { com.aurix.studio.playback.together.Together(app, this) }
