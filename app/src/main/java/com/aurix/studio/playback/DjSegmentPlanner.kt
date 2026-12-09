@@ -58,7 +58,7 @@ object DjSegmentPlanner {
         if (latest < earliest) return null
 
         // Candidate starts follow the song's phrase grid, anchored to its first measured beat.
-        val firstPhrase = tempo.firstBeatMs + ceil((earliest - tempo.firstBeatMs) / phraseMs).toLong() * phraseMs
+        val firstPhrase = tempo.firstBeatMs + ceil((earliest - tempo.firstBeatMs).toDouble() / phraseMs).toLong() * phraseMs.roundToLong()
         if (firstPhrase > latest) return null
 
         fun sample(fromMs: Long, toMs: Long): List<Int> {
