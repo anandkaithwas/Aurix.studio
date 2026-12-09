@@ -79,15 +79,6 @@ class CanvasRepository(private val http: OkHttpClient) {
         }
     val hidden = kotlinx.coroutines.flow.MutableStateFlow<Set<String>>(emptySet())
     val hiddenLoops = kotlinx.coroutines.flow.MutableStateFlow<Set<String>>(emptySet())
-    /** 1.8.7.6: songs whose Spotify canvas is switched off ("Spotify canvas" in the ⋯ menu), apart from the other two. */
-    val hiddenSpotify = kotlinx.coroutines.flow.MutableStateFlow<Set<String>>(emptySet())
-
-    fun setSpotifyHidden(songId: String, hide: Boolean) {
-        val next = if (hide) hiddenSpotify.value + songId else hiddenSpotify.value - songId
-        hiddenSpotify.value = next
-        hiddenPrefs?.edit()?.putStringSet("spotify", next)?.apply()
-    }
-
     fun setHidden(songId: String, hide: Boolean) {
         val next = if (hide) hidden.value + songId else hidden.value - songId
         hidden.value = next
@@ -215,50 +206,13 @@ class CanvasRepository(private val http: OkHttpClient) {
     private fun latinless(s: String) = !Regex("[a-z0-9]").containsMatchIn(Normalizer.normalize(s, Normalizer.Form.NFD).lowercase(Locale.ROOT))
     private fun entry(song: Song): Entry? = cache[song.id]?.takeIf { !it.suspect(song) }
 
-    /**
-     * 1.8.7.6, "Spotify's canvas first": Spotify's own canvas, asked before Prism's animated covers while it is on and the
-     * Spotify connection is the web-player session ([SpotifyCanvasSource.enabled]). Set up by the app container; null
-     * (tests, or before it is set) asks nothing of Spotify.
-     */
-    var spotify: SpotifyCanvasSource? = null
+    /** The song's animated cover as known on the phone, without asking the network. */
+    fun cached(song: Song, prismOk: Boolean = true): CanvasArtwork? =
+        if (!prismOk) null else synchronized(cache) { entry(song)?.art }
 
-    /** Whether Prism's own animated covers (Apple, Tidal, the community index) may play ([prismCoversOn]); the app container's. */
-    var prismCovers: () -> Boolean = { true }
-
-    /** Spotify's canvas may be asked now ([spotifyCanvasOn]: its switch on and signed in with the session; not in Performance mode). */
-    fun spotifyAsked(): Boolean = spotify?.enabled?.invoke() == true
-
-    /**
-     * Spotify's answer for the song however long it takes (up to [SpotifyCanvasSource.LATE_MS]): the same ask as
-     * [canvasFor]'s, waited for past its 4 s, so a loop that comes late still shows ([playerCanvas]).
-     */
-    suspend fun spotifyLate(song: Song): CanvasArtwork? = spotify?.lookup(song, SpotifyCanvasSource.LATE_MS)
-
-    /**
-     * Prism's own animated covers are wanted: Canvas and "Animated covers" on. While Spotify's canvas is not asked, callers decide
-     * that themselves as before 1.8.7.6 (they only ask with it on), so nothing about them changes.
-     */
-    private fun prismWanted(): Boolean = prismCovers() || !spotifyAsked()
-
-    /**
-     * The song's canvas as known on the phone, without asking: Spotify's remembered loop first (while it is asked and
-     * [spotifyOk]: may be fetched now), else Prism's animated cover (when [prismOk]).
-     */
-    fun cached(song: Song, spotifyOk: Boolean = true, prismOk: Boolean = true): CanvasArtwork? {
-        if (spotifyOk) spotify?.known(song)?.let { return it }
-        if (!prismOk || !prismWanted()) return null
-        return synchronized(cache) { entry(song)?.art }
-    }
-
-    /**
-     * The song's canvas: Spotify's first while it is asked and [spotifyOk] ([SpotifyCanvasSource.lookup]: about 4 s at
-     * most), else Prism's animated cover as it always was (when [prismOk]).
-     */
-    suspend fun canvasFor(song: Song, spotifyOk: Boolean = true, prismOk: Boolean = true): CanvasArtwork? {
-        // A feed's episode: its name isn't sent around looking for a clip of a song it isn't.
-        if (song.isRss) return null
-        if (spotifyOk) spotify?.lookup(song)?.let { return it }
-        if (!prismOk || !prismWanted()) return null
+    /** The song's animated cover, looked up when allowed. */
+    suspend fun canvasFor(song: Song, prismOk: Boolean = true): CanvasArtwork? {
+        if (song.isRss || !prismOk) return null
         return prismCoverFor(song)
     }
 
