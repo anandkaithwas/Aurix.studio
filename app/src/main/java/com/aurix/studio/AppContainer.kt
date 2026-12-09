@@ -126,9 +126,10 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
         CrashLog.install(this)
         // Remove the retired Discord Rich Presence session token from older installations.
         getSharedPreferences("discord", Context.MODE_PRIVATE).edit().clear().apply()
-        com.aurix.studio.data.RetiredSpotifyIntegration.run(this)
         // A restore from a backup goes in before anything opens the files it replaces.
         com.aurix.studio.data.Backup.applyPending(this)
+        // Clear old Spotify credentials and sync caches after restore, so a pre-cleanup backup cannot revive them.
+        com.aurix.studio.data.RetiredSpotifyIntegration.run(this)
         // Before any icon is built: they're drawn in the style picked in Settings → Appearance → Icons.
         com.aurix.studio.ui.theme.IconStyle.load(this)
         com.aurix.studio.ui.theme.AppFonts.init(this)
