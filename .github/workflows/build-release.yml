@@ -73,3 +73,5 @@ jobs:
           name: Aurix.Studio v${{ steps.meta.outputs.version }}
           files: dist/Aurix.Studio.apk
           generate_release_notes: true
+
+# Release candidate branch is built independently before any merge to main.
