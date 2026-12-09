@@ -1,30 +1,16 @@
 package com.aurix.studio.ui.screens.settings
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -36,17 +22,10 @@ import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.tr
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismOutlinedButton
-import com.aurix.studio.ui.components.PrismTextButton
-import com.aurix.studio.ui.components.PrismTextField
 import com.aurix.studio.ui.components.rememberResumeCount
-import com.aurix.studio.ui.screens.PrismCheck
 import com.aurix.studio.ui.screens.SettingEntry
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
-import kotlinx.coroutines.launch
 
 private val page = SettingsPageId.ACCOUNTS_SHARING
 

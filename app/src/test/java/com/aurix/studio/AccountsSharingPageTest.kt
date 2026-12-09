@@ -1,6 +1,5 @@
 package com.aurix.studio
 
-import android.content.Context
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.SemanticsNode
@@ -19,7 +18,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.data.prefs.ThemeMode
-import kotlinx.coroutines.flow.MutableStateFlow
 import com.aurix.studio.ui.screens.SettingsIndex
 import com.aurix.studio.ui.screens.settings.SettingsMap
 import com.aurix.studio.ui.screens.settings.SettingsPageId
@@ -32,7 +30,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
