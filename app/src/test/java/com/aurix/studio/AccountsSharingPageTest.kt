@@ -502,10 +502,10 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         assertEquals(SettingsTarget(me, sharing), SettingsMap.resolve("devices", sharing))
 
         val mine = SettingsIndex.entries.filter { it.page == me && !it.isPage }
-        // The groups' keys are in the page as it is written (three of the cards have no title to read them from).
-        val source = File("src/main/java/com/prism/music/ui/screens/settings/AccountsSharingPage.kt").readText()
-            assertTrue(key, key in source)
-        }
+        assertEquals(setOf(accounts, otherServices, "Last.fm", spotify, sharing), mine.map { it.group }.toSet())
+        // Legacy Discord settings links land on Accounts & sharing, but no Discord controls or search entries remain.
+        assertEquals(SettingsTarget(me), SettingsMap.resolve("discord"))
+        assertTrue(mine.none { it.group == t(R.string.discord) })
         // The rows that only explained have no line any more; what they said is words for the row that took it over.
         assertTrue(mine.none { it.title == t(R.string.about_this) })
         assertTrue(SettingsIndex.search("scrobble").any { it.page == me && it.group == "Last.fm" })
