@@ -77,7 +77,7 @@ enum class SettingsPageId(
     ),
     ACCOUNTS_SHARING(
         "accounts_sharing", SettingsRootGroup.CONNECTIONS, tr(R.string.root_accounts_sharing), PrismIcons.Groups,
-        listOf(tr(R.string.devices_connections), LAST_FM, tr(R.string.spotify)).joinToString(" "),
+        listOf(tr(R.string.devices_connections), LAST_FM).joinToString(" "),
         tr(R.string.rich_presence_status) + " " + tr(R.string.lastfm_last_fm_scrobble_scrobbling),
     ),
     LANGUAGE_REGION("language_region", SettingsRootGroup.APP, tr(R.string.language_and_region), PrismIcons.Globe, tr(R.string.language)),
@@ -136,7 +136,8 @@ object SettingsMap {
             // Legacy route: open Accounts & sharing without a retired Discord subsection.
             "discord" to Alias(SettingsPageId.ACCOUNTS_SHARING),
             "lastfm" to Alias(SettingsPageId.ACCOUNTS_SHARING, LAST_FM),
-            "spotify" to Alias(SettingsPageId.ACCOUNTS_SHARING, tr(R.string.spotify)),
+            // Old Spotify account settings links now open Accounts & sharing at its remaining account controls.
+            "spotify" to Alias(SettingsPageId.ACCOUNTS_SHARING),
             "language" to Alias(SettingsPageId.LANGUAGE_REGION),
             "about" to Alias(SettingsPageId.BACKUP_ABOUT),
             // Not a page of the map: the licenses' own screen, opened from Backup & about.

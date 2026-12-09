@@ -109,8 +109,6 @@ enum class SettingsSection(val key: String, val title: String, val icon: ImageVe
     /** Not on the hub: Devices & connections' own pages. */
     CONNECT("connect", tr(R.string.speakers_tvs_browser), PrismIcons.Cast),
     LASTFM("lastfm", "Last.fm", PrismIcons.Replay),
-    /** 1.8.1: Spotify through the listener's own developer app. */
-    SPOTIFY("spotify", tr(R.string.spotify), PrismIcons.Library),
     /** Not on the hub: opened from About. */
     LICENSES("licenses", tr(R.string.open_source_licenses), PrismIcons.Info),
     /** Not on the hub: Customize Prism's pages. */
@@ -141,7 +139,6 @@ enum class SettingsSection(val key: String, val title: String, val icon: ImageVe
         // Only what's on the page itself (1.8.4: it showed the content country, which is on Language).
         LIBRARY -> listOfNotNull(tr(R.string.your_artists_new_releases), if (com.aurix.studio.data.HistoryPause.paused(s.behavior)) tr(R.string.hist_paused_title) else null, tr(R.string.replay_2)).joinToString(" · ")
         LASTFM -> tr(R.string.scrobble_what_you_play_to_your)
-        SPOTIFY -> tr(R.string.spot_summary)
         LANGUAGE -> java.util.Locale.getDefault().let { it.getDisplayName(it) }.replaceFirstChar { it.titlecase() }
         ABOUT -> com.aurix.studio.ui.screens.settings.backupAboutValue(s, dark)
         LICENSES -> tr(R.string.gpl_3_0_or_later)

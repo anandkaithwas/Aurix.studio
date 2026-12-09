@@ -801,19 +801,6 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                                 onBack = { navController.popBackStack() },
                             )
                         }
-                        composable(Routes.SPOTIFY_BEFORE) {
-                            com.aurix.studio.ui.screens.SpotifyBeforeScreen(
-                                onSignIn = { navController.navigate(Routes.SPOTIFY_LOGIN) },
-                                onBack = { navController.popBackStack() },
-                            )
-                        }
-                        composable(Routes.SPOTIFY_LOGIN) {
-                            com.aurix.studio.ui.screens.SpotifyLoginScreen(
-                                // Signed in: back past "Before you sign in" to where the listener came from.
-                                onDone = { if (!navController.popBackStack(Routes.SPOTIFY_BEFORE, inclusive = true)) navController.popBackStack() },
-                                onBack = { navController.popBackStack() },
-                            )
-                        }
                         composable(Routes.LOGIN_ADD) {
                             LoginScreen(
                                 onDone = goRoot,

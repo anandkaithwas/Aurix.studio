@@ -32,10 +32,6 @@ object Routes {
     const val LOGIN = "login"
     /** Signs another Google account in beside the current one (to switch between them). */
     const val LOGIN_ADD = "login_add"
-    /** "Before you sign in" to Spotify (1.8.7.5): what the unsanctioned sign-in means, then [SPOTIFY_LOGIN]. */
-    const val SPOTIFY_BEFORE = "spotify_before"
-    /** Spotify's own sign-in page (read-only session). */
-    const val SPOTIFY_LOGIN = "spotify_login"
     const val DOWNLOADS = "downloads"
     const val LOCAL = "local"
     const val MOODS = "moods"

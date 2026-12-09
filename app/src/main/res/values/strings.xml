@@ -5635,7 +5635,7 @@
     <string name="root_accounts_sharing">Accounts &amp; sharing</string>
     <string name="root_crossfade_seconds">Crossfade %1$d s</string>
     <string name="root_crossfade_off">Crossfade off</string>
-    <string name="root_accounts_value">Last.fm, Spotify, Discord, links you share</string>
+    <string name="root_accounts_value">Last.fm and links you share</string>
     <string name="root_close_search">Close search</string>
     <!-- setbugs -->
     <string name="look_step_tap_to_undo">%1$s · tap to undo</string>
@@ -5687,7 +5687,7 @@
     <!-- 1.8.4 root lines -->
     <!-- old_cleanup -->
     <string name="root_looks_short">Whole looks, day and night</string>
-    <string name="root_accounts_short">Last.fm · Spotify</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord on · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · backup, updates</string>
     <string name="root_connect_short">Play on speakers and TVs</string>
