@@ -90,6 +90,7 @@ object DjSegmentPlanner {
         }
         return best
     }
+
     /**
      * Builds an excerpt around a known best-part marker (YouTube's Most Replayed curve or a chorus from synced lyrics).
      * The marker is kept inside the excerpt; its beginning is moved back to a 16-beat phrase boundary.
@@ -108,7 +109,10 @@ object DjSegmentPlanner {
 
         val first = tempo.firstSoundMs.coerceAtLeast(0)
         val musicEnd = minOf(durationMs, tempo.lastSoundMs.takeIf { it > first } ?: durationMs)
-        val marker = bestPartMs.coerceIn(first, musicEnd)
+        // A marker is an actual position, not a hint to clamp to the nearest audible sample.
+        // Reject out-of-range markers so stale/invalid metadata cannot fabricate an end-of-track highlight.
+        if (bestPartMs < first || bestPartMs >= musicEnd) return null
+        val marker = bestPartMs
         val desired = maxOf(first + phraseMs.toLong(), marker - length / 3)
         val anchor = tempo.firstBeatMs.toDouble()
         val phraseIndex = ceil((desired - anchor) / phraseMs).toLong()
@@ -120,8 +124,7 @@ object DjSegmentPlanner {
             start = (anchor + latestPhrase * phraseMs).toLong()
         }
         val end = start + length
-        if (start < first + phraseMs || end > musicEnd || marker !in start..end) return null
+        if (start < first + phraseMs || end > musicEnd || marker !in start until end) return null
         return DjSegment(start, end, 1.0)
     }
-
 }
