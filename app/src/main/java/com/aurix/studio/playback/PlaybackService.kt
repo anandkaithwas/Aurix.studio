@@ -437,7 +437,11 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         scope.launch { c.queue.smartOn.collect { on -> if (on) smartAhead() else dropSmartPicks() } }
         // DJ mode: the set is worked out when it's turned on, and again when its energy curve changes.
         scope.launch { c.dj.on.collect { on ->
-            if (on) djAhead() else {
+            if (on) {
+                djAhead()
+                prefetchNext()
+                player.currentMediaItem?.toSong()?.let { song -> scope.launch { prepareDjSegment(song) } }
+            } else {
                 djJob?.cancel()
                 djSoon?.cancel()
                 djSegments.clear()
