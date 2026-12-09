@@ -38,7 +38,7 @@
     <string name="widget_recognize_listen">Bir şarkıyı tanı</string>
     <string name="widget_recognize_open">Tanınan şarkılar</string>
     <string name="widget_recognize_play">Tanınan şarkıyı çal</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">Şu an çalıyor</string>
     <string name="widget_nothing">Çalan bir şey yok</string>
     <string name="widget_tap_to_play">Kaldığın yerden devam etmek için oynata dokun</string>
@@ -73,7 +73,7 @@
     <string name="paste_a_look_code">Görünüm kodu yapıştır</string>
     <string name="a_code_someone_sent_you">Birinin sana gönderdiği bir kod</string>
     <string name="open_a_look_file">Görünüm dosyası aç</string>
-    <string name="a_prismlook_file_with_its_photos">Fotoğrafları ve yazı tipiyle bir .prismlook dosyası</string>
+    <string name="a_prismlook_file_with_its_photos">Fotoğrafları ve yazı tipiyle bir .aurixlook dosyası</string>
     <string name="name">Ad</string>
     <string name="my_look">Görünümüm</string>
     <string name="saved">\"%1$s\" kaydedildi</string>
@@ -1252,8 +1252,8 @@
     <string name="dh_dm" formatted="false">%,d sa %d dk</string>
     <string name="show_minutes">Dakikaları göster</string>
     <string name="show_hours">Saatleri göster</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">geçen ayın aynı dönemine</string>
     <string name="the_month_before">önceki aya</string>
     <string name="the_30_days_before">önceki 30 güne</string>
@@ -1308,7 +1308,7 @@
     <string name="smart_shuffle_finds_played">Çalınan Akıllı Karıştırma keşifleri</string>
     <string name="songs_recognized">Tanınan şarkılar</string>
     <string name="release_radar_finds">Release Radar keşifleri</string>
-    <string name="your_year_in_prism">PRISM\'DE GEÇEN YILIN</string>
+    <string name="your_year_in_prism">AURIX\'DE GEÇEN YILIN</string>
     <string name="more_than_listening">DİNLEMEKTEN\nFAZLASI</string>
     <string name="more_music">DAHA ÇOK MÜZİK</string>
     <string name="less_music">DAHA AZ MÜZİK</string>
@@ -1437,7 +1437,7 @@
     <string name="photo_s_color">Fotoğrafın rengi</string>
     <string name="artist_album_playlist_page_color_color">sanatçı albüm çalma listesi sayfa rengi renk fotoğraf vurgu resim</string>
     <string name="font">Yazı tipi</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">yazı tipi font özel ttf otf outfit prism sistem temiz manrope geometrik plus jakarta sans ferah urbanist yuvarlak nunito editoryal serif fraunces mono geist okunaklı atkinson hyperlegible disleksi opendyslexic erişilebilirlik</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">yazı tipi font özel ttf otf outfit Aurix sistem temiz manrope geometrik plus jakarta sans ferah urbanist yuvarlak nunito editoryal serif fraunces mono geist okunaklı atkinson hyperlegible disleksi opendyslexic erişilebilirlik</string>
     <string name="type">Başlık stili</string>
     <string name="classic_1_6_bold_headings_titles">klasik 1.6 kalın başlıklar eski görünüm</string>
     <string name="classic_type">Klasik yazı</string>
@@ -1604,7 +1604,7 @@
     <string name="autoplay">Otomatik oynatma</string>
     <string name="radio_continue_similar">radyo devam et benzer</string>
     <string name="autoplay_from">Otomatik oynatmanın kaynağı</string>
-    <string name="radio_your_music_prism_radio_youtube">radyo senin müziğin prism radyosu youtube çevrimdışı yerel</string>
+    <string name="radio_your_music_prism_radio_youtube">radyo senin müziğin Aurix radyosu youtube çevrimdışı yerel</string>
     <string name="music_videos_audio">müzik videoları ses</string>
     <string name="everywhere">Her yerde</string>
     <string name="songs_not_videos_music_videos_audio">videolar değil şarkılar müzik videoları ses</string>
@@ -1737,9 +1737,9 @@
     <string name="merge_liked_music_video_duplicate_same">birleştir beğenilen müzik videosu yinelenen aynı şarkı iki kez</string>
     <string name="hide_the_status_bar">Durum çubuğunu gizle</string>
     <string name="status_bar_clock_notifications_full_screen">durum çubuğu saat bildirimler tam ekran sürükleyici</string>
-    <string name="volume_independent_app_volume_prism_s">ses bağımsız uygulama sesi prism\'in kendi sistem medya</string>
+    <string name="volume_independent_app_volume_prism_s">ses bağımsız uygulama sesi Aurix\'in kendi sistem medya</string>
     <string name="lyrics_style">Söz stili</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism klasik karaoke belirgin kart parıltı daktilo sakin animasyon süpürme dolgu</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix klasik karaoke belirgin kart parıltı daktilo sakin animasyon süpürme dolgu</string>
     <string name="lyrics_bold_thin_light_heavy_font">sözler kalın ince hafif ağır yazı kalınlığı</string>
     <string name="lyrics_gap_room_between_lines">sözler boşluk satırlar arası</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">sözler soluk silik parlaklık opaklık etkin olmayan</string>
@@ -1783,7 +1783,7 @@
     <string name="android_auto_car_buttons_shuffle_like">android auto araba düğmeler karıştır beğen radyo</string>
     <string name="connections">Bağlantılar</string>
     <string name="speakers_tvs_browser">Hoparlörler, TV\'ler ve tarayıcı</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect yayınla kumanda uzaktan aktarma</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect yayınla kumanda uzaktan aktarma</string>
     <string name="rich_presence_status">rich presence durum</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">lastfm last.fm scrobble scrobbling</string>
     <string name="sharing_and_links">Paylaşım ve bağlantılar</string>
@@ -1816,7 +1816,7 @@
     <string name="content_country">İçerik ülkesi</string>
     <string name="region_location_gl">bölge konum ülke gl</string>
     <string name="cast_casting_google_cast_google_tv">yayınla yayın google cast google tv dlna upnp tv televizyon hoparlör alıcı avr sonos chromecast nest çal çıkış</string>
-    <string name="web_remote_computer_laptop_tablet_browser">web kumanda bilgisayar dizüstü tablet tarayıcı kontrol prism connect</string>
+    <string name="web_remote_computer_laptop_tablet_browser">web kumanda bilgisayar dizüstü tablet tarayıcı kontrol Aurix connect</string>
     <string name="web_remote_url_link_ip">web kumanda url bağlantı ip</string>
     <string name="web_remote_pair_code_browser">web kumanda eşleme kodu tarayıcı</string>
     <string name="browser_pairing_code">Tarayıcı eşleme kodu</string>
@@ -4047,7 +4047,7 @@
     <string name="lyrics_animation_keywords">şarkı sözleri animasyon hareket hareketli süzülme dolma kalınlaşma daktilo karaoke sabit hiçbiri</string>
     <string name="lyrics_word_by_word_keywords">satır senkronlu satır zamanlı karaoke dolma kelime zamanlaması kelime kelime</string>
     <string name="lyrics_glow_keywords">parıltı hale ışık kelimelerin çevresinde neon</string>
-    <string name="lyrics_start_from_keywords">şablon ön ayar başlangıç noktası prism klasik karaoke belirgin kart parıltı daktilo sakin</string>
+    <string name="lyrics_start_from_keywords">şablon ön ayar başlangıç noktası Aurix klasik karaoke belirgin kart parıltı daktilo sakin</string>
     <string name="lyrics_animation">Şarkı sözü animasyonu</string>
     <string name="lyrics_word_by_word">Her satırda kelime kelime şarkı sözleri</string>
     <string name="lyrics_on_bold_card">Belirgin kartta şarkı sözleri</string>
@@ -4683,7 +4683,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">Aurix.Studio seninkini dinlediğin sanatçıların çevresinde hazırlar, arasına YouTube Music\'in birkaçını katar. YouTube Music\'inkiler, hesabın için gönderdiği, geldiği gibi olanlardır.</string>
-    <string name="quick_picks_from_keywords">hızlı seçimler kaynak youtube music kendi öneriler prism</string>
+    <string name="quick_picks_from_keywords">hızlı seçimler kaynak youtube music kendi öneriler Aurix</string>
     <string name="rss_add_a_podcast">RSS ile podcast ekle</string>
     <string name="rss_your_shows">RSS ile eklenenler</string>
     <string name="rss_feed_address">Programın akış adresi</string>
