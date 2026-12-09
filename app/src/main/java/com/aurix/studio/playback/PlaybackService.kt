@@ -529,7 +529,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             // DJ mode blends every song into the next, beat-matched, at Crossfade's automatic length, or at the
             // listener's own when they set one (#502, [DjBlend]).
             // Not while casting: the renderer plays one song at a time (and the phone's own player is muted).
-            mixMs = { c.settings.current.let { s -> if ((s.mix.on || c.dj.onNow) && !c.cast.casting) s.mix.seconds * 1000L else null } },
+            mixMs = { c.settings.current.let { s -> if (DjBlend.enabled(s.mix.on, c.dj.onNow) && !c.cast.casting) s.mix.seconds * 1000L else null } },
             auto = { c.settings.current.mix.let { m -> DjBlend.automatic(m.on, m.auto, c.dj.onNow) } },
             beatMatch = { c.settings.current.mix.beatMatch || c.dj.onNow },
             harmonic = { from, to ->
@@ -556,7 +556,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             customPlayed = { playlist, from, to -> c.transitions.used(playlist, from, to) },
             // 1.8.8 Automix: its effects on both players, the move picked by the songs' scans, keys and shapes.
             // Crossfade's fourth choice (Settings → Playback → Crossfade → Automix).
-            automix = { c.settings.current.mix.let { it.on && it.automix } },
+            automix = { c.settings.current.mix.let { DjBlend.automixEnabled(it.on, it.automix, c.dj.onNow) } },
             mainFx = transitionFx,
             buildFxTail = { shift, fx -> buildTailPlayer(shift, normalizeGainDb, fx) },
             shapeOf = { id -> c.waves.shape(id) },
