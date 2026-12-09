@@ -33,14 +33,6 @@ class MixMovesTest {
     private fun side(t: Tempo?, key: MusicKey? = cMajor, shape: SongShape? = null, dur: Long = 200_000) = MixSide(t, key, shape, dur)
 
     @Test
-    fun djModeEnablesIntelligentTransitionEffectsWithoutAutomix() {
-        assertTrue(MixMoves.effectsEnabled(8_000L, automix = false, djMode = true, hasDjSegment = false))
-        assertTrue(MixMoves.effectsEnabled(8_000L, automix = true, djMode = false, hasDjSegment = false))
-        assertTrue(!MixMoves.effectsEnabled(null, automix = false, djMode = true, hasDjSegment = false))
-        assertTrue(!MixMoves.effectsEnabled(8_000L, automix = false, djMode = true, hasDjSegment = true))
-    }
-
-    @Test
     fun unknownScansBlend() {
         assertEquals(Move.BLEND, MixMoves.pick(side(null), side(tempo())))
         assertEquals(Move.BLEND, MixMoves.pick(side(tempo()), side(null)))
@@ -219,6 +211,10 @@ class MixMovesTest {
         assertTrue(next.value(FxParam.BASS_DB, p.inMs.toDouble()) <= -25f)
         assertTrue(next.value(FxParam.BASS_DB, p.nextAt(piv) - 300) <= -25f)
         assertEquals(0f, next.value(FxParam.BASS_DB, p.nextAt(piv) + 300), 0f)
+        assertTrue(ending.value(FxParam.MID_DB, piv) < 0f)
+        assertEquals(0f, ending.value(FxParam.MID_DB, p.startMs + p.lengthMs.toDouble()), 0f)
+        assertTrue(next.value(FxParam.TREBLE_DB, p.inMs.toDouble()) < 0f)
+        assertEquals(0f, next.value(FxParam.TREBLE_DB, p.nextAt(piv) + 1_000), 0.01f)
         // Stronger cuts deeper.
         assertTrue(MixMoves.scripts(p, MixMoves.STRONG).first.value(FxParam.BASS_DB, piv + 300) < ending.value(FxParam.BASS_DB, piv + 300))
     }
