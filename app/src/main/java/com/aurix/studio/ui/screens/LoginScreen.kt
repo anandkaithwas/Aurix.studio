@@ -164,7 +164,7 @@ fun LoginScreen(onDone: () -> Unit, onBack: () -> Unit, addAccount: Boolean = fa
             onRelease = { it.stopLoading(); it.destroy() },
             factory = { ctx ->
                 WebView(ctx).apply {
-                    // Fills the box: a WRAP_CONTENT WebView measures viewport units as 0.
+                    // Fills the box (see a WRAP_CONTENT WebView measures viewport units as 0).
                     layoutParams = android.view.ViewGroup.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT)
                     settings.javaScriptEnabled = true
                     settings.domStorageEnabled = true

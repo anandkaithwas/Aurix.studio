@@ -41,11 +41,11 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * gives the page; each service's first row saying its state; Spotify's steps in a "How to connect" sheet and not on the
- * page, worded as they must be (the official API through the listener's own app, never "sign in with Spotify", nothing
- * about a web player); the rows that only explained gone; Reset this page; the old links; and the page drawn in light,
- * dark, Performance mode and at large text.
+ * Settings → Accounts & sharing: four groups within their budgets, account and history navigation, Spotify's
+ * "How to connect" sheet, sharing controls, reset behavior, legacy routes, and layout at light, dark, Performance
+ * mode, and large text.
  *
+ * Nothing here reaches a service: no Spotify switch is turned on and Connect is never tapped.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -233,7 +233,7 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         .fetchSemanticsNodes().flatMap { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } }
 
 
-    @Test fun fiveGroupsWithinTheBudgets() {
+    @Test fun fourGroupsWithinTheBudgets() {
         show()
         assertBudgets("defaults")
         assertEquals(listOf(4, 1, 1, 2), groupSizes())
