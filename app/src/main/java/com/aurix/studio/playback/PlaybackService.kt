@@ -992,18 +992,15 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // Recently played (#296: not while history is paused).
         if (!com.aurix.studio.data.HistoryPause.paused(c.settings.current.behavior)) scope.launch(Dispatchers.IO) { c.library.recordPlayed(song) }
         scope.launch {
-            c.bestParts.onSongStarted(song)
-            if (c.dj.onNow && player.currentMediaItem?.mediaId == song.id) {
+            if (c.dj.onNow) {
                 prepareDjSegment(song)
-                val segment = djSegments[song.id]
-                // A transition plan may already have landed at this excerpt's start. Only correct a near-zero
-                // position; never override a listener's deliberate seek or rewind a song already under way.
-                if (segment != null && player.currentMediaItem?.mediaId == song.id &&
-                    player.currentPosition <= DJ_SEGMENT_LATE_SEEK_LIMIT_MS
-                ) {
-                    player.seekTo(segment.startMs)
-                    AudioDiagnostics.log("dj", "${song.id}: starting selected excerpt at ${segment.startMs} ms")
-                }
+                startDjSegmentIfFresh(song)
+            }
+            c.bestParts.onSongStarted(song)
+            if (c.dj.onNow) {
+                // onSongStarted may have fetched a new Most Replayed curve; refresh the cached excerpt too.
+                prepareDjSegment(song)
+                startDjSegmentIfFresh(song)
             }
         }
         singAhead()
@@ -2631,6 +2628,17 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     private var djMoving = false
     /** Cached excerpts are prepared only for the current and immediately upcoming DJ tracks. */
     private val djSegments = java.util.concurrent.ConcurrentHashMap<String, DjSegment>()
+
+    /** Apply a prepared excerpt only at the very beginning; never override a real seek or a song already heard. */
+    private fun startDjSegmentIfFresh(song: Song) {
+        val segment = djSegments[song.id] ?: return
+        if (player.currentMediaItem?.mediaId != song.id) return
+        val position = player.currentPosition
+        if (position <= DJ_SEGMENT_LATE_SEEK_LIMIT_MS && segment.startMs > position + 1_000L) {
+            player.seekTo(segment.startMs)
+            AudioDiagnostics.log("dj", "${song.id}: starting selected excerpt at ${segment.startMs} ms")
+        }
+    }
 
     /**
      * Derives an excerpt from YouTube's Most Replayed curve / a synced-lyrics chorus when available. A previously
