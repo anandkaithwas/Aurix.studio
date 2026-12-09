@@ -46,7 +46,7 @@ private fun tuneSnap(v: Float) = if (abs(v) < 0.05f) 0f else v
 /** "Off", or "Paused until 3:05 PM": what the Pause history row says. */
 private fun pauseText(until: Long): String = if (HistoryPause.isPaused(until)) tr(R.string.hist_paused_line, pausedUntilText(until)) else tr(R.string.off)
 
-/** What Replay counts, in words: Prism's own plays always, then each history that is switched on ("Plays in Prism · Spotify"). */
+/** What Replay counts, in words: Prism's own plays always, then each imported history that is switched on. */
 private fun countedText(sources: Set<ImportSource>): String =
     (listOf(tr(R.string.imp_prism_plays)) + ImportSource.entries.filter { it in sources }.map { it.label }).joinToString(" · ")
 
@@ -78,7 +78,7 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
     val countAfter = b.playCountSeconds.takeIf { it in PlayCount.CHOICES } ?: PlayCount.DEFAULT_SEC
     val pausedUntil = b.historyPausedUntil.takeIf { HistoryPause.isPaused(it) } ?: 0L
 
-    // 1.8.1: histories from Spotify, YouTube Music (Takeout) and Last.fm, and the live ones.
+    // Histories from Spotify's data export, YouTube Music (Takeout) and Last.fm, plus YouTube Music's live history.
     val imported by c.imports.summaries.collectAsState(emptyList())
     val teach by c.imports.teach.collectAsState()
     val counted by c.imports.counted.collectAsState()

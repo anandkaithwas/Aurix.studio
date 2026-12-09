@@ -535,7 +535,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         val onboardingPicker = (route?.startsWith(Routes.PICK_ARTISTS) == true || route?.startsWith(Routes.ACCOUNT) == true) &&
             backStack?.arguments?.getBoolean("onboarding") == true
         val showChrome = route != Routes.LOGIN && route != Routes.LOGIN_ADD &&
-            route != Routes.SPOTIFY_BEFORE && route != Routes.SPOTIFY_LOGIN && route != Routes.WELCOME && !onboardingPicker
+            route != Routes.WELCOME && !onboardingPicker
         val tabs = settings.navTabs.map { it.tab(settings.tabNames[it]) }
 
         val together by c.together.state.collectAsState()
@@ -1373,9 +1373,6 @@ private fun handleDeepLink(uri: Uri, nav: Navigator, c: AppContainer) {
                 }
             }
         }
-        // Back from Spotify's authorize page (1.8.1): the code already reached Prism on the phone's loopback address, so
-        // this only brings its page back (where the connection shows).
-        uri.scheme == "prism" && uri.host == "spotify" -> nav.go(Routes.settings(com.aurix.studio.ui.screens.SettingsSection.SPOTIFY.key))
         // A widget's cover or title: the player.
         uri.scheme == "prism" && uri.host == "player" -> nav.openPlayer()
         // Release Radar's notification.

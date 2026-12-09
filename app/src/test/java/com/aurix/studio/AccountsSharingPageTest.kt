@@ -19,9 +19,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.data.prefs.ThemeMode
-import com.aurix.studio.data.spotify.Spotify
-import com.aurix.studio.data.spotify.SpotifyOAuth
-import com.aurix.studio.data.spotify.SpotifyStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import com.aurix.studio.ui.screens.SettingsIndex
 import com.aurix.studio.ui.screens.settings.SettingsMap
@@ -41,11 +38,8 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * Settings → Accounts & sharing: four groups within their budgets, account and history navigation, Spotify's
- * "How to connect" sheet, sharing controls, reset behavior, legacy routes, and layout at light, dark, Performance
- * mode, and large text.
- *
- * Nothing here reaches a service: no Spotify switch is turned on and Connect is never tapped.
+ * Settings → Accounts & sharing: three groups within their budgets, account and history navigation, Last.fm controls,
+ * sharing, reset behavior, legacy routes, and layout at light, dark, Performance mode, and large text.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -101,7 +95,7 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         assertEquals(t(R.string.tv_not_signed_in), value(youtubeMusic))
         assertEquals(SettingsTags.ROW_LINK, type(history))
         assertEquals(t(R.string.ytlive_connection_signed_out), value(history))
-        // Last.fm: "Last.fm" · Not connected (W47, 1.8.7.6: a plain name, as Spotify's row), or (a copy built without
+        // Last.fm: a plain service name · Not connected, or (a copy built without
         // Last.fm's key) a row that says so.
         if (container.lastFm.available) {
             assertEquals(SettingsTags.ROW_LINK, type("Last.fm"))
