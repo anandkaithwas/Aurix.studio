@@ -33,6 +33,14 @@ class MixMovesTest {
     private fun side(t: Tempo?, key: MusicKey? = cMajor, shape: SongShape? = null, dur: Long = 200_000) = MixSide(t, key, shape, dur)
 
     @Test
+    fun djModeEnablesIntelligentTransitionEffectsWithoutAutomix() {
+        assertTrue(MixMoves.effectsEnabled(8_000L, automix = false, djMode = true, hasDjSegment = false))
+        assertTrue(MixMoves.effectsEnabled(8_000L, automix = true, djMode = false, hasDjSegment = false))
+        assertTrue(!MixMoves.effectsEnabled(null, automix = false, djMode = true, hasDjSegment = false))
+        assertTrue(!MixMoves.effectsEnabled(8_000L, automix = false, djMode = true, hasDjSegment = true))
+    }
+
+    @Test
     fun unknownScansBlend() {
         assertEquals(Move.BLEND, MixMoves.pick(side(null), side(tempo())))
         assertEquals(Move.BLEND, MixMoves.pick(side(tempo()), side(null)))
