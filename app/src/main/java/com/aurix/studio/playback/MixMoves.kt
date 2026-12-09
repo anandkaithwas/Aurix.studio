@@ -52,13 +52,6 @@ data class MovePlace(
  * offline renderer of the listening round both use these, so what was judged by ear is what plays.
  */
 object MixMoves {
-    /**
-     * DJ mode always uses track-aware transition processing when a blend is available. Automix can enable
-     * the same moves during ordinary playback; a selected DJ excerpt keeps its segment-safe blend.
-     */
-    fun effectsEnabled(chosenLengthMs: Long?, automix: Boolean, djMode: Boolean, hasDjSegment: Boolean): Boolean =
-        chosenLengthMs != null && (automix || djMode) && !hasDjSegment
-
     /** How strong the effects are by default (0 … 1; the listening round sets it). */
     const val DEFAULT_STRENGTH = 0.6f
     const val STRONG = 1f
@@ -343,9 +336,13 @@ object MixMoves {
                     FxRamp(FxParam.BASS_DB, pivot - swap / 2, swap, kill),
                     // After the swap the ending song thins out as it goes.
                     FxRamp(FxParam.HIGH_PASS_HZ, pivot, end - pivot, 150f + 450f * s),
+                    FxRamp(FxParam.MID_DB, start, pivot - start, -2.5f * s),
+                    FxRamp(FxParam.MID_DB, pivot, end - pivot, 0f),
                 )) to FxScript(listOf(
                     FxRamp(FxParam.BASS_DB, inStart - 50, 0.0, kill),
                     FxRamp(FxParam.BASS_DB, place.nextAt(pivot) - swap / 2 * place.ratio, swap * place.ratio, 0f),
+                    FxRamp(FxParam.TREBLE_DB, inStart - 50, 0.0, -1.5f * s),
+                    FxRamp(FxParam.TREBLE_DB, place.nextAt(pivot), (end - pivot) * place.ratio, 0f),
                 ))
             }
             Move.FILTER_OUT -> FxScript(listOf(
