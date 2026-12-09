@@ -8,7 +8,7 @@ import java.io.File
 import java.security.KeyStore
 
 /**
- * One-time retirement of the old Spotify account integration.
+ * Idempotent retirement of the old Spotify account integration, run after pending backup restoration at app startup.
  *
  * Spotify's downloaded data importer is independent and is not touched. Existing playlists already written to Room
  * remain as ordinary local playlists; only account tokens, session cookies, sync metadata and scheduled sync work go.
@@ -18,7 +18,6 @@ object RetiredSpotifyIntegration {
     private const val ACCOUNT_PREFS = "spotify"
     private const val KEYSTORE_ALIAS = "prism_spotify_tokens"
     private const val WORK_NAME = "spotify_sync"
-    private const val MARKER = "spotify-account-integration-removed-v1"
 
     private val cookieHosts = listOf(
         "https://open.spotify.com",
@@ -30,9 +29,6 @@ object RetiredSpotifyIntegration {
     )
 
     fun run(context: Context) {
-        val marker = File(context.noBackupFilesDir, MARKER)
-        if (marker.exists()) return
-
         context.getSharedPreferences(AUTH_PREFS, Context.MODE_PRIVATE).edit().clear().commit()
         context.getSharedPreferences(ACCOUNT_PREFS, Context.MODE_PRIVATE).edit().clear().commit()
 
@@ -46,8 +42,6 @@ object RetiredSpotifyIntegration {
         runCatching { File(context.filesDir, "spotify").deleteRecursively() }
         runCatching { File(context.filesDir, "spotify_canvas.json").delete() }
 
-        marker.parentFile?.mkdirs()
-        runCatching { marker.createNewFile() }
     }
 
     private fun clearSpotifyCookies() = runCatching {
