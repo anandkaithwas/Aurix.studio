@@ -775,6 +775,7 @@ private fun HomeTopRow(greeting: String, today: String, showGreeting: Boolean) {
         // With the top Customize button off, Podcasts moves over into its place, beside the account.
         // Settings → Home screen → "Podcasts button" off (#28): Podcasts opens from Library instead.
         if (settings.home.podcastsButton) com.aurix.studio.ui.components.RoundAction(PrismIcons.Podcasts, tr(R.string.podcasts)) { nav.go(Routes.PODCASTS) }
+        com.aurix.studio.ui.components.RoundAction(PrismIcons.Turntable, tr(R.string.dj_screen_title)) { nav.go(Routes.DJ) }
         if (settings.home.customizeTopButton) {
             if (settings.home.podcastsButton) Spacer(Modifier.width(8.dp))
             com.aurix.studio.ui.components.RoundAction(PrismIcons.Customize, tr(R.string.customize_home_2)) { nav.go(Routes.CATALOGUE) }
