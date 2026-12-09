@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">التنزيلات الذكية %1$s</string>
     <string name="wi_fi_only">Wi-Fi فقط</string>
     <string name="any_network">أي شبكة</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · مكبرات الصوت والتلفزيون · Discord وLast.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · مكبرات الصوت والتلفزيون</string>
     <string name="browser_remote_on">التحكم من المتصفح مفعّل</string>
     <string name="home_s_sections_and_top_library">أقسام الرئيسية وأعلاها، وطرق عرض المكتبة</string>
     <string name="your_artists_new_releases">فنانوك، والإصدارات الجديدة</string>
@@ -5527,7 +5527,7 @@
     <string name="root_accounts_sharing">الحسابات والمشاركة</string>
     <string name="root_crossfade_seconds">التلاشي المتداخل %1$d ث</string>
     <string name="root_crossfade_off">التلاشي المتداخل متوقف</string>
-    <string name="root_accounts_value">Last.fm وSpotify وDiscord والروابط التي تشاركها</string>
+    <string name="root_accounts_value">Last.fm والروابط التي تشاركها</string>
     <string name="root_close_search">إغلاق البحث</string>
     <string name="look_step_tap_to_undo">%1$s · انقر للتراجع</string>
     <string name="look_step_tap_to_go_back">%1$s · انقر للعودة إلى ما قبل هذا</string>
@@ -5578,7 +5578,7 @@
     <string name="tl_reset_everything">إعادة ضبط كل شيء</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">مظاهر كاملة، نهارًا وليلًا</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord مفعّل · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · نسخ احتياطي، تحديثات</string>
     <string name="root_connect_short">التشغيل على مكبرات الصوت والتلفزيون</string>

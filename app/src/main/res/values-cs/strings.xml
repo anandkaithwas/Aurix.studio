@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">Chytré stahování %1$s</string>
     <string name="wi_fi_only">Jen Wi-Fi</string>
     <string name="any_network">Jakákoli síť</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · reproduktory a televize · Discord a Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · reproduktory a televize</string>
     <string name="browser_remote_on">Ovládání z prohlížeče zapnuto</string>
     <string name="home_s_sections_and_top_library">Sekce a horní část Domů, zobrazení Knihovny</string>
     <string name="your_artists_new_releases">Tvoji interpreti, novinky</string>
@@ -5377,7 +5377,7 @@
     <string name="root_accounts_sharing">Účty a sdílení</string>
     <string name="root_crossfade_seconds">Prolínání %1$d s</string>
     <string name="root_crossfade_off">Prolínání vypnuto</string>
-    <string name="root_accounts_value">Last.fm, Spotify, Discord, odkazy, které sdílíš</string>
+    <string name="root_accounts_value">Last.fm, odkazy, které sdílíš</string>
     <string name="root_close_search">Zavřít hledání</string>
     <string name="look_step_tap_to_undo">%1$s · klepni pro zpět</string>
     <string name="look_step_tap_to_go_back">%1$s · klepni pro návrat před tento krok</string>
@@ -5426,7 +5426,7 @@
     <string name="tl_reset_everything">Obnovit vše</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Celé vzhledy, ve dne i v noci</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord zapnutý · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · záloha, aktualizace</string>
     <string name="root_connect_short">Přehrávání na reproduktorech a TV</string>

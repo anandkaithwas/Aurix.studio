@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">Smart Downloads %1$s</string>
     <string name="wi_fi_only">Nur WLAN</string>
     <string name="any_network">Jedes Netzwerk</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · Lautsprecher &amp; Fernseher · Discord &amp; Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · Lautsprecher &amp; Fernseher</string>
     <string name="browser_remote_on">Browser-Fernbedienung an</string>
     <string name="home_s_sections_and_top_library">Bereiche und Kopf der Startseite, Ansichten der Mediathek</string>
     <string name="your_artists_new_releases">Deine Künstler, Neuerscheinungen</string>
@@ -5227,7 +5227,7 @@
     <string name="root_accounts_sharing">Konten &amp; Teilen</string>
     <string name="root_crossfade_seconds">Crossfade %1$d s</string>
     <string name="root_crossfade_off">Crossfade aus</string>
-    <string name="root_accounts_value">Last.fm, Spotify, Discord, Links, die du teilst</string>
+    <string name="root_accounts_value">Last.fm, Links, die du teilst</string>
     <string name="root_close_search">Suche schließen</string>
     <string name="look_step_tap_to_undo">%1$s · tippen zum Rückgängigmachen</string>
     <string name="look_step_tap_to_go_back">%1$s · tippen, um zum Stand davor zurückzugehen</string>
@@ -5274,7 +5274,7 @@
     <string name="tl_reset_everything">Alles zurücksetzen</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Ganze Looks, Tag und Nacht</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord an · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · Backup, Updates</string>
     <string name="root_connect_short">Auf Lautsprechern und TVs abspielen</string>

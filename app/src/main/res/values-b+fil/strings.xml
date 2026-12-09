@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">Smart Downloads %1$s</string>
     <string name="wi_fi_only">Wi-Fi lang</string>
     <string name="any_network">Anumang network</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · mga speaker at TV · Discord at Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · mga speaker at TV</string>
     <string name="browser_remote_on">Naka-on ang browser remote</string>
     <string name="home_s_sections_and_top_library">Mga seksyon at itaas ng Home, mga view ng Library</string>
     <string name="your_artists_new_releases">Mga artist mo, mga bagong release</string>
@@ -5227,7 +5227,7 @@
     <string name="root_accounts_sharing">Mga account at pag-share</string>
     <string name="root_crossfade_seconds">Crossfade %1$d s</string>
     <string name="root_crossfade_off">Naka-off ang crossfade</string>
-    <string name="root_accounts_value">Last.fm, Spotify, Discord, mga link na shine-share mo</string>
+    <string name="root_accounts_value">Last.fm, mga link na shine-share mo</string>
     <string name="root_close_search">Isara ang search</string>
     <string name="look_step_tap_to_undo">%1$s · i-tap para i-undo</string>
     <string name="look_step_tap_to_go_back">%1$s · i-tap para bumalik sa bago nito</string>
@@ -5274,7 +5274,7 @@
     <string name="tl_reset_everything">I-reset lahat</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Buong look, araw at gabi</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Naka-on ang Discord · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · backup, mga update</string>
     <string name="root_connect_short">I-play sa mga speaker at TV</string>
