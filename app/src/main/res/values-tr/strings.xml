@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">Akıllı İndirmeler %1$s</string>
     <string name="wi_fi_only">Yalnızca Wi-Fi</string>
     <string name="any_network">Herhangi bir ağ</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · hoparlörler ve TV\'ler · Discord ve Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · hoparlörler ve TV\'ler</string>
     <string name="browser_remote_on">Tarayıcı kumandası açık</string>
     <string name="home_s_sections_and_top_library">Ana sayfanın bölümleri ve üstü, Kitaplığın görünümleri</string>
     <string name="your_artists_new_releases">Sanatçıların, yeni çıkanlar</string>
@@ -5227,7 +5227,7 @@
     <string name="root_accounts_sharing">Hesaplar ve paylaşım</string>
     <string name="root_crossfade_seconds">Çapraz geçiş %1$d sn</string>
     <string name="root_crossfade_off">Çapraz geçiş kapalı</string>
-    <string name="root_accounts_value">Last.fm, Spotify, Discord, paylaştığın bağlantılar</string>
+    <string name="root_accounts_value">Last.fmpaylaştığın bağlantılar</string>
     <string name="root_close_search">Aramayı kapat</string>
     <string name="look_step_tap_to_undo">%1$s · geri almak için dokun</string>
     <string name="look_step_tap_to_go_back">%1$s · bundan öncesine dönmek için dokun</string>
@@ -5274,7 +5274,7 @@
     <string name="tl_reset_everything">Her şeyi sıfırla</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Tüm görünümler, gece ve gündüz</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord açık · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · yedek, güncellemeler</string>
     <string name="root_connect_short">Hoparlörlerde ve TV\'lerde çal</string>

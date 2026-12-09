@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">Tải xuống thông minh %1$s</string>
     <string name="wi_fi_only">Chỉ Wi-Fi</string>
     <string name="any_network">Mọi mạng</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · loa &amp; TV · Discord &amp; Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · loa &amp; TV</string>
     <string name="browser_remote_on">Điều khiển qua trình duyệt đang bật</string>
     <string name="home_s_sections_and_top_library">Các mục và phần đầu Trang chủ, chế độ xem Thư viện</string>
     <string name="your_artists_new_releases">Nghệ sĩ của bạn, bản phát hành mới</string>
@@ -5152,7 +5152,7 @@
     <string name="root_accounts_sharing">Tài khoản &amp; chia sẻ</string>
     <string name="root_crossfade_seconds">Chuyển tiếp mượt %1$d giây</string>
     <string name="root_crossfade_off">Chuyển tiếp mượt tắt</string>
-    <string name="root_accounts_value">Last.fm, Spotify, Discord, liên kết bạn chia sẻ</string>
+    <string name="root_accounts_value">Last.fmliên kết bạn chia sẻ</string>
     <string name="root_close_search">Đóng tìm kiếm</string>
     <string name="look_step_tap_to_undo">%1$s · nhấn để hoàn tác</string>
     <string name="look_step_tap_to_go_back">%1$s · nhấn để quay lại trước bước này</string>
@@ -5198,7 +5198,7 @@
     <string name="tl_reset_everything">Đặt lại tất cả</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Cả phong cách, ngày và đêm</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord bật · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · sao lưu, cập nhật</string>
     <string name="root_connect_short">Phát trên loa và TV</string>

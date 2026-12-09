@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">Розумні завантаження %1$s</string>
     <string name="wi_fi_only">Лише Wi-Fi</string>
     <string name="any_network">Будь-яка мережа</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · колонки й телевізори · Discord і Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · колонки й телевізори</string>
     <string name="browser_remote_on">Пульт у браузері ввімкнено</string>
     <string name="home_s_sections_and_top_library">Розділи й верх Головної, подання Бібліотеки</string>
     <string name="your_artists_new_releases">Твої виконавці, новинки</string>
@@ -5377,7 +5377,7 @@
     <string name="root_accounts_sharing">Акаунти й поширення</string>
     <string name="root_crossfade_seconds">Плавний перехід %1$d с</string>
     <string name="root_crossfade_off">Плавний перехід вимк.</string>
-    <string name="root_accounts_value">Last.fm, Spotify, Discord, посилання, якими ти ділишся</string>
+    <string name="root_accounts_value">Last.fmпосилання, якими ти ділишся</string>
     <string name="root_close_search">Закрити пошук</string>
     <string name="look_step_tap_to_undo">%1$s · торкнись, щоб скасувати</string>
     <string name="look_step_tap_to_go_back">%1$s · торкнись, щоб повернутися до того, що було перед цим</string>
@@ -5426,7 +5426,7 @@
     <string name="tl_reset_everything">Скинути все</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Цілі стилі, вдень і вночі</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord увімк. · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · копія, оновлення</string>
     <string name="root_connect_short">На колонках і телевізорах</string>

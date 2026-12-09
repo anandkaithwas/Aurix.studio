@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">智能下载 %1$s</string>
     <string name="wi_fi_only">仅限 Wi-Fi</string>
     <string name="any_network">任何网络</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · 音箱和电视 · Discord 和 Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · 音箱和电视</string>
     <string name="browser_remote_on">浏览器遥控已开启</string>
     <string name="home_s_sections_and_top_library">首页的版块和顶部、音乐库的视图</string>
     <string name="your_artists_new_releases">你的艺人、新发行</string>
@@ -5152,7 +5152,7 @@
     <string name="root_accounts_sharing">账号和分享</string>
     <string name="root_crossfade_seconds">交叉淡入淡出 %1$d 秒</string>
     <string name="root_crossfade_off">交叉淡入淡出已关闭</string>
-    <string name="root_accounts_value">Last.fm、Spotify、Discord、你分享的链接</string>
+    <string name="root_accounts_value">Last.fm你分享的链接</string>
     <string name="root_close_search">关闭搜索</string>
     <string name="look_step_tap_to_undo">%1$s · 点按撤销</string>
     <string name="look_step_tap_to_go_back">%1$s · 点按回到这一步之前</string>
@@ -5198,7 +5198,7 @@
     <string name="tl_reset_everything">全部重置</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">整套风格，白天和夜间</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord 已开启 · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · 备份、更新</string>
     <string name="root_connect_short">在音箱和电视上播放</string>
