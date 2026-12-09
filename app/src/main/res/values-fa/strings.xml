@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">دانلود هوشمند %1$s</string>
     <string name="wi_fi_only">فقط Wi-Fi</string>
     <string name="any_network">هر شبکه‌ای</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · بلندگوها و تلویزیون‌ها · Discord و Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · بلندگوها و تلویزیون‌ها</string>
     <string name="browser_remote_on">کنترل از مرورگر روشن</string>
     <string name="home_s_sections_and_top_library">بخش‌ها و بالای صفحه اصلی، نماهای کتابخانه</string>
     <string name="your_artists_new_releases">هنرمندان شما، انتشارهای جدید</string>
@@ -5227,7 +5227,7 @@
     <string name="root_accounts_sharing">حساب‌ها و اشتراک‌گذاری</string>
     <string name="root_crossfade_seconds">کراس‌فید %1$d ث</string>
     <string name="root_crossfade_off">کراس‌فید خاموش</string>
-    <string name="root_accounts_value">Last.fm، Spotify، Discord، پیوندهایی که هم‌رسانی می‌کنید</string>
+    <string name="root_accounts_value">Last.fmپیوندهایی که هم‌رسانی می‌کنید</string>
     <string name="root_close_search">بستن جستجو</string>
     <string name="look_step_tap_to_undo">%1$s · برای واگرد ضربه بزنید</string>
     <string name="look_step_tap_to_go_back">%1$s · برای بازگشت به قبل از این ضربه بزنید</string>
@@ -5274,7 +5274,7 @@
     <string name="tl_reset_everything">بازنشانی همه</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">پوسته‌های کامل، روز و شب</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord روشن · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · پشتیبان، به‌روزرسانی</string>
     <string name="root_connect_short">پخش روی بلندگو و تلویزیون</string>

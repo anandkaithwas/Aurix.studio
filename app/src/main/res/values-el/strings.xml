@@ -1893,7 +1893,7 @@
     <string name="smart_downloads_2">Έξυπνες λήψεις %1$s</string>
     <string name="wi_fi_only">Μόνο Wi-Fi</string>
     <string name="any_network">Οποιοδήποτε δίκτυο</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · ηχεία &amp; τηλεοράσεις · Discord &amp; Last.fm</string>
+    <string name="android_auto_speakers_tvs_discord_last">Android Auto · ηχεία &amp; τηλεοράσεις</string>
     <string name="browser_remote_on">Τηλεχειριστήριο προγράμματος περιήγησης ενεργό</string>
     <string name="home_s_sections_and_top_library">Οι ενότητες και το πάνω μέρος της Αρχικής, οι προβολές της Βιβλιοθήκης</string>
     <string name="your_artists_new_releases">Οι καλλιτέχνες σου, νέες κυκλοφορίες</string>
@@ -5227,7 +5227,7 @@
     <string name="root_accounts_sharing">Λογαριασμοί &amp; κοινοποίηση</string>
     <string name="root_crossfade_seconds">Ομαλή μετάβαση %1$d δλ</string>
     <string name="root_crossfade_off">Ομαλή μετάβαση ανενεργή</string>
-    <string name="root_accounts_value">Last.fm, Spotify, Discord, σύνδεσμοι που μοιράζεσαι</string>
+    <string name="root_accounts_value">Last.fmσύνδεσμοι που μοιράζεσαι</string>
     <string name="root_close_search">Κλείσιμο αναζήτησης</string>
     <string name="look_step_tap_to_undo">%1$s · πάτα για αναίρεση</string>
     <string name="look_step_tap_to_go_back">%1$s · πάτα για επιστροφή πριν από αυτό</string>
@@ -5274,7 +5274,7 @@
     <string name="tl_reset_everything">Επαναφορά όλων</string>
     <!-- 1.8.4 root lines -->
     <string name="root_looks_short">Ολόκληρα στυλ, μέρα και νύχτα</string>
-    <string name="root_accounts_short">Last.fm · Spotify · Discord</string>
+    <string name="root_accounts_short">Last.fm</string>
     <string name="root_accounts_discord_on">Discord ενεργό · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · αντίγραφα, ενημερώσεις</string>
     <string name="root_connect_short">Παίξε σε ηχεία και τηλεοράσεις</string>
