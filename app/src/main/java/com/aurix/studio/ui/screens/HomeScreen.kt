@@ -771,6 +771,9 @@ private fun HomeTopRow(greeting: String, today: String, showGreeting: Boolean) {
             // Settings, Home screen, Continue line hides it.
             if (settings.home.continueLine) ContextLine()
         } else Spacer(Modifier.weight(1f))
+        // Dedicated AI DJ entry point: available from Home without opening the player queue.
+        com.aurix.studio.ui.components.RoundAction(PrismIcons.Turntable, "AI DJ") { nav.go(Routes.AI_DJ) }
+        Spacer(Modifier.width(8.dp))
         // Podcasts live a tap away from Home (as on Spotify's), in the same quiet round button as Customize.
         // With the top Customize button off, Podcasts moves over into its place, beside the account.
         // Settings → Home screen → "Podcasts button" off (#28): Podcasts opens from Library instead.
