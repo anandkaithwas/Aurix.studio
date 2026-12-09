@@ -38,7 +38,7 @@
     <string name="widget_recognize_listen">Dal felismerése</string>
     <string name="widget_recognize_open">Felismert dalok</string>
     <string name="widget_recognize_play">A felismert dal lejátszása</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">Most szól</string>
     <string name="widget_nothing">Semmi nem szól</string>
     <string name="widget_tap_to_play">Koppints a lejátszásra, és ott folytatod, ahol abbahagytad</string>
@@ -73,7 +73,7 @@
     <string name="paste_a_look_code">Arculatkód beillesztése</string>
     <string name="a_code_someone_sent_you">Egy kód, amit valaki küldött neked</string>
     <string name="open_a_look_file">Arculatfájl megnyitása</string>
-    <string name="a_prismlook_file_with_its_photos">Egy .prismlook fájl a fotóival és a betűtípusával</string>
+    <string name="a_prismlook_file_with_its_photos">Egy .aurixlook fájl a fotóival és a betűtípusával</string>
     <string name="name">Név</string>
     <string name="my_look">Az arculatom</string>
     <string name="saved">Elmentve: „%1$s”</string>
@@ -1252,8 +1252,8 @@
     <string name="dh_dm" formatted="false">%,d ó %d p</string>
     <string name="show_minutes">Percek megjelenítése</string>
     <string name="show_hours">Órák megjelenítése</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">a múlt hónap ugyanezen időszaka</string>
     <string name="the_month_before">az előző hónap</string>
     <string name="the_30_days_before">az előző 30 nap</string>
@@ -1437,7 +1437,7 @@
     <string name="photo_s_color">A fotó színe</string>
     <string name="artist_album_playlist_page_color_color">előadó album lejátszási lista oldal szín fotó kiemelőszín kép</string>
     <string name="font">Betűtípus</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">betűtípus egyéni ttf otf outfit prism rendszer letisztult manrope geometrikus plus jakarta sans légies urbanist lekerekített nunito szerkesztőségi talpas serif fraunces mono geist jól olvasható atkinson hyperlegible diszlexia diszlexiabarát opendyslexic kisegítő lehetőségek</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">betűtípus egyéni ttf otf outfit Aurix rendszer letisztult manrope geometrikus plus jakarta sans légies urbanist lekerekített nunito szerkesztőségi talpas serif fraunces mono geist jól olvasható atkinson hyperlegible diszlexia diszlexiabarát opendyslexic kisegítő lehetőségek</string>
     <string name="type">Címsor stílusa</string>
     <string name="classic_1_6_bold_headings_titles">klasszikus 1.6 félkövér címsorok címek régi megjelenés</string>
     <string name="classic_type">Klasszikus betűk</string>
@@ -1604,7 +1604,7 @@
     <string name="autoplay">Automatikus lejátszás</string>
     <string name="radio_continue_similar">rádió folytatás hasonló</string>
     <string name="autoplay_from">Automatikus lejátszás forrása</string>
-    <string name="radio_your_music_prism_radio_youtube">rádió saját zene prism rádió youtube offline helyi</string>
+    <string name="radio_your_music_prism_radio_youtube">rádió saját zene Aurix rádió youtube offline helyi</string>
     <string name="music_videos_audio">zenei videók hang</string>
     <string name="everywhere">Mindenhol</string>
     <string name="songs_not_videos_music_videos_audio">dalok nem videók zenei videók hang</string>
@@ -1737,9 +1737,9 @@
     <string name="merge_liked_music_video_duplicate_same">egyesítés kedvelt zenei videó ismétlődő ugyanaz a dal kétszer</string>
     <string name="hide_the_status_bar">Állapotsor elrejtése</string>
     <string name="status_bar_clock_notifications_full_screen">állapotsor óra értesítések teljes képernyő magával ragadó</string>
-    <string name="volume_independent_app_volume_prism_s">hangerő független alkalmazás hangerő prism saját rendszer média</string>
+    <string name="volume_independent_app_volume_prism_s">hangerő független alkalmazás hangerő Aurix saját rendszer média</string>
     <string name="lyrics_style">Dalszöveg stílusa</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism klasszikus karaoke merész kártya ragyogás írógép nyugodt animáció söprés kitöltés</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix klasszikus karaoke merész kártya ragyogás írógép nyugodt animáció söprés kitöltés</string>
     <string name="lyrics_bold_thin_light_heavy_font">dalszöveg félkövér vékony vastag betű vastagság</string>
     <string name="lyrics_gap_room_between_lines">dalszöveg távolság hely sorok között</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">dalszöveg halvány fényerő átlátszatlanság inaktív</string>
@@ -1783,7 +1783,7 @@
     <string name="android_auto_car_buttons_shuffle_like">android auto autó gombok keverés tetszik rádió</string>
     <string name="connections">Kapcsolatok</string>
     <string name="speakers_tvs_browser">Hangszórók, tévék és böngésző</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect átküldés távirányító átadás cast</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect átküldés távirányító átadás cast</string>
     <string name="rich_presence_status">rich presence állapot</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">lastfm last.fm scrobble scrobbling</string>
     <string name="sharing_and_links">Megosztás és linkek</string>
@@ -1816,7 +1816,7 @@
     <string name="content_country">Tartalom országa</string>
     <string name="region_location_gl">régió hely ország gl</string>
     <string name="cast_casting_google_cast_google_tv">átküldés cast casting google cast google tv dlna upnp tv televízió hangszóró vevő erősítő sonos chromecast nest lejátszás kimenet</string>
-    <string name="web_remote_computer_laptop_tablet_browser">webes távirányító számítógép laptop táblagép böngésző vezérlés prism connect</string>
+    <string name="web_remote_computer_laptop_tablet_browser">webes távirányító számítógép laptop táblagép böngésző vezérlés Aurix connect</string>
     <string name="web_remote_url_link_ip">webes távirányító url link ip</string>
     <string name="web_remote_pair_code_browser">webes távirányító párosítás kód böngésző</string>
     <string name="browser_pairing_code">Böngésző párosítókódja</string>
@@ -4047,7 +4047,7 @@
     <string name="lyrics_animation_keywords">dalszöveg animáció mozgás mozgó söprés kitöltés vastagodás félkövér írógép karaoke mozdulatlan nincs</string>
     <string name="lyrics_word_by_word_keywords">soronként szinkronizált soronként időzített karaoke kitöltés szavak időzítése szóról szóra</string>
     <string name="lyrics_glow_keywords">ragyogás glória fény a szavak körül neon izzás</string>
-    <string name="lyrics_start_from_keywords">sablon előbeállítás kiindulópont prism klasszikus karaoke merész kártya ragyogás írógép nyugodt</string>
+    <string name="lyrics_start_from_keywords">sablon előbeállítás kiindulópont Aurix klasszikus karaoke merész kártya ragyogás írógép nyugodt</string>
     <string name="lyrics_animation">Dalszöveg animációja</string>
     <string name="lyrics_word_by_word">Dalszöveg szóról szóra minden sorban</string>
     <string name="lyrics_on_bold_card">Dalszöveg Merész kártyán</string>
@@ -4683,7 +4683,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">A Aurix.Studio a hallgatott előadóid köré állítja össze a tiédet, közéjük keverve a YouTube Music néhány ajánlatát. A YouTube Music ajánlatai azok, amiket a fiókodhoz küld, ahogy jönnek.</string>
-    <string name="quick_picks_from_keywords">gyors választások forrás youtube music saját ajánlások prism</string>
+    <string name="quick_picks_from_keywords">gyors választások forrás youtube music saját ajánlások Aurix</string>
     <string name="rss_add_a_podcast">Podcast hozzáadása RSS-sel</string>
     <string name="rss_your_shows">RSS-sel hozzáadva</string>
     <string name="rss_feed_address">A műsor csatornájának címe</string>
