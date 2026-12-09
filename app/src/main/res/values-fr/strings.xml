@@ -38,7 +38,7 @@
     <string name="widget_recognize_listen">Reconnaître un titre</string>
     <string name="widget_recognize_open">Titres reconnus</string>
     <string name="widget_recognize_play">Lire le titre reconnu</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">En cours de lecture</string>
     <string name="widget_nothing">Aucune lecture en cours</string>
     <string name="widget_tap_to_play">Appuyez sur lecture pour reprendre là où vous en étiez</string>
@@ -73,7 +73,7 @@
     <string name="paste_a_look_code">Coller un code de Look</string>
     <string name="a_code_someone_sent_you">Un code qu’on vous a envoyé</string>
     <string name="open_a_look_file">Ouvrir un fichier Look</string>
-    <string name="a_prismlook_file_with_its_photos">Un fichier .prismlook, avec ses photos et sa police</string>
+    <string name="a_prismlook_file_with_its_photos">Un fichier .aurixlook, avec ses photos et sa police</string>
     <string name="name">Nom</string>
     <string name="my_look">Mon Look</string>
     <string name="saved">« %1$s » enregistré</string>
@@ -1252,8 +1252,8 @@
     <string name="dh_dm" formatted="false">%,d h %d min</string>
     <string name="show_minutes">Afficher les minutes</string>
     <string name="show_hours">Afficher les heures</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">à la même période le mois dernier</string>
     <string name="the_month_before">le mois précédent</string>
     <string name="the_30_days_before">les 30 jours précédents</string>
@@ -1308,7 +1308,7 @@
     <string name="smart_shuffle_finds_played">Découvertes de la Lecture aléatoire intelligente écoutées</string>
     <string name="songs_recognized">Titres reconnus</string>
     <string name="release_radar_finds">Découvertes du Radar des sorties</string>
-    <string name="your_year_in_prism">VOTRE ANNÉE DANS PRISM</string>
+    <string name="your_year_in_prism">VOTRE ANNÉE DANS AURIX</string>
     <string name="more_than_listening">PLUS QU’UNE\nÉCOUTE</string>
     <string name="more_music">PLUS DE MUSIQUE</string>
     <string name="less_music">MOINS DE MUSIQUE</string>
@@ -1437,7 +1437,7 @@
     <string name="photo_s_color">Couleur de la photo</string>
     <string name="artist_album_playlist_page_color_color">artiste album playlist page couleur photo accent image</string>
     <string name="font">Police</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">police caractères personnalisée ttf otf outfit prism système nette manrope géométrique plus jakarta sans aérée urbanist arrondie nunito éditoriale serif empattement fraunces mono geist lisible atkinson hyperlegible dyslexie dyslexique opendyslexic accessibilité</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">police caractères personnalisée ttf otf outfit Aurix système nette manrope géométrique plus jakarta sans aérée urbanist arrondie nunito éditoriale serif empattement fraunces mono geist lisible atkinson hyperlegible dyslexie dyslexique opendyslexic accessibilité</string>
     <string name="type">Style des titres</string>
     <string name="classic_1_6_bold_headings_titles">classique 1.6 gras titres ancienne apparence</string>
     <string name="classic_type">Typographie classique</string>
@@ -1604,7 +1604,7 @@
     <string name="autoplay">Lecture automatique</string>
     <string name="radio_continue_similar">radio continuer similaire</string>
     <string name="autoplay_from">Lecture automatique depuis</string>
-    <string name="radio_your_music_prism_radio_youtube">radio votre musique radio prism youtube hors ligne local</string>
+    <string name="radio_your_music_prism_radio_youtube">radio votre musique radio Aurix youtube hors ligne local</string>
     <string name="music_videos_audio">clips audio</string>
     <string name="everywhere">Partout</string>
     <string name="songs_not_videos_music_videos_audio">titres pas vidéos clips audio</string>
@@ -1737,9 +1737,9 @@
     <string name="merge_liked_music_video_duplicate_same">fusionner j’aime clip vidéo doublon même titre deux fois</string>
     <string name="hide_the_status_bar">Masquer la barre d’état</string>
     <string name="status_bar_clock_notifications_full_screen">barre d’état horloge notifications plein écran immersif</string>
-    <string name="volume_independent_app_volume_prism_s">volume indépendant volume de l’appli propre à prism système multimédia</string>
+    <string name="volume_independent_app_volume_prism_s">volume indépendant volume de l’appli propre à Aurix système multimédia</string>
     <string name="lyrics_style">Style des paroles</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism classique karaoké carte vive halo machine à écrire calme animation balayage remplissage</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix classique karaoké carte vive halo machine à écrire calme animation balayage remplissage</string>
     <string name="lyrics_bold_thin_light_heavy_font">paroles gras fin léger épais police graisse</string>
     <string name="lyrics_gap_room_between_lines">paroles espace entre les lignes interligne</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">paroles atténué pâle luminosité opacité inactif</string>
@@ -1783,7 +1783,7 @@
     <string name="android_auto_car_buttons_shuffle_like">android auto voiture boutons aléatoire j’aime radio</string>
     <string name="connections">Connexions</string>
     <string name="speakers_tvs_browser">Enceintes, TV et navigateur</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect caster télécommande transfert</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect caster télécommande transfert</string>
     <string name="rich_presence_status">rich presence statut</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">lastfm last.fm scrobble scrobbling</string>
     <string name="sharing_and_links">Partage et liens</string>
@@ -1816,7 +1816,7 @@
     <string name="content_country">Pays du contenu</string>
     <string name="region_location_gl">région pays position gl</string>
     <string name="cast_casting_google_cast_google_tv">caster cast diffuser google cast google tv dlna upnp tv télévision enceinte récepteur ampli sonos chromecast nest lire sur sortie</string>
-    <string name="web_remote_computer_laptop_tablet_browser">télécommande web ordinateur portable tablette navigateur contrôle prism connect</string>
+    <string name="web_remote_computer_laptop_tablet_browser">télécommande web ordinateur portable tablette navigateur contrôle Aurix connect</string>
     <string name="web_remote_url_link_ip">télécommande web url lien ip adresse</string>
     <string name="web_remote_pair_code_browser">télécommande web associer code navigateur</string>
     <string name="browser_pairing_code">Code d’association du navigateur</string>
@@ -4100,7 +4100,7 @@
     <string name="lyrics_animation_keywords">paroles animation mouvement balayage remplissage gras épaissir machine à écrire karaoké immobile aucune</string>
     <string name="lyrics_word_by_word_keywords">synchronisé à la ligne karaoké remplissage mot à mot synchronisation</string>
     <string name="lyrics_glow_keywords">halo lueur lumière autour des mots néon</string>
-    <string name="lyrics_start_from_keywords">modèle préréglage point de départ prism classique karaoké carte vive halo machine à écrire calme</string>
+    <string name="lyrics_start_from_keywords">modèle préréglage point de départ Aurix classique karaoké carte vive halo machine à écrire calme</string>
     <string name="lyrics_animation">Animation des paroles</string>
     <string name="lyrics_word_by_word">Paroles mot à mot sur chaque ligne</string>
     <string name="lyrics_on_bold_card">Paroles sur Carte vive</string>
@@ -4748,7 +4748,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">Aurix.Studio crée la vôtre autour des artistes que vous écoutez, avec quelques titres de YouTube Music entre les deux. Ceux de YouTube Music sont ceux qu’il envoie pour votre compte, tels quels.</string>
-    <string name="quick_picks_from_keywords">sélection rapide source origine youtube music propres recommandations prism</string>
+    <string name="quick_picks_from_keywords">sélection rapide source origine youtube music propres recommandations Aurix</string>
     <string name="rss_add_a_podcast">Ajouter un podcast par RSS</string>
     <string name="rss_your_shows">Ajoutées par RSS</string>
     <string name="rss_feed_address">Adresse du flux de l’émission</string>
