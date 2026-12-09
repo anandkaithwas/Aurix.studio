@@ -75,24 +75,9 @@ internal fun canvasToggleItem(
     onToggle: () -> Unit,
 ): ActionItem = ActionItem(icon, label, active = on, keepOpen = true, toggle = on, onClick = onToggle)
 
-/**
- * What "Spotify canvas" and "Prism Canvas" show for a song that has both (owner, 2026-11-16): only the one that plays
- * is checked. [coverOff] is "Spotify canvas" switched off for the song, [loopOff] "Prism Canvas".
- */
-internal data class CanvasPair(val spotify: Boolean, val prism: Boolean)
-
-/**
- * "Spotify canvas" and "Prism Canvas" for one song (owner, 2026-11-16: with Spotify canvas selected, Prism Canvas
- * reads as unchecked). [coverOff] / [loopOff] are the song's own switches, [now] what a song with both shows.
- */
-internal fun canvasPairShown(coverOff: Boolean, loopOff: Boolean, now: CanvasSource): CanvasPair = CanvasPair(
-    spotify = !coverOff && (loopOff || now == CanvasSource.COVER),
-    prism = !loopOff && (coverOff || now == CanvasSource.VIDEO),
-)
-
-/** Which one a song with both shows now: its own "Use:", else the setting "When a song has both". */
-internal fun canvasUseNow(settings: AppSettings, row: CanvasClipEntity?, spotifys: Boolean = false): CanvasSource =
-    pickSource(hasCover = true, hasClip = true, useVideos = true, videoFirst = settings.behavior.canvas.videoFirst && !spotifys, songChoice = CanvasSource.of(row?.prefer))
+/** Which source a song with both an animated cover and video loop shows now. */
+internal fun canvasUseNow(settings: AppSettings, row: CanvasClipEntity?): CanvasSource =
+    pickSource(hasCover = true, hasClip = true, useVideos = true, videoFirst = settings.behavior.canvas.videoFirst, songChoice = CanvasSource.of(row?.prefer))
         ?: CanvasSource.COVER
 
 internal fun canvasSourceName(s: CanvasSource): String = when (s) {

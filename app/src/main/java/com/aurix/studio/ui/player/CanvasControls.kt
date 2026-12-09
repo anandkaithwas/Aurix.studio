@@ -65,15 +65,9 @@ internal fun canvasScrim(controls: Float, panel: Float, video: Boolean): FloatAr
  */
 internal fun canvasFullScreen(fills: Boolean, videoMode: Boolean, wide: Boolean, loop: Boolean): Boolean = fills && loop && !videoMode && !wide
 
-/**
- * Whether a song's canvas is one that fills the player in "Full screen" ([canvasFullScreen]'s `loop`): the loop from its
- * music video, and since 1.8.7.6 Spotify's canvas (a tall loop made for the whole screen) while Canvas itself is on
- * ([canvasOn]: "Full screen" is Canvas's own choice, so with Canvas off Spotify's canvas stays in the cover). Owner,
- * 2026-11-16: with Spotify's canvas first the controls no longer faded, because it played in the cover like an animated
- * cover. Prism's animated cover still never fills.
- */
+/** Only a loop from a music video fills the player; animated covers stay in the cover area. */
 internal fun canvasFillsPlayer(art: com.aurix.studio.data.canvas.CanvasArtwork?, canvasOn: Boolean): Boolean =
-    art?.clip != null || (art?.spotify == true && canvasOn)
+    art?.clip != null
 
 /**
  * The song's "Animated cover" switch in the ⋯ menu: while Canvas and "Animated covers" are on and the song has an
@@ -89,9 +83,6 @@ internal fun canvasCoverSwitchShown(canvasOn: Boolean, covers: Boolean, hasCover
  */
 internal fun canvasLoopSwitchShown(canvasOn: Boolean, useVideos: Boolean, isSong: Boolean, hasVideo: Boolean, switchedOff: Boolean): Boolean =
     canvasOn && useVideos && isSong && (hasVideo || switchedOff)
-
-/** 1.8.7.6: the song's "Spotify canvas" switch: while Spotify's canvas is asked, for a song Spotify has one for, and it stays after it was switched off. */
-internal fun canvasSpotifySwitchShown(asked: Boolean, hasCanvas: Boolean, switchedOff: Boolean): Boolean = asked && (hasCanvas || switchedOff)
 
 /** "Use:" is offered for a song that has both an animated cover and a video loop, neither of them switched off. */
 internal fun canvasUseShown(

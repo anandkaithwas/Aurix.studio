@@ -83,98 +83,40 @@ suspend fun showCanvas(
     if (early != null) early.await() else loop(found != null)?.let(show)
 }
 
-/**
- * Whether a song's animated cover may play (1.8.6), in one place for the player, the next-song preparation and
- * diagnostics: Canvas on, "Animated covers" on, and not switched off for this song ([coverHidden], the ⋯ menu's
- * "Animated cover"). Apart from the loop from the music video: a song whose cover may not play counts as having none, so
- * its video's loop may show ([canvasWant] with `hasCover = false`).
- *
- * 1.8.7.6: [spotify] is Spotify's canvas being asked ([CanvasRepository.spotifyAsked]): it shows where the animated
- * cover would, so with it the cover's place is wanted whatever Prism's own two switches say ("Animated covers" and
- * "Canvas" may both be off: Spotify's canvas depends on its own switch alone, [spotifyCanvasOn]).
- */
-fun canvasCoverWanted(settings: AppSettings, coverHidden: Boolean, spotify: Boolean = false, spotifyHidden: Boolean = false): Boolean =
-    (!coverHidden && prismCoversOn(settings)) || (spotify && !spotifyHidden)
+/** Whether a song's animated cover may play: Canvas on, "Animated covers" on, and not hidden for this song. */
+fun canvasCoverWanted(settings: AppSettings, coverHidden: Boolean): Boolean =
+    !coverHidden && prismCoversOn(settings)
 
-/** Prism's own animated covers may play: Canvas on and "Animated covers" on (both off keeps the flag, Canvas off). */
+/** Prism's own animated covers may play: Canvas on and "Animated covers" on. */
 fun prismCoversOn(settings: AppSettings): Boolean = settings.behavior.canvas.enabled && settings.behavior.canvas.covers
 
-/**
- * 1.8.7.6, "Spotify's canvas first" may be asked: its own switch and the Spotify web-player session sign-in
- * ([session]), nothing else. Prism's "Animated covers" and "Canvas" don't matter (owner, 2026-11-16: "Turn on" must
- * always end in Spotify's canvases showing). Performance mode pauses it: [settings] are the ones Prism uses
- * ([AppSettings.effective], where it reads as off).
- */
-fun spotifyCanvasOn(settings: AppSettings, session: Boolean): Boolean = settings.behavior.canvas.spotifyFirst && session
+/** Whether the player's music-video loop should be asked for before the animated cover lookup. */
+fun playerLoopFirst(settings: AppSettings, metered: Boolean, songChoice: CanvasSource?, hidden: Boolean, isSong: Boolean): Boolean =
+    canvasLoopFirst(settings, metered, songChoice, hidden, isSong)
 
 /**
- * 1.8.7.6 (owner, 2026-11-16): beside Spotify's canvas, "When a song has both: music video first" does not put the video
- * first. Spotify's canvas is tried first for every song, and only the song's own choice (the ⋯ menu's "Prism Canvas" or
- * "Use:") shows its video's loop instead. These are [settings] as they count beside Spotify's canvas.
- */
-fun spotifyBeforeVideo(settings: AppSettings): AppSettings =
-    if (!settings.behavior.canvas.videoFirst) settings
-    else settings.copy(behavior = settings.behavior.copy(canvas = settings.behavior.canvas.copy(videoFirst = false)))
-
-/**
- * Whether the player asks for the loop from the music video at once ([canvasLoopFirst]). While Spotify's canvas is tried
- * for the song ([spotifyTried]: asked, the network may be used, not switched off for the song) only the song's own
- * choice does that ([spotifyBeforeVideo]).
- */
-fun playerLoopFirst(settings: AppSettings, metered: Boolean, songChoice: CanvasSource?, hidden: Boolean, isSong: Boolean, spotifyTried: Boolean): Boolean =
-    canvasLoopFirst(if (spotifyTried) spotifyBeforeVideo(settings) else settings, metered, songChoice, hidden, isSong)
-
-/**
- * The player's canvas for a song (1.8.7.6, moved out of the player so it can be tested): [showCanvas] for Prism's
- * cover and loop, with Spotify's canvas first in the cover's place.
- *
- * Spotify's answer is waited for about 4 s ([SpotifyCanvasSource.WAIT_MS]) before Prism's own cover is looked up. An
- * answer that comes later (the first ask after a start builds the Spotify connection and fetches its token: 7 s on the
- * A16) still shows when it comes, in place of what Prism showed meanwhile, unless the music video's loop comes first
- * for this song ([loopFirst]) and is already up. Without this a late loop was remembered but only shown the next time
- * the song played.
- *
- * [loop] is the player's loop from the music video for whether the song has a cover and whether that cover is Spotify's
- * canvas (then the song's video comes first only by its own choice, [spotifyBeforeVideo]); [shown] what is up now.
+ * The player's canvas for a song: Prism's animated cover and its music-video loop, with the same lookup order used by
+ * next-song preparation and downloads. Spotify account sessions are no longer a canvas source.
  */
 suspend fun playerCanvas(
     settings: AppSettings, song: com.aurix.studio.data.model.Song, repo: CanvasRepository,
     coverHidden: Boolean, metered: Boolean, coverAllowed: Boolean, loopFirst: Boolean,
-    loop: suspend (hasCover: Boolean, spotifys: Boolean) -> CanvasArtwork?,
-    shown: () -> CanvasArtwork?, show: (CanvasArtwork?) -> Unit,
-    spotifyHidden: Boolean = false,
+    loop: suspend (hasCover: Boolean) -> CanvasArtwork?,
+    show: (CanvasArtwork?) -> Unit,
 ): Unit = kotlinx.coroutines.coroutineScope {
-    val asked = repo.spotifyAsked()
-    if (!settings.behavior.canvas.enabled && !asked) { show(null); return@coroutineScope }
-    val spotifyNet = canvasNetworkAllowed(settings, metered)
-    // The song's own switches (owner, 2026-11-16: each on its own): "Spotify canvas" off leaves Prism's animated cover,
-    // "Animated cover" off leaves Spotify's canvas.
-    val spotify = asked && !spotifyHidden
-    val prismCover = coverAllowed && !coverHidden
-    val coverWanted = canvasCoverWanted(settings, coverHidden, asked, spotifyHidden)
-    // Once Spotify's late loop is up, Prism's cover (still being looked up) doesn't take its place.
-    var spotifyUp = false
-    var foundSpotifys = false
-    val put: (CanvasArtwork?) -> Unit = { if (!spotifyUp || it?.spotify == true) show(it) }
-    if (coverWanted && spotify && spotifyNet) launch {
-        val late = repo.spotifyLate(song) ?: return@launch
-        val now = shown()
-        if (now?.spotify == true) return@launch
-        if (loopFirst) { if (now?.clip == null) show(late) } else { spotifyUp = true; show(late) }
-    }
+    if (!settings.behavior.canvas.enabled) { show(null); return@coroutineScope }
     showCanvas(
         loopFirst,
         cover = { early ->
-            // Spotify's canvas by the loops' mobile-data rule, Prism's animated cover by its own ([coverAllowed]).
-            if (coverWanted && (prismCover || (spotify && spotifyNet))) {
-                val known = repo.cached(song, spotifyOk = spotifyNet && !spotifyHidden, prismOk = prismCover)
+            if (coverAllowed && canvasCoverWanted(settings, coverHidden)) {
+                val known = repo.cached(song)
                 early(known)
                 if (known == null) kotlinx.coroutines.delay(500)
-                repo.canvasFor(song, spotifyOk = spotifyNet && !spotifyHidden, prismOk = prismCover).also { foundSpotifys = it?.spotify == true }
+                repo.canvasFor(song)
             } else null
         },
-        loop = { hasCover -> loop(hasCover, foundSpotifys) },
-        show = put,
+        loop = loop,
+        show = show,
     )
 }
 
