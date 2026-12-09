@@ -38,7 +38,7 @@
     <string name="widget_recognize_listen">Recunoaște o melodie</string>
     <string name="widget_recognize_open">Melodii recunoscute</string>
     <string name="widget_recognize_play">Redă melodia recunoscută</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">Se redă acum</string>
     <string name="widget_nothing">Nu se redă nimic</string>
     <string name="widget_tap_to_play">Atinge redare ca să continui de unde ai rămas</string>
@@ -73,7 +73,7 @@
     <string name="paste_a_look_code">Lipește un cod de Look</string>
     <string name="a_code_someone_sent_you">Un cod pe care ți l-a trimis cineva</string>
     <string name="open_a_look_file">Deschide un fișier Look</string>
-    <string name="a_prismlook_file_with_its_photos">Un fișier .prismlook, cu fotografiile și fontul lui</string>
+    <string name="a_prismlook_file_with_its_photos">Un fișier .aurixlook, cu fotografiile și fontul lui</string>
     <string name="name">Nume</string>
     <string name="my_look">Look-ul meu</string>
     <string name="saved">„%1$s” a fost salvat</string>
@@ -1252,8 +1252,8 @@
     <string name="dh_dm" formatted="false">%,d h %d min</string>
     <string name="show_minutes">Afișează minutele</string>
     <string name="show_hours">Afișează orele</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">aceeași perioadă de luna trecută</string>
     <string name="the_month_before">luna dinainte</string>
     <string name="the_30_days_before">cele 30 de zile dinainte</string>
@@ -1308,7 +1308,7 @@
     <string name="smart_shuffle_finds_played">Descoperiri din Amestecare inteligentă ascultate</string>
     <string name="songs_recognized">Melodii recunoscute</string>
     <string name="release_radar_finds">Descoperiri din Release Radar</string>
-    <string name="your_year_in_prism">ANUL TĂU ÎN PRISM</string>
+    <string name="your_year_in_prism">ANUL TĂU ÎN AURIX</string>
     <string name="more_than_listening">MAI MULT DECÂT\nASCULTAT</string>
     <string name="more_music">MAI MULTĂ MUZICĂ</string>
     <string name="less_music">MAI PUȚINĂ MUZICĂ</string>
@@ -1437,7 +1437,7 @@
     <string name="photo_s_color">Culoarea fotografiei</string>
     <string name="artist_album_playlist_page_color_color">artist album playlist pagină culoare fotografie accent imagine</string>
     <string name="font">Font</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">font personalizat ttf otf outfit prism sistem curat manrope geometric plus jakarta sans aerisit urbanist rotunjit nunito editorial serif fraunces mono geist lizibil atkinson hyperlegible dislexie dyslexic opendyslexic accesibilitate</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">font personalizat ttf otf outfit Aurix sistem curat manrope geometric plus jakarta sans aerisit urbanist rotunjit nunito editorial serif fraunces mono geist lizibil atkinson hyperlegible dislexie dyslexic opendyslexic accesibilitate</string>
     <string name="type">Stilul titlurilor</string>
     <string name="classic_1_6_bold_headings_titles">clasic 1.6 îngroșat titluri aspect vechi</string>
     <string name="classic_type">Scris clasic</string>
@@ -1604,7 +1604,7 @@
     <string name="autoplay">Redare automată</string>
     <string name="radio_continue_similar">radio continuă asemănătoare autoplay</string>
     <string name="autoplay_from">Redare automată din</string>
-    <string name="radio_your_music_prism_radio_youtube">radio muzica ta radio prism youtube offline local</string>
+    <string name="radio_your_music_prism_radio_youtube">radio muzica ta radio Aurix youtube offline local</string>
     <string name="music_videos_audio">videoclipuri muzicale audio</string>
     <string name="everywhere">Peste tot</string>
     <string name="songs_not_videos_music_videos_audio">melodii nu videoclipuri videoclipuri muzicale audio</string>
@@ -1737,9 +1737,9 @@
     <string name="merge_liked_music_video_duplicate_same">îmbină apreciate videoclip muzical duplicat aceeași melodie de două ori</string>
     <string name="hide_the_status_bar">Ascunde bara de stare</string>
     <string name="status_bar_clock_notifications_full_screen">bara de stare ceas notificări ecran complet imersiv</string>
-    <string name="volume_independent_app_volume_prism_s">volum independent volumul aplicației propriul prism sistem media</string>
+    <string name="volume_independent_app_volume_prism_s">volum independent volumul aplicației propriul Aurix sistem media</string>
     <string name="lyrics_style">Stilul versurilor</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism clasic karaoke card îndrăzneț strălucire mașină de scris calm animație umplere</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix clasic karaoke card îndrăzneț strălucire mașină de scris calm animație umplere</string>
     <string name="lyrics_bold_thin_light_heavy_font">versuri îngroșat subțire gros font grosime</string>
     <string name="lyrics_gap_room_between_lines">versuri spațiu între rânduri</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">versuri estompat slab luminozitate opacitate inactiv</string>
@@ -1783,7 +1783,7 @@
     <string name="android_auto_car_buttons_shuffle_like">android auto mașină butoane amestecare apreciere radio</string>
     <string name="connections">Conexiuni</string>
     <string name="speakers_tvs_browser">Boxe, televizoare și browser</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect proiectare telecomandă transfer cast</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect proiectare telecomandă transfer cast</string>
     <string name="rich_presence_status">rich presence stare</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">lastfm last.fm scrobble scrobbling</string>
     <string name="sharing_and_links">Distribuire și linkuri</string>
@@ -1816,7 +1816,7 @@
     <string name="content_country">Țara conținutului</string>
     <string name="region_location_gl">regiune locație țară gl</string>
     <string name="cast_casting_google_cast_google_tv">proiectare cast casting google cast google tv dlna upnp tv televizor boxă receiver avr sonos chromecast nest redă pe ieșire</string>
-    <string name="web_remote_computer_laptop_tablet_browser">telecomandă web computer laptop tabletă browser control prism connect</string>
+    <string name="web_remote_computer_laptop_tablet_browser">telecomandă web computer laptop tabletă browser control Aurix connect</string>
     <string name="web_remote_url_link_ip">telecomandă web url link ip</string>
     <string name="web_remote_pair_code_browser">telecomandă web asociere cod browser</string>
     <string name="browser_pairing_code">Codul de asociere al browserului</string>
@@ -4100,7 +4100,7 @@
     <string name="lyrics_animation_keywords">versuri animație mișcare în mișcare trecere umplere îngroșare îngroșat mașină de scris karaoke nemișcat niciunul</string>
     <string name="lyrics_word_by_word_keywords">sincronizat pe rânduri rânduri sincronizate karaoke umplere sincronizare cuvinte cuvânt cu cuvânt</string>
     <string name="lyrics_glow_keywords">strălucire aură lumină în jurul cuvintelor neon</string>
-    <string name="lyrics_start_from_keywords">șablon presetare punct de pornire prism clasic karaoke card îndrăzneț strălucire mașină de scris calm</string>
+    <string name="lyrics_start_from_keywords">șablon presetare punct de pornire Aurix clasic karaoke card îndrăzneț strălucire mașină de scris calm</string>
     <string name="lyrics_animation">Animația versurilor</string>
     <string name="lyrics_word_by_word">Versuri cuvânt cu cuvânt pe fiecare rând</string>
     <string name="lyrics_on_bold_card">Versuri pe Card îndrăzneț</string>
@@ -4748,7 +4748,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">Aurix.Studio le face pe ale tale în jurul artiștilor pe care îi asculți, cu câteva de la YouTube Music printre ele. Cele de la YouTube Music sunt cele pe care le trimite pentru contul tău, așa cum vin.</string>
-    <string name="quick_picks_from_keywords">selecții rapide sursă youtube music recomandări proprii prism</string>
+    <string name="quick_picks_from_keywords">selecții rapide sursă youtube music recomandări proprii Aurix</string>
     <string name="rss_add_a_podcast">Adaugă un podcast prin RSS</string>
     <string name="rss_your_shows">Adăugate prin RSS</string>
     <string name="rss_feed_address">Adresa fluxului emisiunii</string>
