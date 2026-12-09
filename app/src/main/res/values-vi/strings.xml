@@ -38,7 +38,7 @@
     <string name="widget_recognize_listen">Nhận dạng bài hát</string>
     <string name="widget_recognize_open">Bài hát đã nhận dạng</string>
     <string name="widget_recognize_play">Phát bài hát đã nhận dạng</string>
-    <string name="widget_prism_label">PRISM</string>
+    <string name="widget_prism_label">AURIX</string>
     <string name="widget_now_playing">Đang phát</string>
     <string name="widget_nothing">Không có gì đang phát</string>
     <string name="widget_tap_to_play">Nhấn phát để nghe tiếp từ chỗ bạn dừng</string>
@@ -73,7 +73,7 @@
     <string name="paste_a_look_code">Dán mã Phong cách</string>
     <string name="a_code_someone_sent_you">Mã ai đó gửi cho bạn</string>
     <string name="open_a_look_file">Mở tệp Phong cách</string>
-    <string name="a_prismlook_file_with_its_photos">Tệp .prismlook, kèm ảnh và phông chữ</string>
+    <string name="a_prismlook_file_with_its_photos">Tệp .aurixlook, kèm ảnh và phông chữ</string>
     <string name="name">Tên</string>
     <string name="my_look">Phong cách của tôi</string>
     <string name="saved">Đã lưu \"%1$s\"</string>
@@ -1252,8 +1252,8 @@
     <string name="dh_dm" formatted="false">%,d giờ %d phút</string>
     <string name="show_minutes">Hiện số phút</string>
     <string name="show_hours">Hiện số giờ</string>
-    <string name="prism_rewind">PRISM REWIND</string>
-    <string name="prism_replay">PRISM REPLAY</string>
+    <string name="prism_rewind">AURIX REWIND</string>
+    <string name="prism_replay">AURIX REPLAY</string>
     <string name="the_same_time_last_month">cùng kỳ tháng trước</string>
     <string name="the_month_before">tháng trước đó</string>
     <string name="the_30_days_before">30 ngày trước đó</string>
@@ -1308,7 +1308,7 @@
     <string name="smart_shuffle_finds_played">Bài từ Trộn bài thông minh đã nghe</string>
     <string name="songs_recognized">Bài hát đã nhận dạng</string>
     <string name="release_radar_finds">Phát hiện từ Release Radar</string>
-    <string name="your_year_in_prism">NĂM CỦA BẠN TRONG PRISM</string>
+    <string name="your_year_in_prism">NĂM CỦA BẠN TRONG AURIX</string>
     <string name="more_than_listening">HƠN CẢ\nNGHE NHẠC</string>
     <string name="more_music">NHIỀU NHẠC HƠN</string>
     <string name="less_music">ÍT NHẠC HƠN</string>
@@ -1437,7 +1437,7 @@
     <string name="photo_s_color">Màu của ảnh</string>
     <string name="artist_album_playlist_page_color_color">nghệ sĩ album danh sách phát trang màu ảnh màu nhấn hình</string>
     <string name="font">Phông chữ</string>
-    <string name="typeface_custom_ttf_otf_outfit_prism">kiểu chữ phông tùy chỉnh ttf otf outfit prism hệ thống gọn gàng manrope hình học plus jakarta sans thoáng urbanist bo tròn nunito biên tập serif fraunces mono geist dễ đọc atkinson hyperlegible khó đọc dyslexia opendyslexic hỗ trợ tiếp cận font</string>
+    <string name="typeface_custom_ttf_otf_outfit_prism">kiểu chữ phông tùy chỉnh ttf otf outfit Aurix hệ thống gọn gàng manrope hình học plus jakarta sans thoáng urbanist bo tròn nunito biên tập serif fraunces mono geist dễ đọc atkinson hyperlegible khó đọc dyslexia opendyslexic hỗ trợ tiếp cận font</string>
     <string name="type">Kiểu tiêu đề</string>
     <string name="classic_1_6_bold_headings_titles">cổ điển 1.6 đậm tiêu đề giao diện cũ classic</string>
     <string name="classic_type">Kiểu chữ cổ điển</string>
@@ -1604,7 +1604,7 @@
     <string name="autoplay">Tự động phát</string>
     <string name="radio_continue_similar">đài phát tiếp tục tương tự</string>
     <string name="autoplay_from">Tự động phát từ</string>
-    <string name="radio_your_music_prism_radio_youtube">đài phát nhạc của bạn đài prism youtube ngoại tuyến trên máy</string>
+    <string name="radio_your_music_prism_radio_youtube">đài phát nhạc của bạn đài Aurix youtube ngoại tuyến trên máy</string>
     <string name="music_videos_audio">video nhạc âm thanh</string>
     <string name="everywhere">Mọi nơi</string>
     <string name="songs_not_videos_music_videos_audio">bài hát không phải video video nhạc âm thanh</string>
@@ -1737,9 +1737,9 @@
     <string name="merge_liked_music_video_duplicate_same">gộp đã thích video nhạc trùng lặp cùng bài hát hai lần</string>
     <string name="hide_the_status_bar">Ẩn thanh trạng thái</string>
     <string name="status_bar_clock_notifications_full_screen">thanh trạng thái đồng hồ thông báo toàn màn hình</string>
-    <string name="volume_independent_app_volume_prism_s">âm lượng riêng âm lượng ứng dụng của prism hệ thống phương tiện</string>
+    <string name="volume_independent_app_volume_prism_s">âm lượng riêng âm lượng ứng dụng của Aurix hệ thống phương tiện</string>
     <string name="lyrics_style">Kiểu lời bài hát</string>
-    <string name="prism_classic_karaoke_bold_card_glow">prism cổ điển karaoke thẻ đậm phát sáng máy đánh chữ êm dịu hoạt ảnh quét tô</string>
+    <string name="prism_classic_karaoke_bold_card_glow">Aurix cổ điển karaoke thẻ đậm phát sáng máy đánh chữ êm dịu hoạt ảnh quét tô</string>
     <string name="lyrics_bold_thin_light_heavy_font">lời bài hát đậm mảnh nhẹ dày phông độ đậm</string>
     <string name="lyrics_gap_room_between_lines">lời bài hát khoảng cách giữa các dòng</string>
     <string name="lyrics_dim_faint_brightness_opacity_inactive">lời bài hát mờ nhạt độ sáng độ mờ đục không hoạt động</string>
@@ -1783,7 +1783,7 @@
     <string name="android_auto_car_buttons_shuffle_like">android auto xe hơi nút phát ngẫu nhiên thích đài phát</string>
     <string name="connections">Kết nối</string>
     <string name="speakers_tvs_browser">Loa, TV &amp; trình duyệt</string>
-    <string name="prism_connect_cast_remote_handoff">prism connect truyền điều khiển từ xa chuyển tiếp cast</string>
+    <string name="prism_connect_cast_remote_handoff">Aurix connect truyền điều khiển từ xa chuyển tiếp cast</string>
     <string name="rich_presence_status">rich presence trạng thái</string>
     <string name="lastfm_last_fm_scrobble_scrobbling">lastfm last.fm scrobble scrobbling</string>
     <string name="sharing_and_links">Chia sẻ và đường liên kết</string>
@@ -1816,7 +1816,7 @@
     <string name="content_country">Quốc gia nội dung</string>
     <string name="region_location_gl">khu vực vị trí quốc gia gl</string>
     <string name="cast_casting_google_cast_google_tv">truyền cast casting google cast google tv dlna upnp tv ti vi loa bộ thu avr sonos chromecast nest phát trên đầu ra</string>
-    <string name="web_remote_computer_laptop_tablet_browser">điều khiển web máy tính laptop máy tính bảng trình duyệt điều khiển prism connect</string>
+    <string name="web_remote_computer_laptop_tablet_browser">điều khiển web máy tính laptop máy tính bảng trình duyệt điều khiển Aurix connect</string>
     <string name="web_remote_url_link_ip">điều khiển web url đường liên kết ip</string>
     <string name="web_remote_pair_code_browser">điều khiển web ghép nối mã trình duyệt</string>
     <string name="browser_pairing_code">Mã ghép nối trình duyệt</string>
@@ -3994,7 +3994,7 @@
     <string name="lyrics_animation_keywords">lời bài hát hoạt ảnh chuyển động lướt lấp đầy đậm dần máy đánh chữ karaoke đứng yên không có lyrics animation</string>
     <string name="lyrics_word_by_word_keywords">đồng bộ theo dòng căn giờ dòng karaoke lấp đầy thời gian từng từ lời bài hát</string>
     <string name="lyrics_glow_keywords">phát sáng hào quang ánh sáng quanh chữ neon glow</string>
-    <string name="lyrics_start_from_keywords">mẫu cài sẵn điểm bắt đầu prism cổ điển karaoke thẻ đậm phát sáng máy đánh chữ êm dịu</string>
+    <string name="lyrics_start_from_keywords">mẫu cài sẵn điểm bắt đầu Aurix cổ điển karaoke thẻ đậm phát sáng máy đánh chữ êm dịu</string>
     <string name="lyrics_animation">Hoạt ảnh lời bài hát</string>
     <string name="lyrics_word_by_word">Lời bài hát từng từ trên mọi dòng</string>
     <string name="lyrics_on_bold_card">Lời bài hát trên Thẻ đậm</string>
@@ -4618,7 +4618,7 @@
     <string name="quick_picks_from_prism">Aurix.Studio</string>
     <string name="quick_picks_from_youtube">YouTube Music</string>
     <string name="quick_picks_from_info">Aurix.Studio tạo mục của bạn quanh các nghệ sĩ bạn nghe, xen một số gợi ý của YouTube Music. Phần của YouTube Music là những gì nó gửi cho tài khoản của bạn, đúng như khi chúng đến.</string>
-    <string name="quick_picks_from_keywords">chọn nhanh nguồn youtube music gợi ý riêng prism</string>
+    <string name="quick_picks_from_keywords">chọn nhanh nguồn youtube music gợi ý riêng Aurix</string>
     <string name="rss_add_a_podcast">Thêm podcast bằng RSS</string>
     <string name="rss_your_shows">Đã thêm bằng RSS</string>
     <string name="rss_feed_address">Địa chỉ nguồn cấp của chương trình</string>
