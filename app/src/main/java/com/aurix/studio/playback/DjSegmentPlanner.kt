@@ -78,7 +78,7 @@ object DjSegmentPlanner {
         var start = firstPhrase
         while (start <= latest) {
             val indices = sample(start, start + length)
-            val energies = indices.map { shape.energy[it].takeIf(Float::isFinite)?.coerceIn(0f, 1f) ?: 0f }
+            val energies = indices.map { shape.energy[it].takeIf { it.isFinite() }?.coerceIn(0f, 1f) ?: 0f }
             val bass = indices.map { shape.bass[it].takeIf(Float::isFinite)?.coerceIn(0f, 1f) ?: 0f }
             if (energies.isNotEmpty() && energies.maxOrNull()!! >= MIN_VALID_ENERGY) {
                 val sortedEnergy = energies.sorted()
