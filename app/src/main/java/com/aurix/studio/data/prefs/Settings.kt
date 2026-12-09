@@ -1720,8 +1720,6 @@ data class AppSettings(
     val dataSyncId: String = "",
     /** Which of the Google accounts signed in on this phone's session requests go out as (X-Goog-AuthUser). */
     val authUser: Int = 0,
-    /** Discord shows what's playing (Settings → Discord). Off until the listener signs in to Discord there. */
-    val discordPresence: Boolean = false,
     val accountName: String = "",
     val accountEmail: String = "",
     val accountAvatar: String = "",
@@ -2161,7 +2159,6 @@ class SettingsRepository(
         val visitorData = stringPreferencesKey("visitor_data")
         val dataSyncId = stringPreferencesKey("data_sync_id")
         val authUser = intPreferencesKey("auth_user")
-        val discordPresence = booleanPreferencesKey("discord_presence")
         val accountName = stringPreferencesKey("account_name")
         val accountEmail = stringPreferencesKey("account_email")
         val accountAvatar = stringPreferencesKey("account_avatar")
@@ -2697,7 +2694,7 @@ class SettingsRepository(
                 "player_menu_hidden", "player_menu_tiles",
                 "lyrics_file_words", "lyrics_file_translation",
                 "merge_liked_videos", "volume_control", "app_volume", "speed_dial_youtube_only", "swipe_tabs",
-                "onboarded", "new_install_look", "cookie", "visitor_data", "data_sync_id", "auth_user", "discord_presence", "account_name", "account_email",
+                "onboarded", "new_install_look", "cookie", "visitor_data", "data_sync_id", "auth_user", "account_name", "account_email",
                 "account_avatar", "haptics", "immersive_player", "preload", "preload_cellular", "canvas_enabled", "canvas_on_cellular",
                 "soft_spatial", "soft_spatial_amount", "lyrics_on_player", "lyrics_order", "lyrics_off", "prefer_synced", "skip_censored",
                 "lyrics_translate", "lyrics_translate_to", "lyrics_translate_only", "romanize_lyrics", "romanize_all", "sing_cellular", "sing_always_ready",
@@ -2848,7 +2845,6 @@ class SettingsRepository(
             visitorData = p[K.visitorData] ?: "",
             dataSyncId = p[K.dataSyncId] ?: "",
             authUser = p[K.authUser] ?: 0,
-            discordPresence = p[K.discordPresence] ?: d.discordPresence,
             accountName = p[K.accountName] ?: "",
             accountEmail = p[K.accountEmail] ?: "",
             accountAvatar = p[K.accountAvatar] ?: "",
@@ -3619,7 +3615,6 @@ class SettingsRepository(
     }
 
     fun setVisitorData(v: String) = edit { it[K.visitorData] = v }
-    fun setDiscordPresence(v: Boolean) = edit { it[K.discordPresence] = v }
 
     fun logout() = edit {
         it.remove(K.cookie); it.remove(K.dataSyncId); it.remove(K.authUser)

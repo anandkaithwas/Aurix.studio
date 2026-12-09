@@ -72,11 +72,10 @@ internal fun spotifyValue(connection: Spotify.Connection): String = when (connec
  * ([accountsSharingOldGroups]).
  *
  * Five groups: Accounts (the Prism Account and YouTube Music, each a link to its own screen, and YouTube Music's
- * history, a link to Bring your history), Last.fm, Spotify, Discord, and Sharing and links (from the old Devices &
- * connections). A service's first row says its state ("Connected as …", "Not connected"); its options show while it's
- * connected. Last.fm, Spotify and Discord sit under one heading, "Other services" (1.8.7.6, over Last.fm's card), and
- * keep a card each (Spotify's titled while connected); the old keys "lastfm", "spotify" and "discord" still open the
- * page at their card.
+ * history, a link to Bring your history), Last.fm and Spotify under "Other services", and Sharing and links (from
+ * the old Devices & connections). Each service's first row says its state ("Connected as …", "Not connected"); its
+ * options show while connected. Spotify's card is titled while connected; the old Last.fm and Spotify keys still open
+ * the page at their cards.
  *
  * Spotify is connected one of two ways, picked on the "Connect Spotify" sheet behind its row (1.8.7.5): the sign-in on
  * Spotify's own page (read only: playlists and liked songs), or the listener's own developer app and Spotify's official
@@ -536,8 +535,7 @@ fun accountsSharingValue(s: AppSettings, dark: Boolean): String = tr(R.string.ro
 val accountsSharingLookKeys: List<String> = emptyList()
 
 /**
- * Old group titles → this page's groups: Spotify's "Set up" and "Connection" are its one card now. (Discord, Last.fm,
- * Spotify and "Sharing and links" are still found by those names: they are the cards' keys.)
+ * Old group titles → this page's groups: Spotify's "Set up" and "Connection" are its one card now.
  */
 val accountsSharingOldGroups: Map<String, String> by lazy {
     mapOf(
