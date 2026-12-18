@@ -81,7 +81,7 @@ class HomeLibraryPageTest : HomePagesHarness() {
         // The ledger's layout with a fresh install's settings.
         assertEquals(groups, groupTitles())
         assertEquals(listOf(4, 2, 2, 6, 4, 1), groupSizes())
-        assertEquals("nothing differs from how Prism comes", 0, changedRows())
+        assertEquals("nothing differs from how Aurix.Studio comes", 0, changedRows())
         // No group is named as the page; the jump chips are there (four or more groups).
         assertTrue(groupTitles().none { it == SettingsPageId.HOME_LIBRARY.title })
         assertEquals(1, compose.onAllNodes(hasTestTag(SettingsTags.JUMP_CHIPS)).fetchSemanticsNodes().size)

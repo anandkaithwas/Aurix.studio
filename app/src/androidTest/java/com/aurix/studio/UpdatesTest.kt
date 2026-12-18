@@ -23,9 +23,9 @@ class UpdatesTest {
     @get:Rule val shots = ScreenshotOnFailure()
 
     @Before fun start() {
-        RecordedNetwork.answers["https://api.github.com/repos/Yigder/Prism/releases/latest"] =
-            """{"tag_name":"v9.9.9","html_url":"https://github.com/Yigder/Prism/releases/tag/v9.9.9",
-               "assets":[{"name":"Prism.apk","browser_download_url":"https://github.com/Yigder/Prism/releases/download/v9.9.9/Prism.apk"}]}"""
+        RecordedNetwork.answers["https://api.github.com/repos/anandkaithwas/Aurix.studio/releases/latest"] =
+            """{"tag_name":"v9.9.9","html_url":"https://github.com/anandkaithwas/Aurix.studio/releases/tag/v9.9.9",
+               "assets":[{"name":"Aurix.Studio.apk","browser_download_url":"https://github.com/anandkaithwas/Aurix.studio/releases/download/v9.9.9/Aurix.Studio.apk"}]}"""
         Fixture.ready()
         Fixture.launch()
     }
@@ -38,8 +38,8 @@ class UpdatesTest {
         // Its page (Backup & about → About & updates): tap the row, and the update shows under it, ready to install (not
         // tapped: that would leave for Android's "Install unknown apps" page).
         compose.clickWhenFound(settingsRow("Check for updates"))
-        compose.waitForText("Prism 9.9.9 is out")
-        compose.waitForText("Prism 9.9.9 is available")
+        compose.waitForText("Aurix.Studio 9.9.9 is out")
+        compose.waitForText("Aurix.Studio 9.9.9 is available")
         compose.onAllNodes(hasText("Tap to update") and hasClickAction(), useUnmergedTree = false).fetchSemanticsNodes().let {
             org.junit.Assert.assertTrue("the update can be tapped to install", it.isNotEmpty())
         }

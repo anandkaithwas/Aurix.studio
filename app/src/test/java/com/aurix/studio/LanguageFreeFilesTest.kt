@@ -74,7 +74,7 @@ class LanguageFreeFilesTest {
         val english = Lrc.parse(got.getValue("en-US")!!).filter { it.text.isNotBlank() }.map { it.timeMs to it.text }
         assertEquals("in English", listOf(5250L to "First line", 83450L to "Second line", 612340L to "Last line"), english)
         val wrong = got.filterValues { lrc -> lrc == null || !Lrc.isLrc(lrc) || Lrc.parse(lrc).filter { it.text.isNotBlank() }.map { it.timeMs to it.text } != english }
-        assertTrue("LRC Prism writes from YouTube Music's timed lyrics, unreadable in: " +
+        assertTrue("LRC Aurix.Studio writes from YouTube Music's timed lyrics, unreadable in: " +
             wrong.entries.joinToString { "${it.key} → ${it.value?.lineSequence()?.firstOrNull()}" }, wrong.isEmpty())
     }
 
@@ -101,7 +101,7 @@ class LanguageFreeFilesTest {
             prefs = mapOf("prism_settings" to mapOf("text_scale" to "f:1.15", "accent" to "i:-13000000")),
             library = """{"playlists":[]}""", look = null,
         )
-        val written = inEach { ByteArrayOutputStream().also { Backup.writeBring(it, content, "Prism") }.toByteArray() }
+        val written = inEach { ByteArrayOutputStream().also { Backup.writeBring(it, content, "Aurix.Studio") }.toByteArray() }
         // Each language's file, read in every other language.
         for ((wroteIn, bytes) in written) inEach { readIn ->
             val back = Backup.readBring(ByteArrayInputStream(bytes))

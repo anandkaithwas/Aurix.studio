@@ -158,7 +158,7 @@ object Ssdp {
             "MAN: \"ssdp:discover\"\r\n" +
             "MX: $mx\r\n" +
             "ST: $target\r\n" +
-            "USER-AGENT: Android UPnP/1.1 Prism/1.7\r\n\r\n"
+            "USER-AGENT: Android UPnP/1.1 Aurix.Studio/1.7\r\n\r\n"
 
     /** Whether a search answer or NOTIFY is about something that can play music sent to it. */
     fun isRenderer(m: SsdpMessage): Boolean {

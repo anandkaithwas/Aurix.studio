@@ -100,7 +100,7 @@ class MadeForKids531LiveTest {
         for (id in kids + song) {
             val started = System.nanoTime()
             val length = streams.durationSec(id)
-            println("[531] $id: Prism's lookup found it, $length s long, in ${(System.nanoTime() - started) / 1_000_000} ms")
+            println("[531] $id: Aurix.Studio's lookup found it, $length s long, in ${(System.nanoTime() - started) / 1_000_000} ms")
             assertTrue("$id has a length", length > 0)
         }
     }

@@ -248,7 +248,7 @@ class YouTubeLive(
         val stored = withContext(Dispatchers.IO) { store(outside) }
         // Only once they're stored: a read that failed on the way compares with the last one again, its plays not lost.
         save(next)
-        log("$k new at the top, ${plays.size - outside.size} were Prism's own or a Takeout's, $stored stored")
+        log("$k new at the top, ${plays.size - outside.size} were Aurix.Studio's own or a Takeout's, $stored stored")
         stored
     }
 

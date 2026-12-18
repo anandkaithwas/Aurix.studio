@@ -143,12 +143,12 @@ class LibraryRequests181Test {
         Fixture.ready()
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tone = Fixture.tone("Prism cover tone", 60)
+        tone = Fixture.tone("Aurix.Studio cover tone", 60)
         Fixture.launch()
         runBlocking { c.localMusic.scan() }
-        val song = c.localMusic.tracks.value.first { it.song.title == "Prism cover tone" }.song
+        val song = c.localMusic.tracks.value.first { it.song.title == "Aurix.Studio cover tone" }.song
         instrumentation.runOnMainSync { c.player.playQueue(listOf(song), 0, QueueSource(QueueKind.OTHER, "Cover test")) }
-        compose.waitForText("Prism cover tone", 20_000)
+        compose.waitForText("Aurix.Studio cover tone", 20_000)
         // A picture of its own (as the sheet keeps one), then the queue takes it up.
         val file = java.io.File(c.covers.dir.apply { mkdirs() }, "song_test-1.jpg")
         android.graphics.Bitmap.createBitmap(64, 64, android.graphics.Bitmap.Config.ARGB_8888).apply { eraseColor(android.graphics.Color.MAGENTA) }
@@ -180,12 +180,12 @@ class LibraryRequests181Test {
         runBlocking { c.settings.setPlayerBackground(PlayerBackground.WHITE) }
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tone = Fixture.tone("Prism white tone", 60)
+        tone = Fixture.tone("Aurix.Studio white tone", 60)
         Fixture.launch()
         runBlocking { c.localMusic.scan() }
-        val song = c.localMusic.tracks.value.first { it.song.title == "Prism white tone" }.song
+        val song = c.localMusic.tracks.value.first { it.song.title == "Aurix.Studio white tone" }.song
         instrumentation.runOnMainSync { c.player.playQueue(listOf(song), 0, QueueSource(QueueKind.OTHER, "White test")) }
-        compose.waitForText("Prism white tone", 20_000)
+        compose.waitForText("Aurix.Studio white tone", 20_000)
         instrumentation.runOnMainSync { c.player.setPlaying(false) }
         open("prism://player")
         compose.waitUntil(15_000) { compose.onAllNodes(hasTestTag("playerArtBox")).fetchSemanticsNodes().isNotEmpty() }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">זיהוי שיר</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">Discord החזיר HTTP %1$s</string>
     <string name="the_page_came_back_empty">הדף חזר ריק</string>
     <string name="couldn_t_reach_discord">אין גישה ל-Discord</string>
-    <string name="your_music_refracted">המוזיקה שלך, בשבירת אור.</string>
+    <string name="your_music_refracted">המוזיקה שלך, בדרך שלך.</string>
     <string name="make_a_prism_account">יצירת Aurix.Studio Account</string>
     <string name="kept_on_this_phone_no_email">נשמר בטלפון הזה. בלי אימייל, בלי סיסמה, בלי שרת.</string>
     <string name="sign_in_with_google">כניסה עם Google</string>
@@ -1212,7 +1212,7 @@
     <string name="the_year_so_far_as_a">השנה עד עכשיו כטבעת של אור מפוצל</string>
     <string name="cover">עטיפה</string>
     <string name="your_top_song_s_cover_sets">העטיפה של השיר המוביל שלך קובעת את הצבע</string>
-    <string name="prism_stripe">פס פריזמה</string>
+    <string name="prism_stripe">Aurix.Studio</string>
     <string name="a_band_of_refracted_light_down">רצועת אור שבור לאורך צד אחד</string>
     <string name="spectrum_bars">עמודות ספקטרום</string>
     <string name="your_months_as_big_bars_red">החודשים שלך כעמודות גדולות, מאדום לסגול</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">גלריה github pull request תרומה שיתוף ערכת נושא</string>
     <string name="camera_theme_share_friend">מצלמה ערכת נושא שיתוף חבר</string>
     <string name="clipboard_theme_share">לוח העתקה ערכת נושא שיתוף</string>
-    <string name="prismlook_file_import_theme">prismlook קובץ ייבוא ערכת נושא</string>
+    <string name="prismlook_file_import_theme">aurixlook קובץ ייבוא ערכת נושא</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">תזמון שקיעה זריחה אוטומטי מצב כהה לילה שעה ערכת נושא</string>
     <string name="schedule_day_look_morning">תזמון יום מראה בוקר</string>
     <string name="schedule_night_look_evening_dark">תזמון לילה מראה ערב כהה</string>
@@ -2498,7 +2498,6 @@
     <string name="back">חזרה</string>
     <string name="what_s_new_in_prism">מה חדש ב-Aurix.Studio %1$s</string>
     <string name="welcome_to_prism">ברוך הבא ל-Aurix.Studio</string>
-    <string name="your_music_refracted_here_s_a">המוזיקה שלך, בשבירת אור. הנה סיור של דקה במה שהוא יודע לעשות: החלק, או הקש על ״התחלה״.</string>
     <string name="welcome_to_the_new_prism">ברוך הבא ל-Aurix.Studio החדש</string>
     <string name="prism_is_redrawn_from_the_ground">Aurix.Studio %1$s עוצב מחדש מהיסוד ועושה יותר מאי פעם. הנה סיור של דקה: החלק, או הקש על ״התחלה״.</string>
     <string name="you_can_take_it_again_from">אפשר לעשות אותו שוב מהגדרות ← גיבוי ומידע.</string>
@@ -4107,7 +4106,7 @@
     <string name="lyrics_glow">זוהר המילים</string>
     <string name="bold_card_s_bold_lines">השורות המודגשות של כרטיס בולט</string>
     <string name="glass_clear">שקוף</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">Aurix.Studio בטלוויזיה</string>
     <string name="share_prism_with_a_tv">שיתוף Aurix.Studio עם טלוויזיה</string>
     <string name="from_this_phone_over_your_wi_fi">מהטלפון הזה, דרך ה-Wi-Fi</string>
@@ -5652,7 +5651,7 @@
     <string name="hl_show_in_lists">הצגה ברשימות</string>
     <string name="hl_show_on_artist_pages">הצגה בדפי אמנים</string>
     <string name="allow_access_to_lossless_files_value">נדרש כדי למצוא את הקבצים ללא אובדן איכות שלך</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">תמיכה ב-Aurix.Studio</string>
     <string name="support_prism_info">התמיכה משלמת על טלפוני הבדיקה והכלים שבהם Aurix.Studio נעשה. כל התכונות נשארות חינמיות, בין אם תתמוך ובין אם לא. פותח את Ko-fi בדפדפן.</string>
     <string name="support_prism_keywords">תרומה טיפ קפה תודה עזרה מפתח תמיכה</string>
@@ -5685,7 +5684,7 @@
     <string name="cn_spot_not_connected">לא מחובר · פלייליסטים ולייקים</string>
     <string name="cn_other_services">שירותים נוספים</string>
     <string name="edge_to_edge_both">עטיפה וסרטון</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Android מסרב כרגע להפעיל אפקטי קול. הפעלה מחדש של הטלפון פותרת את זה.</string>
     <string name="tour_1876_canvas_title">‏Canvas של Spotify</string>
     <string name="tour_1876_canvas_about">למי שנכנס ל-Spotify דרך Aurix.Studio</string>

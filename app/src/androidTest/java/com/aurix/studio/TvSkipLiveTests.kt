@@ -126,7 +126,7 @@ class TvSkipLiveTests {
         assumeTrue("Sing's engine downloaded", runBlocking { c.sing.engineReady() || c.sing.downloadEngine() })
         c.sing.rechoose()
         TvStress.grantAudio()
-        val title = "Prism TV Sing engine"
+        val title = "Aurix.Studio TV Sing engine"
         val file = Fixture.tone(title, 240)
         try {
             val song = TvStress.songs(listOf(title)).first()

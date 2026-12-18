@@ -54,13 +54,13 @@ class PlayerEditorAppTest {
         Fixture.ready()
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tone = Fixture.tone("Prism editor tone", 120)
+        tone = Fixture.tone("Aurix.Studio editor tone", 120)
         Fixture.launch()
         val local = Fixture.container.localMusic
         runBlocking { local.scan() }
-        val song = local.tracks.value.first { it.song.title == "Prism editor tone" }.song.let { if (episode) it.copy(isEpisode = true) else it }
+        val song = local.tracks.value.first { it.song.title == "Aurix.Studio editor tone" }.song.let { if (episode) it.copy(isEpisode = true) else it }
         instrumentation.runOnMainSync { Fixture.container.player.playQueue(listOf(song), 0, QueueSource(QueueKind.OTHER, "Editor test")) }
-        compose.waitForText("Prism editor tone", 20_000)
+        compose.waitForText("Aurix.Studio editor tone", 20_000)
         Fixture.context.startActivity(
             android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("prism://player"))
                 .setClass(Fixture.context, PrismActivity::class.java)

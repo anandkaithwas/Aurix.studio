@@ -549,9 +549,9 @@ const val V1_8_9 = 71
         TourStep(
             V1_8_0, PrismIcons.Tv, tr(R.string.tour_180_tv),
             tr(R.string.tour_180_tv_body),
-            listOf(
+            listOfNotNull(
                 tr(R.string.tour_180_tv_phone),
-                tr(R.string.tour_180_tv_get, com.aurix.studio.connect.TvInstall.DOWNLOADER_CODE),
+                com.aurix.studio.connect.TvInstall.DOWNLOADER_CODE.takeIf { it.isNotBlank() }?.let { tr(R.string.tour_180_tv_get, it) },
                 tr(R.string.tour_180_tv_big),
             ),
             listOf(PrismIcons.Tv, PrismIcons.Handoff),

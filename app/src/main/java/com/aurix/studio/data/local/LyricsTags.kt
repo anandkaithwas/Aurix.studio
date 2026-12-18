@@ -118,7 +118,7 @@ object LyricsTags {
 
     /** A Vorbis comment block with every comment kept except old lyrics, and LYRICS=[lyrics] added. */
     private fun vorbisComment(old: ByteArray?, lyrics: String): ByteArray {
-        var vendor = "Prism".toByteArray()
+        var vendor = "Aurix.Studio".toByteArray()
         val comments = ArrayList<ByteArray>()
         if (old != null) {
             var p = 0

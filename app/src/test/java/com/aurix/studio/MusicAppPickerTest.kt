@@ -23,7 +23,7 @@ class MusicAppPickerTest {
 
     private fun resolvesToPrism(intent: Intent) {
         val found = pm.queryIntentActivities(intent.setPackage(context.packageName), PackageManager.MATCH_DEFAULT_ONLY)
-        assertTrue("$intent should open Prism", found.any { it.activityInfo.name == PrismActivity::class.java.name })
+        assertTrue("$intent should open Aurix.Studio", found.any { it.activityInfo.name == PrismActivity::class.java.name })
     }
 
     @Test fun theMusicAppCategoryOpensPrism() {

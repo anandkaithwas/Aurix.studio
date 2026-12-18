@@ -1,5 +1,7 @@
 # Changelog
 
+> Aurix.Studio is based on Prism. The entries below, up to 1.8.9, are Prism's own release notes and keep its name.
+
 What changed in each release. Older releases are described on the [Releases page](https://github.com/Yigder/Prism/releases).
 
 ## 1.8.9

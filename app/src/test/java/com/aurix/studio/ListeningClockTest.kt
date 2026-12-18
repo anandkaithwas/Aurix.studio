@@ -112,9 +112,9 @@ class ListeningClockTest {
 
         for ((a, b) in listOf(from to to, at("2025-03-01T00:00:00Z") to at("2025-11-15T12:00:00Z"), 0L to Long.MAX_VALUE)) {
             fun inRange(l: List<P>) = l.filter { it.at in a..b }
-            assertEquals("Prism byHour $a..$b", expectedHours(inRange(prismPlays), z), hours(prism, a, b))
-            assertEquals("Prism byDay $a..$b", expectedDays(inRange(prismPlays), z), days(prism, a, b))
-            assertEquals("the view with no source counted = Prism", hours(prism, a, b), hours(CountedPlays(emptyList(), db.counted(), db.plays()), a, b))
+            assertEquals("Aurix.Studio byHour $a..$b", expectedHours(inRange(prismPlays), z), hours(prism, a, b))
+            assertEquals("Aurix.Studio byDay $a..$b", expectedDays(inRange(prismPlays), z), days(prism, a, b))
+            assertEquals("the view with no source counted = Aurix.Studio", hours(prism, a, b), hours(CountedPlays(emptyList(), db.counted(), db.plays()), a, b))
             assertEquals("…and its days", days(prism, a, b), days(CountedPlays(emptyList(), db.counted(), db.plays()), a, b))
             assertEquals("with Spotify byHour $a..$b", expectedHours(inRange(all), z), hours(withSpotify, a, b))
             assertEquals("with Spotify byDay $a..$b", expectedDays(inRange(all), z), days(withSpotify, a, b))
@@ -202,6 +202,6 @@ class ListeningClockTest {
         assertEquals(listOf(DayTotal("2026-05-01", 160_000, 2)), days(withSpotify, 0, Long.MAX_VALUE))
         val top = withSpotify.topSongsInHour(0, Long.MAX_VALUE, 8, 5)
         assertEquals(listOf(Triple("s0", 1, 60_000L)), top.map { Triple(it.songId, it.plays, it.ms) })
-        assertEquals("Prism alone: nothing", emptyList<HourTotal>(), hours(prism, 0, Long.MAX_VALUE))
+        assertEquals("Aurix.Studio alone: nothing", emptyList<HourTotal>(), hours(prism, 0, Long.MAX_VALUE))
     }
 }

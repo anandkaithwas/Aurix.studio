@@ -81,7 +81,7 @@ class TvPlayAlongTests {
         TestHooks.prismTvSong = { it }
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        val titles = listOf("Prism TV along one", "Prism TV along two", "Prism TV along three")
+        val titles = listOf("Aurix.Studio TV along one", "Aurix.Studio TV along two", "Aurix.Studio TV along three")
         titles.forEach { tones += Fixture.tone(it, 120) }
         runBlocking { Fixture.container.localMusic.scan() }
         val songs = titles.map { t -> Fixture.container.localMusic.tracks.value.first { it.song.title == t }.song }

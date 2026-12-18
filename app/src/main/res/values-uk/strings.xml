@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">Розпізнати пісню</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">Discord відповів HTTP %1$s</string>
     <string name="the_page_came_back_empty">Сторінка повернулася порожньою</string>
     <string name="couldn_t_reach_discord">Не вдалося з\'єднатися з Discord</string>
-    <string name="your_music_refracted">Твоя музика, заломлена світлом.</string>
+    <string name="your_music_refracted">Твоя музика — по-твоєму.</string>
     <string name="make_a_prism_account">Створити Aurix.Studio Account</string>
     <string name="kept_on_this_phone_no_email">Зберігається на цьому телефоні. Без пошти, без пароля, без сервера.</string>
     <string name="sign_in_with_google">Увійти через Google</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">галерея github pull request зробити внесок поділитися тема</string>
     <string name="camera_theme_share_friend">камера тема поділитися друг</string>
     <string name="clipboard_theme_share">буфер обміну тема поділитися</string>
-    <string name="prismlook_file_import_theme">prismlook файл імпорт тема</string>
+    <string name="prismlook_file_import_theme">aurixlook файл імпорт тема</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">розклад захід схід сонця автоматичний темний режим ніч час тема</string>
     <string name="schedule_day_look_morning">розклад день стиль ранок</string>
     <string name="schedule_night_look_evening_dark">розклад ніч стиль вечір темний</string>
@@ -2498,7 +2498,6 @@
     <string name="back">Назад</string>
     <string name="what_s_new_in_prism">Що нового в Aurix.Studio %1$s</string>
     <string name="welcome_to_prism">Вітаємо в Aurix.Studio</string>
-    <string name="your_music_refracted_here_s_a">Твоя музика, заломлена світлом. Ось хвилинна екскурсія можливостями: гортай або торкнися «Почати».</string>
     <string name="welcome_to_the_new_prism">Вітаємо в новому Aurix.Studio</string>
     <string name="prism_is_redrawn_from_the_ground">Aurix.Studio %1$s перемальовано з нуля, і він уміє більше, ніж будь-коли. Ось хвилинна екскурсія: гортай або торкнися «Почати».</string>
     <string name="you_can_take_it_again_from">Пройти її знову можна в Налаштування → Резервна копія й про застосунок.</string>
@@ -4160,7 +4159,7 @@
     <string name="lyrics_glow">Сяйво тексту</string>
     <string name="bold_card_s_bold_lines">Жирні рядки яскравої картки</string>
     <string name="glass_clear">Прозоре</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">Aurix.Studio на телевізорі</string>
     <string name="share_prism_with_a_tv">Поділитися Aurix.Studio із телевізором</string>
     <string name="from_this_phone_over_your_wi_fi">З цього телефона, через ваш Wi-Fi</string>
@@ -5731,7 +5730,7 @@
     <string name="hl_show_in_lists">Показувати в списках</string>
     <string name="hl_show_on_artist_pages">Показувати на сторінках виконавців</string>
     <string name="allow_access_to_lossless_files_value">Потрібно, щоб знайти твої файли без втрат</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">Підтримати Aurix.Studio</string>
     <string name="support_prism_info">Підтримка покриває тестові телефони й інструменти, з якими створюють Aurix.Studio. Усі функції лишаються безкоштовними, підтримаєш ти чи ні. Відкриває Ko-fi у браузері.</string>
     <string name="support_prism_keywords">донат чайові кава дякую допомога розробник підтримка</string>
@@ -5764,7 +5763,7 @@
     <string name="cn_spot_not_connected">Не під\'єднано · плейлисти й вподобання</string>
     <string name="cn_other_services">Інші сервіси</string>
     <string name="edge_to_edge_both">Обкладинка і відео</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Android зараз відмовляється створювати звукові ефекти. Допоможе перезапуск телефона.</string>
     <string name="tour_1876_canvas_title">Canvas зі Spotify</string>
     <string name="tour_1876_canvas_about">Для тих, хто ввійшов у Spotify в Aurix.Studio</string>

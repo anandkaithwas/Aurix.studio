@@ -565,7 +565,7 @@ private fun StoryContent(story: ReplayStory, onDismiss: () -> Unit) {
                     paused = true
                     scope.launch {
                         val name = if (story.rewind) tr(R.string.rewind_3) else tr(R.string.replay_2)
-                        if (!shareLayer(context, slideLayer, "prism-${name.lowercase()}-${index + 1}.png", tr(R.string.my_prism, name, story.title), tr(R.string.share_this_slide))) {
+                        if (!shareLayer(context, slideLayer, "aurix-${name.lowercase()}-${index + 1}.png", tr(R.string.my_prism, name, story.title), tr(R.string.share_this_slide))) {
                             Toast.makeText(context, tr(R.string.couldn_t_share_this_slide), Toast.LENGTH_SHORT).show()
                         }
                         paused = false
@@ -1582,7 +1582,7 @@ private fun Summary(s: ReplayStory, modifier: Modifier, onReplay: () -> Unit, on
             Pill(tr(R.string.share), PrismIcons.Share, primary = true) {
                 scope.launch {
                     val name = if (s.rewind) tr(R.string.rewind_3) else tr(R.string.replay_2)
-                    if (!shareLayer(context, card, "prism-${name.lowercase()}.png", tr(R.string.my_prism, name, s.title), tr(R.string.share_your, name))) {
+                    if (!shareLayer(context, card, "aurix-${name.lowercase()}.png", tr(R.string.my_prism, name, s.title), tr(R.string.share_your, name))) {
                         Toast.makeText(context, tr(R.string.couldn_t_share_your, name), Toast.LENGTH_SHORT).show()
                     }
                 }

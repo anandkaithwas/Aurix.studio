@@ -81,10 +81,10 @@ class LookGallery(private val http: OkHttpClient, private val dir: File, private
         }
 
     companion object {
-        /** Where the gallery lives: Prism's repository on GitHub. */
-        const val RAW = "https://raw.githubusercontent.com/Yigder/Prism/main/themes"
+        /** Where the gallery lives: Aurix.Studio's repository on GitHub. */
+        const val RAW = "https://raw.githubusercontent.com/anandkaithwas/Aurix.studio/main/themes"
         /** Where to read how to add a Look. */
-        const val ADD_YOURS = "https://github.com/Yigder/Prism/tree/main/themes"
+        const val ADD_YOURS = "https://github.com/anandkaithwas/Aurix.studio/tree/main/themes"
         const val MAX_AGE_MS = 6L * 3600 * 1000
         private const val MAX_INDEX = 1L * 1024 * 1024
         private val json = Json { ignoreUnknownKeys = true }

@@ -5,7 +5,7 @@ import java.io.File
 
 /**
  * Not a check: the translation move's tool (1.7.9, plan section T). With PRISM_I18N=<paths> (comma-separated, relative
- * to app/src/main/java/com/prism/music, a folder or a .kt file), every piece of text in them that a person reads is moved
+ * to app/src/main/java/com/aurix/studio, a folder or a .kt file), every piece of text in them that a person reads is moved
  * into res/values/strings.xml and the code reads it back with `tr(R.string.…)`. Text that's the same everywhere gets
  * one entry. What's left in the code on purpose: log and diagnostics lines, keys, addresses, patterns, a `when`'s
  * cases and anything compared against (YouTube's own labels), annotation and `const` values, and enum entries' names.
@@ -14,7 +14,7 @@ import java.io.File
  * The compiler checks the result; SettingsIndexTest and the app's tests check what it means.
  */
 class I18nConvert {
-    private val src = File("src/main/java/com/prism/music")
+    private val src = File("src/main/java/com/aurix/studio")
     private val stringsXml = File("src/main/res/values/strings.xml")
 
     @Test fun convert() {

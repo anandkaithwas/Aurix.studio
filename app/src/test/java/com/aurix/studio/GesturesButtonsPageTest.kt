@@ -146,7 +146,7 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
         // The ledger's layout with a fresh install's settings: 7 · 4 · 6 · 2 · 2 (#464's switch in Swipes and touch, 1.8.5).
         assertEquals(listOf(cover, mini, touch, outside, screen), groupTitles())
         assertEquals(listOf(7, 4, 6, 2, 2), sizes())
-        assertEquals("nothing differs from how Prism comes", 0, changedRows())
+        assertEquals("nothing differs from how Aurix.Studio comes", 0, changedRows())
         assertFalse(listNode().config[SettingsRowChanged])
         assertTrue(groupTitles().none { it == SettingsPageId.GESTURES_BUTTONS.title })
         // No group is named as one of the page's rows.

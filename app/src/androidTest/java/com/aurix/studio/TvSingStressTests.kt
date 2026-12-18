@@ -89,7 +89,7 @@ class TvSingStressTests {
     }
 
     @Test fun singOnAndOffAgainAndAgainLeavesTheButtonsAnswering() {
-        play(listOf("Prism TV sing stress one", "Prism TV sing stress two"))
+        play(listOf("Aurix.Studio TV sing stress one", "Aurix.Studio TV sing stress two"))
         openPlayer()
         TvFixture.down()
         compose.awaitFocusOn(hasTestTag("$TAG_PLAYER/lyrics"))
@@ -124,7 +124,7 @@ class TvSingStressTests {
 
     /** As fast as a hand can go: on and straight off, the work on the song just started. */
     @Test fun singSwitchedOffAsItStarts() {
-        play(listOf("Prism TV sing quick"))
+        play(listOf("Aurix.Studio TV sing quick"))
         openPlayer()
         TvStress.MainWatch().use { watch ->
             repeat(30) {
@@ -146,7 +146,7 @@ class TvSingStressTests {
      */
     @Test fun theAmbientScreenStaysAwayFromSingsPage() {
         c.settings.setTvAmbientMinutes(1)
-        play(listOf("Prism TV sing ambient"), seconds = 180)
+        play(listOf("Aurix.Studio TV sing ambient"), seconds = 180)
         openPlayer()
         TvFixture.down()
         compose.awaitFocusOn(hasTestTag("$TAG_PLAYER/lyrics"))
@@ -163,7 +163,7 @@ class TvSingStressTests {
      */
     @Test fun singLettingGoLeavesTheLyricsOnScreen() {
         c.settings.setTvAmbientMinutes(1)
-        play(listOf("Prism TV sing let go"), seconds = 180)
+        play(listOf("Aurix.Studio TV sing let go"), seconds = 180)
         openPlayer()
         TvFixture.down()
         compose.awaitFocusOn(hasTestTag("$TAG_PLAYER/lyrics"))
@@ -186,7 +186,7 @@ class TvSingStressTests {
      */
     @Test fun leavingSingAfterAQuietSpellShowsThePlayer() {
         c.settings.setTvAmbientMinutes(1)
-        play(listOf("Prism TV sing quiet"), seconds = 180)
+        play(listOf("Aurix.Studio TV sing quiet"), seconds = 180)
         openPlayer()
         TvFixture.down()
         compose.awaitFocusOn(hasTestTag("$TAG_PLAYER/lyrics"))
@@ -205,7 +205,7 @@ class TvSingStressTests {
 
     /** Next with Sing on: the page follows the song, nothing breaks, and the main thread isn't held. */
     @Test fun skipsWithSingOn() {
-        val titles = (1..6).map { "Prism TV sing skip $it" }
+        val titles = (1..6).map { "Aurix.Studio TV sing skip $it" }
         titles.forEach { made += TvStress.music(it, 40) }
         val six = TvStress.songs(titles).mapIndexed { i, s ->
             TvStress.saveLyrics(s)

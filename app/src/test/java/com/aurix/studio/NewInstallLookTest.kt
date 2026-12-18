@@ -74,7 +74,7 @@ class NewInstallLookTest {
         val looks = LookStore(app, settings, scope)
         withTimeout(5_000) { looks.currentId.first { it == "prism" } }
         onboard()
-        assertEquals("the first run is on Prism's Look", "prism", looks.currentId.value)
+        assertEquals("the first run is on Aurix.Studio's Look", "prism", looks.currentId.value)
     }
 
     /** Test 2: the first run leaves nothing in History. */
@@ -93,7 +93,7 @@ class NewInstallLookTest {
         val s = withTimeout(5_000) { settings.stored.first { it.themeMode.name == "LIGHT" } }
         assertTrue("Canvas still fills the player", s.behavior.canvas.fillsBackground)
         assertEquals(listOf(true, true, true, true, true), fiveOf(s))
-        assertNull("nothing of the listener's to keep: Prism's Look was on", looks.mine.value.firstOrNull { it.id == LookStore.BEFORE_ID })
+        assertNull("nothing of the listener's to keep: Aurix.Studio's Look was on", looks.mine.value.firstOrNull { it.id == LookStore.BEFORE_ID })
         // And back to Prism's own: as it came.
         looks.apply(BuiltInLooks.of("prism")!!)
         withTimeout(5_000) { looks.currentId.first { it == "prism" } }

@@ -130,7 +130,7 @@ class SettingsDesignTest {
     private val grids: Map<String, Map<String, String>> by lazy {
         mapOf(
             SettingsPageId.LOOKS.title to mapOf(
-                tr(R.string.prism_s_looks) to "Prism's own looks, as cards to pick from",
+                tr(R.string.prism_s_looks) to "Aurix.Studio's own looks, as cards to pick from",
                 tr(R.string.your_looks) to "the looks you saved, as cards to pick from",
             ),
         )
@@ -188,7 +188,7 @@ class SettingsDesignTest {
 
     /** A group that is only drawn under a condition a fresh install doesn't meet, with the condition. */
     private val conditionalGroups: Map<String, Map<String, String>> by lazy {
-        mapOf(SettingsPageId.THEME_COLORS.title to mapOf(tr(R.string.home_screen_widgets) to "only while a Prism widget is on the home screen (each widget is a Link row)"))
+        mapOf(SettingsPageId.THEME_COLORS.title to mapOf(tr(R.string.home_screen_widgets) to "only while a Aurix.Studio widget is on the home screen (each widget is a Link row)"))
     }
 
     /**
@@ -464,7 +464,7 @@ class SettingsDesignTest {
         none("A search line that does not open a group its page draws", wrong.filter { w -> gaps.none { w.startsWith("$it:") } })
         File("build/settings-design").apply { mkdirs() }.resolve("stale-search-gaps.txt").writeText(gaps.filter { g -> wrong.none { it.startsWith("$g:") } }.joinToString("\n"))
         // And Customize Home is a Link row of Home & Library: root → Home & Library → Customize Home → row.
-        assertTrue("Home & Library links to Customize Home", File("src/main/java/com/prism/music/ui/screens/settings/HomeLibraryPage.kt").readText().contains("nav.go(Routes.CATALOGUE)"))
+        assertTrue("Home & Library links to Customize Home", File("src/main/java/com/aurix/studio/ui/screens/settings/HomeLibraryPage.kt").readText().contains("nav.go(Routes.CATALOGUE)"))
     }
 
     /** A page with look settings of its own offers "Reset this page". */

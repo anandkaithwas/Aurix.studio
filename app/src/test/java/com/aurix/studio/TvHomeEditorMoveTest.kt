@@ -44,13 +44,13 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-xhdpi", application = android.app.Application::class)
 class TvHomeEditorMoveTest {
     @get:Rule val compose = createComposeRule()
-    private val a = HomeSections.shelfKey("Prism test A")
-    private val b = HomeSections.shelfKey("Prism test B")
-    private val c = HomeSections.shelfKey("Prism test C")
+    private val a = HomeSections.shelfKey("Aurix.Studio test A")
+    private val b = HomeSections.shelfKey("Aurix.Studio test B")
+    private val c = HomeSections.shelfKey("Aurix.Studio test C")
 
     @Test fun moveAndUpTwiceCarriesTheRowPastTheRowsOnHome() {
         var tv by mutableStateOf(emptyList<HomeSectionConfig>())
-        val phone = layoutWithShown(HomeSections.initial, a, "Prism test A", shown = false)
+        val phone = layoutWithShown(HomeSections.initial, a, "Aurix.Studio test A", shown = false)
         val available = TvHomeLayout.available(listOf(a, b, c).map { HomeSectionConfig(it, it) }, phone) { it }
         // What Home showed before the editor opened: only the three shelves have songs.
         val onHome = setOf(a, b, c)

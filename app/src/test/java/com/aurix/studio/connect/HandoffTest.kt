@@ -156,9 +156,9 @@ class HandoffTest {
     @Test
     fun aDeviceThatCantPlaySaysSoAndTheMusicStaysPut() {
         val phone = Device("Phone", "phone-1").apply { playing = queue() }
-        val tablet = Device("Tablet", "tablet-1").apply { cantPlay = "Open Prism on Tablet first" }
+        val tablet = Device("Tablet", "tablet-1").apply { cantPlay = "Open Aurix.Studio on Tablet first" }
         val r = session(tablet) { link -> HandoffPeer(phone).call(link, HandoffCommand.MOVE) { tablet.code } }
-        assertEquals(HandoffResult.Failed("Open Prism on Tablet first"), r)
+        assertEquals(HandoffResult.Failed("Open Aurix.Studio on Tablet first"), r)
         // Still paired (that part went through), but the phone never stepped aside.
         assertNotNull(phone.secrets["tablet-1"])
         assertEquals(0, phone.steppedAside)

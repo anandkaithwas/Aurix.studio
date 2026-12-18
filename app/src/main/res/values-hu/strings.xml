@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">Dalfelismerés</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">A Discord ezzel válaszolt: HTTP %1$s</string>
     <string name="the_page_came_back_empty">Az oldal üresen jött vissza</string>
     <string name="couldn_t_reach_discord">Nem sikerült elérni a Discordot</string>
-    <string name="your_music_refracted">A zenéd, megtörve.</string>
+    <string name="your_music_refracted">A zenéd, a te módodon.</string>
     <string name="make_a_prism_account">Aurix.Studio Account létrehozása</string>
     <string name="kept_on_this_phone_no_email">Ezen a telefonon tárolva. Nincs e-mail, nincs jelszó, nincs szerver.</string>
     <string name="sign_in_with_google">Bejelentkezés Google-fiókkal</string>
@@ -1212,7 +1212,7 @@
     <string name="the_year_so_far_as_a">Az év eddig, megtört fény gyűrűjeként</string>
     <string name="cover">Borító</string>
     <string name="your_top_song_s_cover_sets">A legtöbbet hallgatott dalod borítója adja a színt</string>
-    <string name="prism_stripe">Prizmacsík</string>
+    <string name="prism_stripe">Aurix.Studio</string>
     <string name="a_band_of_refracted_light_down">Egy sáv megtört fény az egyik oldalon</string>
     <string name="spectrum_bars">Spektrumoszlopok</string>
     <string name="your_months_as_big_bars_red">A hónapjaid nagy oszlopokként, vöröstől ibolyáig</string>
@@ -1308,7 +1308,7 @@
     <string name="smart_shuffle_finds_played">Meghallgatott Okos keverés-találatok</string>
     <string name="songs_recognized">Felismert dalok</string>
     <string name="release_radar_finds">Release Radar-találatok</string>
-    <string name="your_year_in_prism">AZ ÉVED A PRISMBEN</string>
+    <string name="your_year_in_prism">AZ ÉVED · AURIX.STUDIO</string>
     <string name="more_than_listening">TÖBB MINT\nZENEHALLGATÁS</string>
     <string name="more_music">TÖBB ZENE</string>
     <string name="less_music">KEVESEBB ZENE</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">galéria github pull request hozzájárulás megosztás téma</string>
     <string name="camera_theme_share_friend">kamera téma megosztás barát</string>
     <string name="clipboard_theme_share">vágólap téma megosztás</string>
-    <string name="prismlook_file_import_theme">prismlook fájl importálás téma</string>
+    <string name="prismlook_file_import_theme">aurixlook fájl importálás téma</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">ütemezés napnyugta napkelte automatikus sötét mód éjszaka idő téma</string>
     <string name="schedule_day_look_morning">ütemezés nappali arculat reggel</string>
     <string name="schedule_night_look_evening_dark">ütemezés éjszakai arculat este sötét</string>
@@ -2498,7 +2498,6 @@
     <string name="back">Vissza</string>
     <string name="what_s_new_in_prism">Újdonságok a Aurix.Studio %1$s verzióban</string>
     <string name="welcome_to_prism">Üdv a Aurix.Studioben</string>
-    <string name="your_music_refracted_here_s_a">A zenéd, megtörve. Íme egy egyperces bemutató arról, mit tud: lapozz, vagy koppints az Indításra.</string>
     <string name="welcome_to_the_new_prism">Üdv az új Aurix.Studioben</string>
     <string name="prism_is_redrawn_from_the_ground">A Aurix.Studio %1$s az alapoktól újrarajzolva, és többet tud, mint valaha. Íme egy egyperces bemutató: lapozz, vagy koppints az Indításra.</string>
     <string name="you_can_take_it_again_from">Újra megnézheted itt: Beállítások → Biztonsági mentés és névjegy.</string>
@@ -4054,7 +4053,7 @@
     <string name="lyrics_glow">Dalszöveg ragyogása</string>
     <string name="bold_card_s_bold_lines">A Merész kártya félkövér sorai</string>
     <string name="glass_clear">Átlátszó</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">Aurix.Studio a TV-n</string>
     <string name="share_prism_with_a_tv">Aurix.Studio megosztása TV-vel</string>
     <string name="from_this_phone_over_your_wi_fi">Erről a telefonról, Wi-Fi-n keresztül</string>
@@ -5573,7 +5572,7 @@
     <string name="hl_show_in_lists">Megjelenítés a listákban</string>
     <string name="hl_show_on_artist_pages">Megjelenítés az előadói oldalakon</string>
     <string name="allow_access_to_lossless_files_value">Szükséges a veszteségmentes fájlok megtalálásához</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">Aurix.Studio támogatása</string>
     <string name="support_prism_info">A támogatásból a Aurix.Studio fejlesztéséhez használt tesztelefonok és eszközök telnek. Minden funkció ingyenes marad, akár támogatod, akár nem. Megnyitja a Ko-fit a böngészőben.</string>
     <string name="support_prism_keywords">adomány borravaló kávé köszönöm segítség fejlesztő támogatás</string>
@@ -5606,7 +5605,7 @@
     <string name="cn_spot_not_connected">Nincs csatlakoztatva · lejátszási listák és kedvencek</string>
     <string name="cn_other_services">További szolgáltatások</string>
     <string name="edge_to_edge_both">Borító és videó</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Az Android most nem engedélyezi a hangeffektusokat. A telefon újraindítása megoldja.</string>
     <string name="tour_1876_canvas_title">A Spotify canvasa</string>
     <string name="tour_1876_canvas_about">A Aurix.Studioben Spotifyba bejelentkezett felhasználóknak</string>

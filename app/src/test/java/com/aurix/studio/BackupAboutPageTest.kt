@@ -85,6 +85,9 @@ import java.util.Date
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w360dp-h4000dp-xhdpi", application = android.app.Application::class)
 class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
+    /** The support rows are off in the app until it has its own page; these tests cover them switched on. */
+    init { com.aurix.studio.ui.support.SupportAsks.enabled = true }
+
     private fun t(id: Int) = tr(id)
     private val app get() = RuntimeEnvironment.getApplication()
 
@@ -96,7 +99,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
     @get:Rule val offline = object : TestWatcher() {
         override fun starting(description: Description) {
             val prefs = app.getSharedPreferences("updates", 0).edit().clear().putLong("checked_at", System.currentTimeMillis())
-            if (description.methodName in withUpdate) prefs.putString("latest_version", newer).putString("latest_url", "https://example.invalid/Prism.apk")
+            if (description.methodName in withUpdate) prefs.putString("latest_version", newer).putString("latest_url", "https://example.invalid/Aurix.Studio.apk")
             prefs.commit()
             crashes.deleteRecursively()
         }
@@ -109,7 +112,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
 
     private val crashes get() = File(app.filesDir, "crashes")
     private val crashedAt = 1_762_000_000_000L
-    private fun keepACrash() = File(crashes.apply { mkdirs() }, "crash-$crashedAt.txt").apply { writeText("Prism test crash") }
+    private fun keepACrash() = File(crashes.apply { mkdirs() }, "crash-$crashedAt.txt").apply { writeText("Aurix.Studio test crash") }
 
     private val backupGroup = t(R.string.backup)
     private val updatesGroup = t(R.string.about_updates)
@@ -180,7 +183,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertBudgets("defaults")
         assertEquals(listOf(backupGroup, updatesGroup, aboutGroup, diagnosticsGroup), groupTitles())
         assertEquals(listOf(2, 1, aboutRows, 2), groupSizes())
-        assertEquals("nothing differs from how Prism comes", 0, changedRows())
+        assertEquals("nothing differs from how Aurix.Studio comes", 0, changedRows())
         // No group is named as the page, and none as one of its own rows.
         assertTrue(groupTitles().none { it == SettingsPageId.BACKUP_ABOUT.title })
         for (g in groupTitles()) assertFalse("a group and a row are both \"$g\"", hasRow(g))
@@ -191,7 +194,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         for (title in listOf(backUp, restore, check, source, tour, licenses)) assertEquals(title, SettingsTags.ROW_LINK, typeOf(title))
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(diagnostics))
         // What each says of itself.
-        assertEquals("before any check: the Prism that is installed", installed, valueOf(check))
+        assertEquals("before any check: the Aurix.Studio that is installed", installed, valueOf(check))
         assertEquals(t(R.string.open_on_github), valueOf(source))
         assertEquals(t(R.string.gpl_3_0_or_later), valueOf(licenses))
         // No update is known of: nothing is drawn for one.
@@ -294,7 +297,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
 
     /** What the share sheet is handed: the text file, for the app the listener picks to read. */
     @Test fun diagnosticsGoToTheShareSheetOnly() {
-        val uri = android.net.Uri.parse("content://com.aurix.studio.share/share/prism-playback-diagnostics.txt")
+        val uri = android.net.Uri.parse("content://com.aurix.studio.share/share/aurix-playback-diagnostics.txt")
         val send = diagnosticsShareIntent(uri)
         assertEquals(Intent.ACTION_SEND, send.action)
         assertEquals("text/plain", send.type)

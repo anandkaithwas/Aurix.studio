@@ -104,7 +104,7 @@ class PhoneTvPlayAlongTest {
         thread { while (!server.isClosed) { val s = runCatching { server.accept() }.getOrNull() ?: break; thread { HLink(s).use { HandoffPeer(tv).serve(it) } } } }
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        val titles = listOf("Prism along one", "Prism along two", "Prism along three")
+        val titles = listOf("Aurix.Studio along one", "Aurix.Studio along two", "Aurix.Studio along three")
         titles.forEach { tones += Fixture.tone(it, 120) }
         runBlocking { c.localMusic.scan() }
         val songs = titles.map { t -> c.localMusic.tracks.value.first { it.song.title == t }.song }
@@ -166,9 +166,9 @@ class PhoneTvPlayAlongTest {
         thread { while (!server.isClosed) { val s = runCatching { server.accept() }.getOrNull() ?: break; thread { HLink(s).use { HandoffPeer(tv).serve(it) } } } }
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tones += Fixture.tone("Prism along code", 120)
+        tones += Fixture.tone("Aurix.Studio along code", 120)
         runBlocking { c.localMusic.scan() }
-        val song = c.localMusic.tracks.value.first { it.song.title == "Prism along code" }.song
+        val song = c.localMusic.tracks.value.first { it.song.title == "Aurix.Studio along code" }.song
         instrumentation.runOnMainSync { c.player.playQueue(listOf(song), 0, QueueSource(QueueKind.OTHER, "Play along test")) }
         waitFor(20_000, "playing") { c.player.isPlaying.value }
         val device = PrismDevice(tv.name, "127.0.0.1", server.localPort, tv.device, "test", paired = false, tv = true)

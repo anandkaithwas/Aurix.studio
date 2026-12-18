@@ -379,7 +379,7 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
             override fun onBlockedStatusChanged(network: android.net.Network, blocked: Boolean) {
                 if (blocked == netBlocked) return
                 netBlocked = blocked
-                com.aurix.studio.playback.AudioDiagnostics.log("cast", if (blocked) "Android is holding Prism's network back" else "network back")
+                com.aurix.studio.playback.AudioDiagnostics.log("cast", if (blocked) "Android is holding Aurix.Studio's network back" else "network back")
             }
         }
         if (runCatching { cm.registerDefaultNetworkCallback(cb) }.isSuccess) netWatch = cb
@@ -496,7 +496,7 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
             t.start()
             // What plays now and where: the first state was made before the connection (and any pairing's code).
             t.resync()
-            Log.i(TAG, "playing on ${d.name} (Prism TV)")
+            Log.i(TAG, "playing on ${d.name} (Aurix.Studio TV)")
         }
     }
 

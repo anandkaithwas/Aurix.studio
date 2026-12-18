@@ -120,7 +120,7 @@ class MiniCoverColorTest {
         assertFalse("Line, switch off: no Fill strength", miniFillShown(s))
         assertTrue("Line, switch on", miniFillShown(s.copy(view = s.view.copy(miniCoverColor = true))))
         assertTrue("Fill", miniFillShown(s.copy(miniProgress = MiniProgress.FILL)))
-        assertFalse("off as Prism comes", AppSettings().view.miniCoverColor)
+        assertFalse("off as Aurix.Studio comes", AppSettings().view.miniCoverColor)
     }
     // The switch on the page, and what it stores: TabsMiniPlayerPageTest.miniPlayerRowsChangeWhatIsStored.
 }

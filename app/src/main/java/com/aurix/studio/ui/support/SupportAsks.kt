@@ -22,7 +22,10 @@ import java.time.ZoneId
  * - the 100-hour card only once the phone's own listening reaches [HOURS], and not while another Home offer shows.
  */
 object SupportAsks {
-    const val KOFI_URL = "https://ko-fi.com/yigder"
+    /** Aurix.Studio's own Ko-fi page. Blank: nothing in the app asks for support or mentions it ([enabled]). */
+    const val KOFI_URL = ""
+    /** Whether support is offered at all; tests turn it on. */
+    @Volatile var enabled: Boolean = KOFI_URL.isNotBlank()
     const val QUIET_DAYS = 7L
     const val HOURS = 100L
     val HOURS_MS = HOURS * 3_600_000L
@@ -65,7 +68,7 @@ object SupportAsks {
 
     /** Whether [ask] may show now. */
     fun due(ask: Ask, s: State): Boolean {
-        if (s.supported || s.tv || !s.onboarded) return false
+        if (!enabled || s.supported || s.tv || !s.onboarded) return false
         if (s.now - s.installedAt < QUIET_DAYS * DAY_MS) return false
         if (ask.key in s.shown) return false
         // One ask a day: another one shown today makes this one wait for tomorrow. (The same ask seen earlier today,

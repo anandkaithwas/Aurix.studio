@@ -126,7 +126,7 @@ class TransitionAppTest {
         }
         val id = Fixture.prismPlaylist("Transition test", songs).also { listId = it }
         Fixture.launch()
-        val exo = waitFor(20_000) { PlaybackServices.playerForTest } ?: error("Prism's playback service didn't start")
+        val exo = waitFor(20_000) { PlaybackServices.playerForTest } ?: error("Aurix.Studio's playback service didn't start")
         // Something plays first: the third tone, 10 s in (Listen must leave it where it was).
         instrumentation.runOnMainSync { c.player.playQueue(listOf(songs[2]), 0, QueueSource(QueueKind.PLAYLIST, "Elsewhere")) }
         assertTrue("the third tone plays", waitFor(20_000) { (c.player.currentSong.value?.id == songs[2].id && position() > 1_000).takeIf { it } } == true)

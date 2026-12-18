@@ -73,7 +73,7 @@ class CustomizeHomePageTest : HomePagesHarness() {
         assertEquals(groups, groupTitles())
         // Options: seven, with "Hide from Home" in place of the two "leave off" switches (it was eight).
         assertEquals(listOf(3, 1, 3, 7), sizes())
-        assertEquals("nothing differs from how Prism comes", 0, changedRows())
+        assertEquals("nothing differs from how Aurix.Studio comes", 0, changedRows())
         assertEquals(1, compose.onAllNodes(hasTestTag(SettingsTags.JUMP_CHIPS)).fetchSemanticsNodes().size)
         assertEquals(SettingsTags.ROW_PICK, typeOf(style))
         assertEquals(HomeHeader.GREETING.label, valueOf(style))

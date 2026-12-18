@@ -848,7 +848,7 @@
     <string name="performance_mode_pauses_blur_moving_backgrounds">Performance mode pauses blur, moving backgrounds and animated covers. Every feature stays.</string>
     <string name="no_thanks">No thanks</string>
     <string name="turn_on">Turn on</string>
-    <!-- 1.8.7.6 Support Prism (plan-1.8.7.6 §4): about supporting the work, never about paying for music or for the app. -->
+    <!-- 1.8.7.6 Support Aurix.Studio (plan-1.8.7.6 §4): about supporting the work, never about paying for music or for the app. -->
     <string name="support_prism">Support Aurix.Studio</string>
     <string name="support_prism_info">Support pays for the test phones and tools Aurix.Studio is made with. Every feature stays free, whether you support it or not. Opens Ko-fi in your browser.</string>
     <string name="support_prism_keywords">donate tip coffee thank you help the developer</string>
@@ -1082,7 +1082,7 @@
     <string name="document_documentelement_innerhtml_length" translatable="false">document.documentElement.innerHTML.length</string>
     <string name="the_page_came_back_empty">The page came back empty</string>
     <string name="couldn_t_reach_discord">Couldn\'t reach Discord</string>
-    <string name="your_music_refracted">Your music, refracted.</string>
+    <string name="your_music_refracted">Your music, your way.</string>
     <string name="make_a_prism_account">Make an Aurix.Studio account</string>
     <string name="kept_on_this_phone_no_email">Kept on this phone. No email, no password, no server.</string>
     <string name="sign_in_with_google">Sign in with Google</string>
@@ -2769,7 +2769,6 @@
     <string name="back">Back</string>
     <string name="what_s_new_in_prism">What\'s new in Aurix.Studio %1$s</string>
     <string name="welcome_to_prism">Welcome to Aurix.Studio</string>
-    <string name="your_music_refracted_here_s_a">Your music, refracted. Here\'s a minute\'s tour of what it can do: swipe, or tap Start.</string>
     <string name="welcome_to_the_new_prism">Welcome to the new Aurix.Studio</string>
     <string name="prism_is_redrawn_from_the_ground">Aurix.Studio %1$s is redrawn from the ground up and does more than ever. Here\'s a minute\'s tour: swipe, or tap Start.</string>
     <string name="you_can_take_it_again_from">You can take it again from Settings → Backup &amp; about.</string>
@@ -4294,14 +4293,14 @@
     <string name="date_at_time">%1$s at %2$s</string>
     <string name="language_info">Aurix.Studio\'s translations were made by Claude, an AI, so a word here and there may read oddly: corrections are welcome on GitHub. Aurix.Studio restarts in the language you pick.</string>
     <string name="your_phone_s_language">Your phone\'s language</string>
-    <!-- Settings search: the Language page in every language Prism has (not translated: anyone can find it). -->
+    <!-- Settings search: the Language page in every language Aurix.Studio has (not translated: anyone can find it). -->
     <string name="language_keywords" translatable="false">language translation translated English idioma idiomas langue Sprache lingua język язык dil bahasa भाषा 言語 언어 语言 لغة</string>
     <string name="forget_skipped_suggestions">Forget skipped suggestions</string>
     <string name="let_every_song_be_suggested_again">Let every song be suggested again</string>
     <string name="forget_skipped_suggestions_info">A song from a mix, radio or autoplay that you skip within its first moments isn\'t suggested again for two months (one you know, after two skips). Aurix.Studio also rests what it suggested in the last few days, so tomorrow\'s mixes aren\'t today\'s. This forgets both.</string>
     <string name="suggestions_start_fresh">Suggestions start fresh</string>
     <string name="skipped_suggestions_keywords">recommendations repeat same songs reset skips variety radio daily mix</string>
-    <!-- Prism's genres, shown (genre_*) and as one word in a mix's name (genre_word_*). -->
+    <!-- Aurix.Studio's genres, shown (genre_*) and as one word in a mix's name (genre_word_*). -->
     <string name="genre_reggae">Reggae &amp; Caribbean</string>
     <string name="genre_word_reggae">reggae</string>
     <string name="genre_christian">Christian &amp; gospel</string>
@@ -4616,7 +4615,7 @@
     <string name="lyrics_on_bold_card">Lyrics on Bold card</string>
     <string name="lyrics_glow">Lyrics glow</string>
     <string name="bold_card_s_bold_lines">Bold card\'s bold lines</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">Aurix.Studio on a TV</string>
     <string name="share_prism_with_a_tv">Share Aurix.Studio with a TV</string>
     <string name="from_this_phone_over_your_wi_fi">From this phone, over your Wi-Fi</string>

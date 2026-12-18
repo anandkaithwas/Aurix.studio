@@ -37,7 +37,10 @@ class SupportAsksTest {
 
     private val all = listOf(SupportAsks.HOME, SupportAsks.REPLAY, SupportAsks.REWIND, SupportAsks.whatsNew(67))
 
+    @org.junit.Before fun supportOn() { SupportAsks.enabled = true }
+
     @After fun clear() {
+        SupportAsks.enabled = SupportAsks.KOFI_URL.isNotBlank()
         SupportMarks.testNow = null
         SupportMarks.testInstalledAt = null
         RuntimeEnvironment.getApplication().getSharedPreferences(SupportMarks.PREFS, 0).edit().clear().commit()

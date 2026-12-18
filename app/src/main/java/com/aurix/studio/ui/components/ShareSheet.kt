@@ -106,7 +106,7 @@ fun ShareSheet(target: ShareTarget, onDismiss: () -> Unit) {
         busy = true
         scope.launch {
             val text = link?.let { "$message\n$it" } ?: message
-            if (!shareLayer(context, card, "prism-share.png", text, chooserTitle)) {
+            if (!shareLayer(context, card, "aurix-share.png", text, chooserTitle)) {
                 Toast.makeText(context, tr(R.string.couldn_t_make_the_picture_to), Toast.LENGTH_SHORT).show()
             }
             busy = false
@@ -239,7 +239,7 @@ private fun ShareCard(target: ShareTarget, frost: FrostImage?, palette: ArtPalet
                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp),
             )
             Spacer(Modifier.height(2.dp))
-            Text("PRISM", color = Color.White, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.4.em, fontWeight = FontWeight.Black, fontSize = 9.sp))
+            Text("AURIX.STUDIO", color = Color.White, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.4.em, fontWeight = FontWeight.Black, fontSize = 9.sp))
         }
     }
 }

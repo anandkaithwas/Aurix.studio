@@ -1029,7 +1029,7 @@ private fun SectionShare(layer: GraphicsLayer, title: String, period: Period, ta
     IconButton(
         onClick = {
             scope.launch {
-                val ok = shareLayer(context, layer, "prism-replay-section.png", tr(R.string.my_prism, tr(R.string.replay_2), "$title · ${period.label}"), tr(R.string.share_2, title))
+                val ok = shareLayer(context, layer, "aurix-replay-section.png", tr(R.string.my_prism, tr(R.string.replay_2), "$title · ${period.label}"), tr(R.string.share_2, title))
                 if (!ok) Toast.makeText(context, tr(R.string.couldn_t_make_the_picture), Toast.LENGTH_SHORT).show()
             }
         },

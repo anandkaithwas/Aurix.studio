@@ -48,13 +48,13 @@ class CrossfadeBarAppTest {
         }
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tones += Fixture.tone("Prism blend tone A", 60)
-        tones += Fixture.tone("Prism blend tone B", 60)
+        tones += Fixture.tone("Aurix.Studio blend tone A", 60)
+        tones += Fixture.tone("Aurix.Studio blend tone B", 60)
         Fixture.launch()
         val local = Fixture.container.localMusic
         runBlocking { local.scan() }
-        val a = local.tracks.value.first { it.song.title == "Prism blend tone A" }.song
-        val b = local.tracks.value.first { it.song.title == "Prism blend tone B" }.song
+        val a = local.tracks.value.first { it.song.title == "Aurix.Studio blend tone A" }.song
+        val b = local.tracks.value.first { it.song.title == "Aurix.Studio blend tone B" }.song
         instrumentation.runOnMainSync { player.playQueue(listOf(a, b), 0, QueueSource(QueueKind.OTHER, "Crossfade bar test")) }
         compose.waitUntil(20_000) { player.currentSong.value?.id == a.id && player.isPlaying.value }
         return a to b

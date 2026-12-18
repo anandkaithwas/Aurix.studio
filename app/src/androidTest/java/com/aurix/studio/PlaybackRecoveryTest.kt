@@ -30,12 +30,12 @@ class PlaybackRecoveryTest {
         Fixture.ready()
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         InstrumentationRegistry.getInstrumentation().uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tones += Fixture.tone("Prism recovery tone one", 90)
-        tones += Fixture.tone("Prism recovery tone two", 90)
+        tones += Fixture.tone("Aurix.Studio recovery tone one", 90)
+        tones += Fixture.tone("Aurix.Studio recovery tone two", 90)
         Fixture.launch()
         val local = Fixture.container.localMusic
         runBlocking { local.scan() }
-        val songs = listOf("one", "two").map { w -> local.tracks.value.first { it.song.title == "Prism recovery tone $w" }.song }
+        val songs = listOf("one", "two").map { w -> local.tracks.value.first { it.song.title == "Aurix.Studio recovery tone $w" }.song }
 
         val player = Fixture.container.player
         InstrumentationRegistry.getInstrumentation().runOnMainSync { player.playQueue(songs, 0, QueueSource(QueueKind.OTHER, "Recovery test")) }
@@ -65,12 +65,12 @@ class PlaybackRecoveryTest {
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         val main = InstrumentationRegistry.getInstrumentation()
         main.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tones += Fixture.tone("Prism stuck tone one", 120)
-        tones += Fixture.tone("Prism stuck tone two", 120)
+        tones += Fixture.tone("Aurix.Studio stuck tone one", 120)
+        tones += Fixture.tone("Aurix.Studio stuck tone two", 120)
         Fixture.launch()
         val local = Fixture.container.localMusic
         runBlocking { local.scan() }
-        val songs = listOf("one", "two").map { w -> local.tracks.value.first { it.song.title == "Prism stuck tone $w" }.song }
+        val songs = listOf("one", "two").map { w -> local.tracks.value.first { it.song.title == "Aurix.Studio stuck tone $w" }.song }
         val player = Fixture.container.player
         main.runOnMainSync { player.playQueue(songs, 0, QueueSource(QueueKind.OTHER, "Stuck test")) }
         waitFor(20_000) { PlaybackServices.failForTest != null && player.currentSong.value?.id == songs[0].id && position(player) > 3_000 }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">Reconnaître un titre</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">Discord a répondu HTTP %1$s</string>
     <string name="the_page_came_back_empty">La page est revenue vide</string>
     <string name="couldn_t_reach_discord">Impossible de joindre Discord</string>
-    <string name="your_music_refracted">Votre musique, réfractée.</string>
+    <string name="your_music_refracted">Votre musique, à votre façon.</string>
     <string name="make_a_prism_account">Créer un Aurix.Studio Account</string>
     <string name="kept_on_this_phone_no_email">Conservé sur ce téléphone. Pas d’e-mail, pas de mot de passe, pas de serveur.</string>
     <string name="sign_in_with_google">Se connecter avec Google</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">galerie github pull request contribuer partager thème</string>
     <string name="camera_theme_share_friend">appareil photo caméra thème partager ami</string>
     <string name="clipboard_theme_share">presse-papiers thème partager</string>
-    <string name="prismlook_file_import_theme">prismlook fichier importer thème</string>
+    <string name="prismlook_file_import_theme">aurixlook fichier importer thème</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">programmer coucher lever du soleil automatique mode sombre nuit heure thème</string>
     <string name="schedule_day_look_morning">programmer jour look matin</string>
     <string name="schedule_night_look_evening_dark">programmer nuit look soir sombre</string>
@@ -2498,7 +2498,6 @@
     <string name="back">Retour</string>
     <string name="what_s_new_in_prism">Nouveautés de Aurix.Studio %1$s</string>
     <string name="welcome_to_prism">Bienvenue dans Aurix.Studio</string>
-    <string name="your_music_refracted_here_s_a">Votre musique, réfractée. Voici une visite d’une minute de ce qu’il sait faire : balayez, ou appuyez sur Démarrer.</string>
     <string name="welcome_to_the_new_prism">Bienvenue dans le nouveau Aurix.Studio</string>
     <string name="prism_is_redrawn_from_the_ground">Aurix.Studio %1$s a été entièrement redessiné et en fait plus que jamais. Voici une visite d’une minute : balayez, ou appuyez sur Démarrer.</string>
     <string name="you_can_take_it_again_from">Vous pouvez la refaire depuis Paramètres → Sauvegarde et à propos.</string>
@@ -4107,7 +4106,7 @@
     <string name="lyrics_glow">Halo des paroles</string>
     <string name="bold_card_s_bold_lines">Lignes en gras de Carte vive</string>
     <string name="glass_clear">Transparent</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">Aurix.Studio sur une TV</string>
     <string name="share_prism_with_a_tv">Partager Aurix.Studio avec une TV</string>
     <string name="from_this_phone_over_your_wi_fi">Depuis ce téléphone, par Wi-Fi</string>
@@ -5652,7 +5651,7 @@
     <string name="hl_show_in_lists">Afficher dans les listes</string>
     <string name="hl_show_on_artist_pages">Afficher sur les pages d’artiste</string>
     <string name="allow_access_to_lossless_files_value">Nécessaire pour trouver vos fichiers lossless</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">Soutenir Aurix.Studio</string>
     <string name="support_prism_info">Votre soutien paie les téléphones de test et les outils avec lesquels Aurix.Studio est fait. Toutes les fonctions restent gratuites, que vous souteniez ou non. Ouvre Ko-fi dans votre navigateur.</string>
     <string name="support_prism_keywords">don pourboire café merci aider développeur soutien</string>
@@ -5685,7 +5684,7 @@
     <string name="cn_spot_not_connected">Non connecté · playlists et J’aime</string>
     <string name="cn_other_services">Autres services</string>
     <string name="edge_to_edge_both">Pochette et vidéo</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Android refuse actuellement les effets sonores. Redémarrer le téléphone règle le problème.</string>
     <string name="tour_1876_canvas_title">Le canvas de Spotify</string>
     <string name="tour_1876_canvas_about">Pour les personnes connectées à Spotify dans Aurix.Studio</string>

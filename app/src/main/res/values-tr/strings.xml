@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">Şarkıyı tanı</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">Discord HTTP %1$s ile yanıt verdi</string>
     <string name="the_page_came_back_empty">Sayfa boş geldi</string>
     <string name="couldn_t_reach_discord">Discord\'a ulaşılamadı</string>
-    <string name="your_music_refracted">Müziğin, kırılarak.</string>
+    <string name="your_music_refracted">Müziğin, senin tarzınla.</string>
     <string name="make_a_prism_account">Aurix.Studio Hesabı oluştur</string>
     <string name="kept_on_this_phone_no_email">Bu telefonda saklanır. E-posta yok, şifre yok, sunucu yok.</string>
     <string name="sign_in_with_google">Google ile oturum aç</string>
@@ -1212,7 +1212,7 @@
     <string name="the_year_so_far_as_a">Yılın şimdiye kadarki kısmı, spektrum ışığından bir halka olarak</string>
     <string name="cover">Kapak</string>
     <string name="your_top_song_s_cover_sets">Rengi en çok dinlediğin şarkının kapağı belirler</string>
-    <string name="prism_stripe">Prizma şeridi</string>
+    <string name="prism_stripe">Aurix.Studio</string>
     <string name="a_band_of_refracted_light_down">Bir kenar boyunca kırılmış ışıktan bir bant</string>
     <string name="spectrum_bars">Spektrum çubukları</string>
     <string name="your_months_as_big_bars_red">Ayların, kırmızıdan mora büyük çubuklar olarak</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">galeri github pull request katkı paylaş tema</string>
     <string name="camera_theme_share_friend">kamera tema paylaş arkadaş</string>
     <string name="clipboard_theme_share">pano tema paylaş</string>
-    <string name="prismlook_file_import_theme">prismlook dosya içe aktar tema</string>
+    <string name="prismlook_file_import_theme">aurixlook dosya içe aktar tema</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">zamanlama gün batımı gün doğumu otomatik koyu mod gece saat tema</string>
     <string name="schedule_day_look_morning">zamanlama gündüz görünüm sabah</string>
     <string name="schedule_night_look_evening_dark">zamanlama gece görünüm akşam koyu</string>
@@ -2498,7 +2498,6 @@
     <string name="back">Geri</string>
     <string name="what_s_new_in_prism">Aurix.Studio %1$s sürümündeki yenilikler</string>
     <string name="welcome_to_prism">Aurix.Studio\'e hoş geldin</string>
-    <string name="your_music_refracted_here_s_a">Müziğin, kırılarak. İşte neler yapabildiğine dair bir dakikalık tur: kaydır ya da Başlat\'a dokun.</string>
     <string name="welcome_to_the_new_prism">Yeni Aurix.Studio\'e hoş geldin</string>
     <string name="prism_is_redrawn_from_the_ground">Aurix.Studio %1$s baştan yeniden çizildi ve her zamankinden fazlasını yapıyor. İşte bir dakikalık tur: kaydır ya da Başlat\'a dokun.</string>
     <string name="you_can_take_it_again_from">Ayarlar → Yedek ve hakkında\'dan tekrar katılabilirsin.</string>
@@ -4054,7 +4053,7 @@
     <string name="lyrics_glow">Şarkı sözü parıltısı</string>
     <string name="bold_card_s_bold_lines">Belirgin kartın kalın satırları</string>
     <string name="glass_clear">Şeffaf</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">TV\'de Aurix.Studio</string>
     <string name="share_prism_with_a_tv">Aurix.Studio\'i bir TV ile paylaş</string>
     <string name="from_this_phone_over_your_wi_fi">Bu telefondan, Wi-Fi üzerinden</string>
@@ -5573,7 +5572,7 @@
     <string name="hl_show_in_lists">Listelerde göster</string>
     <string name="hl_show_on_artist_pages">Sanatçı sayfalarında göster</string>
     <string name="allow_access_to_lossless_files_value">Kayıpsız dosyalarını bulmak için gerekli</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">Aurix.Studio\'i destekle</string>
     <string name="support_prism_info">Destek, Aurix.Studio\'in yapıldığı test telefonlarının ve araçların masrafını karşılar. Desteklesen de desteklemesen de her özellik ücretsiz kalır. Ko-fi\'yi tarayıcında açar.</string>
     <string name="support_prism_keywords">bağış bahşiş kahve teşekkür yardım geliştirici destek</string>
@@ -5606,7 +5605,7 @@
     <string name="cn_spot_not_connected">Bağlı değil · çalma listeleri ve beğeniler</string>
     <string name="cn_other_services">Diğer hizmetler</string>
     <string name="edge_to_edge_both">Kapak ve video</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Android şu anda ses efektlerine izin vermiyor. Telefonu yeniden başlatmak sorunu çözer.</string>
     <string name="tour_1876_canvas_title">Spotify\'ın Canvas\'ı</string>
     <string name="tour_1876_canvas_about">Aurix.Studio\'de Spotify\'a giriş yapanlar için</string>

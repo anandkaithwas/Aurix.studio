@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">Αναγνώριση τραγουδιού</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">Το Discord απάντησε HTTP %1$s</string>
     <string name="the_page_came_back_empty">Η σελίδα επέστρεψε κενή</string>
     <string name="couldn_t_reach_discord">Δεν ήταν δυνατή η σύνδεση με το Discord</string>
-    <string name="your_music_refracted">Η μουσική σου, μέσα από πρίσμα.</string>
+    <string name="your_music_refracted">Η μουσική σου, με τον δικό σου τρόπο.</string>
     <string name="make_a_prism_account">Φτιάξε Aurix.Studio Account</string>
     <string name="kept_on_this_phone_no_email">Μένει σε αυτό το τηλέφωνο. Χωρίς email, χωρίς κωδικό, χωρίς διακομιστή.</string>
     <string name="sign_in_with_google">Σύνδεση με Google</string>
@@ -1212,7 +1212,7 @@
     <string name="the_year_so_far_as_a">Η χρονιά μέχρι τώρα ως δαχτυλίδι διαθλασμένου φωτός</string>
     <string name="cover">Εξώφυλλο</string>
     <string name="your_top_song_s_cover_sets">Το εξώφυλλο του κορυφαίου σου τραγουδιού ορίζει το χρώμα</string>
-    <string name="prism_stripe">Λωρίδα πρίσματος</string>
+    <string name="prism_stripe">Aurix.Studio</string>
     <string name="a_band_of_refracted_light_down">Μια λωρίδα διαθλασμένου φωτός στη μία πλευρά</string>
     <string name="spectrum_bars">Μπάρες φάσματος</string>
     <string name="your_months_as_big_bars_red">Οι μήνες σου ως μεγάλες μπάρες, από κόκκινο σε βιολετί</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">συλλογή github pull request συνεισφορά κοινοποίηση θέμα</string>
     <string name="camera_theme_share_friend">κάμερα θέμα κοινοποίηση φίλος</string>
     <string name="clipboard_theme_share">πρόχειρο θέμα κοινοποίηση</string>
-    <string name="prismlook_file_import_theme">prismlook αρχείο εισαγωγή θέμα</string>
+    <string name="prismlook_file_import_theme">aurixlook αρχείο εισαγωγή θέμα</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">πρόγραμμα δύση ανατολή αυτόματη σκούρα λειτουργία νύχτα ώρα θέμα</string>
     <string name="schedule_day_look_morning">πρόγραμμα μέρα στυλ πρωί</string>
     <string name="schedule_night_look_evening_dark">πρόγραμμα νύχτα στυλ βράδυ σκούρο</string>
@@ -2498,7 +2498,6 @@
     <string name="back">Πίσω</string>
     <string name="what_s_new_in_prism">Τι νέο υπάρχει στο Aurix.Studio %1$s</string>
     <string name="welcome_to_prism">Καλώς ήρθες στο Aurix.Studio</string>
-    <string name="your_music_refracted_here_s_a">Η μουσική σου, μέσα από πρίσμα. Δες σε ένα λεπτό τι μπορεί να κάνει: σύρε ή πάτα Έναρξη.</string>
     <string name="welcome_to_the_new_prism">Καλώς ήρθες στο νέο Aurix.Studio</string>
     <string name="prism_is_redrawn_from_the_ground">Το Aurix.Studio %1$s έχει ξανασχεδιαστεί από την αρχή και κάνει περισσότερα από ποτέ. Μια περιήγηση ενός λεπτού: σύρε ή πάτα Έναρξη.</string>
     <string name="you_can_take_it_again_from">Μπορείς να την ξανακάνεις από τις Ρυθμίσεις → Αντίγραφο ασφαλείας &amp; σχετικά.</string>
@@ -4054,7 +4053,7 @@
     <string name="lyrics_glow">Λάμψη στίχων</string>
     <string name="bold_card_s_bold_lines">Έντονες γραμμές της Έντονης κάρτας</string>
     <string name="glass_clear">Διάφανο</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">Το Aurix.Studio στην τηλεόραση</string>
     <string name="share_prism_with_a_tv">Κοινοποίηση του Aurix.Studio σε τηλεόραση</string>
     <string name="from_this_phone_over_your_wi_fi">Από αυτό το τηλέφωνο, μέσω του Wi-Fi σου</string>
@@ -5573,7 +5572,7 @@
     <string name="hl_show_in_lists">Εμφάνιση στις λίστες</string>
     <string name="hl_show_on_artist_pages">Εμφάνιση στις σελίδες καλλιτεχνών</string>
     <string name="allow_access_to_lossless_files_value">Χρειάζεται για να βρεθούν τα αρχεία σου χωρίς απώλειες</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">Υποστήριξη του Aurix.Studio</string>
     <string name="support_prism_info">Η υποστήριξη πληρώνει τα δοκιμαστικά τηλέφωνα και τα εργαλεία με τα οποία φτιάχνεται το Aurix.Studio. Κάθε λειτουργία μένει δωρεάν, είτε υποστηρίξεις είτε όχι. Ανοίγει το Ko-fi στο πρόγραμμα περιήγησης.</string>
     <string name="support_prism_keywords">δωρεά φιλοδώρημα καφές ευχαριστώ βοήθεια προγραμματιστής</string>
@@ -5606,7 +5605,7 @@
     <string name="cn_spot_not_connected">Δεν είναι συνδεδεμένο · playlist και αγαπημένα</string>
     <string name="cn_other_services">Άλλες υπηρεσίες</string>
     <string name="edge_to_edge_both">Εξώφυλλο και βίντεο</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Το Android αρνείται αυτή τη στιγμή τα ηχητικά εφέ. Η επανεκκίνηση του τηλεφώνου το διορθώνει.</string>
     <string name="tour_1876_canvas_title">Το canvas του Spotify</string>
     <string name="tour_1876_canvas_about">Για όσους έχουν συνδεθεί στο Spotify μέσα στο Aurix.Studio</string>

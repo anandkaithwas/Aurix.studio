@@ -32,14 +32,14 @@ class TvInstallTest {
         val c = get(port())
         assertEquals(200, c.responseCode)
         assertEquals(TvInstall.MIME, c.contentType)
-        assertTrue(c.getHeaderField("Content-Disposition").contains("Prism.apk"))
+        assertTrue(c.getHeaderField("Content-Disposition").contains("Aurix.Studio.apk"))
         assertArrayEquals(apk.readBytes(), c.inputStream.readBytes())
         assertEquals(1, share.sent.value)
     }
 
     @Test
     fun aDownloadCanResume() {
-        val c = get(port(), "/Prism.apk", "bytes=100000-")
+        val c = get(port(), "/Aurix.Studio.apk", "bytes=100000-")
         assertEquals(206, c.responseCode)
         assertEquals("bytes 100000-299999/300000", c.getHeaderField("Content-Range"))
         assertArrayEquals(apk.readBytes().copyOfRange(100_000, 300_000), c.inputStream.readBytes())

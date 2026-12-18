@@ -33,7 +33,7 @@ class TvSettingsTests {
     @Before fun setUp() { TvFixture.assumeTv() }
 
     @After fun cleanUp() {
-        RecordedNetwork.answers.remove("https://api.github.com/repos/Yigder/Prism/releases/latest")
+        RecordedNetwork.answers.remove("https://api.github.com/repos/anandkaithwas/Aurix.studio/releases/latest")
         Fixture.container.settings.setNormalize(true)
     }
 
@@ -223,7 +223,7 @@ class TvSettingsTests {
         val before = c.settings.current.home.layout
         try {
             // A shelf on Home (fresh for this run, so nothing is asked of the network).
-            val title = "Prism settings row"
+            val title = "Aurix.Studio settings row"
             val key = com.aurix.studio.data.prefs.HomeSections.shelfKey(title)
             com.aurix.studio.ui.tv.TvHomeShelves.keep(null, listOf(com.aurix.studio.data.model.Shelf(title, items = Fixture.songs(2).map { com.aurix.studio.data.model.SongItem(it) })), System.currentTimeMillis())
             TvFixture.launch()
@@ -281,9 +281,9 @@ class TvSettingsTests {
     }
 
     @Test fun anUpdateShowsOnHomeAndTheRemoteReachesIt() {
-        RecordedNetwork.answers["https://api.github.com/repos/Yigder/Prism/releases/latest"] =
-            """{"tag_name":"v9.9.9","html_url":"https://github.com/Yigder/Prism/releases/tag/v9.9.9",
-               "assets":[{"name":"Prism.apk","browser_download_url":"https://github.com/Yigder/Prism/releases/download/v9.9.9/Prism.apk"}]}"""
+        RecordedNetwork.answers["https://api.github.com/repos/anandkaithwas/Aurix.studio/releases/latest"] =
+            """{"tag_name":"v9.9.9","html_url":"https://github.com/anandkaithwas/Aurix.studio/releases/tag/v9.9.9",
+               "assets":[{"name":"Aurix.Studio.apk","browser_download_url":"https://github.com/anandkaithwas/Aurix.studio/releases/download/v9.9.9/Aurix.Studio.apk"}]}"""
         Fixture.ready()
         kotlinx.coroutines.runBlocking { Fixture.container.updates.checkNow() }
         TvFixture.launch()

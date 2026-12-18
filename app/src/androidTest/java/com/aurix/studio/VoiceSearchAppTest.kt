@@ -104,7 +104,7 @@ class VoiceSearchAppTest {
         // As the Assistant sends it: the words heard, what kind of thing it is, and its name.
         val intent = Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH).setClassName(Fixture.context, "com.aurix.studio.playback.VoicePlayActivity")
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            .putExtra(SearchManager.QUERY, "Voice test road trip on Prism")
+            .putExtra(SearchManager.QUERY, "Voice test road trip on Aurix.Studio")
             .putExtra(MediaStore.EXTRA_MEDIA_FOCUS, MediaStore.Audio.Playlists.ENTRY_CONTENT_TYPE)
             .putExtra(MediaStore.EXTRA_MEDIA_PLAYLIST, "voice test road trip")
         Fixture.context.startActivity(intent)
@@ -117,12 +117,12 @@ class VoiceSearchAppTest {
         Fixture.ready()
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         InstrumentationRegistry.getInstrumentation().uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tones += Fixture.tone("Prism voice tone one", 60)
-        tones += Fixture.tone("Prism voice tone two", 60)
+        tones += Fixture.tone("Aurix.Studio voice tone one", 60)
+        tones += Fixture.tone("Aurix.Studio voice tone two", 60)
         Fixture.launch()
         val local = Fixture.container.localMusic
         runBlocking { local.scan() }
-        val songs = listOf("one", "two").map { w -> local.tracks.value.first { it.song.title == "Prism voice tone $w" }.song }
+        val songs = listOf("one", "two").map { w -> local.tracks.value.first { it.song.title == "Aurix.Studio voice tone $w" }.song }
         Fixture.prismPlaylist(LIST, songs)
         return songs
     }
@@ -141,7 +141,7 @@ class VoiceSearchAppTest {
                 null,
             ).apply { connect() }
         }
-        assertTrue("couldn't connect to Prism's media service", ready.poll(20, TimeUnit.SECONDS) == true)
+        assertTrue("couldn't connect to Aurix.Studio's media service", ready.poll(20, TimeUnit.SECONDS) == true)
         return browser!!
     }
 

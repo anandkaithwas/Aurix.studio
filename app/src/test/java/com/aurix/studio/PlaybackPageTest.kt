@@ -84,7 +84,7 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
             groupTitles(),
         )
         assertEquals(listOf(7, 5, 3, 2, 5), groupSizes())
-        assertEquals("nothing differs from how Prism comes", 0, changedRows())
+        assertEquals("nothing differs from how Aurix.Studio comes", 0, changedRows())
         // No group is named as the page, and none as one of its own rows (§2.7: "Crossfade" was both).
         assertTrue(groupTitles().none { it == SettingsPageId.PLAYBACK.title })
         for (g in groupTitles()) assertFalse("a group and a row are both \"$g\"", hasRow(g))

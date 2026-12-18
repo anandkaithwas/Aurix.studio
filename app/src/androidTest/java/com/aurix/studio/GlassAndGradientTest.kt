@@ -68,12 +68,12 @@ class GlassAndGradientTest {
     private fun openPlayerOn(cover: String) {
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tone = Fixture.tone("Prism gradient tone", 60)
+        tone = Fixture.tone("Aurix.Studio gradient tone", 60)
         Fixture.launch()
         runBlocking { c.localMusic.scan() }
-        val song = c.localMusic.tracks.value.first { it.song.title == "Prism gradient tone" }.song.copy(thumbnail = cover)
+        val song = c.localMusic.tracks.value.first { it.song.title == "Aurix.Studio gradient tone" }.song.copy(thumbnail = cover)
         instrumentation.runOnMainSync { c.player.playQueue(listOf(song), 0, QueueSource(QueueKind.OTHER, "Gradient test")) }
-        compose.waitForText("Prism gradient tone", 20_000)
+        compose.waitForText("Aurix.Studio gradient tone", 20_000)
         instrumentation.runOnMainSync { c.player.setPlaying(false) }
         Fixture.context.startActivity(
             android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("prism://player"))

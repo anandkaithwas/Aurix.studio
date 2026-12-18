@@ -68,5 +68,5 @@ class NoTvTests : org.junit.runner.manipulation.Filter() {
     override fun shouldRun(description: org.junit.runner.Description): Boolean =
         description.testClass?.isAnnotationPresent(TvTest::class.java) != true
 
-    override fun describe() = "no Prism TV tests"
+    override fun describe() = "no Aurix.Studio TV tests"
 }

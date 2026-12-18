@@ -39,9 +39,9 @@ class TvHomeCustomizeTests {
     @get:Rule val compose = createEmptyComposeRule()
     @get:Rule val shots = ScreenshotOnFailure()
     private val settings get() = Fixture.container.settings
-    private val a = HomeSections.shelfKey("Prism test A")
-    private val b = HomeSections.shelfKey("Prism test B")
-    private val c = HomeSections.shelfKey("Prism test C")
+    private val a = HomeSections.shelfKey("Aurix.Studio test A")
+    private val b = HomeSections.shelfKey("Aurix.Studio test B")
+    private val c = HomeSections.shelfKey("Aurix.Studio test C")
 
     @Before fun setUp() {
         TvFixture.assumeTv()
@@ -53,7 +53,7 @@ class TvHomeCustomizeTests {
         val songs = Fixture.songs(6)
         TvHomeShelves.keep(
             null,
-            listOf("A" to 0, "B" to 2, "C" to 4).map { (n, i) -> Shelf("Prism test $n", items = songs.subList(i, i + 2).map(::SongItem)) },
+            listOf("A" to 0, "B" to 2, "C" to 4).map { (n, i) -> Shelf("Aurix.Studio test $n", items = songs.subList(i, i + 2).map(::SongItem)) },
             System.currentTimeMillis(),
         )
     }
@@ -131,7 +131,7 @@ class TvHomeCustomizeTests {
     @Test fun aRowHiddenAndTwoMovedShowSoOnHome() {
         TvFixture.launch()
         compose.awaitFocusOn(hasTestTag("$TAG_HOME/row0/0"), 15_000)
-        awaitHomeTitles(listOf("Prism test A", "Prism test B", "Prism test C"), 5_000)
+        awaitHomeTitles(listOf("Aurix.Studio test A", "Aurix.Studio test B", "Aurix.Studio test C"), 5_000)
         // Down past the rows: Customize Home, at Home's end.
         repeat(3) { TvFixture.down(); Thread.sleep(250) }
         compose.awaitFocusOn(hasTestTag("$TAG_HOME/customize"))
@@ -175,21 +175,21 @@ class TvHomeCustomizeTests {
 
         // Back: Home, as laid out (A gone, B before C).
         TvFixture.back()
-        awaitHomeTitles(listOf("Prism test B", "Prism test C"), 10_000)
+        awaitHomeTitles(listOf("Aurix.Studio test B", "Aurix.Studio test C"), 10_000)
         compose.awaitFocus()
     }
 
     @Test fun settingsOpensTheEditorAndBackToDefaultPutsHomeBack() {
         // C moved to the top on the TV; A hidden (in the phone's Home layout, which the TV shares).
         settings.setTvHomeLayout(listOf(
-            com.aurix.studio.data.prefs.HomeSectionConfig(c, "Prism test C"),
-            com.aurix.studio.data.prefs.HomeSectionConfig(a, "Prism test A"),
+            com.aurix.studio.data.prefs.HomeSectionConfig(c, "Aurix.Studio test C"),
+            com.aurix.studio.data.prefs.HomeSectionConfig(a, "Aurix.Studio test A"),
         ))
-        settings.setHomeLayout(com.aurix.studio.ui.tv.layoutWithShown(settings.current.home.layout, a, "Prism test A", shown = false))
+        settings.setHomeLayout(com.aurix.studio.ui.tv.layoutWithShown(settings.current.home.layout, a, "Aurix.Studio test A", shown = false))
         waitFor(5_000, "the layouts kept") { keys().isNotEmpty() && com.aurix.studio.ui.tv.hiddenIn(settings.current.home.layout, a) }
         TvFixture.launch()
         compose.awaitFocusOn(hasTestTag("$TAG_HOME/row0/0"), 15_000)
-        awaitHomeTitles(listOf("Prism test C", "Prism test B"), 5_000)
+        awaitHomeTitles(listOf("Aurix.Studio test C", "Aurix.Studio test B"), 5_000)
 
         // Settings → Home (after Account, Language, Sound, Lyrics, Sing and Ambient screen) → Customize Home.
         goTo(TvSection.SETTINGS)
@@ -210,7 +210,7 @@ class TvHomeCustomizeTests {
         TvFixture.back()
         compose.awaitFocusOn(hasTestTag("$TAG_SETTINGS/setting/0"), 10_000)
         TvFixture.back()
-        awaitHomeTitles(listOf("Prism test A", "Prism test B", "Prism test C"), 10_000)
+        awaitHomeTitles(listOf("Aurix.Studio test A", "Aurix.Studio test B", "Aurix.Studio test C"), 10_000)
     }
     /**
      * The owner's second round (1.8.0): "I do not see things like Prism Music mixes … that match my phone app". A Prism
@@ -220,16 +220,16 @@ class TvHomeCustomizeTests {
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         val instrumentation = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        val tones = listOf(Fixture.tone("Prism TV mix one", 90), Fixture.tone("Prism TV mix two", 90))
+        val tones = listOf(Fixture.tone("Aurix.Studio TV mix one", 90), Fixture.tone("Aurix.Studio TV mix two", 90))
         try {
             val local = Fixture.container.localMusic
             kotlinx.coroutines.runBlocking { local.scan() }
-            val songs = listOf("Prism TV mix one", "Prism TV mix two").map { t -> local.tracks.value.first { it.song.title == t }.song }
-            kotlinx.coroutines.runBlocking { Fixture.container.forYou.saveMix("daily:1", "Prism test mix", "With Test Artist", listOf("Test Artist"), 0, songs) }
+            val songs = listOf("Aurix.Studio TV mix one", "Aurix.Studio TV mix two").map { t -> local.tracks.value.first { it.song.title == t }.song }
+            kotlinx.coroutines.runBlocking { Fixture.container.forYou.saveMix("daily:1", "Aurix.Studio test mix", "With Test Artist", listOf("Test Artist"), 0, songs) }
             assertEquals(true, HomeSections.initial.any { it.key == HomeSections.MADE_FOR_YOU })
             TvFixture.launch()
             // Made for you comes before YouTube's shelves, as the phone's layout has it.
-            compose.waitUntil(20_000) { compose.onAllNodes(hasText("Prism test mix"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+            compose.waitUntil(20_000) { compose.onAllNodes(hasText("Aurix.Studio test mix"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
             compose.awaitFocusOn(hasTestTag("$TAG_HOME/row0/0"), 15_000)
             assertEquals(com.aurix.studio.tr(R.string.made_for_you), titleOf(0))
             TvFixture.ok()

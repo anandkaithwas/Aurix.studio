@@ -44,7 +44,7 @@ class SoundPrefsTest {
         val code = EqPresetStore.code(mine)
         assertTrue(code.startsWith("PRISMEQ1:"))
         // Pasted with words around it, as a message would carry it.
-        assertEquals(mine, EqPresetStore.parse("Car: an equalizer preset for Prism\n$code thanks"))
+        assertEquals(mine, EqPresetStore.parse("Car: an equalizer preset for Aurix.Studio\n$code thanks"))
         assertNull(EqPresetStore.parse("PRISMLOOK1:abc"))
         assertNull(EqPresetStore.parse("PRISMEQ1:not-a-code"))
         // Out-of-range values someone typed in are brought back into the equalizer's range.

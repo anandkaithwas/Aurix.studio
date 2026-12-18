@@ -58,7 +58,7 @@ class ReplayArtistPhotoTest {
     }
 
     private fun stats(): List<Pair<String, PlayStats>> = listOf(
-        "Prism's plays" to PrismPlays(db.plays()),
+        "Aurix.Studio's plays" to PrismPlays(db.plays()),
         "counted plays" to CountedPlays(emptyList(), db.counted(), db.plays()),
     )
 

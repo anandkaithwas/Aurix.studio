@@ -43,13 +43,13 @@ class PlayerOptionsTest {
         Fixture.ready()
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tone = Fixture.tone("Prism options tone", 120)
+        tone = Fixture.tone("Aurix.Studio options tone", 120)
         Fixture.launch()
         val local = Fixture.container.localMusic
         runBlocking { local.scan() }
-        val song = local.tracks.value.first { it.song.title == "Prism options tone" }.song
+        val song = local.tracks.value.first { it.song.title == "Aurix.Studio options tone" }.song
         instrumentation.runOnMainSync { Fixture.container.player.playQueue(listOf(song), 0, QueueSource(QueueKind.OTHER, "Options test")) }
-        compose.waitForText("Prism options tone", 20_000)
+        compose.waitForText("Aurix.Studio options tone", 20_000)
         Fixture.context.startActivity(
             android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("prism://player"))
                 .setClass(Fixture.context, PrismActivity::class.java)
@@ -196,7 +196,7 @@ class PlayerOptionsTest {
         Fixture.ready()
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tone = Fixture.tone("Prism options tone", 120)
+        tone = Fixture.tone("Aurix.Studio options tone", 120)
         runBlocking {
             Fixture.container.settings.setMiniProgress(com.aurix.studio.data.prefs.MiniProgress.FILL)
             Fixture.container.settings.setMiniFillStrength(0.9f)
@@ -204,7 +204,7 @@ class PlayerOptionsTest {
         Fixture.launch()
         val local = Fixture.container.localMusic
         runBlocking { local.scan() }
-        val song = local.tracks.value.first { it.song.title == "Prism options tone" }.song
+        val song = local.tracks.value.first { it.song.title == "Aurix.Studio options tone" }.song
         instrumentation.runOnMainSync { Fixture.container.player.playQueue(listOf(song), 0, QueueSource(QueueKind.OTHER, "Options test")) }
         compose.waitUntil(20_000) { compose.onAllNodes(hasTestTag("miniPlayer")).fetchSemanticsNodes().isNotEmpty() }
         Thread.sleep(1_500)

@@ -125,7 +125,7 @@ class LockScreenTest {
         settings.setLockScreen(true)
         val monitor = instrumentation.addMonitor(LockScreenActivity::class.java.name, null, false)
         try {
-            playTone("Prism lock delay tone")
+            playTone("Aurix.Studio lock delay tone")
             startLockScreen()
             val up = monitor.waitForActivityWithTimeout(10_000)
             val end = System.currentTimeMillis() + 5_000
@@ -140,13 +140,13 @@ class LockScreenTest {
     @Test fun showsWhatsPlayingAndNothingElseCanBeTouched() {
         LockScreenActivity.pretendLocked = true
         settings.setLockScreen(true)
-        playTone("Prism lock tone")
+        playTone("Aurix.Studio lock tone")
         startLockScreen()
         waitUntilShown()
         for (layout in LockLayout.entries) {
             settings.setLockScreenLayout(layout)
             compose.waitUntil(5_000) { layoutShown() == layout }
-            compose.waitUntil(5_000) { compose.onAllNodes(hasText("Prism lock tone", substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+            compose.waitUntil(5_000) { compose.onAllNodes(hasText("Aurix.Studio lock tone", substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
             val touchable = SemanticsMatcher("takes a touch") { node ->
                 listOf(SemanticsActions.OnClick, SemanticsActions.OnLongClick, SemanticsActions.SetProgress, SemanticsActions.ScrollBy, SemanticsActions.SetText)
                     .any { it in node.config }
@@ -177,7 +177,7 @@ class LockScreenTest {
         val background = settings.current.player.background
         val style = settings.current.scrubberStyle
         try {
-            playTone("Prism lock look tone")
+            playTone("Aurix.Studio lock look tone")
             startLockScreen()
             waitUntilShown()
             val touchable = SemanticsMatcher("takes a touch") { node ->
@@ -190,7 +190,7 @@ class LockScreenTest {
                 for (layout in LockLayout.entries) {
                     settings.setLockScreenLayout(layout)
                     compose.waitUntil(5_000) { layoutShown() == layout }
-                    compose.waitUntil(5_000) { compose.onAllNodes(hasText("Prism lock look tone", substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+                    compose.waitUntil(5_000) { compose.onAllNodes(hasText("Aurix.Studio lock look tone", substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
                     val nodes = compose.onAllNodes(touchable, useUnmergedTree = true).fetchSemanticsNodes()
                     assertTrue("$bg $layout: nothing can be touched?", nodes.isNotEmpty())
                     for (n in nodes) {
@@ -213,7 +213,7 @@ class LockScreenTest {
     @Test fun playPauseAndSeekControlThePlayer() {
         LockScreenActivity.pretendLocked = true
         settings.setLockScreen(true)
-        playTone("Prism lock control tone")
+        playTone("Aurix.Studio lock control tone")
         startLockScreen()
         waitUntilShown()
         val player = Fixture.container.player
@@ -241,7 +241,7 @@ class LockScreenTest {
     @Test fun theBarsIconsAreLightEvenOnALightPhone() {
         LockScreenActivity.pretendLocked = true
         settings.setLockScreen(true)
-        playTone("Prism lock bars tone")
+        playTone("Aurix.Studio lock bars tone")
         startLockScreen()
         waitUntilShown()
         var lightIcons = false
@@ -257,7 +257,7 @@ class LockScreenTest {
         LockScreenActivity.pretendLocked = true
         settings.setLockScreen(true)
         settings.setLockScreenLayout(LockLayout.FULL)
-        playTone("Prism lock quiet tone")
+        playTone("Aurix.Studio lock quiet tone")
         settings.setPerformanceMode(true)
         startLockScreen()
         waitUntilShown()
@@ -270,11 +270,11 @@ class LockScreenTest {
         LockScreenActivity.pretendLocked = true
         settings.setLockScreen(true)
         settings.setLockScreenHideSong(true)
-        playTone("Prism secret tone")
+        playTone("Aurix.Studio secret tone")
         startLockScreen()
         waitUntilShown()
         compose.waitForIdle()
-        assertEquals(0, compose.onAllNodes(hasText("Prism secret tone", substring = true), useUnmergedTree = true).fetchSemanticsNodes().size)
+        assertEquals(0, compose.onAllNodes(hasText("Aurix.Studio secret tone", substring = true), useUnmergedTree = true).fetchSemanticsNodes().size)
         assertFalse(tagged(LockTags.LIKE))
         assertTrue(tagged(LockTags.PLAY))
     }
@@ -284,7 +284,7 @@ class LockScreenTest {
         org.junit.Assume.assumeFalse("needs the phone's own code", secure)
         LockScreenActivity.pretendLocked = true
         settings.setLockScreen(true)
-        playTone("Prism lock swipe tone")
+        playTone("Aurix.Studio lock swipe tone")
         startLockScreen()
         waitUntilShown()
         compose.onAllNodes(hasTestTag(LockTags.ROOT), useUnmergedTree = true).onFirst().performTouchInput { swipeUp(durationMillis = 200) }
@@ -301,7 +301,7 @@ class LockScreenTest {
         settings.setLockScreen(true)
         settings.setStopOnSwipeAway(true)
         try {
-            playTone("Prism lock close tone")
+            playTone("Aurix.Studio lock close tone")
             startLockScreen()
             waitUntilShown()
             val player = Fixture.container.player
@@ -319,7 +319,7 @@ class LockScreenTest {
     @Test fun closingItWhilePausedKeepsTheSong() {
         LockScreenActivity.pretendLocked = true
         settings.setLockScreen(true)
-        playTone("Prism lock paused close tone")
+        playTone("Aurix.Studio lock paused close tone")
         startLockScreen()
         waitUntilShown()
         val player = Fixture.container.player
@@ -346,7 +346,7 @@ class LockScreenTest {
     @Test fun homeClosesItSoItCanComeBack() {
         LockScreenActivity.pretendLocked = true
         settings.setLockScreen(true)
-        playTone("Prism lock home tone")
+        playTone("Aurix.Studio lock home tone")
         startLockScreen()
         waitUntilShown()
         instrumentation.uiAutomation.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_HOME)
@@ -374,7 +374,7 @@ class LockScreenTest {
             val home = System.currentTimeMillis() + 15_000
             fun stepsShown() = runCatching { compose.onAllNodes(hasText(tr(row))).fetchSemanticsNodes().isNotEmpty() }.getOrDefault(false)
             while (!stepsShown() && System.currentTimeMillis() < home) Thread.sleep(200)
-            assertTrue("back on Prism's page with the steps, in front: ${inFront()}", stepsShown())
+            assertTrue("back on Aurix.Studio's page with the steps, in front: ${inFront()}", stepsShown())
         }
 
         Fixture.launch()
@@ -389,7 +389,7 @@ class LockScreenTest {
 
         // Android's own page would have taken over by now.
         Thread.sleep(2_000)
-        assertEquals("turning it on stays on Prism's page", app, inFront())
+        assertEquals("turning it on stays on Aurix.Studio's page", app, inFront())
         // 1.8.4: the row says what stands in its way, and the steps are the first rows of "Lock screen options", the
         // sheet the row under it opens (they were rows on the page).
         compose.waitForText(tr(R.string.lock_screen_needs_permission))
@@ -409,14 +409,14 @@ class LockScreenTest {
         org.junit.Assume.assumeFalse("needs the phone's own code", secure)
         LockScreenActivity.pretendLocked = true
         settings.setLockScreen(true)
-        playTone("Prism lock cover tone")
+        playTone("Aurix.Studio lock cover tone")
         val monitor = instrumentation.addMonitor(PrismActivity::class.java.name, null, false)
         try {
             startLockScreen()
             waitUntilShown()
             compose.onAllNodes(hasTestTag(LockTags.COVER), useUnmergedTree = true).onFirst().performClick()
             waitUntilClosed()
-            assertTrue("Prism didn't open", monitor.waitForActivityWithTimeout(15_000) != null)
+            assertTrue("Aurix.Studio didn't open", monitor.waitForActivityWithTimeout(15_000) != null)
         } finally {
             instrumentation.removeMonitor(monitor)
         }

@@ -105,7 +105,7 @@ class LibraryJobTest {
         hands.songs[d.key] = s("d"); hands.songs[e.key] = s("e")
         job = job.plus(newer, LibraryJob.LibraryChoice()).apply(hands)
         assertEquals("no second Road trip", 2, hands.playlists.size)
-        assertEquals("Dreams added; Mr. Brightside stays in Prism's copy", listOf("a", "b", "d"), hands.playlists.values.first())
+        assertEquals("Dreams added; Mr. Brightside stays in Aurix.Studio's copy", listOf("a", "b", "d"), hands.playlists.values.first())
         assertEquals(listOf("e"), hands.playlists.values.last())
         assertEquals("only the new like", listOf("c", "a", "e"), hands.liked)
         assertEquals(listOf("Radiohead", "Foo Fighters"), hands.starred)

@@ -19,11 +19,11 @@ class SettingsIndexTest {
      * which draws the pages' own rows). The old pages' code is gone, so there is nothing else a row could be drawn by.
      */
     private val pageFiles: List<File> =
-        File("src/main/java/com/prism/music/ui/screens/settings").listFiles().orEmpty().filter { it.extension == "kt" }.sortedBy { it.name }
+        File("src/main/java/com/aurix/studio/ui/screens/settings").listFiles().orEmpty().filter { it.extension == "kt" }.sortedBy { it.name }
     private val sources = pageFiles.map { it.readText() } +
         // Not the "Customize this" sheet's own two rows (a Home section's Style and Hide this section): they are that
         // section's, not settings, and only that sheet has them. Its other rows are the pages' own, read in their files.
-        File("src/main/java/com/prism/music/ui/screens/SettingsScreen.kt").readText().substringBefore("fun CustomizeSheet(")
+        File("src/main/java/com/aurix/studio/ui/screens/SettingsScreen.kt").readText().substringBefore("fun CustomizeSheet(")
 
     /**
      * The rows, by the composable that draws them: the kit's five and every page's own row built on them (`SheetRow`,
@@ -153,12 +153,12 @@ class SettingsIndexTest {
         org.junit.Assert.assertEquals(com.aurix.studio.tr(R.string.customize_home), e.pageTitle)
         org.junit.Assert.assertEquals(com.aurix.studio.tr(R.string.options), e.group)
         assertTrue(e.opens, e.opens!!.startsWith(com.aurix.studio.ui.Routes.CATALOGUE))
-        val screen = File("src/main/java/com/prism/music/ui/screens/CatalogueScreen.kt").readText().replace("\r", "")
+        val screen = File("src/main/java/com/aurix/studio/ui/screens/CatalogueScreen.kt").readText().replace("\r", "")
         val group = screen.substringAfter("group(tr(R.string.options))").substringBefore("\n    }\n")
         assertTrue("the Options group was read", group.length < 4000 && "R.string.customize_button_on_home" in group)
         assertTrue("Quick picks from isn't in that group", "ChoiceRow(\n                tr(R.string.quick_picks_from)" in group)
         // Home & Library's file names it in its search lines only (which Customize Home's lines are among).
-        val named = File("src/main/java/com/prism/music/ui/screens/settings/HomeLibraryPage.kt").readLines().filter { "R.string.quick_picks_from)" in it }
+        val named = File("src/main/java/com/aurix/studio/ui/screens/settings/HomeLibraryPage.kt").readLines().filter { "R.string.quick_picks_from)" in it }
         assertTrue("and no longer drawn on Home & Library: $named", named.isNotEmpty() && named.all { "onHome(" in it })
     }
 
@@ -169,7 +169,7 @@ class SettingsIndexTest {
     @Test
     fun speedDialYoursFirstOpensThePageItIsOn() {
         val row = "R.string.speed_dial_your_plays_first)"
-        assertTrue("the row is on Customize Home", row in File("src/main/java/com/prism/music/ui/screens/CatalogueScreen.kt").readText())
+        assertTrue("the row is on Customize Home", row in File("src/main/java/com/aurix/studio/ui/screens/CatalogueScreen.kt").readText())
         // A page's file also holds its search lines (1.8.4): those name the row without drawing it.
         assertTrue("and on no settings page", sources.none { src -> src.lineSequence().any { row in it && "SettingEntry(" !in it } })
         val e = SettingsIndex.entries.single { it.title == com.aurix.studio.tr(R.string.speed_dial_your_plays_first) }

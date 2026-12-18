@@ -50,7 +50,7 @@ class TvSkipStressTests {
 
     /** [count] songs lined up and playing: silent files, each with its own 1080 px cover and saved lyrics. */
     private fun lineUp(count: Int) {
-        val titles = (0 until 6).map { "Prism TV skip $it" }
+        val titles = (0 until 6).map { "Aurix.Studio TV skip $it" }
         titles.forEach { made += Fixture.tone(it, 40) }
         val six = TvStress.songs(titles).mapIndexed { i, s ->
             TvStress.saveLyrics(s)

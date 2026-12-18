@@ -44,7 +44,7 @@ class BlendTest {
         )
         val text = BlendCode.encode(c)
         assertTrue(text.startsWith(BlendCode.PREFIX))
-        assertEquals(c, BlendCode.decode("Here's my Prism Blend code: $text — scan it!"))
+        assertEquals(c, BlendCode.decode("Here's my Aurix.Studio Blend code: $text — scan it!"))
         assertNull(BlendCode.decode("PRISMBLEND1:not-a-code"))
         assertNull(BlendCode.decode("nothing here"))
     }
@@ -115,7 +115,7 @@ class BlendTest {
     @Test
     fun findsTheCodeInAMessage() {
         val code = BlendCode.encode(bigCode("q", "Q"))
-        assertNotNull(BlendCode.findIn("Blend with me on Prism! $code"))
+        assertNotNull(BlendCode.findIn("Blend with me on Aurix.Studio! $code"))
         assertEquals(code, BlendCode.findIn("$code\n"))
     }
 }

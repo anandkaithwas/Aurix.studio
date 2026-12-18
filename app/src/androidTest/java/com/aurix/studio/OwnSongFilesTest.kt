@@ -33,7 +33,7 @@ import java.nio.ByteOrder
 class OwnSongFilesTest {
     private val files = mutableListOf<Uri>()
     private val c get() = Fixture.container
-    private val song = Song(id = "tstown000001", title = "Prism own tone", artists = listOf(ArtistRef("Prism Test Band", null)), durationSec = 20)
+    private val song = Song(id = "tstown000001", title = "Aurix.Studio own tone", artists = listOf(ArtistRef("Aurix.Studio Test Band", null)), durationSec = 20)
 
     @After fun cleanUp() {
         runCatching { InstrumentationRegistry.getInstrumentation().runOnMainSync { c.player.stop() } }
@@ -51,7 +51,7 @@ class OwnSongFilesTest {
         ui.grantRuntimePermission(Fixture.context.packageName, perm)
         // A muxed .m4a carries no artist tag, so the file is named "Artist - Title" the way many untagged files are:
         // a file with no artist never matches.
-        files += aacTone("Prism Test Band - ${song.title}", song.durationSec)
+        files += aacTone("Aurix.Studio Test Band - ${song.title}", song.durationSec)
         c.losslessSync.lookUpForTest = { t -> if (t.title.endsWith(song.title)) song else null }
         Fixture.launch()
 

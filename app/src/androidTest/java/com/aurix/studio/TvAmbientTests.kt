@@ -47,10 +47,10 @@ class TvAmbientTests {
         Fixture.container.settings.setTvAmbientMinutes(1)
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tone = Fixture.tone("Prism TV ambient tone", 150)
+        tone = Fixture.tone("Aurix.Studio TV ambient tone", 150)
         val local = Fixture.container.localMusic
         runBlocking { local.scan() }
-        val song = local.tracks.value.first { it.song.title == "Prism TV ambient tone" }.song
+        val song = local.tracks.value.first { it.song.title == "Aurix.Studio TV ambient tone" }.song
         val player = Fixture.container.player
         instrumentation.runOnMainSync { player.playQueue(listOf(song), 0, QueueSource(QueueKind.OTHER, "TV ambient test")) }
         TvFixture.launch()

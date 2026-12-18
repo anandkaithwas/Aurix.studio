@@ -55,7 +55,7 @@ class MixListeningRender {
             val ending = load(a, scans) ?: continue
             val next = load(b, scans) ?: continue
             val picked = MixMoves.pick(ending.side, next.side)
-            println("pair $pair: ${ending.title} -> ${next.title}: Prism would pick $picked")
+            println("pair $pair: ${ending.title} -> ${next.title}: Aurix.Studio would pick $picked")
             val takes = listOf(
                 Move.BASS_SWAP to MixMoves.DEFAULT_STRENGTH, Move.BASS_SWAP to MixMoves.STRONG,
                 Move.FILTER_OUT to MixMoves.DEFAULT_STRENGTH, Move.FILTER_OUT to MixMoves.STRONG,

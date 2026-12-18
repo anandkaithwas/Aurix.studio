@@ -358,9 +358,9 @@ val speakersTvsBrowserIndex: List<SettingEntry> by lazy {
     val browser = tr(R.string.cn_browser_remote)
     val handoff = tr(R.string.handoff)
     with(SettingNeeds) {
-        listOf(
+        listOfNotNull(
             SettingEntry(page, tvGroup, tr(R.string.share_prism_with_a_tv), tr(R.string.tv_install_keywords) + " " + tr(R.string.from_this_phone_over_your_wi_fi)),
-            SettingEntry(page, tvGroup, tr(R.string.downloader_code), tr(R.string.tv_install_keywords)),
+            SettingEntry(page, tvGroup, tr(R.string.downloader_code), tr(R.string.tv_install_keywords)).takeIf { TvInstall.DOWNLOADER_CODE.isNotBlank() },
             // "From a computer or tablet on this Wi-Fi" was the switch's second line.
             SettingEntry(
                 page, browser, tr(R.string.control_from_a_browser),

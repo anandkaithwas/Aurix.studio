@@ -111,7 +111,7 @@ class PairwiseSettingsAppTest {
         // 350 ms: waiting only 12 s counted right endings as failures (a clean in-step hand-over at 12.011 s on mid).
         val limit = com.aurix.studio.playback.SkipFadeRules.LIMIT_MS
         assertTrue("$what: still blending past the ${limit / 1000.0} s limit", waitFor(limit + 500) { onMain { skip?.active != true }.takeIf { it } } == true)
-        assertEquals("$what: the song Prism says", song.id, onMain { c.player.currentSong.value?.id })
+        assertEquals("$what: the song Aurix.Studio says", song.id, onMain { c.player.currentSong.value?.id })
         assertEquals("$what: the song the player has", song.id, onMain { exo.currentMediaItem?.mediaId })
         assertEquals("$what: one player at full volume", 1f, onMain { exo.volume })
         assertTrue("$what: no second player left", onMain { skip?.headAlive != true })

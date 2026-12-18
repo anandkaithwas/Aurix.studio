@@ -77,10 +77,10 @@ class EqEffectsAppTest {
         runBlocking { c.settings.setEq(eq) }
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tones += Fixture.tone("Prism eq effects tone", 40, hz = 1000.0, rate = 44_100, channels = 2)
+        tones += Fixture.tone("Aurix.Studio eq effects tone", 40, hz = 1000.0, rate = 44_100, channels = 2)
         Fixture.launch()
         runBlocking { c.localMusic.scan() }
-        val song = c.localMusic.tracks.value.first { it.song.title == "Prism eq effects tone" }.song
+        val song = c.localMusic.tracks.value.first { it.song.title == "Aurix.Studio eq effects tone" }.song
 
         // Prism is up, its player has its session, nothing has played: no effect asked for on that session.
         waitFor("the player's session", 10_000) { onMain { c.player.player?.audioSessionId ?: 0 } != 0 }
@@ -94,7 +94,7 @@ class EqEffectsAppTest {
         waitFor("the equalizer made", 5_000) { (effect("dynamics") ?: effect("equalizer")) != null }
         val made = effect("dynamics") ?: effect("equalizer")
         assertNotNull(made)
-        assertTrue("the equalizer isn't Prism's to control", made!!.hasControl())
+        assertTrue("the equalizer isn't Aurix.Studio's to control", made!!.hasControl())
         waitFor("the equalizer on", 5_000) { made.enabled }
         if (made is android.media.audiofx.DynamicsProcessing) {
             assertEquals(-6f, made.getPreEqBandByChannelIndex(0, 5).gain, 0.01f)

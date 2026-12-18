@@ -113,7 +113,7 @@ class TonearmTest {
 
     @Test fun oneChoiceOverTheStoredSwitchAndShape() {
         val d = AppSettings()
-        assertEquals("as Prism comes", TonearmChoice.CLASSIC, tonearmChoice(d))
+        assertEquals("as Aurix.Studio comes", TonearmChoice.CLASSIC, tonearmChoice(d))
         assertEquals(TonearmStyle.CLASSIC, d.player.tonearm)
         assertEquals(TonearmChoice.TURNTABLE, tonearmChoice(d.copy(player = d.player.copy(tonearm = TonearmStyle.TURNTABLE))))
         assertEquals(TonearmChoice.OFF, tonearmChoice(d.copy(vinylTonearm = false, player = d.player.copy(tonearm = TonearmStyle.TURNTABLE))))

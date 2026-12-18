@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">Nummer herkennen</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">Discord antwoordde HTTP %1$s</string>
     <string name="the_page_came_back_empty">De pagina kwam leeg terug</string>
     <string name="couldn_t_reach_discord">Kan Discord niet bereiken</string>
-    <string name="your_music_refracted">Je muziek, gebroken als licht.</string>
+    <string name="your_music_refracted">Je muziek, op jouw manier.</string>
     <string name="make_a_prism_account">Een Aurix.Studio Account maken</string>
     <string name="kept_on_this_phone_no_email">Bewaard op deze telefoon. Geen e-mail, geen wachtwoord, geen server.</string>
     <string name="sign_in_with_google">Inloggen met Google</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">galerij github pull request bijdragen delen thema</string>
     <string name="camera_theme_share_friend">camera thema delen vriend</string>
     <string name="clipboard_theme_share">klembord thema delen</string>
-    <string name="prismlook_file_import_theme">prismlook bestand importeren thema</string>
+    <string name="prismlook_file_import_theme">aurixlook bestand importeren thema</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">schema zonsondergang zonsopgang automatisch donkere modus nacht tijd thema</string>
     <string name="schedule_day_look_morning">schema dag look ochtend</string>
     <string name="schedule_night_look_evening_dark">schema nacht look avond donker</string>
@@ -2498,7 +2498,6 @@
     <string name="back">Terug</string>
     <string name="what_s_new_in_prism">Nieuw in Aurix.Studio %1$s</string>
     <string name="welcome_to_prism">Welkom bij Aurix.Studio</string>
-    <string name="your_music_refracted_here_s_a">Je muziek, gebroken als licht. Hier is een rondleiding van een minuut langs wat het kan: veeg, of tik op Starten.</string>
     <string name="welcome_to_the_new_prism">Welkom bij de nieuwe Aurix.Studio</string>
     <string name="prism_is_redrawn_from_the_ground">Aurix.Studio %1$s is van de grond af opnieuw getekend en kan meer dan ooit. Hier is een rondleiding van een minuut: veeg, of tik op Starten.</string>
     <string name="you_can_take_it_again_from">Je kunt hem opnieuw volgen via Instellingen → Back-up &amp; over.</string>
@@ -4054,7 +4053,7 @@
     <string name="lyrics_glow">Gloed van de songtekst</string>
     <string name="bold_card_s_bold_lines">Vette regels van Opvallende kaart</string>
     <string name="glass_clear">Helder</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">Aurix.Studio op een tv</string>
     <string name="share_prism_with_a_tv">Aurix.Studio delen met een tv</string>
     <string name="from_this_phone_over_your_wi_fi">Vanaf deze telefoon, via je wifi</string>
@@ -5573,7 +5572,7 @@
     <string name="hl_show_in_lists">Tonen in lijsten</string>
     <string name="hl_show_on_artist_pages">Tonen op artiestenpagina\'s</string>
     <string name="allow_access_to_lossless_files_value">Nodig om je lossless-bestanden te vinden</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">Aurix.Studio steunen</string>
     <string name="support_prism_info">Met steun worden de testtelefoons en tools betaald waarmee Aurix.Studio wordt gemaakt. Alle functies blijven gratis, of je Aurix.Studio nu steunt of niet. Opent Ko-fi in je browser.</string>
     <string name="support_prism_keywords">doneren donatie fooi koffie bedankt helpen ontwikkelaar steunen</string>
@@ -5606,7 +5605,7 @@
     <string name="cn_spot_not_connected">Niet verbonden · playlists en likes</string>
     <string name="cn_other_services">Andere diensten</string>
     <string name="edge_to_edge_both">Cover en video</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Android weigert nu geluidseffecten. Een herstart van de telefoon lost het op.</string>
     <string name="tour_1876_canvas_title">De Canvas van Spotify</string>
     <string name="tour_1876_canvas_about">Voor wie in Aurix.Studio is ingelogd bij Spotify</string>

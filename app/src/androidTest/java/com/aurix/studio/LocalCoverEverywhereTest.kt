@@ -79,8 +79,8 @@ class LocalCoverEverywhereTest {
         Fixture.launch()
         runBlocking { c.localMusic.scan() }
         compose.waitUntil(30_000) {
-            c.localMusic.tracks.value.filter { it.song.title.startsWith("Prism cover") }.size == 2 &&
-                c.localMusic.tracks.value.filter { it.song.title.startsWith("Prism cover") }.all { it.song.thumbnail?.startsWith("file:") == true }
+            c.localMusic.tracks.value.filter { it.song.title.startsWith("Aurix.Studio cover") }.size == 2 &&
+                c.localMusic.tracks.value.filter { it.song.title.startsWith("Aurix.Studio cover") }.all { it.song.thumbnail?.startsWith("file:") == true }
         }
     }
 
@@ -88,7 +88,7 @@ class LocalCoverEverywhereTest {
     @Test fun aFilesOwnCoverReachesTheSession() {
         scanned()
         val c = Fixture.container
-        for (title in listOf("Prism cover one", "Prism cover two")) {
+        for (title in listOf("Aurix.Studio cover one", "Aurix.Studio cover two")) {
             val song = c.localMusic.tracks.value.first { it.song.title == title }.song
             val uri = song.toMediaItem().mediaMetadata.artworkUri
             assertNotNull("$title has no picture for the session", uri)
@@ -104,11 +104,11 @@ class LocalCoverEverywhereTest {
     @Test fun aFilesOwnCoverReachesTheNotification() {
         scanned()
         val c = Fixture.container
-        val song = c.localMusic.tracks.value.first { it.song.title == "Prism cover one" }.song
+        val song = c.localMusic.tracks.value.first { it.song.title == "Aurix.Studio cover one" }.song
         instrumentation.runOnMainSync { c.player.playQueue(listOf(song), 0, QueueSource(QueueKind.OTHER, "Cover test")) }
         val manager = context.getSystemService(NotificationManager::class.java)
         compose.waitUntil(30_000) {
-            manager.activeNotifications.any { n -> n.notification.extras.getCharSequence("android.title")?.toString() == "Prism cover one" && n.notification.getLargeIcon() != null }
+            manager.activeNotifications.any { n -> n.notification.extras.getCharSequence("android.title")?.toString() == "Aurix.Studio cover one" && n.notification.getLargeIcon() != null }
         }
     }
 
@@ -123,15 +123,15 @@ class LocalCoverEverywhereTest {
         val c = Fixture.container
         Fixture.launch()
         runBlocking { c.localMusic.scan() }
-        compose.waitUntil(30_000) { c.localMusic.tracks.value.any { it.song.title == "Prism cover two" && it.song.thumbnail != null } }
-        val song = c.localMusic.tracks.value.first { it.song.title == "Prism cover two" }.song
+        compose.waitUntil(30_000) { c.localMusic.tracks.value.any { it.song.title == "Aurix.Studio cover two" && it.song.thumbnail != null } }
+        val song = c.localMusic.tracks.value.first { it.song.title == "Aurix.Studio cover two" }.song
         val uri = song.toMediaItem().mediaMetadata.artworkUri!!
         assertEquals(song.thumbnail, "${context.packageName}.artwork", uri.authority)
         assertNotNull("no picture for ${song.thumbnail}", read(uri))
         instrumentation.runOnMainSync { c.player.playQueue(listOf(song), 0, QueueSource(QueueKind.OTHER, "Cover test")) }
         val manager = context.getSystemService(NotificationManager::class.java)
         compose.waitUntil(30_000) {
-            manager.activeNotifications.any { n -> n.notification.extras.getCharSequence("android.title")?.toString() == "Prism cover two" && n.notification.getLargeIcon() != null }
+            manager.activeNotifications.any { n -> n.notification.extras.getCharSequence("android.title")?.toString() == "Aurix.Studio cover two" && n.notification.getLargeIcon() != null }
         }
     }
 

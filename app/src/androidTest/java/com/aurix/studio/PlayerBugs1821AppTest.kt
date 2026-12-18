@@ -91,32 +91,32 @@ class PlayerBugs1821AppTest {
 
     /** A song new to the queue, in order and shuffled: straight after the one playing, and Next plays it. */
     @Test fun playNextOfANewSongIsWhatNextPlays() {
-        val s = songs("Prism next tone A", "Prism next tone B", "Prism next tone C", "Prism next tone X")
+        val s = songs("Aurix.Studio next tone A", "Aurix.Studio next tone B", "Aurix.Studio next tone C", "Aurix.Studio next tone X")
         start(s.take(3))
         main { player.playNext(s[3]) }
         Thread.sleep(300)
-        assertEquals(listOf("Prism next tone X", "Prism next tone B", "Prism next tone C"), upcoming())
+        assertEquals(listOf("Aurix.Studio next tone X", "Aurix.Studio next tone B", "Aurix.Studio next tone C"), upcoming())
         main { player.next() }
         compose.waitUntil(10_000) { player.currentSong.value?.id == s[3].id }
-        assertEquals(listOf("Prism next tone B", "Prism next tone C"), upcoming())
+        assertEquals(listOf("Aurix.Studio next tone B", "Aurix.Studio next tone C"), upcoming())
     }
 
     /** #368: tapped on a song already coming up, it moves up: one copy of it, and Next plays it. */
     @Test fun playNextOfASongAlreadyComingUpMovesIt() {
-        val s = songs("Prism move tone A", "Prism move tone B", "Prism move tone C", "Prism move tone D")
+        val s = songs("Aurix.Studio move tone A", "Aurix.Studio move tone B", "Aurix.Studio move tone C", "Aurix.Studio move tone D")
         start(s)
         main { player.playNext(s[2]) }
         Thread.sleep(300)
-        assertEquals(listOf("Prism move tone C", "Prism move tone B", "Prism move tone D"), upcoming())
+        assertEquals(listOf("Aurix.Studio move tone C", "Aurix.Studio move tone B", "Aurix.Studio move tone D"), upcoming())
         main { player.next() }
         compose.waitUntil(10_000) { player.currentSong.value?.id == s[2].id }
-        assertEquals(listOf("Prism move tone B", "Prism move tone D"), upcoming())
+        assertEquals(listOf("Aurix.Studio move tone B", "Aurix.Studio move tone D"), upcoming())
         assertEquals("Previous goes back to the song before", s[0].id, run { main { player.previous(); player.previous() }; Thread.sleep(800); player.currentSong.value?.id })
     }
 
     /** #368, shuffled: the same, in the shuffled order. */
     @Test fun playNextWhileShuffledComesNextWithNoCopy() {
-        val s = songs("Prism shuffle tone A", "Prism shuffle tone B", "Prism shuffle tone C", "Prism shuffle tone D", "Prism shuffle tone E")
+        val s = songs("Aurix.Studio shuffle tone A", "Aurix.Studio shuffle tone B", "Aurix.Studio shuffle tone C", "Aurix.Studio shuffle tone D", "Aurix.Studio shuffle tone E")
         start(s, shuffle = true)
         val coming = upcoming()
         assertEquals(4, coming.size)
@@ -158,7 +158,7 @@ class PlayerBugs1821AppTest {
 
     /** #368: Play next as a blend is coming: the blend goes into that song, not the one it was planned for. */
     @Test fun playNextJustBeforeABlendBlendsIntoIt() {
-        val s = songs("Prism blend tone A", "Prism blend tone B", "Prism blend tone C", "Prism blend tone X")
+        val s = songs("Aurix.Studio blend tone A", "Aurix.Studio blend tone B", "Aurix.Studio blend tone C", "Aurix.Studio blend tone X")
         comingUpToABlend(s.take(3), shuffle = false)
         main { player.playNext(s[3]) }
         compose.waitUntil(15_000) { player.currentSong.value?.id != s[0].id }
@@ -169,7 +169,7 @@ class PlayerBugs1821AppTest {
 
     /** #368, shuffled: the planned next song's place in the list had moved, so the blend went to another song altogether. */
     @Test fun playNextJustBeforeABlendWhileShuffledBlendsIntoIt() {
-        val s = songs("Prism sblend tone A", "Prism sblend tone B", "Prism sblend tone C", "Prism sblend tone D", "Prism sblend tone X")
+        val s = songs("Aurix.Studio sblend tone A", "Aurix.Studio sblend tone B", "Aurix.Studio sblend tone C", "Aurix.Studio sblend tone D", "Aurix.Studio sblend tone X")
         comingUpToABlend(s.take(4), shuffle = true)
         val before = player.currentSong.value?.id
         main { player.playNext(s[4]) }
@@ -179,7 +179,7 @@ class PlayerBugs1821AppTest {
 
     /** A played song taken out just before a blend: every place moves down one, and the blend must still find its song. */
     @Test fun aQueueEditJustBeforeABlendDoesntChangeWhatComesNext() {
-        val s = songs("Prism edit tone A", "Prism edit tone B", "Prism edit tone C", "Prism edit tone D")
+        val s = songs("Aurix.Studio edit tone A", "Aurix.Studio edit tone B", "Aurix.Studio edit tone C", "Aurix.Studio edit tone D")
         comingUpToABlend(s, shuffle = false, at = 1)
         main { player.removeAt(0) }
         compose.waitUntil(15_000) { player.currentSong.value?.id != s[1].id }
@@ -216,7 +216,7 @@ class PlayerBugs1821AppTest {
      * copy listed beside the first.
      */
     @Test fun theQueueShowsTheOrderTheSongsPlayIn() {
-        val s = songs("Prism row tone A", "Prism row tone B", "Prism row tone C", "Prism row tone D", "Prism row tone X", "Prism row tone Y")
+        val s = songs("Aurix.Studio row tone A", "Aurix.Studio row tone B", "Aurix.Studio row tone C", "Aurix.Studio row tone D", "Aurix.Studio row tone X", "Aurix.Studio row tone Y")
         start(s.take(4))
         main { player.addToQueue(s[4]) }
         openPlayer()
@@ -225,7 +225,7 @@ class PlayerBugs1821AppTest {
         Thread.sleep(600)
         // (As many as fit on the screen: the list only draws those.)
         fun shownInPlayOrder(): List<String> {
-            val shown = rows("Prism row tone", "Prism row tone A")
+            val shown = rows("Aurix.Studio row tone", "Aurix.Studio row tone A")
             // (A shorter phone only has room for one row under the headings, with the controls showing.)
             assertTrue("rows to look at: $shown", shown.isNotEmpty())
             assertEquals(upcoming().take(shown.size), shown)
@@ -240,7 +240,7 @@ class PlayerBugs1821AppTest {
         Thread.sleep(600)
         val shown = shownInPlayOrder()
         assertEquals("no song twice", shown.distinct(), shown)
-        assertEquals("Prism row tone Y", shown.first())
+        assertEquals("Aurix.Studio row tone Y", shown.first())
     }
 
     // ------------------------------------------------------------------ #361 the current lyric in the deck
@@ -253,7 +253,7 @@ class PlayerBugs1821AppTest {
      */
     @Test fun theCurrentLyricMovedInTheDeckSitsMidwayBetweenItsNeighbours() {
         val lrc = (0 until 12).joinToString("\n") { i -> "[00:%02d.00]Sung line number ${i + 1}".format(i * 8) }
-        val s = songs("Prism deck tone", seconds = 120)
+        val s = songs("Aurix.Studio deck tone", seconds = 120)
         runBlocking {
             Fixture.container.db.lyrics().put(LyricsEntity(s[0].id, "LRCLIB", true, lrc, System.currentTimeMillis()))
             settings.setPlayerDeck(listOf(DeckPart.SCRUBBER, DeckPart.TRANSPORT, DeckPart.STRIP, DeckPart.VOLUME, DeckPart.BUTTONS))
@@ -305,7 +305,7 @@ class PlayerBugs1821AppTest {
     /** #358: the listener's translation under the sung line, each way Immersive mode shows its lyrics; none when off. */
     @Test fun immersiveModeShowsTheTranslation() {
         val sung = listOf("The first made up line", "The second made up line", "The third made up line")
-        val s = immersiveSong("Prism immersive tone", sung, translated = listOf("La primera linea inventada", "La segunda linea inventada", "La tercera linea inventada"))
+        val s = immersiveSong("Aurix.Studio immersive tone", sung, translated = listOf("La primera linea inventada", "La segunda linea inventada", "La tercera linea inventada"))
         start(listOf(s))
         openPlayerImmersive()
         val translated = hasText("La primera linea inventada")
@@ -324,7 +324,7 @@ class PlayerBugs1821AppTest {
         val arabic = "هذا سطر مختلق طويل بعض الشيء للتجربة"
         val sung = listOf(arabic, long, "A short line after it")
         val s = immersiveSong(
-            "Prism rtl tone", sung, from = "ar",
+            "Aurix.Studio rtl tone", sung, from = "ar",
             translated = listOf("Esta es una linea inventada para probar", "$long (traducida, igual de larga y con unas cuantas palabras de mas)", "Una linea corta"),
         )
         start(listOf(s))
@@ -347,7 +347,7 @@ class PlayerBugs1821AppTest {
     /** #358: a song already in the listener's language shows nothing extra. */
     @Test fun immersiveShowsNoTranslationForASongInThatLanguage() {
         val sung = listOf("Una linea en espanol", "Otra linea en espanol")
-        val s = immersiveSong("Prism same tone", sung, to = "es", from = "es", translated = listOf("Linea traducida de mas", "Otra traducida de mas"))
+        val s = immersiveSong("Aurix.Studio same tone", sung, to = "es", from = "es", translated = listOf("Linea traducida de mas", "Otra traducida de mas"))
         start(listOf(s))
         openPlayerImmersive()
         compose.waitUntil(15_000) { compose.onAllNodes(hasText("Una linea en espanol"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }

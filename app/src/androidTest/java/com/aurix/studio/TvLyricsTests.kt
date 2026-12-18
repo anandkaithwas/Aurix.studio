@@ -47,10 +47,10 @@ class TvLyricsTests {
     private fun openLyrics() {
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tone = Fixture.tone("Prism TV lyrics tone", 120)
+        tone = Fixture.tone("Aurix.Studio TV lyrics tone", 120)
         val local = Fixture.container.localMusic
         runBlocking { local.scan() }
-        val song = local.tracks.value.first { it.song.title == "Prism TV lyrics tone" }.song
+        val song = local.tracks.value.first { it.song.title == "Aurix.Studio TV lyrics tone" }.song
         val lrc = (0 until 12).joinToString("\n") { i -> "[00:%02d.00]Line number ${i + 1} of the tone".format(i * 8) }
         runBlocking { Fixture.container.db.lyrics().put(LyricsEntity(song.id, "LRCLIB", true, lrc, System.currentTimeMillis())) }
         instrumentation.runOnMainSync { player.playQueue(listOf(song), 0, QueueSource(QueueKind.OTHER, "TV lyrics test")) }

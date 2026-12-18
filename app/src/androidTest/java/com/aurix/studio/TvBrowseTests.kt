@@ -107,11 +107,11 @@ class TvBrowseTests {
     @Test fun aPlaylistOpensFromLibraryAndPlays() {
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tones += Fixture.tone("Prism TV list one", 90)
-        tones += Fixture.tone("Prism TV list two", 90)
+        tones += Fixture.tone("Aurix.Studio TV list one", 90)
+        tones += Fixture.tone("Aurix.Studio TV list two", 90)
         val local = Fixture.container.localMusic
         runBlocking { local.scan() }
-        val songs = listOf("Prism TV list one", "Prism TV list two").map { t -> local.tracks.value.first { it.song.title == t }.song }
+        val songs = listOf("Aurix.Studio TV list one", "Aurix.Studio TV list two").map { t -> local.tracks.value.first { it.song.title == t }.song }
         Fixture.prismPlaylist("TV evening", songs)
 
         TvFixture.launch()
@@ -122,7 +122,7 @@ class TvBrowseTests {
         compose.waitUntil(10_000) { compose.onAllNodes(hasText("TV evening"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
         TvFixture.ok()
         compose.awaitFocusOn(hasTestTag("$TAG_COLLECTION/play"), 15_000)
-        compose.waitUntil(10_000) { compose.onAllNodes(hasText("Prism TV list two"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText("Aurix.Studio TV list two"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
         // Down from Play goes into the songs, at the first (the real TV's feedback: it did nothing).
         TvFixture.down()
         compose.awaitFocusOn(hasTestTag("$TAG_COLLECTION/song/0"))

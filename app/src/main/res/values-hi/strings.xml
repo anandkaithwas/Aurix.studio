@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">गाना पहचानें</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">Discord ने HTTP %1$s जवाब दिया</string>
     <string name="the_page_came_back_empty">पेज खाली आया</string>
     <string name="couldn_t_reach_discord">Discord तक नहीं पहुंच सके</string>
-    <string name="your_music_refracted">आपका संगीत, नए रंगों में।</string>
+    <string name="your_music_refracted">आपका संगीत, आपके अंदाज़ में।</string>
     <string name="make_a_prism_account">Aurix.Studio Account बनाएं</string>
     <string name="kept_on_this_phone_no_email">इसी फ़ोन पर रखा जाता है। न ईमेल, न पासवर्ड, न सर्वर।</string>
     <string name="sign_in_with_google">Google से साइन इन करें</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">गैलरी github pull request योगदान शेयर थीम</string>
     <string name="camera_theme_share_friend">कैमरा थीम शेयर दोस्त</string>
     <string name="clipboard_theme_share">क्लिपबोर्ड थीम शेयर</string>
-    <string name="prismlook_file_import_theme">prismlook फ़ाइल इंपोर्ट थीम</string>
+    <string name="prismlook_file_import_theme">aurixlook फ़ाइल इंपोर्ट थीम</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">शेड्यूल सूर्यास्त सूर्योदय अपने-आप डार्क मोड रात समय थीम</string>
     <string name="schedule_day_look_morning">शेड्यूल दिन लुक सुबह</string>
     <string name="schedule_night_look_evening_dark">शेड्यूल रात लुक शाम गहरा</string>
@@ -2498,7 +2498,6 @@
     <string name="back">पीछे</string>
     <string name="what_s_new_in_prism">Aurix.Studio %1$s में नया क्या है</string>
     <string name="welcome_to_prism">Aurix.Studio में आपका स्वागत है</string>
-    <string name="your_music_refracted_here_s_a">आपका संगीत, नए रंगों में। यह रहा एक मिनट का टूर कि यह क्या-क्या कर सकता है: स्वाइप करें, या शुरू करें पर टैप करें।</string>
     <string name="welcome_to_the_new_prism">नए Aurix.Studio में आपका स्वागत है</string>
     <string name="prism_is_redrawn_from_the_ground">Aurix.Studio %1$s पूरी तरह नए सिरे से बना है और पहले से कहीं ज़्यादा करता है। यह रहा एक मिनट का टूर: स्वाइप करें, या शुरू करें पर टैप करें।</string>
     <string name="you_can_take_it_again_from">आप इसे सेटिंग → बैकअप &amp; जानकारी से फिर से ले सकते हैं।</string>
@@ -4054,7 +4053,7 @@
     <string name="lyrics_glow">बोल की चमक</string>
     <string name="bold_card_s_bold_lines">बोल्ड कार्ड की मोटी लाइनें</string>
     <string name="glass_clear">साफ़</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">टीवी पर Aurix.Studio</string>
     <string name="share_prism_with_a_tv">Aurix.Studio को टीवी के साथ शेयर करें</string>
     <string name="from_this_phone_over_your_wi_fi">इस फ़ोन से, आपके Wi-Fi पर</string>
@@ -5573,7 +5572,7 @@
     <string name="hl_show_in_lists">सूचियों में दिखाएं</string>
     <string name="hl_show_on_artist_pages">आर्टिस्ट पेज पर दिखाएं</string>
     <string name="allow_access_to_lossless_files_value">आपकी लॉसलेस फ़ाइलें ढूंढने के लिए ज़रूरी</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">Aurix.Studio का समर्थन करें</string>
     <string name="support_prism_info">आपका सहयोग उन टेस्ट फ़ोन और टूल का खर्च उठाता है जिनसे Aurix.Studio बनता है। सहयोग करें या न करें, हर फ़ीचर मुफ़्त ही रहेगा। Ko-fi आपके ब्राउज़र में खुलता है।</string>
     <string name="support_prism_keywords">दान टिप कॉफ़ी धन्यवाद मदद डेवलपर सहयोग समर्थन</string>
@@ -5606,7 +5605,7 @@
     <string name="cn_spot_not_connected">कनेक्ट नहीं है · प्लेलिस्ट और पसंदीदा गाने</string>
     <string name="cn_other_services">दूसरी सर्विस</string>
     <string name="edge_to_edge_both">कवर और वीडियो</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Android अभी साउंड इफ़ेक्ट देने से मना कर रहा है। फ़ोन रीस्टार्ट करने से यह ठीक हो जाता है।</string>
     <string name="tour_1876_canvas_title">Spotify का canvas</string>
     <string name="tour_1876_canvas_about">उनके लिए जिन्होंने Aurix.Studio में Spotify में साइन इन किया है</string>

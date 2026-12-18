@@ -62,7 +62,7 @@ class MixWhyTest {
     // ------------------------------------------------------------------ Every refusal has its reason
 
     private val source: String by lazy {
-        listOf("src/main/java/com/prism/music/playback/Mix.kt", "app/src/main/java/com/prism/music/playback/Mix.kt")
+        listOf("src/main/java/com/aurix/studio/playback/Mix.kt", "app/src/main/java/com/aurix/studio/playback/Mix.kt")
             .map(::File).first { it.exists() }.readText()
     }
 
@@ -140,7 +140,7 @@ class MixWhyTest {
     }
 
     @Test fun theServiceTellsTheEngineWhichOfSingOrTogetherItWas() {
-        val service = listOf("src/main/java/com/prism/music/playback/PlaybackService.kt", "app/src/main/java/com/prism/music/playback/PlaybackService.kt")
+        val service = listOf("src/main/java/com/aurix/studio/playback/PlaybackService.kt", "app/src/main/java/com/aurix/studio/playback/PlaybackService.kt")
             .map(::File).first { it.exists() }.readText()
         assertTrue("the engine is given the player's reason", "whyNot = { from, to -> mixWhyNot(from, to, mixWhyHeld(c.sing.onNow, c.cast.casting, togetherNow())) }" in service)
         // The same test of "together" refuses the blend and names it.

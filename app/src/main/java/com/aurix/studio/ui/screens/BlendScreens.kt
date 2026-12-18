@@ -498,7 +498,7 @@ private fun BlendCardDialog(blend: Blend, me: TasteCode, friend: TasteCode, onDi
         confirmButton = {
             PrismTextButton({
                 scope.launch {
-                    val ok = shareLayer(context, layer, "prism-blend.png", tr(R.string.our_blend_on_prism_taste_match, blend.match), tr(R.string.share_your_blend))
+                    val ok = shareLayer(context, layer, "aurix-blend.png", tr(R.string.our_blend_on_prism_taste_match, blend.match), tr(R.string.share_your_blend))
                     if (!ok) Toast.makeText(context, tr(R.string.couldn_t_make_the_picture), Toast.LENGTH_SHORT).show()
                     onDismiss()
                 }

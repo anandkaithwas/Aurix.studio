@@ -51,6 +51,7 @@ class SupportLinesTest {
     private val opened = ArrayList<String>()
 
     @Before fun ready() {
+        SupportAsks.enabled = true
         runBlocking { container.settings.editNow { it.clear(); it[booleanPreferencesKey("onboarded")] = true } }
         waitFor { container.settings.stored.value.onboarded }
         SupportMarks.testInstalledAt = System.currentTimeMillis() - 30L * 86_400_000L
@@ -58,6 +59,7 @@ class SupportLinesTest {
     }
 
     @After fun clear() {
+        SupportAsks.enabled = SupportAsks.KOFI_URL.isNotBlank()
         SupportMarks.testInstalledAt = null
         app.getSharedPreferences(SupportMarks.PREFS, 0).edit().clear().commit()
         runCatching { runBlocking { container.settings.editNow { it.clear() } } }

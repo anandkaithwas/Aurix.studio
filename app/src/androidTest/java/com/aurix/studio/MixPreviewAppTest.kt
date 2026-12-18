@@ -69,7 +69,7 @@ class MixPreviewAppTest {
             Song(Song.LOCAL_PREFIX + android.net.Uri.fromFile(f), "Preview tone $i", listOf(ArtistRef("Test Artist", null)), durationSec = 40)
         }
         Fixture.launch()
-        waitFor(20_000) { PlaybackServices.playerForTest } ?: error("Prism's playback service didn't start")
+        waitFor(20_000) { PlaybackServices.playerForTest } ?: error("Aurix.Studio's playback service didn't start")
         instrumentation.runOnMainSync { c.player.playQueue(listOf(songs[2]), 0, QueueSource(QueueKind.PLAYLIST, "Elsewhere")) }
         assertTrue(waitFor(20_000) { (onMain { c.player.position } > 1_000).takeIf { it } } == true)
         instrumentation.runOnMainSync { c.player.seekTo(10_000); c.player.setPlaying(false) }

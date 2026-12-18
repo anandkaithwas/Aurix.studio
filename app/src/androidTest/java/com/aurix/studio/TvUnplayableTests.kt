@@ -74,7 +74,7 @@ class TvUnplayableTests {
 
     /** Pressed Next onto the refused song: the one after it plays, and the refusal is said. */
     @Test fun nextOntoARefusedSongMovesOnToTheOneAfter() {
-        val (one, two) = tones("Prism TV refused before", "Prism TV refused after")
+        val (one, two) = tones("Aurix.Studio TV refused before", "Aurix.Studio TV refused after")
         play(listOf(one, bare, two))
         TvStress.waitFor(20_000, "the first song playing") { player.isPlaying.value && onNow() == one.title }
         instrumentation.runOnMainSync { player.next() }
@@ -84,8 +84,8 @@ class TvUnplayableTests {
 
     /** The report: nothing pressed, the first song ends, the next is refused. */
     @Test fun theFirstSongEndingIntoARefusedOneMovesOnToTheOneAfter() {
-        val one = tones("Prism TV refused ends", seconds = 24).single()
-        val two = tones("Prism TV refused then").single()
+        val one = tones("Aurix.Studio TV refused ends", seconds = 24).single()
+        val two = tones("Aurix.Studio TV refused then").single()
         play(listOf(one, bare, two))
         TvStress.waitFor(90_000, { "the song after the refused one, on ${onNow()}, said $said" }) { onNow() == two.title && player.isPlaying.value }
         // Reading ahead, the failure comes to the player as the ending song's: said once, of the song it's about.
@@ -98,8 +98,8 @@ class TvUnplayableTests {
      * too. It falls back to the song; refused as well, it's passed over; the song that ended isn't touched.
      */
     @Test fun aRefusedNextVideoIsPassedOverToo() {
-        val one = tones("Prism TV refused video ends", seconds = 24).single()
-        val two = tones("Prism TV refused video then").single()
+        val one = tones("Aurix.Studio TV refused video ends", seconds = 24).single()
+        val two = tones("Aurix.Studio TV refused video then").single()
         play(listOf(one, bare, two))
         TvStress.waitFor(20_000, "the first song playing") { player.isPlaying.value && onNow() == one.title }
         instrumentation.runOnMainSync { player.player!!.replaceMediaItem(1, bare.toMediaItem("unplayablevideo")) }
@@ -111,7 +111,7 @@ class TvUnplayableTests {
     /** Back onto a song refused a moment ago (the refusal's remembered: [PlaybackErrorsTest]): said again, on again. */
     @Test fun aRefusedSongGoneBackToMovesOnAgain() {
         signIn()
-        val (one, two) = tones("Prism TV refused again before", "Prism TV refused again after")
+        val (one, two) = tones("Aurix.Studio TV refused again before", "Aurix.Studio TV refused again after")
         play(listOf(one, bare, two))
         TvStress.waitFor(20_000, "the first song playing") { player.isPlaying.value && onNow() == one.title }
         instrumentation.runOnMainSync { player.next() }
@@ -126,7 +126,7 @@ class TvUnplayableTests {
 
     /** Nothing queued after the refused song, Autoplay still finding songs: they're waited for, and the music goes on. */
     @Test fun aRefusedLastSongWaitsForAutoplaysSongs() {
-        val (one, two) = tones("Prism TV refused autoplay", "Prism TV refused autoplay came")
+        val (one, two) = tones("Aurix.Studio TV refused autoplay", "Aurix.Studio TV refused autoplay came")
         play(listOf(one, bare))
         TvStress.waitFor(20_000, "the first song playing") { player.isPlaying.value && onNow() == one.title }
         // (What Autoplay looked for as the first song started has found nothing by now.)
@@ -145,16 +145,16 @@ class TvUnplayableTests {
     /** As the photo: signed in, every account client's refusal is "Video unavailable". */
     @Test fun signedInEveryClientRefusesAndTheMusicMovesOn() {
         signIn()
-        val one = tones("Prism TV refused signed in", seconds = 24).single()
-        val two = tones("Prism TV refused signed in after").single()
+        val one = tones("Aurix.Studio TV refused signed in", seconds = 24).single()
+        val two = tones("Aurix.Studio TV refused signed in after").single()
         play(listOf(one, bare, two))
         TvStress.waitFor(120_000, { "the song after the refused one, on ${onNow()}, said $said" }) { onNow() == two.title && player.isPlaying.value }
-        assertTrue("YouTube's words or Prism's, said ($said)", said.isNotEmpty())
+        assertTrue("YouTube's words or Aurix.Studio's, said ($said)", said.isNotEmpty())
     }
 
     /** Several refused in a row: passed over one after another to the next that plays. */
     @Test fun severalRefusedInARowAllMoveOn() {
-        val (one, two) = tones("Prism TV refused row before", "Prism TV refused row after")
+        val (one, two) = tones("Aurix.Studio TV refused row before", "Aurix.Studio TV refused row after")
         val refused = (2..4).map { bare.copy(id = "unplayable$it", title = "Refused $it") }
         play(listOf(one) + refused + two)
         TvStress.waitFor(20_000, "the first song playing") { player.isPlaying.value && onNow() == one.title }
@@ -164,7 +164,7 @@ class TvUnplayableTests {
 
     /** Nothing after the refused song: it says so and stops; not stuck loading, and Previous still works. */
     @Test fun aRefusedLastSongSaysSoAndStops() {
-        val one = tones("Prism TV refused only").single()
+        val one = tones("Aurix.Studio TV refused only").single()
         play(listOf(one, bare))
         TvStress.waitFor(20_000, "the first song playing") { player.isPlaying.value && onNow() == one.title }
         instrumentation.runOnMainSync { player.next() }
@@ -179,7 +179,7 @@ class TvUnplayableTests {
 
     /** A song that was skipped past: the failure already in hand doesn't then jump the song the listener picked. */
     @Test fun aPickMadeWhileARefusalIsInHandIsKept() {
-        val (one, two, three) = tones("Prism TV refused pick a", "Prism TV refused pick b", "Prism TV refused pick c")
+        val (one, two, three) = tones("Aurix.Studio TV refused pick a", "Aurix.Studio TV refused pick b", "Aurix.Studio TV refused pick c")
         play(listOf(one, bare, two, three))
         TvStress.waitFor(20_000, "the first song playing") { player.isPlaying.value && onNow() == one.title }
         instrumentation.runOnMainSync { player.next() }
@@ -194,7 +194,7 @@ class TvUnplayableTests {
 
     /** Next pressed while it stands stopped on a refused song (nothing was next then; a song's been added since). */
     @Test fun nextFromAStoppedRefusalPlays() {
-        val (one, two) = tones("Prism TV refused stopped", "Prism TV refused stopped next")
+        val (one, two) = tones("Aurix.Studio TV refused stopped", "Aurix.Studio TV refused stopped next")
         play(listOf(one, bare))
         TvStress.waitFor(20_000, "the first song playing") { player.isPlaying.value && onNow() == one.title }
         instrumentation.runOnMainSync { player.next() }

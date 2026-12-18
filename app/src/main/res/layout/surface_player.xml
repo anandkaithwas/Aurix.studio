@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism TV's music video (TvVideoSurface): a SurfaceView, so the picture goes to the display's own video layer and the
+<!-- Aurix.Studio TV's music video (TvVideoSurface): a SurfaceView, so the picture goes to the display's own video layer and the
      window over it (lyrics, scrim, controls) is drawn again only when they change. The phone keeps texture_player. -->
 <androidx.media3.ui.PlayerView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

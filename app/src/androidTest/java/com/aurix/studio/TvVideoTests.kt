@@ -62,7 +62,7 @@ class TvVideoTests {
     private fun lineUp(pictures: Boolean = false, withLyrics: Boolean = false) {
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        val titles = listOf("Prism TV video one", "Prism TV video two", "Prism TV video three")
+        val titles = listOf("Aurix.Studio TV video one", "Aurix.Studio TV video two", "Aurix.Studio TV video three")
         titles.forEach { tones += if (pictures) clip(it) else Fixture.tone(it, 90) }
         val local = Fixture.container.localMusic
         val end = System.currentTimeMillis() + 20_000
@@ -387,7 +387,7 @@ class TvVideoTests {
         assertTrue("the skips didn't reset the picture", frames().resets > before)
         waitFor(10_000) { player.videoMode.value }
         awaitPicture()
-        assertTrue(player.currentSong.value?.title == "Prism TV video three")
+        assertTrue(player.currentSong.value?.title == "Aurix.Studio TV video three")
         // Still on the video screen, the controls as they were.
         assertTrue(exists(TAG_VIDEO))
     }

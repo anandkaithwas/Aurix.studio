@@ -195,7 +195,7 @@ class ReleaseCheckSeed {
         val url = "https://lrclib.net/api/get".toHttpUrl().newBuilder()
             .addQueryParameter("track_name", s.title.substringBefore(" (")).addQueryParameter("artist_name", s.primaryArtist)
             .addQueryParameter("duration", s.durationSec.toString()).build()
-        val body = http.newCall(Request.Builder().url(url).header("User-Agent", "Prism release check (github.com/Yigder/Prism)").build()).execute()
+        val body = http.newCall(Request.Builder().url(url).header("User-Agent", "Aurix.Studio release check (github.com/anandkaithwas/Aurix.studio)").build()).execute()
             .use { r -> if (r.isSuccessful) r.body.string() else null } ?: return null
         val o = InnerTube.json.parseToJsonElement(body) as? JsonObject ?: return null
         return (o["syncedLyrics"] as? JsonPrimitive)?.takeIf { it.isString }?.content?.takeIf { it.isNotBlank() }

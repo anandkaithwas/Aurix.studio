@@ -170,7 +170,7 @@ class SettingsKitTest {
 
     @Test fun atLargeTextARowGrowsAndNothingIsCutOff() {
         val title = "Keep the screen on while the lyrics are showing on the player"
-        val value = "Only while a song is playing and Prism is the app in front"
+        val value = "Only while a song is playing and Aurix.Studio is the app in front"
         show(fontScale = 1.5f) { SettingsGroup(null) { PickRow(title, value) {} } }
         val row = compose.onNodeWithTag(SettingsTags.ROW_PICK).fetchSemanticsNode()
         val tall = with(compose.density) { row.size.height.toDp() }
@@ -642,7 +642,7 @@ class SettingsKitTest {
         var wifi by mutableStateOf(false)
         var taps = 0
         show {
-            if (open) RowsSheet("Streaming quality", { open = false }, info = "What Prism asks YouTube Music for.") {
+            if (open) RowsSheet("Streaming quality", { open = false }, info = "What Aurix.Studio asks YouTube Music for.") {
                 SwitchRow("Higher on Wi-Fi", wifi) { wifi = it }
                 PickRow("On mobile data", "Normal") { taps++ }
                 LinkRow("Clear the cache", action = true) { taps++ }

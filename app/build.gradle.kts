@@ -636,7 +636,7 @@ abstract class GeneratePrismIcons : DefaultTask() {
             out.append("        ), \"$dots\", \"$dotsFilled\")\n")
         }
         out.append("        else -> error(\"No drawing for icon \$name in design/icons\")\n    }\n}\n")
-        val dir = outputDir.get().asFile.resolve("com/prism/music/ui/theme").apply { mkdirs() }
+        val dir = outputDir.get().asFile.resolve("com/aurix/studio/ui/theme").apply { mkdirs() }
         dir.resolve("PrismIconData.kt").writeText(out.toString())
 
         val res = resDir.get().asFile.resolve("drawable").apply { deleteRecursively(); mkdirs() }

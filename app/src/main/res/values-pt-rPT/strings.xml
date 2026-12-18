@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">Reconhecer música</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">O Discord respondeu HTTP %1$s</string>
     <string name="the_page_came_back_empty">A página veio vazia</string>
     <string name="couldn_t_reach_discord">Não foi possível aceder ao Discord</string>
-    <string name="your_music_refracted">A tua música, refratada.</string>
+    <string name="your_music_refracted">A tua música, à tua maneira.</string>
     <string name="make_a_prism_account">Criar uma Aurix.Studio Account</string>
     <string name="kept_on_this_phone_no_email">Guardada neste telemóvel. Sem email, sem palavra-passe, sem servidor.</string>
     <string name="sign_in_with_google">Iniciar sessão com a Google</string>
@@ -1212,7 +1212,7 @@
     <string name="the_year_so_far_as_a">O ano até agora como um anel de luz dividida</string>
     <string name="cover">Capa</string>
     <string name="your_top_song_s_cover_sets">A capa da tua música mais ouvida define a cor</string>
-    <string name="prism_stripe">Risca de prisma</string>
+    <string name="prism_stripe">Aurix.Studio</string>
     <string name="a_band_of_refracted_light_down">Uma faixa de luz refratada num dos lados</string>
     <string name="spectrum_bars">Barras de espectro</string>
     <string name="your_months_as_big_bars_red">Os teus meses como barras grandes, do vermelho ao violeta</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">galeria github pull request contribuir partilhar tema</string>
     <string name="camera_theme_share_friend">câmara tema partilhar amigo</string>
     <string name="clipboard_theme_share">área de transferência tema partilhar colar</string>
-    <string name="prismlook_file_import_theme">prismlook ficheiro importar tema</string>
+    <string name="prismlook_file_import_theme">aurixlook ficheiro importar tema</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">agendar pôr do sol nascer do sol automático modo escuro noite hora tema</string>
     <string name="schedule_day_look_morning">agendar dia visual manhã</string>
     <string name="schedule_night_look_evening_dark">agendar noite visual tarde escuro</string>
@@ -2498,7 +2498,6 @@
     <string name="back">Voltar</string>
     <string name="what_s_new_in_prism">Novidades do Aurix.Studio %1$s</string>
     <string name="welcome_to_prism">Bem-vindo ao Aurix.Studio</string>
-    <string name="your_music_refracted_here_s_a">A tua música, refratada. Aqui tens uma visita de um minuto ao que pode fazer: desliza ou toca em Iniciar.</string>
     <string name="welcome_to_the_new_prism">Bem-vindo ao novo Aurix.Studio</string>
     <string name="prism_is_redrawn_from_the_ground">O Aurix.Studio %1$s foi redesenhado de raiz e faz mais do que nunca. Aqui tens uma visita de um minuto: desliza ou toca em Iniciar.</string>
     <string name="you_can_take_it_again_from">Podes fazê-la de novo em Definições → Cópia de segurança e sobre.</string>
@@ -4107,7 +4106,7 @@
     <string name="lyrics_glow">Brilho da letra</string>
     <string name="bold_card_s_bold_lines">Linhas a negrito do Cartão forte</string>
     <string name="glass_clear">Transparente</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">Aurix.Studio na TV</string>
     <string name="share_prism_with_a_tv">Partilhar o Aurix.Studio com uma TV</string>
     <string name="from_this_phone_over_your_wi_fi">Deste telemóvel, pela tua rede Wi-Fi</string>
@@ -5652,7 +5651,7 @@
     <string name="hl_show_in_lists">Mostrar nas listas</string>
     <string name="hl_show_on_artist_pages">Mostrar nas páginas de artista</string>
     <string name="allow_access_to_lossless_files_value">Necessário para encontrar os teus ficheiros lossless</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">Apoiar o Aurix.Studio</string>
     <string name="support_prism_info">O apoio paga os telemóveis de teste e as ferramentas com que o Aurix.Studio é feito. Todas as funcionalidades continuam gratuitas, apoies ou não. Abre o Ko-fi no navegador.</string>
     <string name="support_prism_keywords">doar donativo café obrigado ajudar programador apoiar</string>
@@ -5685,7 +5684,7 @@
     <string name="cn_spot_not_connected">Não ligado · playlists e favoritos</string>
     <string name="cn_other_services">Outros serviços</string>
     <string name="edge_to_edge_both">Capa e vídeo</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">O Android está a recusar efeitos de som neste momento. Reiniciar o telemóvel resolve.</string>
     <string name="tour_1876_canvas_title">O canvas do Spotify</string>
     <string name="tour_1876_canvas_about">Para quem tem sessão iniciada no Spotify no Aurix.Studio</string>

@@ -150,9 +150,9 @@ class IssueFixes1811Test {
     /** The update check's way round GitHub's API limit: the version from where "latest" redirects to. */
     @Test fun theLatestVersionIsReadFromTheReleasePagesRedirect() {
         val read = com.aurix.studio.data.UpdateChecker.Companion::versionFromLatestRedirect
-        assertEquals("1.8.1", read("https://github.com/Yigder/Prism/releases/tag/v1.8.1"))
-        assertEquals("1.8.1.1", read("https://github.com/Yigder/Prism/releases/tag/v1.8.1.1"))
-        assertEquals(null, read("https://github.com/Yigder/Prism/releases"))
+        assertEquals("1.8.1", read("https://github.com/anandkaithwas/Aurix.studio/releases/tag/v1.8.1"))
+        assertEquals("1.8.1.1", read("https://github.com/anandkaithwas/Aurix.studio/releases/tag/v1.8.1.1"))
+        assertEquals(null, read("https://github.com/anandkaithwas/Aurix.studio/releases"))
         assertEquals(null, read("https://github.com/login"))
         assertEquals(null, read(null))
     }

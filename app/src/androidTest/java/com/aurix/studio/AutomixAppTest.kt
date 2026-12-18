@@ -139,7 +139,7 @@ class AutomixAppTest {
             ).also { writeScan(it.id, t) }
         }
         Fixture.launch()
-        val exo: ExoPlayer = waitFor(20_000) { PlaybackServices.playerForTest } ?: error("Prism's playback service didn't start")
+        val exo: ExoPlayer = waitFor(20_000) { PlaybackServices.playerForTest } ?: error("Aurix.Studio's playback service didn't start")
         val mix: MixEngine = waitFor(5_000) { PlaybackServices.mixForTest } ?: error("no crossfade engine in the service")
         instrumentation.runOnMainSync { mix.testAutomix = true }
         instrumentation.runOnMainSync { c.player.playQueue(songs, 0, QueueSource(QueueKind.PLAYLIST, "Automix test")) }

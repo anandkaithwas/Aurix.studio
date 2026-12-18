@@ -52,7 +52,7 @@ class MiniLargeCoverTest {
     }
 
     @Test fun defaultIsOffAndNonCardStylesAreUnchanged() {
-        assertFalse("off as Prism comes", AppSettings().view.miniLargeCover)
+        assertFalse("off as Aurix.Studio comes", AppSettings().view.miniLargeCover)
         assertEquals(44.dp, miniArtSize(MiniPlayerStyle.CARD, largeCover = false))
         assertEquals(52.dp, miniArtSize(MiniPlayerStyle.CARD, largeCover = true))
         assertEquals(40.dp, miniArtSize(MiniPlayerStyle.SLIM, largeCover = false))

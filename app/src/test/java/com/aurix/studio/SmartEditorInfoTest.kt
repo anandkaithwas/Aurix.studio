@@ -61,7 +61,7 @@ class SmartEditorInfoTest {
     }
 
     @Test fun theEditorUsesThem() {
-        val source = File("src/main/java/com/prism/music/ui/components/SmartEditor.kt").readText()
+        val source = File("src/main/java/com/aurix/studio/ui/components/SmartEditor.kt").readText()
         assertTrue("RuleHeader(r.field, onRemove)" in source)
         assertTrue("SmartEditorTitle(if (existing == null)" in source)
     }

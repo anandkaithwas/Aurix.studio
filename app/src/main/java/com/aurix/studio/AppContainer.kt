@@ -370,7 +370,7 @@ class AppContainer(val app: Application) {
     val translator = com.aurix.studio.data.lyrics.LyricsTranslator(http, File(app.filesDir, "translations"))
     /** Artist pages' Wikipedia bios (1.8.2), kept with the artist pages. Asks nothing unless that switch is on. */
     val artistBios by lazy {
-        val wikipedia = com.aurix.studio.data.WikipediaBios(http, "Prism/${BuildConfig.VERSION_NAME} (https://github.com/Yigder/Prism)")
+        val wikipedia = com.aurix.studio.data.WikipediaBios(http, "Aurix.Studio/${BuildConfig.VERSION_NAME} (https://github.com/anandkaithwas/Aurix.studio)")
         com.aurix.studio.data.ArtistBios(File(app.filesDir, "offline/bios"), wikipedia::find)
     }
     val network = com.aurix.studio.data.NetworkState(app)

@@ -67,13 +67,13 @@ class IssueRound179Test {
         val ui = InstrumentationRegistry.getInstrumentation().uiAutomation
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         ui.grantRuntimePermission(Fixture.context.packageName, perm)
-        tone = addTone("Prism search tone")
+        tone = addTone("Aurix.Studio search tone")
         Fixture.launch()
         compose.tapTab("Library")
         compose.clickWhenFound(hasText("Local files") and hasClickAction(), 15_000)
         compose.waitUntil(30_000) { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
         compose.onNode(hasSetTextAction()).performTextInput("search tone")
-        compose.waitForText("Prism search tone", 30_000)
+        compose.waitForText("Aurix.Studio search tone", 30_000)
         compose.onNode(hasSetTextAction()).performTextClearance()
         compose.onNode(hasSetTextAction()).performTextInput("zzqx nothing")
         compose.waitForText("No matches")

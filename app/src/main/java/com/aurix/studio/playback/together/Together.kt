@@ -565,6 +565,6 @@ class Together(private val app: Application, private val c: AppContainer) {
         const val PORT = 47312
         private const val SERVICE_LABEL = "_prismlisten"
         private const val SERVICE = "$SERVICE_LABEL._tcp"
-        private const val NAME_PREFIX = "Prism · "
+        private const val NAME_PREFIX = "Aurix · "
     }
 }

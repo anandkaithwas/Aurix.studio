@@ -153,7 +153,7 @@ class ReplayWidgetTest {
             importer.applyMatch(db.imports().match(ImportKeys.songKey("Anti-Hero", "Taylor Swift"))!!, MatchResult(MatchStatus.SURE, ah, listOf(ah)))
 
             val prismOnly = ReplayWidgets.week(PrismPlays(db.plays()), now, ZoneOffset.UTC, DayOfWeek.MONDAY)
-            assertEquals("Prism's own plays: Starboy (last week's Creep isn't this week)", "p1", prismOnly.song?.songId)
+            assertEquals("Aurix.Studio's own plays: Starboy (last week's Creep isn't this week)", "p1", prismOnly.song?.songId)
             assertEquals("The Weeknd", prismOnly.artist?.artistName)
             val withSpotify = ReplayWidgets.week(CountedPlays(listOf(ImportSource.SPOTIFY), db.counted(), db.plays()), now, ZoneOffset.UTC, DayOfWeek.MONDAY)
             assertEquals("counting Spotify: Anti-Hero", "ah", withSpotify.song?.songId)

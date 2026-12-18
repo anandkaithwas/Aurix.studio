@@ -46,7 +46,7 @@ class RendererControl(http: OkHttpClient, val renderer: Renderer) : RendererLink
             .url(service.controlUrl)
             .post(body)
             .header("SOAPACTION", Soap.actionHeader(service.type, action))
-            .header("User-Agent", "Android UPnP/1.1 Prism/1.7")
+            .header("User-Agent", "Android UPnP/1.1 Aurix.Studio/1.7")
             .build()
         client.newCall(request).execute().use { r ->
             val text = r.body?.string().orEmpty()

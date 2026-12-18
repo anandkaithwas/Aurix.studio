@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">Rozpoznat skladbu</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">Discord odpověděl HTTP %1$s</string>
     <string name="the_page_came_back_empty">Stránka se vrátila prázdná</string>
     <string name="couldn_t_reach_discord">Nepodařilo se spojit s Discordem</string>
-    <string name="your_music_refracted">Tvoje hudba, rozložená do barev.</string>
+    <string name="your_music_refracted">Tvoje hudba, po tvém.</string>
     <string name="make_a_prism_account">Vytvořit Aurix.Studio Account</string>
     <string name="kept_on_this_phone_no_email">Uložený v tomto telefonu. Žádný e-mail, žádné heslo, žádný server.</string>
     <string name="sign_in_with_google">Přihlásit se přes Google</string>
@@ -1212,7 +1212,7 @@
     <string name="the_year_so_far_as_a">Dosavadní rok jako kruh rozloženého světla</string>
     <string name="cover">Obal</string>
     <string name="your_top_song_s_cover_sets">Barvu určuje obal tvé top skladby</string>
-    <string name="prism_stripe">Pruh hranolu</string>
+    <string name="prism_stripe">Aurix.Studio</string>
     <string name="a_band_of_refracted_light_down">Pruh lomeného světla podél jedné strany</string>
     <string name="spectrum_bars">Sloupce spektra</string>
     <string name="your_months_as_big_bars_red">Tvoje měsíce jako velké sloupce, od červené po fialovou</string>
@@ -1308,7 +1308,7 @@
     <string name="smart_shuffle_finds_played">Přehrané objevy Chytrého náhodného přehrávání</string>
     <string name="songs_recognized">Rozpoznané skladby</string>
     <string name="release_radar_finds">Objevy z Release Radaru</string>
-    <string name="your_year_in_prism">TVŮJ ROK V PRISMU</string>
+    <string name="your_year_in_prism">TVŮJ ROK V AURIX.STUDIO</string>
     <string name="more_than_listening">VÍC NEŽ\nPOSLECH</string>
     <string name="more_music">VÍC HUDBY</string>
     <string name="less_music">MÍŇ HUDBY</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">galerie github pull request přispět sdílet motiv</string>
     <string name="camera_theme_share_friend">fotoaparát motiv sdílet kamarád</string>
     <string name="clipboard_theme_share">schránka motiv sdílet</string>
-    <string name="prismlook_file_import_theme">prismlook soubor import motiv</string>
+    <string name="prismlook_file_import_theme">aurixlook soubor import motiv</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">plán západ východ slunce automatický tmavý režim noc čas motiv</string>
     <string name="schedule_day_look_morning">plán den vzhled ráno</string>
     <string name="schedule_night_look_evening_dark">plán noc vzhled večer tmavý</string>
@@ -1737,7 +1737,7 @@
     <string name="merge_liked_music_video_duplicate_same">sloučit oblíbené hudební video duplicitní stejná skladba dvakrát</string>
     <string name="hide_the_status_bar">Skrýt stavový řádek</string>
     <string name="status_bar_clock_notifications_full_screen">stavový řádek hodiny oznámení celá obrazovka pohlcující</string>
-    <string name="volume_independent_app_volume_prism_s">hlasitost nezávislá hlasitost aplikace vlastní prismu systém média</string>
+    <string name="volume_independent_app_volume_prism_s">hlasitost nezávislá hlasitost aplikace vlastní aurix systém média</string>
     <string name="lyrics_style">Styl textů</string>
     <string name="prism_classic_karaoke_bold_card_glow">Aurix klasický karaoke výrazná karta záře psací stroj klidný animace přejezd vyplnění</string>
     <string name="lyrics_bold_thin_light_heavy_font">texty tučné tenké slabé silné písmo tloušťka</string>
@@ -2498,7 +2498,6 @@
     <string name="back">Zpět</string>
     <string name="what_s_new_in_prism">Co je nového v Aurix.Studiou %1$s</string>
     <string name="welcome_to_prism">Vítej v Aurix.Studiou</string>
-    <string name="your_music_refracted_here_s_a">Tvoje hudba, rozložená do barev. Tady je minutová prohlídka toho, co umí: přejížděj, nebo klepni na Spustit.</string>
     <string name="welcome_to_the_new_prism">Vítej v novém Aurix.Studiou</string>
     <string name="prism_is_redrawn_from_the_ground">Aurix.Studio %1$s je překreslený od základu a umí víc než kdy dřív. Tady je minutová prohlídka: přejížděj, nebo klepni na Spustit.</string>
     <string name="you_can_take_it_again_from">Znovu ji můžeš projít v Nastavení → Záloha a o aplikaci.</string>
@@ -4160,7 +4159,7 @@
     <string name="lyrics_glow">Záře textů</string>
     <string name="bold_card_s_bold_lines">Tučné řádky Výrazné karty</string>
     <string name="glass_clear">Průhledné</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">Aurix.Studio v televizi</string>
     <string name="share_prism_with_a_tv">Sdílet Aurix.Studio s televizí</string>
     <string name="from_this_phone_over_your_wi_fi">Z tohoto telefonu přes Wi-Fi</string>
@@ -5731,7 +5730,7 @@
     <string name="hl_show_in_lists">Zobrazovat v seznamech</string>
     <string name="hl_show_on_artist_pages">Zobrazovat na stránkách interpretů</string>
     <string name="allow_access_to_lossless_files_value">Potřeba k nalezení tvých bezztrátových souborů</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">Podpořit Aurix.Studio</string>
     <string name="support_prism_info">Podpora platí testovací telefony a nástroje, se kterými Aurix.Studio vzniká. Všechny funkce zůstávají zdarma, ať Aurix.Studio podpoříš, nebo ne. Otevře Ko-fi v prohlížeči.</string>
     <string name="support_prism_keywords">dar příspěvek káva poděkování pomoc vývojáři podpora</string>
@@ -5764,7 +5763,7 @@
     <string name="cn_spot_not_connected">Nepřipojeno · playlisty a lajky</string>
     <string name="cn_other_services">Další služby</string>
     <string name="edge_to_edge_both">Obal i video</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Android teď odmítá zvukové efekty. Pomůže restart telefonu.</string>
     <string name="tour_1876_canvas_title">Canvas ze Spotify</string>
     <string name="tour_1876_canvas_about">Pro ty, kdo jsou v Aurix.Studio přihlášení do Spotify</string>

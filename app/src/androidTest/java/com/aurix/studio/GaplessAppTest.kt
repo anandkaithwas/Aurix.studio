@@ -107,7 +107,7 @@ class GaplessAppTest {
         val one = song(fileA, 1)
         val two = song(fileB, 2)
         Fixture.launch()
-        val exo = waitFor(20_000) { PlaybackServices.playerForTest } ?: error("Prism's playback service didn't start")
+        val exo = waitFor(20_000) { PlaybackServices.playerForTest } ?: error("Aurix.Studio's playback service didn't start")
 
         // What the player reports.
         val made = AtomicInteger()

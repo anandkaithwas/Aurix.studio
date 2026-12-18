@@ -41,7 +41,7 @@ class LikeWaitingTest {
         val third = LikeWaiting.settle(mapOf("a" to WaitingLike(true, now, tries = 3)), remote = emptySet())
         assertEquals("told once", listOf("a"), third.givenUp)
         assertEquals(emptyList<Pair<String, Boolean>>(), third.resend)
-        assertTrue("still kept liked in Prism", third.still.getValue("a").told)
+        assertTrue("still kept liked in Aurix.Studio", third.still.getValue("a").told)
         assertEquals(setOf("a"), LikeWaiting.keepLiked(third.still))
 
         val after = LikeWaiting.settle(third.still, remote = emptySet())

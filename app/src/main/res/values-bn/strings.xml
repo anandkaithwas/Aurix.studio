@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">গান শনাক্ত করুন</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">Discord HTTP %1$s উত্তর দিয়েছে</string>
     <string name="the_page_came_back_empty">পেজটি খালি ফিরে এসেছে</string>
     <string name="couldn_t_reach_discord">Discord-এ পৌঁছানো যায়নি</string>
-    <string name="your_music_refracted">আপনার গান, প্রতিসরিত।</string>
+    <string name="your_music_refracted">আপনার গান, আপনার মতো করে।</string>
     <string name="make_a_prism_account">Aurix.Studio Account তৈরি করুন</string>
     <string name="kept_on_this_phone_no_email">এই ফোনেই রাখা হয়। কোনো ইমেল নেই, পাসওয়ার্ড নেই, সার্ভার নেই।</string>
     <string name="sign_in_with_google">Google দিয়ে সাইন ইন করুন</string>
@@ -1212,7 +1212,7 @@
     <string name="the_year_so_far_as_a">এ পর্যন্ত বছরটি বর্ণালি আলোর একটি রিং হিসেবে</string>
     <string name="cover">কভার</string>
     <string name="your_top_song_s_cover_sets">আপনার সেরা গানের কভার রং ঠিক করে</string>
-    <string name="prism_stripe">প্রিজম স্ট্রাইপ</string>
+    <string name="prism_stripe">Aurix.Studio</string>
     <string name="a_band_of_refracted_light_down">এক পাশ বেয়ে প্রতিসরিত আলোর একটি পট্টি</string>
     <string name="spectrum_bars">বর্ণালি বার</string>
     <string name="your_months_as_big_bars_red">আপনার মাসগুলো বড় বার হিসেবে, লাল থেকে বেগুনি</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">গ্যালারি github pull request অবদান শেয়ার থিম</string>
     <string name="camera_theme_share_friend">ক্যামেরা থিম শেয়ার বন্ধু</string>
     <string name="clipboard_theme_share">ক্লিপবোর্ড থিম শেয়ার</string>
-    <string name="prismlook_file_import_theme">prismlook ফাইল ইমপোর্ট থিম</string>
+    <string name="prismlook_file_import_theme">aurixlook ফাইল ইমপোর্ট থিম</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">সময়সূচি সূর্যাস্ত সূর্যোদয় স্বয়ংক্রিয় ডার্ক মোড রাতের সময় থিম</string>
     <string name="schedule_day_look_morning">সময়সূচি দিনের লুক সকাল</string>
     <string name="schedule_night_look_evening_dark">সময়সূচি রাতের লুক সন্ধ্যা গাঢ়</string>
@@ -2498,7 +2498,6 @@
     <string name="back">ফিরে যান</string>
     <string name="what_s_new_in_prism">Aurix.Studio %1$s-এ নতুন কী</string>
     <string name="welcome_to_prism">Aurix.Studio-এ স্বাগতম</string>
-    <string name="your_music_refracted_here_s_a">আপনার গান, প্রতিসরিত। এটি কী কী পারে তার এক মিনিটের পরিচিতি: সোয়াইপ করুন, বা শুরু করুন ট্যাপ করুন।</string>
     <string name="welcome_to_the_new_prism">নতুন Aurix.Studio-এ স্বাগতম</string>
     <string name="prism_is_redrawn_from_the_ground">Aurix.Studio %1$s একেবারে নতুন করে আঁকা হয়েছে আর আগের চেয়ে অনেক বেশি কিছু করে। এক মিনিটের পরিচিতি: সোয়াইপ করুন, বা শুরু করুন ট্যাপ করুন।</string>
     <string name="you_can_take_it_again_from">সেটিংস → ব্যাকআপ ও সম্পর্কে থেকে আবার দেখতে পারবেন।</string>
@@ -4054,7 +4053,7 @@
     <string name="lyrics_glow">লিরিক্সের আভা</string>
     <string name="bold_card_s_bold_lines">বোল্ড কার্ডের মোটা লাইন</string>
     <string name="glass_clear">স্বচ্ছ</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">টিভিতে Aurix.Studio</string>
     <string name="share_prism_with_a_tv">টিভির সঙ্গে Aurix.Studio শেয়ার করুন</string>
     <string name="from_this_phone_over_your_wi_fi">এই ফোন থেকে, আপনার Wi-Fi-এর মাধ্যমে</string>
@@ -5573,7 +5572,7 @@
     <string name="hl_show_in_lists">তালিকায় দেখান</string>
     <string name="hl_show_on_artist_pages">শিল্পীর পেজে দেখান</string>
     <string name="allow_access_to_lossless_files_value">আপনার লসলেস ফাইল খুঁজে পেতে দরকার</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">Aurix.Studio-কে সহায়তা করুন</string>
     <string name="support_prism_info">সহায়তার টাকায় টেস্ট ফোন আর যেসব টুল দিয়ে Aurix.Studio বানানো হয়, সেগুলো চলে। আপনি সহায়তা করুন বা না করুন, সব ফিচার বিনামূল্যেই থাকবে। আপনার ব্রাউজারে Ko-fi খোলে।</string>
     <string name="support_prism_keywords">দান টিপ কফি ধন্যবাদ সাহায্য ডেভেলপার সহায়তা</string>
@@ -5606,7 +5605,7 @@
     <string name="cn_spot_not_connected">সংযুক্ত নয় · প্লেলিস্ট আর লাইক</string>
     <string name="cn_other_services">অন্যান্য সেবা</string>
     <string name="edge_to_edge_both">কভার আর ভিডিও</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Android এখন সাউন্ড ইফেক্ট দিচ্ছে না। ফোন রিস্টার্ট করলে ঠিক হয়ে যায়।</string>
     <string name="tour_1876_canvas_title">Spotify-এর Canvas</string>
     <string name="tour_1876_canvas_about">যাঁরা Aurix.Studio-এ Spotify-এ সাইন ইন করেছেন তাঁদের জন্য</string>

@@ -36,12 +36,12 @@ class TvInstall(private val apk: () -> File?) {
         if (req.method != "GET" && req.method != "HEAD") { res.text(405, "GET only", mapOf("Allow" to "GET, HEAD")); return }
         // A page elsewhere pointing its own name at this phone (DNS rebinding) is refused, as on the other servers.
         if (!Lan.hostIsLocalName(req.header("host"))) { res.text(403, "Forbidden"); return }
-        if (req.path != "/" && !req.path.equals("/Prism.apk", ignoreCase = true)) { res.text(404, "Not found"); return }
+        if (req.path != "/" && !req.path.equals("/Aurix.Studio.apk", ignoreCase = true)) { res.text(404, "Not found"); return }
         val file = apk() ?: run { res.text(404, "Not found"); return }
         val total = file.length()
         val headers = linkedMapOf(
             "Content-Type" to MIME,
-            "Content-Disposition" to "attachment; filename=\"Prism.apk\"",
+            "Content-Disposition" to "attachment; filename=\"Aurix.Studio.apk\"",
             "Accept-Ranges" to "bytes",
             "Cache-Control" to "no-store",
         )
@@ -79,10 +79,10 @@ class TvInstall(private val apk: () -> File?) {
         const val MIME = "application/vnd.android.package-archive"
 
         /**
-         * The AFTVnews Downloader code for `releases/latest/download/Prism.apk` (go.aftvnews.com; codes are permanent and
-         * the link always names the newest release). Also aftv.news/8986606 in a browser.
+         * The AFTVnews Downloader code for Aurix.Studio's `releases/latest/download/Aurix.Studio.apk`: make one at
+         * go.aftvnews.com (codes are permanent) and put it here. Blank: the code isn't offered anywhere in the app.
          */
-        const val DOWNLOADER_CODE = "8986606"
+        const val DOWNLOADER_CODE = ""
 
         /** The installed copy when it's one file (sideloaded Prism always is); null for a copy installed in parts. */
         fun installedApk(info: android.content.pm.ApplicationInfo): File? =

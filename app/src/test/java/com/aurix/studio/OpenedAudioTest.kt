@@ -89,7 +89,7 @@ class OpenedAudioTest {
         // Others' files play.
         assertFalse(own("file:///sdcard/Music/a.mp3"))
         assertFalse(own("file:///storage/emulated/0/Android/data/com.other.app/files/a.mp3"))
-        assertFalse("another app whose name only starts like Prism's", own("file:///data/user/0/$pkg.dev2/files/a.mp3"))
+        assertFalse("another app whose name only starts like Aurix.Studio's", own("file:///data/user/0/$pkg.dev2/files/a.mp3"))
         // A path that can't be resolved isn't trusted.
         assertTrue(OpenedAudio.prismsOwn(Uri.parse("file:///sdcard/a.mp3"), pkg, dirs, emptySet()) { null })
     }
@@ -101,7 +101,7 @@ class OpenedAudioTest {
         assertTrue("a provider listed for the app", own("content://androidx.car.app.connection/x", setOf("androidx.car.app.connection")))
         assertFalse(own(content.toString()))
         assertFalse(own("content://media/external/audio/media/12"))
-        assertFalse("not Prism's, though it starts the same", own("content://$pkg" + "x.files/a.mp3"))
+        assertFalse("not Aurix.Studio's, though it starts the same", own("content://$pkg" + "x.files/a.mp3"))
     }
 
     /** As the app asks it: its own package, folders and providers. */

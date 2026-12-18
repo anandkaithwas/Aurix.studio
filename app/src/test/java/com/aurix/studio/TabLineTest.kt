@@ -82,7 +82,7 @@ class TabLineTest {
 
     @Test fun theLineGoesWhenHidden() {
         val docked: @Composable () -> Unit = { TabItem(tab, true, NavLabels.ALWAYS, 0f, Modifier.size(96.dp, 64.dp), line = true) {} }
-        assertTrue("drawn as Prism comes", topPixels(false, docked) > 10)
+        assertTrue("drawn as Aurix.Studio comes", topPixels(false, docked) > 10)
         assertEquals("hidden", 0, topPixels(true, docked))
     }
 

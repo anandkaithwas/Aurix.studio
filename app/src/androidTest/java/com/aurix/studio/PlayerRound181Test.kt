@@ -76,7 +76,7 @@ class PlayerRound181Test {
     /** #308: tapping a line while paused moves the music there, and the lyrics with it (they stayed on the old line). */
     @Test fun aLineTappedWhilePausedBecomesTheSungLine() {
         val lrc = (0 until 12).joinToString("\n") { i -> "[00:%02d.00]Line number ${i + 1} of the tone".format(i * 8) }
-        play("Prism paused lyrics tone", lrc)
+        play("Aurix.Studio paused lyrics tone", lrc)
         openPlayer()
         compose.clickWhenFound(hasContentDescription(tr(R.string.lyrics)) and hasClickAction(), 15_000)
         compose.waitUntil(15_000) { compose.onAllNodes(hasText("Line number 1 of the tone", substring = true) and isSelected()).fetchSemanticsNodes().isNotEmpty() }
@@ -92,7 +92,7 @@ class PlayerRound181Test {
 
     /** #292: Start radio on the song playing keeps it playing where it is, the radio lined up after it. */
     @Test fun startRadioKeepsTheSongPlaying() {
-        val song = play("Prism radio tone")
+        val song = play("Aurix.Studio radio tone")
         instrumentation.runOnMainSync { player.seekTo(40_000) }
         val end = System.currentTimeMillis() + 5_000
         while (position() < 40_000 && System.currentTimeMillis() < end) Thread.sleep(100)
@@ -107,7 +107,7 @@ class PlayerRound181Test {
     /** #276: in the Cover layout, a swipe down above the cover closes the player (it only worked on the cover). */
     @Test fun aSwipeDownAboveTheCoverClosesThePlayer() {
         runBlocking { Fixture.container.settings.setPlayerLayout(PlayerLayout.COVER) }
-        play("Prism cover layout tone")
+        play("Aurix.Studio cover layout tone")
         openPlayer()
         // From the top edge of the cover's room, above the cover itself.
         compose.onAllNodes(hasTestTag("playerArtBox")).onFirst().performTouchInput { swipeDown(startY = top + 4f, endY = top + height * 0.7f) }
@@ -116,13 +116,13 @@ class PlayerRound181Test {
 
     /** Reddit (1.8.1): play / pause can be left off the mini player, as Next can; on by default. */
     @Test fun theMiniPlayersPlayButtonCanGo() {
-        play("Prism mini player tone")
+        play("Aurix.Studio mini player tone")
         instrumentation.runOnMainSync { player.setPlaying(false) }
         val miniPlay = hasContentDescription(tr(R.string.play_pause))
         compose.waitUntil(10_000) { compose.onAllNodes(miniPlay).fetchSemanticsNodes().isNotEmpty() }
         runBlocking { Fixture.container.settings.setMiniPlayButton(false) }
         compose.waitUntil(10_000) { compose.onAllNodes(miniPlay).fetchSemanticsNodes().isEmpty() }
         // The song's still there to open.
-        assertTrue(compose.onAllNodes(hasText("Prism mini player tone", substring = true)).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(compose.onAllNodes(hasText("Aurix.Studio mini player tone", substring = true)).fetchSemanticsNodes().isNotEmpty())
     }
 }

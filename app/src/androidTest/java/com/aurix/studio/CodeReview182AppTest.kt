@@ -109,7 +109,7 @@ class CodeReview182AppTest {
 
     @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
     @Test fun aSkipBeforeAStuckSongsRetryKeepsTheNextSongAtItsStart() {
-        val (_, second) = songs("Prism retry tone one", "Prism retry tone two")
+        val (_, second) = songs("Aurix.Studio retry tone one", "Aurix.Studio retry tone two")
         compose.waitUntil(20_000) { PlaybackServices.failForTest != null && onMain { player.position } > 1_000 }
         main { player.seekTo(60_000) }
         compose.waitUntil(5_000) { onMain { player.position } >= 60_000 }
@@ -257,7 +257,7 @@ class CodeReview182AppTest {
 
     @Test fun pulledDownWithTheCoverFlyingBackThenOpenedAgainItsInPlace() {
         runBlocking { settings.setCoverFlight(true); settings.setCoverFlightBack(true) }
-        songs("Prism reopen flight tone")
+        songs("Aurix.Studio reopen flight tone")
         compose.waitUntil(15_000) { shown("miniPlayer") }
         openPlayer()
         compose.waitUntil(5_000) { !CoverFlight.flying && CoverFlight.player != null }
@@ -274,7 +274,7 @@ class CodeReview182AppTest {
     }
 
     @Test fun slidingClosedThenOpenedAgainItsInPlace() {
-        songs("Prism reopen slide tone")
+        songs("Aurix.Studio reopen slide tone")
         compose.waitUntil(15_000) { shown("miniPlayer") }
         openPlayer()
         Thread.sleep(600)

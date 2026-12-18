@@ -33,7 +33,7 @@ class PlayerScreenOnTest {
     @Test fun theRuleInEveryCase() {
         for (switchOn in listOf(false, true)) for (open in listOf(false, true)) for (playing in listOf(false, true))
             assertEquals("switch $switchOn, open $open, playing $playing", switchOn && open && playing, playerKeepsScreenOn(switchOn, open, playing))
-        assertFalse("off as Prism comes", AppSettings().behavior.playerScreenOn)
+        assertFalse("off as Aurix.Studio comes", AppSettings().behavior.playerScreenOn)
     }
 
     private fun flagOn() = compose.activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON != 0

@@ -30,7 +30,7 @@ class ThemeGalleryTest {
         val text = File(folder, "index.json").readText()
         val raw = Regex("\"id\"\\s*:").findAll(text).count()
         val looks = LookGallery.parse(text, kinds)
-        assertEquals("Entries Prism would skip (bad id, repeated id, bad code or file name)", raw, looks.size)
+        assertEquals("Entries Aurix.Studio would skip (bad id, repeated id, bad code or file name)", raw, looks.size)
         looks.forEach { g ->
             assertTrue("${g.entry.id}: name up to 40", g.entry.name.length <= 40)
             assertTrue("${g.entry.id}: note up to 80", g.entry.note.length <= 80)

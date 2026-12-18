@@ -115,7 +115,7 @@ class LyricsSingMergeTest {
     @Test fun translateIntoAndTheBackgroundAreStillOneControlEach() {
         assertEquals(tr(R.string.off), translateLabel(translateToMerged(false, "de")))
         assertEquals(tr(R.string.german), translateLabel(translateToMerged(true, "de")))
-        assertEquals("a language Prism doesn't list is the phone's", tr(R.string.phone_s_language), translateLabel(translateToMerged(true, "xx")))
+        assertEquals("a language Aurix.Studio doesn't list is the phone's", tr(R.string.phone_s_language), translateLabel(translateToMerged(true, "xx")))
         assertEquals("the six backgrounds and Bold card", LyricsBackground.entries.size + 1, LS_BEHIND.toSet().size)
         assertEquals(1, LS_BEHIND.count { it.card })
     }
@@ -136,7 +136,7 @@ class LyricsSingMergeTest {
 
     @Test fun resetListsWhatChangedAndNothingElse() {
         val d = AppSettings()
-        assertEquals("as Prism comes: nothing to reset", emptyList<String>(), lyricsSingChanges(d, d))
+        assertEquals("as Aurix.Studio comes: nothing to reset", emptyList<String>(), lyricsSingChanges(d, d))
         val changed = d.copy(behavior = d.behavior.copy(lyricsOffsetMs = 120), lyrics = d.lyrics.copy(sourceButton = !d.lyrics.sourceButton, font = "SYSTEM"))
         val lines = lyricsSingChanges(changed, d)
         assertEquals(lines.toString(), 3, lines.size)

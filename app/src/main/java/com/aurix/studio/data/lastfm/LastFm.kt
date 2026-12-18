@@ -196,7 +196,7 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
     suspend fun recentTracksPage(page: Int, perPage: Int = 200, from: Long? = null): String = withContext(Dispatchers.IO) {
         val name = _user.value ?: throw IOException("Last.fm isn't connected")
         val url = recentTracksUrl(name, page, perPage, from, KEY)
-        val req = Request.Builder().url(url).header("User-Agent", "Prism/${BuildConfig.VERSION_NAME}").build()
+        val req = Request.Builder().url(url).header("User-Agent", "Aurix.Studio/${BuildConfig.VERSION_NAME}").build()
         http.newCall(req).execute().use { r ->
             val body = r.body.string()
             if (!r.isSuccessful) throw IOException(tr(R.string.last_fm_answered_http, r.code))
@@ -219,7 +219,7 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
             add("api_sig", signature(all, SECRET))
             add("format", "json")
         }.build()
-        val req = Request.Builder().url(API).post(form).header("User-Agent", "Prism/${BuildConfig.VERSION_NAME}").build()
+        val req = Request.Builder().url(API).post(form).header("User-Agent", "Aurix.Studio/${BuildConfig.VERSION_NAME}").build()
         http.newCall(req).execute().use { r ->
             val obj = runCatching { json.parseToJsonElement(r.body.string()).jsonObject }.getOrNull() ?: throw IOException(tr(R.string.last_fm_answered_http, r.code))
             obj["error"]?.jsonPrimitive?.intOrNull?.let { code ->

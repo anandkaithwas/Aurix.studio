@@ -233,13 +233,13 @@ class TvDesignTest {
             "The update banner comes first when there is one; with nothing playing, focus opens on the first Quick pick.",
             listOf(
                 Step("tv_home/row0/0", "opens here", "OK plays it"),
-                Step("tv_home/update", "↑", "Update downloads and installs Prism (Android asks once)"),
+                Step("tv_home/update", "↑", "Update downloads and installs Aurix.Studio (Android asks once)"),
             ),
         ) { inShell(TvSection.HOME) { TvHomeScreen("Good evening", null, shelves, noop, noop, noop, { _, _ -> }, banner = { TvUpdateBanner("1.8.1", noop) }) } }
 
         shoot(
             "nav", "The side navigation, open",
-            "Opens wide while it has focus: Home, Search, Library, Settings. Right goes back into the page; Back on Home leaves Prism (the music keeps playing).",
+            "Opens wide while it has focus: Home, Search, Library, Settings. Right goes back into the page; Back on Home leaves Aurix.Studio (the music keeps playing).",
             listOf(
                 Step("tv_nav/HOME", "←", "from the page"),
                 Step("tv_nav/SEARCH", "↓", ""), Step("tv_nav/LIBRARY", "↓", ""), Step("tv_nav/SETTINGS", "↓", ""),
@@ -262,7 +262,7 @@ class TvDesignTest {
 
         shoot(
             "lyrics", "Lyrics",
-            "Big, in the listener's lyrics style (here Prism's own, word by word). Up/Down pick a line, OK plays from it; Back to the player.",
+            "Big, in the listener's lyrics style (here Aurix.Studio's own, word by word). Up/Down pick a line, OK plays from it; Back to the player.",
             listOf(Step("tv_lyrics/lines", "opens here", "the lyrics are one focus: ↑ ↓ pick a line, OK plays from there")),
         ) { TvLyricsScreen(now, lyrics, clock, accent = Color(0xFFFF4D5E)) }
 
@@ -362,12 +362,12 @@ class TvDesignTest {
 
         shoot(
             "ambient", "Ambient screen",
-            "After a few minutes without the remote while music plays, the screen dims to this instead of the TV's own screensaver covering the lyrics. Everything drifts slowly (burn-in safe); any key brings back where you were. Also Prism's system screensaver, and the phone's desk mode (#265, off by default).",
+            "After a few minutes without the remote while music plays, the screen dims to this instead of the TV's own screensaver covering the lyrics. Everything drifts slowly (burn-in safe); any key brings back where you were. Also Aurix.Studio's system screensaver, and the phone's desk mode (#265, off by default).",
             emptyList(),
         ) { TvAmbientScreen(now, "Every wave a little closer now", "21:47", drift = DpOffset(6.dp, -4.dp), accent = Color(0xFFFF4D5E)) }
 
         val groups = listOf(
-            TvSettingGroup("Account", PrismIcons.Person, listOf(TvSetting("Signed in as Alex", "alex@example.com"), TvSetting("Sign in with your phone", "Send your account from Prism on your phone"), TvSetting("Use your phone as a remote", "Pair a phone"), TvSetting("Sign out"))),
+            TvSettingGroup("Account", PrismIcons.Person, listOf(TvSetting("Signed in as Alex", "alex@example.com"), TvSetting("Sign in with your phone", "Send your account from Aurix.Studio on your phone"), TvSetting("Use your phone as a remote", "Pair a phone"), TvSetting("Sign out"))),
             TvSettingGroup("Language", PrismIcons.Translate, emptyList()),
             TvSettingGroup("Sound", PrismIcons.Equalizer, listOf(TvSetting("Sound quality", "High"), TvSetting("Same loudness for every song", on = true, info = "Songs play at about the same loudness, so a quiet one doesn't make you reach for the remote."))),
             TvSettingGroup("Lyrics", PrismIcons.Lyrics, emptyList()),
@@ -402,7 +402,7 @@ class TvDesignTest {
 
         shoot(
             "welcome", "First run: welcome",
-            "Prism opens in the TV's language. Signing in with the phone avoids typing a Google sign-in with a remote.",
+            "Aurix.Studio opens in the TV's language. Signing in with the phone avoids typing a Google sign-in with a remote.",
             listOf(Step("tv_welcome/phone", "opens here", ""), Step("tv_welcome/skip", "→", "continue without an account")),
         ) { TvWelcomeScreen(noop, noop) }
 
@@ -414,7 +414,7 @@ class TvDesignTest {
 
         shoot(
             "colors", "Settings → Colors",
-            "The highlights' light: Spectrum (as Prism comes) or White light (monochrome). The phone's own Color setting, so both agree.",
+            "The highlights' light: Spectrum (as Aurix.Studio comes) or White light (monochrome). The phone's own Color setting, so both agree.",
             listOf(Step("tv_light/spectrum", "opens here", ""), Step("tv_light/white", "→", "white ring and lines")),
         ) {
             Box(Modifier.fillMaxSize()) {

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">Känn igen låt</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">Discord svarade HTTP %1$s</string>
     <string name="the_page_came_back_empty">Sidan kom tillbaka tom</string>
     <string name="couldn_t_reach_discord">Det gick inte att nå Discord</string>
-    <string name="your_music_refracted">Din musik, bruten i ljus.</string>
+    <string name="your_music_refracted">Din musik, på ditt sätt.</string>
     <string name="make_a_prism_account">Skapa ett Aurix.Studio Account</string>
     <string name="kept_on_this_phone_no_email">Sparas på den här telefonen. Ingen e-post, inget lösenord, ingen server.</string>
     <string name="sign_in_with_google">Logga in med Google</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">galleri github pull request bidra dela tema</string>
     <string name="camera_theme_share_friend">kamera tema dela vän</string>
     <string name="clipboard_theme_share">urklipp tema dela</string>
-    <string name="prismlook_file_import_theme">prismlook fil importera tema</string>
+    <string name="prismlook_file_import_theme">aurixlook fil importera tema</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">schema solnedgång soluppgång automatiskt mörkt läge natt tid tema</string>
     <string name="schedule_day_look_morning">schema dag look morgon</string>
     <string name="schedule_night_look_evening_dark">schema natt look kväll mörk</string>
@@ -1737,7 +1737,7 @@
     <string name="merge_liked_music_video_duplicate_same">slå ihop gillade musikvideo dubblett samma låt två gånger</string>
     <string name="hide_the_status_bar">Dölj statusfältet</string>
     <string name="status_bar_clock_notifications_full_screen">statusfält klocka aviseringar helskärm uppslukande</string>
-    <string name="volume_independent_app_volume_prism_s">volym oberoende appvolym prisms egen system media</string>
+    <string name="volume_independent_app_volume_prism_s">volym oberoende appvolym aurix egen system media</string>
     <string name="lyrics_style">Stil för låttexter</string>
     <string name="prism_classic_karaoke_bold_card_glow">Aurix klassisk karaoke fet kort glöd skrivmaskin lugn animation svep fyllning</string>
     <string name="lyrics_bold_thin_light_heavy_font">låttext fet tunn lätt kraftig typsnitt vikt</string>
@@ -2498,7 +2498,6 @@
     <string name="back">Tillbaka</string>
     <string name="what_s_new_in_prism">Nytt i Aurix.Studio %1$s</string>
     <string name="welcome_to_prism">Välkommen till Aurix.Studio</string>
-    <string name="your_music_refracted_here_s_a">Din musik, bruten i ljus. Här är en minuts rundtur bland vad den kan: svep, eller tryck på Starta.</string>
     <string name="welcome_to_the_new_prism">Välkommen till nya Aurix.Studio</string>
     <string name="prism_is_redrawn_from_the_ground">Aurix.Studio %1$s är omgjort från grunden och kan mer än någonsin. Här är en minuts rundtur: svep, eller tryck på Starta.</string>
     <string name="you_can_take_it_again_from">Du kan ta den igen från Inställningar → Säkerhetskopia &amp; om.</string>
@@ -4054,7 +4053,7 @@
     <string name="lyrics_glow">Låttextens glöd</string>
     <string name="bold_card_s_bold_lines">Fet korts feta rader</string>
     <string name="glass_clear">Klar</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">Aurix.Studio på en TV</string>
     <string name="share_prism_with_a_tv">Dela Aurix.Studio med en TV</string>
     <string name="from_this_phone_over_your_wi_fi">Från den här telefonen, över ditt Wi-Fi</string>
@@ -5573,7 +5572,7 @@
     <string name="hl_show_in_lists">Visa i listor</string>
     <string name="hl_show_on_artist_pages">Visa på artistsidor</string>
     <string name="allow_access_to_lossless_files_value">Behövs för att hitta dina förlustfria filer</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">Stöd Aurix.Studio</string>
     <string name="support_prism_info">Stödet betalar testtelefonerna och verktygen som Aurix.Studio görs med. Alla funktioner förblir gratis, oavsett om du stöder det eller inte. Öppnar Ko-fi i webbläsaren.</string>
     <string name="support_prism_keywords">donera dricks kaffe tack hjälp utvecklaren stöd</string>
@@ -5606,7 +5605,7 @@
     <string name="cn_spot_not_connected">Inte ansluten · spellistor och gillade låtar</string>
     <string name="cn_other_services">Andra tjänster</string>
     <string name="edge_to_edge_both">Omslag och video</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Android vägrar just nu ljudeffekter. Det löser sig om du startar om telefonen.</string>
     <string name="tour_1876_canvas_title">Spotifys canvas</string>
     <string name="tour_1876_canvas_about">För dig som är inloggad på Spotify i Aurix.Studio</string>

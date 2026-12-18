@@ -851,7 +851,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             flushPlayTime()
             saveEpisodePosition()
             android.util.Log.i("PrismControl", "swiped away while paused: stopping, notification closed until something plays")
-            AudioDiagnostics.log("control", "swiped away while paused: Prism stops until something plays")
+            AudioDiagnostics.log("control", "swiped away while paused: Aurix.Studio stops until something plays")
             setNotificationClosed(true)
             player.stop()
             stopSelf()
@@ -1180,7 +1180,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     private fun closedFromNotification() {
         if (player.isPlaying) return
         android.util.Log.i("PrismControl", "the notification was swiped away: stopping until something plays")
-        AudioDiagnostics.log("control", "the notification was swiped away: Prism stops until something plays")
+        AudioDiagnostics.log("control", "the notification was swiped away: Aurix.Studio stops until something plays")
         setNotificationClosed(true)
         flushPlayTime()
         saveEpisodePosition()
@@ -1792,7 +1792,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 val after = com.aurix.studio.data.PlayCount.accountAfterMs(c.settings.current.behavior)
                 if (after > 0) while (trackedSong?.id == song.id && heardMs() < after) delay(500)
                 // #296: nothing goes to the account's history while history is paused.
-                if (com.aurix.studio.data.HistoryPause.paused(c.settings.current.behavior)) AudioDiagnostics.log("history", "${song.id}: not sent: history is paused in Prism")
+                if (com.aurix.studio.data.HistoryPause.paused(c.settings.current.behavior)) AudioDiagnostics.log("history", "${song.id}: not sent: history is paused in Aurix.Studio")
                 if (trackedSong?.id == song.id && !com.aurix.studio.data.HistoryPause.paused(c.settings.current.behavior)) {
                     withContext(Dispatchers.IO) {
                         val sent = runCatching { c.ytm.registerPlayback(ex, song.id) }.getOrDefault(false)
@@ -1844,7 +1844,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             // With no repeats on, a wider draw: most of Prism's best picks for a song may well have played by now.
             suspend fun ownRadio(): List<com.aurix.studio.data.foryou.LocalRadio.Pick> = runCatching {
                 withContext(Dispatchers.IO) { c.yourMusic.radio(seeds, existing, if (noRepeats) 60 else 15, offlineOnly = offline) }
-            }.onFailure { android.util.Log.w("PrismRadio", "Prism radio failed", it) }.getOrNull().orEmpty()
+            }.onFailure { android.util.Log.w("PrismRadio", "Aurix.Studio radio failed", it) }.getOrNull().orEmpty()
                 .let { picks -> if (noRepeats) picks.filter { !session.has(it.song) }.take(15) else picks }
             val ownPicks = if (!useYours) emptyList() else ownRadio()
             // "Your music": YouTube only fills in when your own music has too little to follow with.
@@ -3496,7 +3496,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     outputSampleRate = audioTrackConfig.sampleRate,
                     offload = audioTrackConfig.offload,
                     spatializer = c.settings.current.let { s ->
-                        if (s.spatial) "Prism Spatial · ${(s.spatialAmount * 100).roundToInt()}%" else "Off"
+                        if (s.spatial) "Aurix.Studio Spatial · ${(s.spatialAmount * 100).roundToInt()}%" else "Off"
                     },
                 )
             }

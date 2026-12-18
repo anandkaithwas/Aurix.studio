@@ -185,7 +185,7 @@ class ReplayWidgetRenderTest {
             assertTrue("the friendly line, never a blank widget", s.root.shown(R.id.rp_empty))
             assertTrue(!s.root.shown(R.id.rp_content))
             assertEquals("Play something to see your week", s.root.text(R.id.rp_empty_text))
-            assertTrue("Prism's mark", s.root.shown(R.id.rp_mark))
+            assertTrue("Aurix.Studio's mark", s.root.shown(R.id.rp_mark))
         }
     }
 

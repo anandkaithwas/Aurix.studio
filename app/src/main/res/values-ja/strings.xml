@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">曲を認識</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">Discord から HTTP %1$s が返されました</string>
     <string name="the_page_came_back_empty">ページが空でした</string>
     <string name="couldn_t_reach_discord">Discord に接続できませんでした</string>
-    <string name="your_music_refracted">あなたの音楽を、プリズムに通して。</string>
+    <string name="your_music_refracted">あなたの音楽を、あなたらしく。</string>
     <string name="make_a_prism_account">Aurix.Studio Account を作成</string>
     <string name="kept_on_this_phone_no_email">このスマホに保存されます。メールアドレスもパスワードもサーバーも不要です。</string>
     <string name="sign_in_with_google">Google でログイン</string>
@@ -1212,7 +1212,7 @@
     <string name="the_year_so_far_as_a">今年のここまでをスペクトルの光のリングで</string>
     <string name="cover">ジャケット</string>
     <string name="your_top_song_s_cover_sets">トップソングのジャケットで色が決まります</string>
-    <string name="prism_stripe">プリズム ストライプ</string>
+    <string name="prism_stripe">Aurix.Studio</string>
     <string name="a_band_of_refracted_light_down">片側に屈折した光の帯</string>
     <string name="spectrum_bars">スペクトル バー</string>
     <string name="your_months_as_big_bars_red">月ごとの大きなバーを赤から紫へ</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">ギャラリー github プルリクエスト 投稿 共有 テーマ</string>
     <string name="camera_theme_share_friend">カメラ テーマ 共有 友達</string>
     <string name="clipboard_theme_share">クリップボード テーマ 共有</string>
-    <string name="prismlook_file_import_theme">prismlook ファイル インポート テーマ</string>
+    <string name="prismlook_file_import_theme">aurixlook ファイル インポート テーマ</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">スケジュール 日の入り 日の出 自動 ダークモード 夜 時間 テーマ</string>
     <string name="schedule_day_look_morning">スケジュール 昼 ルック 朝</string>
     <string name="schedule_night_look_evening_dark">スケジュール 夜 ルック 夕方 ダーク</string>
@@ -2498,7 +2498,6 @@
     <string name="back">戻る</string>
     <string name="what_s_new_in_prism">Aurix.Studio %1$s の新機能</string>
     <string name="welcome_to_prism">Aurix.Studio へようこそ</string>
-    <string name="your_music_refracted_here_s_a">あなたの音楽を、プリズムに通して。できることを 1 分で紹介します。スワイプするか、「開始」をタップしてください。</string>
     <string name="welcome_to_the_new_prism">新しい Aurix.Studio へようこそ</string>
     <string name="prism_is_redrawn_from_the_ground">Aurix.Studio %1$s はゼロから描き直され、これまで以上にいろいろなことができます。1 分のツアーをどうぞ。スワイプするか、「開始」をタップしてください。</string>
     <string name="you_can_take_it_again_from">設定 → バックアップと情報 から、もう一度見られます。</string>
@@ -4001,7 +4000,7 @@
     <string name="lyrics_glow">歌詞のグロー</string>
     <string name="bold_card_s_bold_lines">ボールド カードの太字の行</string>
     <string name="glass_clear">クリア</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">テレビで Aurix.Studio</string>
     <string name="share_prism_with_a_tv">Aurix.Studio をテレビと共有</string>
     <string name="from_this_phone_over_your_wi_fi">このスマートフォンから Wi-Fi 経由で</string>
@@ -5494,7 +5493,7 @@
     <string name="hl_show_in_lists">リストに表示</string>
     <string name="hl_show_on_artist_pages">アーティストのページに表示</string>
     <string name="allow_access_to_lossless_files_value">ロスレスファイルを見つけるために必要です</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">Aurix.Studio を応援</string>
     <string name="support_prism_info">応援は、Aurix.Studio の制作に使うテスト用のスマホやツールの費用になります。応援してもしなくても、すべての機能は無料のままです。ブラウザで Ko-fi が開きます。</string>
     <string name="support_prism_keywords">寄付 チップ コーヒー ありがとう 開発者 応援 支援</string>
@@ -5527,7 +5526,7 @@
     <string name="cn_spot_not_connected">未接続 · プレイリストと高評価</string>
     <string name="cn_other_services">その他のサービス</string>
     <string name="edge_to_edge_both">カバーと動画</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Android がいまサウンドエフェクトを拒否しています。スマホを再起動すると直ります。</string>
     <string name="tour_1876_canvas_title">Spotify の Canvas</string>
     <string name="tour_1876_canvas_about">Aurix.Studio で Spotify にログインしている方向け</string>

@@ -124,7 +124,7 @@ class IconRenderTest {
         val bmp = Bitmap.createBitmap(cols * cellW, rows * cellH + 40, Bitmap.Config.ARGB_8888)
         CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(bmp.asImageBitmap()), Size(bmp.width.toFloat(), bmp.height.toFloat())) {
             drawRect(Color(0xFF060609))
-            drawText(measurer.measure("Prism · Facet · Dots · Classic at 24 dp (×3)", label), Color(0x99EEEEF5), Offset(16f, 10f))
+            drawText(measurer.measure("Aurix.Studio · Facet · Dots · Classic at 24 dp (×3)", label), Color(0x99EEEEF5), Offset(16f, 10f))
             names.forEachIndexed { i, name ->
                 val x = (i % cols) * cellW + 16f
                 val y = (i / cols) * cellH + 40f

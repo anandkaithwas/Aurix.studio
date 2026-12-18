@@ -31,7 +31,7 @@ class ImmersiveCanvasTest {
             assertSame(player, immersiveCanvas(SAME, player, chosen))
             assertFalse(immersiveLooksUp(SAME, player))
         }
-        assertEquals("as Prism comes", SAME, AppSettings().behavior.canvas.immersiveSource)
+        assertEquals("as Aurix.Studio comes", SAME, AppSettings().behavior.canvas.immersiveSource)
     }
 
     @Test fun theChosenKindShowsWhereTheSongHasIt() {

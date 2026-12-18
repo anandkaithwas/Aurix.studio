@@ -1,5 +1,5 @@
-// Scripted journeys through Prism on a connected phone or emulator (1.7.4):
-// - BaselineProfileGenerator writes Prism's baseline profile: `./gradlew :app:generateReleaseBaselineProfile`
+// Scripted journeys through Aurix.Studio on a connected phone or emulator (1.7.4):
+// - BaselineProfileGenerator writes Aurix.Studio's baseline profile: `./gradlew :app:generateReleaseBaselineProfile`
 //   (Android 13+ or a rooted device; the emulator image with Google APIs is fine). The profile lands in
 //   app/src/release/generated/baselineProfiles and ships in the APK.
 // - JankBenchmark times frames on the same journeys, with and without the profile:
@@ -18,7 +18,7 @@ android {
         minSdk = 28
         targetSdk = 36
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        // Prism is measured on emulators here (no spare phone): the numbers compare runs with each other, not with phones.
+        // Aurix.Studio is measured on emulators here (no spare phone): the numbers compare runs with each other, not with phones.
         testInstrumentationRunnerArguments["androidx.benchmark.suppressErrors"] = "EMULATOR"
     }
 

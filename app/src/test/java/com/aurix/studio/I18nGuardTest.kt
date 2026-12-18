@@ -11,7 +11,7 @@ import java.io.File
  * `tr(R.string.…)`. What may stay in the code (logs, keys, addresses, YouTube's own labels) is I18nConvert's rule.
  */
 class I18nGuardTest {
-    private val src = File("src/main/java/com/prism/music")
+    private val src = File("src/main/java/com/aurix/studio")
 
     @Test fun noTextIsWrittenInTheCode() {
         val tool = I18nConvert()

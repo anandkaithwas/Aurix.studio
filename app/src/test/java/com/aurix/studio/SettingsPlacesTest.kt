@@ -31,7 +31,7 @@ class SettingsPlacesTest {
      * says 再生時間 ("play time") there, so the heading read as play time. It has its own string now, in every language.
      */
     @Test fun theListeningHeadingHasItsOwnStringInEveryLanguage() {
-        val map = File("src/main/java/com/prism/music/ui/screens/settings/SettingsMap.kt").readText()
+        val map = File("src/main/java/com/aurix/studio/ui/screens/settings/SettingsMap.kt").readText()
         assertTrue("the Listening heading uses root_listening", "LISTENING(tr(R.string.root_listening))" in map)
         val files = File("src/main/res").listFiles { f -> f.name.startsWith("values") }!!.map { File(it, "strings.xml") }.filter { it.exists() }
         assertTrue(files.size >= 32)
@@ -44,7 +44,7 @@ class SettingsPlacesTest {
     companion object {
         /** The pages of before 1.8.4, as their names were written. */
         val OLD_PAGES = listOf(
-            "Customize Prism", "Playback & sound", "Controls & gestures", "Recommendations & Replay",
+            "Customize Aurix.Studio", "Playback & sound", "Controls & gestures", "Recommendations & Replay",
             "Downloads, storage & data", "Devices & connections", "Glass & backgrounds", "Icons & shapes",
         )
 

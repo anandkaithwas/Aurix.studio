@@ -74,7 +74,7 @@ class CanvasWantTest {
 
     /** Owner, 2026-11-13: an animated cover plays by its own switches, whatever the music videos do. */
     @Test fun theAnimatedCoverPlaysByItsOwnSwitches() {
-        assertTrue("as Prism comes", canvasCoverWanted(s(), coverHidden = false))
+        assertTrue("as Aurix.Studio comes", canvasCoverWanted(s(), coverHidden = false))
         assertTrue("music videos off: the covers still play", canvasCoverWanted(s(prefs = CanvasPrefs(useVideos = false)), coverHidden = false))
         assertFalse("\"Animated covers\" off", canvasCoverWanted(s(prefs = CanvasPrefs(covers = false, useVideos = true)), coverHidden = false))
         assertFalse("off for this song", canvasCoverWanted(s(), coverHidden = true))

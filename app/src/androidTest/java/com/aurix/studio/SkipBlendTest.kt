@@ -129,7 +129,7 @@ class SkipBlendTest {
             )
         }
         Fixture.launch()
-        val exo = waitFor(20_000) { PlaybackServices.playerForTest } ?: error("Prism's playback service didn't start")
+        val exo = waitFor(20_000) { PlaybackServices.playerForTest } ?: error("Aurix.Studio's playback service didn't start")
         val skip = waitFor(5_000) { PlaybackServices.skipFadeForTest } ?: error("no skip-blend in the service")
         instrumentation.runOnMainSync { c.player.playQueue(songs, 0, QueueSource(QueueKind.PLAYLIST, "Skip blend test")) }
         repeat(3) { if (c.player.repeatMode.value != androidx.media3.common.Player.REPEAT_MODE_OFF) { instrumentation.runOnMainSync { c.player.cycleRepeat() }; Thread.sleep(700) } }

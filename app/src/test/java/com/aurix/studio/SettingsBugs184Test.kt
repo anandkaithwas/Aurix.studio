@@ -61,11 +61,11 @@ class SettingsBugs184Test {
 
     @org.junit.After fun close() = made.closeAfterTest()
 
-    private fun page(name: String) = File("src/main/java/com/prism/music/ui/screens/$name").readText()
+    private fun page(name: String) = File("src/main/java/com/aurix/studio/ui/screens/$name").readText()
 
     /** SettingsScreen.kt and every page's file under `ui/screens/settings/` (1.8.4: one file a page). */
     private fun settingsPages() = listOf(page("SettingsScreen.kt")) +
-        File("src/main/java/com/prism/music/ui/screens/settings").listFiles().orEmpty().filter { it.extension == "kt" }.sortedBy { it.name }.map { it.readText() }
+        File("src/main/java/com/aurix/studio/ui/screens/settings").listFiles().orEmpty().filter { it.extension == "kt" }.sortedBy { it.name }.map { it.readText() }
 
     /**
      * The one settings file that draws [marker]. A page's file also holds its search lines (`SettingEntry(...)`, 1.8.4),

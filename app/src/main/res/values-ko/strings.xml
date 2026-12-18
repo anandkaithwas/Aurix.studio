@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">노래 인식</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">Discord 응답: HTTP %1$s</string>
     <string name="the_page_came_back_empty">페이지가 비어 있어요</string>
     <string name="couldn_t_reach_discord">Discord에 연결할 수 없어요</string>
-    <string name="your_music_refracted">내 음악, 프리즘을 통해.</string>
+    <string name="your_music_refracted">내 음악, 내 방식대로.</string>
     <string name="make_a_prism_account">Aurix.Studio Account 만들기</string>
     <string name="kept_on_this_phone_no_email">이 휴대전화에 저장돼요. 이메일도, 비밀번호도, 서버도 없어요.</string>
     <string name="sign_in_with_google">Google로 로그인</string>
@@ -1212,7 +1212,7 @@
     <string name="the_year_so_far_as_a">올해 지금까지를 스펙트럼 빛 링으로</string>
     <string name="cover">커버</string>
     <string name="your_top_song_s_cover_sets">최애곡의 커버로 색상을 정해요</string>
-    <string name="prism_stripe">프리즘 줄무늬</string>
+    <string name="prism_stripe">Aurix.Studio</string>
     <string name="a_band_of_refracted_light_down">한쪽을 따라 흐르는 굴절된 빛의 띠</string>
     <string name="spectrum_bars">스펙트럼 막대</string>
     <string name="your_months_as_big_bars_red">월별 기록을 빨강부터 보라까지 큰 막대로</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">갤러리 깃허브 풀 리퀘스트 기여 공유 테마 github</string>
     <string name="camera_theme_share_friend">카메라 테마 공유 친구</string>
     <string name="clipboard_theme_share">클립보드 테마 공유</string>
-    <string name="prismlook_file_import_theme">prismlook 파일 가져오기 테마</string>
+    <string name="prismlook_file_import_theme">aurixlook 파일 가져오기 테마</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">예약 일몰 일출 자동 다크 모드 밤 시간 테마</string>
     <string name="schedule_day_look_morning">예약 낮 룩 아침</string>
     <string name="schedule_night_look_evening_dark">예약 밤 룩 저녁 어두운</string>
@@ -2498,7 +2498,6 @@
     <string name="back">뒤로</string>
     <string name="what_s_new_in_prism">Aurix.Studio %1$s의 새로운 기능</string>
     <string name="welcome_to_prism">Aurix.Studio에 오신 것을 환영해요</string>
-    <string name="your_music_refracted_here_s_a">내 음악, 프리즘을 통해. 1분 만에 무엇을 할 수 있는지 둘러보세요. 스와이프하거나 시작을 탭하세요.</string>
     <string name="welcome_to_the_new_prism">새로운 Aurix.Studio에 오신 것을 환영해요</string>
     <string name="prism_is_redrawn_from_the_ground">Aurix.Studio %1$s은(는) 처음부터 새로 디자인되었고, 그 어느 때보다 많은 걸 할 수 있어요. 1분 만에 둘러보세요. 스와이프하거나 시작을 탭하세요.</string>
     <string name="you_can_take_it_again_from">설정 → 백업 및 정보에서 다시 볼 수 있어요.</string>
@@ -4001,7 +4000,7 @@
     <string name="lyrics_glow">가사 글로우</string>
     <string name="bold_card_s_bold_lines">볼드 카드의 굵은 줄</string>
     <string name="glass_clear">투명</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">TV에서 Aurix.Studio</string>
     <string name="share_prism_with_a_tv">TV와 Aurix.Studio 공유</string>
     <string name="from_this_phone_over_your_wi_fi">이 휴대전화에서 Wi-Fi로</string>
@@ -5494,7 +5493,7 @@
     <string name="hl_show_in_lists">목록에 표시</string>
     <string name="hl_show_on_artist_pages">아티스트 페이지에 표시</string>
     <string name="allow_access_to_lossless_files_value">무손실 파일을 찾으려면 필요해요</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">Aurix.Studio 후원하기</string>
     <string name="support_prism_info">후원금은 Aurix.Studio을 만드는 데 쓰는 테스트 폰과 도구 비용에 쓰여요. 후원 여부와 상관없이 모든 기능은 계속 무료예요. 브라우저에서 Ko-fi가 열려요.</string>
     <string name="support_prism_keywords">후원 기부 커피 감사 개발자 응원 도움</string>
@@ -5527,7 +5526,7 @@
     <string name="cn_spot_not_connected">연결 안 됨 · 재생목록과 좋아요</string>
     <string name="cn_other_services">다른 서비스</string>
     <string name="edge_to_edge_both">커버와 동영상</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Android가 지금 음향 효과를 거부하고 있어요. 휴대전화를 다시 시작하면 해결돼요.</string>
     <string name="tour_1876_canvas_title">Spotify의 Canvas</string>
     <string name="tour_1876_canvas_about">Aurix.Studio에서 Spotify에 로그인한 분께</string>

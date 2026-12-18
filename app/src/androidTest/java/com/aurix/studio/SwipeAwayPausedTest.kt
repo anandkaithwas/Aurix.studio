@@ -31,11 +31,11 @@ class SwipeAwayPausedTest {
         Fixture.ready()
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         InstrumentationRegistry.getInstrumentation().uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tones += Fixture.tone("Prism swipe tone", 90)
+        tones += Fixture.tone("Aurix.Studio swipe tone", 90)
         Fixture.launch()
         val local = Fixture.container.localMusic
         runBlocking { local.scan() }
-        val song = local.tracks.value.first { it.song.title == "Prism swipe tone" }.song
+        val song = local.tracks.value.first { it.song.title == "Aurix.Studio swipe tone" }.song
         val player = Fixture.container.player
 
         InstrumentationRegistry.getInstrumentation().runOnMainSync { player.playQueue(listOf(song), 0, QueueSource(QueueKind.OTHER, "Swipe test")) }

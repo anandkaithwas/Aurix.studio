@@ -103,7 +103,7 @@ class ImportedHistoryTest {
         bringTakeout()
         matchAs("Blinding Lights", "The Weeknd", song("fHI8X4OXluQ", "Blinding Lights", "The Weeknd", 201, "After Hours"))
         matchAs("Anti-Hero", "Taylor Swift", song("ah", "Anti-Hero", "Taylor Swift", 200, "Midnights"))
-        assertEquals("Replay counting Prism only: the same numbers as before the import", before, numbers(PrismPlays(db.plays())))
+        assertEquals("Replay counting Aurix.Studio only: the same numbers as before the import", before, numbers(PrismPlays(db.plays())))
         assertEquals("…and asked of the combined view with no source counted", before, numbers(CountedPlays(emptyList(), db.counted(), db.plays())))
     }
 
@@ -118,7 +118,7 @@ class ImportedHistoryTest {
         assertEquals(prismMs + 200_040 + 21_877 + 268_000 + 200_100 + 269_000, spotify.totalMs(0, Long.MAX_VALUE))
         assertEquals(4 + 5, spotify.count(0, Long.MAX_VALUE))
         val top = spotify.topSongs(0, Long.MAX_VALUE, 10)
-        assertEquals("Prism's play and Spotify's two of Blinding Lights", 3, top.first { it.songId == "fHI8X4OXluQ" }.plays)
+        assertEquals("Aurix.Studio's play and Spotify's two of Blinding Lights", 3, top.first { it.songId == "fHI8X4OXluQ" }.plays)
         assertTrue("an unmatched song isn't in the lists", top.none { it.title == "Anti-Hero" })
         assertEquals(at("2023-03-01T10:00:00Z"), spotify.firstEvent())
         // A source not counted adds nothing.
@@ -137,7 +137,7 @@ class ImportedHistoryTest {
         val left = db.imports().summaries()
         assertEquals(listOf("takeout"), left.map { it.origin })
         assertEquals(takeoutBefore, left.single())
-        assertEquals("Prism's own plays untouched", 4, db.plays().count(0, Long.MAX_VALUE))
+        assertEquals("Aurix.Studio's own plays untouched", 4, db.plays().count(0, Long.MAX_VALUE))
         // Matches only Spotify's plays used are gone; Takeout's stay.
         assertEquals(null, db.imports().match(ImportKeys.songKey("Anti-Hero", "Taylor Swift")))
         assertTrue(db.imports().match(ImportKeys.songKey("Africa", "TOTO")) != null)
@@ -156,7 +156,7 @@ class ImportedHistoryTest {
     @Test fun aTakeoutPlayThatIsPrismsOwnIsLeftOutAndLengthsComeFromTheSong() = runBlocking {
         prismHistory()
         val stats = bringTakeout()
-        assertEquals("Blinding Lights at 10:10 is Prism's play that ended 10:13", 1, stats.prismsOwn)
+        assertEquals("Blinding Lights at 10:10 is Aurix.Studio's play that ended 10:13", 1, stats.prismsOwn)
         assertEquals(2, stats.stored)
         val takeout = CountedPlays(listOf(ImportSource.TAKEOUT), db.counted(), db.plays())
         val prismMs = PrismPlays(db.plays()).totalMs(0, Long.MAX_VALUE)

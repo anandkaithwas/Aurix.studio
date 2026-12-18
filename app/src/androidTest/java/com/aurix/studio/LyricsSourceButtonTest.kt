@@ -37,16 +37,16 @@ class LyricsSourceButtonTest {
         Fixture.ready()
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         InstrumentationRegistry.getInstrumentation().uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tone = Fixture.tone("Prism source tone", 120)
+        tone = Fixture.tone("Aurix.Studio source tone", 120)
         Fixture.launch()
         val local = Fixture.container.localMusic
         runBlocking { local.scan() }
-        val song = local.tracks.value.first { it.song.title == "Prism source tone" }.song
+        val song = local.tracks.value.first { it.song.title == "Aurix.Studio source tone" }.song
         InstrumentationRegistry.getInstrumentation().runOnMainSync { Fixture.container.player.playQueue(listOf(song), 0, QueueSource(QueueKind.OTHER, "Source test")) }
 
         // The full player, by the link a widget's cover uses (a click by the song's title found a Home row listing it,
         // and UiAutomator can't read the screen while music plays), then its lyrics.
-        compose.waitForText("Prism source tone", 20_000)
+        compose.waitForText("Aurix.Studio source tone", 20_000)
         Fixture.context.startActivity(
             android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("prism://player"))
                 .setClass(Fixture.context, PrismActivity::class.java)

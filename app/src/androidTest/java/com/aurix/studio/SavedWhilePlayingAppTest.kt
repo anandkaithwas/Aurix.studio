@@ -119,7 +119,7 @@ class SavedWhilePlayingAppTest {
         compose.waitForText(whole.title, 15_000)
         assertFalse("only its start is here", shows(part.title))
         assertFalse("Downloads lists it already", shows(downloaded.title))
-        assertFalse("Prism has no name for it", shows(nameless.title))
+        assertFalse("Aurix.Studio has no name for it", shows(nameless.title))
         Fixture.screenshot("saved-while-playing")
 
         airplane(true)

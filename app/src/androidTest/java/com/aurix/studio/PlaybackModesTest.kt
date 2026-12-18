@@ -41,11 +41,11 @@ class PlaybackModesTest {
         Fixture.ready()
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         Fixture.grantPermission(perm)
-        tone = Fixture.tone("Prism repeat tone", 60)
+        tone = Fixture.tone("Aurix.Studio repeat tone", 60)
         Fixture.launch()
         val local = Fixture.container.localMusic
         runBlocking { local.scan() }
-        val song = local.tracks.value.first { it.song.title == "Prism repeat tone" }.song
+        val song = local.tracks.value.first { it.song.title == "Aurix.Studio repeat tone" }.song
         val player = Fixture.container.player
         instrumentation.runOnMainSync { player.playQueue(listOf(song), 0, QueueSource(QueueKind.OTHER, "Repeat test")) }
         waitFor(20_000) { player.currentSong.value?.id == song.id }
@@ -68,7 +68,7 @@ class PlaybackModesTest {
         Fixture.ready()
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         Fixture.grantPermission(perm)
-        val titles = (1..6).map { "Prism undo tone $it" }
+        val titles = (1..6).map { "Aurix.Studio undo tone $it" }
         val tones = titles.map { Fixture.tone(it, 40) }
         try {
             Fixture.launch()

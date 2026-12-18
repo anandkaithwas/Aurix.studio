@@ -64,7 +64,7 @@ class TvBannerTest {
                     // The 108-unit icon grid: the mark spans 32-76 of it, so at 96 dp it is ~39 dp wide; its left edge at 16 dp.
                     Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.requiredSize(96.dp).align(Alignment.CenterStart).offset(x = (-12).dp))
                     Text(
-                        "Prism", Modifier.align(Alignment.CenterStart).offset(x = 62.dp, y = (-2).dp).wrapContentSize(unbounded = true),
+                        "Aurix.Studio", Modifier.align(Alignment.CenterStart).offset(x = 62.dp, y = (-2).dp).wrapContentSize(unbounded = true),
                         style = TextStyle(fontFamily = outfit, fontWeight = FontWeight.SemiBold, fontSize = 30.sp, color = Color.White, letterSpacing = (-0.3).sp),
                         maxLines = 1, softWrap = false,
                     )

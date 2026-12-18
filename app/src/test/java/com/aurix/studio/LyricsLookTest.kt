@@ -152,7 +152,7 @@ class LyricsLookTest {
             add("Glow + Color fills" to lookOf(prism.startFrom(LyricsStyle.GLOW).copy(motion = LyricsMotion.FILL)))
             add("Glow + Grows bolder" to lookOf(prism.startFrom(LyricsStyle.GLOW).copy(motion = LyricsMotion.GROW)))
             add("Karaoke + Glow, accent" to lookOf(prism.startFrom(LyricsStyle.KARAOKE).copy(halo = true, sungColor = com.aurix.studio.data.prefs.LyricsColor.ACCENT)))
-            add("Prism on Bold card" to lookOf(prism.copy(card = true)))
+            add("Aurix.Studio on Bold card" to lookOf(prism.copy(card = true)))
             add("Calm, centered, capitals, shadow" to lookOf(prism.startFrom(LyricsStyle.CALM).copy(uppercase = true, shadow = true)))
         }
         sheet("parts.png", looks, centered = "Calm, centered, capitals, shadow")

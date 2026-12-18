@@ -105,13 +105,13 @@ class MixStartStutterAppTest {
         }
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tones += Fixture.tone("Prism stutter tone A", SONG_S, hz = 440.0, rate = 44_100, channels = 2)
-        tones += Fixture.tone("Prism stutter tone B", SONG_S, hz = 660.0, rate = 44_100, channels = 2)
+        tones += Fixture.tone("Aurix.Studio stutter tone A", SONG_S, hz = 440.0, rate = 44_100, channels = 2)
+        tones += Fixture.tone("Aurix.Studio stutter tone B", SONG_S, hz = 660.0, rate = 44_100, channels = 2)
         Fixture.launch()
         val local = c.localMusic
         runBlocking { local.scan() }
-        val a = local.tracks.value.first { it.song.title == "Prism stutter tone A" }.song
-        val b = local.tracks.value.first { it.song.title == "Prism stutter tone B" }.song
+        val a = local.tracks.value.first { it.song.title == "Aurix.Studio stutter tone A" }.song
+        val b = local.tracks.value.first { it.song.title == "Aurix.Studio stutter tone B" }.song
         val wallStart = System.currentTimeMillis()
         instrumentation.runOnMainSync { c.player.playQueue(listOf(a, b), 0, QueueSource(QueueKind.OTHER, "Mix stutter test")) }
         // Repeat off: a copy left on "repeat one" by another test played the first tone again and again (A16, 2026-11-15).

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">تشخیص آهنگ</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">Discord با HTTP %1$s پاسخ داد</string>
     <string name="the_page_came_back_empty">صفحه خالی برگشت</string>
     <string name="couldn_t_reach_discord">اتصال به Discord ممکن نشد</string>
-    <string name="your_music_refracted">موسیقی شما، در منشور.</string>
+    <string name="your_music_refracted">موسیقی شما، به سبک شما.</string>
     <string name="make_a_prism_account">ساختن Aurix.Studio Account</string>
     <string name="kept_on_this_phone_no_email">روی همین گوشی نگه داشته می‌شود. بدون ایمیل، بدون رمز، بدون سرور.</string>
     <string name="sign_in_with_google">ورود با Google</string>
@@ -1212,7 +1212,7 @@
     <string name="the_year_so_far_as_a">سال تا اینجا به شکل حلقه‌ای از نور طیفی</string>
     <string name="cover">کاور</string>
     <string name="your_top_song_s_cover_sets">کاور آهنگ برتر شما رنگ را تعیین می‌کند</string>
-    <string name="prism_stripe">نوار منشوری</string>
+    <string name="prism_stripe">Aurix.Studio</string>
     <string name="a_band_of_refracted_light_down">نواری از نور شکسته در یک طرف</string>
     <string name="spectrum_bars">نوارهای طیفی</string>
     <string name="your_months_as_big_bars_red">ماه‌های شما به‌صورت نوارهای بزرگ، از قرمز تا بنفش</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">گالری گیت‌هاب pull request مشارکت اشتراک تم</string>
     <string name="camera_theme_share_friend">دوربین تم اشتراک دوست camera</string>
     <string name="clipboard_theme_share">کلیپ‌بورد تم اشتراک clipboard</string>
-    <string name="prismlook_file_import_theme">prismlook فایل وارد کردن تم</string>
+    <string name="prismlook_file_import_theme">aurixlook فایل وارد کردن تم</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">زمان‌بندی غروب طلوع خودکار حالت تیره شب زمان تم schedule</string>
     <string name="schedule_day_look_morning">زمان‌بندی پوسته روز صبح</string>
     <string name="schedule_night_look_evening_dark">زمان‌بندی پوسته شب عصر تیره</string>
@@ -2498,7 +2498,6 @@
     <string name="back">بازگشت</string>
     <string name="what_s_new_in_prism">تازه‌های Aurix.Studio %1$s</string>
     <string name="welcome_to_prism">به Aurix.Studio خوش آمدید</string>
-    <string name="your_music_refracted_here_s_a">موسیقی شما، در منشور. این گشتی یک‌دقیقه‌ای در توانایی‌هایش است: بکشید، یا «شروع» را بزنید.</string>
     <string name="welcome_to_the_new_prism">به Aurix.Studio جدید خوش آمدید</string>
     <string name="prism_is_redrawn_from_the_ground">Aurix.Studio %1$s از پایه دوباره طراحی شده و بیشتر از همیشه کار می‌کند. این گشتی یک‌دقیقه‌ای است: بکشید، یا «شروع» را بزنید.</string>
     <string name="you_can_take_it_again_from">می‌توانید دوباره از تنظیمات ← پشتیبان و درباره آن را ببینید.</string>
@@ -4054,7 +4053,7 @@
     <string name="lyrics_glow">درخشش متن آهنگ</string>
     <string name="bold_card_s_bold_lines">خط‌های پررنگ کارت پررنگ</string>
     <string name="glass_clear">شفاف</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">Aurix.Studio روی تلویزیون</string>
     <string name="share_prism_with_a_tv">اشتراک‌گذاری Aurix.Studio با تلویزیون</string>
     <string name="from_this_phone_over_your_wi_fi">از این تلفن، از طریق Wi-Fi شما</string>
@@ -5573,7 +5572,7 @@
     <string name="hl_show_in_lists">نمایش در فهرست‌ها</string>
     <string name="hl_show_on_artist_pages">نمایش در صفحه‌های هنرمندان</string>
     <string name="allow_access_to_lossless_files_value">برای یافتن فایل‌های بی‌اتلاف شما لازم است</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">حمایت از Aurix.Studio</string>
     <string name="support_prism_info">حمایت شما هزینهٔ گوشی‌های آزمایشی و ابزارهایی را می‌دهد که Aurix.Studio با آن‌ها ساخته می‌شود. همهٔ امکانات رایگان می‌مانند، چه حمایت کنید چه نکنید. Ko-fi را در مرورگر شما باز می‌کند.</string>
     <string name="support_prism_keywords">اهدا انعام قهوه تشکر کمک توسعه‌دهنده حمایت</string>
@@ -5606,7 +5605,7 @@
     <string name="cn_spot_not_connected">متصل نیست · فهرست‌های پخش و پسندیده‌ها</string>
     <string name="cn_other_services">سرویس‌های دیگر</string>
     <string name="edge_to_edge_both">کاور و ویدیو</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Android در حال حاضر جلوه‌های صوتی را رد می‌کند. راه‌اندازی دوباره گوشی آن را درست می‌کند.</string>
     <string name="tour_1876_canvas_title">Canvas در Spotify</string>
     <string name="tour_1876_canvas_about">برای کسانی که در Aurix.Studio وارد Spotify شده‌اند</string>

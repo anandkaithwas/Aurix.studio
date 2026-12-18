@@ -58,7 +58,7 @@ class SpotifyConnectTest {
         Fixture.ready()
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tone = Fixture.tone("Prism spot tone", 60)
+        tone = Fixture.tone("Aurix.Studio spot tone", 60)
 
         // Spotify's answers, as its reference shows them (playlist items under "item", February 2026).
         RecordedNetwork.answers["$API/me/playlists"] = """{"href":"","limit":50,"next":null,"offset":0,"previous":null,"total":2,"items":[
@@ -67,15 +67,15 @@ class SpotifyConnectTest {
             {"collaborative":false,"description":"","id":"pl2","images":[],"name":"Emo Forever","owner":{"id":"spotify","display_name":"Spotify"},
              "public":true,"snapshot_id":"snapX","items":{"href":"","total":50},"type":"playlist","uri":"spotify:playlist:pl2"}]}"""
         RecordedNetwork.answers["$API/playlists/pl1/items"] = """{"href":"","limit":50,"next":null,"offset":0,"previous":null,"total":1,"items":[
-            {"added_at":"2026-01-01T00:00:00Z","is_local":false,"item":${track("t1", "Prism spot tone", "Test Artist")}}]}"""
+            {"added_at":"2026-01-01T00:00:00Z","is_local":false,"item":${track("t1", "Aurix.Studio spot tone", "Test Artist")}}]}"""
 
         Fixture.launch()
         val local = c.localMusic
         val end = System.currentTimeMillis() + 20_000
-        while (local.tracks.value.none { it.song.title == "Prism spot tone" } && System.currentTimeMillis() < end) { runBlocking { local.scan() }; Thread.sleep(500) }
-        val song = local.tracks.value.first { it.song.title == "Prism spot tone" }.song
+        while (local.tracks.value.none { it.song.title == "Aurix.Studio spot tone" } && System.currentTimeMillis() < end) { runBlocking { local.scan() }; Thread.sleep(500) }
+        val song = local.tracks.value.first { it.song.title == "Aurix.Studio spot tone" }.song
         // The YouTube match, for this test: the tone.
-        c.spotify.matchForTest = { t -> song.takeIf { t.title == "Prism spot tone" } }
+        c.spotify.matchForTest = { t -> song.takeIf { t.title == "Aurix.Studio spot tone" } }
 
         // Never connected: nothing Spotify is lined up or asked.
         assertFalse(c.spotify.connected)
@@ -149,10 +149,10 @@ class SpotifyConnectTest {
 
         compose.clickWhenFound(hasText("Spotify test list") and hasClickAction(), 15_000)
         compose.waitUntil(20_000) { c.prismLibrary.list(prismId)?.songs?.any { it.id == song.id } == true }
-        compose.waitForText("Prism spot tone", 15_000)
+        compose.waitForText("Aurix.Studio spot tone", 15_000)
 
         // It plays: the match stands for the Spotify song.
-        compose.clickWhenFound(hasText("Prism spot tone") and hasClickAction())
+        compose.clickWhenFound(hasText("Aurix.Studio spot tone") and hasClickAction())
         compose.waitUntil(20_000) { c.player.currentSong.value?.id == song.id }
 
         // Disconnect, from the page.

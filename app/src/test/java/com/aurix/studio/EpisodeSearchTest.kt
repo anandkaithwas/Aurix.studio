@@ -79,7 +79,7 @@ class EpisodeSearchTest {
     }
 
     @Test fun bothKindsOfShowPageHaveTheField() {
-        val source = File("src/main/java/com/prism/music/ui/screens/PodcastsScreen.kt").readText()
+        val source = File("src/main/java/com/aurix/studio/ui/screens/PodcastsScreen.kt").readText()
         assertEquals(2, Regex("tr\\(R\\.string\\.search_this_show_s_episodes\\)").findAll(source).count())
         assertEquals(2, Regex("EpisodeSearch\\.filter\\(episodes, query\\)").findAll(source).count())
     }

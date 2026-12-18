@@ -40,12 +40,12 @@ class ResumeAfterKillAppTest {
         Fixture.ready()
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         InstrumentationRegistry.getInstrumentation().uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        Fixture.tone("Prism resume tone one", 90)
-        Fixture.tone("Prism resume tone two", 90)
+        Fixture.tone("Aurix.Studio resume tone one", 90)
+        Fixture.tone("Aurix.Studio resume tone two", 90)
         Fixture.launch()
         val local = Fixture.container.localMusic
         kotlinx.coroutines.runBlocking { local.scan() }
-        val songs = listOf("one", "two").map { w -> local.tracks.value.first { it.song.title == "Prism resume tone $w" }.song }
+        val songs = listOf("one", "two").map { w -> local.tracks.value.first { it.song.title == "Aurix.Studio resume tone $w" }.song }
         val main = InstrumentationRegistry.getInstrumentation()
         main.runOnMainSync { Fixture.container.player.playQueue(songs, 1, QueueSource(QueueKind.OTHER, "Resume test")) }
         waitFor(20_000) { Fixture.container.player.currentSong.value?.id == songs[1].id && Fixture.container.player.isPlaying.value }

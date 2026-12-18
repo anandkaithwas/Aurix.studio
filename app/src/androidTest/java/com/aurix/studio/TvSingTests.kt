@@ -73,10 +73,10 @@ class TvSingTests {
         if (!noEngine) Fixture.context.getSharedPreferences("tv_sing", android.content.Context.MODE_PRIVATE).edit().putString("state", "SLOW").commit()
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        val tone = Fixture.tone("Prism TV sing tone", 90)
+        val tone = Fixture.tone("Aurix.Studio TV sing tone", 90)
         try {
             runBlocking { c.localMusic.scan() }
-            val song = c.localMusic.tracks.value.first { it.song.title == "Prism TV sing tone" }.song
+            val song = c.localMusic.tracks.value.first { it.song.title == "Aurix.Studio TV sing tone" }.song
             // Lyrics saved for it (as if found earlier): no network needed.
             val lrc = (0 until 10).joinToString("\n") { i -> "[00:%02d.00]Line number ${i + 1} of the tone".format(i * 8) }
             runBlocking { c.db.lyrics().put(com.aurix.studio.data.db.LyricsEntity(song.id, "LRCLIB", true, lrc, System.currentTimeMillis())) }
@@ -189,7 +189,7 @@ class TvSingTests {
         val made = ArrayList<android.net.Uri>()
         try {
             TestHooks.singEngineFails = true
-            val song = tones(listOf("Prism TV sing engine"), made).single()
+            val song = tones(listOf("Aurix.Studio TV sing engine"), made).single()
             instrumentation.runOnMainSync { c.player.playQueue(listOf(song), 0, com.aurix.studio.playback.QueueSource(com.aurix.studio.playback.QueueKind.OTHER, "TV sing test")) }
             waitFor(20_000, "playing") { c.player.isPlaying.value }
             // Paused while the screen is looked at (playing, the lyrics redraw all the time and the screen never settles
@@ -245,7 +245,7 @@ class TvSingTests {
         val c = Fixture.container
         val made = ArrayList<android.net.Uri>()
         try {
-            val song = tones(listOf("Prism TV sing held"), made).single()
+            val song = tones(listOf("Aurix.Studio TV sing held"), made).single()
             holdThenPlay(song, stuckMs = 3_000)
             // The watchdog: Sing lets go, switches off and says why; the song plays.
             waitFor(10_000, "Sing let go") { !TestHooks.singHolding && !c.sing.on.value }
@@ -262,7 +262,7 @@ class TvSingTests {
         val c = Fixture.container
         val made = ArrayList<android.net.Uri>()
         try {
-            val song = tones(listOf("Prism TV sing off"), made).single()
+            val song = tones(listOf("Aurix.Studio TV sing off"), made).single()
             // The watchdog far off: it's switching Sing off that does it here.
             holdThenPlay(song, stuckMs = 120_000)
             // Loading a few seconds (as the listener sees it, then switches Sing off).

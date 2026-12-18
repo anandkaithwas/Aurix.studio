@@ -126,7 +126,7 @@ class DownloadsDataPageTest : ListeningPageHarness(SettingsPageId.DOWNLOADS_DATA
         // The ledger's layout with a fresh install's settings (Load ahead joined Mobile data: its group was named as its row).
         assertEquals(listOf(gDownloads, gFiles, gSmart, gCovers, gData), groupTitles())
         assertEquals(listOf(4, 3, 3, 3, 3), groupSizes())
-        assertEquals("nothing differs from how Prism comes", 0, changedRows())
+        assertEquals("nothing differs from how Aurix.Studio comes", 0, changedRows())
         // No group is named as the page, and none as one of its own rows (§2.7: "Smart Downloads" and "Load ahead" were both).
         assertTrue(groupTitles().none { it == SettingsPageId.DOWNLOADS_DATA.title })
         // ("Animated covers" is also a chip of "Use mobile data for": a chip, not a row.)
@@ -350,7 +350,7 @@ class DownloadsDataPageTest : ListeningPageHarness(SettingsPageId.DOWNLOADS_DATA
             assertTrue(t(old), SettingsIndex.search(t(old)).any { it.title == useFor })
         }
         // The chip's ⓘ names Load ahead where it is now (above, in the same group), not Playback & sound (§1's fix, kept).
-        val source = File("src/main/java/com/prism/music/ui/screens/settings/DownloadsDataPage.kt").readText()
+        val source = File("src/main/java/com/aurix/studio/ui/screens/settings/DownloadsDataPage.kt").readText()
         assertTrue("off_songs_are_only_loaded_ahead_here" in source)
         assertFalse("the retired text is not used", Regex("""R\.string\.off_songs_are_only_loaded_ahead\b(?!_here)""").containsMatchIn(source))
         assertFalse(t(R.string.playback_sound) in t(R.string.off_songs_are_only_loaded_ahead_here))

@@ -20,7 +20,7 @@ import org.junit.experimental.categories.Category
 @Category(LiveNetwork::class)
 class ArtistBioLiveTest {
     private val http = OkHttpClient.Builder().readTimeout(30, TimeUnit.SECONDS).build()
-    private val finder = WikipediaBios(http, "Prism-test (https://github.com/Yigder/Prism)")
+    private val finder = WikipediaBios(http, "Aurix.Studio-test (https://github.com/anandkaithwas/Aurix.studio)")
 
     private fun find(name: String, lang: String, vararg titles: String): ArtistBio? = runBlocking { finder.find(name, titles.toList(), lang) }
 

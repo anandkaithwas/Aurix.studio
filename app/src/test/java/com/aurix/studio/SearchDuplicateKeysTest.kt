@@ -65,7 +65,7 @@ class SearchDuplicateKeysTest {
         )
         val groups = moodGroups(ranked, forYou = "Per te")
         assertEquals(listOf("Per te", "Generi"), groups.map { it.first })
-        assertEquals("a tile already in Prism's group isn't shown again", listOf("Rock"), groups[1].second.map { it.title })
+        assertEquals("a tile already in Aurix.Studio's group isn't shown again", listOf("Rock"), groups[1].second.map { it.title })
         // English still leaves YouTube's out by its own words.
         val english = moodGroups(ranked.copy(sections = listOf("Moods for you" to listOf(mood("b", "Energia")))), forYou = "For you")
         assertEquals(listOf("For you"), english.map { it.first })

@@ -67,7 +67,7 @@ class RewindBuildTest {
         val june = ZonedDateTime.of(2026, 6, 1, 20, 0, 0, 0, zone).toInstant().toEpochMilli()
         for (i in 0 until 3) for (p in 0 until 4 + i) db.plays().insert(PlayEventEntity(songId = "new$i", timestamp = june + i * 3_600_000L + p * 86_400_000L, playedMs = 190_000, source = if (p == 0) "radio" else "library"))
         val report = StringBuilder("fill $fillMs ms\n")
-        for ((name, stats) in listOf("Prism" to PrismPlays(db.plays()), "Prism+Spotify" to CountedPlays(listOf(ImportSource.SPOTIFY), db.counted(), db.plays()))) {
+        for ((name, stats) in listOf("Aurix.Studio" to PrismPlays(db.plays()), "Aurix.Studio+Spotify" to CountedPlays(listOf(ImportSource.SPOTIFY), db.counted(), db.plays()))) {
             // Twice: the first run pays for the JVM warming up.
             var s = RewindBuild.build(2026, stats, now, zone)
             val t = System.nanoTime()

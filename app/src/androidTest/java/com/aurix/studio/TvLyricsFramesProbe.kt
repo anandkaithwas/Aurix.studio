@@ -59,12 +59,12 @@ class TvLyricsFramesProbe {
     @Test fun framesWhileLinesAreSung() {
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tones += Fixture.tone("Prism TV frames words", 180)
-        tones += Fixture.tone("Prism TV frames lines", 180)
+        tones += Fixture.tone("Aurix.Studio TV frames words", 180)
+        tones += Fixture.tone("Aurix.Studio TV frames lines", 180)
         val local = Fixture.container.localMusic
         runBlocking { local.scan() }
-        val words = local.tracks.value.first { it.song.title == "Prism TV frames words" }.song
-        val lines = local.tracks.value.first { it.song.title == "Prism TV frames lines" }.song
+        val words = local.tracks.value.first { it.song.title == "Aurix.Studio TV frames words" }.song
+        val lines = local.tracks.value.first { it.song.title == "Aurix.Studio TV frames lines" }.song
         // Made-up lines of five words, a line every 3 s, each word 0.5 s (QQ's word format, as stored).
         val qrc = (0 until 50).joinToString("\n") { i ->
             val t = 1_000L + i * 3_000L

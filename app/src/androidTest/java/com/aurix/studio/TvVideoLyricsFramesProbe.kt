@@ -59,7 +59,7 @@ class TvVideoLyricsFramesProbe {
     @Test fun framesWithLyricsOverAVideo() {
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        val title = "Prism TV frames video"
+        val title = "Aurix.Studio TV frames video"
         clip = writeClip(title)
         val local = Fixture.container.localMusic
         val end0 = System.currentTimeMillis() + 20_000

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">辨識歌曲</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">Discord 回應 HTTP %1$s</string>
     <string name="the_page_came_back_empty">頁面傳回空白內容</string>
     <string name="couldn_t_reach_discord">無法連線到 Discord</string>
-    <string name="your_music_refracted">你的音樂，折射而出。</string>
+    <string name="your_music_refracted">你的音樂，隨你所想。</string>
     <string name="make_a_prism_account">建立 Aurix.Studio Account</string>
     <string name="kept_on_this_phone_no_email">保存在這支手機上。不需要電子郵件、密碼或伺服器。</string>
     <string name="sign_in_with_google">使用 Google 帳戶登入</string>
@@ -1212,7 +1212,7 @@
     <string name="the_year_so_far_as_a">今年至今的進度化為一圈分光</string>
     <string name="cover">封面</string>
     <string name="your_top_song_s_cover_sets">由你最愛歌曲的封面決定顏色</string>
-    <string name="prism_stripe">稜鏡條紋</string>
+    <string name="prism_stripe">Aurix.Studio</string>
     <string name="a_band_of_refracted_light_down">一側有一道折射光帶</string>
     <string name="spectrum_bars">光譜長條</string>
     <string name="your_months_as_big_bars_red">以大長條呈現每個月，從紅到紫</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">風格庫 github pull request 貢獻 分享 主題</string>
     <string name="camera_theme_share_friend">相機 主題 分享 朋友</string>
     <string name="clipboard_theme_share">剪貼簿 主題 分享</string>
-    <string name="prismlook_file_import_theme">prismlook 檔案 匯入 主題</string>
+    <string name="prismlook_file_import_theme">aurixlook 檔案 匯入 主題</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">排程 日落 日出 自動 深色模式 夜間 時間 主題</string>
     <string name="schedule_day_look_morning">排程 白天 風格 早上</string>
     <string name="schedule_night_look_evening_dark">排程 晚上 風格 傍晚 深色</string>
@@ -2498,7 +2498,6 @@
     <string name="back">返回</string>
     <string name="what_s_new_in_prism">Aurix.Studio %1$s 的新功能</string>
     <string name="welcome_to_prism">歡迎使用 Aurix.Studio</string>
-    <string name="your_music_refracted_here_s_a">你的音樂，折射而出。花一分鐘看看它能做什麼：滑動畫面，或輕觸「開始」。</string>
     <string name="welcome_to_the_new_prism">歡迎使用全新的 Aurix.Studio</string>
     <string name="prism_is_redrawn_from_the_ground">Aurix.Studio %1$s 從頭重新設計，功能也比以往更多。花一分鐘導覽一下：滑動畫面，或輕觸「開始」。</string>
     <string name="you_can_take_it_again_from">你可以從「設定」→「備份和關於」再次查看導覽。</string>
@@ -4001,7 +4000,7 @@
     <string name="lyrics_glow">歌詞光暈</string>
     <string name="bold_card_s_bold_lines">粗體卡片的粗體行</string>
     <string name="glass_clear">透明</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">電視上的 Aurix.Studio</string>
     <string name="share_prism_with_a_tv">與電視分享 Aurix.Studio</string>
     <string name="from_this_phone_over_your_wi_fi">來自這支手機，透過你的 Wi-Fi</string>
@@ -5494,7 +5493,7 @@
     <string name="hl_show_in_lists">在清單中顯示</string>
     <string name="hl_show_on_artist_pages">在藝人頁面顯示</string>
     <string name="allow_access_to_lossless_files_value">用於尋找你的無損檔案</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">支持 Aurix.Studio</string>
     <string name="support_prism_info">支持的款項用於購買製作 Aurix.Studio 所用的測試手機和工具。無論你是否支持，所有功能都維持免費。會在瀏覽器中開啟 Ko-fi。</string>
     <string name="support_prism_keywords">捐款 打賞 咖啡 感謝 幫助 開發者 贊助</string>
@@ -5527,7 +5526,7 @@
     <string name="cn_spot_not_connected">未連線 · 播放清單和喜歡的歌曲</string>
     <string name="cn_other_services">其他服務</string>
     <string name="edge_to_edge_both">封面和影片</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Android 目前拒絕建立音效。重新啟動手機即可解決。</string>
     <string name="tour_1876_canvas_title">Spotify 的 Canvas</string>
     <string name="tour_1876_canvas_about">適用於在 Aurix.Studio 中登入 Spotify 的使用者</string>

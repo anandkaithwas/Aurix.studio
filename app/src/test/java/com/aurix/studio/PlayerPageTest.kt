@@ -321,7 +321,7 @@ class PlayerPageTest {
         var checked = 0
         for (p in playerSettings as List<PlayerSetting<Any?>>) {
             if ("player_menu_hidden" in p.keys) continue
-            assertFalse("${p.keys} starts as Prism comes", p.changed(stored))
+            assertFalse("${p.keys} starts as Aurix.Studio comes", p.changed(stored))
             val want = other(p.get(stored))
             p.set(prefs, want)
             wait("${p.keys} stores $want (has ${p.get(stored)})") { p.get(it) == want }
@@ -515,7 +515,7 @@ class PlayerPageTest {
         assertTrue(stored.behavior.canvas.useVideos && stored.behavior.canvas.lighter && stored.behavior.canvas.fillsBackground)
         closeSheet()
         assertEquals("Off", rows().getValue("Canvas").config[SettingsRowValue])
-        assertTrue("it differs from how Prism comes", rows().getValue("Animated covers").config[SettingsRowChanged])
+        assertTrue("it differs from how Aurix.Studio comes", rows().getValue("Animated covers").config[SettingsRowChanged])
 
         // Animated covers back on alone (Canvas was off before, its flag on): the loops stay off.
         tap("Animated covers")

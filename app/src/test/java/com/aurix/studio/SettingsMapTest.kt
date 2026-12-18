@@ -95,7 +95,7 @@ class SettingsMapTest {
     }
 
     @Test fun everyPageHasItsOwnFile() {
-        val dir = File("src/main/java/com/prism/music/ui/screens/settings")
+        val dir = File("src/main/java/com/aurix/studio/ui/screens/settings")
         for (p in pages) {
             // LYRICS_SING → LyricsSingPage.kt, with `fun LyricsSingPage(` and `lyricsSingIndex` in it.
             val name = p.name.lowercase().split('_').joinToString("") { it.replaceFirstChar { c -> c.uppercase() } }
@@ -251,7 +251,7 @@ class SettingsMapTest {
         }
         assertTrue("Call sites this test can't read (name the page by a constant's key): $unknown", unknown.isEmpty())
         // The app's route hands the key to Settings as it is (new keys and old).
-        val main = File("src/main/java/com/prism/music/MainActivity.kt").readText()
+        val main = File("src/main/java/com/aurix/studio/MainActivity.kt").readText()
         assertTrue("settings/{section}?find={find}" in main && "SettingsScreen(bottomPadding, key = it.arguments?.getString(\"section\")" in main)
     }
 
@@ -281,7 +281,7 @@ class SettingsMapTest {
         // A page of before the rework finds the pages that took its settings over.
         assertEquals(
             setOf(SettingsPageId.LOOKS, SettingsPageId.THEME_COLORS, SettingsPageId.TEXT_ICONS, SettingsPageId.PLAYER, SettingsPageId.LYRICS_SING, SettingsPageId.HOME_LIBRARY, SettingsPageId.TABS_MINI_PLAYER),
-            pagesFor("Customize Prism"),
+            pagesFor("Customize Aurix.Studio"),
         )
         assertEquals(setOf(SettingsPageId.PLAYBACK, SettingsPageId.SOUND_QUALITY), pagesFor("Playback & sound"))
         assertEquals(setOf(SettingsPageId.GESTURES_BUTTONS), pagesFor("Controls & gestures"))
@@ -404,7 +404,7 @@ class SettingsMapTest {
      * `needs` is left out by itself (it says what to turn on first).
      */
     private val notDrawnByDefault: Map<Int, String> = mapOf(
-        R.string.home_screen_widgets to "only while a Prism widget is on the home screen",
+        R.string.home_screen_widgets to "only while a Aurix.Studio widget is on the home screen",
         // Accounts & sharing: Last.fm's card has no title (its first row names it), and these four show once it's connected.
         R.string.last_fm_scrobbling to "only once Last.fm is connected",
         R.string.first_artist_only to "only once Last.fm is connected",

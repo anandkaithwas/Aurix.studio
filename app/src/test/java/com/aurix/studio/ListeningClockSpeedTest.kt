@@ -45,7 +45,7 @@ class ListeningClockSpeedTest {
         val year = BigHistory.END - 365L * 86_400_000L
         val timings = StringBuilder("fill ${fillMs} ms (${filled.prismPlays} + ${filled.importedPlays} imported plays, ${filled.songs} songs)\n")
         val slow = ArrayList<String>()
-        for ((name, stats) in listOf("Prism" to PrismPlays(db.plays()), "Prism+Spotify" to CountedPlays(listOf(ImportSource.SPOTIFY), db.counted(), db.plays()))) {
+        for ((name, stats) in listOf("Aurix.Studio" to PrismPlays(db.plays()), "Aurix.Studio+Spotify" to CountedPlays(listOf(ImportSource.SPOTIFY), db.counted(), db.plays()))) {
             for ((range, span) in listOf("year" to (year to BigHistory.END), "history" to (BigHistory.START to BigHistory.END), "all time" to (0L to Long.MAX_VALUE))) {
                 val (a, b) = span
                 val (hours, hMs) = timed { stats.byHour(a, b) }

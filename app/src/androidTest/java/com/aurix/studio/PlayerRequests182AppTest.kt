@@ -96,7 +96,7 @@ class PlayerRequests182AppTest {
             settings.setMixAuto(false)
             settings.setMixSeconds(30)
         }
-        val (a, b) = songs("Prism long blend A", "Prism long blend B", seconds = 100)
+        val (a, b) = songs("Aurix.Studio long blend A", "Aurix.Studio long blend B", seconds = 100)
         instrumentation.runOnMainSync { player.seekTo(40_000) }
         compose.waitUntil(20_000) { Fixture.container.mixState.mark.value?.let { it.songId == a.id && it.lengthMs == 30_000L } == true }
         // The blend starts 30 s before the end: 8 s from here, so the second song's on its way in below.
@@ -113,7 +113,7 @@ class PlayerRequests182AppTest {
             settings.setPanelPlayer(PanelPlayer.ALWAYS)
             settings.setGesture("cover_swipe_left", PlayerGesture.NEXT)
         }
-        val (a, b) = songs("Prism gesture A", "Prism gesture B")
+        val (a, b) = songs("Aurix.Studio gesture A", "Aurix.Studio gesture B")
         openPlayer()
         tapDescribed(tr(R.string.lyrics))
         assertTrue("the lyrics are open", described(tr(R.string.close_lyrics)).fetchSemanticsNodes().isNotEmpty())
@@ -141,7 +141,7 @@ class PlayerRequests182AppTest {
 
     /** #280: off, Back only leaves the queue and the player opens on its cover; on, it leaves the player and comes back there. */
     @Test fun thePlayerCanReopenOnTheLastPage() {
-        songs("Prism page tone")
+        songs("Aurix.Studio page tone")
         openPlayer()
         tapDescribed(tr(R.string.up_next))
         assertTrue("the queue's open", compose.onAllNodes(hasText(tr(R.string.queue))).fetchSemanticsNodes().isNotEmpty())
@@ -171,7 +171,7 @@ class PlayerRequests182AppTest {
     /** #223: with the option on the cover flies back into the mini player as the player closes; without it, it never does. */
     @Test fun theCoverFliesBackWhenAsked() {
         runBlocking { settings.setCoverFlight(true) }
-        songs("Prism flight tone")
+        songs("Aurix.Studio flight tone")
         compose.waitUntil(15_000) { shown("miniPlayer") }
         settle()
         openPlayer()
@@ -202,7 +202,7 @@ class PlayerRequests182AppTest {
             settings.setFullBleedArtwork(true)
             settings.setHideVolumeBar(true)
         }
-        songs("Prism room tone")
+        songs("Aurix.Studio room tone")
         openPlayer()
         settle()
         val deckBefore = bounds("playerDeck").height
@@ -219,7 +219,7 @@ class PlayerRequests182AppTest {
 
     /** #331: song lengths when asked for. */
     @Test fun theQueueCanShowSongLengths() {
-        songs("Prism length A", "Prism length B", seconds = 125)
+        songs("Aurix.Studio length A", "Aurix.Studio length B", seconds = 125)
         openPlayer()
         tapDescribed(tr(R.string.up_next))
         val length = formatDuration(125)
@@ -232,7 +232,7 @@ class PlayerRequests182AppTest {
     /** #294: "Tidier queue" takes off the × and the Queue button; a song can still go by its menu, and the queue can still close. */
     @Test fun theQueueCanBeTidier() {
         runBlocking { settings.setPanelPlayer(PanelPlayer.ALWAYS) }
-        songs("Prism tidy A", "Prism tidy B", "Prism tidy C")
+        songs("Aurix.Studio tidy A", "Aurix.Studio tidy B", "Aurix.Studio tidy C")
         openPlayer()
         tapDescribed(tr(R.string.up_next))
         assertTrue("off: each song's ×", described(tr(R.string.remove)).fetchSemanticsNodes().isNotEmpty())
@@ -250,7 +250,7 @@ class PlayerRequests182AppTest {
     @Test fun playedSongsCanBeMovedWhenAsked() {
         // The whole screen for the list, so all four rows are there at once.
         runBlocking { settings.setPanelPlayer(PanelPlayer.HIDDEN) }
-        val all = songs("Prism played A", "Prism played B", "Prism played C", "Prism played D", start = 2)
+        val all = songs("Aurix.Studio played A", "Aurix.Studio played B", "Aurix.Studio played C", "Aurix.Studio played D", start = 2)
         openPlayer()
         tapDescribed(tr(R.string.up_next))
         // The queue opens at what's playing, with the played songs above it.
@@ -296,7 +296,7 @@ class PlayerRequests182AppTest {
         val until = System.currentTimeMillis() + 15_000
         while (System.currentTimeMillis() < until && !(network.online.value && network.metered.value)) Thread.sleep(200)
         assumeTrue("needs mobile data", network.online.value && network.metered.value)
-        val (_, second) = songs("Prism data tone 1", "Prism data tone 2")
+        val (_, second) = songs("Aurix.Studio data tone 1", "Aurix.Studio data tone 2")
         // A local file has no video of its own: this stands in for one that's known, without the network.
         instrumentation.runOnMainSync {
             Fixture.container.queue.counterparts[second.id] = "dQw4w9WgXcQ"

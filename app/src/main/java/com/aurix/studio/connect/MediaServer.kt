@@ -56,7 +56,7 @@ class MediaServer(preferredPort: Int = PORT) {
             "Cache-Control" to "no-cache",
             "transferMode.dlna.org" to "Streaming",
             "contentFeatures.dlna.org" to ProtocolInfo.of(body.mime, body.converted).substringAfterLast(':'),
-            "Server" to "Android UPnP/1.1 Prism/1.7",
+            "Server" to "Android UPnP/1.1 Aurix.Studio/1.7",
         )
         val range = ByteRange.parse(req.header("range"), total)
         log += "${req.method} $key ${req.header("range") ?: "whole"}"

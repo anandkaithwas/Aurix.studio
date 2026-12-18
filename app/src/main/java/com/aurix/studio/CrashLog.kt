@@ -89,7 +89,7 @@ object CrashLog {
                 trace?.let { append("\n").append(it) }
             }
             File(d, "crash-${e.timestamp}.txt").writeText(text)
-            runCatching { com.aurix.studio.playback.AudioDiagnostics.log("exit", "Prism ended at ${SimpleDateFormat("MM-dd HH:mm:ss", Locale.US).format(Date(e.timestamp))}: $why${e.description?.let { " ($it)" } ?: ""}") }
+            runCatching { com.aurix.studio.playback.AudioDiagnostics.log("exit", "Aurix.Studio ended at ${SimpleDateFormat("MM-dd HH:mm:ss", Locale.US).format(Date(e.timestamp))}: $why${e.description?.let { " ($it)" } ?: ""}") }
         }
         d.listFiles()?.sortedByDescending { it.name }?.drop(KEEP)?.forEach { it.delete() }
     }

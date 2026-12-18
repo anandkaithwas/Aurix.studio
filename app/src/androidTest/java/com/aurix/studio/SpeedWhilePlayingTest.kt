@@ -173,7 +173,7 @@ class SpeedWhilePlayingTest {
         val one = song(1, 440.0)
         val two = song(2, 660.0)
         Fixture.launch()
-        val exo = waitFor(20_000) { PlaybackServices.playerForTest } ?: error("Prism's playback service didn't start")
+        val exo = waitFor(20_000) { PlaybackServices.playerForTest } ?: error("Aurix.Studio's playback service didn't start")
 
         // How often the player's speed changed, and to what (a speed the sound can't take bounced back and forth for ever).
         val changes = AtomicInteger()

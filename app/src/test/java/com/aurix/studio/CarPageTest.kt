@@ -211,7 +211,7 @@ class CarPageTest : ListeningPageHarness(SettingsPageId.CAR) {
     /** "Buttons in the car" leads to the buttons' one home, and the old page's links still land. */
     @Test fun theLinkAndTheOldRoutes() {
         // The row's route is written in the page; the group it names is one Gestures & buttons draws.
-        val source = File("src/main/java/com/prism/music/ui/screens/settings/CarPage.kt").readText()
+        val source = File("src/main/java/com/aurix/studio/ui/screens/settings/CarPage.kt").readText()
         assertTrue("SettingsPageId.GESTURES_BUTTONS.key, tr(R.string.notification_and_car)" in source)
         assertTrue("DevicesPage(" !in source && "SharingGroup(" !in source)
         val outside = t(R.string.notification_and_car)
@@ -242,7 +242,7 @@ class CarPageTest : ListeningPageHarness(SettingsPageId.CAR) {
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(screenOn))
         assertFalse("nothing to mark with the switch off", hasRow(mark) || hasRow(forget))
         assertEquals(
-            "Keeps the screen on while Prism plays through your car's Bluetooth, for cars without Android Auto. Mark your car once while you're connected to it.",
+            "Keeps the screen on while Aurix.Studio plays through your car's Bluetooth, for cars without Android Auto. Mark your car once while you're connected to it.",
             t(R.string.car_screen_on_info),
         )
         tap(screenOn)

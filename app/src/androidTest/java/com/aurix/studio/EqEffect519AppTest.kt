@@ -176,12 +176,12 @@ class EqEffect519AppTest {
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, android.Manifest.permission.RECORD_AUDIO)
-        tones += Fixture.tone("Prism eq tone 1k", 90, hz = 1000.0, rate = 44_100, channels = 2)
-        tones += Fixture.tone("Prism eq tone 60", 90, hz = 60.0, rate = 44_100, channels = 2)
+        tones += Fixture.tone("Aurix.Studio eq tone 1k", 90, hz = 1000.0, rate = 44_100, channels = 2)
+        tones += Fixture.tone("Aurix.Studio eq tone 60", 90, hz = 60.0, rate = 44_100, channels = 2)
         Fixture.launch()
         runBlocking { c.localMusic.scan() }
-        val k1 = c.localMusic.tracks.value.first { it.song.title == "Prism eq tone 1k" }.song
-        val low = c.localMusic.tracks.value.first { it.song.title == "Prism eq tone 60" }.song
+        val k1 = c.localMusic.tracks.value.first { it.song.title == "Aurix.Studio eq tone 1k" }.song
+        val low = c.localMusic.tracks.value.first { it.song.title == "Aurix.Studio eq tone 60" }.song
         log("device ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL} sdk ${android.os.Build.VERSION.SDK_INT}; " +
             "music volume ${shell("cmd media_session volume --stream 3 --get").trim().replace('\n', ' ')}")
         log("effects on this phone: " + AudioEffect.queryEffects().joinToString("; ") { "${it.name} (${it.implementor}) type=${it.type}" })
@@ -325,10 +325,10 @@ class EqEffect519AppTest {
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, android.Manifest.permission.RECORD_AUDIO)
-        tones += Fixture.tone("Prism eq tone 1k", 60, hz = 1000.0, rate = 44_100, channels = 2)
+        tones += Fixture.tone("Aurix.Studio eq tone 1k", 60, hz = 1000.0, rate = 44_100, channels = 2)
         Fixture.launch()
         runBlocking { c.localMusic.scan() }
-        val k1 = c.localMusic.tracks.value.first { it.song.title == "Prism eq tone 1k" }.song
+        val k1 = c.localMusic.tracks.value.first { it.song.title == "Aurix.Studio eq tone 1k" }.song
         instrumentation.runOnMainSync { c.player.playQueue(listOf(k1), 0, QueueSource(QueueKind.OTHER, "EQ check")) }
         waitFor("1k tone playing", 20_000) { c.player.currentSong.value?.id == k1.id && c.player.isPlaying.value }
         Thread.sleep(1_000)

@@ -108,7 +108,7 @@ object MainThreadWatch {
      */
     internal fun describe(stack: Array<StackTraceElement>): String {
         val inner = stack.take(INNER_FRAMES)
-        val ours = stack.drop(INNER_FRAMES).filter { it.className.startsWith("com.prism.") }.take(MAX_FRAMES - INNER_FRAMES)
+        val ours = stack.drop(INNER_FRAMES).filter { it.className.startsWith("com.aurix.") }.take(MAX_FRAMES - INNER_FRAMES)
         return (inner + ours).joinToString(" < ") { e ->
             "${e.className.substringAfterLast('.')}.${e.methodName}" + (e.lineNumber.takeIf { it > 0 }?.let { ":$it" } ?: "")
         }

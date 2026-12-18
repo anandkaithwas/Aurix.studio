@@ -214,12 +214,14 @@ internal fun BackupAboutContent(
         group(tr(R.string.about_3), info = tr(R.string.about_data_info)) {
             // 1.8.7.6 Support Prism (plan-1.8.7.6 §4.1 S1–S3): Ko-fi opens in the browser, Prism never contacts it; the
             // switch is the listener's word (nothing checks it) and turns every ask off; the names are shipped in the app.
-            LinkRow(tr(R.string.support_prism), value = KOFI, info = tr(R.string.support_prism_info), external = true) { SupportAsks.openKofi(uri) }
-            SwitchRow(
-                tr(R.string.i_ve_supported_prism), s.behavior.supported, info = tr(R.string.i_ve_supported_prism_info),
-                icon = if (s.behavior.supported) com.aurix.studio.ui.theme.PrismIcons.Heart else null,
-            ) { c.settings.setSupported(it) }
-            LinkRow(tr(R.string.supporters), value = tr(R.string.supporters_line)) { nav.go(Routes.SUPPORTERS) }
+            if (SupportAsks.enabled) {
+                LinkRow(tr(R.string.support_prism), value = KOFI, info = tr(R.string.support_prism_info), external = true) { SupportAsks.openKofi(uri) }
+                SwitchRow(
+                    tr(R.string.i_ve_supported_prism), s.behavior.supported, info = tr(R.string.i_ve_supported_prism_info),
+                    icon = if (s.behavior.supported) com.aurix.studio.ui.theme.PrismIcons.Heart else null,
+                ) { c.settings.setSupported(it) }
+                LinkRow(tr(R.string.supporters), value = tr(R.string.supporters_line)) { nav.go(Routes.SUPPORTERS) }
+            }
             // The installed version is the Updates row's value line (and the root's); this one is where Prism comes from.
             LinkRow(tr(R.string.source_code), value = tr(R.string.open_on_github), external = true) { runCatching { uri.openUri(SOURCE_URL) } }
             // 1.8.8 (plan-tour.md D6): the Guide, every tour card by topic, in place of "Take the tour".
@@ -345,13 +347,13 @@ val backupAboutIndex: List<SettingEntry> by lazy {
     val about = tr(R.string.about_3)
     val diagnostics = tr(R.string.diagnostics)
     val logOn = SettingNeeds.turnOn(tr(R.string.playback_diagnostics)) { it.audioDiagnostics }
-    listOf(
+    listOfNotNull(
         SettingEntry(page, backup, tr(R.string.back_up), tr(R.string.backup_export_save_move_new_phone)),
         SettingEntry(page, backup, tr(R.string.restore_from_a_backup), tr(R.string.import_move_new_phone)),
         SettingEntry(page, updates, tr(R.string.check_for_updates), tr(R.string.update_new_version)),
-        SettingEntry(page, about, tr(R.string.support_prism), KOFI + " " + tr(R.string.support_prism_keywords)),
-        SettingEntry(page, about, tr(R.string.i_ve_supported_prism), tr(R.string.i_ve_supported_prism_keywords)),
-        SettingEntry(page, about, tr(R.string.supporters), tr(R.string.supporters_keywords)),
+        SettingEntry(page, about, tr(R.string.support_prism), KOFI + " " + tr(R.string.support_prism_keywords)).takeIf { SupportAsks.enabled },
+        SettingEntry(page, about, tr(R.string.i_ve_supported_prism), tr(R.string.i_ve_supported_prism_keywords)).takeIf { SupportAsks.enabled },
+        SettingEntry(page, about, tr(R.string.supporters), tr(R.string.supporters_keywords)).takeIf { SupportAsks.enabled },
         // "Your data stays here" is the group's ⓘ now: its words still find About.
         SettingEntry(page, about, tr(R.string.source_code), tr(R.string.app_name) + " " + tr(R.string.version_github) + " privacy " + tr(R.string.your_data_stays_here)),
         SettingEntry(page, about, tr(R.string.guide), tr(R.string.guide_keywords) + " " + tr(R.string.take_the_tour)),

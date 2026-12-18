@@ -11,7 +11,7 @@ import java.io.File
  * names is one that exists. A source scan, like [I18nGuardTest].
  */
 class TourAnchorsTest {
-    private val src = File("src/main/java/com/prism/music")
+    private val src = File("src/main/java/com/aurix/studio")
     private val tour = File(src, "ui/tour")
     private fun kotlin(dir: File) = dir.walkTopDown().filter { it.extension == "kt" }
     private val use = Regex("""TourAnchor\.([A-Z_]+)\b""")

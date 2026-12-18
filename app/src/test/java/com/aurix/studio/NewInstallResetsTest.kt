@@ -78,7 +78,7 @@ class NewInstallResetsTest {
         withTimeout(5_000) { settings.lookValues.first { it["corners"] == null } }
         delay(500)
         assertEquals("Reset look leaves the five on", allOn, fiveOf(settings.stored.value))
-        assertEquals("and Prism's own Look is the one in use", "prism", looks.currentId.value)
+        assertEquals("and Aurix.Studio's own Look is the one in use", "prism", looks.currentId.value)
     }
 
     @Test fun aPlayerPageResetLeavesTheFiveOn(): Unit = runBlocking {
@@ -155,7 +155,7 @@ class NewInstallResetsTest {
         settings.setPerformanceMode(true)
         withTimeout(5_000) { settings.flow.first { it.performanceMode } }
         delay(500)
-        assertEquals("Prism's Look is still the one in use", "prism", looks.currentId.value)
+        assertEquals("Aurix.Studio's Look is still the one in use", "prism", looks.currentId.value)
         looks.apply(BuiltInLooks.of("paper")!!)
         withTimeout(5_000) { looks.currentId.first { it == "paper" } }
     }

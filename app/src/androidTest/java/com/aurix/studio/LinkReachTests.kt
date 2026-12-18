@@ -42,7 +42,7 @@ class LinkReachTests {
         override fun snapshot(): HandoffSnapshot? = null
         override fun takeOver(s: HandoffSnapshot, from: String): String? = null
         override fun stepAside() = Unit
-        override fun nowPlaying() = RemoteNow("A tone", "Prism", playing = true, positionMs = 1_000, durationMs = 60_000)
+        override fun nowPlaying() = RemoteNow("A tone", "Aurix.Studio", playing = true, positionMs = 1_000, durationMs = 60_000)
     }
 
     private val c get() = Fixture.container

@@ -114,17 +114,17 @@ class TvLinkTests {
         // The remote: a silent song playing on the TV, paused and played from the "phone".
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tone = Fixture.tone("Prism TV link tone", 90)
+        tone = Fixture.tone("Aurix.Studio TV link tone", 90)
         val local = Fixture.container.localMusic
         runBlocking { local.scan() }
-        val song = local.tracks.value.first { it.song.title == "Prism TV link tone" }.song
+        val song = local.tracks.value.first { it.song.title == "Aurix.Studio TV link tone" }.song
         val player = Fixture.container.player
         instrumentation.runOnMainSync { player.playQueue(listOf(song), 0, QueueSource(QueueKind.OTHER, "TV link test")) }
         waitFor(20_000) { player.isPlaying.value }
         assertEquals(HandoffResult.Done(), call(phone, HandoffRequest.Remote(RemoteKey.PAUSE)))
         waitFor(5_000) { !player.isPlaying.value }
         val now = call(phone, HandoffRequest.Now) as HandoffResult.Playing
-        assertEquals("Prism TV link tone", now.now?.title)
+        assertEquals("Aurix.Studio TV link tone", now.now?.title)
         assertEquals(false, now.now?.playing)
     }
 }

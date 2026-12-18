@@ -78,7 +78,7 @@ class TvShellTests {
         compose.awaitFocus()
         TvFixture.back()
         val left = (1..50).any { Thread.sleep(100); scenario.state == Lifecycle.State.DESTROYED }
-        assertEquals("Back on Home leaves Prism", true, left)
+        assertEquals("Back on Home leaves Aurix.Studio", true, left)
     }
 
     @Test fun thePhoneScreenOpensTheTvs() {

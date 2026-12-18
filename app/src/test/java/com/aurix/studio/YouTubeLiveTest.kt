@@ -324,7 +324,7 @@ class YouTubeLiveTest {
         now += 3_600_000L
         page = historyPage("Today" to listOf("x", "a", "b", "c"))
         assertEquals(1, live.sync())
-        assertEquals("Prism only: exactly as before", before, prism.totalMs(0, Long.MAX_VALUE) to prism.count(0, Long.MAX_VALUE))
+        assertEquals("Aurix.Studio only: exactly as before", before, prism.totalMs(0, Long.MAX_VALUE) to prism.count(0, Long.MAX_VALUE))
         val counted = CountedPlays(listOf(ImportSource.YOUTUBE_LIVE), db.counted(), db.plays())
         assertEquals("counted when switched on", before.first + 200_000, counted.totalMs(0, Long.MAX_VALUE))
     }

@@ -27,7 +27,7 @@ class VoiceSearchTest {
         assertEquals(VoiceRequest.Resume, parse(""))
         assertEquals(VoiceRequest.Resume, parse("  ", VoiceSearch.FOCUS_ANY))
         // "Play music on Prism" sends no words with the "any kind" focus.
-        assertEquals(VoiceRequest.Resume, parse("on Prism", VoiceSearch.FOCUS_ANY))
+        assertEquals(VoiceRequest.Resume, parse("on Aurix.Studio", VoiceSearch.FOCUS_ANY))
     }
 
     @Test fun anArtistPlaysTheArtist() {
@@ -60,14 +60,14 @@ class VoiceSearchTest {
         assertEquals(VoiceRequest.Liked(), parse("liked songs", VoiceSearch.FOCUS_PLAYLIST, playlist = "liked songs"))
         assertEquals(VoiceRequest.Liked(), parse("my favorites"))
         assertEquals(VoiceRequest.Liked(true), parse("shuffle my liked songs"))
-        assertEquals(VoiceRequest.Downloads(), parse("my downloads on Prism"))
+        assertEquals(VoiceRequest.Downloads(), parse("my downloads on Aurix.Studio"))
     }
 
     @Test fun anythingElseIsSearchsTopResult() {
         assertEquals(VoiceRequest.Top("bohemian rhapsody"), parse("bohemian rhapsody"))
         assertEquals(VoiceRequest.Top("bohemian rhapsody"), parse("bohemian rhapsody", VoiceSearch.FOCUS_ANY))
         // What the Assistant sometimes leaves in.
-        assertEquals(VoiceRequest.Top("blinding lights"), parse("play blinding lights on Prism"))
+        assertEquals(VoiceRequest.Top("blinding lights"), parse("play blinding lights on Aurix.Studio"))
         assertEquals(VoiceRequest.Top("the weeknd"), parse("shuffle the weeknd").let { (it as VoiceRequest.Top).copy(shuffle = false) })
         assertTrue(parse("shuffle the weeknd").shuffle)
     }

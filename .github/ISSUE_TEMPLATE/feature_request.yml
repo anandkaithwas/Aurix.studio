@@ -1,11 +1,11 @@
 name: Feature request
-description: An idea for something Prism could do
+description: An idea for something Aurix.Studio could do
 labels: [enhancement]
 body:
   - type: textarea
     id: idea
     attributes:
-      label: What would you like Prism to do?
+      label: What would you like Aurix.Studio to do?
     validations:
       required: true
   - type: textarea

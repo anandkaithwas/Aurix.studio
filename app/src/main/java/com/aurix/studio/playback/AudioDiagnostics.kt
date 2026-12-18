@@ -153,7 +153,7 @@ object AudioDiagnostics {
      */
     fun export(context: Context, about: String): File {
         val out = File(context.cacheDir, "share").apply { mkdirs() }
-            .resolve("prism-playback-diagnostics-${SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date())}.txt")
+            .resolve("aurix-playback-diagnostics-${SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date())}.txt")
         // What's still queued is written first.
         runCatching { writer.submit {}.get(2, TimeUnit.SECONDS) }
         val logcat = runCatching {
@@ -162,7 +162,7 @@ object AudioDiagnostics {
         }.getOrElse { "(couldn't read logcat: $it)" }
         out.writeText(
             buildString {
-                append("Prism playback diagnostics\n").append(about).append("\n\n")
+                append("Aurix.Studio playback diagnostics\n").append(about).append("\n\n")
                 append("===== Log =====\n").append(runCatching { file?.readText() }.getOrNull() ?: "(empty)").append('\n')
                 // Crashes kept on the phone (CrashLog), newest first: the details of a crash that happened before now.
                 val crashes = com.aurix.studio.CrashLog.text(context)
@@ -179,7 +179,7 @@ object AudioDiagnostics {
         val n = c.nerdStats.value
         return buildString {
             append("Phone: ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})\n")
-            append("Prism: ${com.aurix.studio.BuildConfig.VERSION_NAME} (${com.aurix.studio.BuildConfig.VERSION_CODE}) ${com.aurix.studio.BuildConfig.APPLICATION_ID}\n")
+            append("Aurix.Studio: ${com.aurix.studio.BuildConfig.VERSION_NAME} (${com.aurix.studio.BuildConfig.VERSION_CODE}) ${com.aurix.studio.BuildConfig.APPLICATION_ID}\n")
             val metered = c.app.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered
             // #372, #373, #377: with no secrets in it (cookie names, never their values).
             append("Account: ${com.aurix.studio.data.innertube.AccountSummary.of(s.cookie, s.authUser, s.dataSyncId, s.visitorData, s.behavior.accountSavedAt)}; YouTube takes requests as: ${c.innerTube.seen.value?.text ?: "not asked yet"}\n")

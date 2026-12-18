@@ -81,7 +81,7 @@ class ListsAndFilesAppTest {
 
     // ------------------------------------------------------------ #207, #249
 
-    private fun onPhone() = c.localMusic.tracks.value.filter { it.song.title.startsWith("Prism cover") }
+    private fun onPhone() = c.localMusic.tracks.value.filter { it.song.title.startsWith("Aurix.Studio cover") }
 
     @Test fun aFolderLeftOutLeavesTheListAndTheFileStays() {
         Fixture.ready()
@@ -116,7 +116,7 @@ class ListsAndFilesAppTest {
     private fun withLyrics(sound: ByteArray, title: String, lrc: String): ByteArray {
         fun syncsafe(n: Int) = byteArrayOf((n shr 21 and 0x7f).toByte(), (n shr 14 and 0x7f).toByte(), (n shr 7 and 0x7f).toByte(), (n and 0x7f).toByte())
         fun frame(id: String, data: ByteArray) = id.toByteArray() + syncsafe(data.size) + byteArrayOf(0, 0) + data
-        val frames = frame("TIT2", byteArrayOf(3) + title.toByteArray()) + frame("TPE1", byteArrayOf(3) + "Prism tests".toByteArray()) +
+        val frames = frame("TIT2", byteArrayOf(3) + title.toByteArray()) + frame("TPE1", byteArrayOf(3) + "Aurix.Studio tests".toByteArray()) +
             frame("USLT", byteArrayOf(3) + "eng".toByteArray() + byteArrayOf(0) + lrc.toByteArray())
         val oldTag = if (String(sound, 0, 3) == "ID3") 10 + ((sound[6].toInt() shl 21) or (sound[7].toInt() shl 14) or (sound[8].toInt() shl 7) or sound[9].toInt()) else 0
         return "ID3".toByteArray() + byteArrayOf(4, 0, 0) + syncsafe(frames.size) + frames + sound.copyOfRange(oldTag, sound.size)
@@ -126,11 +126,11 @@ class ListsAndFilesAppTest {
         Fixture.ready()
         mayReadMusic()
         val lrc = "[00:01.00]A made up first line\n[00:03.50]A made up second line\n"
-        addFile("lyrics", "PrismLyrics", withLyrics(asset("cover-tone-png.mp3"), "Prism lyrics file", lrc))
+        addFile("lyrics", "PrismLyrics", withLyrics(asset("cover-tone-png.mp3"), "Aurix.Studio lyrics file", lrc))
         Fixture.launch()
         runBlocking { c.localMusic.scan() }
-        compose.waitUntil(30_000) { c.localMusic.tracks.value.any { it.song.title == "Prism lyrics file" } }
-        val song = c.localMusic.tracks.value.first { it.song.title == "Prism lyrics file" }.song
+        compose.waitUntil(30_000) { c.localMusic.tracks.value.any { it.song.title == "Aurix.Studio lyrics file" } }
+        val song = c.localMusic.tracks.value.first { it.song.title == "Aurix.Studio lyrics file" }.song
 
         // As it comes: the file isn't read.
         assertNull(runBlocking { c.lyrics.fetch(song, LyricsSource.EMBEDDED) })

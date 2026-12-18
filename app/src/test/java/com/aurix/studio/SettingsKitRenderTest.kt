@@ -235,7 +235,7 @@ class SettingsKitRenderTest {
         show(AppSettings(themeMode = ThemeMode.DARK), glass = false) {
             Column(Modifier.fillMaxSize()) {
                 Column(Modifier.clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)).background(MaterialTheme.colorScheme.surfaceContainerLow).padding(top = 22.dp)) {
-                    com.aurix.studio.ui.screens.settings.SheetRows("Streaming quality", "What Prism asks YouTube Music for.") {
+                    com.aurix.studio.ui.screens.settings.SheetRows("Streaming quality", "What Aurix.Studio asks YouTube Music for.") {
                         SwitchRow("Higher on Wi-Fi", true) {}
                         PickRow("On mobile data", "Normal") {}
                         ChoiceRow("Video", listOf("Off", "Low", "High"), "Low", { it }) {}

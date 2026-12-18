@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">Song erkennen</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">Discord hat mit HTTP %1$s geantwortet</string>
     <string name="the_page_came_back_empty">Die Seite war leer</string>
     <string name="couldn_t_reach_discord">Discord nicht erreichbar</string>
-    <string name="your_music_refracted">Deine Musik, gebrochen wie Licht.</string>
+    <string name="your_music_refracted">Deine Musik, auf deine Art.</string>
     <string name="make_a_prism_account">Aurix.Studio Account erstellen</string>
     <string name="kept_on_this_phone_no_email">Bleibt auf diesem Handy. Keine E-Mail, kein Passwort, kein Server.</string>
     <string name="sign_in_with_google">Mit Google anmelden</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">galerie github pull request beitragen teilen design</string>
     <string name="camera_theme_share_friend">kamera design teilen freunde scannen</string>
     <string name="clipboard_theme_share">zwischenablage design teilen</string>
-    <string name="prismlook_file_import_theme">prismlook datei importieren design</string>
+    <string name="prismlook_file_import_theme">aurixlook datei importieren design</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">zeitplan sonnenuntergang sonnenaufgang automatisch dunkler modus nacht uhrzeit design</string>
     <string name="schedule_day_look_morning">zeitplan tag look morgen</string>
     <string name="schedule_night_look_evening_dark">zeitplan nacht look abend dunkel</string>
@@ -2498,7 +2498,6 @@
     <string name="back">Zurück</string>
     <string name="what_s_new_in_prism">Neu in Aurix.Studio %1$s</string>
     <string name="welcome_to_prism">Willkommen bei Aurix.Studio</string>
-    <string name="your_music_refracted_here_s_a">Deine Musik, gebrochen wie Licht. Hier ist ein einminütiger Rundgang durch das, was es kann: wische oder tippe auf Starten.</string>
     <string name="welcome_to_the_new_prism">Willkommen beim neuen Aurix.Studio</string>
     <string name="prism_is_redrawn_from_the_ground">Aurix.Studio %1$s ist von Grund auf neu gestaltet und kann mehr denn je. Hier ist ein einminütiger Rundgang: wische oder tippe auf Starten.</string>
     <string name="you_can_take_it_again_from">Du kannst ihn unter Einstellungen → Backup &amp; Info erneut starten.</string>
@@ -4054,7 +4053,7 @@
     <string name="lyrics_glow">Songtext-Leuchten</string>
     <string name="bold_card_s_bold_lines">Fette Zeilen bei „Kräftige Karte“</string>
     <string name="glass_clear">Klar</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">Aurix.Studio auf dem Fernseher</string>
     <string name="share_prism_with_a_tv">Aurix.Studio mit einem Fernseher teilen</string>
     <string name="from_this_phone_over_your_wi_fi">Von diesem Handy, über dein WLAN</string>
@@ -5573,7 +5572,7 @@
     <string name="hl_show_in_lists">In Listen einblenden</string>
     <string name="hl_show_on_artist_pages">Auf Künstlerseiten einblenden</string>
     <string name="allow_access_to_lossless_files_value">Nötig, um deine verlustfreien Dateien zu finden</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">Aurix.Studio unterstützen</string>
     <string name="support_prism_info">Mit der Unterstützung werden die Testhandys und Werkzeuge bezahlt, mit denen Aurix.Studio entsteht. Alle Funktionen bleiben kostenlos, egal ob du unterstützt oder nicht. Öffnet Ko-fi in deinem Browser.</string>
     <string name="support_prism_keywords">spenden Trinkgeld Kaffee Danke helfen Entwickler unterstützen</string>
@@ -5606,7 +5605,7 @@
     <string name="cn_spot_not_connected">Nicht verbunden · Playlists und Likes</string>
     <string name="cn_other_services">Weitere Dienste</string>
     <string name="edge_to_edge_both">Cover und Video</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Android verweigert gerade Soundeffekte. Ein Neustart des Handys behebt das.</string>
     <string name="tour_1876_canvas_title">Spotifys Canvas</string>
     <string name="tour_1876_canvas_about">Für alle, die in Aurix.Studio bei Spotify angemeldet sind</string>

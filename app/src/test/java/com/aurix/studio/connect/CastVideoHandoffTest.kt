@@ -134,7 +134,7 @@ class CastVideoHandoffTest {
             tv = true,
         )
         c.cast.connectTv(device)
-        waitFor("casting to Prism TV and resync received") {
+        waitFor("casting to Aurix.Studio TV and resync received") {
             c.cast.state.value is CastState.Casting && tv.states.size >= 2
         }
         // Let any posted main-looper tasks run to verify no delayed async setVideoMode(false) fires extra FollowNow.

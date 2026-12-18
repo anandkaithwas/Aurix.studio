@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">Kilalanin ang kanta</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">Sumagot ang Discord ng HTTP %1$s</string>
     <string name="the_page_came_back_empty">Walang laman ang ibinalik na page</string>
     <string name="couldn_t_reach_discord">Hindi maabot ang Discord</string>
-    <string name="your_music_refracted">Ang musika mo, nabahaghari.</string>
+    <string name="your_music_refracted">Ang musika mo, sa paraan mo.</string>
     <string name="make_a_prism_account">Gumawa ng Aurix.Studio Account</string>
     <string name="kept_on_this_phone_no_email">Nakatago sa phone na ito. Walang email, walang password, walang server.</string>
     <string name="sign_in_with_google">Mag-sign in gamit ang Google</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">gallery github pull request mag-ambag i-share theme</string>
     <string name="camera_theme_share_friend">camera theme i-share kaibigan</string>
     <string name="clipboard_theme_share">clipboard theme i-share</string>
-    <string name="prismlook_file_import_theme">prismlook file i-import theme</string>
+    <string name="prismlook_file_import_theme">aurixlook file i-import theme</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">iskedyul paglubog pagsikat ng araw awtomatiko dark mode gabi oras theme schedule</string>
     <string name="schedule_day_look_morning">iskedyul araw look umaga</string>
     <string name="schedule_night_look_evening_dark">iskedyul gabi look madilim</string>
@@ -2498,7 +2498,6 @@
     <string name="back">Bumalik</string>
     <string name="what_s_new_in_prism">Ano ang bago sa Aurix.Studio %1$s</string>
     <string name="welcome_to_prism">Maligayang pagdating sa Aurix.Studio</string>
-    <string name="your_music_refracted_here_s_a">Ang musika mo, nabahaghari. Heto ang isang minutong tour ng kaya nitong gawin: mag-swipe, o i-tap ang Simulan.</string>
     <string name="welcome_to_the_new_prism">Maligayang pagdating sa bagong Aurix.Studio</string>
     <string name="prism_is_redrawn_from_the_ground">Muling iginuhit mula sa simula ang Aurix.Studio %1$s at mas marami nang kaya kaysa dati. Heto ang isang minutong tour: mag-swipe, o i-tap ang Simulan.</string>
     <string name="you_can_take_it_again_from">Puwede mo itong ulitin mula sa Mga Setting → Backup at tungkol.</string>
@@ -4054,7 +4053,7 @@
     <string name="lyrics_glow">Glow ng lyrics</string>
     <string name="bold_card_s_bold_lines">Makakapal na linya ng Bold card</string>
     <string name="glass_clear">Malinaw</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">Aurix.Studio sa TV</string>
     <string name="share_prism_with_a_tv">Ibahagi ang Aurix.Studio sa TV</string>
     <string name="from_this_phone_over_your_wi_fi">Mula sa teleponong ito, sa pamamagitan ng Wi-Fi mo</string>
@@ -5573,7 +5572,7 @@
     <string name="hl_show_in_lists">Ipakita sa mga listahan</string>
     <string name="hl_show_on_artist_pages">Ipakita sa mga page ng artist</string>
     <string name="allow_access_to_lossless_files_value">Kailangan para mahanap ang mga lossless file mo</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">Suportahan ang Aurix.Studio</string>
     <string name="support_prism_info">Ang suporta ang pambayad sa mga test phone at tool na ginagamit sa paggawa ng Aurix.Studio. Libre pa rin ang lahat ng feature, suportahan mo man ito o hindi. Binubuksan ang Ko-fi sa browser mo.</string>
     <string name="support_prism_keywords">donate tip kape salamat tulong developer suporta</string>
@@ -5606,7 +5605,7 @@
     <string name="cn_spot_not_connected">Hindi nakakonekta · mga playlist at like</string>
     <string name="cn_other_services">Iba pang serbisyo</string>
     <string name="edge_to_edge_both">Cover at video</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Tinatanggihan ngayon ng Android ang mga sound effect. Maaayos ito ng pag-restart ng phone.</string>
     <string name="tour_1876_canvas_title">Canvas ng Spotify</string>
     <string name="tour_1876_canvas_about">Para sa mga naka-sign in sa Spotify sa Aurix.Studio</string>

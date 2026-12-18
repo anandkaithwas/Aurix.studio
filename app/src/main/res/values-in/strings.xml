@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">Kenali lagu</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">Discord menjawab HTTP %1$s</string>
     <string name="the_page_came_back_empty">Halamannya kosong</string>
     <string name="couldn_t_reach_discord">Tidak dapat terhubung ke Discord</string>
-    <string name="your_music_refracted">Musikmu, dibiaskan.</string>
+    <string name="your_music_refracted">Musikmu, dengan caramu.</string>
     <string name="make_a_prism_account">Buat Aurix.Studio Account</string>
     <string name="kept_on_this_phone_no_email">Disimpan di ponsel ini. Tanpa email, tanpa sandi, tanpa server.</string>
     <string name="sign_in_with_google">Login dengan Google</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">galeri github pull request kontribusi bagikan tema</string>
     <string name="camera_theme_share_friend">kamera tema bagikan teman</string>
     <string name="clipboard_theme_share">papan klip tema bagikan</string>
-    <string name="prismlook_file_import_theme">prismlook file impor tema</string>
+    <string name="prismlook_file_import_theme">aurixlook file impor tema</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">jadwal matahari terbenam terbit otomatis mode gelap waktu malam tema</string>
     <string name="schedule_day_look_morning">jadwal siang look pagi</string>
     <string name="schedule_night_look_evening_dark">jadwal malam look sore gelap</string>
@@ -2498,7 +2498,6 @@
     <string name="back">Kembali</string>
     <string name="what_s_new_in_prism">Yang baru di Aurix.Studio %1$s</string>
     <string name="welcome_to_prism">Selamat datang di Aurix.Studio</string>
-    <string name="your_music_refracted_here_s_a">Musikmu, dibiaskan. Ini tur satu menit tentang apa yang bisa dilakukannya: geser, atau ketuk Mulai.</string>
     <string name="welcome_to_the_new_prism">Selamat datang di Aurix.Studio yang baru</string>
     <string name="prism_is_redrawn_from_the_ground">Aurix.Studio %1$s didesain ulang dari nol dan bisa melakukan lebih banyak dari sebelumnya. Ini tur satu menit: geser, atau ketuk Mulai.</string>
     <string name="you_can_take_it_again_from">Kamu bisa mengikutinya lagi dari Setelan → Cadangan &amp; tentang.</string>
@@ -4001,7 +4000,7 @@
     <string name="lyrics_glow">Pendar lirik</string>
     <string name="bold_card_s_bold_lines">Baris tebal Kartu tegas</string>
     <string name="glass_clear">Bening</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">Aurix.Studio di TV</string>
     <string name="share_prism_with_a_tv">Bagikan Aurix.Studio ke TV</string>
     <string name="from_this_phone_over_your_wi_fi">Dari ponsel ini, lewat Wi-Fi-mu</string>
@@ -5494,7 +5493,7 @@
     <string name="hl_show_in_lists">Tampilkan di daftar</string>
     <string name="hl_show_on_artist_pages">Tampilkan di halaman artis</string>
     <string name="allow_access_to_lossless_files_value">Diperlukan untuk menemukan file lossless-mu</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">Dukung Aurix.Studio</string>
     <string name="support_prism_info">Dukungan membayar ponsel uji dan alat yang dipakai untuk membuat Aurix.Studio. Semua fitur tetap gratis, kamu mendukung atau tidak. Membuka Ko-fi di browser.</string>
     <string name="support_prism_keywords">donasi tip kopi terima kasih bantu pengembang dukung</string>
@@ -5527,7 +5526,7 @@
     <string name="cn_spot_not_connected">Tidak terhubung · playlist dan suka</string>
     <string name="cn_other_services">Layanan lain</string>
     <string name="edge_to_edge_both">Sampul dan video</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Android sedang menolak efek suara. Memulai ulang ponsel akan memperbaikinya.</string>
     <string name="tour_1876_canvas_title">Canvas Spotify</string>
     <string name="tour_1876_canvas_about">Untuk yang login ke Spotify di Aurix.Studio</string>

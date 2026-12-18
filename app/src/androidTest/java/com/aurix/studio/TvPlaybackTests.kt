@@ -49,11 +49,11 @@ class TvPlaybackTests {
     private fun lineUp(times: Int = 1, from: Int = 0) {
         val perm = if (android.os.Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
         instrumentation.uiAutomation.grantRuntimePermission(Fixture.context.packageName, perm)
-        tones += Fixture.tone("Prism TV tone one", 90)
-        tones += Fixture.tone("Prism TV tone two", 90)
+        tones += Fixture.tone("Aurix.Studio TV tone one", 90)
+        tones += Fixture.tone("Aurix.Studio TV tone two", 90)
         val local = Fixture.container.localMusic
         runBlocking { local.scan() }
-        val two = listOf("Prism TV tone one", "Prism TV tone two").map { t -> local.tracks.value.first { it.song.title == t }.song }
+        val two = listOf("Aurix.Studio TV tone one", "Aurix.Studio TV tone two").map { t -> local.tracks.value.first { it.song.title == t }.song }
         val songs = (0 until times).flatMap { two }
         instrumentation.runOnMainSync { player.playQueue(songs, from, QueueSource(QueueKind.OTHER, "TV test")) }
         waitFor(20_000) { player.currentIndex.value == from && player.isPlaying.value }

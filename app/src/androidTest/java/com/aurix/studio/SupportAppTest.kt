@@ -30,9 +30,10 @@ class SupportAppTest {
     @get:Rule val compose = createEmptyComposeRule()
     @get:Rule val shots = ScreenshotOnFailure()
 
-    private val title = "100 hours of music with Prism"
+    private val title = "100 hours of music with Aurix.Studio"
 
     @Before fun seed() {
+        SupportAsks.enabled = true
         Fixture.ready()
         val c = Fixture.container
         runBlocking {
@@ -50,6 +51,7 @@ class SupportAppTest {
     }
 
     @After fun clear() {
+        SupportAsks.enabled = SupportAsks.KOFI_URL.isNotBlank()
         SupportMarks.testInstalledAt = null
         Fixture.context.getSharedPreferences(SupportMarks.PREFS, 0).edit().clear().commit()
     }

@@ -70,7 +70,7 @@ class ReleaseCheckLooks {
         )
         usedFile?.appendText(looks.joinToString("") { "${fingerprint(it)} ${it.name} $seed\n" })
         // Prism's own look (a Look that sets nothing puts every look setting back to its default), to end with.
-        File(File(out).parentFile, "prism-look.txt").writeText(LookCode.encode(Look("prism", "Prism")))
+        File(File(out).parentFile, "prism-look.txt").writeText(LookCode.encode(Look("prism", "Aurix.Studio")))
         println("[looks] ${looks.size} random Looks (seed $seed) -> $out")
     }
 

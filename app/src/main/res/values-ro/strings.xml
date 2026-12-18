@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Prism in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
+<!-- Aurix.Studio in this language, translated by Claude. Corrections welcome: see CONTRIBUTING.md (Translations). -->
 <resources>
     <string name="app_name">Aurix.Studio</string>
     <string name="tile_recognize">Recunoaște melodia</string>
@@ -1010,7 +1010,7 @@
     <string name="discord_answered_http">Discord a răspuns HTTP %1$s</string>
     <string name="the_page_came_back_empty">Pagina a venit goală</string>
     <string name="couldn_t_reach_discord">Discord nu a putut fi accesat</string>
-    <string name="your_music_refracted">Muzica ta, refractată.</string>
+    <string name="your_music_refracted">Muzica ta, în stilul tău.</string>
     <string name="make_a_prism_account">Creează un Aurix.Studio Account</string>
     <string name="kept_on_this_phone_no_email">Păstrat pe acest telefon. Fără e-mail, fără parolă, fără server.</string>
     <string name="sign_in_with_google">Conectează-te cu Google</string>
@@ -1398,7 +1398,7 @@
     <string name="gallery_github_pull_request_contribute_share">galerie github pull request contribuie distribuie temă</string>
     <string name="camera_theme_share_friend">cameră temă distribuie prieten</string>
     <string name="clipboard_theme_share">clipboard temă distribuie lipește</string>
-    <string name="prismlook_file_import_theme">prismlook fișier importă temă</string>
+    <string name="prismlook_file_import_theme">aurixlook fișier importă temă</string>
     <string name="schedule_sunset_sunrise_automatic_dark_mode">program apus răsărit automat mod întunecat noapte oră temă</string>
     <string name="schedule_day_look_morning">program zi look dimineață</string>
     <string name="schedule_night_look_evening_dark">program noapte look seară întunecat</string>
@@ -2498,7 +2498,6 @@
     <string name="back">Înapoi</string>
     <string name="what_s_new_in_prism">Noutăți în Aurix.Studio %1$s</string>
     <string name="welcome_to_prism">Bun venit în Aurix.Studio</string>
-    <string name="your_music_refracted_here_s_a">Muzica ta, refractată. Uite un tur de un minut prin ce poate face: glisează sau atinge Începe.</string>
     <string name="welcome_to_the_new_prism">Bun venit în noul Aurix.Studio</string>
     <string name="prism_is_redrawn_from_the_ground">Aurix.Studio %1$s e redesenat de la zero și face mai mult ca niciodată. Uite un tur de un minut: glisează sau atinge Începe.</string>
     <string name="you_can_take_it_again_from">Îl poți face din nou din Setări → Backup și despre.</string>
@@ -4107,7 +4106,7 @@
     <string name="lyrics_glow">Strălucirea versurilor</string>
     <string name="bold_card_s_bold_lines">Rândurile îngroșate ale Cardului îndrăzneț</string>
     <string name="glass_clear">Transparent</string>
-    <!-- 1.8.0 Prism on a TV -->
+    <!-- 1.8.0 Aurix.Studio on a TV -->
     <string name="prism_on_a_tv">Aurix.Studio pe un TV</string>
     <string name="share_prism_with_a_tv">Trimite Aurix.Studio către un TV</string>
     <string name="from_this_phone_over_your_wi_fi">De pe acest telefon, prin Wi-Fi-ul tău</string>
@@ -5652,7 +5651,7 @@
     <string name="hl_show_in_lists">Afișează în liste</string>
     <string name="hl_show_on_artist_pages">Afișează pe paginile artiștilor</string>
     <string name="allow_access_to_lossless_files_value">Necesar pentru a găsi fișierele tale fără pierderi</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="support_prism">Susține Aurix.Studio</string>
     <string name="support_prism_info">Sprijinul plătește telefoanele de test și uneltele cu care se face Aurix.Studio. Toate funcțiile rămân gratuite, indiferent dacă îl susții sau nu. Deschide Ko-fi în browser.</string>
     <string name="support_prism_keywords">donație bacșiș cafea mulțumesc ajutor dezvoltator susținere</string>
@@ -5685,7 +5684,7 @@
     <string name="cn_spot_not_connected">Neconectat · playlisturi și apreceri</string>
     <string name="cn_other_services">Alte servicii</string>
     <string name="edge_to_edge_both">Coperta și videoclipul</string>
-    <!-- 1.8.7.6 Support Prism, settings words -->
+    <!-- 1.8.7.6 Support Aurix.Studio, settings words -->
     <string name="eq_refused">Android refuză acum efectele sonore. Repornirea telefonului rezolvă problema.</string>
     <string name="tour_1876_canvas_title">Canvas-ul Spotify</string>
     <string name="tour_1876_canvas_about">Pentru cei conectați la Spotify în Aurix.Studio</string>

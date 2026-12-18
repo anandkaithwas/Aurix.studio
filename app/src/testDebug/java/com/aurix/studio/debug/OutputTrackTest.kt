@@ -143,7 +143,7 @@ class OutputTrackTest {
         val uses = main.walkTopDown().filter { it.isFile && it.extension == "kt" }
             .filter { f -> f.readLines().any { "com.aurix.studio.debug" in it } }.map { it.name }.toList()
         assertEquals(listOf("OutputTap.kt"), uses)
-        val tap = File(main, "com/prism/music/playback/OutputTap.kt").readText()
+        val tap = File(main, "com/aurix/studio/playback/OutputTap.kt").readText()
         assertTrue(tap.contains("if (!com.aurix.studio.BuildConfig.DEBUG"))
         assertTrue(tap.contains("Class.forName(\"com.aurix.studio.debug.OutputRecorder\")"))
     }
