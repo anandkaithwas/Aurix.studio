@@ -1,0 +1,57 @@
+name: Build check (no release)
+
+# Builds and tests only. Read-only access and no signing secrets: it cannot publish a release.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - aurix-rebrand-complete
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build test APK
+        id: apk
+        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+
+      - name: Upload test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aurix.Studio-test-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 7
+
+      - name: Run unit tests
+        if: ${{ !cancelled() && steps.apk.outcome == 'success' }}
+        run: ./gradlew :app:testDebugUnitTest --no-daemon --continue
+
+      - name: Upload test report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: |
+            app/build/reports/tests
+            app/build/test-results
+          if-no-files-found: ignore
+          retention-days: 7
