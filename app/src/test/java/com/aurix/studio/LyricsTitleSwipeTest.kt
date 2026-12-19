@@ -78,7 +78,7 @@ class LyricsTitleSwipeTest {
     }
 
     @Test fun theTitleRowOverTheLyricsHasTheSwipe() {
-        val source = File("src/main/java/com/prism/music/ui/player/NowPlaying.kt").readText()
+        val source = File("src/main/java/com/aurix/studio/ui/player/NowPlaying.kt").readText()
         assertTrue("val titleSwipe = sideSwipe(panelOpen = !(lyricsOpen && !queueOpen && !statsOpen))" in source)
         assertTrue(".then(titleSwipe)\n                            .testTag(\"playerTitleRow\")" in source.replace("\r\n", "\n"))
     }

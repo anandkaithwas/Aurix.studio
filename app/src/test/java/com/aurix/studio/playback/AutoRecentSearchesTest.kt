@@ -62,7 +62,7 @@ class AutoRecentSearchesTest {
 
     /** Opening one runs the car's own search for it (checked in the source: running it here would reach YouTube). */
     @Test fun openingOneRunsThatSearch() {
-        val source = java.io.File("src/main/java/com/prism/music/playback/MediaTree.kt").readText()
+        val source = java.io.File("src/main/java/com/aurix/studio/playback/MediaTree.kt").readText()
         assertTrue("parentId.startsWith(SEARCHED) -> searchItems(parentId.removePrefix(SEARCHED))" in source)
     }
 

@@ -80,6 +80,7 @@ jobs:
 
       - name: Unit test status
         id: test-status
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
           ./gradlew :app:testDebugUnitTest --stacktrace
@@ -87,14 +88,29 @@ jobs:
 
       - name: Lint status
         id: lint-status
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
           ./gradlew :app:lintDebug --stacktrace
           echo "status=pass" >> "$GITHUB_OUTPUT"
 
+      - name: Upload verification reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verification-reports
+          path: |
+            app/build/test-results/testDebugUnitTest
+            app/build/reports/tests/testDebugUnitTest
+            app/build/reports/lint-results-debug.html
+            app/build/reports/lint-results-debug.xml
+            app/build/reports/lint-results-debug.txt
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Locate debug APK
         id: apk
-        if: steps.build-status.outputs.status == 'pass'
+        if: ${{ !cancelled() && steps.build-status.outputs.status == 'pass' }}
         run: |
           set -euo pipefail
           APK_PATH="$(find app/build/outputs/apk/debug -type f -name '*.apk' -print -quit)"
@@ -110,7 +126,7 @@ jobs:
           ls -lh ci-dist
 
       - name: Upload debug APK artifact
-        if: steps.build-status.outputs.status == 'pass'
+        if: ${{ !cancelled() && steps.build-status.outputs.status == 'pass' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: aurix-studio-debug

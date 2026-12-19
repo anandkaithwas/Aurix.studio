@@ -196,7 +196,7 @@ class SoundQualityPageTest : ListeningPageHarness(SettingsPageId.SOUND_QUALITY) 
         assertEquals(SettingsTarget(SettingsPageId.SOUND_QUALITY, quality), SettingsMap.resolve("sound", quality))
         assertEquals(SettingsTarget(SettingsPageId.SOUND_QUALITY, sound), SettingsMap.resolve(SettingsPageId.SOUND_QUALITY.key, sound))
         val call = "Routes.settings(com.aurix.studio.ui.screens.settings.SettingsPageId.SOUND_QUALITY.key, com.aurix.studio.tr(com.aurix.studio.R.string.sound))"
-        assertTrue("NowPlaying's Equalizer button", call in File("src/main/java/com/prism/music/ui/player/NowPlaying.kt").readText())
+        assertTrue("NowPlaying's Equalizer button", call in File("src/main/java/com/aurix/studio/ui/player/NowPlaying.kt").readText())
         show()
         assertEquals(listOf(quality, sound), groupTitles())
         // Every line of the page's search names one of the two.
