@@ -354,7 +354,7 @@ skip_censored|Boolean|true/false: skipCensored=true/false
 skip_silence|Boolean|true/false: skipSilence=true/false; skipSilenceEpisodes=true/false
 skip_silence_episodes|Boolean|true/false: skipSilenceEpisodes=true/false
 sleep_fade|Integer|3354: sleepFadeSeconds=60
-smart_download_gb|Float|2.055: offlineGb=6.058; smartDownloadGb=2.055
+smart_download_gb|Float|2.055: offlineGb=6.0550003; smartDownloadGb=2.055
 smart_downloads|Boolean|true/false: smartDownloads=true/false
 smart_downloads_cellular|Boolean|true/false: smartDownloadsCellular=true/false
 smooth_scrolling|Boolean|true/false: smoothScrolling=true/false
