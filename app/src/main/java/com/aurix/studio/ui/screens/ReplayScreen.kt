@@ -1055,7 +1055,7 @@ private fun ClockSection(period: Period, held: MutableState<ClockData?>, still: 
     }
     val d = held.value ?: return
     val busiestHour = d.busiestHour ?: return
-    val locale = Locale.getDefault()
+    val locale = remember { android.content.res.Resources.getSystem().configuration.locales[0] }
     val is24 = remember(context) { android.text.format.DateFormat.is24HourFormat(context) }
     val rows = remember(locale) { ClockGrid.rows(WeekFields.of(locale).firstDayOfWeek) }
     val title = tr(R.string.listening_clock)
@@ -1187,7 +1187,7 @@ private fun CalendarSection(period: Period, held: MutableState<CalendarData?>, s
     }
     val d = held.value ?: return
     if (d.days.size < ReplaySections.CALENDAR_MIN_DAYS || d.months.isEmpty()) return
-    val locale = Locale.getDefault()
+    val locale = remember { android.content.res.Resources.getSystem().configuration.locales[0] }
     val firstDay = remember(locale) { WeekFields.of(locale).firstDayOfWeek }
     val title = tr(R.string.listening_calendar)
     val dateFormat = remember(locale) { com.aurix.studio.localDates("yMMMEd") }

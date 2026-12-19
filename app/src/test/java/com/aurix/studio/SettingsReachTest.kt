@@ -168,7 +168,7 @@ class SettingsReachTest {
 
     // ------------------------------------------------------------------ Reading the code
 
-    private val main = File("src/main/java/com/prism/music")
+    private val main = File("src/main/java/com/aurix/studio")
 
     private fun stripComments(text: String) = text.replace(Regex("/\\*.*?\\*/", RegexOption.DOT_MATCHES_ALL), " ").replace(Regex("//[^\n]*"), " ")
 

@@ -216,6 +216,6 @@ class ReorderListTest {
         }
         val gripless = lists.filter { f -> f.readText().split(Regex("""\bReorderList\(""")).drop(1).any { call -> "dragHandle()" !in rowLambda(call) } }
         assertEquals("ReorderLists whose rows show no grip", emptyList<String>(), gripless.map { it.name })
-        assertFalse("OrderRow takes no arrows", File("src/main/java/com/prism/music/ui/screens/PlayerYourWay.kt").readText().contains("onUp"))
+        assertFalse("OrderRow takes no arrows", File("src/main/java/com/aurix/studio/ui/screens/PlayerYourWay.kt").readText().contains("onUp"))
     }
 }

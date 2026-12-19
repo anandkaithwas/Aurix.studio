@@ -294,7 +294,8 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
         (fresh + kept).also { homeShelfCache.value = it }
     }
     // The last Home (from this session, else kept on the phone) shows until the new one is in: no spinner at start.
-    val lastHome by produceState(homeShelfCache.value.ifEmpty { null }) {
+    val homeShelves by homeShelfCache.collectAsState()
+    val lastHome by produceState(homeShelves.ifEmpty { null }) {
         if (value == null) value = c.homeCache.read()?.also { if (homeShelfCache.value.isEmpty()) homeShelfCache.value = it }
     }
     val moods = rememberLoad(c.ytm.moodsLoadKey()) { c.taste.rank(runCatching { c.ytm.moodsAndGenres() }.getOrDefault(emptyList())) }
@@ -330,7 +331,8 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     // Kept across tab switches, so the session's Quick picks aren't made again on the way back to Home.
     var refreshes by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableIntStateOf(0) }
     val seed = recent.firstOrNull()?.takeIf { picks == null && home.state is Load.Ok }
-    val standIn by produceState(standInPicks.value, seed?.id, refreshes) {
+    val standInPicksNow by standInPicks.collectAsState()
+    val standIn by produceState(standInPicksNow, seed?.id, refreshes) {
         // One stand-in per session (a pull to refresh asks again): each new play swapped the whole section before.
         if (seed == null || standInPicks.value.isNotEmpty()) return@produceState
         val heard = recent.take(50).map { it.id }.toSet()
@@ -339,7 +341,8 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
             .also { standInPicks.value = it }
     }
     val lastPlayed = recent.firstOrNull()?.id
-    val dialMine by produceState(speedDialMine.value, lastPlayed, dialOn) {
+    val speedDialMineNow by speedDialMine.collectAsState()
+    val dialMine by produceState(speedDialMineNow, lastPlayed, dialOn) {
         if (!dialOn) return@produceState
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { speedDialFromHistory(c) }.getOrDefault(emptyList()) }
             .also { speedDialMine.value = it }
@@ -364,7 +367,8 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     // #371: not waiting for all of Home when YouTube's picks are in already (kept from last time, or this load's first
     // page): they're one in five of the set, and all of Home first was most of the 5 s the section took to come.
     val canMakePicks = homeSettled || youtubePicks.isNotEmpty()
-    val curated by produceState(curatedPicks.value, canMakePicks, refreshes, onlineNow, picksFromYouTube, signIn) {
+    val curatedPicksNow by curatedPicks.collectAsState()
+    val curated by produceState(curatedPicksNow, canMakePicks, refreshes, onlineNow, picksFromYouTube, signIn) {
         if (picksFromYouTube || !onlineNow || (curatedPicks.value.isNotEmpty() && curatedAt.value == refreshes)) return@produceState
         val day = java.time.LocalDate.now().toString()
         val whose = c.settings.current.let { "${it.authUser}|${it.dataSyncId}|${it.accountName}" }
@@ -400,11 +404,11 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     }
     // Never waiting for long: after a few seconds YouTube's own show. Kept as the pull to refresh it waited for:
     // produceState keeps its value when the keys change, so a plain "waited" stayed true after a refresh.
-    val waitedFor by produceState(if (picksTried.value == refreshes) refreshes else -1, refreshes) {
+    val tried by picksTried.collectAsState()
+    val waitedFor by produceState(if (tried == refreshes) refreshes else -1, refreshes) {
         if (picksTried.value != refreshes) kotlinx.coroutines.delay(QUICK_PICKS_WAIT_MS)
         value = refreshes
     }
-    val tried by picksTried.collectAsState()
     val madeFor by curatedAt.collectAsState()
     val picksReady = waitedFor == refreshes || tried == refreshes
     // Songs already on a Speed dial tile aren't repeated in Quick picks. Once shown, the set stays for the session
@@ -430,7 +434,8 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     LaunchedEffect(online) { if (online && home.state is Load.Err) { home.reload(false); moods.reload(false) } }
     val offline: (Song) -> Boolean = { online || c.availableOffline(it.id) }
     val wantsYours = !online || layout.any { it.key in YOURS_KEYS }
-    val yours by produceState(lastYours.value, recent.firstOrNull()?.id, online, refreshes, wantsYours) {
+    val lastYoursNow by lastYours.collectAsState()
+    val yours by produceState(lastYoursNow, recent.firstOrNull()?.id, online, refreshes, wantsYours) {
         if (!wantsYours) return@produceState
         value = runCatching { c.yourMusic.sections(offlineOnly = !online) }.getOrNull()?.also { lastYours.value = it }
     }
@@ -1309,7 +1314,8 @@ private fun ReplayTeaser(cfg: HomeSectionConfig, now: Long) {
     val nav = LocalNavigator.current
     val graph = LocalAppSettings.current.view.replayGraph
     val counted by c.imports.counted.collectAsState()
-    val kept by produceState(yearSoFar.value?.takeIf { it.graph == graph && it.counted == counted }, graph, counted) {
+    val yearSoFarNow by yearSoFar.collectAsState()
+    val kept by produceState(yearSoFarNow?.takeIf { it.graph == graph && it.counted == counted }, graph, counted) {
         val have = yearSoFar.value?.takeIf { it.graph == graph && it.counted == counted }
         if (have != null && now - have.at in 0 until 5 * 60_000L) { value = have; return@produceState }
         value = runCatching { loadYearSoFar(c, graph, counted, now) }.getOrNull()?.also { yearSoFar.value = it } ?: have

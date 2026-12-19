@@ -464,7 +464,7 @@ class SettingsDesignTest {
         none("A search line that does not open a group its page draws", wrong.filter { w -> gaps.none { w.startsWith("$it:") } })
         File("build/settings-design").apply { mkdirs() }.resolve("stale-search-gaps.txt").writeText(gaps.filter { g -> wrong.none { it.startsWith("$g:") } }.joinToString("\n"))
         // And Customize Home is a Link row of Home & Library: root → Home & Library → Customize Home → row.
-        assertTrue("Home & Library links to Customize Home", File("src/main/java/com/prism/music/ui/screens/settings/HomeLibraryPage.kt").readText().contains("nav.go(Routes.CATALOGUE)"))
+        assertTrue("Home & Library links to Customize Home", File("src/main/java/com/aurix/studio/ui/screens/settings/HomeLibraryPage.kt").readText().contains("nav.go(Routes.CATALOGUE)"))
     }
 
     /** A page with look settings of its own offers "Reset this page". */

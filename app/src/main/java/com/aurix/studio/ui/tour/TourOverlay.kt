@@ -165,7 +165,7 @@ fun BackToWhatsNew(modifier: Modifier = Modifier, onReturn: (TourPlan) -> Unit) 
                 .clickable {
                     WhatsNewReturn.clear()
                     p.run?.let { if (Coach.run === it) Coach.skip() }
-                    if (p.from != null && nav.currentBackStack.value.any { it.id == p.from }) {
+                    if (p.from != null && nav.visibleEntries.value.any { it.id == p.from }) {
                         while (nav.currentBackStackEntry?.id != p.from && nav.popBackStack()) Unit
                     }
                     onReturn(p.plan)

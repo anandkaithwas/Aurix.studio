@@ -215,7 +215,7 @@ class SelfTestTest {
     /** The song every check asks about is the one the live tests ask about (a stable, popular song). */
     @Test fun theSongIsAKnownOne() {
         assertEquals("bpOSxM0rNPM", SelfTestChecks.SONG_ID)
-        assertTrue(java.io.File("src/test/java/com/prism/music/WordLyricsLiveTest.kt").readText().contains("\"${SelfTestChecks.SONG_ID}\""))
+        assertTrue(java.io.File("src/test/java/com/aurix/studio/WordLyricsLiveTest.kt").readText().contains("\"${SelfTestChecks.SONG_ID}\""))
     }
 
     // ------------------------------------------------------------------ The words

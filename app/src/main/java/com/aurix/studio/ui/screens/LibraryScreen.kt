@@ -1,4 +1,7 @@
+@file:OptIn(androidx.media3.common.util.UnstableApi::class, androidx.media3.common.util.ExperimentalApi::class)
 package com.aurix.studio.ui.screens
+import androidx.annotation.OptIn
+import androidx.media3.common.util.UnstableApi
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
@@ -206,6 +209,7 @@ private enum class ArtistSort(val label: String) { LIBRARY(tr(R.string.library_o
 /** Saved by name ([com.aurix.studio.data.LibraryRepository.playlistSort]); CUSTOM is the listener's own order. */
 private enum class PlaylistSort(val label: String) { CUSTOM(tr(R.string.your_order)), LIBRARY(tr(R.string.recent_activity)), TITLE(tr(R.string.title)) }
 
+@OptIn(UnstableApi::class)
 @Composable
 fun LibraryScreen(bottomPadding: Dp) {
     val c = LocalContainer.current
@@ -1246,6 +1250,7 @@ private fun LibraryOrderSample(playlistsFirst: Boolean) {
     }
 }
 
+@OptIn(UnstableApi::class)
 @Composable
 private fun DownloadsSummary() {
     val c = LocalContainer.current

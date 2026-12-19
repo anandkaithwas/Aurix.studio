@@ -1,4 +1,7 @@
+@file:OptIn(androidx.media3.common.util.UnstableApi::class, androidx.media3.common.util.ExperimentalApi::class)
 package com.aurix.studio.ui.components
+import androidx.annotation.OptIn
+import androidx.media3.common.util.UnstableApi
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
@@ -160,7 +163,8 @@ fun SectionHeader(title: String, modifier: Modifier = Modifier, strapline: Strin
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+@kotlin.OptIn(ExperimentalFoundationApi::class)
+@OptIn(UnstableApi::class)
 @Composable
 fun SongRow(
     song: Song,
@@ -248,7 +252,7 @@ fun rememberRowMarks(
 }
 
 /** [SongRow]'s look, given what it shows (so it can be drawn without the app around it: the Design gallery, tests). */
-@OptIn(ExperimentalFoundationApi::class)
+@kotlin.OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun SongRowLayout(
     song: Song,
@@ -640,7 +644,7 @@ internal fun CountsAsOpenWindow() {
  * actually lands and finishes the dismissal itself, exactly once. [content] gets a `close { … }`
  * that slides the sheet away first and then runs the action, so a follow-up sheet never overlaps it.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@kotlin.OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PrismSheet(
     onDismiss: () -> Unit,
@@ -712,6 +716,7 @@ internal class KeepFlingsOffSheet : androidx.compose.ui.input.nestedscroll.Neste
 // ---------------------------------------------------------------- Song actions
 
 /** "Download video": saves the song's music video (and the song) for offline; tapped again, takes the video back. */
+@OptIn(UnstableApi::class)
 @Composable
 fun videoDownloadAction(song: Song, video: com.aurix.studio.download.VideoDownload?): ActionItem? {
     if (song.isLive) return null
@@ -734,6 +739,7 @@ fun videoDownloadAction(song: Song, video: com.aurix.studio.download.VideoDownlo
  * A song's menu, wherever it's held or its ⋯ is tapped: like and share at hand, the queue
  * actions as tiles, then where to go. [extra] adds rows (e.g. "Remove from this playlist").
  */
+@OptIn(UnstableApi::class)
 @Composable
 fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onDismiss: () -> Unit) {
     val c = LocalContainer.current
@@ -750,6 +756,7 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onDismiss
     val picks by c.versions.picks.collectAsState()
     val isLiked = song.id in liked
     val standIns by c.downloadStandIns.collectAsState()
+    val played by c.episodes.played.collectAsState()
     val dl = downloads.forRow(song.id, standIns)
     val downloaded = dl?.state == androidx.media3.exoplayer.offline.Download.STATE_COMPLETED
     val together by c.together.state.collectAsState()
@@ -796,7 +803,7 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onDismiss
         // Straight to its most replayed stretch (or its chorus).
         if (song.isEpisode || song.isLive || guest != null) null else ActionItem(PrismIcons.FlameFilled, tr(R.string.play_from_the_best_part)) { c.player.playFromBestPart(song) },
         song.podcastId?.let { id -> ActionItem(PrismIcons.Podcasts, tr(R.string.go_to_podcast)) { nav.go(Routes.podcast(id)) } },
-        if (song.isEpisode && song.id in c.episodes.played.value) ActionItem(PrismIcons.Refresh, tr(R.string.mark_as_unplayed)) { c.episodes.forget(song.id); c.episodes.unmarkPlayed(song.id) }
+        if (song.isEpisode && song.id in played) ActionItem(PrismIcons.Refresh, tr(R.string.mark_as_unplayed)) { c.episodes.forget(song.id); c.episodes.unmarkPlayed(song.id) }
         else if (song.isEpisode) ActionItem(PrismIcons.DoneAll, tr(R.string.mark_as_played)) { c.episodes.markPlayed(song.id) } else null,
         if (rss) null else ActionItem(PrismIcons.PlaylistAdd, tr(R.string.add_to_playlist), keepOpen = true) { pickPlaylist = true },
         if (rss) null else ActionItem(PrismIcons.Tag, tr(R.string.add_a_tag), value = tagsValue(songTags), active = songTags.isNotEmpty(), keepOpen = true) { tagging = true },

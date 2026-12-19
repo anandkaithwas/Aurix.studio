@@ -49,7 +49,7 @@ class RadioStartedNoticeTest {
 
     /** The three Radio buttons ask for it (the player's button, the player's ⋯ menu, a song's menu); Quick picks and the TV don't. */
     @Test fun theRadioButtonsAskForIt() {
-        fun src(p: String) = File("src/main/java/com/prism/music/$p").readText()
+        fun src(p: String) = File("src/main/java/com/aurix/studio/$p").readText()
         assertTrue(src("ui/player/PlayerControls.kt").contains("pc.playRadio(s, announce = true)"))
         assertTrue(src("ui/player/PlayerOptions.kt").contains("c.player.playRadio(song, announce = true)"))
         assertTrue(src("ui/components/Components.kt").contains("c.player.playRadio(song, announce = true)"))

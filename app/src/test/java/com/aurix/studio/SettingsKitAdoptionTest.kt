@@ -180,12 +180,12 @@ class SettingsKitAdoptionTest {
             "ThemeColorsPage.kt" to "Your own colors: the light's colour stops to edit and reorder, not rows",
             "PlayerParts.kt" to "UntitledSheet: RowsSheet without its title, for the buttons editor that heads itself",
         )
-        val dir = File("src/main/java/com/prism/music/ui/screens/settings")
+        val dir = File("src/main/java/com/aurix/studio/ui/screens/settings")
         val kit = setOf("PickSheet.kt", "SettingsRows.kt", "SettingsPageScaffold.kt", "SettingsGroup.kt")
         val withSheets = dir.listFiles()!!.filter { it.name !in kit && "PrismSheet(" in it.readText() }.map { it.name }.toSet()
         assertEquals("pages that draw a sheet of their own (move it to RowsSheet, or list it here with why)", own.keys, withSheets)
         // And none keeps a copy of the kit's sheet or of its "None" for an empty Show row.
-        for (f in dir.listFiles()!! + File("src/main/java/com/prism/music/ui/screens/CatalogueScreen.kt")) {
+        for (f in dir.listFiles()!! + File("src/main/java/com/aurix/studio/ui/screens/CatalogueScreen.kt")) {
             val text = f.readText()
             for (gone in listOf("PLAYER_SHEET", "fun PlayerSheet(", "fun ConnectSheet(", "noneWhenEmpty(", "noneValue(")) assertTrue("${f.name}: $gone", gone !in text)
         }

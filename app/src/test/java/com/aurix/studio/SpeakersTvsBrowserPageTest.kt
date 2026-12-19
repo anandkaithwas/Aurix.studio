@@ -272,7 +272,7 @@ class SpeakersTvsBrowserPageTest : ListeningPageHarness(SettingsPageId.SPEAKERS_
         assertTrue(SettingsIndex.search("handoff").any { it.title == handoff })
         assertTrue(SettingsIndex.search("downloader").any { it.title == downloader })
         // The page is its own code now.
-        val source = File("src/main/java/com/prism/music/ui/screens/settings/SpeakersTvsBrowserPage.kt").readText()
+        val source = File("src/main/java/com/aurix/studio/ui/screens/settings/SpeakersTvsBrowserPage.kt").readText()
         assertTrue("ConnectSettings(" !in source && "InterimPage(" !in source)
     }
 

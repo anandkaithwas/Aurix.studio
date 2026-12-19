@@ -119,12 +119,17 @@ class ReplaySectionsTest {
     }
 
     /**
-     * The page with its numbers. The list is nudged once: under Robolectric, the first test in a fresh JVM can keep the
-     * list's item count from before the numbers came (header, chips, hero) until something remeasures it.
+     * Nudge the LazyColumn so Robolectric remeasures its items. The first test in a fresh JVM can keep the list's item
+     * count from before the data arrived (header, chips, loading slot) until something forces a remeasure.
      */
+    private fun nudgeList() {
+        runCatching { compose.onAllNodes(hasScrollToIndexAction(), useUnmergedTree = true)[0].performScrollToIndex(0) }
+    }
+
+    /** The page with its numbers. */
     private fun loaded() {
         until("the page") {
-            runCatching { compose.onAllNodes(hasScrollToIndexAction(), useUnmergedTree = true)[0].performScrollToIndex(0) }
+            nudgeList()
             count(ReplayTags.HERO_LABEL) == 1 && compose.onAllNodes(androidx.compose.ui.test.hasText("Top songs"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
         }
     }
@@ -317,7 +322,13 @@ class ReplaySectionsTest {
 
     @Test fun noHistoryShowsTheEmptyPageOnly() {
         show()
-        until("the empty page") { compose.onAllNodes(androidx.compose.ui.test.hasText("Nothing to replay yet", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        // The empty branch replaces the loading item; under Robolectric the list needs the same measurement nudge
+        // the populated branch uses before its new item appears in semantics. Keep it inside the wait so it also
+        // applies if produceState completes after the first check.
+        until("the empty page") {
+            nudgeList()
+            compose.onAllNodes(androidx.compose.ui.test.hasText("Nothing to replay yet", substring = true)).fetchSemanticsNodes().isNotEmpty()
+        }
         assertFalse(count(ReplayTags.CLOCK) + count(ReplayTags.CALENDAR) + count(ReplayTags.MILESTONES) > 0)
     }
 }

@@ -350,7 +350,7 @@ class DownloadsDataPageTest : ListeningPageHarness(SettingsPageId.DOWNLOADS_DATA
             assertTrue(t(old), SettingsIndex.search(t(old)).any { it.title == useFor })
         }
         // The chip's ⓘ names Load ahead where it is now (above, in the same group), not Playback & sound (§1's fix, kept).
-        val source = File("src/main/java/com/prism/music/ui/screens/settings/DownloadsDataPage.kt").readText()
+        val source = File("src/main/java/com/aurix/studio/ui/screens/settings/DownloadsDataPage.kt").readText()
         assertTrue("off_songs_are_only_loaded_ahead_here" in source)
         assertFalse("the retired text is not used", Regex("""R\.string\.off_songs_are_only_loaded_ahead\b(?!_here)""").containsMatchIn(source))
         assertFalse(t(R.string.playback_sound) in t(R.string.off_songs_are_only_loaded_ahead_here))

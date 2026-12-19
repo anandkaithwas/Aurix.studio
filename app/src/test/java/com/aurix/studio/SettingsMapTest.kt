@@ -95,7 +95,7 @@ class SettingsMapTest {
     }
 
     @Test fun everyPageHasItsOwnFile() {
-        val dir = File("src/main/java/com/prism/music/ui/screens/settings")
+        val dir = File("src/main/java/com/aurix/studio/ui/screens/settings")
         for (p in pages) {
             // LYRICS_SING → LyricsSingPage.kt, with `fun LyricsSingPage(` and `lyricsSingIndex` in it.
             val name = p.name.lowercase().split('_').joinToString("") { it.replaceFirstChar { c -> c.uppercase() } }
@@ -238,8 +238,8 @@ class SettingsMapTest {
         val unknown = ArrayList<String>()
         for ((file, arg) in sites) {
             val quoted = Regex("\"([a-z_]+)\"").matchEntire(arg)?.groupValues?.get(1)
-            val section = Regex("""(?:com\.prism\.music\.ui\.screens\.)?SettingsSection\.(\w+)\.key""").matchEntire(arg)?.groupValues?.get(1)
-            val page = Regex("""(?:com\.prism\.music\.ui\.screens\.settings\.)?SettingsPageId\.(\w+)\.key""").matchEntire(arg)?.groupValues?.get(1)
+            val section = Regex("""(?:com\.aurix\.studio\.ui\.screens\.)?SettingsSection\.(\w+)\.key""").matchEntire(arg)?.groupValues?.get(1)
+            val page = Regex("""(?:com\.aurix\.studio\.ui\.screens\.settings\.)?SettingsPageId\.(\w+)\.key""").matchEntire(arg)?.groupValues?.get(1)
             val key = when {
                 quoted != null -> quoted
                 section != null -> SettingsSection.valueOf(section).key
@@ -251,7 +251,7 @@ class SettingsMapTest {
         }
         assertTrue("Call sites this test can't read (name the page by a constant's key): $unknown", unknown.isEmpty())
         // The app's route hands the key to Settings as it is (new keys and old).
-        val main = File("src/main/java/com/prism/music/MainActivity.kt").readText()
+        val main = File("src/main/java/com/aurix/studio/MainActivity.kt").readText()
         assertTrue("settings/{section}?find={find}" in main && "SettingsScreen(bottomPadding, key = it.arguments?.getString(\"section\")" in main)
     }
 
@@ -281,7 +281,7 @@ class SettingsMapTest {
         // A page of before the rework finds the pages that took its settings over.
         assertEquals(
             setOf(SettingsPageId.LOOKS, SettingsPageId.THEME_COLORS, SettingsPageId.TEXT_ICONS, SettingsPageId.PLAYER, SettingsPageId.LYRICS_SING, SettingsPageId.HOME_LIBRARY, SettingsPageId.TABS_MINI_PLAYER),
-            pagesFor("Customize Prism"),
+            pagesFor("Customize Aurix.Studio"),
         )
         assertEquals(setOf(SettingsPageId.PLAYBACK, SettingsPageId.SOUND_QUALITY), pagesFor("Playback & sound"))
         assertEquals(setOf(SettingsPageId.GESTURES_BUTTONS), pagesFor("Controls & gestures"))

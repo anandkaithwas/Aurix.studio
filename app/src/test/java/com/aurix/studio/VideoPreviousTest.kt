@@ -97,7 +97,7 @@ class VideoPreviousTest {
      * replaceMediaItem, which sends the item to the end of a shuffled order.
      */
     @Test fun thePlaybackServiceSwapsOnlyWithReplaceKeepingOrder() {
-        val source = java.io.File("src/main/java/com/prism/music/playback/PlaybackService.kt").readText()
+        val source = java.io.File("src/main/java/com/aurix/studio/playback/PlaybackService.kt").readText()
         val bare = Regex("""\.replaceMediaItem\(""").findAll(source).map { source.substring(0, it.range.first).count { c -> c == '\n' } + 1 }.toList()
         assertEquals("PlaybackService swaps an item in place with Media3's replaceMediaItem at line(s) $bare", emptyList<Int>(), bare)
     }

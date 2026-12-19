@@ -66,25 +66,30 @@ class TvActivity : ComponentActivity() {
      * The remote's media keys, on every screen (plan §3): handled here before the screens see them, so a focused button
      * never swallows Play/Pause, and they don't depend on Android passing them on to the media session.
      */
-    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         // The key that woke the ambient screen: its repeats and its key-up go too (buttons click on key-up, and Back
         // would close the page), however soon the ambient screen has gone.
-        if (event.keyCode == wakeKey) {
-            if (event.action == KeyEvent.ACTION_UP) wakeKey = NO_KEY
-            return true
-        }
-        val action = TvMediaKeys.action(event.keyCode)
+        if (keyCode == wakeKey) return true
+        val action = TvMediaKeys.action(keyCode)
         if (action == null) {
             // The ambient screen: a key only brings back what was there.
             if (com.aurix.studio.ui.tv.Idle.ambient) {
-                if (event.action == KeyEvent.ACTION_DOWN) wakeKey = event.keyCode
+                wakeKey = keyCode
                 com.aurix.studio.ui.tv.Idle.touched()
                 return true
             }
-            return super.dispatchKeyEvent(event)
+            return super.onKeyDown(keyCode, event)
         }
-        if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) TvMediaKeys.run(action, container.player)
+        if (event.repeatCount == 0) TvMediaKeys.run(action, container.player)
         return true
+    }
+
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
+        if (keyCode == wakeKey) {
+            wakeKey = NO_KEY
+            return true
+        }
+        return if (TvMediaKeys.action(keyCode) != null) true else super.onKeyUp(keyCode, event)
     }
 
     private companion object { const val NO_KEY = -1 }

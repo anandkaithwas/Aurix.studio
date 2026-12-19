@@ -200,7 +200,7 @@ class SmoothScrollingTest {
         showRoot(fastScreen = true)
         assertEquals(1, rowCount())
         // Its explanation is only behind the ⓘ.
-        val info = "Asks the screen for its fastest refresh rate while Prism is open"
+        val info = "Asks the screen for its fastest refresh rate while Aurix.Studio is open"
         assertTrue(compose.onAllNodes(hasText(info, substring = true), useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
         compose.onNode(hasContentDescription("More about $title"), useUnmergedTree = true).performClick()
         compose.waitForIdle()

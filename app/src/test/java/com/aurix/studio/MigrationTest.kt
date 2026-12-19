@@ -29,7 +29,11 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = android.app.Application::class)
 class MigrationTest {
-    private val schemaDir = listOf("schemas", "app/schemas").map { File(it, "com.aurix.studio.data.db.PrismDatabase") }.first { it.isDirectory }
+    // Historical exported Room schemas were written under the pre-rebrand package. They are migration fixtures,
+    // not current package expectations; keep reading them so every upgrade (7 -> 13) is still exercised.
+    private val schemaDir = listOf("schemas", "app/schemas")
+        .map { File(it, "com.prism.music.data.db.PrismDatabase") }
+        .first { it.isDirectory }
     private val versions = schemaDir.listFiles()!!.mapNotNull { it.nameWithoutExtension.toIntOrNull() }.sorted()
 
     @Test

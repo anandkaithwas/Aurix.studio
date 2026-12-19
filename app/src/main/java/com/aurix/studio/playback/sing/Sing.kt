@@ -1,4 +1,7 @@
+@file:OptIn(androidx.media3.common.util.UnstableApi::class, androidx.media3.common.util.ExperimentalApi::class)
 package com.aurix.studio.playback.sing
+import androidx.annotation.OptIn
+import androidx.media3.common.util.UnstableApi
 
 import com.aurix.studio.R
 import com.aurix.studio.TestHooks
@@ -35,6 +38,7 @@ import java.util.concurrent.Executors
  * Songs are separated one at a time, the playing one first, then the next; the vocals are written as they're worked
  * out, so a song can be sung along to a few seconds after Sing starts on it.
  */
+@OptIn(UnstableApi::class)
 class Sing(private val c: AppContainer) : VocalStemProcessor.Source {
     override val store = StemStore(c.app.filesDir)
 

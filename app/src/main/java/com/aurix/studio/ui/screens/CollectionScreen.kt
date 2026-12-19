@@ -1,4 +1,7 @@
+@file:OptIn(androidx.media3.common.util.UnstableApi::class, androidx.media3.common.util.ExperimentalApi::class)
 package com.aurix.studio.ui.screens
+import androidx.annotation.OptIn
+import androidx.media3.common.util.UnstableApi
 
 import kotlinx.coroutines.flow.runningFold
 import com.aurix.studio.R
@@ -398,7 +401,8 @@ internal fun removeSongsFromPlaylist(
     }
 }
 
-@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@kotlin.OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@OptIn(UnstableApi::class)
 @Composable
 internal fun CollectionContent(type: CollectionType, live: LiveCollection, initialGenre: String?, bottomPadding: Dp, reload: () -> Unit) {
     val c = LocalContainer.current
@@ -1577,6 +1581,7 @@ private fun HeroHeader(type: CollectionType, page: CollectionPage, art: String?,
  * albums?"): albums come from the songs left by the filters ([visible]), kept pages must match what's typed, and the
  * cards follow the songs' order by title, artist or age.
  */
+@OptIn(UnstableApi::class)
 @Composable
 private fun DownloadedCollections(visible: List<Song>, sort: SortMode, query: String, filtered: Boolean) {
     val c = LocalContainer.current
@@ -1685,7 +1690,7 @@ private fun EditPlaylistDialog(title: String, description: String, privacy: Stri
 }
 
 /** Choose a playlist's picture: a photo, or one of its songs' covers. Kept in Prism on this phone. */
-@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@kotlin.OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 private fun CoverSheet(key: String, title: String, songs: List<Song>, onDismiss: () -> Unit) {
     val c = LocalContainer.current
@@ -1966,6 +1971,7 @@ private fun sizeText(bytes: Long): String =
     if (bytes >= 1_073_741_824L) tr(R.string.t_1f_gb).format(bytes / 1_073_741_824.0) else tr(R.string.t_0f_mb).format(bytes / 1_048_576.0)
 
 /** Under the Downloads header: space used, saved lyrics, and anything still downloading. */
+@OptIn(UnstableApi::class)
 @Composable
 private fun DownloadsInfo(songs: List<Song>, ask: (String, () -> Unit) -> Unit) {
     val c = LocalContainer.current
@@ -2035,6 +2041,7 @@ fun downloadStateText(d: com.aurix.studio.download.DownloadInfo, waitingForNetwo
  * Why unfinished downloads aren't moving, with what to do about it (#55): ones held back for Wi-Fi can go on mobile
  * data, and failed ones can be tried again (they're also retried by themselves when the phone is back online).
  */
+@OptIn(UnstableApi::class)
 @Composable
 fun DownloadQueueStatus(unfinished: Collection<com.aurix.studio.download.DownloadInfo>) {
     val c = LocalContainer.current
@@ -2061,6 +2068,7 @@ fun DownloadQueueStatus(unfinished: Collection<com.aurix.studio.download.Downloa
  * The downloads that failed, each with why (GitHub #98), and a way to try each again or remove it. Songs that failed
  * before Prism kept the reason say so.
  */
+@OptIn(UnstableApi::class)
 @Composable
 fun FailedDownloadsSheet(onDismiss: () -> Unit) {
     val c = LocalContainer.current
@@ -2114,6 +2122,7 @@ fun FailedDownloadsSheet(onDismiss: () -> Unit) {
 private const val MAX_FAILED_ROWS = 60
 
 /** Downloads' ⋯ menu entries: lyrics and bulk deletes. */
+@OptIn(UnstableApi::class)
 @Composable
 private fun downloadsSheetItems(ask: (String, () -> Unit) -> Unit): List<SheetItem> {
     val c = LocalContainer.current

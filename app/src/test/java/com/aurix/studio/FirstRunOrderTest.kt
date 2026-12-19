@@ -25,7 +25,7 @@ class FirstRunOrderTest {
         assertFalse("another day", FirstSteps.holidayWaits(pending = false, closing = false, newInstallSession = false))
     }
 
-    private fun source(path: String) = File("src/main/java/com/prism/music/$path").readText()
+    private fun source(path: String) = File("src/main/java/com/aurix/studio/$path").readText()
 
     @Test fun homeAsksBeforeEitherOfferCard() {
         val home = source("ui/screens/HomeScreen.kt")

@@ -50,8 +50,8 @@ class SingleTapKeepsQueueTest {
     }
 
     private fun uiFile(rel: String): File {
-        val direct = File("src/main/java/com/prism/music/ui/$rel")
-        return if (direct.exists()) direct else File("app/src/main/java/com/prism/music/ui/$rel")
+        val direct = File("src/main/java/com/aurix/studio/ui/$rel")
+        return if (direct.exists()) direct else File("app/src/main/java/com/aurix/studio/ui/$rel")
     }
 
     private fun assertNoBarePlaySingle(rel: String) {

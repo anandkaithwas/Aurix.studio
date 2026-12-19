@@ -1,4 +1,7 @@
+@file:OptIn(androidx.media3.common.util.UnstableApi::class, androidx.media3.common.util.ExperimentalApi::class)
 package com.aurix.studio.download
+import androidx.annotation.OptIn
+import androidx.media3.common.util.UnstableApi
 
 import android.content.Context
 import android.util.Log
@@ -86,6 +89,7 @@ class PlayLikelihood(events: List<PlayEventEntity>, songs: Map<String, Song>, pr
  * never all at once — and slowly rotates out songs you've moved on from. The rest of
  * the space holds the songs you stream ([SmartCacheEvictor]).
  */
+@OptIn(UnstableApi::class)
 class SmartDownloadWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val c = applicationContext.container

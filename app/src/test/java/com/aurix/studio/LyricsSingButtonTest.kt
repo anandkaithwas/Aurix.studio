@@ -34,7 +34,7 @@ class LyricsSingButtonTest {
 
     /** The one place the button is drawn (phone and wide player both use it) reads the setting. */
     @Test fun theLyricsButtonsReadTheSetting() {
-        val src = java.io.File("src/main/java/com/prism/music/ui/player/SingControls.kt").readText()
+        val src = java.io.File("src/main/java/com/aurix/studio/ui/player/SingControls.kt").readText()
         assertTrue(src.contains("lyricsShowSing(c.sing.canSing(song), settings.rowButtons(), settings.lyrics.singButton)"))
         assertTrue("SingButton is drawn only by LyricsButtonsRow", Regex("""\bSingButton\(song,""").findAll(src).count() == 1)
     }

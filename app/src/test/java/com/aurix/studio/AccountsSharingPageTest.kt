@@ -341,7 +341,7 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
 
     /** Signed out of Discord, the switch goes to Discord's own sign-in page, and the accounts' rows to their screens. */
     @Test fun theLinksLeadToTheirOwnScreens() {
-        val source = File("src/main/java/com/prism/music/ui/screens/settings/AccountsSharingPage.kt").readText()
+        val source = File("src/main/java/com/aurix/studio/ui/screens/settings/AccountsSharingPage.kt").readText()
         assertTrue("if (on && !signedIn) nav.go(Routes.DISCORD_LOGIN) else c.settings.setDiscordPresence(on)" in source)
         assertTrue("{ nav.go(Routes.ACCOUNT) }" in source)
         assertTrue("{ nav.go(if (s.isLoggedIn) Routes.LOGIN_ADD else Routes.LOGIN) }" in source)
@@ -477,7 +477,7 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         assertTrue(allTexts().none { "both ways" in it || it == t(R.string.spot_likes_counting) })
         // The read-only switch says so (behind its ⓘ), and every switch is off until turned on.
         val info = t(R.string.spot_session_likes_info)
-        assertTrue(info, "brought into prism" in info.lowercase() && "nothing is written to spotify" in info.lowercase())
+        assertTrue(info, "brought into aurix.studio" in info.lowercase() && "nothing is written to spotify" in info.lowercase())
         assertFalse(container.spotify.options.value.likes || container.spotify.options.value.playlists || container.spotify.options.value.recent || container.spotify.options.value.top)
         // The sign-in reads followed playlists: its ⓘ texts never say they can't be read, nor name a developer app.
         for (id in listOf(R.string.spot_session_playlists_info, R.string.spot_session_keep_in_step_info)) {
@@ -567,7 +567,7 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         val mine = SettingsIndex.entries.filter { it.page == me && !it.isPage }
         assertEquals(setOf(accounts, otherServices, "Last.fm", spotify, discordKey, sharing), mine.map { it.group }.toSet())
         // The groups' keys are in the page as it is written (three of the cards have no title to read them from).
-        val source = File("src/main/java/com/prism/music/ui/screens/settings/AccountsSharingPage.kt").readText()
+        val source = File("src/main/java/com/aurix/studio/ui/screens/settings/AccountsSharingPage.kt").readText()
         for (key in listOf("group(tr(R.string.accounts))", "group(tr(R.string.cn_other_services), key = LAST_FM)", "key = tr(R.string.spotify)", "group(null, key = tr(R.string.discord))", "group(tr(R.string.sharing_and_links))")) {
             assertTrue(key, key in source)
         }

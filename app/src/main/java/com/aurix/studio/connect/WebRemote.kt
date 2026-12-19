@@ -80,7 +80,7 @@ class WebRemote(private val app: Application, private val c: AppContainer) : Rem
     // The page's files; its font is Prism's own Outfit, straight from the app (nothing is fetched from the internet).
     private val server = RemoteServer(auth, this, { name ->
         runCatching {
-            if (name == "outfit.ttf") app.resources.openRawResource(com.aurix.studio.R.font.outfit).use { it.readBytes() }
+            if (name == "outfit.ttf") app.resources.openRawResource(com.aurix.studio.R.raw.outfit).use { it.readBytes() }
             else app.assets.open("remote/$name").use { it.readBytes() }
         }.getOrNull()
     })

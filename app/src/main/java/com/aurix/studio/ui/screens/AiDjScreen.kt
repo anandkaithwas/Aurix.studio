@@ -101,7 +101,7 @@ fun AiDjScreen(bottomPadding: Dp) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(tr(R.string.dj_screen_now_playing), style = MaterialTheme.typography.titleMedium)
-                Text(current?.title ?: tr(R.string.nothing_is_playing), style = MaterialTheme.typography.bodyMedium)
+                Text(current?.title ?: tr(R.string.nothing_playing_yet), style = MaterialTheme.typography.bodyMedium)
                 current?.artistText?.takeIf { it.isNotBlank() }?.let {
                     Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
