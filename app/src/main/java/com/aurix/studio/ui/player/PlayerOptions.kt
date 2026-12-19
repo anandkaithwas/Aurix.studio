@@ -1,5 +1,5 @@
-@file:OptIn(androidx.media3.common.util.UnstableApi::class, androidx.media3.common.util.ExperimentalApi::class)
 package com.aurix.studio.ui.player
+import androidx.media3.common.util.UnstableApi
 
 import com.aurix.studio.R
 import com.aurix.studio.data.prefs.CanvasPrefs
@@ -65,6 +65,7 @@ import kotlinx.coroutines.launch
  * at the end, never gone; "Player settings" and "Edit this menu" always stay. What the player's hidden parts did (its
  * lyrics and queue buttons, previous / next…) shows under Playing, so hiding a part never takes a feature away.
  */
+@OptIn(UnstableApi::class)
 @Composable
 fun PlayerOptionsSheet(
     song: Song,

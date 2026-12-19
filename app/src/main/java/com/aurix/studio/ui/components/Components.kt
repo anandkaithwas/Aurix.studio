@@ -1,5 +1,5 @@
-@file:OptIn(androidx.media3.common.util.UnstableApi::class, androidx.media3.common.util.ExperimentalApi::class)
 package com.aurix.studio.ui.components
+import androidx.media3.common.util.UnstableApi
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
@@ -161,6 +161,7 @@ fun SectionHeader(title: String, modifier: Modifier = Modifier, strapline: Strin
     }
 }
 
+@OptIn(UnstableApi::class)
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun SongRow(
@@ -713,6 +714,7 @@ internal class KeepFlingsOffSheet : androidx.compose.ui.input.nestedscroll.Neste
 // ---------------------------------------------------------------- Song actions
 
 /** "Download video": saves the song's music video (and the song) for offline; tapped again, takes the video back. */
+@OptIn(UnstableApi::class)
 @Composable
 fun videoDownloadAction(song: Song, video: com.aurix.studio.download.VideoDownload?): ActionItem? {
     if (song.isLive) return null
@@ -735,6 +737,7 @@ fun videoDownloadAction(song: Song, video: com.aurix.studio.download.VideoDownlo
  * A song's menu, wherever it's held or its ⋯ is tapped: like and share at hand, the queue
  * actions as tiles, then where to go. [extra] adds rows (e.g. "Remove from this playlist").
  */
+@OptIn(UnstableApi::class)
 @Composable
 fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onDismiss: () -> Unit) {
     val c = LocalContainer.current
