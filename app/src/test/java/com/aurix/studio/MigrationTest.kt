@@ -35,6 +35,7 @@ class MigrationTest {
     @Test
     fun everyVersionUpgradesKeepingHistory() {
         val latest = versions.last()
+        assertEquals("a schema for every version, or its upgrade goes unchecked", (1..latest).toList(), versions)
         for (from in versions.dropLast(1)) {
             val context = RuntimeEnvironment.getApplication()
             val name = "migrate-from-$from.db"
