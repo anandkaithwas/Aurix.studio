@@ -105,6 +105,7 @@ jobs:
             app/build/reports/lint-results-debug.html
             app/build/reports/lint-results-debug.xml
             app/build/reports/lint-results-debug.txt
+            app/build/lockscreen
           if-no-files-found: warn
           retention-days: 14
 

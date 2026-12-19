@@ -122,9 +122,14 @@ class ReplaySectionsTest {
      * The page with its numbers. The list is nudged once: under Robolectric, the first test in a fresh JVM can keep the
      * list's item count from before the numbers came (header, chips, hero) until something remeasures it.
      */
+    /** Nudge the LazyColumn so Robolectric remeasures its items (see the note above [loaded]). */
+    private fun nudgeList() {
+        runCatching { compose.onAllNodes(hasScrollToIndexAction(), useUnmergedTree = true)[0].performScrollToIndex(0) }
+    }
+
     private fun loaded() {
         until("the page") {
-            runCatching { compose.onAllNodes(hasScrollToIndexAction(), useUnmergedTree = true)[0].performScrollToIndex(0) }
+            nudgeList()
             count(ReplayTags.HERO_LABEL) == 1 && compose.onAllNodes(androidx.compose.ui.test.hasText("Top songs"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
         }
     }
@@ -317,6 +322,9 @@ class ReplaySectionsTest {
 
     @Test fun noHistoryShowsTheEmptyPageOnly() {
         show()
+        // The empty branch replaces the loading item; under Robolectric the list needs the same measurement nudge
+        // the populated branch uses before its new item appears in semantics.
+        nudgeList()
         until("the empty page") { compose.onAllNodes(androidx.compose.ui.test.hasText("Nothing to replay yet", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         assertFalse(count(ReplayTags.CLOCK) + count(ReplayTags.CALENDAR) + count(ReplayTags.MILESTONES) > 0)
     }
