@@ -12,4 +12,3 @@ captures/
 *.keystore
 .claude/settings.local.json
 keystore.properties
-CLAUDE.md
