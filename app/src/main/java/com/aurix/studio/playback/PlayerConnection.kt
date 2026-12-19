@@ -137,7 +137,7 @@ sealed interface VideoSyncState {
  * UI-facing handle on playback. The service runs in-process, so once bound we
  * drive its ExoPlayer directly and mirror its state into flows for Compose.
  */
-@OptIn(UnstableApi::class)
+@UnstableApi
 class PlayerConnection(private val context: Context, private val c: AppContainer) : Player.Listener {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var service: PlaybackService? = null

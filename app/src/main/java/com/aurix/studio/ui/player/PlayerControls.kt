@@ -1041,7 +1041,7 @@ fun PlayerActionRow(
 }
 
 /** One of the bottom row's buttons ([PlayerButton]), as it stands for the song playing (liked, downloaded, DJ on…). */
-@OptIn(UnstableApi::class)
+@UnstableApi
 @Composable
 private fun PlayerButtonGlyph(
     b: PlayerButton,

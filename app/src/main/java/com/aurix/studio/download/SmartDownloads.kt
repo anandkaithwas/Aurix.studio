@@ -87,7 +87,7 @@ class PlayLikelihood(events: List<PlayEventEntity>, songs: Map<String, Song>, pr
  * never all at once — and slowly rotates out songs you've moved on from. The rest of
  * the space holds the songs you stream ([SmartCacheEvictor]).
  */
-@OptIn(UnstableApi::class)
+@UnstableApi
 class SmartDownloadWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val c = applicationContext.container

@@ -40,7 +40,7 @@ import java.util.concurrent.ConcurrentHashMap
  * The browse tree Android Auto (and other media browsers) see:
  * Home · Liked songs · Library · Recently played, plus search.
  */
-@OptIn(UnstableApi::class)
+@UnstableApi
 class MediaTree(private val c: AppContainer) {
     companion object {
         const val ROOT = "root"

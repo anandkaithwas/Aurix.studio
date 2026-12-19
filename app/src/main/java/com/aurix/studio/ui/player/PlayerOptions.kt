@@ -65,7 +65,7 @@ import kotlinx.coroutines.launch
  * at the end, never gone; "Player settings" and "Edit this menu" always stay. What the player's hidden parts did (its
  * lyrics and queue buttons, previous / next…) shows under Playing, so hiding a part never takes a feature away.
  */
-@OptIn(UnstableApi::class)
+@UnstableApi
 @Composable
 fun PlayerOptionsSheet(
     song: Song,
