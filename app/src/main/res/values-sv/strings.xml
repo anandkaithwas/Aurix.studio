@@ -6004,4 +6004,19 @@
     <string name="larger_cover_info">Ett lite större albumomslag i minispelaren med stilen Kort.</string>
     <string name="larger_cover_keywords">minispelare mini player större förstora omslag bild albumomslag kort cover</string>
     <string name="larger_cover_needs">Stilen Kort</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">Automatic track ordering, harmonic matching and beat-synchronised transitions.</string>
+    <string name="dj_screen_enabled">AI DJ is on</string>
+    <string name="dj_screen_disabled">AI DJ is off</string>
+    <string name="dj_screen_enabled_hint">The current queue is being prepared for continuous mixing.</string>
+    <string name="dj_screen_disabled_hint">Turn it on to analyse and sequence the current queue.</string>
+    <string name="dj_screen_need_more">Add at least two music tracks to your queue to start an AI DJ set.</string>
+    <string name="dj_screen_allow_mobile">Allow mobile data for scans</string>
+    <string name="dj_screen_rescan">Rescan upcoming tracks</string>
+    <string name="dj_screen_set_energy">Set energy</string>
+    <string name="dj_screen_energy_hint">Steady keeps the energy consistent. Build Up raises it gradually. Wind Down lowers it toward the end.</string>
+    <string name="dj_screen_now_playing">Now playing</string>
+    <string name="dj_screen_upcoming">Upcoming set · %1$d tracks</string>
+    <string name="dj_screen_empty_queue">Start an album, playlist or queue with at least two tracks. Then enable AI DJ here.</string>
 </resources>
