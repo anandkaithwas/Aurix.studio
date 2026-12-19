@@ -163,7 +163,8 @@ fun SectionHeader(title: String, modifier: Modifier = Modifier, strapline: Strin
     }
 }
 
-@OptIn(UnstableApi::class, ExperimentalFoundationApi::class)
+@kotlin.OptIn(ExperimentalFoundationApi::class)
+@OptIn(UnstableApi::class)
 @Composable
 fun SongRow(
     song: Song,
@@ -251,7 +252,7 @@ fun rememberRowMarks(
 }
 
 /** [SongRow]'s look, given what it shows (so it can be drawn without the app around it: the Design gallery, tests). */
-@OptIn(ExperimentalFoundationApi::class)
+@kotlin.OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun SongRowLayout(
     song: Song,
@@ -643,7 +644,7 @@ internal fun CountsAsOpenWindow() {
  * actually lands and finishes the dismissal itself, exactly once. [content] gets a `close { … }`
  * that slides the sheet away first and then runs the action, so a follow-up sheet never overlaps it.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@kotlin.OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PrismSheet(
     onDismiss: () -> Unit,

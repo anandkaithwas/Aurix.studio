@@ -286,7 +286,7 @@ class MediaTree(private val c: AppContainer) {
      * songs before the library had loaded is told to read it again, so it fills in. Only real changes (not the lists as
      * they are when this starts).
      */
-    @OptIn(kotlinx.coroutines.FlowPreview::class)
+    @kotlin.OptIn(kotlinx.coroutines.FlowPreview::class)
     internal fun libraryChanges(settle: Long = 400L): kotlinx.coroutines.flow.Flow<String> {
         fun <T> kotlinx.coroutines.flow.Flow<T>.changes(id: String) =
             distinctUntilChanged().drop(1).debounce(settle).map { id }

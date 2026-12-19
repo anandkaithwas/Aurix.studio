@@ -401,7 +401,8 @@ internal fun removeSongsFromPlaylist(
     }
 }
 
-@OptIn(UnstableApi::class, androidx.compose.material3.ExperimentalMaterial3Api::class)
+@kotlin.OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@OptIn(UnstableApi::class)
 @Composable
 internal fun CollectionContent(type: CollectionType, live: LiveCollection, initialGenre: String?, bottomPadding: Dp, reload: () -> Unit) {
     val c = LocalContainer.current
@@ -1689,7 +1690,7 @@ private fun EditPlaylistDialog(title: String, description: String, privacy: Stri
 }
 
 /** Choose a playlist's picture: a photo, or one of its songs' covers. Kept in Prism on this phone. */
-@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@kotlin.OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 private fun CoverSheet(key: String, title: String, songs: List<Song>, onDismiss: () -> Unit) {
     val c = LocalContainer.current
