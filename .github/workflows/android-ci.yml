@@ -56,10 +56,11 @@ jobs:
           printf 'ANDROID_SDK_ROOT=%s\n' "${ANDROID_SDK_ROOT:-}"
           sdkmanager --version
           # AGP 9.4.1 supports API 37 and defaults to build tools 36.0.0.
+          # Since API 37, SDK Manager publishes the platform as android-37.0 (not android-37).
           # Only cli/platform-tools are installed; no emulator or system images.
           yes | sdkmanager --licenses > /dev/null || true
           sdkmanager \
-            "platforms;android-37" \
+            "platforms;android-37.0" \
             "build-tools;36.0.0" \
             "platform-tools"
 
