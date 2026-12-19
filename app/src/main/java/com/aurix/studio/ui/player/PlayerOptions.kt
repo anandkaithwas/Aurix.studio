@@ -1,3 +1,4 @@
+@file:OptIn(androidx.media3.common.util.UnstableApi::class, androidx.media3.common.util.ExperimentalApi::class)
 package com.aurix.studio.ui.player
 
 import com.aurix.studio.R
@@ -109,6 +110,7 @@ fun PlayerOptionsSheet(
     val liked by c.library.likedIds.collectAsState()
     val downloads by c.downloadState.collectAsState()
     val videos by c.videoState.collectAsState()
+    val songDownloads by c.downloads.downloads.collectAsState()
     // The song's two Canvas switches: its animated cover off ([hidden]), its loop from the music video off ([hiddenLoops]).
     val hidden by c.canvas.hidden.collectAsState()
     val hiddenLoops by c.canvas.hiddenLoops.collectAsState()
@@ -268,7 +270,7 @@ fun PlayerOptionsSheet(
     }
     put(MenuAction.LYRICS_AGAIN, ActionItem(PrismIcons.Refresh, tr(R.string.download_lyrics_again)) { onRedownloadLyrics(); toast(tr(R.string.downloading_lyrics_again)) })
     // Into your own FLAC / MP3 file, for other players (#16).
-    if (local || c.downloads.downloads.value[song.id]?.lossless == true) put(MenuAction.LYRICS_INTO_FILE, ActionItem(PrismIcons.Download, tr(R.string.save_lyrics_into_the_file)) { c.lyricsToFiles.request(listOf(song)) })
+    if (local || songDownloads[song.id]?.lossless == true) put(MenuAction.LYRICS_INTO_FILE, ActionItem(PrismIcons.Download, tr(R.string.save_lyrics_into_the_file)) { c.lyricsToFiles.request(listOf(song)) })
     // Playing: first what the player's hidden parts did.
     if (MenuAction.OPEN_LYRICS in fromPlayer) put(MenuAction.OPEN_LYRICS, ActionItem(PrismIcons.Lyrics, tr(R.string.show_lyrics), onClick = onOpenLyrics))
     if (MenuAction.OPEN_QUEUE in fromPlayer) put(MenuAction.OPEN_QUEUE, ActionItem(PrismIcons.Queue, tr(R.string.up_next), onClick = onOpenQueue))

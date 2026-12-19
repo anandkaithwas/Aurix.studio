@@ -24,6 +24,8 @@ import java.util.concurrent.TimeUnit
  * Writing happens on its own thread (dropped when it falls behind), so the log can't slow the audio it watches.
  */
 object AudioDiagnostics {
+    private const val LOG_TAG = "PrismDiag"
+
     @Volatile var enabled = false
         private set
 
@@ -70,7 +72,9 @@ object AudioDiagnostics {
         if (!enabled) return
         // The release check's night hunt reads these from logcat (a release build's files can't be read over adb):
         // only when it sets `adb shell setprop log.tag.PrismDiag DEBUG`, never otherwise.
-        if (android.util.Log.isLoggable("PrismDiag", android.util.Log.DEBUG)) android.util.Log.d("PrismDiag", "[$kind] $message")
+        if (android.util.Log.isLoggable(LOG_TAG, android.util.Log.DEBUG)) {
+            android.util.Log.d(LOG_TAG, "[$kind] $message")
+        }
         val line = "${synchronized(stamp) { stamp.format(Date()) }} [$kind] $message\n"
         writer.execute { append(line) }
     }

@@ -220,6 +220,9 @@ private fun ReleaseEntity.dateText(today: LocalDate): String {
     }
 }
 
+/** The starred artists' ids, for [ReleaseRadar.fromFavorites]'s filter. */
+private fun starredArtistIds(favorites: List<com.aurix.studio.data.ArtistPrefs.FavoriteArtist>): Set<String> = favorites.map { it.id }.toSet()
+
 /** Home's "New releases": the last month's, newest first. */
 @Composable
 fun NewReleasesSection(cfg: HomeSectionConfig) {
@@ -231,7 +234,7 @@ fun NewReleasesSection(cfg: HomeSectionConfig) {
     // #311: with the page's "Favorite artists only" on, Home's section keeps to them too.
     val favorites by c.artistPrefs.favorites.collectAsState()
     val starredOnly = remember { c.library.sortOf(ReleaseRadar.STARRED_ONLY) != null }
-    val releases = if (starredOnly) ReleaseRadar.fromFavorites(recent, favorites.map { it.id }.toSet()) else recent
+    val releases = if (starredOnly) ReleaseRadar.fromFavorites(recent, starredArtistIds(favorites)) else recent
     if (releases.isEmpty()) return
     SectionHeader(cfg.title, strapline = tr(R.string.from_artists_you_listen_to), onMore = { nav.go(Routes.NEW_RELEASES) })
     StyledItems(cfg.style, releases.take(15).map { it.asItem() }) { nav.go(Routes.album(it.id)) }

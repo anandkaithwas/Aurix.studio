@@ -27,6 +27,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -135,13 +136,15 @@ private fun sampleAxis(): androidx.compose.ui.text.font.FontFamily? {
 @Composable
 internal fun currentLook(): LyricsLook {
     val s = LocalAppSettings.current
-    return rememberLyricsLook(s, LocalContainer.current.player.currentSong.value?.thumbnail)
+    val currentSong by LocalContainer.current.player.currentSong.collectAsState()
+    return rememberLyricsLook(s, currentSong?.thumbnail)
 }
 
 /** The look [p] would draw, for the song playing: how each choice's example shows it, with the rest of your settings. */
 @Composable
 internal fun lookFor(p: LyricsLookPrefs): LyricsLook {
-    val cover = LocalContainer.current.player.currentSong.value?.thumbnail
+    val currentSong by LocalContainer.current.player.currentSong.collectAsState()
+    val cover = currentSong?.thumbnail
     val sung = lyricsFill(p.sungColor, p.sungCustom, cover)
     val others = lyricsFill(p.otherColor, p.otherCustom, cover).solid()
     val extra = lyricsFill(p.extraColor, p.otherCustom, cover).solid()
@@ -245,7 +248,8 @@ internal fun PositionSample(fraction: Float, ahead: Int) {
 @Composable
 internal fun backgroundSample(kind: LyricsBackground, immersive: Boolean = false): Brush {
     val s = LocalAppSettings.current
-    val cover = LocalContainer.current.player.currentSong.value?.thumbnail
+    val currentSong by LocalContainer.current.player.currentSong.collectAsState()
+    val cover = currentSong?.thumbnail
     val palette = com.aurix.studio.ui.components.rememberArtPalette(cover)
     val a = palette?.vibrant ?: Color(0xFF8A6BFF)
     val b = palette?.dominant ?: Color(0xFFFF7A59)

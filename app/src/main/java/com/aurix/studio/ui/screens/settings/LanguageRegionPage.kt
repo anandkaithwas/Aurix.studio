@@ -89,7 +89,7 @@ internal fun LanguageRegionContent(
         listOf(AppLanguage.PHONE) + AppLanguage.available.sortedWith(compareBy(java.text.Collator.getInstance(java.util.Locale.ROOT)) { AppLanguage.nativeName(it) })
     }
     val languageNow = languages.firstOrNull { it.equals(language, ignoreCase = true) } ?: AppLanguage.PHONE
-    val phoneCountry = java.util.Locale.getDefault().country
+    val phoneCountry = phoneLocale.country
     val automatic = tr(R.string.automatic_3, if (phoneCountry.isBlank()) tr(R.string.united_states) else countryName(phoneCountry))
     // Automatic, then the United States (where YouTube Music has everything), then every country by name.
     val countries = remember {
