@@ -221,7 +221,7 @@ private fun ReleaseEntity.dateText(today: LocalDate): String {
 }
 
 /** The starred artists' ids, for [ReleaseRadar.fromFavorites]'s filter. */
-private fun starredArtistIds(favorites: List<com.aurix.studio.data.ArtistPrefs.FavoriteArtist>): Set<String> = favorites.map { it.id }.toSet()
+private fun starredArtistIds(favorites: List<com.aurix.studio.data.FavoriteArtist>): Set<String> = favorites.map { it.id }.toSet()
 
 /** Home's "New releases": the last month's, newest first. */
 @Composable
