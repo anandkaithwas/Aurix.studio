@@ -399,8 +399,7 @@ internal fun removeSongsFromPlaylist(
     }
 }
 
-@OptIn(UnstableApi::class)
-@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@OptIn(UnstableApi::class, androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 internal fun CollectionContent(type: CollectionType, live: LiveCollection, initialGenre: String?, bottomPadding: Dp, reload: () -> Unit) {
     val c = LocalContainer.current

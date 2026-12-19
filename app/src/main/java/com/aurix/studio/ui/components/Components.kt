@@ -161,8 +161,7 @@ fun SectionHeader(title: String, modifier: Modifier = Modifier, strapline: Strin
     }
 }
 
-@OptIn(UnstableApi::class)
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(UnstableApi::class, ExperimentalFoundationApi::class)
 @Composable
 fun SongRow(
     song: Song,
