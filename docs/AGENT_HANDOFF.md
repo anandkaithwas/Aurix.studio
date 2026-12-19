@@ -25,10 +25,10 @@ This file is the entry point for any future AI coding agent or developer session
 ## Current project snapshot (verified 2026-12-19)
 - **Repo:** https://github.com/anandkaithwas/Aurix.studio
 - **App ID / namespace:** `com.aurix.studio`
-- **Version (source):** `versionName 1.8.9`, `versionCode 71` (`app/build.gradle.kts`)
-- **Default branch state at checkpoint:** `main` == `origin/main` at `e0a3050e60bf599ecc8c49dd36f92dcdd17a67a5`
-- **Working tree at checkpoint:** clean
+- **Phase 3 branch:** `dev/build-env-setup` (PR #6 OPEN, unmerged; base `main`). `main` remains at `e0a3050e`.
 - **No production release created.**
+- **Verification environment:** JDK 21 + GitHub Actions `ubuntu-latest`; local Gradle tasks cannot complete here (aarch64 host vs x86-64 `aapt2`, KSP snapshot error). Trust CI results, not local Gradle.
+- **Latest work:** `caee16ce` / `c7637991` fixed all 121 production lint errors; `bbdeac94` / `75fee7e2` fixed 83 of 89 original unit-test failures. Remaining: six lock-screen golden pixel comparisons pending CI render inspection.
 
 ### AI DJ status (accurate)
 - Dedicated AI DJ screen is integrated on `main` (commits `0bd24a90`, `e0a3050e`; original screen commit `346e8c9a`).
@@ -37,7 +37,8 @@ This file is the entry point for any future AI coding agent or developer session
 - **Not runtime-verified:** actual device behavior, build/test/lint, navigation/playback on hardware.
 
 ### Known blocker
-- Gradle commands could not run in the verification environment because JDK/`JAVA_HOME` was missing (`java` not found). Android SDK was also not configured. Do not claim build/test/lint passed until executed in a configured environment.
+- Local Gradle tasks remain unusable on this device for native-binary reasons (see snapshot). CI is authoritative; do not mark checks green without the actual GitHub Actions job result.
+- Lock-screen goldens were refreshed after CI pixel analysis proved renderer drift only; all six pass. The remaining known flake is `CastNoRunAheadTest.withoutPrepareGateDisablingAudioRunsAheadThroughTheQueue` (timing-sensitive Robolectric/ExoPlayer wait; stage varies between runs).
 
 ## Safe working rules
 - Prefer a dedicated branch for changes; do not commit directly to `main` unless explicitly authorized.

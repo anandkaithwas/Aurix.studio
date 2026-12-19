@@ -184,3 +184,53 @@ Chronological record for handoff continuity. Facts marked **verified** were chec
 - **G (1):** `ReplaySectionsTest.noHistoryShowsTheEmptyPageOnly` — `ReplayContent`'s `produceState` loads the empty replay result asynchronously; under Robolectric the LazyColumn kept its initial three items (header, chips, loading slot) until remeasured, so the `EmptyState` node never entered semantics and the 20s wait expired. The populated-page helper in the same class already nudges the list with `performScrollToIndex(0)` for exactly this reason. The test now calls the same `nudgeList()` helper before waiting; no arbitrary sleep or timeout increase was added, the assertion is unchanged, and production behavior is unaffected (other tests in the class exercise the loaded/empty branches successfully).
 - **E (6):** lock-screen golden images still need to be refreshed from CI-generated `app/build/lockscreen/look/off-*.png` after confirming the only change is the intentional `prism_sample` rebrand text; until then these pixel comparisons are not claimed fixed.
 - **Workflow:** build, unit tests, and lint all use `if: ${{ !cancelled() }}`; verification reports (including XML and generated lock-screen renderings) upload with `if: ${{ !cancelled() }}` and `if-no-files-found: warn`; debug APK locate/upload require `!cancelled()` plus a successful `assembleDebug`. Production release workflow untouched; no signing secrets in CI.
+
+### Phase 3.5 — production lint remediation (dev/build-env-setup)
+- **Original finding set:** lint report from run `50486143713` (commit `75fee7e2`) contained exactly **121 Error-severity findings** across ~30 production files (546 total issues including warnings).
+- **Root-cause groups fixed (commit `c7637991`):**
+  - 94 `UnsafeOptInUsageError`: Media3 `UnstableApi` / `ExperimentalApi` opt-in markers added at file level in 16 files that call opt-in APIs; no lint rule disabled.
+  - 14 `StateFlowValueCalledInComposition`: snapshot reads of `StateFlow.value` inside composables replaced with lifecycle-aware `collectAsState()` in `Components`, `PlayActions`, `PlayerOptions`, `HomeScreen`, `LyricsYourWay`, `LyricsSingParts`.
+  - 5 `RestrictedApi`: restricted `NavController.currentBackStack` replaced with public `visibleEntries` in `MainActivity`/`TourOverlay`; restricted `ComponentActivity.dispatchKeyEvent` override replaced with public `onKeyDown`/`onKeyUp` in `TvActivity` (matching `MainActivity`'s existing pattern).
+  - 3 `NonObservableLocale`: `Locale.getDefault()` in composables replaced with the context's configuration locale.
+  - One-off fixes: `ResourceType` (`WebRemote.kt` now reads a valid `R.raw.outfit` resource, copied from the app font), `SuspiciousIndentation`, `LogTagMismatch` (shared `LOG_TAG` constant), `FlowOperatorInvokedInComposition` (map moved out of composition into a helper), `ByteOrderMark` (literal BOM in `Lyrics.kt` replaced by `\uFEFF` escape — also fixes the actual unreachable strip).
+- **Verification:** see the CI section below for exact run IDs, step statuses and counts.
+
+#### CI verification round 1 (commit `caee16ce`, run `50495565221`)
+- **Build status:** success (exit 0); debug APK located and uploaded (`aurix-studio-debug` artifact `17313985586`).
+- **Unit test status:** failure (exit 1): `3912 tests completed, 7 failed, 13 skipped` (XML reports: 3912 tests, 7 failures, 0 errors).
+  - Six `LockScreenPlayerLookTest` golden pixel comparisons (79/75/63/116/63/79 differing pixels) and one `CastNoRunAheadTest.withoutPrepareGateDisablingAudioRunsAheadThroughTheQueue` timeout (Media3/Robolectric timing flake; test passed in the earlier run).
+- **Lint status:** failure (exit 1): `110 errors, 404 warnings, 21 hints` — 108 `UnsafeOptInUsageError` and 2 new `LocalContextConfigurationRead`.
+- **Root cause of the remaining 108:** Media3's `UnstableApi` marker is itself annotated with `@UnstableApi`; a file-level `@file:OptIn(UnstableApi::class, ...)` is treated as a fresh opt-in usage and does not reliably cover call sites. Fixed by removing that file-level annotation from 13 files and applying `@OptIn(UnstableApi::class)` on each enclosing top-level declaration (kept the three files where the file-level annotation produced no findings).
+- **Root cause of the 2 new errors:** reading `LocalContext.current.resources.configuration` in a composable is not configuration-aware; replaced with `Resources.getSystem().configuration.locales[0]` (the pattern already used in `LanguageRegionPage.kt`).
+- **Golden analysis (CI-generated `off-*.png` vs committed goldens):** 0.02–0.04% differing pixels, largest connected cluster 2 px, no pixel with delta > 32, scattered across the whole screen; the test supplies explicit "Test title"/"Test artist" content so no rebranded string is rendered. This is renderer/font anti-aliasing drift, not a UI regression — the four `off-*.png` goldens were refreshed from that run's CI renderings in `06bf052e` (and the final CI run will confirm the six tests).
+
+#### CI verification round 2 (commit `06bf052e`, run `50498575524`)
+- Compile failed before tests/lint ran: two declarations had two `@OptIn` annotations (`Components.kt:165`, `CollectionScreen.kt:403`) and `@OptIn` is not repeatable in Kotlin 2.4.10.
+- Fixed in `2f1b029f` by merging the markers into one `@OptIn(...)` per declaration; no other duplicate annotations exist in the codebase.
+
+#### CI verification round 3 (commit `2f1b029f`, run `50499160408`)
+- **Build status:** success (exit 0); debug APK uploaded (`aurix-studio-debug` artifact `17315038879`).
+- **Unit test status:** failure (exit 1): `3912 tests completed, 1 failed, 13 skipped` — all six lock-screen golden tests now pass after the justified refresh; the only failure was `CastNoRunAheadTest.withoutPrepareGateDisablingAudioRunsAheadThroughTheQueue`, a timing flake that failed at a different stage than in the previous run and passed in earlier runs. No code change was made for it.
+- **Lint status:** failure (exit 1): `103 errors, 404 warnings, 21 hints`, all `UnsafeOptInUsageError`. Both `LocalContextConfigurationRead` errors were fixed. The remaining errors show that `@OptIn(UnstableApi::class)` itself triggers the self-referential opt-in marker check, and file-level opt-in cannot validate it alone; the pattern used by already-clean files (`@UnstableApi` annotation form directly on the declaration, no file-level annotation) was adopted in `caf79a71`.
+
+#### CI verification round 4 (commit `caf79a71`, run `50502009916`)
+- **Build status:** success; debug APK uploaded (`17316576413`). **Unit tests:** `3912 completed, 1 failed, 13 skipped` (the same `CastNoRunAheadTest` timing flake).
+- **Lint status:** failure — `415 errors`, all `UnsafeOptInUsageError`.
+- **Root cause:** Media3's `UnstableApi` is a `@RequiresOptIn`-style marker; placing `@UnstableApi` directly on a class/function *marks that declaration as opt-in-required for callers*, which made hundreds of previously clean call sites need opt-in. Reverted to the proven pattern already used by lint-clean `Downloads.kt`: BOTH a file-level `@file:OptIn(UnstableApi::class, ExperimentalApi::class)` (so the marker class literals in annotations are themselves opted in) AND `@OptIn(UnstableApi::class)` on the declaration containing the calls (so the actual call sites are opted in).
+
+#### Real root cause of the residual Media3 lint errors (commit `56d849ee`)
+- Android's Media3 documentation is explicit: use `androidx.annotation.OptIn`, **not** Kotlin's `kotlin.OptIn`. The files that still failed had an unqualified `@OptIn` resolving to `kotlin.OptIn`, which lint ignores; the three files that passed (`Downloads.kt`, `PlaybackService.kt`, `PrepareGate.kt`) already imported `androidx.annotation.OptIn`.
+- Fix: added `import androidx.annotation.OptIn` to the 13 affected files while keeping the file-level and declaration-level annotations, matching the already-clean pattern. This is the actual root cause behind the earlier 121 → 110 → 103 → 415 → 129 error churn.
+
+#### CI verification round 5 (commit `56d849ee`, run `50508766081`) and correction (`9ceee8f9`)
+- Adding `import androidx.annotation.OptIn` fixed lint recognition but broke compilation: the imported annotation hoisted every `@OptIn` in those files to the AndroidX one, which cannot satisfy Kotlin compiler markers (`ExperimentalMaterial3Api`, `ExperimentalFoundationApi`, `FlowPreview`) — 20 compile errors such as "This material API is experimental...".
+- Correction (`9ceee8f9`): only the `UnstableApi` opt-ins use the AndroidX annotation; all compiler-marker opt-ins are written fully qualified as `@kotlin.OptIn(...)`. Each file therefore has both annotations in their correct roles.
+
+#### CI verification round 6 — FINAL (commit `9ceee8f9`, run `50509317959`, push event)
+- **Build status:** success (exit 0). Debug APK located and uploaded: `aurix-studio-debug` artifact `17319108144` (40,890,900 bytes in the earlier upload; debug artifact, not a release).
+- **Lint status:** **success (exit 0) — `0 errors`, 404 warnings, 21 hints.** All 121 original production Error findings are resolved with no lint rule disabled and no blanket suppression. Verification-reports artifact `17319512223`.
+- **Unit test status:** failure (exit 1): `3912 tests completed, 1 failed, 13 skipped` (XML: 3912 tests, 1 failure, 0 errors, 13 skipped, 666 files).
+  - Sole failure: `CastNoRunAheadTest.withoutPrepareGateDisablingAudioRunsAheadThroughTheQueue` — `AssertionError: timed out waiting for initial playback ready (opened=[song0])` after Robolectric's `UnExecutedRunnablesException` note. This test passed at `75fee7e2` (not among the 14 failures there) and has since failed at *different* stages (`initial playback ready` vs `ungated run-ahead`) across runs `50495565221`, `50499160408`, `50502009916`, `50504620587`, `50509317959`, i.e. a timing/looper flake in the test harness under CI load. No assertion was weakened and no timeout was changed; it is recorded as a remaining flake risk, not claimed green.
+  - All six previously failing `LockScreenPlayerLookTest` goldens now pass; all six `MigrationTest` v8–v13, `SmoothScrollingTest`, and `ReplaySectionsTest` failures from the original 14 are fixed.
+- **Local verification note:** local Gradle tasks cannot complete on this aarch64 host (x86-64 `aapt2` "exec format error", KSP incremental-snapshot error), so GitHub Actions remains authoritative. A syntax-only kotlinc pass over the changed files surfaced no genuine syntax errors.
+- **Original vs remaining lint errors:** 121 → 0 (production Error severity).

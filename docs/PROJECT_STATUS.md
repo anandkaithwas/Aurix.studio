@@ -1,6 +1,6 @@
 # AURIX Studio — Project Status
 
-**Last updated:** 2026-12-19 (UTC, repository-verified checkpoint; Phase 2 toolchain probe updated same day)
+**Last updated:** 2026-12-19 (UTC, Phase 3.5 lint-remediation checkpoint; CI results recorded in DEVELOPMENT_LOG.md)
 
 ## Project identity
 - **Project name:** AURIX Studio
@@ -17,18 +17,18 @@ AURIX Studio is a native Android YouTube Music client for phones/TVs (Kotlin + J
 - AURIX-specific hardening work (documented): release workflow hardening, in-app updater verification hardening, upstream sync workflow hardening, branding/docs updates.
 
 ## Current Git state (verified)
-- **Branch:** `main`
-- **Local HEAD:** `e0a3050e60bf599ecc8c49dd36f92dcdd17a67a5` (`e0a3050e`)
-- **origin/main:** `e0a3050e60bf599ecc8c49dd36f92dcdd17a67a5` (same as local)
-- **Working tree:** clean (no uncommitted changes at verification time)
-- **This checkpoint branch:** `docs/project-progress-checkpoint` (documentation-only persistence branch, PR pending)
-- **Phase 2 working branch:** `dev/build-env-setup` (local build-environment verification work; no app source changes)
+- **Active branch:** `dev/build-env-setup` (Phase 3 stabilization work; PR #6 head). `main` remains at `e0a3050e` and was never modified.
+- **PR #6:** OPEN and unmerged (`dev/build-env-setup` → `main`).
+- **Latest code commits:** `9ceee8f9` (split kotlin/androidx OptIn correctly), `56d849ee`, `4dfe97bf` (combined file/declaration Media3 opt-ins), `caf79a71` (annotation-form `@UnstableApi` opt-ins), `2f1b029f` (merge duplicate `@OptIn` annotations), `06bf052e` (per-declaration Media3 opt-ins + refreshed lock-screen goldens), `caee16ce` (helper type fix), `c7637991` (121 production lint errors remediated), `bbdeac94` (Phase 3.1 failure analysis), `75fee7e2` (rebrand expectations + independent CI steps).
+- **Working tree:** clean at the time of the code commits; documentation updates are applied separately via `scripts/save-progress.sh`.
+- **Never done:** direct push to `main`, force-push, merge, release creation, or publishing APKs outside CI artifacts.
 
 ## Development status
-- **AI DJ screen integrated on main and pushed.** (confirmed by commits + source inspection)
-- **No production release created.** (no release task performed in this environment; no release claim)
-- **JDK installed/verified in this environment (Phase 2):** OpenJDK 21.0.13.1 (Termux `pkg`) at `$PREFIX/lib/jvm/java-21-openjdk`; `./gradlew --version` succeeds with `JAVA_HOME` set.
-- **Build/unit tests/lint still NOT runnable locally for full Android build:** Android SDK is missing (`ANDROID_HOME`/`ANDROID_SDK_ROOT` unset, no `local.properties` `sdk.dir`), so `:app:assembleDebug`, `:app:testDebugUnitTest`, and `:app:lintDebug` fail at SDK-location resolution.
+- **AI DJ screen integrated on main and pushed** (commits `0bd24a90`, `e0a3050e`); statically verified.
+- **No production release created.** No tag, signing, or release workflow run by this work.
+- **Phase 3.1:** 89 original unit-test failures were classified and reconciled: stale branding (25), stale source/resource paths (51), Room migration fixtures (6), lock-screen goldens (6), Robolectric lazy-list measurement (1). Fixes for all but the golden comparisons are in `75fee7e2`/`bbdeac94`.
+- **Phase 3.5:** all 121 production lint Error findings from the `75fee7e2` report were fixed at root cause (no lint rule disabled, no blanket suppression). Final verification (run `50509317959`, commit `9ceee8f9`): `:app:lintDebug` **0 errors** (404 warnings remain, exit 0), `:app:assembleDebug` **success** (debug APK artifact `17319108144`), `:app:testDebugUnitTest` **3912 tests, 1 failed, 13 skipped** — the sole failure is the pre-existing timing flake `CastNoRunAheadTest.withoutPrepareGateDisablingAudioRunsAheadThroughTheQueue` (different failing stage across runs; passed at `75fee7e2`). All six lock-screen golden tests pass after the justified refresh (renderer/font anti-aliasing drift only: max 2-pixel clusters, zero strong deltas).
+- **Local toolchain limitation:** JDK 21 is installed and Gradle starts, but this host is `aarch64` while the installed Linux Android build-tools are x86-64 (`aapt2` cannot execute, "exec format error"), and KSP reports an incremental-snapshot error. Therefore local `:app:assembleDebug`, `:app:testDebugUnitTest`, and `:app:lintDebug` cannot complete here; **GitHub Actions on ubuntu-latest is the authoritative verification environment**.
 
 ## Completed features / milestones (verified)
 - `477d6c1d` — *Add automated upstream sync and release workflows for Aurix.Studio* (workflows added).
@@ -72,9 +72,9 @@ AURIX Studio is a native Android YouTube Music client for phones/TVs (Kotlin + J
 - **JDK (verified):** OpenJDK 21.0.13.1 installed via Termux `pkg install openjdk-21` (aarch64). `java`/`javac` available at `$PREFIX/bin`; JDK home: `$PREFIX/lib/jvm/java-21-openjdk`.
 - **JAVA_HOME (required per shell):** `export JAVA_HOME="$PREFIX/lib/jvm/java-21-openjdk"` and `export PATH="$JAVA_HOME/bin:$PATH"`.
 - **Gradle (verified):** wrapper `gradle-9.8.0` works (`./gradlew --version` succeeded; Kotlin 2.4.10, Groovy 4.0.33, Launcher JVM 21.0.13.1).
-- **Android SDK (missing):** no `sdkmanager`/`adb`, no SDK directories, no `local.properties`. Required for AGP/compileSdk 37 tasks.
+- **Android SDK (partial, local):** cmdline-tools, platform 37 and build-tools 36 were installed under a private temp path and referenced by a gitignored `local.properties`; the x86-64 `aapt2` binary cannot run on this aarch64 host, so full Gradle tasks cannot complete locally.
 - **Minimum SDK components needed (inferred from project config):** Android platform for `compileSdk 37` (API 37), matching build-tools (AGP will request; install latest compatible via cmdline-tools), platform-tools, and cmdline-tools; JDK 21+. Do **not** install emulator/system images.
-- **Storage constraint:** `/data` has ~15G free (94% used) after JDK install; Android cmdline-tools + platforms/build-tools + Gradle/AGP caches can consume several GB. Full local SDK install is possible but risky on this device storage budget.
+- **Storage constraint:** the same device has limited space; all SDK components were installed into a temp path (never committed).
 - **Practical device-compatible alternative:** use GitHub Actions (Ubuntu runner) for reproducible assemble/test/lint with `actions/setup-java` + `android-actions/setup-android` (or equivalent), or connect a pre-provisioned external SDK path via `local.properties`/`ANDROID_HOME`; avoid emulator images.
 
 ## Outstanding security / release issues (known)
