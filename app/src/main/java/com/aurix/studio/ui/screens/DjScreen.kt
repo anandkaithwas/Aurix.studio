@@ -58,7 +58,7 @@ fun DjScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Icon(PrismIcons.Turntable, null, Modifier.size(34.dp), tint = MaterialTheme.colorScheme.primary)
             Column(Modifier.weight(1f)) {
-                Text("Aurix AI DJ", style = MaterialTheme.typography.headlineMedium)
+                Text(tr(R.string.dj_screen_title), style = MaterialTheme.typography.headlineMedium)
                 Text(tr(R.string.dj_screen_subtitle), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }

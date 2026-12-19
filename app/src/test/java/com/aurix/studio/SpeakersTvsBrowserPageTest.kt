@@ -56,6 +56,8 @@ class SpeakersTvsBrowserPageTest : ListeningPageHarness(SettingsPageId.SPEAKERS_
     private val handoffGroup = t(R.string.handoff)
     private val share = t(R.string.share_prism_with_a_tv)
     private val downloader = t(R.string.downloader_code)
+    /** Aurix.Studio has no Downloader code of its own yet: then nothing offers one. */
+    private val hasCode = TvInstall.DOWNLOADER_CODE.isNotBlank()
     private val remote = t(R.string.control_from_a_browser)
     private val addressAndCode = t(R.string.cn_address_and_code)
     private val handoff = t(R.string.available_for_handoff)
@@ -94,8 +96,11 @@ class SpeakersTvsBrowserPageTest : ListeningPageHarness(SettingsPageId.SPEAKERS_
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(share))
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(remote))
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(handoff))
-        assertEquals(SettingsTags.ROW_LINK, typeOf(downloader))
-        assertTrue(valueOf(downloader), TvInstall.DOWNLOADER_CODE in valueOf(downloader))
+        assertEquals("the code's row shows only when there is a code", hasCode, hasRow(downloader))
+        if (hasCode) {
+            assertEquals(SettingsTags.ROW_LINK, typeOf(downloader))
+            assertTrue(valueOf(downloader), TvInstall.DOWNLOADER_CODE in valueOf(downloader))
+        }
         // §2.7: the row that did nothing is gone, with the group that held only it and its line in search.
         val cast = t(R.string.play_on_a_speaker_or_tv)
         assertFalse(hasRow(cast))
@@ -242,6 +247,7 @@ class SpeakersTvsBrowserPageTest : ListeningPageHarness(SettingsPageId.SPEAKERS_
         assertFalse(hasRow(address))
         assertEquals("nothing is stored for it", before, stored)
 
+        if (!hasCode) return
         tap(downloader)
         val clip = (RuntimeEnvironment.getApplication().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).primaryClip
         assertEquals(TvInstall.DOWNLOADER_CODE, clip?.getItemAt(0)?.text?.toString())
@@ -265,12 +271,12 @@ class SpeakersTvsBrowserPageTest : ListeningPageHarness(SettingsPageId.SPEAKERS_
             val needs = mine.single { it.title == title }.needs
             assertTrue(title, needs != null && !needs.on(off) && needs.on(off.copy(webRemote = true)))
         }
-        for (title in listOf(share, downloader, remote, handoff)) assertEquals(title, null, mine.single { it.title == title }.needs)
+        for (title in listOfNotNull(share, downloader.takeIf { hasCode }, remote, handoff)) assertEquals(title, null, mine.single { it.title == title }.needs)
         // Found by the words of before, and by what people call it.
         assertTrue(SettingsIndex.search("web remote").any { it.title == remote })
         assertTrue(SettingsIndex.search("browser pairing code").any { it.page == me && it.group == browserGroup })
         assertTrue(SettingsIndex.search("handoff").any { it.title == handoff })
-        assertTrue(SettingsIndex.search("downloader").any { it.title == downloader })
+        assertEquals(hasCode, SettingsIndex.search("downloader").any { it.title == downloader })
         // The page is its own code now.
         val source = File("src/main/java/com/aurix/studio/ui/screens/settings/SpeakersTvsBrowserPage.kt").readText()
         assertTrue("ConnectSettings(" !in source && "InterimPage(" !in source)

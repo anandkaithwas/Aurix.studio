@@ -28,9 +28,13 @@ const val SOURCE_URL = "https://github.com/anandkaithwas/Aurix.studio"
 /** A library shipped in the APK; [text] names its license text in assets/licenses/. */
 private class Library(val name: String, val by: String, val license: String, val text: String, val url: String)
 
+/** The app this one is made from, and its author: names, the same in every language. */
+private const val ORIGINAL_APP = "Prism"
+private const val ORIGINAL_AUTHOR = "Yigder"
+
 private val libraries = listOf(
     // Aurix.Studio is a changed version of Prism: the GPL asks for its author's credit to stay. Keep this line.
-    Library("Prism", "Yigder", tr(R.string.gpl_3_0_or_later), "gpl-3.0", "https://github.com/Yigder/Prism"),
+    Library(ORIGINAL_APP, ORIGINAL_AUTHOR, tr(R.string.gpl_3_0_or_later), "gpl-3.0", "https://github.com/Yigder/Prism"),
     Library(tr(R.string.newpipe_extractor), tr(R.string.team_newpipe), tr(R.string.gpl_3_0_or_later), "gpl-3.0", "https://github.com/TeamNewPipe/NewPipeExtractor"),
     Library("nanojson", tr(R.string.matt_mastracci_team_newpipe), tr(R.string.mit_or_apache_2_0), "apache-2.0", "https://github.com/TeamNewPipe/nanojson"),
     Library(tr(R.string.rhino), tr(R.string.mozilla), tr(R.string.mpl_2_0), "mpl-2.0", "https://github.com/mozilla/rhino"),

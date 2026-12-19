@@ -27,6 +27,7 @@ import androidx.navigation.compose.rememberNavController
 import com.aurix.studio.data.BackupPart
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.data.prefs.ThemeMode
+import com.aurix.studio.ui.support.SupportAsks
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Navigator
 import com.aurix.studio.ui.Routes
@@ -86,7 +87,11 @@ import java.util.Date
 @Config(sdk = [34], qualifiers = "w360dp-h4000dp-xhdpi", application = android.app.Application::class)
 class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
     /** The support rows are off in the app until it has its own page; these tests cover them switched on. */
-    init { com.aurix.studio.ui.support.SupportAsks.enabled = true }
+    @org.junit.Before fun supportOn() { SupportAsks.enabled = true }
+    @org.junit.After fun supportAsShipped() { SupportAsks.enabled = supportShips }
+
+    /** Whether this build has a support page of its own: only then do its rows have search lines. */
+    private val supportShips = SupportAsks.KOFI_URL.isNotBlank()
 
     private fun t(id: Int) = tr(id)
     private val app get() = RuntimeEnvironment.getApplication()
@@ -488,7 +493,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertEquals(0, shown(t(R.string.support_prism_info)))
         assertEquals(0, shown(t(R.string.i_ve_supported_prism_info)))
         tap(support)
-        assertEquals(listOf("https://ko-fi.com/yigder"), opened)
+        assertEquals(listOf(SupportAsks.KOFI_URL), opened)
         // The switch: off as Prism comes, the listener's word when on.
         assertFalse(stored.behavior.supported)
         assertFalse(AppSettings().behavior.supported)
@@ -541,7 +546,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertTrue("search lines in groups the page doesn't have: ${lost.map { it.group + " › " + it.title }}", lost.isEmpty())
         fun line(title: String) = lines.single { it.title == title }
         // Every row of the page with default settings has its line, in the group it is drawn in.
-        for ((group, titles) in listOf(backupGroup to listOf(backUp, restore), updatesGroup to listOf(check), aboutGroup to listOf(support, supported, supporters, source, tour, licenses), diagnosticsGroup to listOf(diagnostics, selfTest))) {
+        for ((group, titles) in listOf(backupGroup to listOf(backUp, restore), updatesGroup to listOf(check), aboutGroup to (if (supportShips) listOf(support, supported, supporters) else emptyList()) + listOf(source, tour, licenses), diagnosticsGroup to listOf(diagnostics, selfTest))) {
             for (title in titles) assertEquals(title, group, line(title).group)
         }
         // The rows that follow the log say what to turn on, and stop saying it once that's on.
@@ -556,8 +561,8 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertTrue(SettingsIndex.search("version").any { it.page == SettingsPageId.BACKUP_ABOUT })
         assertTrue(SettingsIndex.search("github").any { it.title == source })
         assertTrue(SettingsIndex.search("stutter").any { it.title == diagnostics })
-        assertTrue(SettingsIndex.search("ko-fi").any { it.title == support })
-        assertTrue(SettingsIndex.search("donate").any { it.title == support })
+        assertEquals(supportShips, SettingsIndex.search("ko-fi").any { it.title == support })
+        assertEquals(supportShips, SettingsIndex.search("donate").any { it.title == support })
         assertEquals(check, SettingsIndex.search("check for updates").first().title)
         // Links written before the rework still land: the old page's key, and its groups by their names.
         assertTrue(SettingsPageId.BACKUP_ABOUT.oldGroups.values.all { it in drawn })

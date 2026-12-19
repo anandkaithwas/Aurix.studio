@@ -325,7 +325,7 @@ internal fun PlayerCoverRows() {
     ) { prefs.setCanvasKinds(covers = it, videos = kinds.videos) }
     SheetRow(
         tr(R.string.canvas), canvasWords(s, powerSave),
-        changed = listOf("canvas_use_videos", "canvas_videos_cellular", "canvas_video_first", "canvas_lighter", "canvas_fills_background", "canvas_keep_controls", "canvas_lyrics", "canvas_spotify_first", "canvas_moves_in_saver").any { ch(it) },
+        changed = listOf("canvas_use_videos", "canvas_videos_cellular", "canvas_video_first", "canvas_lighter", "canvas_fills_background", "canvas_keep_controls", "canvas_lyrics", "canvas_moves_in_saver").any { ch(it) },
     ) { CanvasOptions() }
 }
 

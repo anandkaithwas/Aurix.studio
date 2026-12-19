@@ -32,6 +32,10 @@ import java.util.zip.CRC32
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
+/** The update's files inside Android's install session: the profile has to carry the APK's own name. */
+private const val SESSION_APK = "Aurix.Studio.apk"
+private const val SESSION_PROFILE = "Aurix.Studio.dm"
+
 /** A newer Prism on GitHub: its version and where to get it (the APK itself when the release has one). */
 data class AppUpdate(val version: String, val url: String) {
     val isApk: Boolean get() = url.endsWith(".apk", ignoreCase = true)
@@ -279,12 +283,12 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
         }
         val id = installer.createSession(params)
         installer.openSession(id).use { session ->
-            session.openWrite("Aurix.Studio.apk", 0, apk.length()).use { out ->
+            session.openWrite(SESSION_APK, 0, apk.length()).use { out ->
                 apk.inputStream().use { it.copyTo(out) }
                 session.fsync(out)
             }
             // Named after the APK: that's how Android pairs the two.
-            if (profile != null) session.openWrite("Aurix.Studio.dm", 0, profile.length()).use { out ->
+            if (profile != null) session.openWrite(SESSION_PROFILE, 0, profile.length()).use { out ->
                 profile.inputStream().use { it.copyTo(out) }
                 session.fsync(out)
             }
@@ -320,7 +324,7 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
             if (!writer.deviceAllowsProfileInstallerAotWrites() || !writer.read().transcodeIfNeeded().write()) return null
             val bytes = prof.readBytes().also { prof.delete() }
             if (bytes.isEmpty()) return null
-            File(dir, "Aurix.Studio.dm").apply {
+            File(dir, SESSION_PROFILE).apply {
                 ZipOutputStream(outputStream()).use { zip ->
                     zip.putNextEntry(ZipEntry("primary.prof").apply {
                         method = ZipEntry.STORED

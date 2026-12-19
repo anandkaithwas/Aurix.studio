@@ -27,7 +27,7 @@ class SettingsWords1885Test {
         // "Prism Music" stays for Autoplay and the end of the queue.
         assertEquals("Aurix.Studio Music", tr(R.string.prism_music))
         assertEquals("Same loudness", tr(R.string.normalized))
-        assertEquals("Make a Aurix.Studio account", tr(R.string.make_a_prism_account))
+        assertEquals("Make an Aurix.Studio account", tr(R.string.make_a_prism_account))
         assertEquals("Your light", tr(R.string.the_light))
         assertTrue(tr(R.string.crossfade_choice_info).startsWith("Off: songs play one after another, except the transitions you made yourself."))
     }

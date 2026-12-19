@@ -351,9 +351,9 @@ val backupAboutIndex: List<SettingEntry> by lazy {
         SettingEntry(page, backup, tr(R.string.back_up), tr(R.string.backup_export_save_move_new_phone)),
         SettingEntry(page, backup, tr(R.string.restore_from_a_backup), tr(R.string.import_move_new_phone)),
         SettingEntry(page, updates, tr(R.string.check_for_updates), tr(R.string.update_new_version)),
-        SettingEntry(page, about, tr(R.string.support_prism), KOFI + " " + tr(R.string.support_prism_keywords)).takeIf { SupportAsks.enabled },
-        SettingEntry(page, about, tr(R.string.i_ve_supported_prism), tr(R.string.i_ve_supported_prism_keywords)).takeIf { SupportAsks.enabled },
-        SettingEntry(page, about, tr(R.string.supporters), tr(R.string.supporters_keywords)).takeIf { SupportAsks.enabled },
+        SettingEntry(page, about, tr(R.string.support_prism), KOFI + " " + tr(R.string.support_prism_keywords)).takeIf { SupportAsks.KOFI_URL.isNotBlank() },
+        SettingEntry(page, about, tr(R.string.i_ve_supported_prism), tr(R.string.i_ve_supported_prism_keywords)).takeIf { SupportAsks.KOFI_URL.isNotBlank() },
+        SettingEntry(page, about, tr(R.string.supporters), tr(R.string.supporters_keywords)).takeIf { SupportAsks.KOFI_URL.isNotBlank() },
         // "Your data stays here" is the group's ⓘ now: its words still find About.
         SettingEntry(page, about, tr(R.string.source_code), tr(R.string.app_name) + " " + tr(R.string.version_github) + " privacy " + tr(R.string.your_data_stays_here)),
         SettingEntry(page, about, tr(R.string.guide), tr(R.string.guide_keywords) + " " + tr(R.string.take_the_tour)),

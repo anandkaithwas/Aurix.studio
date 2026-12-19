@@ -50,7 +50,13 @@ class SettingsIndexTest {
     fun everyRowIsSearchable() {
         val rows = rows(rowCalls)
         assertTrue("the pages' rows were read (${rows.size})", rows.size > 250)
-        val missing = rows.filter { row -> SettingsIndex.entries.none { it.title == row || row.startsWith(it.title) } }
+        // Rows written in the pages but not offered until Aurix.Studio has its own support page and Downloader code.
+        val notOffered = buildList {
+            if (com.aurix.studio.ui.support.SupportAsks.KOFI_URL.isBlank()) addAll(listOf(R.string.support_prism, R.string.i_ve_supported_prism, R.string.supporters))
+            if (com.aurix.studio.connect.TvInstall.DOWNLOADER_CODE.isBlank()) add(R.string.downloader_code)
+        }.map { com.aurix.studio.tr(it) }
+        for (title in notOffered) assertTrue("$title is found but not offered", SettingsIndex.entries.none { it.title == title })
+        val missing = rows.filter { row -> row !in notOffered && SettingsIndex.entries.none { it.title == row || row.startsWith(it.title) } }
         assertTrue("Not in SettingsIndex: $missing", missing.isEmpty())
         // The kit's rows are read, and the pages' own rows built on them.
         for (id in listOf(R.string.content_country, R.string.performance_mode, R.string.what_s_on_the_player, R.string.songs_covers)) {
