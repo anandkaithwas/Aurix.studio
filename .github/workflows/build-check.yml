@@ -43,6 +43,8 @@ jobs:
           retention-days: 7
 
       - name: Run unit tests
+        id: tests
+        continue-on-error: true
         if: ${{ !cancelled() && steps.apk.outcome == 'success' }}
         run: ./gradlew :app:testDebugUnitTest --no-daemon --continue
 
@@ -54,6 +56,11 @@ jobs:
           path: app/build/dj-screen
           if-no-files-found: ignore
           retention-days: 7
+
+      # A test that depends on timing or a live service gets one more go; a broken one fails again.
+      - name: Run failed tests again, on their own
+        if: ${{ !cancelled() && steps.tests.outcome == 'failure' }}
+        run: scripts/rerun-failed-tests.sh
 
       - name: Upload test report
         if: ${{ failure() }}

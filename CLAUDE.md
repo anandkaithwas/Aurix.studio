@@ -5,15 +5,13 @@ Room, DataStore. Package `com.aurix.studio`. Android 8+ (minSdk 26).
 
 ## Check the branch first
 
-Two lines of work are not joined yet (checked 19 December 2026):
+- `aurix-rebrand-complete` is the working branch: no Spotify or Discord, suggestions limited by language, and `main`'s AI DJ
+  work joined in (20 December 2026). There is one AI DJ screen, `ui/screens/DjScreen.kt`.
+- `main` still has the Spotify and Discord code. Don't build on it, and don't merge it in without checking for both.
+- `dev/build-env-setup` has lint fixes and a newer CI workflow that aren't joined yet.
 
-- `aurix-rebrand-complete`: Prism name, Spotify and Discord removed, and suggestions limited by language.
-- `main` and `dev/build-env-setup`: the AI DJ screen and newer CI, but still with Spotify and Discord code and without
-  the language rule.
-
-Say which one you are on before changing anything. Don't merge one into the other unless asked.
+Say which branch you are on before changing anything. Don't merge one into another unless asked.
 If `docs/AGENT_HANDOFF.md` exists on the branch, read it and `docs/NEXT_STEPS.md` too.
-Update this section once the two are joined.
 
 ## Build and check
 
@@ -28,7 +26,8 @@ JDK 21 (17 also builds) and Android SDK 37. On Windows use `.\gradlew.bat`.
 ```
 
 The whole test run is large: run the classes near your change first. Some tests call live music services and can fail
-for that reason. Run a failed one again alone before blaming or excusing the change.
+for that reason, and a few depend on timing. Run a failed one again alone before blaming or excusing the change:
+`scripts/rerun-failed-tests.sh` does that, and so does the "Build check" workflow (this branch and `fix/**`).
 
 ## Where things are
 

@@ -11,6 +11,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
@@ -23,6 +25,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.data.model.ArtistRef
@@ -84,7 +87,25 @@ class DjScreenTest {
         compose.waitForIdle()
     }
 
+    /** Nothing is cut off or runs past the page's edges. Songs' names may end in "…". */
+    private fun assertEverythingFits() {
+        val page = compose.onRoot().fetchSemanticsNode().size
+        val texts = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
+        val n = texts.fetchSemanticsNodes().size
+        assertTrue("texts on the page: $n", n > 5)
+        for (i in 0 until n) {
+            val at = texts[i].fetchSemanticsNode()
+            val r = mutableListOf<TextLayoutResult>().also { l -> at.config[SemanticsActions.GetTextLayoutResult].action?.invoke(l) }.single()
+            val text = r.layoutInput.text.text
+            val end = at.positionInRoot.x + at.size.width
+            assertTrue("\"$text\" is past the edge: ${at.positionInRoot.x}..$end of ${page.width}", at.positionInRoot.x >= 0f && end <= page.width + 0.5f)
+            if (text.startsWith("Test ")) continue
+            assertTrue("\"$text\" is cut off", !r.multiParagraph.didExceedMaxLines && r.multiParagraph.height <= r.size.height + 0.5f)
+        }
+    }
+
     private fun shot(name: String) {
+        assertEverythingFits()
         val dir = File("build/dj-screen").apply { mkdirs() }
         File(dir, "$name.png").outputStream().use { compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
