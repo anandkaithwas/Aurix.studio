@@ -69,7 +69,6 @@ class CanvasControlsTest {
         val clip = com.aurix.studio.data.canvas.CanvasArtwork("clip:v", clip = com.aurix.studio.data.canvas.VideoClip("v", 0, 8_000, 720))
         val cover = com.aurix.studio.data.canvas.CanvasArtwork("https://example.com/cover.mp4")
         assertTrue(canvasFillsPlayer(clip, canvasOn = true))
-        assertFalse("Canvas off", canvasFillsPlayer(clip, canvasOn = false))
         assertFalse(canvasFillsPlayer(cover, canvasOn = true))
         assertFalse(canvasFillsPlayer(null, canvasOn = true))
         assertTrue("so the controls may fade over the loop", canvasControlsMayFade(

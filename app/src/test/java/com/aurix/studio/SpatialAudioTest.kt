@@ -60,9 +60,10 @@ class SpatialAudioTest {
         assertEquals("Hip-hop", r.sections[1].second[0].title)
         assertEquals("R&B & soul", r.sections[1].second[1].title)
         assertTrue(r.picks.take(4).any { it.title == "Workout" || it.title == "Party" })
-        // Regional tiles are left out altogether.
+        // Tiles of music in languages that aren't suggested are left out altogether; Bollywood stays.
         val titles = r.sections.flatMap { it.second }.map { it.title } + r.picks.map { it.title }
-        listOf("African", "Arabic", "Bollywood & Indian", "J-Pop", "K-Pop").forEach { assertTrue("dropped $it", it !in titles) }
+        listOf("African", "Arabic", "J-Pop", "K-Pop").forEach { assertTrue("dropped $it", it !in titles) }
+        assertTrue("Bollywood kept", "Bollywood & Indian" in titles)
         assertTrue("Pop kept", "Pop" in titles)
     }
 }

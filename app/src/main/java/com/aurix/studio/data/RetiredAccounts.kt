@@ -8,20 +8,26 @@ import java.security.KeyStore
 
 /**
  * Clears what two removed account connections left on phones that used an older version: their saved sign-ins, cookies,
- * cached lists and scheduled work. Nothing here connects anywhere. Run at each start, after a pending backup is restored,
- * so an old backup can't bring a sign-in back. Playlists and plays already in the library stay.
+ * cached lists and scheduled work. Nothing here connects anywhere. The sign-ins go at each start, after a pending backup is
+ * restored, so an old backup can't bring one back. Playlists and plays already in the library stay.
  */
 object RetiredAccounts {
     private const val MUSIC = "spotify"
     private const val CHAT = "discord"
+    private const val DONE = "cleared"
 
     fun clear(context: Context) {
         for (name in listOf(MUSIC, "${MUSIC}_auth", CHAT)) context.getSharedPreferences(name, Context.MODE_PRIVATE).edit().clear().commit()
-        runCatching { KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.deleteEntry("prism_${MUSIC}_tokens") }
-        runCatching { WorkManager.getInstance(context).cancelUniqueWork("${MUSIC}_sync") }
-        runCatching { File(context.filesDir, MUSIC).deleteRecursively() }
-        runCatching { File(context.filesDir, "${MUSIC}_canvas.json").delete() }
-        runCatching { clearCookies() }
+        // The rest once, away from start-up: it wakes WorkManager and the WebView.
+        val done = context.getSharedPreferences("retired_accounts", Context.MODE_PRIVATE)
+        if (done.getBoolean(DONE, false)) return
+        Thread({
+            runCatching { KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.deleteEntry("prism_${MUSIC}_tokens") }
+            runCatching { WorkManager.getInstance(context).cancelUniqueWork("${MUSIC}_sync") }
+            runCatching { File(context.filesDir, MUSIC).deleteRecursively() }
+            runCatching { File(context.filesDir, "${MUSIC}_canvas.json").delete() }
+            runCatching { clearCookies() }.onSuccess { done.edit().putBoolean(DONE, true).apply() }
+        }, "RetiredAccounts").start()
     }
 
     private fun clearCookies() {

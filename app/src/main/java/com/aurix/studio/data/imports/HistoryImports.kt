@@ -83,7 +83,7 @@ class HistoryImports(private val c: AppContainer) {
 
     /**
      * Likes [songs] here as imported likes are (the account too only when "like on the account" is on; else kept in
-     * Prism)..
+     * Prism).
      */
     suspend fun likeImported(songs: List<Song>) = hands.like(songs)
 
