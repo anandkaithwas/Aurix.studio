@@ -112,8 +112,9 @@ fun TvHomePlace(nav: TvNav, onSearch: () -> Unit) {
         }.getOrNull()
         if (got != null && got.first.isNotEmpty()) {
             c.scope.launch { c.homeCache.write(got.second) }
-            TvHomeShelves.keep(account, got.first, System.currentTimeMillis())
-            value = got.first
+            val shown = c.languages.home(got.first)
+            TvHomeShelves.keep(account, shown, System.currentTimeMillis())
+            value = shown
         }
     }
     val recent by c.library.recent.collectAsState()

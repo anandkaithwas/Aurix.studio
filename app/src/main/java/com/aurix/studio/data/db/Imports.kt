@@ -12,7 +12,7 @@ import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 
 /**
- * A play brought in from another app's history (1.8.1, "Bring your history"): Spotify's data download, YouTube Music's
+ * A play brought in from another app's history (1.8.1, "Bring your history"): YouTube Music's
  * Google Takeout, Last.fm. Kept apart from Prism's own plays ([PlayEventEntity]) with where it came from, so Replay only
  * counts it when the listener says so and removing a source takes exactly its plays away.
  */
@@ -26,9 +26,9 @@ import kotlinx.coroutines.flow.Flow
 )
 data class ImportedPlayEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    /** "spotify", "takeout" or "lastfm" ([com.aurix.studio.data.imports.ImportSource.key]). */
+    /** "takeout" or "lastfm" ([com.aurix.studio.data.imports.ImportSource.key]). */
     val origin: String,
-    /** When it was played: the end for Spotify (what it gives), the start for Takeout and Last.fm (theirs). */
+    /** When it was played: the start, as Takeout and Last.fm give it. */
     val timestamp: Long,
     /** How long it was heard. Estimated for Takeout and Last.fm (see [estimated]). */
     val playedMs: Long,
@@ -38,7 +38,7 @@ data class ImportedPlayEntity(
     val title: String,
     val artist: String,
     val album: String? = null,
-    /** The source's own id for the song (a Spotify URI, a YouTube video id), when it has one. */
+    /** The source's own id for the song (a YouTube video id), when it has one. */
     val sourceId: String? = null,
     /** The song as its name ([com.aurix.studio.data.imports.ImportKeys.songKey]): links the play to its [ImportMatchEntity]. */
     val songKey: String,
@@ -49,7 +49,7 @@ data class ImportedPlayEntity(
 /**
  * One song from an imported history or library and the YouTube Music song it stands for (1.8.1): matched once, then
  * remembered, so a song is never matched twice and the listener's own picks stay. Keyed by the song's name, so the same
- * song from Spotify, Last.fm and a playlist shares one match.
+ * song from YouTube Music, Last.fm and a playlist shares one match.
  */
 @Entity(tableName = "import_matches", indices = [Index("status")])
 data class ImportMatchEntity(
@@ -57,12 +57,12 @@ data class ImportMatchEntity(
     val title: String,
     val artist: String,
     val album: String? = null,
-    /** The song's exact length when the source shows it (a Spotify play that ran to the end), else 0. */
+    /** The song's exact length when the source shows it (a play that ran to the end), else 0. */
     val durationMs: Long = 0,
     /** The longest any play of it ran: the song is at least this long. */
     val atLeastMs: Long = 0,
     val sourceId: String? = null,
-    /** Kept for the sources that know it (Spotify's own data, later); none of today's files have it. */
+    /** Kept for the sources that know it; none of today's files have it. */
     val isrc: String? = null,
     /** The YouTube video the source names itself (Google Takeout): no search needed to know which song it is. */
     val youtubeId: String? = null,

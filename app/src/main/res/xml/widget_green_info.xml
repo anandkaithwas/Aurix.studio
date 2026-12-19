@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:description="@string/widget_spotify_desc"
-    android:initialLayout="@layout/widget_spotify"
-    android:previewLayout="@layout/widget_spotify"
+    android:description="@string/widget_green_desc"
+    android:initialLayout="@layout/widget_green"
+    android:previewLayout="@layout/widget_green"
     android:minWidth="250dp"
     android:minHeight="60dp"
     android:minResizeWidth="200dp"

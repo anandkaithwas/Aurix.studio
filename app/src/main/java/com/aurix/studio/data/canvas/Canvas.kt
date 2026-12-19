@@ -30,11 +30,6 @@ data class CanvasArtwork(
     val album: String? = null,
     /** 1.8.6: set when this is a loop cut from the song's music video; [url] is then the clip's own key ([VideoClip.key]). */
     val clip: VideoClip? = null,
-    /**
-     * Legacy cache field from the retired Spotify Canvas source. Kept only so older cached artwork entries still decode;
-     * the app no longer creates or displays Spotify artwork.
-     */
-    val spotify: Boolean = false,
 )
 
 /**
@@ -73,7 +68,6 @@ class CanvasRepository(private val http: OkHttpClient) {
     var hiddenPrefs: android.content.SharedPreferences? = null
         set(v) {
             field = v
-            v?.edit()?.remove("spotify")?.apply()
             hidden.value = v?.getStringSet("ids", emptySet())?.toSet() ?: emptySet()
             hiddenLoops.value = v?.getStringSet("loops", emptySet())?.toSet() ?: emptySet()
         }
@@ -208,7 +202,7 @@ class CanvasRepository(private val http: OkHttpClient) {
 
     /** The song's animated cover as known on the phone, without asking the network. */
     fun cached(song: Song, prismOk: Boolean = true): CanvasArtwork? =
-        if (!prismOk) null else synchronized(cache) { entry(song)?.art?.takeUnless { it.spotify } }
+        if (!prismOk) null else synchronized(cache) { entry(song)?.art }
 
     /** The song's animated cover, looked up when allowed. */
     suspend fun canvasFor(song: Song, prismOk: Boolean = true): CanvasArtwork? {
@@ -225,7 +219,7 @@ class CanvasRepository(private val http: OkHttpClient) {
         synchronized(cache) {
             entry(song)?.let { e ->
                 val fresh = isSaved(song) || !e.stale(now)
-                if (fresh && e.art?.spotify != true && (e.art != null || e.hadAlbum || song.album == null)) return e.art
+                if (fresh && (e.art != null || e.hadAlbum || song.album == null)) return e.art
             }
         }
         val job = synchronized(inFlight) {
@@ -251,7 +245,7 @@ class CanvasRepository(private val http: OkHttpClient) {
         }
         synchronized(cache) {
             // Offline or a source hiccup: keep the clip we already knew rather than forgetting it.
-            val known = entry(song)?.art?.takeUnless { it.spotify }
+            val known = entry(song)?.art
             if (found != null || known == null) cache[song.id] = Entry(found, album != null, now, albumKey(song), MATCHING)
         }
         scheduleWrite()

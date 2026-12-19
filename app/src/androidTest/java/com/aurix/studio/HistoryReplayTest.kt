@@ -23,7 +23,7 @@ import org.junit.runner.RunWith
 /**
  * History and Replay (1.8.1): pausing history (#296) from Settings and turning it back on from Replay, the play
  * threshold (#263), Replay's graphs by hour and by day (#286, #287), and Home's Replay card over the last 14 days saying
- * it counts Spotify too.
+ * it counts Last.fm too.
  */
 @RunWith(AndroidJUnit4::class)
 class HistoryReplayTest {
@@ -38,7 +38,7 @@ class HistoryReplayTest {
         com.aurix.studio.ui.screens.homeReplayNow = null
         com.aurix.studio.ui.screens.forgetYearSoFar()
         runBlocking { c.settings.editNow { it.remove(androidx.datastore.preferences.core.longPreferencesKey("history_paused_until")) } }
-        c.imports.setCounted(ImportSource.SPOTIFY, false)
+        c.imports.setCounted(ImportSource.LASTFM, false)
     }
 
     /** A few minutes of [songs] played today and earlier this week, relative to [now], as Prism keeps plays. */
@@ -104,18 +104,18 @@ class HistoryReplayTest {
         seeText("Busiest hour")
     }
 
-    /** Outside December, Home's Replay card shows the last 14 days and counts Spotify without saying so (Replay does). */
+    /** Outside December, Home's Replay card shows the last 14 days and counts Last.fm without saying so (Replay does). */
     @Test fun homesCardShowsTheLastDaysWithoutSayingWhatItCounts() {
         val midYear = java.time.LocalDate.of(2026, 6, 15).atTime(12, 0).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
         com.aurix.studio.ui.screens.homeReplayNow = { midYear }
         com.aurix.studio.ui.screens.forgetYearSoFar()
         listened(midYear)
         c.settings.setReplayGraph(ReplayGraph.DAYS)
-        c.imports.setCounted(ImportSource.SPOTIFY, true)
+        c.imports.setCounted(ImportSource.LASTFM, true)
         compose.waitUntil(5_000) { c.settings.current.view.replayGraph == ReplayGraph.DAYS }
         Fixture.launch()
         seeText("Last 14 days")
-        assertTrue(compose.onAllNodes(hasText("Includes Spotify", substring = true)).fetchSemanticsNodes().isEmpty())
+        assertTrue(compose.onAllNodes(hasText("Includes Last.fm", substring = true)).fetchSemanticsNodes().isEmpty())
     }
 
     /** In December, Home's Replay card becomes the Rewind card ("Your year in music") instead of the 14-day graph. */

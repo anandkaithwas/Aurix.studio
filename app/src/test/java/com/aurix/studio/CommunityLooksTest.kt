@@ -32,8 +32,8 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * Prism's own community Looks (owner, 2026-10-29, from a Reddit request for "presets like Apple Music, YT Music,
- * Spotify"): the feel of each app in Prism's own names and pieces, never their names, logos or artwork. They live in the
+ * Prism's own community Looks (owner, 2026-10-29, from a Reddit request for "presets like Apple Music,
+ * YT Music"): the feel of each app in Prism's own names and pieces, never their names, logos or artwork. They live in the
  * community gallery (themes/), so they reach listeners without an update. [codes] writes their codes to
  * PRISM_COMMUNITY_LOOKS (one `id|code` per line) for themes/index.json; [previews] draws every gallery Look (Home,
  * player, lyrics) onto app/build/design-previews/community-looks.png to look at.

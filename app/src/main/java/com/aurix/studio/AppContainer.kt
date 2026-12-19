@@ -124,16 +124,14 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
         language = AppLanguage.shown(this)
         // A crash's details kept on the phone (Settings → About → Diagnostics), from the very start.
         CrashLog.install(this)
-        // Remove the retired Discord Rich Presence session token from older installations.
-        getSharedPreferences("discord", Context.MODE_PRIVATE).edit().clear().apply()
         // A restore from a backup goes in before anything opens the files it replaces.
         com.aurix.studio.data.Backup.applyPending(this)
-        // Clear old Spotify credentials and sync caches after restore, so a pre-cleanup backup cannot revive them.
-        com.aurix.studio.data.RetiredSpotifyIntegration.run(this)
+        com.aurix.studio.data.RetiredAccounts.clear(this)
         // Before any icon is built: they're drawn in the style picked in Settings → Appearance → Icons.
         com.aurix.studio.ui.theme.IconStyle.load(this)
         com.aurix.studio.ui.theme.AppFonts.init(this)
         container = AppContainer(this)
+        container.languages.start()
         // How much of the processor heavy work may take: see BackgroundBudget.
         com.aurix.studio.playback.BackgroundBudget.where = {
             when {
@@ -181,7 +179,7 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
             runCatching { com.aurix.studio.data.Recaps.schedule(this@PrismApp) }
             // DJ mode: the songs played most and liked get their key read once a day, on Wi-Fi while charging.
             runCatching { com.aurix.studio.playback.DjPrescanWorker.schedule(this@PrismApp) }
-            // Bring your history: the daily look at whether a fresh Spotify or Takeout download is due (only once one
+            // Bring your history: the daily look at whether a fresh Takeout download is due (only once one
             // was imported; a restored backup brings the dates with it).
             runCatching { com.aurix.studio.data.imports.ImportReminders.schedule(this@PrismApp) }
         }
@@ -709,7 +707,9 @@ class AppContainer(val app: Application) {
     /** Sing: karaoke with the song's own backing (vocals separated on the phone). */
     val sing by lazy { com.aurix.studio.playback.sing.Sing(this) }
     val dj = com.aurix.studio.playback.DjMode()
-    val exclusions by lazy { com.aurix.studio.data.foryou.Exclusions(app) }
+    /** Suggestions in Hindi, Punjabi, Bhojpuri and Haryanvi only; everything else by searching. */
+    val languages by lazy { com.aurix.studio.data.lang.SuggestLanguages(this) }
+    val exclusions by lazy { com.aurix.studio.data.foryou.Exclusions(app) { languages.suits(it) } }
     val forYou by lazy { com.aurix.studio.data.foryou.ForYou(this) }
     /** What the listener made of Prism's recommendations: served, skipped, heard through (1.7.9). */
     val recFeedback by lazy { com.aurix.studio.data.foryou.RecFeedback(app) }
@@ -767,7 +767,7 @@ class AppContainer(val app: Application) {
     val recaps by lazy { com.aurix.studio.data.Recaps(this) }
     val milestones by lazy { com.aurix.studio.data.MilestoneWatch(this) }
     /**
-     * Bring your history (1.8.1): plays and libraries from Spotify, Google Takeout and Last.fm. Replay counts its
+     * Bring your history (1.8.1): plays and libraries from Google Takeout and Last.fm. Replay counts its
      * plays through [com.aurix.studio.data.imports.HistoryImports.replay], the mixes through its `taste`.
      */
     val imports by lazy { com.aurix.studio.data.imports.HistoryImports(this) }
@@ -1212,7 +1212,7 @@ class AppContainer(val app: Application) {
     suspend fun radio(
         videoId: String?, playlistId: String?, params: String? = null, continuation: String? = null, keepFirst: Boolean = false,
     ): com.aurix.studio.data.model.NextResult {
-        val r = ytm.next(videoId, playlistId, params, continuation)
+        val r = ytm.next(videoId, playlistId, params, continuation).let { if (playlistId?.startsWith("RDAMVM") == true) languages.goOn(it, videoId) else it }
         plays.learnAll(r.songPairs(), com.aurix.studio.data.meta.PairSource.RADIO)
         return (if (settings.current.radioSongsOnly) r.songsOnly(keepFirst) else r).also { queue.counterparts.putAll(it.counterparts) }
     }

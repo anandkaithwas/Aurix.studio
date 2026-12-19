@@ -73,38 +73,11 @@ class YouTubeLiveInAppTest {
         // turned on (a live one says "Off").
         seeText("Not brought in yet")
         seeText("Last.fm")
-        assertTrue(
-            "Spotify (live) isn't on: its row leads to Spotify",
-            compose.onAllNodes(settingsRow("Spotify (live)") and hasText(tr(R.string.off))).fetchSemanticsNodes().isNotEmpty(),
-        )
         // The one with plays is a switch.
         compose.clickWhenFound(hasText("YouTube Music (live)") and hasClickAction() and hasTestTag(SettingsTags.ROW_SWITCH))
         compose.waitUntil(5_000) { ImportSource.YOUTUBE_LIVE in c.imports.counted.value }
         assertEquals(prismOnly + songs[0].durationSec * 1000L, runBlocking { c.imports.replay().totalMs(0, Long.MAX_VALUE) })
         assertTrue(c.imports.youtubeLive.on.value)
-    }
-
-    /**
-     * Both live histories where people look for them (owner, 1.8.1): Accounts & sharing (Devices & connections before
-     * 1.8.4) has a "YouTube Music history" row that opens Bring your history, whose "Keep it in step" lists Spotify
-     * (live) too, opening Spotify's row on Accounts & sharing, and that its set-up guide.
-     */
-    @Test fun bothLiveHistoriesAreFoundFromConnectionsAndKeepItInStep() {
-        Fixture.launch()
-        compose.openSettingsPage(SettingsPageId.ACCOUNTS_SHARING)
-        seeText("Sign in to keep your history in step")
-        // By its line ("YouTube Music history" in the Accounts group; "YouTube Music" above it is the account's own row).
-        compose.clickWhenFound(settingsRow(tr(R.string.cn_youtube_history)) and hasText("Sign in to keep your history in step"))
-        seeText("Keep it in step")
-        seeText("Spotify (live)")
-        seeText("Connect Spotify to use this")
-        compose.clickWhenFound(hasText("Spotify (live)") and hasClickAction())
-        // Back on Accounts & sharing, at Spotify: not connected, it is one row, and the guide is the sheet it opens.
-        val spotifyRow = settingsRow(tr(R.string.spotify)) and hasText(tr(R.string.cn_spot_not_connected))
-        compose.scrollSettingsTo(spotifyRow)
-        compose.clickWhenFound(spotifyRow)
-        compose.clickWhenFound(hasText("Use your own developer app") and hasClickAction())   // 1.8.7.5: two ways to connect
-        seeText("Create app")
     }
 
     /** Waits for [text], scrolling the page's lists to it (as BringHistoryTest's). */

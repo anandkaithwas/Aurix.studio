@@ -65,7 +65,7 @@ class ReleaseRadar(private val c: AppContainer) {
     /** The releases worth showing as new: from the last [days] days, newest first. */
     suspend fun fresh(days: Int = 90): List<ReleaseEntity> {
         val today = LocalDate.now()
-        return c.db.releases().fresh(today.year - 1).filter { isRecent(it, today, days) }
+        return c.db.releases().fresh(today.year - 1).filter { isRecent(it, today, days) && c.languages.suitsArtist(it.artistName) }
     }
 
     /** Looks round the listener's artists (if it hasn't for [minHours]), finds new releases, and updates the playlist. */
@@ -130,7 +130,7 @@ class ReleaseRadar(private val c: AppContainer) {
             runCatching { withContext(Dispatchers.IO) { c.ytm.librarySubscriptions() } }.getOrNull().orEmpty().map { FavoriteRef(it.id, it.title) }
         val library = c.library.artists.value.map { FavoriteRef(it.id, it.title) }
         val turn = prefs.getInt(TURN, 0)
-        val list = watchList(starred, played, followed, library, turn) { c.exclusions.isArtistExcluded(it.id, it.name) }
+        val list = watchList(starred, played, followed, library, turn) { c.exclusions.isArtistExcluded(it.id, it.name) || !c.languages.suitsArtist(it.name) }
         prefs.edit().putInt(TURN, turn + 1).apply()
         return list
     }
@@ -139,7 +139,7 @@ class ReleaseRadar(private val c: AppContainer) {
 
     /** One notification for new releases by starred artists ("New from X, Y and 3 more"); every new release is marked as announced. */
     private suspend fun notify() {
-        val pending = c.db.releases().fresh(LocalDate.now().year - 1).filter { it.notifiedAt == 0L }
+        val pending = c.db.releases().fresh(LocalDate.now().year - 1).filter { it.notifiedAt == 0L && c.languages.suitsArtist(it.artistName) }
         if (pending.isEmpty()) return
         val starred = c.artistPrefs.favorites.value.map { it.id }.toSet()
         val worth = pending.filter { it.artistId in starred }
@@ -164,7 +164,7 @@ class ReleaseRadar(private val c: AppContainer) {
         val today = LocalDate.now()
         val week = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.FRIDAY)).toString()
         if (!force && prefs.getString(PLAYLIST_WEEK, null) == week && c.db.mixes().get(MadeForYou.RADAR) != null) return
-        val releases = c.db.releases().fresh(today.year - 1).filter { isRecent(it, today, 14) }
+        val releases = c.db.releases().fresh(today.year - 1).filter { isRecent(it, today, 14) && c.languages.suitsArtist(it.artistName) }
         val songs = ArrayList<Song>()
         for (r in releases) {
             if (songs.size >= MAX_SONGS) break

@@ -44,8 +44,8 @@ import kotlinx.coroutines.sync.withLock
 enum class WidgetStyle(val layout: Int, val provider: Class<out AppWidgetProvider>, val artCorner: Float) {
     /** Prism's own: the cover as frosted glass behind it. */
     PRISM(R.layout.widget_prism, PrismWidget::class.java, 0.16f),
-    /** After Spotify's: a slim near-black bar with a green play button. */
-    SPOTIFY(R.layout.widget_spotify, SpotifyStyleWidget::class.java, 0.08f),
+    /** A slim near-black bar with a green play button. */
+    GREEN(R.layout.widget_green, GreenBarWidget::class.java, 0.08f),
     /** After Apple Music's: a big cover on a card the color of the cover. */
     APPLE(R.layout.widget_apple, AppleStyleWidget::class.java, 0.11f),
     /** After YouTube Music's: dark grey, thumbs up, a red progress line. */
@@ -65,7 +65,7 @@ abstract class NowPlayingWidget : AppWidgetProvider() {
 }
 
 class PrismWidget : NowPlayingWidget()
-class SpotifyStyleWidget : NowPlayingWidget()
+class GreenBarWidget : NowPlayingWidget()
 class AppleStyleWidget : NowPlayingWidget()
 class YtMusicStyleWidget : NowPlayingWidget()
 class CoverWidget : NowPlayingWidget()
@@ -234,7 +234,7 @@ object Widgets {
             else -> 250f
         }
         val baseH = when (style) {
-            WidgetStyle.SPOTIFY, WidgetStyle.YTMUSIC, WidgetStyle.STRIP -> 60f
+            WidgetStyle.GREEN, WidgetStyle.YTMUSIC, WidgetStyle.STRIP -> 60f
             else -> 110f
         }
         val sx = if (widthDp > 0) widthDp / baseW else 1f
@@ -281,7 +281,7 @@ object Widgets {
                 tall(R.id.widget_next, 40f, 7f)
                 tall(R.id.widget_like, 40f, 10f)
             }
-            WidgetStyle.SPOTIFY -> {
+            WidgetStyle.GREEN -> {
                 square(R.id.widget_play, 38f, 9f)
                 square(R.id.widget_prev, 36f, 6f)
                 square(R.id.widget_next, 36f, 6f)
@@ -318,7 +318,7 @@ object Widgets {
             else -> if (s.liked) R.drawable.ic_w_heart else R.drawable.ic_w_heart_outline
         }
         v.setImageViewResource(R.id.widget_like, heart)
-        if (style == WidgetStyle.SPOTIFY) v.setInt(R.id.widget_like, "setColorFilter", if (s.liked) 0xFF1ED760.toInt() else Color.WHITE)
+        if (style == WidgetStyle.GREEN) v.setInt(R.id.widget_like, "setColorFilter", if (s.liked) 0xFF1ED760.toInt() else Color.WHITE)
         val progress = if (s.durationMs > 0) (s.positionMs * 1000 / s.durationMs).toInt().coerceIn(0, 1000) else 0
         if (style != WidgetStyle.APPLE) v.setProgressBar(R.id.widget_progress, 1000, progress, false)
         // White light (Appearance → Color): Prism's own widgets in white and grey instead of the split light.

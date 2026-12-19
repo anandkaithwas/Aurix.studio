@@ -46,7 +46,7 @@ private const val TMM = "https://www.tunemymusic.com/transfer"
 
 /**
  * Library → Import playlist. TuneMyMusic (the service YouTube Music's own app uses) moves playlists
- * from Spotify, Apple Music and others straight into the YouTube Music account; Prism opens it in the
+ * from Apple Music and others straight into the YouTube Music account; Prism opens it in the
  * browser and syncs the library when the listener comes back. Prism never shares its sign-in with it.
  */
 @Composable
@@ -70,7 +70,7 @@ fun ImportScreen(bottomPadding: Dp) {
     }
     fun open(path: String) { opened = true; uri.openUri("$TMM$path") }
 
-    SubPage(tr(R.string.import_playlist), bottomPadding, subtitle = tr(R.string.from_spotify_apple_music_and_more)) {
+    SubPage(tr(R.string.import_playlist), bottomPadding, subtitle = tr(R.string.from_apple_music_and_more)) {
         if (!settings.isLoggedIn) {
             item {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -86,7 +86,6 @@ fun ImportScreen(bottomPadding: Dp) {
                     tr(R.string.tunemymusic_copies_your_playlists_liked_songs_all),
                     style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant,
                 )
-                PrismButton(onClick = { open("/spotify-to-youtube-music") }, Modifier.fillMaxWidth()) { Text(tr(R.string.from_spotify)) }
                 PrismButton(onClick = { open("/apple-music-to-youtube-music") }, Modifier.fillMaxWidth()) { Text(tr(R.string.from_apple_music)) }
                 PrismOutlinedButton(onClick = { open("") }, Modifier.fillMaxWidth()) {
                     Text(tr(R.string.from_another_service_or_a_file)); Spacer(Modifier.width(8.dp)); Icon(PrismIcons.OpenInNew, null, Modifier.size(18.dp))
@@ -94,7 +93,7 @@ fun ImportScreen(bottomPadding: Dp) {
                 Spacer(Modifier.size(4.dp))
                 Text(tr(R.string.how_it_works), style = MaterialTheme.typography.titleSmall)
                 Text(
-                    tr(R.string.t_1_sign_in_to_spotify_or_all, settings.accountEmail.takeIf { it.isNotBlank() }?.let { " ($it)" }.orEmpty()) + "\n" +
+                    tr(R.string.t_1_sign_in_to_apple_music_all, settings.accountEmail.takeIf { it.isNotBlank() }?.let { " ($it)" }.orEmpty()) + "\n" +
                         tr(R.string.t_3_when_the_transfer_finishes_come),
                     style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant,
                 )

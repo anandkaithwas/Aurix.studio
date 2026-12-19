@@ -9,7 +9,7 @@ import kotlin.random.Random
 
 /**
  * A big listening history for tests that need one (1.8.5): three years of Prism plays (60,000 by default) across ~4,000
- * songs by ~300 artists, plus ~10,000 imported Spotify plays (most matched to those songs, some not, some too short to
+ * songs by ~300 artists, plus ~10,000 imported Last.fm plays (most matched to those songs, some not, some too short to
  * count). Deterministic: the same [seed] gives the same history. Songs are stored, so joins with `songs` work.
  *
  * Plays lean towards a few favourite songs (as real ones do) and towards the day and evening, so per-hour and per-song
@@ -78,7 +78,7 @@ object BigHistory {
             val s = pickSong()
             val matched = r.nextInt(10) != 0 // one in ten never matched
             ImportedPlayEntity(
-                origin = ImportSource.SPOTIFY.key,
+                origin = ImportSource.LASTFM.key,
                 // Distinct times, so the unique (origin, timestamp, songKey) index keeps every one.
                 timestamp = START + i * (span / imported) + r.nextLong(span / imported / 2),
                 playedMs = if (r.nextInt(20) == 0) 5_000 else 30_000 + r.nextLong(200_000), // some too short to count

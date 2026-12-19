@@ -18,7 +18,7 @@ import java.util.TimeZone
 
 /**
  * The listening clock and calendar stay quick on a big history ([BigHistory]: 60,000 Prism plays over three years and
- * 10,000 imported Spotify plays): each query under [MAX_MS] on this JVM, for a year, the whole history and all time, in
+ * 10,000 imported Last.fm plays): each query under [MAX_MS] on this JVM, for a year, the whole history and all time, in
  * a zone with daylight saving time.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -45,7 +45,7 @@ class ListeningClockSpeedTest {
         val year = BigHistory.END - 365L * 86_400_000L
         val timings = StringBuilder("fill ${fillMs} ms (${filled.prismPlays} + ${filled.importedPlays} imported plays, ${filled.songs} songs)\n")
         val slow = ArrayList<String>()
-        for ((name, stats) in listOf("Aurix.Studio" to PrismPlays(db.plays()), "Aurix.Studio+Spotify" to CountedPlays(listOf(ImportSource.SPOTIFY), db.counted(), db.plays()))) {
+        for ((name, stats) in listOf("Aurix.Studio" to PrismPlays(db.plays()), "Aurix.Studio+Last.fm" to CountedPlays(listOf(ImportSource.LASTFM), db.counted(), db.plays()))) {
             for ((range, span) in listOf("year" to (year to BigHistory.END), "history" to (BigHistory.START to BigHistory.END), "all time" to (0L to Long.MAX_VALUE))) {
                 val (a, b) = span
                 val (hours, hMs) = timed { stats.byHour(a, b) }

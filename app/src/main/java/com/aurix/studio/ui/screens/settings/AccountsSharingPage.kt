@@ -39,7 +39,7 @@ internal fun sharedLinkLabel(youtube: Boolean): String = if (youtube) tr(R.strin
  * ([accountsSharingOldGroups]).
  *
  * Three groups: Accounts (the Prism Account, YouTube Music and its history import), Last.fm, and Sharing and links.
- * Last.fm remains independently connected; Spotify's downloaded-data importer is on Bring your history.
+ * Last.fm remains independently connected; importing a downloaded history is on Bring your history.
  */
 @Composable
 fun AccountsSharingPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true, onSearch: (() -> Unit)? = null) {

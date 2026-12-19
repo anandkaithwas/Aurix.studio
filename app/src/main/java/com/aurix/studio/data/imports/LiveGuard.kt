@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * A live history source's kill switch (1.8.1, as Spotify's features have theirs): a failure counts, a success clears
+ * A live history source's kill switch (1.8.1): a failure counts, a success clears
  * the count, and [LIMIT] failures running pause the source for a day (written to diagnostics), so a YouTube that has
  * stopped answering is never asked again and again. Kept in the source's own preferences, so a restart doesn't reset it.
  */

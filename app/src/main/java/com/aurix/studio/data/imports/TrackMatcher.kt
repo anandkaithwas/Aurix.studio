@@ -9,11 +9,11 @@ data class TrackToMatch(
     val title: String,
     val artist: String,
     val album: String? = null,
-    /** The song's exact length (a Spotify play that ran to its end). */
+    /** The song's exact length (a play that ran to its end). */
     val durationMs: Long = 0,
     /** The longest play of it: the song is at least this long. */
     val atLeastMs: Long = 0,
-    /** Its ISRC, when the source knows it (none of today's files: kept for Spotify's own data later). */
+    /** Its ISRC, when the source knows it (none of today's files). */
     val isrc: String? = null,
     /** The YouTube video the source itself names (Google Takeout). */
     val youtubeId: String? = null,
@@ -128,7 +128,7 @@ class TrackMatcher(private val search: suspend (String) -> List<Song>) {
                     }
                 }
                 // No length to hold it to: the first that fits every rule, in YouTube's order (the explicit one when
-                // YouTube lists both versions next to each other: Spotify plays the explicit one unless told not to).
+                // YouTube lists both versions next to each other: the explicit one is the usual pick).
                 // Without a length, a title with more in its brackets than the track's (a subtitle, another song's
                 // name) isn't sure either.
                 val plain = exact.filter { it.marksSame && !it.extraNotes }

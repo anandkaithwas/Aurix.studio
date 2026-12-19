@@ -87,7 +87,7 @@ private class PodcastSearch(val query: String, val shows: List<PodcastItem>?, va
 private class PodcastsHome(val yourShows: List<PodcastItem>, val saved: List<Song>, val shelves: List<Shelf>)
 
 /**
- * Podcasts, opened from the round button at the top of Home (as on Spotify's home page): episodes to finish,
+ * Podcasts, opened from the round button at the top of Home: episodes to finish,
  * the shows saved to the account, its "Episodes for later", then popular shows and episodes by category.
  */
 @Composable

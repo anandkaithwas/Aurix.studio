@@ -223,9 +223,9 @@ object Loudness {
     fun label(merged: Int): String =
         if (merged == OFF) tr(R.string.off) else NORMALIZE_TARGETS.firstOrNull { it.first == merged }?.second ?: lufs(merged)
 
-    /** "As each song was mastered", "−14 LUFS, like Spotify and YouTube". */
+    /** "As each song was mastered", "−14 LUFS, like YouTube". */
     fun detail(merged: Int): String = if (merged == OFF) tr(R.string.as_each_song_was_mastered) else lufs(merged) + when (merged) {
-        -14 -> tr(R.string.like_spotify_and_youtube)
+        -14 -> tr(R.string.like_youtube)
         -16 -> tr(R.string.like_apple_music)
         -23 -> tr(R.string.like_tv_and_radio)
         else -> ""

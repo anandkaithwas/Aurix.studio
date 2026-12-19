@@ -4,7 +4,7 @@ import com.aurix.studio.data.innertube.SearchRank
 
 /**
  * How imported songs are named and compared (1.8.1): a song's key from its title and main artist (so the same song from
- * Spotify, Last.fm and a playlist is one song), its title without the brackets and tails that don't name the recording,
+ * YouTube Music, Last.fm and a playlist is one song), its title without the brackets and tails that don't name the recording,
  * and the words that do name a different recording (live, acoustic, remix…).
  */
 object ImportKeys {
@@ -13,7 +13,7 @@ object ImportKeys {
 
     /**
      * "A feat. B" / "A ft. B" / "A; B": the artists named. A comma, "&" and "x" stay inside a name: the sources give
-     * one artist each (Spotify's album artist, a Takeout channel), and names have them (Earth, Wind & Fire; Tyler, The
+     * one artist each (a Takeout channel), and names have them (Earth, Wind & Fire; Tyler, The
      * Creator; Simon & Garfunkel).
      */
     fun artists(credit: String): List<String> =

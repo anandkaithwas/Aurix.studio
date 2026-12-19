@@ -226,7 +226,6 @@ class PlayerPageTest {
         "canvas_use_videos", "canvas_videos_cellular", "canvas_video_first", "canvas_keep_controls", "canvas_lyrics", "canvas_lighter",
         // Owner, 2026-11-13: animated covers on their own.
         "canvas_covers",
-        // 1.8.7.6: Spotify's canvas first, in Canvas's sheet (set by hand, its one-time offer counts as answered).
         // 1.8.8.5 (#550): Canvas moving in battery saver, in Canvas's sheet.
         "canvas_moves_in_saver",
         // 1.8.8.5 (#484): the screen kept on in the player, in Modes.

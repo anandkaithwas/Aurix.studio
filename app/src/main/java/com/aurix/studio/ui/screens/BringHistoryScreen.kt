@@ -115,7 +115,7 @@ private fun ago(ms: Long, now: Long = System.currentTimeMillis()): String {
 }
 
 /**
- * Bring your history (1.8.1): pick Spotify's data download, a Google Takeout file or Last.fm; see what's in it; choose
+ * Bring your history (1.8.1): pick a Google Takeout file or Last.fm; see what's in it; choose
  * what to bring; then the imports, how matching is going, "Needs a look", and removing a source.
  */
 @Composable
@@ -211,7 +211,6 @@ fun BringHistoryScreen(bottomPadding: Dp) {
     SubPage(tr(R.string.imp_title), bottomPadding, subtitle = tr(R.string.imp_subtitle), horizontalPadding = 16.dp, spacing = 22.dp) {
         item(key = "from") {
             Group(tr(R.string.imp_bring_from), info = tr(R.string.imp_bring_from_info)) {
-                Item(ImportSource.SPOTIFY.label, tr(R.string.imp_spotify_detail), onClick = { source = ImportSource.SPOTIFY; picker.launch(arrayOf("*/*")) }, icon = PrismIcons.Library)
                 Item(ImportSource.TAKEOUT.label, tr(R.string.imp_takeout_detail), onClick = { source = ImportSource.TAKEOUT; picker.launch(arrayOf("*/*")) }, icon = PrismIcons.History)
                 Item(
                     ImportSource.LASTFM.label,
@@ -350,7 +349,7 @@ fun BringHistoryScreen(bottomPadding: Dp) {
                 }
             }
         }
-        // Spotify and Takeout come as downloads: when the last was brought in, where to ask for a fresh one, a reminder.
+        // Takeout comes as a download: when the last was brought in, where to ask for a fresh one, a reminder.
         val downloads = ImportReminders.SOURCES.mapNotNull { s -> lastImports[s]?.let { s to it } }
         if (downloads.isNotEmpty()) {
             item(key = "current") {

@@ -31,7 +31,7 @@ fun TvMoodPage(mood: MoodItem, nav: TvNav) {
     val key = mood.id + ":" + mood.params
     val shelves by produceState(moodShelves[key], key) {
         if (value != null) return@produceState
-        val got = withContext(Dispatchers.IO) { runCatching { c.ytm.browseShelves(mood.id, mood.params) }.getOrNull() }
+        val got = withContext(Dispatchers.IO) { runCatching { c.languages.moodPage(mood.title, c.ytm.browseShelves(mood.id, mood.params)) }.getOrNull() }
         if (got.isNullOrEmpty()) {
             Toast.makeText(context, tr(R.string.couldn_t_start, mood.title), Toast.LENGTH_SHORT).show()
             nav.back()

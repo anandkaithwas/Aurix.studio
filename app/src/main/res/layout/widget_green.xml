@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Spotify's look: a near-black bar, a small square cover, white and grey text, a green play button. -->
+<!-- A near-black bar, a small square cover, white and grey text, a green play button. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"

@@ -151,7 +151,7 @@ private fun WidgetPreview(style: WidgetStyle, o: WidgetOptions) {
     val context = LocalContext.current
     var views by remember { mutableStateOf<android.widget.RemoteViews?>(null) }
     LaunchedEffect(o) { views = runCatching { Widgets.preview(context, style, o) }.getOrNull() }
-    val height = when (style) { WidgetStyle.STRIP, WidgetStyle.SPOTIFY -> 96.dp; WidgetStyle.COVER, WidgetStyle.DISC -> 170.dp; else -> 160.dp }
+    val height = when (style) { WidgetStyle.STRIP, WidgetStyle.GREEN -> 96.dp; WidgetStyle.COVER, WidgetStyle.DISC -> 170.dp; else -> 160.dp }
     val width = when (style) { WidgetStyle.COVER, WidgetStyle.DISC -> 170.dp; else -> 340.dp }
     // A wallpaper-ish ground, so a see-through widget reads as one.
     Box(

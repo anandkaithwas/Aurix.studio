@@ -59,7 +59,7 @@ class AlbumBoxAndCardAppTest {
             PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
                 Column(Modifier.fillMaxSize().background(Color.Black).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     SummaryCard(story(titles[0], null), null, Modifier.width(320.dp))
-                    SummaryCard(story(titles[1], "Includes Spotify, Last.fm, YouTube Music"), null, Modifier.width(272.dp))
+                    SummaryCard(story(titles[1], "Includes YouTube Music, Last.fm"), null, Modifier.width(272.dp))
                 }
             }
         }

@@ -291,23 +291,22 @@ class YouTubeLiveTest {
     @Test fun countHistoryFromListsEverySource() {
         val none = CountSources.rows(emptyList(), emptySet(), emptySet())
         assertEquals(
-            listOf(ImportSource.SPOTIFY, ImportSource.TAKEOUT, ImportSource.LASTFM, ImportSource.SPOTIFY_LIVE, ImportSource.YOUTUBE_LIVE),
+            listOf(ImportSource.TAKEOUT, ImportSource.LASTFM, ImportSource.YOUTUBE_LIVE),
             none.map { it.source },
         )
         assertTrue(none.all { it.state == CountSources.State.MISSING && !it.counted })
         val rows = CountSources.rows(
-            listOf(ImportSummary("spotify", 12, 1, 2, 10, 1_000)),
+            listOf(ImportSummary("lastfm", 12, 1, 2, 10, 1_000)),
             liveOn = setOf(ImportSource.YOUTUBE_LIVE),
             // Takeout "counted" but nothing brought in: greyed, never counted.
-            counted = setOf(ImportSource.SPOTIFY, ImportSource.TAKEOUT, ImportSource.YOUTUBE_LIVE),
+            counted = setOf(ImportSource.LASTFM, ImportSource.TAKEOUT, ImportSource.YOUTUBE_LIVE),
         ).associateBy { it.source }
-        assertEquals(CountSources.State.COUNTABLE, rows.getValue(ImportSource.SPOTIFY).state)
-        assertEquals(12, rows.getValue(ImportSource.SPOTIFY).plays)
-        assertTrue(rows.getValue(ImportSource.SPOTIFY).counted)
+        assertEquals(CountSources.State.COUNTABLE, rows.getValue(ImportSource.LASTFM).state)
+        assertEquals(12, rows.getValue(ImportSource.LASTFM).plays)
+        assertTrue(rows.getValue(ImportSource.LASTFM).counted)
         assertEquals(CountSources.State.MISSING, rows.getValue(ImportSource.TAKEOUT).state)
         assertFalse(rows.getValue(ImportSource.TAKEOUT).counted)
         assertEquals("on, no plays yet: its switch", CountSources.State.COUNTABLE, rows.getValue(ImportSource.YOUTUBE_LIVE).state)
-        assertEquals(CountSources.State.MISSING, rows.getValue(ImportSource.SPOTIFY_LIVE).state)
         assertTrue(ImportSource.YOUTUBE_LIVE.isLive && !ImportSource.TAKEOUT.isLive)
     }
 

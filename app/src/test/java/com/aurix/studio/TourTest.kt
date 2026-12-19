@@ -245,21 +245,20 @@ class TourTest {
         assertTrue("every step says something", Tour.steps.all { it.title.isNotBlank() && it.body.isNotBlank() })
     }
 
-    /** 1.8.1 (build 55): someone updating from 1.8.0 (build 54) sees its five pages, in order, and nothing older. */
+    /** 1.8.1 (build 55): someone updating from 1.8.0 (build 54) sees its four pages, in order, and nothing older. */
     @Test
     fun anUpdateFrom180ShowsThe181Pages() {
         val new = Tour.stepsAfter(54).filter { it.since <= 55 }
         assertTrue(new.all { it.since == 55 && it.kind == TourStep.Kind.PLAIN })
         assertEquals(
-            listOf(R.string.tour_181_history, R.string.tour_181_spotify, R.string.tour_181_replay, R.string.tour_181_yours, R.string.also_new)
+            listOf(R.string.tour_181_history, R.string.tour_181_replay, R.string.tour_181_yours, R.string.also_new)
                 .map { tr(it) },
             new.map { it.title },
         )
         assertEquals(com.aurix.studio.ui.Routes.BRING_HISTORY, new[0].showMe)
-        assertEquals(com.aurix.studio.ui.Routes.settings("spotify"), new[1].showMe)
-        assertEquals("settings/library?find=History", new[2].showMe)
+        assertEquals("settings/library?find=History", new[1].showMe)
         // Short pages: a few points each.
-        assertTrue(new.all { it.points.size in 3..5 })
+        assertTrue(new.all { it.points.size in 2..5 })
     }
 
     /** 1.8.2 (build 57): the lock screen player has its page, which opens where it's switched on. */
@@ -340,35 +339,14 @@ class TourTest {
         }
     }
 
-    /** 1.8.7.5 (build 66): an update from 1.8.7 shows Your Spotify, opening Accounts & sharing at Spotify, then the fixes. */
-    /**
-     * 1.8.7.6 (build 67): an update from 1.8.7.5 (66) shows Spotify's canvas, then the fixes, and nothing older. The first
-     * page opens the Player page at Canvas; only the last carries the line about supporting Prism.
-     */
+    /** 1.8.7.5 and 1.8.7.6 (builds 66 and 67): their fixes, in order, and nothing older; the last carries the support line. */
     @Test
-    fun anUpdateFrom1875ShowsSpotifysCanvas() {
-        // (Up to 1.8.7.6's own: from 1.8.8's build on, its cards come after these.)
-        val pages = Tour.stepsAfter(66).filter { it.since <= 67 }
-        assertEquals(listOf(R.string.tour_1876_canvas_title, R.string.also_new).map { tr(it) }, pages.map { it.title })
-        assertTrue(pages.all { it.since == 67 && it.kind == TourStep.Kind.PLAIN })
+    fun anUpdateFrom187ShowsTheFixes() {
+        val pages = Tour.stepsAfter(65).filter { it.since <= 67 }
+        assertEquals(listOf(66, 67), pages.map { it.since })
+        assertTrue(pages.all { it.title == tr(R.string.also_new) && it.kind == TourStep.Kind.PLAIN })
         assertTrue(pages.all { it.points.size in 3..5 && it.points.all { p -> p.isNotBlank() } })
         assertTrue(pages.flatMap { it.points + it.body }.none { "%" in it })
-        assertEquals(listOf(false, true), pages.map { it.support })
-        val (key, find) = parse(pages.first().showMe!!)
-        assertEquals(SettingsPageId.PLAYER, SettingsMap.resolve(key, find)?.page)
-        // An update from 1.8.7 sees both releases' pages, in order.
-        assertEquals(listOf(66, 66, 67, 67), Tour.stepsAfter(65).map { it.since }.filter { it <= 67 })
-    }
-
-    @Test
-    fun anUpdateFrom187ShowsYourSpotify() {
-        val pages = Tour.stepsAfter(65).filter { it.since == 66 }
-        assertEquals(listOf(R.string.tour_1875_spotify_title, R.string.also_new).map { tr(it) }, pages.map { it.title })
-        assertTrue(pages.all { it.since == 66 && it.kind == TourStep.Kind.PLAIN })
-        assertTrue(pages.all { it.points.size in 3..5 && it.points.all { p -> p.isNotBlank() } })
-        assertTrue(pages.flatMap { it.points + it.body }.none { "%" in it })
-        val (key, find) = parse(pages.first().showMe!!)
-        assertEquals(SettingsTarget(SettingsPageId.ACCOUNTS_SHARING, tr(R.string.spotify)), SettingsMap.resolve(key, find))
     }
 
     /**

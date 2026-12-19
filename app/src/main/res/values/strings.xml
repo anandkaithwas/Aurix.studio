@@ -10,8 +10,8 @@
 <!-- Home screen widgets -->
     <string name="widget_prism_name">Aurix.Studio</string>
     <string name="widget_prism_desc">Now playing on frosted glass made from the cover</string>
-    <string name="widget_spotify_name">Aurix.Studio · Spotify style</string>
-    <string name="widget_spotify_desc">A slim dark bar with a green play button</string>
+    <string name="widget_green_name">Aurix.Studio · Green bar</string>
+    <string name="widget_green_desc">A slim dark bar with a green play button</string>
     <string name="widget_apple_name">Aurix.Studio · Apple Music style</string>
     <string name="widget_apple_desc">A big cover on a card in the cover\'s color</string>
     <string name="widget_ytmusic_name">Aurix.Studio · YouTube Music style</string>
@@ -899,8 +899,7 @@
     <string name="your_top_genres">Your top genres</string>
     <string name="from_your_liked_songs">From your liked songs</string>
     <string name="import_playlist">Import playlist</string>
-    <string name="from_spotify_apple_music_and_more">From Spotify, Apple Music and more</string>
-    <string name="from_spotify">From Spotify</string>
+    <string name="from_apple_music_and_more">From Apple Music and more</string>
     <string name="from_apple_music">From Apple Music</string>
     <string name="from_another_service_or_a_file">From another service or a file</string>
     <string name="how_it_works">How it works</string>
@@ -1077,11 +1076,8 @@
     <string name="if_google_blocks_the_embedded_sign">If Google blocks the embedded sign-in, copy the Cookie header from a signed-in music.youtube.com browser session and paste it here. It\'s stored only on this device.</string>
     <string name="sapisid_secure_3papisid">SAPISID=…; __Secure-3PAPISID=…; …</string>
     <string name="sign_in">Sign in</string>
-    <string name="sign_in_to_discord">Sign in to Discord</string>
-    <string name="discord_answered_http">Discord answered HTTP %1$s</string>
     <string name="document_documentelement_innerhtml_length" translatable="false">document.documentElement.innerHTML.length</string>
     <string name="the_page_came_back_empty">The page came back empty</string>
-    <string name="couldn_t_reach_discord">Couldn\'t reach Discord</string>
     <string name="your_music_refracted">Your music, your way.</string>
     <string name="make_a_prism_account">Make an Aurix.Studio account</string>
     <string name="kept_on_this_phone_no_email">Kept on this phone. No email, no password, no server.</string>
@@ -1469,12 +1465,8 @@
     <string name="slow_lag_laggy_stutter_battery_old">slow lag laggy stutter battery old phone fast faster lighter simple plain 1.6 effects blur animations smooth</string>
     <string name="performance_mode_is_on">Performance mode is on</string>
     <string name="paused_effects_turn_off">paused effects turn off</string>
-    <string name="discord">Discord</string>
     <string name="show_what_you_re_playing">Show what you\'re playing</string>
-    <string name="discord_rich_presence_status_listening">discord rich presence status listening</string>
-    <string name="sign_out_of_discord">Sign out of Discord</string>
     <string name="about_this">About this</string>
-    <string name="discord_terms_risk">discord terms risk</string>
     <string name="theme">Theme</string>
     <string name="dark_light_system_mode_night">dark light system mode night</string>
     <string name="pure_black">Pure black</string>
@@ -1975,7 +1967,7 @@
     <string name="on_this_phone_too">On this phone too</string>
     <string name="lock_screen_notification">lock screen notification</string>
     <string name="covers_in_a_grid">Covers in a grid</string>
-    <string name="android_auto_car_home_tiles_grid">android auto car home tiles grid spotify layout tabs</string>
+    <string name="android_auto_car_home_tiles_grid">android auto car home tiles grid layout tabs</string>
     <string name="buttons_in_the_car">Buttons in the car</string>
     <string name="android_auto_car_buttons_shuffle_like">android auto car buttons shuffle like radio</string>
     <string name="connections">Connections</string>
@@ -2155,7 +2147,7 @@
     <string name="smart_downloads_2">Smart Downloads %1$s</string>
     <string name="wi_fi_only">Wi-Fi only</string>
     <string name="any_network">Any network</string>
-    <string name="android_auto_speakers_tvs_discord_last">Android Auto · speakers &amp; TVs · Last.fm</string>
+    <string name="android_auto_speakers_tvs_last">Android Auto · speakers &amp; TVs · Last.fm</string>
     <string name="browser_remote_on">Browser remote on</string>
     <string name="home_s_sections_and_top_library">Home\'s sections and top, Library\'s views</string>
     <string name="your_artists_new_releases">Your artists, new releases</string>
@@ -2220,15 +2212,7 @@
     <string name="optional_your_library_history_and_recommendation">Optional: your library, history and recommendations</string>
     <string name="listening_to_prism_on_your_profile">\"Listening to Aurix.Studio\" on your profile</string>
     <string name="on_as">On as %1$s</string>
-    <string name="connecting_to_discord">Connecting to Discord…</string>
-    <string name="discord_failed_network">Can\'t reach Discord. The network may be blocking it.</string>
-    <string name="discord_failed_code">Can\'t reach Discord. It closed the connection (code %1$d).</string>
-    <string name="discord_failed_http">Can\'t reach Discord. It turned the connection down (HTTP %1$d).</string>
-    <string name="on_discord_as">On Discord as %1$s</string>
-    <string name="your_profile_shows_the_song_and">Your profile shows the song and how far in. You sign in on Discord\'s own page, and the sign-in stays on this phone. While it\'s on, song names and artists go to Discord as you listen.</string>
     <string name="forgets_the_sign_in_on_this">Forgets the sign-in on this phone</string>
-    <string name="a_small_risk_to_your_discord">A small risk to your Discord account</string>
-    <string name="discord_has_no_way_for_android">Discord has no way for Android apps to do this officially, so Aurix.Studio uses your Discord sign-in the way other Android music players do. Discord doesn\'t allow that for third-party apps, so there\'s a small risk to your account. Aurix.Studio only ever changes your status.</string>
     <string name="accounts_and_channels">Accounts and channels</string>
     <string name="youtube_didn_t_list_any_other">YouTube didn\'t list any other channels. Sign out and in again if you\'ve just made one.</string>
     <string name="switched_to">Switched to %1$s</string>
@@ -2365,7 +2349,6 @@
     <string name="now_the_next_song_s_start">Now: the next song\'s start, so it plays at once.</string>
     <string name="now_whole_songs_so_they_play">Now: whole songs, so they play through a weak signal.</string>
     <string name="each_song_fades_into_the_next">Each song fades into the next</string>
-    <string name="as_a_song_ends_it_fades">As a song ends it fades out while the next fades in, as on Spotify. Never between an album\'s own tracks.</string>
     <string name="fitted_to_how_songs_end_and">Fitted to how songs end and begin</string>
     <string name="prism_listens_to_how_each_song">Aurix.Studio listens to how each song ends and the next begins: a long blend over a fade-out or quiet intro, a short one between two hard edges.</string>
     <string name="beats_line_up_while_songs_overlap">Beats line up while songs overlap</string>
@@ -2439,7 +2422,7 @@
     <string name="the_car_s_small_media_card">The car\'s small media card then reads as usual (its cover is tiny), and the full player shows the lyric card big. Android Auto doesn\'t tell apps which of the two is showing.</string>
     <string name="lock_screen_and_notification">Lock screen and notification</string>
     <string name="home_and_library_as_cover_tiles">Home and Library as cover tiles</string>
-    <string name="the_car_shows_home_s_sections">The car shows Home\'s sections as rows of covers under their headings, and Library and Made for you as covers, like Spotify\'s car screen. Off, they\'re plain lists. Takes effect the next time the car connects.</string>
+    <string name="the_car_shows_home_s_sections">The car shows Home\'s sections as rows of covers under their headings, and Library and Made for you as covers. Off, they\'re plain lists. Takes effect the next time the car connects.</string>
     <string name="beside_play_in_the_order_the">Beside play, in the order the car shows them</string>
     <string name="albums_have_no_page_on_youtube">Albums have no page on YouTube, so an album\'s link is always YouTube Music\'s.</string>
     <string name="youtube">YouTube</string>
@@ -2521,7 +2504,7 @@
     <string name="t_10_bands_your_presets_headphone_correction">10 bands, your presets, headphone correction</string>
     <string name="how_the_ending_song_goes_down">How the ending song goes down and the next comes up over the crossfade. The line coming up is the next song.</string>
     <string name="how_loud_normalize_volume_makes_every">How loud every song is made. Loud suits noisy places and quiet earbuds; Broadcast leaves the most room for big moments. Songs are only lifted by up to 6 dB.</string>
-    <string name="like_spotify_and_youtube">, like Spotify and YouTube</string>
+    <string name="like_youtube">, like YouTube</string>
     <string name="like_apple_music">, like Apple Music</string>
     <string name="like_tv_and_radio">, like TV and radio</string>
     <string name="an_album_keeps_its_own_quiet">An album keeps its own quiet and loud songs</string>
@@ -2894,7 +2877,7 @@
     <string name="everything_about_how_prism_looks_is">Everything about how Aurix.Studio looks is under Make it yours</string>
     <string name="gestures_and_buttons_in_controls_gestures">Gestures and buttons under Listening</string>
     <string name="every_mobile_data_choice_on_one">Every mobile data choice on one page</string>
-    <string name="android_auto_speakers_discord_and_last">Android Auto, speakers, Discord and Last.fm under Connections</string>
+    <string name="android_auto_speakers_and_last">Android Auto, speakers and Last.fm under Connections</string>
     <string name="performance_mode_at_the_top_for">Performance mode, at the top, for slower phones</string>
     <string name="make_the_pieces_of_prism_yours">Make the pieces of Aurix.Studio yours.</string>
     <string name="covers_as_circles_squircles_flowers_arches">Covers as circles, squircles, flowers, arches… for songs, albums, artists and the player</string>
@@ -3156,7 +3139,7 @@
     <string name="make_one_on_youtube_music">Make one on YouTube Music</string>
     <string name="kept_on_this_phone">Kept on this phone</string>
     <string name="import_playlists">Import playlists</string>
-    <string name="from_spotify_apple_music">From Spotify, Apple Music…</string>
+    <string name="from_apple_music_short">From Apple Music…</string>
     <string name="or_sign_in_to_bring_your">Or sign in to bring your YouTube Music playlists</string>
     <string name="episodes">Episodes</string>
     <string name="search_for_it">Search for it</string>
@@ -3269,7 +3252,7 @@
     <string name="better_lyrics">Better Lyrics</string>
     <string name="apple_music_s_lyrics_word_by">Apple Music\'s lyrics · word by word</string>
     <string name="lyricsplus">LyricsPlus</string>
-    <string name="apple_music_musixmatch_and_spotify_s">Apple Music, Musixmatch and Spotify\'s · word by word</string>
+    <string name="apple_music_and_musixmatch_s">Apple Music and Musixmatch\'s · word by word</string>
     <string name="bini">Bini</string>
     <string name="qq_portato">QQ Music</string>
     <string name="qq_music_word_by_word_the">Word by word · the most Chinese songs</string>
@@ -4268,10 +4251,9 @@
     <string name="tap_the_line_under_the_player_all">Tap the line under the player\'s controls (it says which device is playing) and pick a speaker, TV or receiver. It has to be on this Wi-Fi with Google Cast (Chromecast, Google TV, speakers with Cast built in) or DLNA / UPnP (sometimes called media sharing). Your queue, lyrics and controls stay on the phone, and its volume keys set the speaker\'s volume. The equalizer, Crossfade, Sing and videos are the phone\'s own, so they\'re off while casting.</string>
     <string name="nothing_new_from_your_artists_in_all">Nothing new from your artists in the last three months. Aurix.Studio looks every few days at the artists you\'ve starred, saved and play most; the first look only learns what\'s already out, so new music shows up from the next one.</string>
     <string name="tunemymusic_copies_your_playlists_liked_songs_all">TuneMyMusic copies your playlists, Liked Songs included, into your YouTube Music account. It\'s the same service YouTube Music\'s own app uses for transfers.</string>
-    <string name="t_1_sign_in_to_spotify_or_all">1. Sign in to Spotify or Apple Music on TuneMyMusic and pick the playlists.\n2. Choose YouTube Music as the destination and sign in with the Google account you use in Aurix.Studio%1$s.</string>
+    <string name="t_1_sign_in_to_apple_music_all">1. Sign in to Apple Music on TuneMyMusic and pick the playlists.\n2. Choose YouTube Music as the destination and sign in with the Google account you use in Aurix.Studio%1$s.</string>
     <string name="tunemymusic_is_a_separate_service_not_all">TuneMyMusic is a separate service, not part of Aurix.Studio. It asks for access to the accounts you connect and sees the playlists you move; its free plan has limits. Aurix.Studio doesn\'t share anything with it.</string>
     <string name="makes_a_youtube_music_playlist_of_all">Makes a YouTube Music playlist of every song you\'ve liked, one you can share, pin or open in other apps. Aurix.Studio keeps it up to date: songs you like are added, songs you unlike are taken out.</string>
-    <string name="check_your_connection_some_networks_such_all">Check your connection. Some networks, such as work and school ones, block Discord: try another Wi-Fi or mobile data.</string>
     <string name="blur_and_frosted_glass_the_frost_all">Blur and frosted glass, the frost behind pages, moving and illustrated backgrounds, animated covers, the visualizer, a drifting player background, focus blur and glow in the lyrics, the picture at the top of Home, and animations</string>
     <string name="swipe_up_on_the_lower_half_all">Swipe up on the lower half of the player: from its right side for the queue, from its left side for the lyrics. Swipe down on the lower half of the queue or the lyrics to close them. Easier one-handed than reaching for the top.</string>
     <string name="sends_what_you_listen_to_scrobbles_all">Sends what you listen to (scrobbles) to your own Last.fm account: a song counts once you\'ve heard half of it or four minutes. You connect on Last.fm\'s own page, so Aurix.Studio never sees your password. Podcast episodes aren\'t sent.</string>
@@ -4348,7 +4330,6 @@
         <item quantity="one">" on %s screen"</item>
         <item quantity="other">" on %s screens"</item>
     </plurals>
-    <string name="on_discord">On Discord</string>
     <string name="it_didn_t_load">it didn\'t load</string>
     <string name="error_word">error</string>
     <!-- The company behind OkHttp, on the licenses page (a name: never translated). -->
@@ -4655,18 +4636,11 @@
     <string name="tour_180_silence">Trim silence only touches a song\'s start and end</string>
     <string name="tour_180_normalize">Same loudness evens out big jumps between songs</string>
     <string name="tour_180_size">A smaller download</string>
-    <string name="spotify_live_source">Spotify (live)</string>
     <!-- 1.8.1 tour -->
     <string name="tour_181_history">Bring your history</string>
-    <string name="tour_181_history_body">Your plays from Spotify, YouTube Music or Last.fm, read on this phone.</string>
-    <string name="tour_181_history_spotify">Pick Spotify\'s data download: plays, Liked Songs, playlists and more</string>
+    <string name="tour_181_history_body">Your plays from YouTube Music or Last.fm, read on this phone.</string>
     <string name="tour_181_history_others">Or Google Takeout\'s YouTube Music history, or your Last.fm scrobbles</string>
     <string name="tour_181_history_replay">Replay counts only Aurix.Studio\'s own plays unless you choose</string>
-    <string name="tour_181_spotify">Spotify, with your own key</string>
-    <string name="tour_181_spotify_body">Optional: connect Spotify through a free developer app of your own.</string>
-    <string name="tour_181_spotify_lists">Your Spotify playlists in Library, played from YouTube Music</string>
-    <string name="tour_181_spotify_plays">Recent plays and top artists shape your mixes and radio</string>
-    <string name="tour_181_spotify_likes">Liked songs both ways, each one carried over once</string>
     <string name="tour_181_replay">History &amp; Replay</string>
     <string name="tour_181_replay_body">Choose what\'s kept, and when a song counts as played.</string>
     <string name="tour_181_replay_pause">Pause history for an hour, a day or until you turn it back on</string>
@@ -4729,7 +4703,7 @@
     <string name="tv_sign_in_here">Sign in on this TV</string>
     <string name="tv_send_look">Send my look</string>
     <string name="tv_sign_in_ask">Sign in on %1$s?</string>
-    <string name="tv_sign_in_note">%2$s will use your YouTube Music account (%1$s). It goes over your home network, encrypted. Discord and Last.fm stay on this phone.</string>
+    <string name="tv_sign_in_note">%2$s will use your YouTube Music account (%1$s). It goes over your home network, encrypted. Last.fm stays on this phone.</string>
     <string name="tv_volume_down">Volume down</string>
     <string name="tv_volume_up">Volume up</string>
     <string name="tv_waiting_phone">Waiting for your phone…</string>
@@ -4843,15 +4817,13 @@
     <string name="crossfade_shape_keywords">crossfade blend fade out fade in taper shape curve scrubber seek bar</string>
     <string name="the_end_tapers_as_the_song_fades">The end tapers as the song fades out</string>
     <string name="crossfade_shape_info">The end of the bar takes the shape of how the song fades out, and the next song\'s bar grows in as it fades in, along your crossfade\'s type (Playback → Crossfade). Only while a crossfade is coming: not between an album\'s tracks, while casting, for episodes or live streams. With an automatic length it shows once the blend is planned. The waveform and Ribbons keep the mark instead.</string>
-    <!-- 1.8.1: Bring your history (Spotify, YouTube Music via Google Takeout, Last.fm) -->
     <string name="imp_title">Bring your history</string>
-    <string name="imp_subtitle">From Spotify, YouTube Music and Last.fm, read on this phone</string>
-    <string name="imp_row_detail">From Spotify, YouTube Music or Last.fm</string>
-    <string name="imp_group_info">Bring your plays, Liked Songs and playlists from Spotify\'s data download, your YouTube Music history from Google Takeout, or your Last.fm scrobbles. The files are read on this phone; to find each song, Aurix.Studio searches for it, as its search does.</string>
-    <string name="imp_keywords">import spotify data download takeout google youtube music history last.fm scrobbles liked songs playlists transfer move</string>
+    <string name="imp_subtitle">From YouTube Music and Last.fm, read on this phone</string>
+    <string name="imp_row_detail">From YouTube Music or Last.fm</string>
+    <string name="imp_group_info">Bring your YouTube Music history from Google Takeout, or your Last.fm scrobbles. The files are read on this phone; to find each song, Aurix.Studio searches for it, as its search does.</string>
+    <string name="imp_keywords">import data download takeout google youtube music history last.fm scrobbles liked songs playlists transfer move</string>
     <string name="imp_bring_from">Bring from</string>
-    <string name="imp_bring_from_info">Spotify: on spotify.com, Account → Privacy → Download your data. Account data comes in a few days (a year of plays, Liked Songs, playlists); Extended streaming history comes in up to 30 days (every play since you joined). Pick the zip it comes in, or the files in it.\n\nYouTube Music: on takeout.google.com, pick YouTube and YouTube Music, history only, as JSON. Pick the zip or watch-history.json.\n\nLast.fm: connect it in Settings → Accounts &amp; sharing, and Aurix.Studio reads your scrobbles.\n\nNothing is sent anywhere. To find each song, Aurix.Studio searches for it, as its search does.</string>
-    <string name="imp_spotify_detail">Its data download: plays, Liked Songs, playlists</string>
+    <string name="imp_bring_from_info">YouTube Music: on takeout.google.com, pick YouTube and YouTube Music, history only, as JSON. Pick the zip or watch-history.json.\n\nLast.fm: connect it in Settings → Accounts &amp; sharing, and Aurix.Studio reads your scrobbles.\n\nNothing is sent anywhere. To find each song, Aurix.Studio searches for it, as its search does.</string>
     <string name="imp_takeout_detail">Google Takeout\'s watch history</string>
     <string name="imp_lastfm_detail">Your scrobbles, as %1$s</string>
     <string name="imp_lastfm_connect">Connect Last.fm first</string>
@@ -4902,8 +4874,6 @@
     </plurals>
     <string name="imp_which_playlists">Which playlists</string>
     <string name="imp_playlists_ticked">%1$s of %2$s</string>
-    <string name="ytlive_spotify_connect">Connect Spotify to use this</string>
-    <string name="ytlive_spotify_recent_off">Off: turn on Recent plays in Settings → Accounts &amp; sharing → Spotify</string>
     <string name="ytlive_connection_on">Your history, kept in step · On</string>
     <string name="ytlive_connection_off">Keep your history in step · Off</string>
     <string name="ytlive_connection_signed_out">Sign in to keep your history in step</string>
@@ -4917,14 +4887,14 @@
     <string name="imp_length">Length %1$s</string>
     <string name="imp_count_history_from">Count history from</string>
     <string name="imp_count_history_info">Replay and Rewind count Aurix.Studio\'s own plays. Turn on a history you brought in to count its plays too; Replay then says so. With them off, Replay is exactly as before.</string>
-    <string name="imp_count_keywords">replay rewind imported spotify takeout last.fm history count include stats</string>
+    <string name="imp_count_keywords">replay rewind imported takeout last.fm history count include stats</string>
     <string name="imp_prism_plays">Plays in Aurix.Studio</string>
     <string name="imp_always_counted">Always counted</string>
     <string name="imp_n_plays">%1$s plays</string>
     <string name="imp_shape_mixes">Imported plays shape your mixes</string>
     <string name="imp_shape_mixes_detail">Mixes, radio and Quick picks learn from them</string>
     <string name="imp_shape_mixes_info">Turned on by your first import, so a long history helps your mixes from the first day. Replay counts them only if you say so.</string>
-    <string name="imp_shape_mixes_keywords">recommendations taste learn spotify history imported mixes radio quick picks</string>
+    <string name="imp_shape_mixes_keywords">recommendations taste learn history imported mixes radio quick picks</string>
     <string name="imp_includes">Includes %1$s</string>
     <string name="imp_channel_desc">While Aurix.Studio matches the songs you brought in</string>
     <string name="imp_matching_notice">Matching your history</string>
@@ -4945,120 +4915,6 @@
     <string name="tv_backdrop_darker">Darker</string>
     <string name="tv_backdrop_much_darker">Much darker</string>
     <string name="tv_backdrop_darkest">Nearly black</string>
-    <!-- 1.8.1: Spotify, through the listener's own developer app (Settings, Devices and connections, Spotify) -->
-    <string name="spotify">Spotify</string>
-    <string name="spot_summary">Your playlists, plays and likes, with your own Spotify app</string>
-    <string name="spot_about">Spotify\'s official Web API, through a developer app you make for yourself in Spotify\'s dashboard. Spotify allows a developer app in Development Mode up to 5 users and needs its owner to have Spotify Premium; yours is for you alone. You sign in on Spotify\'s own page, so Aurix.Studio never sees your password, and it keeps the access on this phone only, sealed, never in backups. Nothing goes anywhere but Spotify and, to find each song, YouTube Music\'s search.</string>
-    <string name="spot_intro">Connect Spotify with your own developer app: about three minutes, once.</string>
-    <string name="spot_premium_note">You need Spotify Premium to make the app (Spotify\'s rule since February 2026). This is Spotify\'s official access.</string>
-    <string name="spot_set_up">Set up</string>
-    <string name="spot_set_up_info">Spotify lets each developer app have only a few users, so each listener makes their own. It\'s free, and only you use it. If Spotify later says your account isn\'t allowed, open your app\'s User Management in the dashboard and add your Spotify name and email.</string>
-    <string name="spot_step_1">1. Open Spotify\'s developer dashboard and log in with your Spotify account. Accept the developer terms if it asks.</string>
-    <string name="spot_open_dashboard">Open the dashboard</string>
-    <string name="spot_step_2">2. Tap Create app. Give it any name and description (for example \"My Aurix.Studio\"). The website can stay empty.</string>
-    <string name="spot_step_3">3. Under Redirect URIs, add this address exactly (tap it to copy), then tap Add:</string>
-    <string name="spot_redirect_uri">Redirect URI</string>
-    <string name="spot_step_4">4. Under \"Which API/SDKs are you planning to use?\", tick Web API. Agree to Spotify\'s terms and tap Save.</string>
-    <string name="spot_step_5">5. In your app, open Settings and copy the Client ID (not the Client secret: Aurix.Studio doesn\'t need it).</string>
-    <string name="spot_step_6">6. Paste the Client ID here and tap Connect. Spotify asks you to agree, then sends you back to Aurix.Studio.</string>
-    <string name="spot_client_id">Client ID</string>
-    <string name="spot_client_id_invalid">A Client ID is 32 letters and digits</string>
-    <string name="spot_connect">Connect</string>
-    <string name="spot_reconnect">Reconnect</string>
-    <string name="spot_waiting">Waiting for Spotify…</string>
-    <string name="spot_browser_done">Spotify answered. You can go back to Aurix.Studio.</string>
-    <string name="spot_browser_back">Back to Aurix.Studio</string>
-    <string name="spot_failed_receiver">Aurix.Studio couldn\'t get ready for Spotify\'s answer. Try again.</string>
-    <string name="spot_failed_denied">You didn\'t agree on Spotify\'s page, so nothing is connected.</string>
-    <string name="spot_failed_refused">Spotify refused the sign-in (%1$s). Check the Client ID, and that the redirect URI in your app is exactly http://127.0.0.1:43827/callback.</string>
-    <string name="spot_failed_forbidden">Spotify didn\'t let this account in. In your app\'s User Management, add your Spotify name and email, and check the app owner has Premium.</string>
-    <string name="spot_failed_client">Spotify didn\'t accept your app. Check the Client ID and the redirect URI, then try again.</string>
-    <string name="spot_failed_network">Couldn\'t reach Spotify. Check your connection and try again.</string>
-    <string name="spot_revoked">Spotify took back Aurix.Studio\'s access (the app was removed from your account, or deleted). Reconnect to carry on.</string>
-    <string name="spot_connected_as">Connected as %1$s</string>
-    <string name="spot_official">Spotify\'s official access, through your own app</string>
-    <string name="spot_not_answering">Spotify isn\'t answering</string>
-    <string name="spot_paused">Spotify isn\'t answering; trying again later</string>
-    <string name="spot_recent">Recent plays</string>
-    <string name="spot_recent_sub">What you play in Spotify, into your history</string>
-    <string name="spot_recent_info">Every few hours, Aurix.Studio reads the songs you played in Spotify (Spotify gives the last 50) and keeps them as their own source, Spotify (live). Replay counts them only when you turn it on under Count history from, and you can remove them in Bring your history. Plays your Spotify data download already brought aren\'t counted twice.</string>
-    <string name="spot_top">Top songs and artists</string>
-    <string name="spot_top_sub">Spotify\'s top picks shape your mixes</string>
-    <string name="spot_top_info">Aurix.Studio reads what Spotify counts as your top songs and artists (the last four weeks, six months and year) when you turn this on and then weekly. Your mixes, radio and Quick picks then lean on them as if you\'d played them here. Replay doesn\'t count them.</string>
-    <string name="spot_playlists">Your playlists</string>
-    <string name="spot_playlists_sub">Your Spotify playlists in Library</string>
-    <string name="spot_playlists_count">%1$d playlists in Library</string>
-    <string name="spot_playlists_info">The playlists you made or collaborate on show in Library marked Spotify, and play through their YouTube Music matches, in Spotify\'s order. Songs are matched once and remembered. Playlists you only follow can\'t be read: Spotify gives developer apps their names only. Turning this off takes them out of Library.</string>
-    <string name="spot_playlists_not_yours">%1$d playlists you follow can\'t be read: Spotify only lets a developer app read playlists you made or collaborate on.</string>
-    <string name="spot_keep_in_step">Keep in step</string>
-    <string name="spot_keep_in_step_sub">Read again when opened, and daily on Wi-Fi</string>
-    <string name="spot_keep_in_step_info">When you open one of them, Aurix.Studio asks Spotify whether it changed and reads it again if it did. All of them are read again once a day on Wi-Fi either way. Changes you make to them in Aurix.Studio are replaced by Spotify\'s.</string>
-    <string name="spot_likes">Liked Songs both ways</string>
-    <string name="spot_likes_sub">A like on one side is a like on the other</string>
-    <string name="spot_likes_counting">Counting your likes on both sides…</string>
-    <string name="spot_likes_info">Songs you like in Spotify are liked here once matched, and songs you like here are found on Spotify and saved to your Liked Songs (sure matches only). Each like is carried over once, so nothing goes back and forth, and unliking is never carried over: Aurix.Studio never takes a like away. Likes you brought from a Spotify data download stay out of it. Read daily, on Wi-Fi.</string>
-    <string name="spot_likes_dry_run">Turning this on likes %1$d songs here and %2$d on Spotify (songs liked on both count nowhere). Later likes follow by themselves.</string>
-    <string name="spot_likes_turn_on">Turn on</string>
-    <string name="spot_mobile_data">Also on mobile data</string>
-    <string name="spot_mobile_data_info">Re-read your Spotify playlists and Liked Songs once a day on mobile data too, instead of waiting for Wi-Fi.</string>
-    <string name="spot_connection">Connection</string>
-    <string name="spot_disconnect_sub">Forgets the access, stops every Spotify job and what was read</string>
-    <string name="spot_disconnect_title">Disconnect Spotify?</string>
-    <string name="spot_disconnect_text">Aurix.Studio forgets the access and stops asking Spotify. Plays already in your history as Spotify (live) stay until you remove them in Bring your history.</string>
-    <string name="spot_forget_client_id">Forget the Client ID too</string>
-    <string name="spot_keep_playlists">Keep the playlists as Aurix.Studio playlists</string>
-    <string name="spot_playlist_subtitle">Spotify · %1$s</string>
-    <string name="spot_followed_subtitle">%1$s · Not shared by Spotify</string>
-    <string name="spot_followed_why">Spotify only shares the songs of playlists you made.</string>
-    <string name="spot_followed_steps">In Spotify: open it → ⋯ → Add to other playlist → New playlist. Aurix.Studio brings the copy over at the next refresh.</string>
-    <string name="spot_followed_tunemymusic">Or, for a simpler move: copy your Spotify playlists to YouTube Music with TuneMyMusic (Library → Import playlists). They show up in Aurix.Studio once copied.</string>
-    <string name="spot_open_in_spotify">Open in Spotify</string>
-    <string name="spot_refresh_now">Refresh now</string>
-    <string name="spot_refreshing">Refreshing…</string>
-    <string name="spot_refreshed">Done</string>
-    <string name="spot_hide_from_library">Hide from Library</string>
-    <string name="spot_keywords">spotify connect sign in web api developer app client id redirect playlists liked songs likes recently played top</string>
-    <!-- 1.8.7.5: Sign in to Spotify (the screen before it, and the sign-in page) -->
-    <string name="spot_signin_before_title">Before you sign in</string>
-    <string name="spot_signin_terms">Spotify doesn\'t offer this way in. It is against Spotify\'s terms.</string>
-    <string name="spot_signin_risk">Spotify could stop it working at any time, or act on your account.</string>
-    <string name="spot_signin_reads_only">Aurix.Studio only reads your liked songs and playlists. It never changes anything on Spotify.</string>
-    <string name="spot_signin_on_phone">Your sign-in stays on this phone.</string>
-    <string name="spot_signin_other_buttons">Sign in to Spotify with Google, Facebook or Apple? Those buttons don\'t work inside apps. Use the code Spotify emails you, or a password.</string>
-    <string name="spot_signin_title">Sign in to Spotify</string>
-    <string name="spot_signin_connecting">Connecting to Spotify…</string>
-    <string name="spot_signin_failed">Couldn\'t finish signing in</string>
-    <string name="spot_signin_failed_why">Spotify didn\'t let Aurix.Studio in this time.</string>
-    <string name="spot_signin_unreachable">Couldn\'t reach Spotify</string>
-    <string name="spot_signin_unreachable_why">Check your connection. Some networks, like work or school ones, block Spotify.</string>
-    <string name="spot_signin_http">Spotify answered %1$d</string>
-    <!-- 1.8.7.5: Spotify's Connect sheet with its two ways, and the card while connected by the sign-in (read only) -->
-    <string name="spot_session_choose_title">Connect Spotify</string>
-    <string name="spot_session_choose_info">Sign in to Spotify: you sign in once on Spotify\'s own page, inside Aurix.Studio. Aurix.Studio then reads your liked songs and playlists and never changes anything on your Spotify. It works with free accounts. Spotify doesn\'t offer this way to other apps, so it may stop working if Spotify changes its page.\n\nYour own developer app: Spotify\'s official API, through an app you make for yourself in Spotify\'s dashboard (about three minutes, and its owner needs Spotify Premium). It also likes songs on Spotify when you like them here, and brings Recent plays and Top songs and artists.</string>
-    <string name="spot_session_sign_in">Sign in to Spotify</string>
-    <string name="spot_session_sign_in_1">One sign-in, no setup</string>
-    <string name="spot_session_sign_in_2">Works with free accounts</string>
-    <string name="spot_session_sign_in_3">Reads your liked songs and playlists</string>
-    <string name="spot_session_own_app">Use your own developer app</string>
-    <string name="spot_session_own_app_1">Also likes songs on Spotify</string>
-    <string name="spot_session_own_app_2">Recent plays and Top songs</string>
-    <string name="spot_session_own_app_3">Needs Spotify Premium</string>
-    <string name="spot_session_about">You signed in on Spotify\'s own page, inside Aurix.Studio. The sign-in stays on this phone only, sealed, never in backups. Aurix.Studio only reads: your liked songs and your playlists. Nothing is ever changed on Spotify. Recent plays and Top songs and artists need your own developer app: Spotify doesn\'t give them to this sign-in.</string>
-    <string name="spot_session_likes">Liked Songs</string>
-    <string name="spot_session_likes_info">Songs you like in Spotify are brought into Aurix.Studio and liked here once matched. Nothing is written to Spotify: a like in Aurix.Studio stays in Aurix.Studio, and Aurix.Studio never takes a like away. Likes you brought from a Spotify data download stay out of it. Read daily, on Wi-Fi.</string>
-    <string name="spot_session_sign_in_again">Sign in again</string>
-    <string name="spot_session_signed_out">Spotify ended the sign-in</string>
-    <string name="spot_session_signed_out_info">Spotify no longer accepts this sign-in (you signed out there, or your password changed). Sign in again to carry on: your switches stay as they were.</string>
-    <string name="spot_session_keywords">spotify sign in login log in account free no setup</string>
-    <string name="spot_session_followed_subtitle">%1$s · Tap to bring in</string>
-    <string name="spot_session_followed_bringing">%1$s · Bringing it in…</string>
-    <string name="spot_playlist_syncing">Spotify · Syncing %1$d of %2$d songs</string>
-    <string name="spot_session_followed_why">Bring this playlist into Aurix.Studio. Its songs are found on YouTube Music, and it stays in step with Spotify.</string>
-    <string name="spot_session_bring">Bring it in</string>
-    <string name="spot_session_bringing">Bringing it in…</string>
-    <string name="spot_session_bring_failed">Couldn\'t read it. Try again.</string>
-    <string name="spot_session_followed_all">Followed playlists too</string>
-    <string name="spot_session_followed_all_info">On: the playlists you follow on Spotify come into Library by themselves, the first 50 of them, and stay in step. Off: each one waits in Library, a tap away. Ones you hid from Library are left out.</string>
     <!-- 1.8.1: repeat imports and the fresh-download reminder -->
     <plurals name="imp_new_plays_since">
         <item quantity="one">%1$s new play since your last import (%2$s)</item>
@@ -5073,11 +4929,11 @@
         <item quantity="one">%1$s new · %2$s song to add to ones brought before</item>
         <item quantity="other">%1$s new · %2$s songs to add to ones brought before</item>
     </plurals>
-    <string name="imp_playlists_info">Brought again from a newer download, a playlist made before gets its new songs added, and none is made twice. Songs removed from it on Spotify aren\'t removed from Aurix.Studio\'s copy: take them out in Aurix.Studio if you like.</string>
+    <string name="imp_playlists_info">Brought again from a newer download, a playlist made before gets its new songs added, and none is made twice.</string>
     <string name="imp_albums_new_detail">%1$s new, into your library</string>
     <string name="imp_artists_new_detail">%1$s new, starred</string>
     <string name="imp_keep_current">Keep it current</string>
-    <string name="imp_keep_current_info">Spotify and Google Takeout give your history only as a download. Ask for a fresh one now and then and bring it here: only what\'s new comes in, plays already here are passed over, and your matches and picks stay.</string>
+    <string name="imp_keep_current_info">Google Takeout gives your history only as a download. Ask for a fresh one now and then and bring it here: only what\'s new comes in, plays already here are passed over, and your matches and picks stay.</string>
     <string name="imp_last_import">Last %1$s import: %2$s (%3$s)</string>
     <string name="imp_today">today</string>
     <plurals name="imp_days_ago">
@@ -5086,16 +4942,14 @@
     </plurals>
     <string name="imp_request_fresh">Request a fresh download</string>
     <string name="imp_remind">Remind me to bring a fresh download</string>
-    <string name="imp_remind_info">A quiet notification every few months after your last Spotify or YouTube Music import, and nothing else. Never if you haven\'t imported one.</string>
-    <string name="imp_remind_keywords">reminder notification fresh new download again update repeat import spotify takeout</string>
+    <string name="imp_remind_info">A quiet notification every few months after your last YouTube Music import, and nothing else. Never if you haven\'t imported one.</string>
+    <string name="imp_remind_keywords">reminder notification fresh new download again update repeat import takeout</string>
     <plurals name="imp_months">
         <item quantity="one">%d month</item>
         <item quantity="other">%d months</item>
     </plurals>
     <string name="imp_remind_channel">Fresh download reminders</string>
     <string name="imp_remind_channel_desc">Every few months, when your imported history could use a fresh download</string>
-    <string name="imp_remind_spotify_title">Time for a fresh Spotify download?</string>
-    <string name="imp_remind_spotify_text">Your last Spotify import was on %1$s. Request your data on Spotify\'s Privacy page, then bring it into Aurix.Studio: only what\'s new comes in.</string>
     <string name="imp_remind_takeout_title">Time for a fresh YouTube Music history?</string>
     <string name="imp_remind_takeout_text">Your last YouTube Music import was on %1$s. Ask Google Takeout for your history again, then bring it into Aurix.Studio: only what\'s new comes in.</string>
     <string name="imp_lastfm_detail_since">Your new scrobbles since %2$s, as %1$s</string>
@@ -5437,7 +5291,6 @@
     <string name="cn_paired_devices">Paired devices</string>
     <string name="cn_paired_keywords">paired devices browsers forget unpair remove</string>
     <string name="cn_not_connected">Not connected</string>
-    <string name="cn_spot_not_connected">Not connected · playlists and likes</string>
     <string name="cn_other_services">Other services</string>
     <string name="cn_not_set_up">Not set up</string>
     <string name="cn_signed_in_as">Signed in as %1$s</string>
@@ -5445,12 +5298,8 @@
     <string name="cn_youtube_keywords">youtube music google account sign in log in sign out switch</string>
     <string name="cn_youtube_history">YouTube Music history</string>
     <string name="cn_youtube_history_keywords">youtube music history watch history keep in step live plays</string>
-    <string name="cn_discord_show">Show what you\'re playing on Discord</string>
     <string name="cn_disconnect_lastfm">Disconnect Last.fm</string>
-    <string name="cn_disconnect_spotify">Disconnect Spotify</string>
     <string name="cn_how_to_connect">How to connect</string>
-    <string name="cn_spot_access_taken_back">Access taken back · reconnect</string>
-    <string name="cn_spot_followed_short">%1$d you follow can\'t be read</string>
     <!-- data -->
     <string name="dd_files_on_your_phone">Files on your phone</string>
     <string name="dd_downloaded_for_you">Downloaded for you</string>
@@ -5557,7 +5406,7 @@
     <string name="add_to_queue_at_the_end">At the end</string>
     <string name="add_to_queue_next_in_order">Next, in the order added</string>
     <string name="add_to_queue_puts_info">At the end: after everything already coming up. Next, in the order added: the first song you add plays next, the next one after it, and then what was playing carries on. They stay when you start another playlist. Play next still goes first.</string>
-    <string name="add_to_queue_keywords">queue order spotify up next after this list playlist</string>
+    <string name="add_to_queue_keywords">queue order up next after this list playlist</string>
     <string name="playback_queue_and_shuffle">Queue and shuffle</string>
     <string name="played_tap_title">Tapping a played song while shuffled</string>
     <string name="played_tap_new_shuffle">New shuffle from it</string>
@@ -5687,7 +5536,6 @@
     <!-- old_cleanup -->
     <string name="root_looks_short">Whole looks, day and night</string>
     <string name="root_accounts_short">Last.fm</string>
-    <string name="root_accounts_discord_on">Discord on · Last.fm · Spotify</string>
     <string name="root_backup_short">Aurix.Studio %1$s · backup, updates</string>
     <string name="root_connect_short">Play on speakers and TVs</string>
     <string name="root_handoff_on">Handoff on</string>
@@ -5760,7 +5608,7 @@
     <string name="canvas_still_in_saver">Still in battery saver</string>
     <string name="immersive_canvas_source">Canvas source</string>
     <string name="immersive_canvas_source_info">Which moving picture Immersive mode shows. A song without the kind you pick shows the player\'s instead. Each kind needs its own switch on under Canvas.</string>
-    <string name="immersive_canvas_source_keywords">canvas animated cover spotify music video loop immersive moving picture</string>
+    <string name="immersive_canvas_source_keywords">canvas animated cover music video loop immersive moving picture</string>
     <string name="immersive_canvas_same">Same as the player</string>
     <string name="immersive_canvas_video">Music video loop</string>
     <string name="player_screen_on">Keep the screen on in the player</string>
@@ -5791,25 +5639,11 @@
     <string name="tour_187_also_blend">When the DJ or %1$s leaves a plain change between two songs, the ⓘ says why.</string>
     <string name="tour_187_also_lighter">The open player asks less of the phone\'s processor.</string>
     <string name="francesco_grazioso" translatable="false">Francesco Grazioso</string>
-    <string name="meld_spotify_reads">Meld (how Spotify\'s web player is read)</string>
-    <string name="spot_session_playlists_info">Your Spotify playlists show in Library marked Spotify, and play through their YouTube Music matches, in Spotify\'s order. Songs are matched once and remembered. Playlists you follow wait in Library, a tap away, or come in by themselves with Followed playlists too. Turning this off takes them out of Library.</string>
-    <string name="spot_session_keep_in_step_info">When you open one of them, Aurix.Studio looks at whether its songs changed on Spotify and reads it again if they did. All of them are checked once a day on Wi-Fi either way. Changes you make to them in Aurix.Studio are replaced by Spotify\'s.</string>
-    <string name="tour_1875_spotify_title">Your Spotify</string>
-    <string name="tour_1875_spotify_about">Sign in to Spotify once, and your music there comes into Aurix.Studio.</string>
-    <string name="tour_1875_spotify_point_1">Your liked songs and playlists are found on YouTube Music and stay in step.</string>
-    <string name="tour_1875_spotify_point_2">Playlists you follow come too: tap one in Library to bring it in.</string>
-    <string name="tour_1875_spotify_point_3">Aurix.Studio only reads. Nothing is ever changed on your Spotify.</string>
-    <string name="tour_1875_spotify_point_4">It is unofficial and against Spotify\'s terms, so it may stop working. Your own developer app still works as before.</string>
     <string name="tour_1875_also_queue">Select songs, then Play next or Add to queue: it works with nothing playing.</string>
     <string name="tour_1875_also_home">The play button on Home\'s big cards plays straight away.</string>
     <string name="tour_1875_also_busy">A song whose server keeps failing is asked for another way.</string>
     <string name="tour_1875_also_heard">A recognized song plays from the moment you heard it, with its lyrics open.</string>
     <!-- Tour cards for 1.8.7.6. "Canvas" is the short looping video behind a song. -->
-    <string name="tour_1876_canvas_title">Spotify\'s canvas</string>
-    <string name="tour_1876_canvas_about">For people signed in to Spotify in Aurix.Studio</string>
-    <string name="tour_1876_canvas_point_1">Aurix.Studio can show the short looping video Spotify has for a song.</string>
-    <string name="tour_1876_canvas_point_2">Where Spotify has none, Aurix.Studio Canvas shows as before.</string>
-    <string name="tour_1876_canvas_point_3">It is off until you turn it on, and it is unofficial: it may stop working.</string>
     <string name="tour_1876_also_loop">A canvas goes round without standing still.</string>
     <string name="tour_1876_also_eq">The equalizer works again. If it still does nothing, restart your phone once.</string>
     <string name="tour_1876_also_kids">Songs marked as made for kids play without signing in.</string>
@@ -5866,14 +5700,7 @@
     <string name="hl_show_in_lists">Show in lists</string>
     <string name="hl_show_on_artist_pages">Show on artist pages</string>
     <string name="allow_access_to_lossless_files_value">Needed to find your lossless files</string>
-    <!-- 1.8.7.6: Spotify's canvas first (Canvas's sheet on Player, and the one-time offer after a Spotify sign-in) -->
     <string name="prism_canvas">Aurix.Studio Canvas</string>
-    <string name="spotify_canvas">Spotify canvas</string>
-    <string name="spot_canvas_first">Spotify\'s canvas first</string>
-    <string name="spot_canvas_first_info">Unofficial. Uses your Spotify sign-in to ask Spotify about each song you play. Where Spotify has a canvas for a song, it plays in place of the animated cover. Where it has none, Aurix.Studio Canvas shows as before. Spotify can stop this from working at any time.</string>
-    <string name="spot_canvas_first_keywords">spotify canvas loop video clip unofficial</string>
-    <string name="spot_canvas_offer_title">Show Spotify\'s canvas?</string>
-    <string name="spot_canvas_offer_text">Aurix.Studio can play the short looping video Spotify shows with a song, where it has one. This is unofficial and uses your Spotify sign-in. Aurix.Studio Canvas shows for every other song. You can change this later in Player, under Canvas.</string>
     <!-- 1.8.8: First steps, the new-user tour (plan-tour.md §3 B), and the welcome screen's three lines (D4) -->
     <string name="first_steps_play">Tap a song to play it.</string>
     <string name="first_steps_player">This is your player. Tap it.</string>

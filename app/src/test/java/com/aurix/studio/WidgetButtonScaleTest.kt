@@ -27,7 +27,7 @@ class WidgetButtonScaleTest {
         assertEquals(1f, Widgets.buttonScale(WidgetStyle.PRISM, 0, 0), 0.001f)
         assertEquals(1f, Widgets.buttonScale(WidgetStyle.PRISM, 250, 110), 0.001f)
         assertTrue(Widgets.buttonScale(WidgetStyle.PRISM, 250, 180) > 1.2f)
-        assertTrue(Widgets.buttonScale(WidgetStyle.SPOTIFY, 250, 120) > 1.4f)
+        assertTrue(Widgets.buttonScale(WidgetStyle.GREEN, 250, 120) > 1.4f)
         assertEquals(1f, Widgets.buttonScale(WidgetStyle.COVER, 110, 110), 0.001f)
         assertTrue(Widgets.buttonScale(WidgetStyle.COVER, 220, 220) > 1.4f)
         assertTrue(Widgets.buttonScale(WidgetStyle.DISC, 220, 220) > 1.4f)

@@ -80,7 +80,7 @@ data class ReplayCardData(
     val yearDone: Float,
     val songCount: Int,
     val graph: com.aurix.studio.data.prefs.ReplayGraph = com.aurix.studio.data.prefs.ReplayGraph.MONTHS,
-    /** "Includes Spotify" when Replay counts imported histories too (1.8.1); null: Prism's own plays only. */
+    /** "Includes Last.fm" when Replay counts imported histories too (1.8.1); null: Prism's own plays only. */
     val includes: String? = null,
 ) {
     /** The bars' caption when they aren't the year's months ("Last 14 days"). */
@@ -93,7 +93,7 @@ data class ReplayCardData(
     val subtitle: String get() = includes ?: tr(R.string.your_top_songs_artists_and_genres)
 }
 
-/** "Includes Spotify, Last.fm": the imported histories Replay counts (null: none). */
+/** "Includes YouTube Music, Last.fm": the imported histories Replay counts (null: none). */
 fun replayIncludes(counted: Collection<com.aurix.studio.data.imports.ImportSource>): String? =
     counted.takeIf { it.isNotEmpty() }?.sortedBy { it.ordinal }?.joinToString(", ") { it.label }?.let { tr(R.string.imp_includes, it) }
 
@@ -323,7 +323,7 @@ fun ReplayCardPreview(style: ReplayCardStyle, modifier: Modifier = Modifier) {
         value = if (graph == com.aurix.studio.data.prefs.ReplayGraph.MONTHS) y.months
         else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { replayCardBars(c.imports.replay(), graph) }.getOrDefault(emptyList()) }
     }
-    // As Home's card: no "Includes Spotify" line (owner, 1.8.1).
+    // As Home's card: no "Includes Last.fm" line (owner, 1.8.1).
     val data = ReplayCardData(year, listenTotal(y.ms).full, bars, y.song, y.songArtist, y.artist, y.yearDone, 0, graph)
     ReplayCard(style, data, art, modifier) {}
 }

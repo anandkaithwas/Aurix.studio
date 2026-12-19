@@ -69,8 +69,6 @@ internal object ConnectTags {
 
     /** A paragraph in a sheet (a step of "How to connect"). */
     const val TEXT = "settings:connect:text"
-    const val SPOTIFY_CLIENT_ID = "settings:connect:spotify-client-id"
-    const val SPOTIFY_CONNECT = "settings:connect:spotify-connect"
 }
 
 /**

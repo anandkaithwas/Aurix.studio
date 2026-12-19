@@ -4,6 +4,11 @@
 
 What changed in each release. Older releases are described on the [Releases page](https://github.com/Yigder/Prism/releases).
 
+## Aurix.Studio, next
+
+- **Suggestions in Hindi, Punjabi, Bhojpuri and Haryanvi only.** Home, Explore, moods, radios, autoplay, mixes, Smart Shuffle and Smart Downloads keep to these four languages, and Home has a shelf for each. Everything else plays when you search for it; your library, playlists and history are untouched.
+- Last.fm is the only outside account left to connect; the others are gone, with their sign-ins on the phone.
+
 ## 1.8.9
 
 ### Lyrics, from everyone
@@ -87,11 +92,9 @@ What changed in each release. Older releases are described on the [Releases page
 
 ### Settings and accounts
 
-- Settings, Accounts & sharing, Spotify: "Also on mobile data" re-reads your Spotify playlists and Liked Songs once a day on mobile data too. Off until you turn it on.
 - A song's loudness is never lifted above its own level before Prism has measured it (#628).
 - Videos from the artist's own channel can run up to 3 minutes longer than the song and still match (#670).
 - The 10-band equalizer's playback diagnostics now say which sound effects Prism made, so a silent equalizer can be traced.
-- The playback diagnostics also note each Discord try and why it closed, never your sign-in (#597).
 - Small wording fixes: Status bar, Mini player buttons and "Use mobile data for" read as sentences, each cover shape has its own ⓘ, "classic" finds Tonearm, and "Tapping a song in a list" shows example cards. Page titles shrink before they are cut, the Arabic queue button has its own label, and Rewind uses your language's digits.
 - Settings is easier to use with a screen reader: the page under the open player is hidden from it, and the ⓘ, chips, switches and choice bars have bigger touch areas, and the sleep timer's hours and minutes are named.
 - After Show me, pressing Back brings "What's new" back at its next card.
@@ -165,7 +168,7 @@ What changed in each release. Older releases are described on the [Releases page
 - A playlist's menu can add it to your Home screen as an icon that starts it playing (#407).
 - "Play a different version" has a "Filter the versions" field, and a "Search YouTube for" row when nothing fits (#393).
 - A podcast's page has a search field for its episodes (#536).
-- In Bring your history, "Take the best match for all" in Needs a look, and "Which playlists" to tick what a Spotify import brings (#541). Count history from YouTube Music (live) now says when it last looked, and a history that brought no plays says why.
+- In Bring your history, "Take the best match for all" in Needs a look, and "Which playlists" to tick what an import brings (#541). Count history from YouTube Music (live) now says when it last looked, and a history that brought no plays says why.
 - The smart playlist editor explains itself behind ⓘ marks (#570).
 - Settings words: sixteen small wording changes across the pages, and Crossfade's ⓘ now says your own transitions play even with it off.
 - The TV app's lyrics settings have "Translate into" (#611).
@@ -185,7 +188,6 @@ What changed in each release. Older releases are described on the [Releases page
 - An artist's "Use your own photo" takes the photo you pick (#615).
 - With "Cover flies into place", opening the player over a playing Canvas no longer drops the cover in with nothing in its place: the player fades in (#562).
 - Over the lyrics, swiping the title goes to the next or previous song, and a tap on the small cover no longer flashes the play sign when you pause (#551).
-- Discord stops after three failed tries and says why, with a "Try again" row (#597).
 - Embedded lyric lines no longer show the singer's "v1:" or "v2:" as words (#555).
 - YouTube Music's synced lyrics stay synced with the phone in Arabic or Persian.
 - A phone file that Android gave a new id is found again by title and artist when played.
@@ -238,8 +240,6 @@ A small fix while 1.8.8.5 gets its last checks.
 
 ### The small things
 
-- **Spotify's canvas, if you want it.** Signed in to Spotify in Prism? Turn on "Spotify's canvas first" (Settings, Player, under Canvas, or the offer after you sign in) and Prism shows the short looping video Spotify has for a song. Where Spotify has none, Prism Canvas shows as before. It is off until you turn it on. It is unofficial, like the sign-in: it asks Spotify about each song you play and may stop working.
-- **The player's menu says whose loop it is.** A song's switches in the ⋯ menu are now three, each on or off by itself: "Spotify canvas" (Spotify's loop), "Animated cover" (the moving cover from Apple Music or Tidal) and "Prism Canvas" (the loop from the music video). Each shows for a song that has one. Between Spotify canvas and Prism Canvas only the one that plays is checked, and turning one on picks it for the song. With "Spotify's canvas first" on, Spotify's canvas is tried first for every song, also with "music video first" set for songs that have both; a song shows its music video's loop instead only once you pick Prism Canvas for that song. With Canvas set to Full screen, Spotify's canvas fills the player too, and the controls fade over it as they do over a music video's loop (unless "Keep controls showing" is on).
 - **Prism stays free.** There is now a quiet way to support it: a "Support Prism" row in Settings, About, one card after 100 hours of listening, and one line at the end of the year's recap and of What's new. Each shows once. "I've supported Prism" turns them all off for good, and nobody checks. A Supporters page thanks the people who did.
 - **Settings in plainer words.** Dozens of names and lines across the settings pages were reworded, buttons that do something are in your accent color, and "Bring your history" moved to Accounts & sharing, with the other accounts.
 - **A new install's look is called by its name.** A fresh install said its Look was "your own mix" and marked settings as changed that nobody had touched. It now shows Prism's own Look, and a reset goes back to it.
@@ -254,13 +254,6 @@ A small fix while 1.8.8.5 gets its last checks.
 - The volume bar in a Look's preview and in the player follows "Match the progress bar".
 
 ## 1.8.7.5
-
-### Your Spotify
-
-- **Sign in to Spotify inside Prism.** One sign-in on Spotify's own page, no setup, and it works with free accounts. Prism then reads your liked songs and your playlists, finds the same songs on YouTube Music, and keeps them in step.
-- **Playlists you follow come too.** Tap one in Library to bring it in, or switch on "Followed playlists too" and the first 50 come in by themselves. A playlist that swaps its songs and keeps its length (a weekly or editorial one) is still brought up to date.
-- **You can see it working.** A playlist says "Bringing it in…" while it is read and "Syncing 120 of 500 songs" while its songs are found, and it carries on when you leave the screen. Matched songs land in their playlists and likes as they are found.
-- **Read only, and unofficial.** Prism never changes anything on your Spotify, and the sign-in stays on your phone. Spotify doesn't offer this way in to other apps and it is against Spotify's terms: it may stop working, and the screen before you sign in says so plainly. Recent plays, Top songs and artists, and liking songs on Spotify still need your own developer app, which works as before.
 
 ### Fixes from your reports
 
@@ -719,12 +712,6 @@ A bug-fix update.
 
 ### Bring your history
 
-- **Bring your Spotify history and library, no Spotify sign-in needed.** Request your data on Spotify's Privacy page
-  (Account data, or Extended streaming history for every play since you joined) and pick the zip it comes in, or the
-  files in it: Settings → Recommendations & Replay → Bring your history. Prism shows what's in it (plays, songs, the
-  dates, Liked Songs, playlists, saved albums, followed artists) and you choose what to bring: your plays, Liked Songs
-  (liked in Prism; signed in, a switch also likes them on your YouTube Music account, off unless you turn it on, and
-  syncing your library leaves them liked either way), playlists (as Prism playlists), saved albums (into your library) and followed artists (starred).
 - **Your YouTube Music history from Google Takeout** (watch-history.json) and **your Last.fm scrobbles** (through the
   Last.fm account you connected) come in the same way. Plays Prism itself sent to YouTube or Last.fm aren't counted twice.
 - **Each song is found on YouTube Music** in the background, on Wi-Fi unless you allow mobile data, a few at a time
@@ -732,7 +719,7 @@ A bug-fix update.
   version) waits in **Needs a look**, where you play the top three and pick, or pass it over. Nothing found is tried
   again weekly. Every match is remembered, so nothing is looked up twice and your picks stay.
 - **Replay and Rewind count Prism's own plays only, unless you say so**: "Count history from" has a switch per history
-  you brought in. With them off, Replay is exactly as before; with one on, Replay and its story say "Includes Spotify".
+  you brought in. With them off, Replay is exactly as before; with one on, Replay and its story say "Includes Last.fm".
 - **Imported plays shape your mixes, radio and Quick picks** (turned on by your first import, a switch of its own), so
   a long history helps from the first day.
 - Everything is read on your phone and kept there (it's in backups with your history); the only requests are the song
@@ -741,16 +728,14 @@ A bug-fix update.
 - **Keep it current: bring a newer download any time, and only what's new comes in.** The page says so before you
   bring it ("312 new plays since your last import (Oct 3)", with the download's dates and how many plays are already
   here); the same or an older download says "Nothing new in this download". Plays already brought in are passed over,
-  even between Spotify's two histories (the same song within about a minute is the same play, also when one names a
-  featured artist the other leaves out, while two songs that only share a title stay two plays; and an Extended play
-  takes the place of the Account data one), and only songs Prism hasn't seen are matched: your matches and picks stay.
+  (the same song within about a minute is the same play, also when one names a featured artist the other leaves out,
+  while two songs that only share a title stay two plays), and only songs Prism hasn't seen are matched: your matches and picks stay.
   Newly liked songs are liked, newly saved albums and followed artists come in, and a playlist brought before gets its
-  new songs added to the same Prism playlist (songs removed from it on Spotify stay in Prism's copy; none is made
+  new songs added to the same Prism playlist (songs removed from it there stay in Prism's copy; none is made
   twice, even after removing a history and bringing it again). Last.fm asks only for scrobbles since the last import.
   Afterwards Prism says what came in ("Added 3 liked songs and 12 playlist songs."), also when no plays were new.
-- **"Last Spotify import: Oct 3 (31 days ago)"** on the page, with **Request a fresh download** (Spotify's Privacy
-  page, or Google Takeout), and a gentle reminder to bring a fresh one every 1, 3 or 6 months (3 unless you change it,
-  or Off): a quiet notification, only once you've imported Spotify or YouTube Music history, never for anyone else.
+- **"Last YouTube Music import: Oct 3 (31 days ago)"** on the page, with **Request a fresh download** (Google Takeout), and a gentle reminder to bring a fresh one every 1, 3 or 6 months (3 unless you change it,
+  or Off): a quiet notification, only once you've imported YouTube Music history, never for anyone else.
 - **YouTube Music (live): keep your YouTube Music history in step** (signed in, off unless you turn it on in Bring
   your history). Every few hours Prism reads your account's History page and counts the songs played since its last
   look, in the YouTube Music app, on the website, on a speaker, as their own source; Prism's own plays (which it reports
@@ -759,34 +744,6 @@ A bug-fix update.
   history (one brought later takes the live plays it has out). Signing out stops it; five failures running pause it for
   a day. **"Count history from" now lists every source**: the ones you haven't brought in are grayed, with Bring it in
   (or Turn on for the live ones).
-
-### Spotify (optional, your own key)
-
-- **Connect Spotify through its official Web API, with a developer app of your own.** Not a regular "Sign in with
-  Spotify" but a workaround: a developer app can only be connected by five people until Spotify approves it for full
-  access, which only large companies get, so Prism can't have one Spotify login for everyone. Spotify lets a developer app in
-  Development Mode have only five users, and its owner needs Spotify Premium, so each listener makes one for themselves
-  (free, about three minutes): Settings → Devices & connections → Spotify walks you through it (the dashboard link,
-  the redirect address to copy), then you paste its Client ID and sign in on Spotify's own page. Prism never sees your
-  password and has no secret of its own; the access stays on this phone, sealed by a key only it holds, never in
-  backups. Off unless you connect, and every feature below has its own switch, off too.
-- **Recent plays**: what you play in Spotify comes into your history every few hours as its own source, "Spotify
-  (live)", with its own switch under Count history from and its own Remove. Plays your data download already brought
-  aren't counted twice.
-- **Top songs and artists**: Spotify's own measure of your last four weeks, six months and year shapes your mixes,
-  radio and Quick picks (read on connecting, then weekly; Replay doesn't count it).
-- **Your Spotify playlists in Library**, marked Spotify, playing through their YouTube Music matches (Spotify's ISRCs
-  make the matches surer). **Keep in step** reads one again when you open it, and all daily on Wi-Fi.
-- **Playlists you follow or saved show too** (Lofi Girl's, Spotify's own "Made for you" ones), grayed after yours with
-  "Not shared by Spotify": Spotify keeps their songs from developer apps. Tap one for the way to bring it (in Spotify,
-  ⋯ → Add to other playlist → New playlist, then Refresh now) or the simpler TuneMyMusic move (Library → Import
-  playlists), Open in Spotify, or Hide from Library.
-- **Liked Songs both ways** (off until you've seen its counts: "42 to like here, 17 to like on Spotify"): each like is
-  carried over once, unliking never is, and likes you brought from a data download stay out of it.
-- **Quiet when Spotify is**: a feature Spotify doesn't answer says so and the rest of Prism carries on; a "too many
-  requests" is waited out, and five failures running pause that feature for a day. Only Spotify's own addresses are
-  asked. Spotify no longer gives developer apps its mixes (Discover Weekly, Daily Mixes), editorial playlists, new
-  releases or the songs of playlists you only follow, so those aren't offered.
 
 ### New
 
@@ -841,7 +798,7 @@ A bug-fix update.
   is the font picked for the phone.
 - **Pause your history** (#296): Settings → Recommendations & Replay → History → Pause history, for 1 hour, 1 day or
   until you turn it back on. Meanwhile nothing you play or search is kept: no plays for Replay, Rewind and History, no
-  recent searches, nothing sent to your YouTube Music history and, like Spotify's private session, no Last.fm scrobbles;
+  recent searches, nothing sent to your YouTube Music history and no Last.fm scrobbles;
   skipped suggestions aren't learned from either. What's already kept stays, and likes still count. Replay says when
   history is paused, with a button to turn it back on.
 - **Choose when a song counts as played** (#263): "Counts as a play after" at once, 5, 10 (as always), 30 seconds or a
@@ -866,7 +823,7 @@ A bug-fix update.
   drew every screen plain, your photo too; a still picture costs next to nothing, so it stays now (the drawn and moving
   backgrounds still pause). The Backgrounds page also says when Performance mode is why a pick doesn't show.
 - **Your sign-ins stay out of Android's own backup.** Android's backup (to Google, or copied to a new phone) took your
-  Discord and Last.fm connections and Prism Connect's pairings along; they're left out now. Your YouTube Music sign-in
+  Last.fm connection and Prism Connect's pairings along; they're left out now. Your YouTube Music sign-in
   travels with your settings, so a copy restored onto a new phone signs out of it once: sign in again there. Prism's
   own backups are as before.
 - **Add to playlist only says "Added" when the songs got there.** It took an unclear answer from YouTube Music as
@@ -1341,7 +1298,7 @@ Every one of these is a choice; nothing changes until you pick it.
   Downloaded songs, each one ticked or not, so you can share your settings without your listening or your sign-in.
   Restoring replaces only what the file holds and says what that is first. (Backups from earlier versions restore as
   before; Prism before 1.7.8 asks to be updated before restoring a new one.)
-- **Last.fm scrobbling** (#133, #160): Settings → Devices & connections → Last.fm, beside Discord (the Car & devices page, renamed). Connect your account on
+- **Last.fm scrobbling** (#133, #160): Settings → Devices & connections → Last.fm (the Car & devices page, renamed). Connect your account on
   Last.fm's own page (Prism never sees your password); songs count once you've heard half of them or four minutes,
   "Now playing" shows as each starts, and scrobbles made offline are sent later. Options: send only a song's first
   artist (#160), and love songs on Last.fm when you like them here.
@@ -1569,8 +1526,7 @@ at its new place.
   is at its top once, instead of pinned over every look page.
 - **Playback & sound**, **Lyrics & Sing** (sources, language, Sing), **Controls & gestures** (the player's swipes and
   taps, holding previous / next, haptics, the notification's and car's buttons, Search's keyboard),
-  **Recommendations & Replay**, **Downloads, storage & data** and **Car & devices** (Android Auto, speakers and TVs,
-  Discord), then **Backup & about**.
+  **Recommendations & Replay**, **Downloads, storage & data** and **Car & devices** (Android Auto, speakers and TVs), then **Backup & about**.
 - **Every "on mobile data" choice is on one page** (Downloads, storage & data → Mobile data); they were on six.
 - Less-used groups (the player's title and visualizer, where lyric lines sit…) are folded under **More options**.
 - Color's preview, still pinned while you scroll, no longer lets the page show through behind it.
@@ -1975,7 +1931,6 @@ The first of the 1.7.x customization updates: color.
 - **Quick picks made around your artists**: once you've a little history, Quick picks are favorites by the artists you play that you haven't heard for a few days, new songs from radios of your top three artists, and YouTube Music's own picks when they're by artists you play; no artist twice in a row. They're made once a session (pull down on Home for new ones).
 - **Mini player**: a **Previous** button to go with Next (Settings → Layout & navigation → Mini player), and the **Fill** progress now fills in the split light (or White light's color).
 - **Lyrics**: Settings → Lyrics → **Progress line** turns off the thin line of split light under the line being sung (on the lyrics page and in immersive mode).
-- **Discord**: your status shows the song's cover (Discord takes it in through Prism's own Discord application).
 - **Android Auto** shows the app icon you picked (Settings → Appearance → App icon), from the next time playback starts.
 - **Songs start sooner**: Prism asks for a song's stream in one request where it can (falling back to the old way), resolves the song after next as well as the next one, and keeps background lookups out of the way while a song is loading. On Wi-Fi a song started in about 0.7 s instead of 2.5 s, and skips took about 0.2 s. The whole song is now buffered, not the next 30-60 seconds, so a dropped signal doesn't stop it.
 - **Double-tap the cover's sides to seek** back or ahead (3, 5, 10 or 15 seconds; Settings → Player → Gestures) (#79).
@@ -1992,7 +1947,7 @@ The first of the 1.7.x customization updates: color.
 - **Sort orders are kept**: Liked songs, Downloads, each playlist and Library's tabs remember how you last sorted them.
 
 ### Fixed
-- **From GitHub issues:** removing a song from a playlist could fail with "Precondition check failed"; it now tries again with fresh details (#87). The player's cover was blurry (it was decoded at a small size), and downloads now save full-size covers (#86). An artist's "From your library" listed only the first songs, under an empty heading (#69). Speed dial's last page showed a sliver of the previous one (#67). Songs with non-Latin titles could get another song's animated cover (#58). The Discord sign-in page was blank (#72).
+- **From GitHub issues:** removing a song from a playlist could fail with "Precondition check failed"; it now tries again with fresh details (#87). The player's cover was blurry (it was decoded at a small size), and downloads now save full-size covers (#86). An artist's "From your library" listed only the first songs, under an empty heading (#69). Speed dial's last page showed a sliver of the previous one (#67). Songs with non-Latin titles could get another song's animated cover (#58).
 - **From Reddit:** Local files could spin forever when music access was given outside the page; it now checks again when you come back, and lists songs before their artwork is ready. Lyrics are faster: if a source is slow, the next one is asked too after a moment (its answer still only used in your order).
 - **Tidier settings and looks**: Appearance only offers an accent color with White light (Spectrum's color is the split light), and only shows the color swatches for your own color (Now playing and Wallpaper pick theirs). The Best part tag's flame is plain white. The song title in the player is a touch smaller. Customize Home calls YouTube Music's shelves YouTube Music again. "Japanese reading data" is now "Japanese kanji readings", which says what it's for: only Japanese needs a download to spell its lyrics in Latin letters. The Quiet, Prism stripe and Aurora Replay cards read "Your top songs, artists and genres", and the Ring card follows the year by the minute (it could sit on a stale percentage while Prism stayed open). The Prism app icon's mark sits a little higher, so it looks centered in a circle.
 - **Music videos are the artist's own**: some songs opened a fan's lyric video, a translated re-upload or a different song ("What You Need" by Bring Me The Horizon, "Memories" by Panic! At The Disco, "Bohemian Rhapsody"). A video now has to come from the artist's channel, their VEVO or their record label, and its title has to be the song's title, not just contain it; otherwise the song simply has no video. If fan uploads crowd out the first page, Prism asks once more for the official video.
@@ -2029,7 +1984,7 @@ The first of the 1.7.x customization updates: color.
 - **Library → Downloads** counted downloads waiting for Wi-Fi as "in progress"; only ones actually downloading count now.
 - **A WAV file's quality** read "AUDIO/RAW 705 kbps" on the player; lossless files now show their format and resolution ("WAV · 16-bit · 44.1 kHz", "FLAC · 96 kHz").
 - **Sing's download size** said 51 MB in one place and 76 MB in another; both now say how big the download is and how much room it takes on the phone.
-- **Settings tidied:** Discord has its own page instead of the top of Settings; Local files has its title under Back like the other pages; the welcome screen keeps a phone's width on tablets; the album caption above the cover reads "From the album …" (it's the song's album, not necessarily what's playing); and Back leaves immersive mode for the normal player instead of closing it.
+- **Settings tidied:** Local files has its title under Back like the other pages; the welcome screen keeps a phone's width on tablets; the album caption above the cover reads "From the album …" (it's the song's album, not necessarily what's playing); and Back leaves immersive mode for the normal player instead of closing it.
 - **Search:** with little listening yet, "For you" and "Moods & moments" showed the same tiles (the second list now leaves out what the first shows); the Top result card has the same long-press menu as the results under it; and a hardware keyboard's Enter searches like the on-screen key.
 - **"See all" grids of many artists' releases** (like YouTube's own New releases) said only "Album" or "Single" on each card; they now name the artist.
 - **An album's "Other versions"** could show three identical "After Hours (Deluxe)" cards; editions with the same name now show their song count, year and whether they're explicit.
@@ -2043,19 +1998,15 @@ The first of the 1.7.x customization updates: color.
 ## 1.6.9.2
 
 ### Fixed
-- **Discord sign-in stayed on Discord's page after signing in.** Prism now picks up the session from Discord's own sign-in answer (password, two-factor or QR code) and its requests, checks on every page rather than only once the address changes, and finds Discord's session wherever its current code keeps it.
 
 ## 1.6.9.1
 
 ### Fixed
-- **Discord sign-in showed a blank page** when Discord's page couldn't load (no connection, or a network that blocks Discord, as many work and school ones do). It now says it couldn't reach Discord, with Try again.
-- **Discord sign-in** looks like the phone's browser to Discord (Android's in-app browser marked itself), and reads the sign-in a second way if the first doesn't find it.
 
 ## 1.6.9
 
 ### New
 - **More than one account**: Settings → "Switch account" lists every YouTube channel you can use, including several channels (brand accounts) under one email, and "Add a Google account" signs another one in beside it. Switching brings that channel's library, likes and recommendations; Replay and this phone's history stay.
-- **Discord** (Settings → Discord): "Listening to Prism" on your Discord profile, with the song, artist and how far in, cleared when you pause. Off until you sign in to Discord on its own page; the sign-in stays on this phone and never goes in a backup. Discord has no official way for Android apps to do this, so it works the way other Android music players do, which Discord's terms don't allow for third-party apps: there's a small risk to your Discord account.
 - **Cupertino icons** (Settings → Appearance → Icons → Pack): the most-seen icons redrawn in the style of Apple's apps (filled tabs, a chevron for Back, two-triangle skips, circled menus and downloads).
 - **Remove from library** in an album's long-press menu.
 
@@ -2125,7 +2076,7 @@ The first of the 1.7.x customization updates: color.
 
 ### New
 - **Immersive mode** (the player's ⋯ menu, or Settings → Player): the cover fills the whole screen, its animated version first when it has one, and the lyrics play over its lower part a line at a time, like a lyric video. Everything else hides; tap the screen for a settings button at the bottom (back to the normal player, lyrics timing and source, the song's options), or **hold it** until its ring fills to go straight back to the normal player. Swipe left or right for the next or previous song, and drag down to close the player. The cover can fill the screen, be **zoomed out** (the default) or show **whole**, over a blurred copy of itself (the settings button, or Settings → Player). The lyrics can sit **high**, in the **middle** or **low** (the default) on the screen, or run **over the whole screen**: every line, the one being sung large and bright, the list gliding along by itself.
-- **Crossfade** (Settings → Playback & sound, formerly Mix) now works like Spotify's: the ending song fades out while the next one fades in, both at their own speed. **Automatic length** (on by default) works out each crossfade from how the songs end and begin: over a song's own fade-out, over the next song's quiet intro after an abrupt ending, and only briefly between two hard edges. Or set 1–12 seconds yourself. Matching tempo and beats is now an option (DJ-style), off unless you turn it on. Songs already measured are measured once more for their fade-outs and intros.
+- **Crossfade** (Settings → Playback & sound, formerly Mix): the ending song fades out while the next one fades in, both at their own speed. **Automatic length** (on by default) works out each crossfade from how the songs end and begin: over a song's own fade-out, over the next song's quiet intro after an abrupt ending, and only briefly between two hard edges. Or set 1–12 seconds yourself. Matching tempo and beats is now an option (DJ-style), off unless you turn it on. Songs already measured are measured once more for their fade-outs and intros.
 - **Local files** has its own page (Library → Playlists → Local files), with **Songs**, **Artists** and **Albums**. Artists open to their songs album by album, and albums play in track order.
 - **Shuffle and repeat on the player** (Settings → Player → Shuffle and repeat buttons): either side of play, always. Repeat goes all, one, off.
 - **Load ahead** (Settings → Playback & sound): besides the next song's first seconds (as before), the next song or the next three can be loaded whole while one plays, so they play without buffering even if the signal drops. On Wi-Fi, or on mobile data too if you allow it (for the next song's start as well).
@@ -2168,7 +2119,7 @@ The first of the 1.7.x customization updates: color.
 - Settings → About → tapping the version opens Prism's GitHub page.
 
 ### Fixed
-- **Normalize volume** really evens songs out now: each song's loudness is measured on your phone (LUFS, as Spotify and YouTube use) and brought to the same level. YouTube's own figure, used before, hardly differed between loud and quiet songs. The next song's level is ready before it starts. Stats for nerds shows the measured loudness.
+- **Normalize volume** really evens songs out now: each song's loudness is measured on your phone (LUFS, as YouTube uses) and brought to the same level. YouTube's own figure, used before, hardly differed between loud and quiet songs. The next song's level is ready before it starts. Stats for nerds shows the measured loudness.
 - **Mix** blended into silence, or not at all, on songs whose music ends before the file does (a fade-out or a silent tail): blends are now timed from where the music ends, the next song comes straight in if the ending one goes quiet, silence at the start of the next song is skipped, and a slow-loading ending gets more time. "Measure songs on mobile data" (Settings → Playback & sound → Sound) covers Mix and normalization; songs already on your phone are measured without data.
 - **Scrubbing** after changing songs could jump too far (it used the first song's length).
 - **The player's ⋯ menu** stuck or stuttered when pulled down on songs with animated covers.
@@ -2194,7 +2145,7 @@ Everything since 1.6.0 (1.6.1 was tagged but never released).
   - **Search:** new Podcasts and Episodes filters.
   - **Speed:** 0.75× to 2× from the player's ⋯ menu, for episodes only.
   - Episodes don't look up lyrics, don't blend with Mix, aren't followed by music radio and don't count in Replay.
-- **Home screen widgets**, in four looks: Prism (frosted cover), Spotify style, Apple Music style and YouTube Music style. Each shows the cover, title, progress, previous/play/next and like; tapping the cover opens the player.
+- **Home screen widgets**, in four looks: Prism (frosted cover), a dark bar with a green button, Apple Music style and YouTube Music style. Each shows the cover, title, progress, previous/play/next and like; tapping the cover opens the player.
 - **Content country** (Settings → Home screen → Region). Where YouTube Music isn't offered, pick a country where it is to get Home, charts and search back. Songs a label blocks in your country still won't play.
 - **Mix on mobile data.** "Measure tempo on mobile data" lets beat matching work away from Wi-Fi (about 1–4 MB per song).
 

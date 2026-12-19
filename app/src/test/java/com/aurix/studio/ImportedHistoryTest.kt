@@ -13,7 +13,6 @@ import com.aurix.studio.data.imports.MatchStatus
 import com.aurix.studio.data.imports.ParsedPlay
 import com.aurix.studio.data.imports.PlayStats
 import com.aurix.studio.data.imports.PrismPlays
-import com.aurix.studio.data.imports.SpotifyExport
 import com.aurix.studio.data.imports.TakeoutHistory
 import com.aurix.studio.data.imports.TasteHistory
 import com.aurix.studio.data.model.AlbumRef
@@ -75,11 +74,15 @@ class ImportedHistoryTest {
         )
     } + listOf(s.firstEvent())
 
-    private suspend fun bringSpotify(): HistoryImporter.Stats {
-        val session = importer.session(ImportSource.SPOTIFY)
-        val plays = ArrayList<ParsedPlay>()
-        SpotifyExport.read("Streaming_History_Audio_2023-2024_0.json", javaClass.getResourceAsStream("/imports/Streaming_History_Audio_2023-2024_0.json")!!) { plays += it }
-        plays.forEach { session.add(it) }
+    private suspend fun bringScrobbles(): HistoryImporter.Stats {
+        val session = importer.session(ImportSource.LASTFM)
+        listOf(
+            ParsedPlay(at("2023-03-14T08:12:40Z"), 200_040, "Blinding Lights", "The Weeknd", "After Hours"),
+            ParsedPlay(at("2023-03-14T08:13:02Z"), 21_877, "Save Your Tears", "The Weeknd", "After Hours"),
+            ParsedPlay(at("2023-03-14T08:17:30Z"), 268_000, "Anti-Hero", "Taylor Swift", "Midnights"),
+            ParsedPlay(at("2024-01-02T22:05:11Z"), 200_100, "Blinding Lights", "The Weeknd", "After Hours"),
+            ParsedPlay(at("2024-01-02T22:09:40Z"), 269_000, "La Bachata", "Manuel Turizo", "2000"),
+        ).forEach { session.add(it) }
         return session.finish()
     }
 
@@ -99,7 +102,7 @@ class ImportedHistoryTest {
     @Test fun replayWithImportsOffIsExactlyPrismOnly() = runBlocking {
         prismHistory()
         val before = numbers(PrismPlays(db.plays()))
-        bringSpotify()
+        bringScrobbles()
         bringTakeout()
         matchAs("Blinding Lights", "The Weeknd", song("fHI8X4OXluQ", "Blinding Lights", "The Weeknd", 201, "After Hours"))
         matchAs("Anti-Hero", "Taylor Swift", song("ah", "Anti-Hero", "Taylor Swift", 200, "Midnights"))
@@ -111,43 +114,43 @@ class ImportedHistoryTest {
         prismHistory()
         val prism = PrismPlays(db.plays())
         val prismMs = prism.totalMs(0, Long.MAX_VALUE)
-        bringSpotify()
+        bringScrobbles()
         matchAs("Blinding Lights", "The Weeknd", song("fHI8X4OXluQ", "Blinding Lights", "The Weeknd", 201, "After Hours"))
-        val spotify = CountedPlays(listOf(ImportSource.SPOTIFY), db.counted(), db.plays())
-        // Five song plays (a podcast and a broken line left out), all over 10 s; the unmatched ones count in time and plays.
-        assertEquals(prismMs + 200_040 + 21_877 + 268_000 + 200_100 + 269_000, spotify.totalMs(0, Long.MAX_VALUE))
-        assertEquals(4 + 5, spotify.count(0, Long.MAX_VALUE))
-        val top = spotify.topSongs(0, Long.MAX_VALUE, 10)
-        assertEquals("Aurix.Studio's play and Spotify's two of Blinding Lights", 3, top.first { it.songId == "fHI8X4OXluQ" }.plays)
+        val lastFm = CountedPlays(listOf(ImportSource.LASTFM), db.counted(), db.plays())
+        // Five song plays all over 10 s; the unmatched ones count in time and plays.
+        assertEquals(prismMs + 200_040 + 21_877 + 268_000 + 200_100 + 269_000, lastFm.totalMs(0, Long.MAX_VALUE))
+        assertEquals(4 + 5, lastFm.count(0, Long.MAX_VALUE))
+        val top = lastFm.topSongs(0, Long.MAX_VALUE, 10)
+        assertEquals("Aurix.Studio's play and Last.fm's two of Blinding Lights", 3, top.first { it.songId == "fHI8X4OXluQ" }.plays)
         assertTrue("an unmatched song isn't in the lists", top.none { it.title == "Anti-Hero" })
-        assertEquals(at("2023-03-01T10:00:00Z"), spotify.firstEvent())
+        assertEquals(at("2023-03-01T10:00:00Z"), lastFm.firstEvent())
         // A source not counted adds nothing.
-        val withSpotify = spotify.totalMs(0, Long.MAX_VALUE)
+        val withScrobbles = lastFm.totalMs(0, Long.MAX_VALUE)
         bringTakeout()
         matchAs("Africa", "TOTO", song("qDLJ3pUZm9A", "Africa", "TOTO", 295, "Toto IV"))
-        assertEquals(withSpotify, spotify.totalMs(0, Long.MAX_VALUE))
+        assertEquals(withScrobbles, lastFm.totalMs(0, Long.MAX_VALUE))
     }
 
     @Test fun removingASourceTakesExactlyItsPlays() = runBlocking {
         prismHistory()
-        bringSpotify()
+        bringScrobbles()
         bringTakeout()
         val takeoutBefore = db.imports().summaries().first { it.origin == "takeout" }
-        importer.remove(ImportSource.SPOTIFY, keep = emptySet())
+        importer.remove(ImportSource.LASTFM, keep = emptySet())
         val left = db.imports().summaries()
         assertEquals(listOf("takeout"), left.map { it.origin })
         assertEquals(takeoutBefore, left.single())
         assertEquals("Aurix.Studio's own plays untouched", 4, db.plays().count(0, Long.MAX_VALUE))
-        // Matches only Spotify's plays used are gone; Takeout's stay.
+        // Matches only Last.fm's plays used are gone; Takeout's stay.
         assertEquals(null, db.imports().match(ImportKeys.songKey("Anti-Hero", "Taylor Swift")))
         assertTrue(db.imports().match(ImportKeys.songKey("Africa", "TOTO")) != null)
     }
 
     @Test fun theSameFileTwiceAddsNothing() = runBlocking {
-        val first = bringSpotify()
+        val first = bringScrobbles()
         assertEquals(5, first.stored)
         assertEquals(4, first.songs)
-        val again = bringSpotify()
+        val again = bringScrobbles()
         assertEquals(0, again.stored)
         assertEquals(5, again.alreadyThere)
         assertEquals(0, again.newSongs)
@@ -167,7 +170,7 @@ class ImportedHistoryTest {
 
     @Test fun mixesLearnFromImportsOnlyWhenAllowed() = runBlocking {
         prismHistory()
-        bringSpotify()
+        bringScrobbles()
         matchAs("La Bachata", "Manuel Turizo", song("lb", "La Bachata", "Manuel Turizo", 269, "2000"))
         var teach = false
         val taste = TasteHistory(db.plays(), db.counted()) { if (teach) ImportSource.entries else emptyList() }
@@ -183,21 +186,21 @@ class ImportedHistoryTest {
     }
 
     @Test fun aPickInNeedsALookSticks() = runBlocking {
-        bringSpotify()
+        bringScrobbles()
         val key = ImportKeys.songKey("Anti-Hero", "Taylor Swift")
         val m = db.imports().match(key)!!
         val a = song("a1", "Anti-Hero", "Taylor Swift", 200)
         val b = song("a2", "Anti-Hero (Acoustic)", "Taylor Swift", 210)
         importer.applyMatch(m, MatchResult(MatchStatus.REVIEW, a, listOf(a, b)))
         assertEquals(listOf("a1", "a2"), HistoryImporter.candidatesOf(db.imports().match(key)!!).map { it.id })
-        assertEquals("unsure: its plays wait", 0, CountedPlays(listOf(ImportSource.SPOTIFY), db.counted(), db.plays()).topSongs(0, Long.MAX_VALUE, 10).size)
+        assertEquals("unsure: its plays wait", 0, CountedPlays(listOf(ImportSource.LASTFM), db.counted(), db.plays()).topSongs(0, Long.MAX_VALUE, 10).size)
         importer.fix(db.imports().match(key)!!, b)
         assertEquals(MatchStatus.FIXED.name, db.imports().match(key)!!.status)
-        assertEquals("a2", CountedPlays(listOf(ImportSource.SPOTIFY), db.counted(), db.plays()).topSongs(0, Long.MAX_VALUE, 10).single().songId)
+        assertEquals("a2", CountedPlays(listOf(ImportSource.LASTFM), db.counted(), db.plays()).topSongs(0, Long.MAX_VALUE, 10).single().songId)
         // The same song from a later import gets the listener's pick at once.
-        val later = importer.session(ImportSource.LASTFM)
+        val later = importer.session(ImportSource.TAKEOUT)
         later.add(ParsedPlay(at("2025-01-01T00:00:00Z"), 200_000, "Anti-Hero", "Taylor Swift", estimated = true))
         later.finish()
-        assertEquals(2, CountedPlays(listOf(ImportSource.SPOTIFY, ImportSource.LASTFM), db.counted(), db.plays()).topSongs(0, Long.MAX_VALUE, 10).single().plays)
+        assertEquals(2, CountedPlays(listOf(ImportSource.LASTFM, ImportSource.TAKEOUT), db.counted(), db.plays()).topSongs(0, Long.MAX_VALUE, 10).single().plays)
     }
 }

@@ -168,7 +168,7 @@ object CategoryRanker {
     }
 
     fun rank(shelves: List<Shelf>, profile: Map<String, Double>, hour: Int): RankedCategories {
-        // Prism sticks to mostly English-language music: regional tiles (K-Pop, Bollywood, "… en Español") are dropped.
+        // Tiles of music in languages that aren't suggested (K-Pop, Tamil, "… en Español") are dropped.
         val sections = shelves.mapNotNull { sh ->
             val tiles = sh.items.filterIsInstance<MoodItem>().filter { !Genres.isRegional(it.title) }
             if (tiles.isEmpty()) null else sh.title to tiles

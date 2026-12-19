@@ -89,7 +89,7 @@ class WidgetRenderTest {
         val panel = context.getColor(R.color.widget_wallpaper_panel)
         val styles = listOf(
             com.aurix.studio.widget.WidgetStyle.PRISM to (320 to 150), com.aurix.studio.widget.WidgetStyle.STRIP to (320 to 64),
-            com.aurix.studio.widget.WidgetStyle.SPOTIFY to (320 to 64), com.aurix.studio.widget.WidgetStyle.APPLE to (320 to 150),
+            com.aurix.studio.widget.WidgetStyle.GREEN to (320 to 64), com.aurix.studio.widget.WidgetStyle.APPLE to (320 to 150),
             com.aurix.studio.widget.WidgetStyle.DISC to (150 to 150),
         )
         val shots = styles.map { (style, size) ->

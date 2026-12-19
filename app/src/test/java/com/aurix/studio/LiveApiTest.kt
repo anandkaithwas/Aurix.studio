@@ -337,10 +337,10 @@ class LiveApiTest {
             "Urbano latino" to "Hip-hop", "Pop Latino" to "Pop", "Chill Out/Trip-Hop/Lounge" to "Dance & electronic", "Dancehall/Ragga" to "Reggae & caribbean",
         )
         cases.forEach { (raw, want) -> assertEquals("'$raw'", want, G.normalize(raw)) }
-        listOf("Bollywood & Indian", "K-Pop", "Hip-hop en Español", "Afrobeats", "Regional Mexican", "Arabic", "Mandopop & Cantopop", "OPM").forEach {
+        listOf("Tamil", "K-Pop", "Hip-hop en Español", "Afrobeats", "Regional Mexican", "Arabic", "Mandopop & Cantopop", "OPM").forEach {
             assertTrue("regional: $it", G.isRegional(it))
         }
-        listOf("Hip-hop", "Pop", "Indie & alternative", "Rock", "Designer", "Chill", "Workout", "Reggae & caribbean", "Country & Americana").forEach {
+        listOf("Bollywood & Indian", "Punjabi", "Hip-hop", "Pop", "Indie & alternative", "Rock", "Designer", "Chill", "Workout", "Reggae & caribbean", "Country & Americana").forEach {
             assertTrue("not regional: $it", !G.isRegional(it))
         }
     }

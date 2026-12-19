@@ -17,20 +17,19 @@ import java.util.Date
 import java.util.concurrent.TimeUnit
 
 /**
- * Keeping an imported history current (1.8.1, the owner's choice): Spotify and Google Takeout give a history only as a
+ * Keeping an imported history current (1.8.1, the owner's choice): Google Takeout gives a history only as a
  * download, so Prism says when the last one was brought in and, every few months, gently reminds the listener to ask
  * for a fresh one (bringing it adds only what's new). Only for a source the listener has imported at least once: never
  * for anyone else. Off, 1, 3 (the default) or 6 months, in the imports' own preferences; checked once a day.
  */
 object ImportReminders {
     /** The sources that come as a download (Last.fm's scrobbles Prism asks for itself). */
-    val SOURCES = listOf(ImportSource.SPOTIFY, ImportSource.TAKEOUT)
+    val SOURCES = listOf(ImportSource.TAKEOUT)
     val CHOICES = listOf(0, 1, 3, 6)
     const val DEFAULT_MONTHS = 3
 
     /** Where each source's fresh download is asked for. */
     fun requestUrl(source: ImportSource): String? = when (source) {
-        ImportSource.SPOTIFY -> "https://www.spotify.com/account/privacy/"
         ImportSource.TAKEOUT -> "https://takeout.google.com/"
         else -> null
     }
@@ -86,10 +85,7 @@ object ImportReminders {
         due.forEach { s ->
             val last = lastImport(prefs, s) ?: return@forEach
             val day = DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(last))
-            val (title, text) = when (s) {
-                ImportSource.TAKEOUT -> tr(R.string.imp_remind_takeout_title) to tr(R.string.imp_remind_takeout_text, day)
-                else -> tr(R.string.imp_remind_spotify_title) to tr(R.string.imp_remind_spotify_text, day)
-            }
+            val (title, text) = tr(R.string.imp_remind_takeout_title) to tr(R.string.imp_remind_takeout_text, day)
             Notifications.post(context, Notifications.IMPORT_REMINDERS, NOTICE_ID + s.ordinal, title, text, "prism://bring")
         }
         prefs.edit().apply { due.forEach { putLong(remindedKey(it), now) } }.apply()

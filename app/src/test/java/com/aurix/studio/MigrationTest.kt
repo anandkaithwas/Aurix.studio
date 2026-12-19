@@ -115,11 +115,11 @@ class MigrationTest {
             assertEquals(db.plays().totalMs(0, Long.MAX_VALUE), db.counted().totalMs(prism, 0, Long.MAX_VALUE))
             assertEquals(db.plays().topSongs(0, Long.MAX_VALUE, 5), db.counted().topSongs(prism, 0, Long.MAX_VALUE, 5))
             db.imports().insertPlays(listOf(com.aurix.studio.data.db.ImportedPlayEntity(
-                origin = "spotify", timestamp = 5_000L, playedMs = 60_000, title = "Title", artist = "Artist", songKey = "title|artist", matchedId = "song1",
+                origin = "lastfm", timestamp = 5_000L, playedMs = 60_000, title = "Title", artist = "Artist", songKey = "title|artist", matchedId = "song1",
             )))
             assertEquals("not counted unless asked", 200_000L, db.counted().totalMs(prism, 0, Long.MAX_VALUE))
-            assertEquals(260_000L, db.counted().totalMs(prism + "spotify", 0, Long.MAX_VALUE))
-            assertEquals(3, db.counted().topSongs(prism + "spotify", 0, Long.MAX_VALUE, 5).single().plays)
+            assertEquals(260_000L, db.counted().totalMs(prism + "lastfm", 0, Long.MAX_VALUE))
+            assertEquals(3, db.counted().topSongs(prism + "lastfm", 0, Long.MAX_VALUE, 5).single().plays)
         }
         db.close()
     }

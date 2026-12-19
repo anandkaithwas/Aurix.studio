@@ -49,7 +49,7 @@ object CoverFlight {
     fun Modifier.playerCover(): Modifier = onGloballyPositioned { player = it.boundsInRoot() }
 
     /**
-     * #562 (1.8.8.5): the song whose canvas (a loop, an animated cover or Spotify's canvas) was up in the player last,
+     * #562 (1.8.8.5): the song whose canvas (a loop or an animated cover) was up in the player last,
      * while it stays up. Opening the player on it, the cover doesn't fly: the canvas is what shows there (over the whole
      * player in Full screen, where the cover is hidden), so the flown cover landed and was gone in one frame. The player
      * fades in instead, the way it does over a music video (whose player has no cover to fly to either).

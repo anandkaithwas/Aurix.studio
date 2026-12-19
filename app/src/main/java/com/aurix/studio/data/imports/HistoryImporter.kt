@@ -32,7 +32,7 @@ class HistoryImporter(private val db: PrismDatabase) {
 
     /** Counts what of a download is new, as a [Session] of [source] would store it (nothing is written). */
     suspend fun novelty(source: ImportSource): NoveltyCounter = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-        NoveltyCounter(ImportedIndex.of(db, source), if (source != ImportSource.SPOTIFY) PrismIndex.of(db) else null)
+        NoveltyCounter(ImportedIndex.of(db, source), PrismIndex.of(db))
     }
 
     class NoveltyCounter internal constructor(private val stored: ImportedIndex, private val prism: PrismIndex?) {
@@ -79,15 +79,15 @@ class HistoryImporter(private val db: PrismDatabase) {
         suspend fun add(p: ParsedPlay) {
             read++
             val key = ImportKeys.songKey(p.title, p.artist)
-            // Prism's plays go to YouTube's history and Last.fm, never to Spotify's. YouTube Music (live) leaves Prism's
+            // Prism's plays go to YouTube's history and Last.fm too. YouTube Music (live) leaves Prism's
             // out itself, over the whole time between its two reads (its times are only estimates).
-            if (source != ImportSource.SPOTIFY && source != ImportSource.SPOTIFY_LIVE && source != ImportSource.YOUTUBE_LIVE) {
+            if (source != ImportSource.YOUTUBE_LIVE) {
                 val index = prism ?: PrismIndex.of(db).also { prism = it }
                 if (index.absorbs(p, key)) { dropped++; return }
             }
             // Brought in by an earlier import: passed over (an account-data play takes the extended one's details).
             val before = earlier ?: kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { ImportedIndex.of(db, source) }.also { earlier = it }
-            when (val hit = before.absorb(p, key, upgrades = source == ImportSource.SPOTIFY)) {
+            when (val hit = before.absorb(p, key, upgrades = false)) {
                 ImportedIndex.Hit.New -> Unit
                 ImportedIndex.Hit.Same -> return
                 is ImportedIndex.Hit.Upgrade -> {
@@ -173,7 +173,7 @@ class HistoryImporter(private val db: PrismDatabase) {
 
     /**
      * Account-data plays an extended download's same plays take the place of: its time to the second, how long it was
-     * heard, whether it was skipped, the album and the Spotify id. Returns how many rows changed.
+     * heard, whether it was skipped, the album and the source's id. Returns how many rows changed.
      */
     private fun upgradeRows(rows: List<Pair<Long, ParsedPlay>>): Int {
         var n = 0

@@ -73,7 +73,7 @@ class CarPageTest : ListeningPageHarness(SettingsPageId.CAR) {
         // With "Title only" there is no song title to keep.
         assertFalse(hasRow(keepTitle))
         // What the old page also held is other pages' now: the Connections list, Sharing, and "On this phone too".
-        for (id in listOf(R.string.connections, R.string.sharing_and_links, R.string.on_this_phone_too, R.string.speakers_tvs_browser, R.string.discord)) {
+        for (id in listOf(R.string.connections, R.string.sharing_and_links, R.string.on_this_phone_too, R.string.speakers_tvs_browser)) {
             assertFalse(t(id), hasRow(t(id)) || t(id) in groupTitles())
         }
         assertFalse("the notification's lyrics have one home, and it isn't here", hasRow(t(R.string.gb_lyrics_in_notification)))

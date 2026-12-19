@@ -22,7 +22,7 @@ import kotlin.math.ln
 import kotlin.math.sin
 
 /**
- * Crossfade (after Spotify's): when a song runs into the next one, the ending song fades out while the next one fades
+ * Crossfade: when a song runs into the next one, the ending song fades out while the next one fades
  * in, both at their own speed, instead of one stopping and the next starting. Its length is the listener's, or with
  * [auto] it's worked out for each pair of songs ([autoLengthMs]): over the ending song's own fade-out when it has
  * one, over the next song's quiet intro when the ending is abrupt, and briefly when neither gives room.
@@ -35,7 +35,7 @@ import kotlin.math.sin
  * off unless chosen), the next song plays at the ending song's tempo while they overlap (pitch kept), its beats lined
  * up with the ending song's, and drifts back to its own tempo once the ending song is gone.
  *
- * The main player moves on to the next song as the blend starts (as Spotify's does), so the player, lyrics,
+ * The main player moves on to the next song as the blend starts, so the player, lyrics,
  * history and the car's screen are all about the incoming song from then on.
  */
 @OptIn(UnstableApi::class)
@@ -1383,7 +1383,7 @@ class MixEngine(
         /** What the tail plays of the ending song for a blend of [lengthMs]: the lead-in, then the blend. */
         fun tailNeedsMs(lengthMs: Long): Long = LEAD_MS + lengthMs
 
-        /** Auto's longest crossfade, as Spotify's slider's. (A fixed length may be longer: MAX_CROSSFADE_SECONDS, #351.) */
+        /** Auto's longest crossfade. (A fixed length may be longer: MAX_CROSSFADE_SECONDS, #351.) */
         const val AUTO_MAX_MS = 12_000L
         /** DJ mode: songs in keys that sit together blend at least this long (within [AUTO_MAX_MS], which DJ mode plans by). */
         private const val HARMONIC_LONG_MS = 10_000L

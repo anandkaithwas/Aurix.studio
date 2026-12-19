@@ -774,7 +774,7 @@ class MixTempo(
         private const val MONO_TO_STEREO_DB = 3.0f
 
         /**
-         * Integrated loudness after ITU-R BS.1770 / EBU R128 (what Spotify and YouTube normalize by): the signal
+         * Integrated loudness after ITU-R BS.1770 / EBU R128 (what YouTube normalizes by): the signal
          * K-weighted (a high shelf ~+4 dB above 1.7 kHz, a high-pass at 38 Hz), its power taken over 400 ms blocks every
          * 100 ms, and averaged over the blocks above -70 LUFS and no more than 10 LU below their mean (so silence and
          * quiet passages don't drag it down). For one channel; null for silence or under half a second.

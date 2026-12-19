@@ -65,7 +65,7 @@ data class HolidayMix(
 }
 
 /**
- * Prism's holiday mixes, presented as Spotify's and Apple Music's seasonal hubs are: the standards, and around them
+ * Prism's holiday mixes: the standards, and around them
  * the season in every style (soul, lo-fi, jazz, country, hip-hop, rock, Latin, kids', a party, a quiet winter one).
  */
 object HolidayMixes {

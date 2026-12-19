@@ -152,7 +152,7 @@ internal fun rememberTvOwnRows(
     // main thread (HolidayCovers keeps them as files).
     val today = c.seasonal.today()
     val holidayMixes = remember(today) { com.aurix.studio.data.seasonal.HolidayMixes.on(today) }
-    val wantHoliday = online && holidayMixes.isNotEmpty() && want(HomeSections.SEASONAL)
+    val wantHoliday = online && !c.languages.on && holidayMixes.isNotEmpty() && want(HomeSections.SEASONAL)
     val context = androidx.compose.ui.platform.LocalContext.current
     val holidayCovers by produceState(emptyMap<String, String?>(), wantHoliday, holidayMixes) {
         if (!wantHoliday) return@produceState

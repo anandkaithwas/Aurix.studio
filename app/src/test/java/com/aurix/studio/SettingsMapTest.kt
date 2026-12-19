@@ -175,10 +175,8 @@ class SettingsMapTest {
         assertEquals(SettingsPageId.CAR, to("devices")!!.page)
         assertEquals(SettingsTarget(SettingsPageId.ACCOUNTS_SHARING, tr(R.string.sharing_and_links)), to("devices", tr(R.string.sharing_and_links)))
         assertEquals(SettingsTarget(SettingsPageId.THEME_COLORS, tr(R.string.home_screen_widgets)), to("icons", tr(R.string.home_screen_widgets)))
-        // The three accounts were pages; they are groups of one page, and their links open it there.
-        assertEquals(SettingsTarget(SettingsPageId.ACCOUNTS_SHARING, tr(R.string.spotify)), to("spotify"))
+        // Last.fm was a page; it is a group of one page, and its link opens it there.
         assertEquals(SettingsTarget(SettingsPageId.ACCOUNTS_SHARING, "Last.fm"), to("lastfm"))
-        assertEquals(SettingsTarget(SettingsPageId.ACCOUNTS_SHARING, tr(R.string.discord)), to("discord"))
         // A link that names its own group keeps it.
         assertEquals(SettingsTarget(SettingsPageId.RECOMMENDATIONS_HISTORY, tr(R.string.hist_title)), to("library", tr(R.string.hist_title)))
         assertEquals(SettingsTarget(SettingsPageId.GESTURES_BUTTONS, tr(R.string.notification_and_car)), to("controls", tr(R.string.notification_and_car)))
@@ -238,8 +236,8 @@ class SettingsMapTest {
         val unknown = ArrayList<String>()
         for ((file, arg) in sites) {
             val quoted = Regex("\"([a-z_]+)\"").matchEntire(arg)?.groupValues?.get(1)
-            val section = Regex("""(?:com\.prism\.music\.ui\.screens\.)?SettingsSection\.(\w+)\.key""").matchEntire(arg)?.groupValues?.get(1)
-            val page = Regex("""(?:com\.prism\.music\.ui\.screens\.settings\.)?SettingsPageId\.(\w+)\.key""").matchEntire(arg)?.groupValues?.get(1)
+            val section = Regex("""(?:com\.aurix\.studio\.ui\.screens\.)?SettingsSection\.(\w+)\.key""").matchEntire(arg)?.groupValues?.get(1)
+            val page = Regex("""(?:com\.aurix\.studio\.ui\.screens\.settings\.)?SettingsPageId\.(\w+)\.key""").matchEntire(arg)?.groupValues?.get(1)
             val key = when {
                 quoted != null -> quoted
                 section != null -> SettingsSection.valueOf(section).key
@@ -410,9 +408,6 @@ class SettingsMapTest {
         R.string.first_artist_only to "only once Last.fm is connected",
         R.string.love_when_i_like_a_song to "only once Last.fm is connected",
         R.string.cn_disconnect_lastfm to "only once Last.fm is connected",
-        R.string.sign_out_of_discord to "only once Discord is signed in",
-        // #597 (1.8.8.5): only after Discord stopped trying to connect.
-        R.string.try_again to "only once Discord has stopped trying to connect",
     )
 
     @Test fun everyPageDrawsAndHoldsWhatSearchSaysItDoes() {

@@ -598,7 +598,7 @@ fun PickArtistsScreen(onboarding: Boolean, bottomPadding: Dp, onDone: () -> Unit
  * AC/DC, Queen…"): those are looked up by name, so those genres aren't empty.
  */
 private suspend fun genreArtists(c: com.aurix.studio.AppContainer, genre: MoodItem): List<Pickable> {
-    val shelves = c.ytm.browseShelves(genre.id, genre.params)
+    val shelves = c.languages.moodPage(genre.title, c.ytm.browseShelves(genre.id, genre.params))
     val counts = LinkedHashMap<String, Pair<String, Int>>()
     val named = LinkedHashMap<String, Int>()
     for (s in shelves) for (item in s.items) when (item) {

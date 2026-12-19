@@ -157,9 +157,7 @@ class SettingsDesignTest {
                 ConnectTags.TEXT to "a paragraph in one of the page's sheets",
             ),
             SettingsPageId.ACCOUNTS_SHARING.title to mapOf(
-                ConnectTags.TEXT to "a paragraph in one of the page's sheets (Spotify's \"How to connect\")",
-                ConnectTags.SPOTIFY_CLIENT_ID to "the Client ID field in Spotify's sheet",
-                ConnectTags.SPOTIFY_CONNECT to "Connect in Spotify's sheet",
+                ConnectTags.TEXT to "a paragraph in one of the page's sheets",
             ),
         )
     }
@@ -183,7 +181,7 @@ class SettingsDesignTest {
      * name is on its row), which the page still opens at (`group(null, key = …)`).
      */
     private val untitledGroups: Map<String, Set<String>> by lazy {
-        mapOf(SettingsPageId.ACCOUNTS_SHARING.title to setOf("Last.fm", tr(R.string.spotify), tr(R.string.discord)))
+        mapOf(SettingsPageId.ACCOUNTS_SHARING.title to setOf("Last.fm"))
     }
 
     /** A group that is only drawn under a condition a fresh install doesn't meet, with the condition. */

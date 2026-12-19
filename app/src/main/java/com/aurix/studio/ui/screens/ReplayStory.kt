@@ -166,7 +166,7 @@ internal class ReplayStory(
     val topLyric: String? = null,
     val previousTopArtist: String? = null,
     val previousSongCount: Int? = null,
-    /** "Includes Spotify" when an imported history is counted (1.8.1): every card says so. */
+    /** "Includes Last.fm" when an imported history is counted (1.8.1): every card says so. */
     val includes: String? = null,
     // A year's 1.8.5 slides (see [com.aurix.studio.data.RewindSnapshot]); empty for other stories and older kept Rewinds.
     val days: List<Long> = emptyList(),
@@ -222,7 +222,7 @@ private suspend fun loadRewindStory(c: AppContainer, year: Int): ReplayStory = w
     )
 }
 
-/** "Includes Spotify" while an imported history is counted (1.8.1). */
+/** "Includes Last.fm" while an imported history is counted (1.8.1). */
 private fun includesLine(c: AppContainer): String? =
     c.imports.counted.value.takeIf { it.isNotEmpty() }?.let { s -> tr(R.string.imp_includes, s.sortedBy { it.ordinal }.joinToString(", ") { it.label }) }
 
@@ -580,7 +580,7 @@ private fun StoryContent(story: ReplayStory, onDismiss: () -> Unit) {
             }
         }
 
-        // What's playing, Spotify-style.
+        // What's playing.
         audio.current?.let { song ->
             Row(
                 Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 14.dp)
@@ -817,7 +817,7 @@ private fun SlideView(slide: Slide, s: ReplayStory, onReplay: () -> Unit, onPlay
 
 /**
  * The story's name over every slide, where the buttons' row has it on screen. Drawn with the slide, so a shared slide
- * carries it too ("PRISM REWIND · INCLUDES SPOTIFY · 2026"), not only the intro and the summary card (1.8.5).
+ * carries it too ("PRISM REWIND · INCLUDES LAST.FM · 2026"), not only the intro and the summary card (1.8.5).
  */
 @Composable
 private fun StoryBrand(story: ReplayStory) {
@@ -1620,7 +1620,7 @@ internal fun SummaryCard(s: ReplayStory, image: Any?, modifier: Modifier = Modif
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
                 Text(s.brandName, style = kicker(12.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                // What else it counts can run long ("Includes Spotify, Last.fm"): smaller, on its own lines, clear of the title.
+                // What else it counts can run long ("Includes YouTube Music, Last.fm"): smaller, on its own lines, clear of the title.
                 s.includes?.let {
                     Text(
                         it.uppercase(), style = kicker(9.sp).copy(lineHeight = 12.sp, color = Color.White.copy(alpha = 0.8f)),

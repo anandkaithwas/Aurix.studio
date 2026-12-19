@@ -164,7 +164,7 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         val lines = SettingsIndex.entries.filter { it.title == bring }
         assertEquals(listOf(me), lines.map { it.page })
         assertEquals(accounts, lines.single().group)
-        assertTrue(SettingsIndex.search("spotify history").any { it.page == me && it.title == bring })
+        assertTrue(SettingsIndex.search("last.fm history").any { it.page == me && it.title == bring })
         assertTrue(SettingsIndex.entries.none { it.page == SettingsPageId.RECOMMENDATIONS_HISTORY && it.title == bring })
         // The old link (library, Bring your history) opens this page at its Accounts group.
         assertEquals(SettingsTarget(me, accounts), SettingsMap.resolve("library", bring))
@@ -173,21 +173,15 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
     /** The old links land, and every line of the page's search names a group the page draws. */
     @Test fun theOldRoutesAndSearch() {
         assertEquals(SettingsTarget(me, "Last.fm"), SettingsMap.resolve("lastfm"))
-        assertEquals(SettingsTarget(me), SettingsMap.resolve("spotify"))
         // Sharing and links came from Devices & connections.
         assertEquals(SettingsTarget(me, sharing), SettingsMap.resolve("devices", sharing))
 
         val mine = SettingsIndex.entries.filter { it.page == me && !it.isPage }
         assertEquals(setOf(accounts, "Last.fm", sharing), mine.map { it.group }.toSet())
-        // Legacy Discord settings links land on Accounts & sharing, but no Discord controls or search entries remain.
-        assertEquals(SettingsTarget(me), SettingsMap.resolve("discord"))
-        assertTrue(mine.none { it.group == t(R.string.discord) })
         // The rows that only explained have no line any more; what they said is words for the row that took it over.
         assertTrue(mine.none { it.title == t(R.string.about_this) })
         assertTrue(SettingsIndex.search("scrobble").any { it.page == me && it.group == "Last.fm" })
         assertTrue(SettingsIndex.search("links you share").any { it.title == links })
-        // Search never says "sign in with Spotify" either.
-        assertTrue(mine.none { "sign in with spotify" in it.shown.lowercase() || "sign in with spotify" in it.title.lowercase() })
     }
 
     @Test fun atLargeTextNothingIsCutOff() {

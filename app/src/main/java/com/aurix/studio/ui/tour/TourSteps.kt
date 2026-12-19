@@ -119,7 +119,7 @@ object Tour {
 private const val V1_7_9_2 = 51
 /** Prism 1.8.0 (build 53): Prism TV, Settings made clearer, the player and lyrics in parts. */
 private const val V1_8_0 = 53
-/** Prism 1.8.1 (build 55): your history brought in, Spotify with your own key, History & Replay, your requests. */
+/** Prism 1.8.1 (build 55): your history brought in, History & Replay, your requests. */
 private const val V1_8_1 = 55
 /** Prism 1.8.2 (build 57): the lock screen player. */
 private const val V1_8_2 = 57
@@ -131,9 +131,9 @@ private const val V1_8_4 = 61
 private const val V1_8_5 = 63
 private const val V1_8_6 = 64
 private const val V1_8_7 = 65
-/** Prism 1.8.7.5 (build 66): Your Spotify, and fixes. */
+/** Prism 1.8.7.5 (build 66): fixes. */
 private const val V1_8_7_5 = 66
-/** Prism 1.8.7.6 (build 67): the small things, and Spotify's canvas. */
+/** Prism 1.8.7.6 (build 67): the small things. */
 private const val V1_8_7_6 = 67
 /** Prism 1.8.8 (build 68): Mix, and the tour redone. The first release under the two-card rule. */
 const val V1_8_8 = 68
@@ -440,7 +440,7 @@ const val V1_8_9 = 71
                 tr(R.string.everything_about_how_prism_looks_is),
                 tr(R.string.gestures_and_buttons_in_controls_gestures),
                 tr(R.string.every_mobile_data_choice_on_one),
-                tr(R.string.android_auto_speakers_discord_and_last),
+                tr(R.string.android_auto_speakers_and_last),
                 tr(R.string.performance_mode_at_the_top_for),
             ),
             listOf(PrismIcons.Settings, PrismIcons.Speed),
@@ -603,25 +603,12 @@ const val V1_8_9 = 71
             V1_8_1, PrismIcons.History, tr(R.string.tour_181_history),
             tr(R.string.tour_181_history_body),
             listOf(
-                tr(R.string.tour_181_history_spotify),
                 tr(R.string.tour_181_history_others),
                 tr(R.string.tour_181_history_replay),
             ),
             listOf(PrismIcons.Download, PrismIcons.Stats),
             showMe = Routes.BRING_HISTORY,
             topic = TourTopic.REPLAY,
-        ),
-        TourStep(
-            V1_8_1, PrismIcons.Library, tr(R.string.tour_181_spotify),
-            tr(R.string.tour_181_spotify_body),
-            listOf(
-                tr(R.string.tour_181_spotify_lists),
-                tr(R.string.tour_181_spotify_plays),
-                tr(R.string.tour_181_spotify_likes),
-            ),
-            listOf(PrismIcons.Sync, PrismIcons.HeartFilled),
-            showMe = Routes.settings("spotify"),
-            topic = TourTopic.LIBRARY,
         ),
         TourStep(
             // Opens Recommendations & Replay at its History group (pause, what counts as a play).
@@ -896,20 +883,6 @@ const val V1_8_9 = 71
             topic = TourTopic.LYRICS,
         ),
         TourStep(
-            // 1.8.7.5 Your Spotify. Opens Accounts & sharing at Spotify, where the Connect sheet's two cards are.
-            V1_8_7_5, PrismIcons.Link, tr(R.string.tour_1875_spotify_title),
-            tr(R.string.tour_1875_spotify_about),
-            listOf(
-                tr(R.string.tour_1875_spotify_point_1),
-                tr(R.string.tour_1875_spotify_point_2),
-                tr(R.string.tour_1875_spotify_point_3),
-                tr(R.string.tour_1875_spotify_point_4),
-            ),
-            listOf(PrismIcons.Heart, PrismIcons.QueueMusic),
-            showMe = Routes.settings(SettingsPageId.ACCOUNTS_SHARING.key, find = tr(R.string.spotify)),
-            topic = TourTopic.LIBRARY,
-        ),
-        TourStep(
             V1_8_7_5, PrismIcons.Check, tr(R.string.also_new),
             tr(R.string.from_your_requests),
             listOf(
@@ -919,18 +892,6 @@ const val V1_8_9 = 71
                 tr(R.string.tour_1875_also_heard),
             ),
             topic = TourTopic.PLAYING,
-        ),
-        TourStep(
-            V1_8_7_6, PrismIcons.PlayCircle, tr(R.string.tour_1876_canvas_title),
-            tr(R.string.tour_1876_canvas_about),
-            listOf(
-                tr(R.string.tour_1876_canvas_point_1),
-                tr(R.string.tour_1876_canvas_point_2),
-                tr(R.string.tour_1876_canvas_point_3),
-            ),
-            // The Canvas switch and "Spotify's canvas first" under it are in the Player page's Cover group.
-            showMe = Routes.settings(SettingsPageId.PLAYER.key, find = tr(R.string.cover)),
-            topic = TourTopic.LOOKS,
         ),
         TourStep(
             V1_8_7_6, PrismIcons.Check, tr(R.string.also_new),

@@ -352,8 +352,8 @@ class Backup(private val c: AppContainer) {
             put(com.aurix.studio.data.stream.WayMemory.PREFS, null)
             // The Last.fm connection (and its waiting scrobbles) is the listener's account.
             put("lastfm", BackupPart.ACCOUNTS)
-            // The Discord sign-in is a key to the whole Discord account; Prism Connect's pairings belong to this phone.
-            listOf("discord", "connect_remote", "connect_handoff").forEach { put(it, null) }
+            // Prism Connect's pairings belong to this phone.
+            listOf("connect_remote", "connect_handoff").forEach { put(it, null) }
             // The song cache's formats describe this phone's cache, which a backup doesn't carry.
             put("cache_formats", null)
             // What this sitting's mixes have played (1.8.2): over within hours, nothing a restored phone would want.

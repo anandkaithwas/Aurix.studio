@@ -78,12 +78,11 @@ object Genres {
         "Pop" -> com.aurix.studio.R.string.genre_word_pop
         else -> null
     }?.let { com.aurix.studio.tr(it) } ?: genre.substringBefore(" & ").lowercase()
-    /** Regional / non-English scenes; their YouTube tiles and shelves are left out of Prism. */
+    /** Scenes in languages that aren't suggested; their YouTube tiles are left out (Hindi, Punjabi, Bhojpuri and Haryanvi stay). */
     private val regionalWords = listOf(
         "k-pop", "kpop", "korean", "j-pop", "jpop", "j-rock", "japanese", "anime", "city pop", "mandopop", "cantopop", "c-pop",
-        "chinese", "mandarin", "cantonese", "opm", "pinoy", "filipino", "tagalog", "bollywood", "indian", "hindi", "punjabi",
-        "bhangra", "tamil", "telugu", "desi", "filmi", "bengali", "marathi", "malayalam", "kannada", "gujarati", "haryanvi",
-        "bhojpuri", "ghazal", "sufi", "carnatic", "hindustani", "qawwali", "devotional", "arabic", "arab ", "khaleeji",
+        "chinese", "mandarin", "cantonese", "opm", "pinoy", "filipino", "tagalog", "tamil", "telugu",
+        "bengali", "bangla", "marathi", "malayalam", "kannada", "gujarati", "odia", "assamese", "nepali", "carnatic", "arabic", "arab ", "khaleeji",
         "mahraganat", "african", "afro", "amapiano", "highlife", "bongo", "brazil", "sertanejo", "funk carioca", "pagode",
         "forró", "latin", "latino", "español", "espanol", "spanish", "reggaeton", "urbano", "regional mexican", "mexican",
         "mexicano", "corrido", "banda", "mariachi", "norteño", "cumbia", "bachata", "salsa", "merengue", "turkish",
@@ -91,7 +90,7 @@ object Genres {
         "schlager", "chanson", "fado", "musica", "música",
     )
 
-    /** True for tiles and shelves about non-English regional music ("Bollywood & Indian", "Hip-hop en Español"…). */
+    /** True for tiles about music in a language that isn't suggested ("K-Pop", "Tamil", "Hip-hop en Español"…). */
     fun isRegional(title: String): Boolean {
         val l = title.lowercase()
         return regionalPatterns.any { it.containsMatchIn(l) }
@@ -426,6 +425,12 @@ class MetaRepository(private val http: OkHttpClient, private val dao: MetaDao) {
         trace?.invoke("itunes songs $name: ${songs.size}")
         return songs.mapValues { it.value.joinToString("|") }
     }
+
+    /** [artist]'s songs on iTunes, each title's key with Apple's genres for it ("Bollywood|Indian Pop"); null: couldn't ask, empty: none. */
+    suspend fun appleSongs(artist: String): Map<String, String>? = itunesArtistSongs(artist)
+
+    /** [title] as [appleSongs] has it. */
+    fun appleTitle(title: String): String = key(cleanTitle(title))
 
     private fun decodeSongs(s: String?): Map<String, String> =
         s.orEmpty().lineSequence().mapNotNull { l -> l.split('\t').takeIf { it.size == 2 }?.let { it[0] to it[1] } }.toMap()

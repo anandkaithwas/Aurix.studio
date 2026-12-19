@@ -4,23 +4,19 @@ import kotlinx.serialization.Serializable
 
 /** Where an imported history came from (1.8.1). [key] is what's stored with each play: never rename one. */
 enum class ImportSource(val key: String, private val name_: String) {
-    SPOTIFY("spotify", "Spotify"),
     TAKEOUT("takeout", "YouTube Music"),
     LASTFM("lastfm", "Last.fm"),
-    /** Recently played, read from the listener's own Spotify connection (1.8.1, "bring your own key"). */
-    SPOTIFY_LIVE("spotify_live", ""),
     /** Songs newly at the top of the account's YouTube Music History page, read every few hours ([YouTubeLive]). */
     YOUTUBE_LIVE("youtube_live", "");
 
-    /** Shown to the listener: the services' own names, and the live ones ("Spotify (live)") in the listener's language. */
+    /** Shown to the listener: the services' own names, and the live one in the listener's language. */
     val label: String get() = when (this) {
-        SPOTIFY_LIVE -> com.aurix.studio.tr(com.aurix.studio.R.string.spotify_live_source)
         YOUTUBE_LIVE -> com.aurix.studio.tr(com.aurix.studio.R.string.youtube_live_source)
         else -> name_
     }
 
     /** Read every few hours on its own once turned on, rather than brought in from a file or an account. */
-    val isLive: Boolean get() = this == SPOTIFY_LIVE || this == YOUTUBE_LIVE
+    val isLive: Boolean get() = this == YOUTUBE_LIVE
 
     companion object {
         fun of(key: String): ImportSource? = entries.firstOrNull { it.key == key }
@@ -52,7 +48,7 @@ enum class MatchStatus {
 /**
  * One play read from a file, before it's stored. [endMs]-style or start-style times as the source has them (see
  * [com.aurix.studio.data.db.ImportedPlayEntity.timestamp]). [fullPlay]: it ran to the song's end, so [playedMs] is the
- * song's length (Spotify's "trackdone").
+ * song's length.
  */
 data class ParsedPlay(
     val timestamp: Long,
@@ -74,14 +70,14 @@ data class LibraryTrack(val title: String, val artist: String, val album: String
     val key: String get() = ImportKeys.songKey(title, artist)
 }
 
-/** [uri]: Spotify's own id for the playlist, when the download names it (a newer download then finds it if renamed). */
+/** [uri]: the source's own id for the playlist, when the download names it (a newer download then finds it if renamed). */
 @Serializable
 data class LibraryPlaylist(val name: String, val tracks: List<LibraryTrack>, val uri: String? = null)
 
 @Serializable
 data class LibraryAlbum(val title: String, val artist: String)
 
-/** What a Spotify data download holds besides plays: Liked Songs, playlists, saved albums, followed artists. */
+/** What a data download holds besides plays: Liked Songs, playlists, saved albums, followed artists. */
 @Serializable
 data class ParsedLibrary(
     val liked: List<LibraryTrack> = emptyList(),
@@ -150,4 +146,4 @@ data class LibraryNews(
 }
 
 /** The kinds of file a data download holds that Prism reads. */
-enum class FileKind { SPOTIFY_EXTENDED, SPOTIFY_ACCOUNT, SPOTIFY_LIBRARY, SPOTIFY_PLAYLISTS, TAKEOUT_HISTORY }
+enum class FileKind { TAKEOUT_HISTORY }

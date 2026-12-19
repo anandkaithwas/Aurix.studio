@@ -808,12 +808,10 @@ abstract class PrismDatabase : RoomDatabase() {
     abstract fun discover(): DiscoverDao
     abstract fun blends(): BlendDao
     abstract fun recognitions(): RecognitionDao
-    /** Histories brought in from Spotify, Google Takeout and Last.fm (1.8.1). */
+    /** Histories brought in from Google Takeout and Last.fm (1.8.1). */
     abstract fun imports(): ImportDao
     /** Replay's numbers over Prism's plays and the imported ones the listener counts (1.8.1). */
     abstract fun counted(): CountedPlayDao
-    /** The Spotify connection's questions of the imported plays (1.8.1; no table of its own). */
-    abstract fun spotify(): com.aurix.studio.data.spotify.SpotifyDao
     /** What's been measured of songs: tempo, key, loudness, energy (1.8.3). */
     abstract fun traits(): TraitsDao
     /** The listener's own labels on songs (1.8.3). */
@@ -880,7 +878,7 @@ abstract class PrismDatabase : RoomDatabase() {
                     db.execSQL("DELETE FROM genres WHERE key LIKE 'song2:${Song.LOCAL_PREFIX}%' OR key = 'artist2:unknownartist' OR key = 'artist2:unknown artist'")
                 }
             },
-            // 1.8.1: histories brought in from Spotify, Google Takeout and Last.fm, kept apart from Prism's own plays.
+            // 1.8.1: histories brought in from Google Takeout and Last.fm, kept apart from Prism's own plays.
             object : Migration(8, 9) {
                 override fun migrate(db: SupportSQLiteDatabase) {
                     db.execSQL("CREATE TABLE IF NOT EXISTS `imported_plays` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `origin` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `playedMs` INTEGER NOT NULL, `skipped` INTEGER NOT NULL, `estimated` INTEGER NOT NULL, `title` TEXT NOT NULL, `artist` TEXT NOT NULL, `album` TEXT, `sourceId` TEXT, `songKey` TEXT NOT NULL, `matchedId` TEXT)")

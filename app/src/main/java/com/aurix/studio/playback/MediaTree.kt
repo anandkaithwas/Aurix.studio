@@ -113,7 +113,7 @@ class MediaTree(private val c: AppContainer) {
         ).build()
     }
 
-    /** Settings → Lyrics → Android Auto → "Covers in a grid" (Reddit 1.7: "a home like Spotify's"). */
+    /** Settings → Lyrics → Android Auto → "Covers in a grid" (Reddit 1.7). */
     private val grid get() = c.settings.current.autoGrid
 
     /** A folder whose contents show as cover tiles ([androidx.media3.session.MediaConstants]), when the grid's on. */
@@ -144,10 +144,10 @@ class MediaTree(private val c: AppContainer) {
             folder(RECENT, tr(R.string.recents), type = MediaMetadata.MEDIA_TYPE_PLAYLIST),
             folder(LIBRARY, tr(R.string.library), type = MediaMetadata.MEDIA_TYPE_FOLDER_PLAYLISTS, extras = styled(browsableGrid = true, playableGrid = false)),
         )
-        // Home: every section's albums, playlists and songs as tiles under its heading (with the grid), like Spotify's
+        // Home: every section's albums, playlists and songs as tiles under its heading (with the grid)
         // home; without the grid, the sections as folders, as before.
         parentId == HOME -> {
-            homeShelves = runCatching { c.ytm.fullHome(2) }.getOrDefault(homeShelves)
+            homeShelves = runCatching { c.languages.home(c.ytm.fullHome(2)) }.getOrDefault(homeShelves)
             if (!grid) homeShelves.mapIndexed { i, s -> folder("shelf:$i", s.title, s.strapline, s.items.firstOrNull()?.thumbnail) }
             else homeShelves.withIndex().flatMap { (i, s) ->
                 val group = grouped(s.title)
@@ -166,7 +166,7 @@ class MediaTree(private val c: AppContainer) {
             // What's kept is listed straight away (the car waits for nothing); anything due is made behind it.
             c.scope.launch { runCatching { c.forYou.refresh() } }
             // The season's holiday mixes first, in November and December (1.8.0), each made when it's opened.
-            val holiday = c.seasonal.shown().map { m ->
+            val holiday = (if (c.languages.on) emptyList() else c.seasonal.shown()).map { m ->
                 val cover = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { com.aurix.studio.ui.screens.HolidayCovers.file(c.app, m) }
                 folder(HOLIDAY + m.id, tr(m.name), tr(m.blurb), cover, MediaMetadata.MEDIA_TYPE_PLAYLIST)
             }

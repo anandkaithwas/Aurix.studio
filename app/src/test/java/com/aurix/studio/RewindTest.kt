@@ -328,7 +328,7 @@ class RewindTest {
             open()
             assertEquals(2, b.builds)
             // "Count history from" switched on mid-December: at once, not after ten minutes; and off again: at once too.
-            open(stats(com.aurix.studio.data.imports.ImportSource.SPOTIFY))
+            open(stats(com.aurix.studio.data.imports.ImportSource.LASTFM))
             assertEquals(3, b.builds)
             open()
             assertEquals(4, b.builds)
@@ -346,7 +346,7 @@ class RewindTest {
             assertEquals(kept, open())
             assertEquals(builds, b.builds)
             // With an imported history counted, the kept one (Prism's plays only) isn't the story: worked out afresh, not kept.
-            open(stats(com.aurix.studio.data.imports.ImportSource.SPOTIFY))
+            open(stats(com.aurix.studio.data.imports.ImportSource.LASTFM))
             assertEquals(builds + 1, b.builds)
             assertEquals(kept, RewindStore(dir).load(2026))
         } finally {

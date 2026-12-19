@@ -126,7 +126,7 @@ class TapKeepsQueueTest {
         assertEquals(listOf("p0", "A", "B", "C", "p1", "p2"), comingFromNow())
     }
 
-    /** I24 (Ege on Ko-fi): Spotify's "Next in queue" stays when another playlist starts; Prism's queued songs went with it. */
+    /** I24 (Ege on Ko-fi): songs added to the queue stay when another playlist starts; Prism's queued songs went with it. */
     @Test fun nextInOrderQueuedSongsStayWhenANewListStarts() {
         c.settings.setAddToQueue(AddToQueue.NEXT_IN_ORDER)
         settled { it.behavior.addToQueue == AddToQueue.NEXT_IN_ORDER }

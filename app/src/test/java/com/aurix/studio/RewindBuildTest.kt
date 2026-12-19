@@ -67,7 +67,7 @@ class RewindBuildTest {
         val june = ZonedDateTime.of(2026, 6, 1, 20, 0, 0, 0, zone).toInstant().toEpochMilli()
         for (i in 0 until 3) for (p in 0 until 4 + i) db.plays().insert(PlayEventEntity(songId = "new$i", timestamp = june + i * 3_600_000L + p * 86_400_000L, playedMs = 190_000, source = if (p == 0) "radio" else "library"))
         val report = StringBuilder("fill $fillMs ms\n")
-        for ((name, stats) in listOf("Aurix.Studio" to PrismPlays(db.plays()), "Aurix.Studio+Spotify" to CountedPlays(listOf(ImportSource.SPOTIFY), db.counted(), db.plays()))) {
+        for ((name, stats) in listOf("Aurix.Studio" to PrismPlays(db.plays()), "Aurix.Studio+Last.fm" to CountedPlays(listOf(ImportSource.LASTFM), db.counted(), db.plays()))) {
             // Twice: the first run pays for the JVM warming up.
             var s = RewindBuild.build(2026, stats, now, zone)
             val t = System.nanoTime()
@@ -101,17 +101,17 @@ class RewindBuildTest {
     @Test fun aYearWithOnlyImportedHistory() = runBlocking {
         TimeZone.setDefault(TimeZone.getTimeZone(zone))
         db.songs().upsertAll((0 until 20).map(::songRow))
-        // Spotify plays every day of 2026 up to November, no Prism play at all.
+        // Last.fm plays every day of 2026 up to November, no Prism play at all.
         val start = ZonedDateTime.of(2026, 1, 1, 18, 0, 0, 0, zone).toInstant().toEpochMilli()
         db.imports().insertPlays((0 until 300).map { d ->
-            ImportedPlayEntity(origin = ImportSource.SPOTIFY.key, timestamp = start + d * 86_400_000L + (d % 5) * 3_600_000L, playedMs = 200_000, title = "Song ${d % 20}", artist = "Artist ${d % 20}", songKey = "k${d % 20}", matchedId = "s${d % 20}")
+            ImportedPlayEntity(origin = ImportSource.LASTFM.key, timestamp = start + d * 86_400_000L + (d % 5) * 3_600_000L, playedMs = 200_000, title = "Song ${d % 20}", artist = "Artist ${d % 20}", songKey = "k${d % 20}", matchedId = "s${d % 20}")
         })
         val now = ZonedDateTime.of(2026, 12, 2, 12, 0, 0, 0, zone).toInstant().toEpochMilli()
         val prismOnly = RewindBuild.build(2026, PrismPlays(db.plays()), now, zone)
         assertEquals(0, prismOnly.plays)
         assertEquals(listOf(StoryPart.INTRO, StoryPart.MINUTES, StoryPart.SUMMARY), StoryParts.pick(story(prismOnly).facts()))
 
-        val s = RewindBuild.build(2026, CountedPlays(listOf(ImportSource.SPOTIFY), db.counted(), db.plays()), now, zone)
+        val s = RewindBuild.build(2026, CountedPlays(listOf(ImportSource.LASTFM), db.counted(), db.plays()), now, zone)
         assertEquals(300, s.plays)
         assertEquals(300 * 200_000L, s.days.sum())
         assertEquals(300, s.days.count { it > 0 })

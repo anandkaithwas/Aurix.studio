@@ -99,7 +99,7 @@ object QueueEdit {
     /**
      * I24 (1.8.8.5, Ege on Ko-fi): with "Next, in the order added", the songs a new list keeps from the queue it replaces:
      * the listener's own songs that came next ([ahead] in play order, from the one after the playing song), as "Next in
-     * queue" listed them. They follow the new list's first song, as Spotify keeps its "Next in queue".
+     * queue" listed them. They follow the new list's first song.
      */
     fun keptForNewList(ahead: List<Int>, isQueued: (Int) -> Boolean): List<Int> = ahead.takeWhile(isQueued)
 

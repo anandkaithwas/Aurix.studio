@@ -6,7 +6,7 @@ import java.io.File
 
 /**
  * A playlist being brought over: its songs by key, and the Prism playlist made for it once its songs were matched.
- * [uri]: Spotify's id for it when the download had one; a newer download finds it by that, else by its name.
+ * [uri]: the source's id for it when the download had one; a newer download finds it by that, else by its name.
  */
 @Serializable
 data class PlaylistJob(val name: String, val keys: List<String>, val prismId: String? = null, val added: Set<String> = emptySet(), val uri: String? = null) {
@@ -37,8 +37,8 @@ data class LibraryJob(
 
     /**
      * The same job with [lib] added (a newer download, or more of the same: nothing twice). A playlist brought before
-     * (by its Spotify id, else its name) gets the download's new songs added to the same Prism playlist; songs gone from
-     * it on Spotify stay in Prism's.
+     * (by its own id, else its name) gets the download's new songs added to the same Prism playlist; songs gone from
+     * it there stay in Prism's.
      */
     fun plus(lib: ParsedLibrary, chosen: LibraryChoice): LibraryJob = copy(
         liked = if (chosen.liked) (liked + lib.liked).distinctBy { it.key } else liked,
@@ -49,7 +49,7 @@ data class LibraryJob(
 
     private fun mergePlaylists(incoming: List<LibraryPlaylist>): List<PlaylistJob> {
         val out = playlists.toMutableList()
-        // Each earlier playlist is one of the download's at most (Spotify lets two have one name).
+        // Each earlier playlist is one of the download's at most (two can have one name).
         val taken = BooleanArray(playlists.size)
         for (p in incoming) {
             val keys = p.tracks.map { it.key }.distinct()

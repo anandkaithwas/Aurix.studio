@@ -222,16 +222,6 @@ class SettingsKitAdoptionTest {
     @Test fun drawnCountHistorySheet() =
         drawSheet(SettingsPageId.RECOMMENDATIONS_HISTORY, tr(R.string.imp_count_history_from), "recommendations-count-history")
 
-    @Test @Config(qualifiers = "w360dp-h900dp-xxhdpi") fun drawnSpotifySheet() {
-        // Its row is "Spotify"; the sheet is "How to connect".
-        show(SettingsPageId.ACCOUNTS_SHARING) { it.copy(themeMode = ThemeMode.DARK) }
-        compose.onNode(rowIs(tr(R.string.spotify))).performSemanticsAction(SemanticsActions.OnClick)
-        compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag(SettingsTags.SHEET)).fetchSemanticsNodes().size == 1 }
-        compose.waitForIdle()
-        val shot = compose.onNodeWithTag(SettingsTags.SHEET).captureToImage().asAndroidBitmap()
-        File(File("build/settings-pages/kit-adopt").apply { mkdirs() }, "accounts-spotify-how-to-connect.png").outputStream().use { shot.compress(Bitmap.CompressFormat.PNG, 100, it) }
-    }
-
     // The page's tall window: the row is far down the lazy list.
     @Test fun drawnLockScreenSheet() {
         container.settings.setLockScreen(true)

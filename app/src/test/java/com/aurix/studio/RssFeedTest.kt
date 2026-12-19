@@ -268,7 +268,7 @@ class RssFeedTest {
 
     @Test fun anExternalEntityIsRefused() {
         val xxe = """<?xml version="1.0"?>
-            <!DOCTYPE rss [ <!ENTITY secret SYSTEM "file:///data/data/com.aurix.studio/shared_prefs/discord.xml"> ]>
+            <!DOCTYPE rss [ <!ENTITY secret SYSTEM "file:///data/data/com.aurix.studio/shared_prefs/lastfm.xml"> ]>
             <rss><channel><title>&secret;</title><item><title>&secret;</title><enclosure url="https://c.example.com/a.mp3" type="audio/mpeg"/></item></channel></rss>"""
         assertEquals(RssProblem.NOT_A_FEED, problemOf(xxe))
         val external = """<!DOCTYPE rss SYSTEM "https://evil.example.com/x.dtd"><rss><channel><item><enclosure url="https://c.example.com/a.mp3" type="audio/mpeg"/></item></channel></rss>"""

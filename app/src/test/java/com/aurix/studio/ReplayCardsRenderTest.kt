@@ -61,8 +61,8 @@ class ReplayCardsRenderTest {
         return BitmapPainter(bmp.asImageBitmap())
     }
 
-    /** #286: the last 14 days and the last 12 weeks, and (1.8.1) a card that counts Spotify too. */
-    private val days = data.copy(bars = listOf(0L, 40, 65, 20, 0, 90, 120, 75, 30, 55, 0, 140, 95, 60).map { it * 60_000 }, graph = ReplayGraph.DAYS, includes = "Includes Spotify")
+    /** #286: the last 14 days and the last 12 weeks, and (1.8.1) a card that counts Last.fm too. */
+    private val days = data.copy(bars = listOf(0L, 40, 65, 20, 0, 90, 120, 75, 30, 55, 0, 140, 95, 60).map { it * 60_000 }, graph = ReplayGraph.DAYS, includes = "Includes Last.fm")
     private val weeks = data.copy(bars = listOf(300L, 420, 380, 510, 260, 600, 480, 350, 700, 640, 520, 410).map { it * 60_000 }, graph = ReplayGraph.WEEKS)
 
     private fun shoot(name: String, dark: Boolean, cards: List<Pair<ReplayCardStyle, ReplayCardData>> = ReplayCardStyle.entries.map { it to data }) {
@@ -99,10 +99,10 @@ class ReplayCardsRenderTest {
         org.junit.Assert.assertNull("the year's months need no caption", data.graphCaption)
         org.junit.Assert.assertEquals("Last 14 days", days.graphCaption)
         org.junit.Assert.assertEquals("Last 12 weeks", weeks.graphCaption)
-        org.junit.Assert.assertEquals("Includes Spotify", days.subtitle)
+        org.junit.Assert.assertEquals("Includes Last.fm", days.subtitle)
         org.junit.Assert.assertEquals("Your top songs, artists and genres", data.subtitle)
-        org.junit.Assert.assertEquals("Includes Spotify, Last.fm", com.aurix.studio.ui.screens.replayIncludes(
-            setOf(com.aurix.studio.data.imports.ImportSource.LASTFM, com.aurix.studio.data.imports.ImportSource.SPOTIFY),
+        org.junit.Assert.assertEquals("Includes YouTube Music, Last.fm", com.aurix.studio.ui.screens.replayIncludes(
+            setOf(com.aurix.studio.data.imports.ImportSource.LASTFM, com.aurix.studio.data.imports.ImportSource.TAKEOUT),
         ))
         org.junit.Assert.assertNull(com.aurix.studio.ui.screens.replayIncludes(emptySet()))
     }

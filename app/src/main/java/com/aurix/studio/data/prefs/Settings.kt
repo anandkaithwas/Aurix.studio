@@ -55,7 +55,7 @@ enum class CarLyricsStyle(val label: String, val detail: String) {
 /** Where lyrics come from; [detail] says what each is good for, in Settings → Lyrics → Sources (#51). */
 enum class LyricsSource(val label: String, val detail: String) {
     APPLE(tr(R.string.better_lyrics), tr(R.string.apple_music_s_lyrics_word_by)),
-    LYRICSPLUS(tr(R.string.lyricsplus), tr(R.string.apple_music_musixmatch_and_spotify_s)),
+    LYRICSPLUS(tr(R.string.lyricsplus), tr(R.string.apple_music_and_musixmatch_s)),
     BINI(tr(R.string.bini), tr(R.string.bini_detail)),
     QQ(tr(R.string.qq_portato), tr(R.string.qq_music_word_by_word_the)),
     LRCLIB("LRCLIB", tr(R.string.open_lyrics_database_line_by_line)),
@@ -550,7 +550,7 @@ data class GesturePrefs(
 
 /** Crossfade (1.8.7: moved out of [AppSettings] into a group of their own). */
 data class MixPrefs(
-    /** Crossfade: songs fade into each other when one runs into the next (after Spotify's), instead of stopping and starting. */
+    /** Crossfade: songs fade into each other when one runs into the next, instead of stopping and starting. */
     val on: Boolean = false,
     /** How long a crossfade lasts, in seconds, when it isn't [auto]. */
     val seconds: Int = 6,
@@ -752,7 +752,7 @@ enum class ShuffleButton(val label: String) {
 
 /**
  * Q1 (1.8.8.5, #428 #554 #568 #589 #599): Add to queue puts songs after everything already coming (as before), or next,
- * in the order added, as Spotify does: the first added plays next, the next after it, then the list carries on.
+ * in the order added: the first added plays next, the next after it, then the list carries on.
  */
 enum class AddToQueue(val label: String) {
     AT_THE_END(tr(R.string.add_to_queue_at_the_end)), NEXT_IN_ORDER(tr(R.string.add_to_queue_next_in_order)),
@@ -1803,7 +1803,7 @@ data class AppSettings(
      * the car's small media card reads as usual, while its full player shows the lyric card big.
      */
     val carLyricsKeepTitle: Boolean = false,
-    /** Android Auto shows Home and Library as cover tiles under section headings (like Spotify's), not plain lists. */
+    /** Android Auto shows Home and Library as cover tiles under section headings, not plain lists. */
     val autoGrid: Boolean = true,
     /** Shared links as youtube.com / youtu.be ones instead of music.youtube.com (Reddit R9; albums stay YouTube Music's). */
     val shareYoutubeLinks: Boolean = false,

@@ -367,7 +367,7 @@ private fun Note(text: String, modifier: Modifier = Modifier) {
         color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
-/** A song's name with its tempo and key, as Spotify's Mix shows them ("Not measured yet" until the scan has them). */
+/** A song's name with its tempo and key ("Not measured yet" until the scan has them). */
 @Composable
 private fun SongHeader(song: Song, side: TransitionSide?) {
     val tempo = side?.tempo?.takeIf { it.steady }

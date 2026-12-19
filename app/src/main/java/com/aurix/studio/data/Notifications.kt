@@ -24,7 +24,7 @@ object Notifications {
     const val REWIND = "rewind"
     const val RECOGNITION = "recognition"
     const val CONNECT = "connect"
-    /** "Time for a fresh Spotify download?" every few months (1.8.1), quiet: no sound, no pop-up. */
+    /** "Time for a fresh YouTube Music history?" every few months (1.8.1), quiet: no sound, no pop-up. */
     const val IMPORT_REMINDERS = "import_reminders"
     /** The monthly recap and milestones (1.8.5), each off unless its switch is turned on. */
     const val REPLAY_NEWS = "replay_news"

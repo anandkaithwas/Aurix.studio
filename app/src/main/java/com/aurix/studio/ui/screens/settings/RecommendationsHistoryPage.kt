@@ -78,7 +78,7 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
     val countAfter = b.playCountSeconds.takeIf { it in PlayCount.CHOICES } ?: PlayCount.DEFAULT_SEC
     val pausedUntil = b.historyPausedUntil.takeIf { HistoryPause.isPaused(it) } ?: 0L
 
-    // Histories from Spotify's data export, YouTube Music (Takeout) and Last.fm, plus YouTube Music's live history.
+    // Histories from YouTube Music (Takeout) and Last.fm, plus YouTube Music's live history.
     val imported by c.imports.summaries.collectAsState(emptyList())
     val teach by c.imports.teach.collectAsState()
     val counted by c.imports.counted.collectAsState()

@@ -33,7 +33,7 @@ object PlayCount {
 /**
  * Pausing history (#296, 1.8.1): for a while, or until it's turned back on, nothing Prism keeps of what you play or
  * search is written: no plays for Replay, Rewind and History, no "last played" for Recently played, no recent searches
- * or "Recently opened", and (signed in) no plays sent to your YouTube Music history. Like Spotify's private session,
+ * or "Recently opened", and (signed in) no plays sent to your YouTube Music history:
  * Last.fm gets no scrobbles or "now playing" meanwhile, and skipped suggestions aren't learned from: a pause leaves no
  * trace anywhere. Likes are still likes (and loved on Last.fm when that's on): they're something you did on purpose.
  * What's already kept stays.

@@ -6,18 +6,16 @@ import java.util.BitSet
 /**
  * The plays an earlier import of one source brought (1.8.1, repeat imports), to know a play in a newer download that is
  * already here: the same song within [WINDOW_MS] of the same time is the same play. That covers a fresh copy of the same
- * download (the same times), and Spotify's two histories, whose times differ: the account data's to the minute, the
- * extended one's to the second.
+ * download (the same times), and one whose times are only to the minute.
  *
- * The two histories can also name a song's artist differently (the account data the song's own artist, the extended
- * one the album's: "Calvin Harris" against "Calvin Harris, Rihanna", or a featured singer's song on another's album).
+ * Two downloads can also name a song's artist differently (one the song's own artist, the other the album's: "Calvin Harris" against "Calvin Harris, Rihanna", or a featured singer's song on another's album).
  * So a play whose song isn't found by its name is also looked for by its title alone, among stored songs whose artist
  * is related to its own ([related]): one name inside the other, or an artist both credits name. Two songs that share a
  * title but no artist (two different "Stay"s in the same minute) stay two plays.
  *
  * Each stored play stands for one play of the new download at most (a song skipped and played again a minute later is
- * two plays in both). Between the two Spotify histories the extended play is the whole story: where a newer download's
- * extended play meets an account-data play stored before, [absorb] says to [Hit.Upgrade] that row in place.
+ * two plays in both). Where a newer download has fuller details (an extended play) for
+ * a play stored before without them, [absorb] says to [Hit.Upgrade] that row in place.
  */
 internal class ImportedIndex private constructor(
     private val songs: Map<String, Plays>,
@@ -25,7 +23,7 @@ internal class ImportedIndex private constructor(
     private val byTitle: Map<String, List<String>>,
 ) {
     /**
-     * One song's stored plays, oldest first: their times, rows, and which were account-data plays (no Spotify id);
+     * One song's stored plays, oldest first: their times, rows, and which were account-data plays (no id of the source's);
      * [artist]: the artist as its first play names it.
      */
     private class Plays(val at: LongArray, val ids: LongArray, val plain: BitSet, val artist: String) {

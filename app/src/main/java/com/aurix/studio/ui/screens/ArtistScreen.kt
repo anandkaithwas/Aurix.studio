@@ -979,7 +979,7 @@ fun androidx.compose.foundation.lazy.LazyListScope.shelfItems(shelf: Shelf, whol
 fun BrowseScreen(id: String, params: String?, title: String, bottomPadding: Dp) {
     val c = LocalContainer.current
     val nav = LocalNavigator.current
-    // Genre and mood pages, minus regional shelves and playlists (Prism keeps to mostly English-language music).
+    // Genre and mood pages keep to the languages suggested (YouTubeMusic.browseShelves); an artist's own come whole.
     val load = rememberLoad("browse:$id:$params") {
         // A Home shelf's own page can be refused for the account and signed out alike (GitHub #171: New releases →
         // "Requested entity was not found"); the shelf it was opened from still has its items, so those show.
@@ -989,11 +989,7 @@ fun BrowseScreen(id: String, params: String?, title: String, bottomPadding: Dp) 
             if (e is kotlinx.coroutines.CancellationException) throw e
             ShelfPages.opened[id]?.let { listOf(it) } ?: throw e
         }
-        shelves.filter { !com.aurix.studio.data.meta.Genres.isRegional(it.title) }.map { sh ->
-            sh.copy(items = sh.items.filter { i ->
-                (i !is com.aurix.studio.data.model.MoodItem && i !is com.aurix.studio.data.model.PlaylistItem) || !com.aurix.studio.data.meta.Genres.isRegional(i.title)
-            })
-        }.filter { it.items.isNotEmpty() }
+        (if (id == "FEmusic_moods_and_genres_category") c.languages.moodPage(title, shelves) else shelves).filter { it.items.isNotEmpty() }
     }
     val onSong: (SongItem) -> Unit = { c.player.playTappedSingle(it.song) }
     var sort by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(ReleaseSort.NEWEST) }

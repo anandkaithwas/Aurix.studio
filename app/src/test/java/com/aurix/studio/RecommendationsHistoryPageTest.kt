@@ -302,7 +302,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         assertEquals(t(R.string.imp_prism_plays), valueOf(countFrom))
         // A source that isn't here yet leads to where it is brought in.
         tap(countFrom)
-        inSheet(ImportSource.SPOTIFY.label).performSemanticsAction(SemanticsActions.OnClick)
+        inSheet(ImportSource.TAKEOUT.label).performSemanticsAction(SemanticsActions.OnClick)
         compose.waitUntil(5_000) { navController!!.currentDestination?.route == Routes.BRING_HISTORY }
     }
 
@@ -336,7 +336,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         assertTrue(SettingsIndex.search("private session").any { it.title == pause })
         // Bring your history is no line of this page (it is Accounts & sharing's), and search still finds it.
         assertTrue(mine.none { it.title == bring })
-        assertTrue(SettingsIndex.search("spotify history").any { it.title == bring && it.page == SettingsPageId.ACCOUNTS_SHARING })
+        assertTrue(SettingsIndex.search("last.fm history").any { it.title == bring && it.page == SettingsPageId.ACCOUNTS_SHARING })
     }
 
     @Test fun atLargeTextNothingIsCutOff() {

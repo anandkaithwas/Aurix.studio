@@ -133,11 +133,7 @@ object SettingsMap {
             // Devices & connections: Android Auto, then links to the pages that are root entries now.
             "devices" to Alias(SettingsPageId.CAR),
             "connect" to Alias(SettingsPageId.SPEAKERS_TVS_BROWSER),
-            // Legacy route: open Accounts & sharing without a retired Discord subsection.
-            "discord" to Alias(SettingsPageId.ACCOUNTS_SHARING),
             "lastfm" to Alias(SettingsPageId.ACCOUNTS_SHARING, LAST_FM),
-            // Old Spotify account settings links now open Accounts & sharing at its remaining account controls.
-            "spotify" to Alias(SettingsPageId.ACCOUNTS_SHARING),
             "language" to Alias(SettingsPageId.LANGUAGE_REGION),
             "about" to Alias(SettingsPageId.BACKUP_ABOUT),
             // Not a page of the map: the licenses' own screen, opened from Backup & about.

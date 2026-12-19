@@ -14,7 +14,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Bringing a Spotify library (1.8.1): Liked Songs are liked as their songs are found, a playlist is made once every song
+ * Bringing a library (1.8.1): Liked Songs are liked as their songs are found, a playlist is made once every song
  * of it has been looked up (with the ones found) and gets later picks added, albums and artists once each. Nothing is
  * done twice, and a job carries on from a file after a restart.
  */
@@ -90,7 +90,7 @@ class LibraryJobTest {
         assertEquals(listOf("a", "b"), hands.playlists.values.single())
         assertEquals(listOf("c", "a"), hands.liked)
 
-        // Months later on Spotify: Mr. Brightside was taken out of Road trip, Dreams added; Everlong liked.
+        // Months later, in a newer download: Mr. Brightside was taken out of Road trip, Dreams added; Everlong liked.
         val newer = ParsedLibrary(
             liked = listOf(e, c, a),
             playlists = listOf(LibraryPlaylist("Road trip", listOf(a, d)), LibraryPlaylist("Gym", listOf(e))),
@@ -116,12 +116,12 @@ class LibraryJobTest {
         assertEquals(listOf("a", "b", "d"), hands.playlists.values.first())
     }
 
-    @Test fun aRenamedPlaylistIsFoundByItsSpotifyId() = runBlocking {
+    @Test fun aRenamedPlaylistIsFoundByItsOwnId() = runBlocking {
         val hands = Hands(mutableMapOf(a.key to s("a"), b.key to s("b")), mutableSetOf())
-        val first = ParsedLibrary(playlists = listOf(LibraryPlaylist("Road trip", listOf(a), uri = "spotify:playlist:1"), LibraryPlaylist("Road trip", listOf(b), uri = "spotify:playlist:2")))
+        val first = ParsedLibrary(playlists = listOf(LibraryPlaylist("Road trip", listOf(a), uri = "source:playlist:1"), LibraryPlaylist("Road trip", listOf(b), uri = "source:playlist:2")))
         var job = LibraryJob().plus(first, LibraryJob.LibraryChoice()).apply(hands)
         assertEquals("two playlists may share a name", 2, hands.playlists.size)
-        val renamed = ParsedLibrary(playlists = listOf(LibraryPlaylist("Summer 2026", listOf(a, b), uri = "spotify:playlist:1")))
+        val renamed = ParsedLibrary(playlists = listOf(LibraryPlaylist("Summer 2026", listOf(a, b), uri = "source:playlist:1")))
         job = job.plus(renamed, LibraryJob.LibraryChoice()).apply(hands)
         assertEquals(2, hands.playlists.size)
         assertEquals(listOf("a", "b"), hands.playlists.values.first())

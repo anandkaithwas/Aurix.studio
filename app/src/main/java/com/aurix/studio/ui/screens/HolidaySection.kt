@@ -53,7 +53,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Home's holiday section (1.8.0), as Spotify's and Apple Music's seasonal hubs are: "Thanksgiving" through November,
+ * Home's holiday section (1.8.0): "Thanksgiving" through November,
  * "Holiday music" through December, each of Prism's holiday mixes a card of its own cover. The cards cost nothing to
  * show; while they're shown on Wi-Fi the mixes are made ahead, one at a time ([com.aurix.studio.data.seasonal.SeasonalMixes.makeAhead]),
  * so opening one (its page, a long press, Play) is instant. Otherwise a mix is made when it's opened.

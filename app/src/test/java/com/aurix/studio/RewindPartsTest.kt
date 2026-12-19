@@ -106,6 +106,6 @@ class RewindPartsTest {
         assertEquals(listOf("mix", "radio"), found.map { it.songId })
         assertEquals(4, found.first().plays)
         assertEquals(4 * 180_000L, found.first().ms)
-        assertTrue(RewindParts.foundBy("RADIO") && RewindParts.foundBy("dj") && RewindParts.foundBy("blend") && !RewindParts.foundBy("spotify") && !RewindParts.foundBy(null))
+        assertTrue(RewindParts.foundBy("RADIO") && RewindParts.foundBy("dj") && RewindParts.foundBy("blend") && !RewindParts.foundBy("lastfm") && !RewindParts.foundBy(null))
     }
 }

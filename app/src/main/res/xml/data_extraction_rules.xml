@@ -4,21 +4,17 @@
      (RestoredInstall). Same list as backup_rules.xml. -->
 <data-extraction-rules>
     <cloud-backup>
-        <exclude domain="sharedpref" path="discord.xml" />
         <exclude domain="sharedpref" path="lastfm.xml" />
         <exclude domain="sharedpref" path="connect_remote.xml" />
         <exclude domain="sharedpref" path="connect_handoff.xml" />
-        <exclude domain="sharedpref" path="spotify_auth.xml" />
         <exclude domain="sharedpref" path="stream_ways.xml" />
         <!-- The sign-in page's cookie jar (Google's session): restored, Sign in would let the old session straight back in. -->
         <exclude domain="root" path="app_webview/" />
     </cloud-backup>
     <device-transfer>
-        <exclude domain="sharedpref" path="discord.xml" />
         <exclude domain="sharedpref" path="lastfm.xml" />
         <exclude domain="sharedpref" path="connect_remote.xml" />
         <exclude domain="sharedpref" path="connect_handoff.xml" />
-        <exclude domain="sharedpref" path="spotify_auth.xml" />
         <exclude domain="sharedpref" path="stream_ways.xml" />
         <!-- The sign-in page's cookie jar (Google's session): restored, Sign in would let the old session straight back in. -->
         <exclude domain="root" path="app_webview/" />

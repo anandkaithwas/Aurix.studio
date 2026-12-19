@@ -923,7 +923,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // Disliked songs are passed over when the queue reaches them on its own (tapping one still plays it), and so are
         // artists the listener doesn't want played when a radio or autoplay brought them (a playlist they picked plays as it is).
         val picked = c.queue.source.value.kind == QueueKind.RADIO || player.currentMediaItemIndex >= c.queue.autoplayStart.value.let { if (it < 0) Int.MAX_VALUE else it }
-        val unwanted = c.library.isDisliked(song.id) || (picked && c.exclusions.blocks(song))
+        val unwanted = c.library.isDisliked(song.id) || (picked && c.exclusions.byExcludedArtist(song))
         if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO && !c.queue.followingHost && unwanted && player.hasNextMediaItem()) {
             untrack()
             player.seekToNextMediaItem()
@@ -2502,7 +2502,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val excluded = trackedExcluded
         val ms = accumulatedMs
         accumulatedMs = 0
-        // History paused (#296): a private stretch, as Spotify's private session: no scrobbles, nothing learned from it.
+        // History paused (#296): a private stretch: no scrobbles, nothing learned from it.
         val paused = com.aurix.studio.data.HistoryPause.paused(c.settings.current.behavior)
         // Last.fm counts every stretch heard (#133); it scrobbles once the play is long enough.
         if (song != null && ms > 0 && !paused) c.lastFm.heard(song, ms)
@@ -3606,7 +3606,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     }
 }
 
-/** Normalization's level: songs are brought to this loudness (integrated LUFS, as Spotify and YouTube use). */
+/** Normalization's level: songs are brought to this loudness (integrated LUFS, as YouTube uses). */
 /** How YouTube says a song can't be played where the listener is (#93). */
 private val UNAVAILABLE = listOf("not available", "unavailable", "isn't available", "in your country")
 

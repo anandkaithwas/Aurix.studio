@@ -96,7 +96,7 @@ fun playerLoopFirst(settings: AppSettings, metered: Boolean, songChoice: CanvasS
 
 /**
  * The player's canvas for a song: Prism's animated cover and its music-video loop, with the same lookup order used by
- * next-song preparation and downloads. Spotify account sessions are no longer a canvas source.
+ * next-song preparation and downloads.
  */
 suspend fun playerCanvas(
     settings: AppSettings, song: com.aurix.studio.data.model.Song, repo: CanvasRepository,

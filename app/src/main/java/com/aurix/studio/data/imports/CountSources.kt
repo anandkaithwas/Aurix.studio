@@ -17,7 +17,7 @@ object CountSources {
 
     data class Row(val source: ImportSource, val state: State, val plays: Int, val counted: Boolean)
 
-    /** Every source in the page's order (Spotify, YouTube Music, Last.fm, then the live ones). */
+    /** Every source in the page's order (YouTube Music, Last.fm, then the live one). */
     fun rows(summaries: List<ImportSummary>, liveOn: Set<ImportSource>, counted: Set<ImportSource>): List<Row> {
         val plays = summaries.associate { it.origin to it.plays }
         return ImportSource.entries.map { s ->

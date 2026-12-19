@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * Q1 (1.8.8.5): five people asked for Add to queue to work as Spotify's does (#428, #554, #568, #589, #599). Today a song
+ * Q1 (1.8.8.5): five people asked for Add to queue to work in the order added (#428, #554, #568, #589, #599). Today a song
  * added while a playlist plays goes after the playlist's last song (#554). With "Next, in the order added" the first song
  * added plays next, the next one after it, and the playlist carries on after them.
  */

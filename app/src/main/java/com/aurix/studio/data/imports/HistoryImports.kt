@@ -30,7 +30,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
- * "Bring your history" (1.8.1): histories and libraries from Spotify's data download, Google Takeout and Last.fm, read
+ * "Bring your history" (1.8.1): histories and libraries from Google Takeout and Last.fm, read
  * on the phone, kept apart from Prism's own plays, matched to YouTube Music songs in the background, and counted where
  * the listener says. Nothing leaves the phone but the song searches matching needs (anonymous, as Prism's search) and
  * Last.fm's own answers.
@@ -83,7 +83,7 @@ class HistoryImports(private val c: AppContainer) {
 
     /**
      * Likes [songs] here as imported likes are (the account too only when "like on the account" is on; else kept in
-     * Prism): Spotify's Liked Songs both ways (1.8.1) uses it.
+     * Prism)..
      */
     suspend fun likeImported(songs: List<Song>) = hands.like(songs)
 
@@ -175,7 +175,7 @@ class HistoryImports(private val c: AppContainer) {
     }
 
     private val _remindMonths = MutableStateFlow(ImportReminders.months(prefs))
-    /** Months between reminders to bring a fresh Spotify or Takeout download (0: never); only once one was imported. */
+    /** Months between reminders to bring a fresh Takeout download (0: never); only once one was imported. */
     val remindMonths: StateFlow<Int> = _remindMonths
 
     fun setRemindMonths(months: Int) {
@@ -198,7 +198,7 @@ class HistoryImports(private val c: AppContainer) {
         var plays = 0
         var first = Long.MAX_VALUE
         var last = Long.MIN_VALUE
-        var library = ParsedLibrary()
+        val library = ParsedLibrary()
         val kinds = mutableSetOf<FileKind>()
         var skipped = 0
         var entries = 0
@@ -209,17 +209,12 @@ class HistoryImports(private val c: AppContainer) {
             if (p.timestamp > last) last = p.timestamp
             novelty.add(p)
         }
-        // Both histories in one download: the extended one alone (the account data's repeats it).
-        val extended = source == ImportSource.SPOTIFY && uris.any { u -> SpotifyExport.kindOf(nameOf(u)) == FileKind.SPOTIFY_EXTENDED || zipHasExtended(u) }
         for (u in uris) {
             val stream = c.app.contentResolver.openInputStream(u) ?: continue
             stream.use { s ->
                 when (source) {
-                    ImportSource.SPOTIFY -> SpotifyExport.read(nameOf(u), s, SpotifyExport.Options(accountHistory = !extended), count).let { r ->
-                        library += r.library; kinds += r.kinds; skipped += r.skippedFiles
-                    }
                     ImportSource.TAKEOUT -> if (TakeoutHistory.read(nameOf(u), s, onEntry = { entries++ }, onPlay = count)) kinds += FileKind.TAKEOUT_HISTORY else skipped++
-                    ImportSource.LASTFM, ImportSource.SPOTIFY_LIVE, ImportSource.YOUTUBE_LIVE -> Unit
+                    ImportSource.LASTFM, ImportSource.YOUTUBE_LIVE -> Unit
                 }
             }
         }
@@ -233,14 +228,6 @@ class HistoryImports(private val c: AppContainer) {
         )
     }
 
-    private fun zipHasExtended(u: Uri): Boolean = runCatching {
-        c.app.contentResolver.openInputStream(u)?.use { s ->
-            java.util.zip.ZipInputStream(s.buffered()).use { z ->
-                generateSequence { z.nextEntry }.any { SpotifyExport.kindOf(it.name) == FileKind.SPOTIFY_EXTENDED }
-            }
-        } ?: false
-    }.getOrDefault(false)
-
     /** What the listener chose to bring from what [preview] showed. */
     data class Choice(val history: Boolean = true, val library: LibraryJob.LibraryChoice = LibraryJob.LibraryChoice())
 
@@ -248,8 +235,7 @@ class HistoryImports(private val c: AppContainer) {
     suspend fun bring(source: ImportSource, uris: List<Uri>, choice: Choice, preview: ImportPreview): HistoryImporter.Stats? = lock.withLock {
         withContext(Dispatchers.IO) {
             val session = importer.session(source)
-            var library = ParsedLibrary()
-            val extended = FileKind.SPOTIFY_EXTENDED in preview.kinds
+            val library = ParsedLibrary()
             reading.value = Reading(source, 0)
             try {
                 for (u in uris) {
@@ -260,21 +246,14 @@ class HistoryImports(private val c: AppContainer) {
                         // The readers call back plainly; plays are stored a batch at a time between them.
                         val sink: (ParsedPlay) -> Unit = { p -> plays += p }
                         when (source) {
-                            ImportSource.SPOTIFY -> {
-                                // Read file by file so a long history is stored as it's read, not held whole.
-                                SpotifyExport.read(nameOf(u), s, SpotifyExport.Options(history = choice.history, accountHistory = !extended), batched(sink, plays) { runBlocking { drain() } })
-                                    .let { library += it.library }
-                            }
                             ImportSource.TAKEOUT -> if (choice.history) TakeoutHistory.read(nameOf(u), s, onPlay = batched(sink, plays) { runBlocking { drain() } })
-                            ImportSource.LASTFM, ImportSource.SPOTIFY_LIVE, ImportSource.YOUTUBE_LIVE -> Unit
+                            ImportSource.LASTFM, ImportSource.YOUTUBE_LIVE -> Unit
                         }
                     }
                     drain()
                 }
                 // What the library adds is told apart from the plays (a repeat may bring only new likes or playlist songs).
                 val stats = session.finish().let { s -> if (library.isEmpty) s else s.copy(library = addLibrary(library, choice.library)) }
-                // Legacy Spotify live plays also present in this export count once (the export's).
-                if (source == ImportSource.SPOTIFY) runCatching { c.db.spotify().dropLiveTwins(2 * 60_000L) }
                 // And YouTube Music (live)'s that a Takeout has (Takeout is the complete history).
                 if (source == ImportSource.TAKEOUT) runCatching { c.db.imports().dropYouTubeLiveTwins(YouTubeLive.TWIN_MS) }
                 noteImport(source)
@@ -376,11 +355,7 @@ class HistoryImports(private val c: AppContainer) {
      */
     suspend fun remove(source: ImportSource) = lock.withLock {
         withContext(Dispatchers.IO) {
-            val keep = if (source == ImportSource.SPOTIFY) {
-                val job = LibraryJob.load(jobFile).remembered()
-                if (job == LibraryJob()) jobFile.delete() else LibraryJob.save(jobFile, job)
-                emptySet()
-            } else LibraryJob.load(jobFile).keys
+            val keep = LibraryJob.load(jobFile).keys
             importer.remove(source, keep)
             setCounted(source, false)
             prefs.edit().remove(ImportReminders.lastKey(source)).remove(ImportReminders.remindedKey(source)).apply()

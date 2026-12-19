@@ -16,7 +16,7 @@ import java.time.Instant
 import java.time.ZoneOffset
 
 /**
- * The fresh-download reminder (1.8.1): never for anyone who hasn't imported Spotify (or Takeout), every 3 months by
+ * The fresh-download reminder (1.8.1): never for anyone who hasn't imported a Takeout, every 3 months by
  * default after the last import, Off means never, and once reminded the next is months away again.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -44,38 +44,37 @@ class ImportRemindersTest {
     }
 
     @Test fun threeMonthsByDefault() {
-        prefs.edit().putLong("last_import_spotify", at("2026-10-03T12:00:00Z")).commit()
+        prefs.edit().putLong("last_import_takeout", at("2026-10-03T12:00:00Z")).commit()
         assertEquals(3, ImportReminders.months(prefs))
         assertTrue(ImportReminders.wanted(prefs))
         assertEquals(emptyList<ImportSource>(), ImportReminders.due(prefs, at("2026-11-02T12:00:00Z"), utc))
         assertEquals(emptyList<ImportSource>(), ImportReminders.due(prefs, at("2027-01-03T11:59:00Z"), utc))
-        assertEquals(listOf(ImportSource.SPOTIFY), ImportReminders.due(prefs, at("2027-01-03T12:00:00Z"), utc))
+        assertEquals(listOf(ImportSource.TAKEOUT), ImportReminders.due(prefs, at("2027-01-03T12:00:00Z"), utc))
     }
 
     @Test fun offMeansNever() {
-        prefs.edit().putLong("last_import_spotify", at("2026-01-01T00:00:00Z")).putInt("remind_months", 0).commit()
+        prefs.edit().putLong("last_import_takeout", at("2026-01-01T00:00:00Z")).putInt("remind_months", 0).commit()
         assertEquals(0, ImportReminders.months(prefs))
         assertFalse(ImportReminders.wanted(prefs))
         assertEquals(emptyList<ImportSource>(), ImportReminders.due(prefs, at("2036-01-01T00:00:00Z"), utc))
     }
 
     @Test fun oneOrSixMonthsAndOnceRemindedTheNextIsMonthsAway() {
-        val last = mapOf(ImportSource.SPOTIFY to at("2026-01-31T09:00:00Z"), ImportSource.TAKEOUT to at("2026-03-01T09:00:00Z"))
-        assertEquals(listOf(ImportSource.SPOTIFY), ImportReminders.due(at("2026-03-01T08:00:00Z"), 1, last, emptyMap(), utc))
-        assertEquals(listOf(ImportSource.SPOTIFY, ImportSource.TAKEOUT), ImportReminders.due(at("2026-04-01T09:00:00Z"), 1, last, emptyMap(), utc))
+        val last = mapOf(ImportSource.TAKEOUT to at("2026-01-31T09:00:00Z"))
+        assertEquals(listOf(ImportSource.TAKEOUT), ImportReminders.due(at("2026-03-01T08:00:00Z"), 1, last, emptyMap(), utc))
+        assertEquals(listOf(ImportSource.TAKEOUT), ImportReminders.due(at("2026-04-01T09:00:00Z"), 1, last, emptyMap(), utc))
         assertEquals(emptyList<ImportSource>(), ImportReminders.due(at("2026-07-30T09:00:00Z"), 6, last, emptyMap(), utc))
-        assertEquals(listOf(ImportSource.SPOTIFY), ImportReminders.due(at("2026-07-31T09:00:00Z"), 6, last, emptyMap(), utc))
+        assertEquals(listOf(ImportSource.TAKEOUT), ImportReminders.due(at("2026-07-31T09:00:00Z"), 6, last, emptyMap(), utc))
         // Reminded on 31 July: the next one is six months on (no new import came).
-        val reminded = mapOf(ImportSource.SPOTIFY to at("2026-07-31T09:00:00Z"))
+        val reminded = mapOf(ImportSource.TAKEOUT to at("2026-07-31T09:00:00Z"))
         assertEquals(emptyList<ImportSource>(), ImportReminders.due(at("2026-08-15T09:00:00Z"), 6, last, reminded, utc))
-        assertEquals(listOf(ImportSource.SPOTIFY), ImportReminders.due(at("2027-01-31T09:00:00Z"), 6, last, reminded + (ImportSource.TAKEOUT to at("2026-09-01T09:00:00Z")), utc))
+        assertEquals(listOf(ImportSource.TAKEOUT), ImportReminders.due(at("2027-01-31T09:00:00Z"), 6, last, reminded, utc))
         // An odd stored value reads as the default.
         prefs.edit().putInt("remind_months", 5).commit()
         assertEquals(3, ImportReminders.months(prefs))
     }
 
     @Test fun freshDownloadPages() {
-        assertEquals("https://www.spotify.com/account/privacy/", ImportReminders.requestUrl(ImportSource.SPOTIFY))
         assertEquals("https://takeout.google.com/", ImportReminders.requestUrl(ImportSource.TAKEOUT))
     }
 }

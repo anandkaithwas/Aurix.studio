@@ -54,6 +54,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -266,6 +267,8 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
         val dialWanted = signedIn && layoutNow.any { it.visible && it.key == HomeSections.SPEED_DIAL }
         val known = knownShelves()
         earlyPicks.value = null
+        // The four languages' own shelves, asked for while YouTube's Home loads.
+        val own = c.scope.async { runCatching { c.languages.ownShelves() }.getOrDefault(emptyList()) }
         val (fresh, pages) = c.ytm.fullHomePages(
             pages = 3, maxPages = 8,
             satisfied = { got -> matchShelves(wanted, got, known).size == wanted.size && (!picksOn || got.quickPicks(owner) != null) && (!dialWanted || got.speedDial(owner) != null) },
@@ -291,7 +294,7 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
                 // #372: the tiles in YouTube's own order, by kind: is a first page of playlists how YouTube sent it?
                 fresh.speedDialOrderLine(owner),
         )
-        (fresh + kept).also { homeShelfCache.value = it }
+        c.languages.home(fresh + kept, own.await()).also { homeShelfCache.value = it }
     }
     // The last Home (from this session, else kept on the phone) shows until the new one is in: no spinner at start.
     val lastHome by produceState(homeShelfCache.value.ifEmpty { null }) {
@@ -320,7 +323,9 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
         val placed = ytShelves.values
         val extra = if (settings.autoAddSections) extraShelves(shelves, known, placed, picks, shelves.quickPicks(settings.accountName), dial, settings.home.hideKinds)
             .map { HomeSectionConfig(shelfKey(it.title), it.title) } else emptyList()
-        HomeSections.inSeason(settings.home.layout, today).filter { it.visible } + extra
+        HomeSections.inSeason(settings.home.layout, today)
+            // The holiday mixes are English ones.
+            .filter { it.visible && !(c.languages.on && it.key == HomeSections.SEASONAL) } + extra
     }
     // Last month's recap (1.8.5), part of the Replay section: looked for once while Home is open.
     val recap = rememberRecapCard(wanted = layout.any { it.key == HomeSections.REPLAY })
@@ -771,7 +776,7 @@ private fun HomeTopRow(greeting: String, today: String, showGreeting: Boolean) {
             // Settings, Home screen, Continue line hides it.
             if (settings.home.continueLine) ContextLine()
         } else Spacer(Modifier.weight(1f))
-        // Podcasts live a tap away from Home (as on Spotify's), in the same quiet round button as Customize.
+        // Podcasts live a tap away from Home, in the same quiet round button as Customize.
         // With the top Customize button off, Podcasts moves over into its place, beside the account.
         // Settings → Home screen → "Podcasts button" off (#28): Podcasts opens from Library instead.
         if (settings.home.podcastsButton) com.aurix.studio.ui.components.RoundAction(PrismIcons.Podcasts, tr(R.string.podcasts)) { nav.go(Routes.PODCASTS) }
@@ -1323,7 +1328,7 @@ private fun ReplayTeaser(cfg: HomeSectionConfig, now: Long) {
     // Spotlight (the default) is the big card below; the other styles show the year so far as a few cards or rows:
     // the time listened, the top song and the top artist, each opening Replay.
     val top = soFar.topSong to soFar.topArtist
-    // The card counts imported histories too when they're switched on, but doesn't say "Includes Spotify" (owner,
+    // The card counts imported histories too when they're switched on, but doesn't say "Includes Last.fm" (owner,
     // 1.8.1): Replay itself and its story still do.
     if (cfg.style != SectionStyle.HERO) {
         val open: () -> Unit = { if (rewind) c.rewindRequest.value = year; nav.go(Routes.REPLAY) }

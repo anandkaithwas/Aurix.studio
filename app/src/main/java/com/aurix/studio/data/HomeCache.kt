@@ -5,6 +5,7 @@ import com.aurix.studio.data.innertube.InnerTube
 import com.aurix.studio.data.innertube.Parser
 import com.aurix.studio.data.model.Shelf
 import com.aurix.studio.data.model.Song
+import com.aurix.studio.data.model.SongItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -23,10 +24,13 @@ import java.io.File
 class HomeCache(dir: File) {
     private val file = File(dir, "home/feed.json")
 
+    /** What of the kept Home may show ([com.aurix.studio.data.lang.SuggestLanguages]); null: all of it. */
+    @Volatile var sift: ((List<Shelf>) -> List<Shelf>)? = null
+
     /** The shelves of the last Home, or null when none is kept. Parsed off the main thread. */
     suspend fun read(): List<Shelf>? = withContext(Dispatchers.IO) {
         if (!file.exists()) return@withContext null
-        runCatching { Json.parseToJsonElement(file.readText()).jsonArray.flatMap { Parser.shelves(it) }.distinctBy { it.title } }
+        runCatching { Json.parseToJsonElement(file.readText()).jsonArray.flatMap { Parser.shelves(it) }.distinctBy { it.title }.let { s -> sift?.invoke(s) ?: s } }
             .onFailure { Log.w(TAG, "couldn't read the kept Home", it) }
             .getOrNull()?.takeIf { it.isNotEmpty() }
     }
@@ -63,7 +67,8 @@ class HomeCache(dir: File) {
         if (!picksFile.exists()) return@withContext null
         runCatching { InnerTube.json.decodeFromString(KeptPicks.serializer(), picksFile.readText()) }
             .onFailure { Log.w(TAG, "couldn't read the kept Quick picks", it) }.getOrNull()
-            ?.takeIf { it.day == day && it.account == account }?.songs?.takeIf { it.isNotEmpty() }
+            ?.takeIf { it.day == day && it.account == account }?.songs
+            ?.let { s -> sift?.invoke(listOf(Shelf("", items = s.map(::SongItem))))?.let { l -> l.flatMap { it.items }.filterIsInstance<SongItem>().map { it.song } } ?: s }?.takeIf { it.isNotEmpty() }
     }
 
     suspend fun writePicks(day: String, account: String, songs: List<Song>) = withContext(Dispatchers.IO) {

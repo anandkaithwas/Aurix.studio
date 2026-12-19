@@ -32,7 +32,7 @@ import kotlin.math.abs
  * The matcher's benchmark (1.8.1, plan §3): a gold set of songs (charts, songs not in English, and traps: live and
  * remastered versions, titles several artists share, featured artists, symbols in names), each with the YouTube Music
  * song it is, run against YouTube Music's answers recorded once (`match-bench/answers.json`), so it gives the same
- * result every run. Two ways a song arrives: with its length (Spotify's extended history knows it) and without
+ * result every run. Two ways a song arrives: with its length (some histories know it) and without
  * (account data, playlists, Last.fm). Reported: how many matches are sure, and how many sure ones are right; a sure
  * match must never be wrong in the first 100 and ≥ 97% right in all.
  *
@@ -55,7 +55,7 @@ class MatchBenchmarkTest {
         val title: String, val artist: String, val album: String? = null, val kind: String,
         /** The YouTube Music song it is; null: not on YouTube Music as asked (the matcher mustn't be sure). */
         val expect: String? = null,
-        /** The song's length as Spotify would give it (the labelled song's, give or take a second). */
+        /** The song's length as a history would give it (the labelled song's, give or take a second). */
         val ms: Long = 0,
     )
 
@@ -167,7 +167,7 @@ class MatchBenchmarkTest {
         val plain = if (ImportKeys.versionMarks(g.title).isEmpty())
             byArtist.firstOrNull { ImportKeys.core(it.title) == ImportKeys.core(g.title) && ImportKeys.versionMarks(it.title).isEmpty() } else null
         val pick = whole ?: plain
-        // Spotify's length is YouTube's give or take a second.
+        // The given length is YouTube's give or take a second.
         val jitter = (g.title.hashCode() % 1000).toLong()
         return g.copy(expect = pick?.id, ms = pick?.let { it.sec * 1000L + jitter } ?: 0)
     }

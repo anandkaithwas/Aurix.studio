@@ -74,7 +74,7 @@ class RewindSlidesRenderTest {
 
     private fun song(i: Int, title: String = "Song $i") = SongPlays("song$i", 40 - i, (40 - i) * 200_000L, title, "Artist with a rather long name $i", null, null, 200, null, "Artist $i")
 
-    private fun story(includes: String? = "Includes Spotify, Last.fm, YouTube Music"): ReplayStory {
+    private fun story(includes: String? = "Includes YouTube Music, Last.fm"): ReplayStory {
         val songs = (0 until 12).map { if (it == 0) song(0, long) else song(it) }
         // A year that leans to evenings and weekends, with a quiet summer.
         val days = List(365) { d -> if (d % 9 == 4 || d in 180..200) 0L else (d % 37 + 1) * 120_000L }

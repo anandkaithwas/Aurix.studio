@@ -265,7 +265,7 @@ class BringOverTest {
         assertNull(BringOver.mergeSong(tvOnly, tvOnly.copy(lastPlayed = 100)))
         // A preference of a kind the TV doesn't keep, or of a file, is left out.
         assertEquals(emptyMap<String, String>(), BringOver.mergePrefs("lyric_offsets", emptyMap<String, Any>(), mapOf("local:9" to "l:5", id(9) to "x:5")))
-        assertEquals(emptyMap<String, String>(), BringOver.mergePrefs("discord", emptyMap<String, Any>(), mapOf("token" to "s:secret")))
+        assertEquals(emptyMap<String, String>(), BringOver.mergePrefs("connect_remote", emptyMap<String, Any>(), mapOf("token" to "s:secret")))
     }
 
     private fun SharedPreferences.dump() = all.toString()

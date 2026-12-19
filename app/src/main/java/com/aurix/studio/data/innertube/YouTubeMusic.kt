@@ -420,6 +420,11 @@ class YouTubeMusic(
 
     // ---------------------------------------------------------------- Home & explore
 
+    /** Keeps suggested shelves and songs' radios to the languages suggested ([com.aurix.studio.data.lang.SuggestLanguages]); null: as they come. */
+    @Volatile var siftShelves: ((List<Shelf>) -> List<Shelf>)? = null
+    @Volatile var siftRadio: ((List<Song>, String?, String) -> List<Song>)? = null
+    private fun List<Shelf>.sifted() = siftShelves?.invoke(this) ?: this
+
     suspend fun home(continuation: String? = null): HomeFeed {
         val res = if (continuation == null) browse("FEmusic_home") else continueBrowse(continuation)
         // Continuation pages carry a (stale) "contents" block too; the next token lives in "continuationContents".
@@ -445,24 +450,26 @@ class YouTubeMusic(
         var res = browse("FEmusic_home")
         raw += res
         all += Parser.shelves(res)
-        onPage(all)
+        onPage(all.sifted())
         var next = Parser.continuation(res.obj("continuationContents") ?: res.obj("contents"))
         var n = 1
         while (next != null && (n < pages || (n < maxPages && !satisfied(all)))) {
             res = runCatching { continueBrowse(next!!) }.getOrNull() ?: break
             raw += res
             all += Parser.shelves(res)
-            onPage(all)
+            onPage(all.sifted())
             next = Parser.continuation(res.obj("continuationContents") ?: res.obj("contents"))
             n++
         }
-        return all.distinctBy { it.title } to raw
+        return all.distinctBy { it.title }.sifted() to raw
     }
 
     /** D40 (1.8.3): kept for a day when the app gives a [moodsCache] (Home, Search and the Moods page all ask). */
     var moodsCache: com.aurix.studio.data.MoodsCache? = null
 
-    suspend fun moodsAndGenres(): List<Shelf> = moodsCache?.get(api.pageLanguage, { browse("FEmusic_moods_and_genres") }, Parser::shelves)
+    suspend fun moodsAndGenres(): List<Shelf> = allMoodsAndGenres().sifted()
+
+    private suspend fun allMoodsAndGenres(): List<Shelf> = moodsCache?.get(api.pageLanguage, { browse("FEmusic_moods_and_genres") }, Parser::shelves)
         ?: Parser.shelves(browse("FEmusic_moods_and_genres"))
 
     /**
@@ -476,7 +483,7 @@ class YouTubeMusic(
      * what was checked is what everyone gets.
      */
     suspend fun explore(): List<Shelf> =
-        Explore.music(Parser.shelves(api.postAnonymous("browse", buildJsonObject { put("browseId", "FEmusic_explore") })))
+        Explore.music(Parser.shelves(api.postAnonymous("browse", buildJsonObject { put("browseId", "FEmusic_explore") }))).sifted()
 
     /** The charts of [country] (a [ChartCountry.code]), or of the country YouTube picks for the listener when null. */
     suspend fun charts(country: String? = null): ChartsPage = Explore.charts(
@@ -484,11 +491,12 @@ class YouTubeMusic(
             put("browseId", "FEmusic_charts")
             if (country != null) putJsonObject("formData") { putJsonArray("selectedValues") { add(country) } }
         }),
-    )
+    ).let { it.copy(shelves = it.shelves.sifted()) }
 
     suspend fun browseShelves(browseId: String, params: String? = null): List<Shelf> {
         val res = browse(browseId, params)
-        val shelves = Parser.shelves(res)
+        // Moods, genres and Home's "See all" pages are suggestions; an artist's are what was looked for.
+        val shelves = Parser.shelves(res).let { if (browseId.startsWith("FEmusic_") && "library" !in browseId && "liked" !in browseId) it.sifted() else it }
         // A list of songs on its own (an artist's "From your library" opened whole, #69) comes a page at a time.
         val only = shelves.singleOrNull()?.takeIf { s -> s.items.isNotEmpty() && s.items.all { it is SongItem } } ?: return shelves
         var token = Parser.continuation(res.findFirst("musicShelfRenderer") ?: res.findFirst("musicPlaylistShelfRenderer"))
@@ -942,7 +950,7 @@ class YouTubeMusic(
         val relatedId = tabs.firstNotNullOfOrNull { t ->
             t.str("tabRenderer", "endpoint", "browseEndpoint", "browseId")?.takeIf { it.startsWith("MPTR") }
         }
-        return NextResult(songs, cont, lyricsId, counterparts, counterpartSongs, relatedId)
+        return NextResult(playlistId?.let { siftRadio?.invoke(songs, videoId, it) } ?: songs, cont, lyricsId, counterparts, counterpartSongs, relatedId)
     }
 
     /**

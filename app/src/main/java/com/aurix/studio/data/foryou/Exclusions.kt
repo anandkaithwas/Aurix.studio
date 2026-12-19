@@ -19,7 +19,7 @@ data class Excluded(val id: String, val name: String, val thumbnail: String? = n
  *   (a sleep or kids' playlist, a song played for someone else). Replay still counts them.
  * Kept on the phone (`exclusions` prefs).
  */
-class Exclusions(context: Context) {
+class Exclusions(context: Context, private val suits: (Song) -> Boolean = { true }) {
     private val prefs = context.getSharedPreferences("exclusions", Context.MODE_PRIVATE)
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -55,11 +55,14 @@ class Exclusions(context: Context) {
     fun isPlaylistExcluded(id: String?) = id != null && _playlists.value.any { it.id == id }
     fun isSongExcluded(id: String) = _songs.value.any { it.id == id }
 
-    /** Not to be recommended or played by Prism's own picks: any of its artists is one the listener doesn't want. */
-    fun blocks(song: Song): Boolean = song.artists.any { isArtistExcluded(it.id, it.name) }
+    /** Any of its artists is one the listener doesn't want. */
+    fun byExcludedArtist(song: Song): Boolean = song.artists.any { isArtistExcluded(it.id, it.name) }
+
+    /** Not to be recommended or played by Prism's own picks: an excluded artist's, or in a language that isn't suggested. */
+    fun blocks(song: Song): Boolean = byExcludedArtist(song) || !suits(song)
 
     /** A play of [song] from the queue started from [originId] that shouldn't count towards taste. */
-    fun outOfTaste(song: Song, originId: String?): Boolean = isSongExcluded(song.id) || isPlaylistExcluded(originId) || blocks(song)
+    fun outOfTaste(song: Song, originId: String?): Boolean = isSongExcluded(song.id) || isPlaylistExcluded(originId) || byExcludedArtist(song)
 
     private fun same(a: Excluded, b: Excluded) = a.id == b.id || a.name.equals(b.name, ignoreCase = true)
 

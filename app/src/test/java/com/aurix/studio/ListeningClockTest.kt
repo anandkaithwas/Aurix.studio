@@ -30,7 +30,7 @@ import kotlin.random.Random
 /**
  * Replay's listening clock and calendar (1.8.5): time per weekday and hour, per day, and the top songs of one hour,
  * grouped in SQL in the listener's own time zone. Checked against the same sums done in Kotlin with java.time, for
- * Prism's plays alone and with imported Spotify plays, and at the edges: midnight, Sunday to Monday, both DST change
+ * Prism's plays alone and with imported Last.fm plays, and at the edges: midnight, Sunday to Monday, both DST change
  * days, a half-hour zone.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -47,7 +47,7 @@ class ListeningClockTest {
     private fun zone(id: String): ZoneId { TimeZone.setDefault(TimeZone.getTimeZone(id)); return ZoneId.of(id) }
 
     private val prism get() = PrismPlays(db.plays())
-    private val withSpotify get() = CountedPlays(listOf(ImportSource.SPOTIFY), db.counted(), db.plays())
+    private val withLastFm get() = CountedPlays(listOf(ImportSource.LASTFM), db.counted(), db.plays())
 
     /** A play as Replay counts it: song (null = an imported play not matched), time, length. */
     private data class P(val songId: String?, val at: Long, val ms: Long)
@@ -91,7 +91,7 @@ class ListeningClockTest {
     // --- Random histories against plain Kotlin ---
 
     /** ~3,000 Prism plays and ~1,200 imported over two years, a DST zone; and the same asked for a part of it. */
-    @Test fun matchesKotlinForPrismAndWithSpotify() = runBlocking {
+    @Test fun matchesKotlinForPrismAndWithLastFm() = runBlocking {
         val z = zone("America/New_York")
         songs(60)
         val r = Random(7)
@@ -100,7 +100,7 @@ class ListeningClockTest {
         prismPlays.forEach { db.plays().insert(PlayEventEntity(songId = it.songId!!, timestamp = it.at, playedMs = it.ms, excluded = r.nextInt(9) == 0)) }
         val imported = (0 until 1_200).map { i ->
             ImportedPlayEntity(
-                origin = "spotify", timestamp = from + i * ((to - from) / 1_200) + r.nextLong(1_000), playedMs = if (i % 13 == 0) 4_000 else 20_000 + r.nextLong(200_000),
+                origin = "lastfm", timestamp = from + i * ((to - from) / 1_200) + r.nextLong(1_000), playedMs = if (i % 13 == 0) 4_000 else 20_000 + r.nextLong(200_000),
                 estimated = i % 17 == 0, title = "Title $i", artist = "A", songKey = "k$i", matchedId = if (i % 5 == 0) null else "s${r.nextInt(60)}",
             )
         }
@@ -116,16 +116,16 @@ class ListeningClockTest {
             assertEquals("Aurix.Studio byDay $a..$b", expectedDays(inRange(prismPlays), z), days(prism, a, b))
             assertEquals("the view with no source counted = Aurix.Studio", hours(prism, a, b), hours(CountedPlays(emptyList(), db.counted(), db.plays()), a, b))
             assertEquals("…and its days", days(prism, a, b), days(CountedPlays(emptyList(), db.counted(), db.plays()), a, b))
-            assertEquals("with Spotify byHour $a..$b", expectedHours(inRange(all), z), hours(withSpotify, a, b))
-            assertEquals("with Spotify byDay $a..$b", expectedDays(inRange(all), z), days(withSpotify, a, b))
+            assertEquals("with Last.fm byHour $a..$b", expectedHours(inRange(all), z), hours(withLastFm, a, b))
+            assertEquals("with Last.fm byDay $a..$b", expectedDays(inRange(all), z), days(withLastFm, a, b))
             for (h in listOf(0, 7, 13, 23)) {
                 assertTop(expectedTop(inRange(prismPlays), z, h), prism, a, b, h, 10)
-                assertTop(expectedTop(inRange(all), z, h), withSpotify, a, b, h, 10)
+                assertTop(expectedTop(inRange(all), z, h), withLastFm, a, b, h, 10)
             }
         }
         // Every play lands in exactly one hour and one day.
-        assertEquals(all.size, hours(withSpotify, from, to).sumOf { it.plays })
-        assertEquals(all.sumOf { it.ms }, days(withSpotify, from, to).sumOf { it.ms })
+        assertEquals(all.size, hours(withLastFm, from, to).sumOf { it.plays })
+        assertEquals(all.sumOf { it.ms }, days(withLastFm, from, to).sumOf { it.ms })
     }
 
     // --- Edges ---
@@ -139,7 +139,7 @@ class ListeningClockTest {
         val monday = sunday.plusSeconds(1)
         db.plays().insert(PlayEventEntity(songId = "s0", timestamp = sunday.toInstant().toEpochMilli(), playedMs = 60_000))
         db.plays().insert(PlayEventEntity(songId = "s1", timestamp = monday.toInstant().toEpochMilli(), playedMs = 90_000))
-        for (s in listOf(prism, withSpotify)) {
+        for (s in listOf(prism, withLastFm)) {
             assertEquals(listOf(HourTotal(0, 0, 90_000, 1), HourTotal(6, 23, 60_000, 1)), hours(s, 0, Long.MAX_VALUE))
             assertEquals(listOf(DayTotal("2026-06-14", 60_000, 1), DayTotal("2026-06-15", 90_000, 1)), days(s, 0, Long.MAX_VALUE))
             assertEquals(listOf("s0"), s.topSongsInHour(0, Long.MAX_VALUE, 23, 5).map { it.songId })
@@ -160,7 +160,7 @@ class ListeningClockTest {
             "2026-10-25T22:59:59Z" to "s2", // 23:59:59 CET
             "2026-10-25T23:00:00Z" to "s2", // 00:00 CET, Monday the 26th
         ).forEach { (t, s) -> db.plays().insert(PlayEventEntity(songId = s, timestamp = at(t), playedMs = 30_000)) }
-        for (s in listOf(prism, withSpotify)) {
+        for (s in listOf(prism, withLastFm)) {
             assertEquals(
                 listOf(HourTotal(0, 0, 30_000, 1), HourTotal(6, 0, 30_000, 1), HourTotal(6, 1, 30_000, 1), HourTotal(6, 2, 60_000, 2), HourTotal(6, 3, 30_000, 1), HourTotal(6, 23, 30_000, 1)),
                 hours(s, 0, Long.MAX_VALUE),
@@ -182,7 +182,7 @@ class ListeningClockTest {
         db.plays().insert(PlayEventEntity(songId = "s0", timestamp = at("2026-06-14T18:29:59Z"), playedMs = 40_000))
         db.plays().insert(PlayEventEntity(songId = "s1", timestamp = at("2026-06-14T18:30:00Z"), playedMs = 50_000))
         db.plays().insert(PlayEventEntity(songId = "s1", timestamp = at("2026-06-15T03:45:00Z"), playedMs = 70_000)) // 09:15
-        for (s in listOf(prism, withSpotify)) {
+        for (s in listOf(prism, withLastFm)) {
             assertEquals(listOf(HourTotal(0, 0, 50_000, 1), HourTotal(0, 9, 70_000, 1), HourTotal(6, 23, 40_000, 1)), hours(s, 0, Long.MAX_VALUE))
             assertEquals(listOf(DayTotal("2026-06-14", 40_000, 1), DayTotal("2026-06-15", 120_000, 2)), days(s, 0, Long.MAX_VALUE))
             assertEquals(listOf("s1"), s.topSongsInHour(0, Long.MAX_VALUE, 9, 5).map { it.songId })
@@ -194,13 +194,13 @@ class ListeningClockTest {
         zone("UTC")
         songs(1)
         db.imports().insertPlays(listOf(
-            ImportedPlayEntity(origin = "spotify", timestamp = at("2026-05-01T08:10:00Z"), playedMs = 100_000, title = "X", artist = "Y", songKey = "x|y"),
-            ImportedPlayEntity(origin = "spotify", timestamp = at("2026-05-01T08:20:00Z"), playedMs = 60_000, title = "T", artist = "A", songKey = "t|a", matchedId = "s0"),
-            ImportedPlayEntity(origin = "spotify", timestamp = at("2026-05-01T08:30:00Z"), playedMs = 5_000, title = "T", artist = "A", songKey = "t|a", matchedId = "s0"),
+            ImportedPlayEntity(origin = "lastfm", timestamp = at("2026-05-01T08:10:00Z"), playedMs = 100_000, title = "X", artist = "Y", songKey = "x|y"),
+            ImportedPlayEntity(origin = "lastfm", timestamp = at("2026-05-01T08:20:00Z"), playedMs = 60_000, title = "T", artist = "A", songKey = "t|a", matchedId = "s0"),
+            ImportedPlayEntity(origin = "lastfm", timestamp = at("2026-05-01T08:30:00Z"), playedMs = 5_000, title = "T", artist = "A", songKey = "t|a", matchedId = "s0"),
         ))
-        assertEquals(listOf(HourTotal(4, 8, 160_000, 2)), hours(withSpotify, 0, Long.MAX_VALUE))
-        assertEquals(listOf(DayTotal("2026-05-01", 160_000, 2)), days(withSpotify, 0, Long.MAX_VALUE))
-        val top = withSpotify.topSongsInHour(0, Long.MAX_VALUE, 8, 5)
+        assertEquals(listOf(HourTotal(4, 8, 160_000, 2)), hours(withLastFm, 0, Long.MAX_VALUE))
+        assertEquals(listOf(DayTotal("2026-05-01", 160_000, 2)), days(withLastFm, 0, Long.MAX_VALUE))
+        val top = withLastFm.topSongsInHour(0, Long.MAX_VALUE, 8, 5)
         assertEquals(listOf(Triple("s0", 1, 60_000L)), top.map { Triple(it.songId, it.plays, it.ms) })
         assertEquals("Aurix.Studio alone: nothing", emptyList<HourTotal>(), hours(prism, 0, Long.MAX_VALUE))
     }

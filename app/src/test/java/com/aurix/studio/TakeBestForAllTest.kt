@@ -26,7 +26,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 /**
- * #541 (1.8.8.5): the Spotify import, for a listener with hundreds of songs in "Needs a look": "Take the best match for
+ * #541 (1.8.8.5): an import, for a listener with hundreds of songs in "Needs a look": "Take the best match for
  * all" gives every waiting song its first match at once, and the import lets them untick playlists, which then
  * don't come in.
  */
@@ -42,7 +42,7 @@ class TakeBestForAllTest {
 
     @Test fun fiveHundredWaitingSongsAllGetTheirFirstMatch() = runBlocking {
         val n = 500
-        val session = importer.session(ImportSource.SPOTIFY)
+        val session = importer.session(ImportSource.LASTFM)
         (0 until n).forEach { i -> session.add(ParsedPlay(1_700_000_000_000L + i * 60_000L, 200_000, "Song $i", "Artist $i")) }
         // And one the matcher found nothing for: it has no match to take, so it stays waiting.
         session.add(ParsedPlay(1_600_000_000_000L, 200_000, "Lost song", "Nobody"))
@@ -74,7 +74,7 @@ class TakeBestForAllTest {
             playlists = listOf(
                 LibraryPlaylist("Gym", listOf(track("A"), track("B"))),
                 LibraryPlaylist("Old stuff", listOf(track("C"))),
-                // Spotify lets two playlists share a name: each is ticked on its own.
+                // Two playlists can share a name: each is ticked on its own.
                 LibraryPlaylist("Gym", listOf(track("D"))),
             ),
         )

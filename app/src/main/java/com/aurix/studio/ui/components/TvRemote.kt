@@ -216,7 +216,7 @@ fun TvBringProgress(state: com.aurix.studio.connect.Handoff.Bringing, onTryAgain
 
 /**
  * "Sign in on Living room TV?": the phone's account goes to the TV only once the listener says yes here (plan §4).
- * Discord and Last.fm stay on the phone.
+ * Last.fm stays on the phone.
  */
 @Composable
 fun TvSignInAsk(tv: PrismDevice, onDone: () -> Unit) {

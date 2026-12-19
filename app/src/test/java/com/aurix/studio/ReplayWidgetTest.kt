@@ -132,7 +132,7 @@ class ReplayWidgetTest {
         assertEquals("3 plays · 1h 30m", ReplayWidgets.songStat(plays("a", "A", "X", 3, 90), hours = true))
     }
 
-    /** In the database: Prism's own plays only, or with Spotify's counted ("Count history from"), as Replay asks. */
+    /** In the database: Prism's own plays only, or with Last.fm's counted ("Count history from"), as Replay asks. */
     @Test fun followsTheHistoriesReplayCounts() = runBlocking {
         val db = Room.inMemoryDatabaseBuilder(RuntimeEnvironment.getApplication(), PrismDatabase::class.java).allowMainThreadQueries().build()
         try {
@@ -142,9 +142,9 @@ class ReplayWidgetTest {
             db.plays().insert(PlayEventEntity(songId = "p1", timestamp = at("2026-11-10T10:00:00Z"), playedMs = 240_000))
             db.songs().upsert(song("p0", "Creep", "Radiohead").toEntity())
             db.plays().insert(PlayEventEntity(songId = "p0", timestamp = at("2026-11-05T10:00:00Z"), playedMs = 900_000))
-            // Spotify's data download: Anti-Hero three times this week.
+            // Last.fm's scrobbles: Anti-Hero three times this week.
             val importer = HistoryImporter(db)
-            val session = importer.session(ImportSource.SPOTIFY)
+            val session = importer.session(ImportSource.LASTFM)
             listOf("2026-11-09T08:00:00Z", "2026-11-10T08:00:00Z", "2026-11-11T08:00:00Z").forEach {
                 session.add(ParsedPlay(timestamp = at(it), playedMs = 200_000, title = "Anti-Hero", artist = "Taylor Swift"))
             }
@@ -155,9 +155,9 @@ class ReplayWidgetTest {
             val prismOnly = ReplayWidgets.week(PrismPlays(db.plays()), now, ZoneOffset.UTC, DayOfWeek.MONDAY)
             assertEquals("Aurix.Studio's own plays: Starboy (last week's Creep isn't this week)", "p1", prismOnly.song?.songId)
             assertEquals("The Weeknd", prismOnly.artist?.artistName)
-            val withSpotify = ReplayWidgets.week(CountedPlays(listOf(ImportSource.SPOTIFY), db.counted(), db.plays()), now, ZoneOffset.UTC, DayOfWeek.MONDAY)
-            assertEquals("counting Spotify: Anti-Hero", "ah", withSpotify.song?.songId)
-            assertEquals("Taylor Swift", withSpotify.artist?.artistName)
+            val withLastFm = ReplayWidgets.week(CountedPlays(listOf(ImportSource.LASTFM), db.counted(), db.plays()), now, ZoneOffset.UTC, DayOfWeek.MONDAY)
+            assertEquals("counting Last.fm: Anti-Hero", "ah", withLastFm.song?.songId)
+            assertEquals("Taylor Swift", withLastFm.artist?.artistName)
         } finally {
             db.close()
         }

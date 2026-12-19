@@ -81,7 +81,7 @@ class SettingsIndexTest {
     /**
      * The groups whose title isn't written `tr(R.string.…)` in the call itself: a page's groups object
      * (`group(PlayerGroups.layout)`, its `val layout get() = tr(R.string.layout)`), a title kept in a `val` of the file
-     * (`group(coverTitle)`), or one shown only in a state (`group(if (…) tr(R.string.spotify) else null, …)`). Each is read
+     * (`group(coverTitle)`), or one shown only in a state (`group(if (…) tr(R.string.…) else null, …)`). Each is read
      * back to its string; a title that can't be (anything else but `null`) fails, so no group's title escapes the check.
      */
     private fun namedGroups(pages: List<String>): List<String> {

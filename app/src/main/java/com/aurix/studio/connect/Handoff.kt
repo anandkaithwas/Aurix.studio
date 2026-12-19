@@ -469,7 +469,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
         return null
     }
 
-    /** A phone's sign-in: only a TV takes one (and only the sign-in's own settings; Discord and Last.fm never come). */
+    /** A phone's sign-in: only a TV takes one (and only the sign-in's own settings; Last.fm never comes). */
     override fun signIn(values: Map<String, String>, account: String, from: String): String? {
         if (!isTv) return tr(R.string.tv_not_a_tv, name)
         val signIn = values.filterKeys { it in SIGN_IN_KEYS }

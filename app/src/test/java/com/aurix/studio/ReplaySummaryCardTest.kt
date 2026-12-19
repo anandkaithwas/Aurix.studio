@@ -75,7 +75,7 @@ class ReplaySummaryCardTest {
     )
 
     private fun shoot(name: String, width: Dp, ownFont: Boolean) {
-        val long = "Includes Spotify, Last.fm, YouTube Music"
+        val long = "Includes YouTube Music, Last.fm"
         val cases = titles.flatMap { listOf(it to null, it to long) }
         compose.setContent {
             PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {

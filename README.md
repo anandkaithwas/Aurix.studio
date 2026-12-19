@@ -145,8 +145,8 @@ Big lyrics, music videos and Sing, with screens made for a remote. Your phone ca
 | **Play anywhere** | Send music to Chromecast, Google TV and other speakers and TVs on your Wi-Fi. Control Aurix.Studio from a browser, or move playback to another phone. |
 | **Listen together** | Phones on the same Wi-Fi play in step, and friends can add songs to your queue. Make a shared Blend playlist with a friend from a QR code. |
 | **Music videos** | Switch any song to its official video in one tap, with the lyrics still in sync. |
-| **Bring your history** | Bring in your plays and playlists from Spotify's data download, YouTube Music or Last.fm. They stay on your phone. |
-| **Connect other services** | Optional Last.fm scrobbling and Discord status. Spotify connects through a free developer app you make yourself, not a regular Spotify sign-in, and Aurix.Studio walks you through it. |
+| **Bring your history** | Bring in your plays from YouTube Music or Last.fm. They stay on your phone. |
+| **Connect other services** | Optional Last.fm scrobbling. |
 | **Android Auto** | Your library, your mixes, and lyrics on the car screen. |
 | **Your language** | Aurix.Studio comes in 31 languages. They were translated by AI (Claude), so [corrections are welcome](CONTRIBUTING.md#translations). |
 | **Slower phones** | Performance mode is one switch that makes Aurix.Studio much lighter to run. |
@@ -167,7 +167,7 @@ Aurix.Studio connects directly from your phone to YouTube Music, to lyric servic
 - **Song recognition** sends an audio fingerprint to Shazam, never the sound itself.
 - **Lyrics translation** and some pronunciation guides send the lyrics' text to Google Translate.
 - **Share to LRCLIB** sends lyrics you synced yourself to [LRCLIB](https://lrclib.net), only when you tap it. It shows you everything first: the song's title, artist, album, length and the lyrics. No account and nothing about you.
-- **Extras you turn on,** such as Last.fm, Spotify, Discord, Wikipedia bios and RSS podcasts, talk to those services.
+- **Extras you turn on,** such as Last.fm, Wikipedia bios and RSS podcasts, talk to those services.
 
 Listen Together, Blend and moving playback to another phone only talk to other devices on your Wi-Fi, and only while they're open.
 
@@ -182,8 +182,7 @@ Aurix.Studio doesn't copy artwork, fonts or code from other apps, but many of it
 **Ideas**
 
 - **Apple Music:** artist pages, starred album tracks, artist name styles, animated covers and Sing's controls. **BitChord**, itself modeled on Apple Music, inspired the player.
-- **Spotify:** Daily Mixes, Release Radar, Smart Shuffle, Blend, Crossfade, DJ-style mixing, share cards, and Listen Together (from Spotify Jam). **Spotify Wrapped** inspired Replay and Rewind.
-- **Spotify Connect** and **Apple's Handoff:** playing on and moving music between devices. Open-source projects such as [pychromecast](https://github.com/home-assistant-libs/pychromecast) and [node-castv2](https://github.com/thibauts/node-castv2) document how Google Cast works.
+- **Apple's Handoff:** playing on and moving music between devices. Open-source projects such as [pychromecast](https://github.com/home-assistant-libs/pychromecast) and [node-castv2](https://github.com/thibauts/node-castv2) document how Google Cast works.
 
 **Sources and code**
 
