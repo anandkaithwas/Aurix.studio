@@ -5743,4 +5743,16 @@
     <string name="larger_cover_info">在「卡片」樣式的迷你播放器上顯示稍大一些的專輯封面。</string>
     <string name="larger_cover_keywords">迷你播放器 更大 較大 放大 封面 封面圖片 專輯封面 卡片 mini player cover</string>
     <string name="larger_cover_needs">卡片樣式</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">用你的音樂打造的現場 DJ 組曲</string>
+    <string name="dj_screen_active">已開啟 · 正在為此待播清單排序與混音</string>
+    <string name="dj_screen_inactive">已關閉 · 一般播放</string>
+    <string name="dj_screen_queue_ready">待播清單中的歌曲：%1$d</string>
+    <string name="dj_screen_rescan">重新掃描待播清單</string>
+    <string name="dj_screen_energy_curve">組曲能量</string>
+    <string name="dj_screen_energy_info">「%1$s」讓能量保持平穩。「%2$s」逐首提升能量。「%3$s」在接近尾聲時降低能量。</string>
+    <string name="dj_screen_no_up_next">這首之後沒有歌曲了。</string>
+    <string name="dj_screen_footer">AI DJ 會處理目前的待播清單。不在這支手機上的歌曲會等待 Wi-Fi，除非你允許使用行動數據。</string>
+    <string name="dj_screen_new_set">建立新的 DJ 組曲</string>
 </resources>

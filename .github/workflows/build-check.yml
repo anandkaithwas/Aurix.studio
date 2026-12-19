@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - aurix-rebrand-complete
+      - 'fix/**'
 
 permissions:
   contents: read
@@ -44,6 +45,15 @@ jobs:
       - name: Run unit tests
         if: ${{ !cancelled() && steps.apk.outcome == 'success' }}
         run: ./gradlew :app:testDebugUnitTest --no-daemon --continue
+
+      - name: Upload AI DJ screen pictures
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: dj-screen-pictures
+          path: app/build/dj-screen
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload test report
         if: ${{ failure() }}

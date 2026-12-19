@@ -5833,4 +5833,16 @@
     <string name="larger_cover_info">Een iets grotere albumcover in de minispeler met de stijl Kaart.</string>
     <string name="larger_cover_keywords">minispeler mini player groter vergroten cover hoes albumhoes artwork kaart</string>
     <string name="larger_cover_needs">Stijl Kaart</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">Een live DJ-set, gevormd door jouw muziek</string>
+    <string name="dj_screen_active">Aan · ordent en mixt deze wachtrij</string>
+    <string name="dj_screen_inactive">Uit · normaal afspelen</string>
+    <string name="dj_screen_queue_ready">Nummers in de wachtrij: %1$d</string>
+    <string name="dj_screen_rescan">Wachtrij opnieuw scannen</string>
+    <string name="dj_screen_energy_curve">Energie van de set</string>
+    <string name="dj_screen_energy_info">%1$s houdt de energie gelijk. %2$s verhoogt die nummer voor nummer. %3$s verlaagt die tegen het einde.</string>
+    <string name="dj_screen_no_up_next">Geen nummers meer na dit nummer.</string>
+    <string name="dj_screen_footer">AI DJ werkt met de huidige wachtrij. Nummers die niet op deze telefoon staan, wachten op wifi, tenzij je mobiele data toestaat.</string>
+    <string name="dj_screen_new_set">Nieuwe DJ-set maken</string>
 </resources>

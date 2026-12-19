@@ -5923,4 +5923,16 @@
     <string name="larger_cover_info">Une pochette d’album un peu plus grande dans le mini-lecteur au style Carte.</string>
     <string name="larger_cover_keywords">mini-lecteur mini lecteur plus grand agrandir pochette illustration image album carte cover</string>
     <string name="larger_cover_needs">Style Carte</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">Un set DJ en direct, façonné par votre musique</string>
+    <string name="dj_screen_active">Activé · organise et mixe cette file d’attente</string>
+    <string name="dj_screen_inactive">Désactivé · lecture normale</string>
+    <string name="dj_screen_queue_ready">Titres dans la file d’attente : %1$d</string>
+    <string name="dj_screen_rescan">Analyser à nouveau la file d’attente</string>
+    <string name="dj_screen_energy_curve">Énergie du set</string>
+    <string name="dj_screen_energy_info">« %1$s » garde une énergie constante. « %2$s » l’augmente titre après titre. « %3$s » la réduit vers la fin.</string>
+    <string name="dj_screen_no_up_next">Aucun autre titre après celui-ci.</string>
+    <string name="dj_screen_footer">AI DJ utilise la file d’attente actuelle. Les titres absents de ce téléphone attendent le Wi-Fi, sauf si vous autorisez les données mobiles.</string>
+    <string name="dj_screen_new_set">Créer un nouveau set DJ</string>
 </resources>

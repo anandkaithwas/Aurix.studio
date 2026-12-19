@@ -6013,4 +6013,16 @@
     <string name="larger_cover_info">O něco větší obal alba v minipřehrávači ve stylu Karta.</string>
     <string name="larger_cover_keywords">minipřehrávač větší zvětšit obal obrázek obal alba karta mini player cover</string>
     <string name="larger_cover_needs">Styl Karta</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">Živý DJ set podle tvé hudby</string>
+    <string name="dj_screen_active">Zapnuto · řadí a mixuje tuto frontu</string>
+    <string name="dj_screen_inactive">Vypnuto · běžné přehrávání</string>
+    <string name="dj_screen_queue_ready">Skladby ve frontě: %1$d</string>
+    <string name="dj_screen_rescan">Znovu projít frontu</string>
+    <string name="dj_screen_energy_curve">Energie setu</string>
+    <string name="dj_screen_energy_info">%1$s drží energii vyrovnanou. %2$s ji zvyšuje skladbu po skladbě. %3$s ji ke konci snižuje.</string>
+    <string name="dj_screen_no_up_next">Po této už žádné další skladby nejsou.</string>
+    <string name="dj_screen_footer">AI DJ pracuje s aktuální frontou. Skladby, které nejsou v tomto telefonu, čekají na Wi-Fi, pokud nepovolíš mobilní data.</string>
+    <string name="dj_screen_new_set">Vytvořit nový DJ set</string>
 </resources>

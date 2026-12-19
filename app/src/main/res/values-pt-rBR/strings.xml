@@ -5923,4 +5923,16 @@
     <string name="larger_cover_info">Uma capa do álbum um pouco maior no miniplayer no estilo Cartão.</string>
     <string name="larger_cover_keywords">miniplayer mini player maior aumentar capa arte imagem álbum cartão cover</string>
     <string name="larger_cover_needs">Estilo Cartão</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">Um set de DJ ao vivo, feito com a sua música</string>
+    <string name="dj_screen_active">Ativado · organizando e mixando esta fila</string>
+    <string name="dj_screen_inactive">Desativado · reprodução normal</string>
+    <string name="dj_screen_queue_ready">Músicas na fila: %1$d</string>
+    <string name="dj_screen_rescan">Analisar a fila de novo</string>
+    <string name="dj_screen_energy_curve">Energia do set</string>
+    <string name="dj_screen_energy_info">%1$s mantém a energia estável. %2$s aumenta a cada música. %3$s diminui perto do fim.</string>
+    <string name="dj_screen_no_up_next">Não há mais músicas depois desta.</string>
+    <string name="dj_screen_footer">O AI DJ funciona na fila atual. As músicas que não estão neste celular esperam pelo Wi-Fi, a menos que você permita os dados móveis.</string>
+    <string name="dj_screen_new_set">Criar um novo set de DJ</string>
 </resources>

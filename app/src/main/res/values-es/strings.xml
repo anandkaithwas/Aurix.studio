@@ -5923,4 +5923,16 @@
     <string name="larger_cover_info">Una portada del álbum un poco más grande en el minirreproductor con estilo Tarjeta.</string>
     <string name="larger_cover_keywords">minirreproductor mini reproductor más grande agrandar portada carátula imagen álbum tarjeta cover</string>
     <string name="larger_cover_needs">Estilo Tarjeta</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">Una sesión de DJ en vivo, hecha con tu música</string>
+    <string name="dj_screen_active">Activado · ordenando y mezclando esta cola</string>
+    <string name="dj_screen_inactive">Desactivado · reproducción normal</string>
+    <string name="dj_screen_queue_ready">Canciones en la cola: %1$d</string>
+    <string name="dj_screen_rescan">Volver a analizar la cola</string>
+    <string name="dj_screen_energy_curve">Energía de la sesión</string>
+    <string name="dj_screen_energy_info">%1$s mantiene la energía estable. %2$s la sube canción a canción. %3$s la baja hacia el final.</string>
+    <string name="dj_screen_no_up_next">No hay más canciones después de esta.</string>
+    <string name="dj_screen_footer">AI DJ funciona con la cola actual. Las canciones que no están en este teléfono esperan al Wi-Fi, salvo que permitas los datos móviles.</string>
+    <string name="dj_screen_new_set">Crear una nueva sesión de DJ</string>
 </resources>

@@ -34,6 +34,7 @@ import org.robolectric.Shadows.shadowOf
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.TimeUnit
 
 /**
  * 1.8.9 (I84): while casting, the phone's own player turns its audio track off ([Cast.soundHere]) so it decodes
@@ -58,20 +59,27 @@ class CastNoRunAheadTest {
 
     private fun audioOff(p: Player) = C.TRACK_TYPE_AUDIO in p.trackSelectionParameters.disabledTrackTypes
 
+    /**
+     * Lets 20 ms pass, on Robolectric's clock too: it stands still by itself, and Media3's playback thread waits on it
+     * for its next round of work, so without this how far the player got was down to chance.
+     */
+    private fun step() {
+        shadowOf(Looper.getMainLooper()).idleFor(20, TimeUnit.MILLISECONDS)
+        Thread.sleep(20)
+    }
+
     private fun waitFor(what: String, timeoutMs: Long = 15_000, ok: () -> Boolean) {
         val until = System.currentTimeMillis() + timeoutMs
         while (!ok()) {
             assertTrue("timed out waiting for $what (opened=$opened)", System.currentTimeMillis() < until)
-            shadowOf(Looper.getMainLooper()).idle()
-            Thread.sleep(20)
+            step()
         }
     }
 
     private fun idleFor(ms: Long) {
         val until = System.currentTimeMillis() + ms
         while (System.currentTimeMillis() < until) {
-            shadowOf(Looper.getMainLooper()).idle()
-            Thread.sleep(20)
+            step()
         }
     }
 

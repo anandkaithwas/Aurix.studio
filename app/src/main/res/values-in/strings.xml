@@ -5743,4 +5743,16 @@
     <string name="larger_cover_info">Sampul album sedikit lebih besar di pemutar mini bergaya Kartu.</string>
     <string name="larger_cover_keywords">pemutar mini mini player lebih besar perbesar sampul cover artwork gambar album kartu</string>
     <string name="larger_cover_needs">Gaya Kartu</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">Set DJ langsung yang dibentuk dari musikmu</string>
+    <string name="dj_screen_active">Aktif · menyusun dan me-mix antrean ini</string>
+    <string name="dj_screen_inactive">Nonaktif · pemutaran biasa</string>
+    <string name="dj_screen_queue_ready">Lagu di antrean: %1$d</string>
+    <string name="dj_screen_rescan">Pindai ulang antrean</string>
+    <string name="dj_screen_energy_curve">Energi set</string>
+    <string name="dj_screen_energy_info">%1$s menjaga energi tetap rata. %2$s menaikkannya lagu demi lagu. %3$s menurunkannya menjelang akhir.</string>
+    <string name="dj_screen_no_up_next">Tidak ada lagu lagi setelah ini.</string>
+    <string name="dj_screen_footer">AI DJ bekerja pada antrean saat ini. Lagu yang tidak ada di ponsel ini menunggu Wi-Fi kecuali kamu mengizinkan data seluler.</string>
+    <string name="dj_screen_new_set">Buat set DJ baru</string>
 </resources>

@@ -5743,4 +5743,16 @@
     <string name="larger_cover_info">Ảnh bìa album lớn hơn một chút trên trình phát thu nhỏ kiểu Thẻ.</string>
     <string name="larger_cover_keywords">trình phát thu nhỏ mini player lớn hơn to hơn phóng to ảnh bìa album thẻ cover</string>
     <string name="larger_cover_needs">Kiểu Thẻ</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">Set DJ trực tiếp tạo từ nhạc của bạn</string>
+    <string name="dj_screen_active">Đang bật · sắp xếp và phối danh sách chờ này</string>
+    <string name="dj_screen_inactive">Đang tắt · phát bình thường</string>
+    <string name="dj_screen_queue_ready">Bài hát trong danh sách chờ: %1$d</string>
+    <string name="dj_screen_rescan">Quét lại danh sách chờ</string>
+    <string name="dj_screen_energy_curve">Năng lượng của set</string>
+    <string name="dj_screen_energy_info">%1$s giữ năng lượng ổn định. %2$s nâng dần qua từng bài. %3$s hạ dần về cuối.</string>
+    <string name="dj_screen_no_up_next">Không còn bài hát nào sau bài này.</string>
+    <string name="dj_screen_footer">AI DJ hoạt động trên danh sách chờ hiện tại. Bài hát không có trên điện thoại này sẽ chờ Wi-Fi, trừ khi bạn cho phép dùng dữ liệu di động.</string>
+    <string name="dj_screen_new_set">Tạo set DJ mới</string>
 </resources>

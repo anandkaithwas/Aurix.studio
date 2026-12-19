@@ -5833,4 +5833,16 @@
     <string name="larger_cover_info">Ett lite större albumomslag i minispelaren med stilen Kort.</string>
     <string name="larger_cover_keywords">minispelare mini player större förstora omslag bild albumomslag kort cover</string>
     <string name="larger_cover_needs">Stilen Kort</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">Ett live-DJ-set format av din musik</string>
+    <string name="dj_screen_active">På · ordnar och mixar den här kön</string>
+    <string name="dj_screen_inactive">Av · vanlig uppspelning</string>
+    <string name="dj_screen_queue_ready">Låtar i kön: %1$d</string>
+    <string name="dj_screen_rescan">Skanna kön igen</string>
+    <string name="dj_screen_energy_curve">Setets energi</string>
+    <string name="dj_screen_energy_info">%1$s håller energin jämn. %2$s höjer den låt för låt. %3$s sänker den mot slutet.</string>
+    <string name="dj_screen_no_up_next">Inga fler låtar efter den här.</string>
+    <string name="dj_screen_footer">AI DJ arbetar med den aktuella kön. Låtar som inte finns på den här telefonen väntar på wifi om du inte tillåter mobildata.</string>
+    <string name="dj_screen_new_set">Skapa ett nytt DJ-set</string>
 </resources>

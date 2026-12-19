@@ -1,0 +1,141 @@
+package com.aurix.studio
+
+import android.app.Application
+import android.graphics.Bitmap
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import com.aurix.studio.data.model.ArtistRef
+import com.aurix.studio.data.model.Song
+import com.aurix.studio.data.prefs.AppSettings
+import com.aurix.studio.data.prefs.ThemeMode
+import com.aurix.studio.playback.DjFlow
+import com.aurix.studio.playback.DjProgress
+import com.aurix.studio.playback.QueueEntry
+import com.aurix.studio.ui.LocalNavigator
+import com.aurix.studio.ui.Navigator
+import com.aurix.studio.ui.screens.DjScreen
+import com.aurix.studio.ui.screens.DjScreenActions
+import com.aurix.studio.ui.screens.DjScreenContent
+import com.aurix.studio.ui.screens.DjScreenState
+import com.aurix.studio.ui.theme.LocalContainer
+import com.aurix.studio.ui.theme.PrismTheme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/** The AI DJ page: what it offers in each state, and how it looks (pictures in `build/dj-screen/`). */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w360dp-h1500dp-xhdpi", application = Application::class)
+class DjScreenTest {
+    @get:Rule val compose = createComposeRule()
+
+    private val made = lazy { AppContainer(RuntimeEnvironment.getApplication()) }
+    private val c by made
+    @org.junit.After fun close() = made.closeAfterTest()
+
+    private fun entry(i: Int, id: String = "s$i") =
+        QueueEntry(i, Song(id, "Test song number $i with a rather long title", listOf(ArtistRef("Test artist $i")), durationSec = 200), "$id#$i")
+
+    private val set = (0..5).map { entry(it) }
+    private val mixing = DjScreenState(
+        on = true, progress = DjProgress(looked = 3, all = 5, keyed = 2, needNetwork = 1), flow = DjFlow.BUILD,
+        queueSize = 6, current = set[0].song, playing = true, upcoming = set.drop(1),
+    )
+
+    private fun show(dark: Boolean = true, fontScale: Float = 1f, page: @Composable () -> Unit) {
+        compose.setContent {
+            val nav = Navigator(androidx.navigation.compose.rememberNavController(), openPlayer = {})
+            val d = LocalDensity.current
+            PrismTheme(AppSettings(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT), artworkColor = null) {
+                CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav, LocalDensity provides Density(d.density, fontScale)) {
+                    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { page() }
+                }
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    private fun shot(name: String) {
+        val dir = File("build/dj-screen").apply { mkdirs() }
+        File(dir, "$name.png").outputStream().use { compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    @Test fun withNothingPlayingItOpensAndCannotBeTurnedOn() {
+        show { DjScreen(0.dp) }
+        compose.onNodeWithTag("aiDjToggle").assertIsOff().assertIsNotEnabled()
+        compose.onNodeWithText(tr(R.string.a_dj_set_needs_more_than)).assertExists()
+        compose.onNodeWithText(tr(R.string.widget_nothing)).assertExists()
+        shot("empty-dark")
+    }
+
+    @Test fun offWithAQueueItCanBeTurnedOn() {
+        var on: Boolean? = null
+        show { DjScreenContent(mixing.copy(on = false, progress = null), DjScreenActions(setOn = { on = it }), 0.dp) }
+        compose.onNodeWithTag("aiDjToggle").assertIsOff().assertIsEnabled().performClick()
+        assertEquals(true, on)
+        assertTrue(compose.onAllNodesWithText(tr(R.string.dj_screen_new_set)).fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test fun onItShowsTheWholeSetAndEveryControlWorks() {
+        val did = mutableListOf<String>()
+        val act = DjScreenActions(
+            setFlow = { did += it.name }, newSet = { did += "new" }, rescan = { did += "scan $it" },
+            previous = { did += "previous" }, togglePlay = { did += "toggle" }, next = { did += "next" },
+        )
+        show { DjScreenContent(mixing, act, 0.dp) }
+        compose.onNodeWithTag("aiDjToggle").assertIsOn()
+        compose.onNodeWithTag("aiDjStatus").assertExists()
+        for (e in set) compose.onNodeWithText(e.song.title).assertExists()
+        compose.onNodeWithText(DjFlow.WIND_DOWN.label).performClick()
+        compose.onNodeWithText(tr(R.string.dj_screen_new_set)).performClick()
+        // A song waits for Wi-Fi: the button offers mobile data instead of a plain new scan.
+        compose.onNodeWithText(tr(R.string.use_mobile_data)).performClick()
+        for (t in listOf(R.string.widget_previous, R.string.widget_pause, R.string.widget_next)) compose.onNodeWithContentDescription(tr(t)).performClick()
+        assertEquals(listOf("WIND_DOWN", "new", "scan true", "previous", "toggle", "next"), did)
+        shot("on-dark")
+    }
+
+    @Test fun theSameSongTwiceInTheQueueIsFine() {
+        show { DjScreenContent(mixing.copy(upcoming = listOf(entry(1, "same"), entry(2, "same"))), DjScreenActions(), 0.dp) }
+        compose.onNodeWithText(entry(2).song.title).assertExists()
+    }
+
+    @Test fun drawnLight() {
+        show(dark = false) { DjScreenContent(mixing, DjScreenActions(), 0.dp) }
+        shot("on-light")
+    }
+
+    @Test @Config(qualifiers = "w320dp-h2000dp-xhdpi") fun drawnOnASmallPhoneWithLargeText() {
+        show(fontScale = 1.5f) { DjScreenContent(mixing, DjScreenActions(), 0.dp) }
+        shot("on-320-large-text")
+    }
+}

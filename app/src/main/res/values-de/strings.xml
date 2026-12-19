@@ -5833,4 +5833,16 @@
     <string name="larger_cover_info">Ein etwas größeres Albumcover im Miniplayer im Stil „Karte“.</string>
     <string name="larger_cover_keywords">miniplayer mini player größer groß vergrößern cover bild albumcover karte artwork</string>
     <string name="larger_cover_needs">Stil „Karte“</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">Ein Live-DJ-Set aus deiner Musik</string>
+    <string name="dj_screen_active">An · ordnet und mixt diese Warteschlange</string>
+    <string name="dj_screen_inactive">Aus · normale Wiedergabe</string>
+    <string name="dj_screen_queue_ready">Songs in der Warteschlange: %1$d</string>
+    <string name="dj_screen_rescan">Warteschlange erneut scannen</string>
+    <string name="dj_screen_energy_curve">Energie des Sets</string>
+    <string name="dj_screen_energy_info">„%1$s“ hält die Energie konstant. „%2$s“ erhöht sie Song für Song. „%3$s“ senkt sie zum Ende hin.</string>
+    <string name="dj_screen_no_up_next">Nach diesem Song kommt nichts mehr.</string>
+    <string name="dj_screen_footer">AI DJ arbeitet mit der aktuellen Warteschlange. Songs, die nicht auf diesem Handy sind, warten auf WLAN, außer du erlaubst mobile Daten.</string>
+    <string name="dj_screen_new_set">Neues DJ-Set erstellen</string>
 </resources>

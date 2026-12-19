@@ -5833,4 +5833,16 @@
     <string name="larger_cover_info">Bahagyang mas malaking album cover sa mini player na Card ang istilo.</string>
     <string name="larger_cover_keywords">mini player mas malaki palakihin larger bigger cover artwork album art card</string>
     <string name="larger_cover_needs">Istilong Card</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">Live na DJ set na hinubog ng musika mo</string>
+    <string name="dj_screen_active">Naka-on · inaayos at mini-mix ang queue na ito</string>
+    <string name="dj_screen_inactive">Naka-off · karaniwang pag-play</string>
+    <string name="dj_screen_queue_ready">Mga kanta sa queue: %1$d</string>
+    <string name="dj_screen_rescan">I-scan ulit ang queue</string>
+    <string name="dj_screen_energy_curve">Enerhiya ng set</string>
+    <string name="dj_screen_energy_info">Pinapanatiling pantay ng %1$s ang enerhiya. Itinataas ito ng %2$s sa bawat kanta. Ibinababa ito ng %3$s bago matapos.</string>
+    <string name="dj_screen_no_up_next">Wala nang kanta pagkatapos nito.</string>
+    <string name="dj_screen_footer">Gumagana ang AI DJ sa kasalukuyang queue. Naghihintay ng Wi-Fi ang mga kantang wala sa teleponong ito maliban kung papayagan mo ang mobile data.</string>
+    <string name="dj_screen_new_set">Gumawa ng bagong DJ set</string>
 </resources>

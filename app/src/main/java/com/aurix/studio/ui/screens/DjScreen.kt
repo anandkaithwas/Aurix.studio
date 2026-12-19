@@ -5,185 +5,199 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.R
-import com.aurix.studio.tr
+import com.aurix.studio.data.model.Song
 import com.aurix.studio.playback.DjFlow
+import com.aurix.studio.playback.DjProgress
 import com.aurix.studio.playback.DjStatus
+import com.aurix.studio.playback.QueueEntry
+import com.aurix.studio.tr
 import com.aurix.studio.ui.components.Artwork
-import com.aurix.studio.ui.components.PrismButton
+import com.aurix.studio.ui.components.ChoiceFlow
 import com.aurix.studio.ui.components.PrismOutlinedButton
-import com.aurix.studio.ui.components.PrismTextButton
 import com.aurix.studio.ui.components.PrismSwitch
-import com.aurix.studio.ui.components.SectionHeader
+import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.RoundAction
+import com.aurix.studio.ui.components.SubPage
 import com.aurix.studio.ui.theme.LocalContainer
+import com.aurix.studio.ui.theme.LocalUi
 import com.aurix.studio.ui.theme.PrismIcons
 
+/** The fewest songs a DJ set can be made of. */
+private const val MIN_SET = 2
+
+/** What the AI DJ page shows. */
+data class DjScreenState(
+    val on: Boolean = false,
+    val progress: DjProgress? = null,
+    val flow: DjFlow = DjFlow.STEADY,
+    val queueSize: Int = 0,
+    val current: Song? = null,
+    val playing: Boolean = false,
+    /** The songs still to come, in the order they'll play. */
+    val upcoming: List<QueueEntry> = emptyList(),
+) {
+    val canTurnOn: Boolean get() = queueSize >= MIN_SET
+}
+
+/** What can be done on the AI DJ page. */
+class DjScreenActions(
+    val setOn: (Boolean) -> Unit = {},
+    val setFlow: (DjFlow) -> Unit = {},
+    val newSet: () -> Unit = {},
+    /** Looks at the songs again; true: mobile data may be used for it. */
+    val rescan: (Boolean) -> Unit = {},
+    val previous: () -> Unit = {},
+    val togglePlay: () -> Unit = {},
+    val next: () -> Unit = {},
+)
+
+/** The AI DJ's own page: DJ mode's switch and state, the set's energy, what's playing and the whole set to come. */
 @Composable
-fun DjScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
+fun DjScreen(bottomPadding: Dp) {
     val c = LocalContainer.current
     val player = c.player
     val settings by c.settings.flow.collectAsState()
-    val enabled by c.dj.on.collectAsState()
+    val on by c.dj.on.collectAsState()
     val progress by c.dj.progress.collectAsState()
     val queue by player.queue.collectAsState()
     val current by player.currentSong.collectAsState()
     val playing by player.isPlaying.collectAsState()
     val upNext by player.upNext.collectAsState()
-    val hasQueue = queue.size >= 2
-    // Snapshot delegated Compose state once so Kotlin can smart-cast it safely.
-    val currentProgress = progress
-    val status = DjStatus.of(currentProgress)
+    val upcoming = remember(queue, upNext) { queue.associateBy { it.index }.let { byIndex -> upNext.mapNotNull(byIndex::get) } }
+    DjScreenContent(
+        DjScreenState(on, progress, settings.djFlow, queue.size, current, playing, upcoming),
+        DjScreenActions(
+            setOn = player::setDjMode,
+            setFlow = { c.settings.setDjFlow(it) },
+            newSet = { c.dj.newSet() },
+            rescan = { c.dj.rescan(allowData = it) },
+            previous = { player.previous() },
+            togglePlay = { player.togglePlay() },
+            next = { player.next() },
+        ),
+        bottomPadding,
+    )
+}
 
-    Column(
-        Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
-            .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = bottomPadding + 28.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp),
+@Composable
+internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPadding: Dp) {
+    val ui = LocalUi.current
+    SubPage(
+        tr(R.string.dj_screen_title), bottomPadding, Modifier.testTag("aiDjScreen"),
+        subtitle = tr(R.string.dj_screen_subtitle), horizontalPadding = 20.dp, spacing = ui.gap(14.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Icon(PrismIcons.Turntable, null, Modifier.size(34.dp), tint = MaterialTheme.colorScheme.primary)
-            Column(Modifier.weight(1f)) {
-                Text(tr(R.string.dj_screen_title), style = MaterialTheme.typography.headlineMedium)
-                Text(tr(R.string.dj_screen_subtitle), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        item(key = "engine") { Engine(s, act) }
+        item(key = "energy") {
+            Column(verticalArrangement = Arrangement.spacedBy(ui.gap(10.dp))) {
+                Heading(tr(R.string.dj_screen_energy_curve))
+                ChoiceFlow(DjFlow.entries, { it == s.flow }, { it.label }, onSelect = act.setFlow)
+                Quiet(tr(R.string.dj_screen_energy_info, DjFlow.STEADY.label, DjFlow.BUILD.label, DjFlow.WIND_DOWN.label))
             }
         }
-
-        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
-            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(tr(R.string.dj_screen_engine), style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            if (enabled) tr(R.string.dj_screen_active) else tr(R.string.dj_screen_inactive),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        item(key = "now") {
+            Column(verticalArrangement = Arrangement.spacedBy(ui.gap(10.dp))) {
+                Heading(tr(R.string.widget_now_playing))
+                if (s.current == null) Quiet(tr(R.string.widget_nothing)) else {
+                    SongLine(s.current, 64.dp)
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        RoundAction(PrismIcons.Previous, tr(R.string.widget_previous), onClick = act.previous)
+                        RoundAction(
+                            if (s.playing) PrismIcons.Pause else PrismIcons.Play,
+                            tr(if (s.playing) R.string.widget_pause else R.string.widget_play), onClick = act.togglePlay,
                         )
+                        RoundAction(PrismIcons.Next, tr(R.string.widget_next), onClick = act.next)
                     }
-                    PrismSwitch(
-                        checked = enabled,
-                        onCheckedChange = { player.setDjMode(it) },
-                        enabled = hasQueue || enabled,
-                    )
                 }
-                Text(
-                    if (hasQueue) tr(R.string.dj_screen_queue_ready, queue.size)
-                    else tr(R.string.dj_screen_need_queue),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+            }
+        }
+        item(key = "next") { Heading(tr(R.string.up_next)) }
+        if (s.upcoming.isEmpty()) item(key = "end") { Quiet(tr(R.string.dj_screen_no_up_next)) }
+        // Keyed by the queue's own ids: the same song can be in the queue twice.
+        else items(s.upcoming, key = { "song:" + it.uid }) { SongLine(it.song, 48.dp) }
+        item(key = "footer") { Quiet(tr(R.string.dj_screen_footer)) }
+    }
+}
+
+/** DJ mode's switch, what it's doing, and what can be asked of it while it's on. */
+@Composable
+private fun Engine(s: DjScreenState, act: DjScreenActions) {
+    val ui = LocalUi.current
+    Card(Modifier.fillMaxWidth(), shape = ui.card, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
+        Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(ui.gap(12.dp))) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Icon(PrismIcons.Turntable, null, Modifier.size(30.dp), tint = MaterialTheme.colorScheme.primary)
+                Column(Modifier.weight(1f)) {
+                    Text(tr(R.string.dj_mode), style = MaterialTheme.typography.titleMedium)
+                    Quiet(tr(if (s.on) R.string.dj_screen_active else R.string.dj_screen_inactive))
+                }
+                val name = tr(R.string.dj_mode)
+                PrismSwitch(
+                    checked = s.on, onCheckedChange = act.setOn, enabled = s.on || s.canTurnOn,
+                    modifier = Modifier.testTag("aiDjToggle").semantics { contentDescription = name },
                 )
-                if (enabled) {
-                    Text(status.first, style = MaterialTheme.typography.bodyMedium)
-                    if (currentProgress != null && currentProgress.all > 0) {
-                        androidx.compose.material3.LinearProgressIndicator(
-                            progress = { (currentProgress.looked.toFloat() / currentProgress.all).coerceIn(0f, 1f) },
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                        Text(
-                            tr(R.string.dj_screen_analysis_counts, currentProgress.keyed, currentProgress.all),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    if (upNext.size >= 2) {
-                        PrismOutlinedButton(onClick = { c.dj.newSet() }) {
-                            Icon(PrismIcons.Shuffle, null, Modifier.size(18.dp))
-                            Spacer(Modifier.size(6.dp))
-                            Text(tr(R.string.dj_screen_new_set))
-                        }
-                    }
-                    if (status.second) {
-                        PrismTextButton(onClick = { c.dj.rescan(allowData = true) }) {
-                            Icon(PrismIcons.Refresh, null, Modifier.size(18.dp))
-                            Spacer(Modifier.size(6.dp))
-                            Text(tr(R.string.dj_screen_use_mobile_data))
-                        }
-                    } else {
-                        PrismTextButton(onClick = { c.dj.rescan() }) {
-                            Icon(PrismIcons.Refresh, null, Modifier.size(18.dp))
-                            Spacer(Modifier.size(6.dp))
-                            Text(tr(R.string.dj_screen_rescan))
-                        }
-                    }
+            }
+            Quiet(if (s.canTurnOn) tr(R.string.dj_screen_queue_ready, s.queueSize) else tr(R.string.a_dj_set_needs_more_than))
+            if (s.on) {
+                val (status, offerData) = DjStatus.of(s.progress)
+                if (s.progress != null && s.progress.all > 0) Text(status, Modifier.testTag("aiDjStatus"), style = MaterialTheme.typography.bodyMedium)
+                if (s.progress != null && s.progress.looked < s.progress.all) LinearProgressIndicator(
+                    progress = { (s.progress.looked.toFloat() / s.progress.all).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth(),
+                )
+                if (s.upcoming.size >= MIN_SET) PrismOutlinedButton(onClick = act.newSet) { Label(PrismIcons.Shuffle, tr(R.string.dj_screen_new_set)) }
+                PrismTextButton(onClick = { act.rescan(offerData) }) {
+                    Label(PrismIcons.Refresh, tr(if (offerData) R.string.use_mobile_data else R.string.dj_screen_rescan))
                 }
             }
         }
+    }
+}
 
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            SectionHeader(tr(R.string.dj_screen_energy_curve), strapline = tr(R.string.dj_screen_energy_info))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                DjFlow.entries.forEach { flow ->
-                    val selected = settings.djFlow == flow
-                    if (selected) {
-                        PrismButton(onClick = {}, modifier = Modifier.weight(1f), enabled = false) { Text(flow.label) }
-                    } else {
-                        PrismOutlinedButton(
-                            onClick = { c.settings.setDjFlow(flow) },
-                            modifier = Modifier.weight(1f),
-                        ) { Text(flow.label) }
-                    }
-                }
-            }
+@Composable
+private fun Label(icon: ImageVector, text: String) {
+    Icon(icon, null, Modifier.size(18.dp))
+    Spacer(Modifier.size(6.dp))
+    Text(text)
+}
+
+@Composable
+private fun Heading(text: String) = Text(text, Modifier.padding(top = LocalUi.current.gap(10.dp)), style = MaterialTheme.typography.titleLarge)
+
+@Composable
+private fun Quiet(text: String) = Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+@Composable
+private fun SongLine(song: Song, cover: Dp) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Artwork(song.thumbnail, Modifier.size(cover), shape = LocalUi.current.songArt)
+        Column(Modifier.weight(1f)) {
+            Text(song.title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                song.artistText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
         }
-
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            SectionHeader(tr(R.string.dj_screen_now_playing))
-            if (current != null) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Artwork(current?.thumbnail, Modifier.size(72.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(current!!.title, style = MaterialTheme.typography.titleMedium, maxLines = 2)
-                        Text(current!!.artists.joinToString { it.name }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
-                    }
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    PrismOutlinedButton(onClick = { player.previous() }) { Icon(PrismIcons.Previous, null); Text(tr(R.string.widget_previous)) }
-                    PrismButton(onClick = { player.togglePlay() }) {
-                        Icon(if (playing) PrismIcons.Pause else PrismIcons.Play, null)
-                        Text(if (playing) tr(R.string.widget_pause) else tr(R.string.widget_play))
-                    }
-                    PrismOutlinedButton(onClick = { player.next() }) { Icon(PrismIcons.Next, null); Text(tr(R.string.widget_next)) }
-                }
-            } else {
-                Text(tr(R.string.dj_screen_nothing_playing), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            SectionHeader(tr(R.string.dj_screen_up_next))
-            val nextSongs = upNext.take(5).mapNotNull { index -> queue.getOrNull(index)?.song }
-            if (nextSongs.isEmpty()) {
-                Text(tr(R.string.dj_screen_no_up_next), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            } else nextSongs.forEachIndexed { index, song ->
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text((index + 1).toString(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Artwork(song.thumbnail, Modifier.size(48.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(song.title, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
-                        Text(song.artists.joinToString { it.name }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
-                    }
-                }
-            }
-        }
-
-        Text(
-            tr(R.string.dj_screen_footer),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }

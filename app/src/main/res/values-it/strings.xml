@@ -5923,4 +5923,16 @@
     <string name="larger_cover_info">Una copertina dell’album un po’ più grande nel mini player in stile Scheda.</string>
     <string name="larger_cover_keywords">mini player più grande ingrandire copertina cover immagine album scheda</string>
     <string name="larger_cover_needs">Stile Scheda</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">Un DJ set dal vivo, creato dalla tua musica</string>
+    <string name="dj_screen_active">Attivo · ordina e mixa questa coda</string>
+    <string name="dj_screen_inactive">Non attivo · riproduzione normale</string>
+    <string name="dj_screen_queue_ready">Brani nella coda: %1$d</string>
+    <string name="dj_screen_rescan">Analizza di nuovo la coda</string>
+    <string name="dj_screen_energy_curve">Energia del set</string>
+    <string name="dj_screen_energy_info">%1$s mantiene l’energia uniforme. %2$s la alza brano dopo brano. %3$s la abbassa verso la fine.</string>
+    <string name="dj_screen_no_up_next">Non ci sono altri brani dopo questo.</string>
+    <string name="dj_screen_footer">AI DJ lavora sulla coda attuale. I brani che non sono su questo telefono aspettano il Wi-Fi, a meno che tu non consenta i dati mobili.</string>
+    <string name="dj_screen_new_set">Crea un nuovo DJ set</string>
 </resources>

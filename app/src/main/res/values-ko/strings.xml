@@ -5743,4 +5743,16 @@
     <string name="larger_cover_info">카드 스타일 미니 플레이어에서 앨범 커버를 조금 더 크게 보여줘요.</string>
     <string name="larger_cover_keywords">미니 플레이어 크게 더 큰 확대 커버 아트워크 앨범 아트 카드 mini player cover</string>
     <string name="larger_cover_needs">카드 스타일</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">내 음악으로 만드는 라이브 DJ 세트</string>
+    <string name="dj_screen_active">켜짐 · 이 대기열을 정렬하고 믹스하는 중</string>
+    <string name="dj_screen_inactive">꺼짐 · 일반 재생</string>
+    <string name="dj_screen_queue_ready">대기열의 곡: %1$d</string>
+    <string name="dj_screen_rescan">대기열 다시 스캔</string>
+    <string name="dj_screen_energy_curve">세트 에너지</string>
+    <string name="dj_screen_energy_info">‘%1$s’는 에너지를 고르게 유지해요. ‘%2$s’는 곡마다 높여요. ‘%3$s’는 끝으로 갈수록 낮춰요.</string>
+    <string name="dj_screen_no_up_next">이 곡 다음에는 곡이 없어요.</string>
+    <string name="dj_screen_footer">AI DJ는 현재 대기열에서 작동해요. 이 휴대전화에 없는 곡은 모바일 데이터를 허용하지 않으면 Wi-Fi를 기다려요.</string>
+    <string name="dj_screen_new_set">새 DJ 세트 만들기</string>
 </resources>

@@ -6013,4 +6013,16 @@
     <string name="larger_cover_info">Nieco większa okładka albumu w miniodtwarzaczu w stylu Karta.</string>
     <string name="larger_cover_keywords">miniodtwarzacz mini odtwarzacz większa powiększ okładka grafika album karta mini player cover</string>
     <string name="larger_cover_needs">Styl Karta</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">Set DJ na żywo z twojej muzyki</string>
+    <string name="dj_screen_active">Wł. · układa i miksuje tę kolejkę</string>
+    <string name="dj_screen_inactive">Wył. · zwykłe odtwarzanie</string>
+    <string name="dj_screen_queue_ready">Utwory w kolejce: %1$d</string>
+    <string name="dj_screen_rescan">Przeskanuj kolejkę ponownie</string>
+    <string name="dj_screen_energy_curve">Energia setu</string>
+    <string name="dj_screen_energy_info">„%1$s” utrzymuje równą energię. „%2$s” podnosi ją z utworu na utwór. „%3$s” obniża ją pod koniec.</string>
+    <string name="dj_screen_no_up_next">Po tym utworze nie ma kolejnych.</string>
+    <string name="dj_screen_footer">AI DJ działa na bieżącej kolejce. Utwory, których nie ma na tym telefonie, czekają na Wi-Fi, chyba że zezwolisz na dane mobilne.</string>
+    <string name="dj_screen_new_set">Utwórz nowy set DJ</string>
 </resources>

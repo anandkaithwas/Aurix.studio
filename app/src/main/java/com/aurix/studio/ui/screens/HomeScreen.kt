@@ -776,11 +776,13 @@ private fun HomeTopRow(greeting: String, today: String, showGreeting: Boolean) {
             // Settings, Home screen, Continue line hides it.
             if (settings.home.continueLine) ContextLine()
         } else Spacer(Modifier.weight(1f))
+        // The AI DJ, without opening the player's queue first.
+        com.aurix.studio.ui.components.RoundAction(PrismIcons.Turntable, tr(R.string.dj_screen_title)) { nav.go(Routes.DJ) }
+        if (settings.home.podcastsButton || settings.home.customizeTopButton) Spacer(Modifier.width(8.dp))
         // Podcasts live a tap away from Home, in the same quiet round button as Customize.
         // With the top Customize button off, Podcasts moves over into its place, beside the account.
         // Settings → Home screen → "Podcasts button" off (#28): Podcasts opens from Library instead.
         if (settings.home.podcastsButton) com.aurix.studio.ui.components.RoundAction(PrismIcons.Podcasts, tr(R.string.podcasts)) { nav.go(Routes.PODCASTS) }
-        com.aurix.studio.ui.components.RoundAction(PrismIcons.Turntable, tr(R.string.dj_screen_title)) { nav.go(Routes.DJ) }
         if (settings.home.customizeTopButton) {
             if (settings.home.podcastsButton) Spacer(Modifier.width(8.dp))
             com.aurix.studio.ui.components.RoundAction(PrismIcons.Customize, tr(R.string.customize_home_2)) { nav.go(Routes.CATALOGUE) }

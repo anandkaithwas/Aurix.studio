@@ -5833,4 +5833,16 @@
     <string name="larger_cover_info">কার্ড মিনি প্লেয়ারে অ্যালবাম কভারটি একটু বড় দেখায়।</string>
     <string name="larger_cover_keywords">মিনি প্লেয়ার বড় আরও বড় কভার আর্টওয়ার্ক অ্যালবাম আর্ট কার্ড mini player cover</string>
     <string name="larger_cover_needs">কার্ড স্টাইল</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">আপনার গান দিয়ে গড়া লাইভ DJ সেট</string>
+    <string name="dj_screen_active">চালু · এই সারি সাজিয়ে মিক্স করা হচ্ছে</string>
+    <string name="dj_screen_inactive">বন্ধ · সাধারণ প্লেব্যাক</string>
+    <string name="dj_screen_queue_ready">সারিতে গান: %1$d</string>
+    <string name="dj_screen_rescan">সারি আবার স্ক্যান করুন</string>
+    <string name="dj_screen_energy_curve">সেটের এনার্জি</string>
+    <string name="dj_screen_energy_info">%1$s এনার্জি সমান রাখে। %2$s প্রতি গানে তা বাড়ায়। %3$s শেষের দিকে তা কমায়।</string>
+    <string name="dj_screen_no_up_next">এর পরে আর কোনো গান নেই।</string>
+    <string name="dj_screen_footer">AI DJ বর্তমান সারিতে কাজ করে। যে গানগুলি এই ফোনে নেই, মোবাইল ডেটার অনুমতি না দিলে সেগুলি Wi-Fi-এর অপেক্ষায় থাকে।</string>
+    <string name="dj_screen_new_set">নতুন DJ সেট বানান</string>
 </resources>

@@ -5833,4 +5833,16 @@
     <string name="larger_cover_info">कार्ड मिनी प्लेयर पर एल्बम कवर थोड़ा बड़ा दिखता है।</string>
     <string name="larger_cover_keywords">मिनी प्लेयर बड़ा और बड़ा कवर आर्टवर्क एल्बम आर्ट कार्ड mini player cover</string>
     <string name="larger_cover_needs">कार्ड स्टाइल</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">आपके संगीत से बना लाइव DJ सेट</string>
+    <string name="dj_screen_active">चालू · इस कतार को क्रम में लगाकर मिक्स किया जा रहा है</string>
+    <string name="dj_screen_inactive">बंद · सामान्य प्लेबैक</string>
+    <string name="dj_screen_queue_ready">कतार में गाने: %1$d</string>
+    <string name="dj_screen_rescan">कतार फिर से स्कैन करें</string>
+    <string name="dj_screen_energy_curve">सेट की एनर्जी</string>
+    <string name="dj_screen_energy_info">“%1$s” एनर्जी को बराबर रखता है। “%2$s” हर गाने के साथ उसे बढ़ाता है। “%3$s” आखिर की ओर उसे घटाता है।</string>
+    <string name="dj_screen_no_up_next">इसके बाद कोई गाना नहीं है।</string>
+    <string name="dj_screen_footer">AI DJ मौजूदा कतार पर काम करता है। जो गाने इस फ़ोन में नहीं हैं, वे Wi-Fi का इंतज़ार करते हैं, जब तक आप मोबाइल डेटा की अनुमति न दें।</string>
+    <string name="dj_screen_new_set">नया DJ सेट बनाएं</string>
 </resources>

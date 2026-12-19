@@ -5833,4 +5833,16 @@
     <string name="larger_cover_info">کارڈ منی پلیئر پر البم کور تھوڑا بڑا دکھائی دیتا ہے۔</string>
     <string name="larger_cover_keywords">منی پلیئر بڑا مزید بڑا کور آرٹ ورک البم آرٹ کارڈ mini player cover</string>
     <string name="larger_cover_needs">کارڈ انداز</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">آپ کی موسیقی سے بنا لائیو DJ سیٹ</string>
+    <string name="dj_screen_active">آن · اس قطار کو ترتیب دے کر مکس کیا جا رہا ہے</string>
+    <string name="dj_screen_inactive">آف · عام پلے بیک</string>
+    <string name="dj_screen_queue_ready">قطار میں گانے: %1$d</string>
+    <string name="dj_screen_rescan">قطار دوبارہ اسکین کریں</string>
+    <string name="dj_screen_energy_curve">سیٹ کی انرجی</string>
+    <string name="dj_screen_energy_info">”%1$s“ انرجی کو برابر رکھتا ہے۔ ”%2$s“ ہر گانے کے ساتھ اسے بڑھاتا ہے۔ ”%3$s“ آخر کی طرف اسے گھٹاتا ہے۔</string>
+    <string name="dj_screen_no_up_next">اس کے بعد کوئی گانا نہیں ہے۔</string>
+    <string name="dj_screen_footer">AI DJ موجودہ قطار پر کام کرتا ہے۔ جو گانے اس فون میں نہیں ہیں وہ Wi-Fi کا انتظار کرتے ہیں، جب تک آپ موبائل ڈیٹا کی اجازت نہ دیں۔</string>
+    <string name="dj_screen_new_set">نیا DJ سیٹ بنائیں</string>
 </resources>

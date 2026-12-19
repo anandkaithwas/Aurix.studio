@@ -5743,4 +5743,16 @@
     <string name="larger_cover_info">แสดงปกอัลบั้มใหญ่ขึ้นเล็กน้อยในมินิเพลเยอร์สไตล์การ์ด</string>
     <string name="larger_cover_keywords">มินิเพลเยอร์ ใหญ่ขึ้น ขยาย ปก ภาพปก ปกอัลบั้ม การ์ด mini player cover</string>
     <string name="larger_cover_needs">สไตล์การ์ด</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">เซ็ต DJ สดที่สร้างจากเพลงของคุณ</string>
+    <string name="dj_screen_active">เปิดอยู่ · กำลังจัดลำดับและมิกซ์คิวนี้</string>
+    <string name="dj_screen_inactive">ปิดอยู่ · เล่นตามปกติ</string>
+    <string name="dj_screen_queue_ready">เพลงในคิว: %1$d</string>
+    <string name="dj_screen_rescan">สแกนคิวอีกครั้ง</string>
+    <string name="dj_screen_energy_curve">พลังของเซ็ต</string>
+    <string name="dj_screen_energy_info">%1$s รักษาพลังให้สม่ำเสมอ %2$s เพิ่มพลังทีละเพลง %3$s ลดพลังลงเมื่อใกล้จบ</string>
+    <string name="dj_screen_no_up_next">ไม่มีเพลงต่อจากเพลงนี้แล้ว</string>
+    <string name="dj_screen_footer">AI DJ ทำงานกับคิวปัจจุบัน เพลงที่ไม่ได้อยู่ในโทรศัพท์เครื่องนี้จะรอ Wi-Fi เว้นแต่คุณจะอนุญาตให้ใช้อินเทอร์เน็ตมือถือ</string>
+    <string name="dj_screen_new_set">สร้างเซ็ต DJ ใหม่</string>
 </resources>

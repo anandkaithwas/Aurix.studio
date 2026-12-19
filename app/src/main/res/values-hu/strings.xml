@@ -5833,4 +5833,16 @@
     <string name="larger_cover_info">Kicsit nagyobb albumborító a Kártya stílusú minilejátszóban.</string>
     <string name="larger_cover_keywords">minilejátszó mini lejátszó nagyobb nagyítás borító borítókép albumborító kártya cover</string>
     <string name="larger_cover_needs">Kártya stílus</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">Élő DJ-szett a te zenéidből</string>
+    <string name="dj_screen_active">Be · rendezi és mixeli ezt a lejátszási sort</string>
+    <string name="dj_screen_inactive">Ki · normál lejátszás</string>
+    <string name="dj_screen_queue_ready">Dalok a lejátszási sorban: %1$d</string>
+    <string name="dj_screen_rescan">Lejátszási sor újbóli vizsgálata</string>
+    <string name="dj_screen_energy_curve">A szett energiája</string>
+    <string name="dj_screen_energy_info">%1$s: egyenletes energia. %2$s: dalról dalra nő. %3$s: a vége felé csökken.</string>
+    <string name="dj_screen_no_up_next">Ez után nincs több dal.</string>
+    <string name="dj_screen_footer">Az AI DJ az aktuális lejátszási sorral dolgozik. A telefonon nem lévő dalok Wi-Fire várnak, hacsak nem engedélyezed a mobiladatot.</string>
+    <string name="dj_screen_new_set">Új DJ-szett készítése</string>
 </resources>

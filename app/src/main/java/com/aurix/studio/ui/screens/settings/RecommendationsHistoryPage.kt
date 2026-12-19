@@ -23,6 +23,7 @@ import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.screens.Needs
 import com.aurix.studio.ui.screens.SettingEntry
+import com.aurix.studio.ui.screens.SettingsSection
 import com.aurix.studio.ui.screens.StoryTypeSample
 import com.aurix.studio.ui.screens.pausedUntilText
 import com.aurix.studio.ui.screens.worded
@@ -274,8 +275,7 @@ private fun RhReplayNotices(rewindChanged: Boolean, recapChanged: Boolean, miles
 }
 
 /** The root's line for Recommendations & history: only what's on the page itself, and "History paused" while it is. */
-fun recommendationsHistoryValue(s: AppSettings, dark: Boolean): String =
-    if (HistoryPause.isPaused(s.behavior.historyPausedUntil)) pauseText(s.behavior.historyPausedUntil) else tr(R.string.tune_radios)
+fun recommendationsHistoryValue(s: AppSettings, dark: Boolean): String = SettingsSection.LIBRARY.summary(s, dark)
 
 /** The look settings "Reset this page" puts back: none (recommendations and history aren't part of a look; the page resets its rows itself). */
 val recommendationsHistoryLookKeys: List<String> = emptyList()

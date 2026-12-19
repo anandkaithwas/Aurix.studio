@@ -5743,4 +5743,16 @@
     <string name="larger_cover_info">「カード」スタイルのミニプレーヤーで、アルバムのジャケットが少し大きくなります。</string>
     <string name="larger_cover_keywords">ミニプレーヤー 大きい 大きく 拡大 ジャケット カバー アートワーク アルバムアート カード mini player cover</string>
     <string name="larger_cover_needs">カードスタイル</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">あなたの音楽で作るライブ DJ セット</string>
+    <string name="dj_screen_active">オン · このキューを並べ替えてミックス中</string>
+    <string name="dj_screen_inactive">オフ · 通常の再生</string>
+    <string name="dj_screen_queue_ready">キューの曲数: %1$d</string>
+    <string name="dj_screen_rescan">キューをもう一度スキャン</string>
+    <string name="dj_screen_energy_curve">セットのエネルギー</string>
+    <string name="dj_screen_energy_info">「%1$s」はエネルギーを均一に保ちます。「%2$s」は 1 曲ごとに高めます。「%3$s」は終わりに向けて下げます。</string>
+    <string name="dj_screen_no_up_next">この後に曲はありません。</string>
+    <string name="dj_screen_footer">AI DJ は現在のキューで動作します。このスマートフォンにない曲は、モバイルデータを許可しない限り Wi-Fi を待ちます。</string>
+    <string name="dj_screen_new_set">新しい DJ セットを作成</string>
 </resources>

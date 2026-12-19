@@ -5923,4 +5923,16 @@
     <string name="larger_cover_info">עטיפת אלבום קצת יותר גדולה במיני-נגן בסגנון „כרטיס”.</string>
     <string name="larger_cover_keywords">מיני-נגן מיני נגן גדול יותר הגדלה עטיפה תמונה אלבום כרטיס mini player cover</string>
     <string name="larger_cover_needs">סגנון „כרטיס”</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">סט DJ חי שנבנה מהמוזיקה שלך</string>
+    <string name="dj_screen_active">פועל · מסדר וממקסס את התור הזה</string>
+    <string name="dj_screen_inactive">כבוי · השמעה רגילה</string>
+    <string name="dj_screen_queue_ready">שירים בתור: %1$d</string>
+    <string name="dj_screen_rescan">סריקת התור מחדש</string>
+    <string name="dj_screen_energy_curve">האנרגיה של הסט</string>
+    <string name="dj_screen_energy_info">״%1$s״ שומר על אנרגיה אחידה. ״%2$s״ מעלה אותה משיר לשיר. ״%3$s״ מוריד אותה לקראת הסוף.</string>
+    <string name="dj_screen_no_up_next">אין עוד שירים אחרי זה.</string>
+    <string name="dj_screen_footer">AI DJ עובד על התור הנוכחי. שירים שלא נמצאים בטלפון הזה מחכים ל-Wi-Fi, אלא אם מאשרים שימוש בחבילת הגלישה.</string>
+    <string name="dj_screen_new_set">יצירת סט DJ חדש</string>
 </resources>

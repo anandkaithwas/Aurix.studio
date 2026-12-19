@@ -22,6 +22,8 @@ data class DjSegment(
 /**
  * Finds an engaging section without simply taking the loudest few seconds. Candidate excerpts are aligned to 16-beat
  * phrases, avoid the quiet intro and detected outro, and are ranked by sustained energy plus bass and peak energy.
+ * Sustained is the average over the whole excerpt: a median can't tell an excerpt that is strong throughout from one
+ * whose first half is quiet, and started it up to half an excerpt too early.
  *
  * The planner is deliberately pure. Playback integration can then seek to [DjSegment.startMs] and schedule the
  * existing beat-matched MixEngine transition at [DjSegment.endMs].
@@ -67,13 +69,6 @@ object DjSegmentPlanner {
             return (from until to).toList()
         }
 
-        fun median(values: List<Float>): Double {
-            if (values.isEmpty()) return 0.0
-            val sorted = values.sorted()
-            val mid = sorted.size / 2
-            return if (sorted.size % 2 == 0) (sorted[mid - 1] + sorted[mid]) / 2.0 else sorted[mid].toDouble()
-        }
-
         var best: DjSegment? = null
         var start = firstPhrase
         while (start <= latest) {
@@ -83,7 +78,7 @@ object DjSegmentPlanner {
             if (energies.isNotEmpty() && energies.maxOrNull()!! >= MIN_VALID_ENERGY) {
                 val sortedEnergy = energies.sorted()
                 val upper = sortedEnergy[(sortedEnergy.size * 0.8).toInt().coerceIn(0, sortedEnergy.lastIndex)]
-                val score = 0.65 * median(energies) + 0.20 * median(bass) + 0.15 * upper
+                val score = 0.65 * energies.average() + 0.20 * bass.average() + 0.15 * upper
                 if (best == null || score > best.score) best = DjSegment(start, start + length, score)
             }
             start += phraseMs.roundToLong().coerceAtLeast(1L)

@@ -80,6 +80,11 @@ class DjSegmentPlannerTest {
     @Test fun bestPartExcerptRequiresMarkerAndReliableBeatGrid() {
         assertNull(DjSegmentPlanner.aroundBestPart(null, tempo(), 240_000L))
         assertNull(DjSegmentPlanner.aroundBestPart(120_000L, tempo().copy(confidence = 1.0), 240_000L))
-        assertNull(DjSegmentPlanner.aroundBestPart(230_000L, tempo(), 240_000L, 105_000L))
+    }
+
+    @Test fun bestPartThatNoPhraseAlignedExcerptReachesGivesNone() {
+        // The last phrase a 105 s excerpt can start on is 128 s, so it ends at 233 s (its end isn't part of it).
+        assertEquals(128_000L, DjSegmentPlanner.aroundBestPart(232_999L, tempo(), 240_000L, 105_000L)?.startMs)
+        assertNull(DjSegmentPlanner.aroundBestPart(233_000L, tempo(), 240_000L, 105_000L))
     }
 }

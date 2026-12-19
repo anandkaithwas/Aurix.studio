@@ -5743,4 +5743,16 @@
     <string name="larger_cover_info">Kulit album yang sedikit lebih besar pada pemain mini bergaya Kad.</string>
     <string name="larger_cover_keywords">pemain mini mini player lebih besar besarkan kulit cover karya seni gambar album kad</string>
     <string name="larger_cover_needs">Gaya Kad</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">Set DJ langsung yang dibentuk daripada muzik anda</string>
+    <string name="dj_screen_active">Hidup · menyusun dan mengadun baris gilir ini</string>
+    <string name="dj_screen_inactive">Mati · main balik biasa</string>
+    <string name="dj_screen_queue_ready">Lagu dalam baris gilir: %1$d</string>
+    <string name="dj_screen_rescan">Imbas semula baris gilir</string>
+    <string name="dj_screen_energy_curve">Tenaga set</string>
+    <string name="dj_screen_energy_info">%1$s mengekalkan tenaga yang sekata. %2$s menaikkannya lagu demi lagu. %3$s menurunkannya menjelang akhir.</string>
+    <string name="dj_screen_no_up_next">Tiada lagi lagu selepas ini.</string>
+    <string name="dj_screen_footer">AI DJ berfungsi pada baris gilir semasa. Lagu yang tiada pada telefon ini menunggu Wi-Fi melainkan anda membenarkan data mudah alih.</string>
+    <string name="dj_screen_new_set">Buat set DJ baharu</string>
 </resources>

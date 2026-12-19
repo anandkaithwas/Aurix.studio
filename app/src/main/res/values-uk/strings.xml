@@ -6013,4 +6013,16 @@
     <string name="larger_cover_info">Трохи більша обкладинка альбому в мініплеєрі зі стилем «Картка».</string>
     <string name="larger_cover_keywords">мініплеєр міні плеєр більша збільшити обкладинка картинка альбом картка mini player cover</string>
     <string name="larger_cover_needs">Стиль «Картка»</string>
+    <!-- AI DJ dedicated screen -->
+    <string name="dj_screen_title">AI DJ</string>
+    <string name="dj_screen_subtitle">Живий DJ-сет із твоєї музики</string>
+    <string name="dj_screen_active">Увімкнено · впорядковує і зводить цю чергу</string>
+    <string name="dj_screen_inactive">Вимкнено · звичайне відтворення</string>
+    <string name="dj_screen_queue_ready">Пісень у черзі: %1$d</string>
+    <string name="dj_screen_rescan">Просканувати чергу ще раз</string>
+    <string name="dj_screen_energy_curve">Енергія сету</string>
+    <string name="dj_screen_energy_info">«%1$s» тримає енергію рівною. «%2$s» підвищує її з кожною піснею. «%3$s» знижує її під кінець.</string>
+    <string name="dj_screen_no_up_next">Після цієї пісень більше немає.</string>
+    <string name="dj_screen_footer">AI DJ працює з поточною чергою. Пісні, яких немає на цьому телефоні, чекають на Wi-Fi, якщо не дозволити мобільні дані.</string>
+    <string name="dj_screen_new_set">Створити новий DJ-сет</string>
 </resources>
