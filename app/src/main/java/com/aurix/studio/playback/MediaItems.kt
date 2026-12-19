@@ -1,3 +1,4 @@
+@file:OptIn(androidx.media3.common.util.UnstableApi::class, androidx.media3.common.util.ExperimentalApi::class)
 package com.aurix.studio.playback
 import androidx.media3.common.util.UnstableApi
 
@@ -19,7 +20,7 @@ const val EXTRA_QUEUED = "prism.queued"
  * Live streams are prism://live/<id>, resolved to their HLS manifest, which carries the picture too: their video mode
  * keeps the same URI (so switching doesn't reload the stream) and only turns the video track on.
  */
-@UnstableApi
+@OptIn(UnstableApi::class)
 fun Song.toMediaItem(videoId: String? = null): MediaItem {
     val uri = if (isLive) Uri.Builder().scheme("prism").authority("live").appendPath(id).build()
     else Uri.Builder().scheme("prism").authority("audio").appendPath(id).apply {

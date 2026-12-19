@@ -1,3 +1,4 @@
+@file:OptIn(androidx.media3.common.util.UnstableApi::class, androidx.media3.common.util.ExperimentalApi::class)
 package com.aurix.studio.ui.player
 import androidx.media3.common.util.UnstableApi
 
@@ -1041,7 +1042,7 @@ fun PlayerActionRow(
 }
 
 /** One of the bottom row's buttons ([PlayerButton]), as it stands for the song playing (liked, downloaded, DJ on…). */
-@UnstableApi
+@OptIn(UnstableApi::class)
 @Composable
 private fun PlayerButtonGlyph(
     b: PlayerButton,

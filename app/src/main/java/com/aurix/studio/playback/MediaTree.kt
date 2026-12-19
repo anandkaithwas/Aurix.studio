@@ -1,3 +1,4 @@
+@file:OptIn(androidx.media3.common.util.UnstableApi::class, androidx.media3.common.util.ExperimentalApi::class)
 package com.aurix.studio.playback
 import androidx.media3.common.util.UnstableApi
 
@@ -40,7 +41,7 @@ import java.util.concurrent.ConcurrentHashMap
  * The browse tree Android Auto (and other media browsers) see:
  * Home · Liked songs · Library · Recently played, plus search.
  */
-@UnstableApi
+@OptIn(UnstableApi::class)
 class MediaTree(private val c: AppContainer) {
     companion object {
         const val ROOT = "root"

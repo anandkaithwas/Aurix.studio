@@ -1,3 +1,4 @@
+@file:OptIn(androidx.media3.common.util.UnstableApi::class, androidx.media3.common.util.ExperimentalApi::class)
 package com.aurix.studio.playback
 import androidx.media3.common.util.UnstableApi
 
@@ -137,7 +138,7 @@ sealed interface VideoSyncState {
  * UI-facing handle on playback. The service runs in-process, so once bound we
  * drive its ExoPlayer directly and mirror its state into flows for Compose.
  */
-@UnstableApi
+@OptIn(UnstableApi::class)
 class PlayerConnection(private val context: Context, private val c: AppContainer) : Player.Listener {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var service: PlaybackService? = null

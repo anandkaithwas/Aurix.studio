@@ -1,3 +1,4 @@
+@file:OptIn(androidx.media3.common.util.UnstableApi::class, androidx.media3.common.util.ExperimentalApi::class)
 package com.aurix.studio.playback
 import androidx.media3.common.util.UnstableApi
 
@@ -11,7 +12,7 @@ import androidx.media3.exoplayer.ExoPlayer
  * or missing stretch, loudness across the hand-over). The recorder itself lives in `src/debug` only: a release build has
  * no such class, [installIfDebug] does nothing there, and [recorder] stays null, so no player gets a piece of it.
  */
-@UnstableApi
+@OptIn(UnstableApi::class)
 object OutputTap {
     interface Recorder {
         /** A pass-through processor, last in a player's chain; [shiftMs]: song time moved or left out before it. */

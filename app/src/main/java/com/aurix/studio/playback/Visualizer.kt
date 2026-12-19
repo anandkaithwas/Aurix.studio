@@ -1,3 +1,4 @@
+@file:OptIn(androidx.media3.common.util.UnstableApi::class, androidx.media3.common.util.ExperimentalApi::class)
 package com.aurix.studio.playback
 import androidx.media3.common.util.UnstableApi
 
@@ -23,7 +24,7 @@ import kotlin.math.sqrt
  * It costs nothing while no visualizer is on screen: [handleBuffer] returns at once unless one is [listen]ing, and the
  * analysis ([Spectrum]) runs on the screen's frames, only while the player that shows it is drawn.
  */
-@UnstableApi
+@OptIn(UnstableApi::class)
 object VisualizerTap : TeeAudioProcessor.AudioBufferSink {
     private val listeners = AtomicInteger(0)
     /** Mono samples, newest at [written] - 1 (wrapping). */
