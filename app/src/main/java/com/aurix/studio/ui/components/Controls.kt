@@ -256,7 +256,7 @@ fun PrismSwitch(
  * switch draws exactly as before.
  */
 internal fun switchOffInk(dark: Boolean, frosted: Boolean, ink: Color): Pair<Color, Color>? =
-    if (dark || !frosted) null else ink.copy(alpha = 0.10f) to ink.copy(alpha = 0.40f)
+    if (dark || !frosted) null else ink.copy(alpha = 0.13f) to ink.copy(alpha = 0.40f)
 
 /** A slider: a soft 4 dp track lit with the split light up to a white knob; steps show as dots. */
 @OptIn(ExperimentalMaterial3Api::class)

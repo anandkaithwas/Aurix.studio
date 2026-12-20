@@ -58,7 +58,8 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         "Navigation bar › The tab you're on", "Navigation bar › Hide the tab's line", "Navigation bar › Shrink while scrolling",
         // The tabs' list starts with its first tab.
         "Tabs › Home", "Tabs › Open Aurix.Studio on",
-        "Mini player › Style", "Mini player › Larger cover", "Mini player › Joined to the tab bar", "Mini player › Mini player buttons", "Mini player › Progress",
+        // "Larger cover" and "Joined to the tab bar" are for the floating bar ([miniPlayerRowsChangeWhatIsStored]).
+        "Mini player › Style", "Mini player › Mini player buttons", "Mini player › Progress",
         "Mini player › Mini player progress color", "Mini player › Tint with the cover's color",
         "Pages › Spacing", "Pages › Page titles", "Pages › Album & playlist cards", "Pages › Status bar",
     )
@@ -67,8 +68,8 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         show()
         assertEquals(expected, rowNames())
         assertBudgets()
-        // The ledger's counts: Navigation bar 7 (1.8.8.5: Hide the tab's line) · Tabs 2 · Mini player 7 (#601) · Pages 4.
-        assertEquals(listOf(7, 2, 7, 4),groups().map { it.rows.size })
+        // The ledger's counts: Navigation bar 7 (1.8.8.5: Hide the tab's line) · Tabs 2 · Mini player 5 · Pages 4.
+        assertEquals(listOf(7, 2, 5, 4),groups().map { it.rows.size })
         assertEquals(1, compose.onAllNodes(hasTestTag(SettingsTags.JUMP_CHIPS)).fetchSemanticsNodes().size)
         // The old page has no bar-and-mini-player sample to reuse: no pinned preview.
         assertEquals(0, compose.onAllNodes(hasTestTag(SettingsTags.PREVIEW)).fetchSemanticsNodes().size)
@@ -91,11 +92,9 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         assertEquals("Always", valueOf(rowNode(bar, "Labels")))
         assertEquals(SettingsTags.ROW_SWITCH, type(bar, "Shrink while scrolling"))
         assertEquals(SettingsTags.ROW_SWITCH, type(bar, "Hide the tab's line"))
-        assertEquals(SettingsTags.ROW_SWITCH, type(mini, "Larger cover"))
-        assertEquals(SettingsTags.ROW_SWITCH, type(mini, "Joined to the tab bar"))
         assertEquals(SettingsTags.ROW_SWITCH, type(mini, "Tint with the cover's color"))
         assertEquals(listTag, type(tabs, "Home"))
-        assertEquals("Floating", valueOf(rowNode(bar, "Style")))
+        assertEquals("Docked", valueOf(rowNode(bar, "Style")))
         assertEquals("Plain", valueOf(rowNode(bar, "The tab you're on")))
         assertEquals("Home", valueOf(rowNode(tabs, "Open Aurix.Studio on")))
         assertEquals("Play/pause · Next", valueOf(rowNode(mini, "Mini player buttons")))
@@ -183,7 +182,11 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
     }
 
     @Test fun miniPlayerRowsChangeWhatIsStored() {
+        container.settings.setNavStyle(NavBarStyle.FLOATING)
+        await("a floating bar") { stored.navStyle == NavBarStyle.FLOATING }
         show()
+        assertEquals(SettingsTags.ROW_SWITCH, typeOf(rowNode(mini, "Larger cover")))
+        assertEquals(SettingsTags.ROW_SWITCH, typeOf(rowNode(mini, "Joined to the tab bar")))
         // #601 (1.8.9): slightly larger cover on Card style only.
         assertFalse(stored.view.miniLargeCover)
         tap(mini, "Larger cover")
@@ -264,21 +267,21 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
     }
 
     @Test fun resetThisPageListsTheChangesAndPutsThemBack() {
-        container.settings.setNavStyle(NavBarStyle.DOCKED)
+        container.settings.setNavStyle(NavBarStyle.FLOATING)
         container.settings.setMiniPrevButton(true)
         container.settings.setHideStatusBarPlayer(true)
-        await("the changes") { stored.navStyle == NavBarStyle.DOCKED && stored.miniPrevButton && stored.hideStatusBarPlayer }
+        await("the changes") { stored.navStyle == NavBarStyle.FLOATING && stored.miniPrevButton && stored.hideStatusBarPlayer }
         show()
         compose.onNodeWithTag(SettingsTags.PAGE_MORE).performClick()
         compose.onNodeWithTag(SettingsTags.RESET_ITEM).performClick()
         val listed = compose.onAllNodes(hasTestTag(SettingsTags.RESET_CHANGE)).fetchSemanticsNodes().map { it.config[SemanticsProperties.Text].joinToString { t -> t.text } }
         assertEquals(
-            listOf("Navigation bar: Docked → Floating","Mini player buttons: Previous · Play/pause · Next → Play/pause · Next", "Status bar: Hidden on the player → Shown"),
+            listOf("Navigation bar: Floating → Docked","Mini player buttons: Previous · Play/pause · Next → Play/pause · Next", "Status bar: Hidden on the player → Shown"),
             listed,
         )
         compose.onNodeWithTag(SettingsTags.RESET_CONFIRM).performClick()
-        await("the reset") { stored.navStyle == NavBarStyle.FLOATING && !stored.miniPrevButton && !stored.hideStatusBarPlayer }
-        assertEquals("Floating", valueOf(rowNode(bar, "Style")))
+        await("the reset") { stored.navStyle == NavBarStyle.DOCKED && !stored.miniPrevButton && !stored.hideStatusBarPlayer }
+        assertEquals("Docked", valueOf(rowNode(bar, "Style")))
     }
 
     // ------------------------------------------------------------------ Search and old links
@@ -305,7 +308,7 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         val fill = index.first { it.title == "Fill strength" }
         assertTrue(fill.needs != null && !fill.needs!!.on(stored) && fill.needs!!.on(stored.copy(miniProgress = MiniProgress.FILL)))
         val joined = index.first { it.title == "Joined to the tab bar" }
-        assertTrue(joined.needs != null && joined.needs!!.on(stored) && !joined.needs!!.on(stored.copy(navStyle = NavBarStyle.DOCKED)))
+        assertTrue(joined.needs != null && !joined.needs!!.on(stored) && joined.needs!!.on(stored.copy(navStyle = NavBarStyle.FLOATING)))
     }
 
     // ------------------------------------------------------------------ Drawn

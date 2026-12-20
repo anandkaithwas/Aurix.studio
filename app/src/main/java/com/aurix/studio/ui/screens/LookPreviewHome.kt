@@ -99,7 +99,7 @@ private fun MiniBar(c: ThemeColors, song: Song?) {
     val height = when (s.miniPlayerStyle) { MiniPlayerStyle.CARD -> 64.dp; MiniPlayerStyle.SLIM -> 54.dp; MiniPlayerStyle.PILL -> 56.dp }
     val light = Brush.horizontalGradient(*c.run.toTypedArray())
     // As in the app: over the docked tabs with no glass it's the deck's upper half, the cover filling its end.
-    val deck = s.navStyle == NavBarStyle.DOCKED && s.miniPlayerStyle == MiniPlayerStyle.CARD && !(s.liquidGlass || s.frostedGlass)
+    val deck = com.aurix.studio.ui.player.miniDeck(s)
     Box(
         if (deck) Modifier.fillMaxWidth().height(height).background(scheme.surfaceContainerHighest)
         else Modifier.fillMaxWidth().height(height).clip(shape).background(frostFill(2.6f)).border(1.dp, c.line, shape),

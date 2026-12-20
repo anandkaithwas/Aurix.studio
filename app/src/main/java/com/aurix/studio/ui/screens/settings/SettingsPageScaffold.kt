@@ -359,7 +359,8 @@ fun SettingsPageScaffold(
  */
 @Composable
 private fun BarTitle(title: String, barWidth: Dp, start: Dp, end: Dp, modifier: Modifier = Modifier) {
-    val style = MaterialTheme.typography.titleMedium
+    // The titles' typeface: narrower, so a long name keeps its size between the buttons.
+    val style = MaterialTheme.typography.titleMedium.copy(fontFamily = MaterialTheme.typography.titleLarge.fontFamily)
     val density = LocalDensity.current
     val measurer = rememberTextMeasurer()
     val room = (barWidth - start - end).coerceAtLeast(0.dp)

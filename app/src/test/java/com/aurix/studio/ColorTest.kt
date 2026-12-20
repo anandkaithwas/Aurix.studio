@@ -63,12 +63,13 @@ class ColorTest {
     }
 
     @Test
-    fun prismsOwnLightIsUnchanged() {
+    fun theAppsOwnLightIsTheLogosRun() {
         assertSame(SpectrumPresets.PRISM_LIGHT, SpectrumPresets.light("PRISM", emptyList(), bands = false))
         // Unknown keys, and "your own" without colors, fall back to it.
         assertSame(SpectrumPresets.PRISM_LIGHT, SpectrumPresets.light("NOPE", emptyList(), bands = false))
         assertSame(SpectrumPresets.PRISM_LIGHT, SpectrumPresets.light("CUSTOM", listOf(0xFFFF0000.toInt()), bands = false))
-        assertEquals(Color(0xFFFF4D5E), SpectrumPresets.PRISM_LIGHT.colors.first().second)
+        assertEquals(Color(0xFF17D3E6), SpectrumPresets.PRISM_LIGHT.colors.first().second)
+        assertEquals(Color(0xFF5CE6A6), SpectrumPresets.PRISM_LIGHT.colors.last().second)
     }
 
     @Test

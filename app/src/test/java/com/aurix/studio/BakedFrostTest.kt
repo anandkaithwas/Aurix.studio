@@ -100,6 +100,8 @@ class BakedFrostTest {
         assertTrue("baked differs from live by $d per channel", d <= 2.0)
         // And it isn't just the background: the cover's colors are in it (left blue, right red).
         val left = got.getPixel(got.width / 8, got.height / 4); val right = got.getPixel(got.width * 7 / 8, got.height / 4)
-        assertTrue("the frost shows the cover", android.graphics.Color.blue(left) > android.graphics.Color.red(left) && android.graphics.Color.red(right) > android.graphics.Color.blue(right))
+        // Against each other: the page's own tint is in both.
+        fun warmth(p: Int) = android.graphics.Color.red(p) - android.graphics.Color.blue(p)
+        assertTrue("the frost shows the cover: ${warmth(left)} to ${warmth(right)}", warmth(right) > warmth(left) + 8)
     }
 }

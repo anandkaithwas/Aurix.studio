@@ -328,6 +328,13 @@ private fun miniProgressBrush(color: com.aurix.studio.data.prefs.ScrubberColor, 
 internal fun miniCoverProgress(c: androidx.compose.ui.graphics.Color, darkBackground: Boolean): androidx.compose.ui.graphics.Color =
     if (darkBackground) readableOnDark(c) else c
 
+/**
+ * Whether the mini player and the tabs are one deck: the Card style over the docked bar with no glass. Edge to edge, its
+ * cover fills the bar's height, so "Larger cover" has nothing to add there.
+ */
+internal fun miniDeck(s: com.aurix.studio.data.prefs.AppSettings): Boolean =
+    s.navStyle == com.aurix.studio.data.prefs.NavBarStyle.DOCKED && s.miniPlayerStyle == MiniPlayerStyle.CARD && !(s.liquidGlass || s.frostedGlass)
+
 /** #601 (1.8.9): the mini player's cover size; Card can opt into a slightly larger cover (52 dp vs 44 dp). */
 internal fun miniArtSize(style: MiniPlayerStyle, largeCover: Boolean): androidx.compose.ui.unit.Dp = when (style) {
     MiniPlayerStyle.CARD -> if (largeCover) 52.dp else 44.dp

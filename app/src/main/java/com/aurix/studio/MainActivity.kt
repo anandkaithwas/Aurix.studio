@@ -886,7 +886,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                         val joined = settings.miniPlayerJoined && settings.navStyle == NavBarStyle.FLOATING
                         if (!joined) AnimatedVisibility(song != null && !playerOpen, enter = slideInVertically { it } + fadeIn(), exit = slideOutVertically { it } + fadeOut()) {
                             // The Card style over the docked tab bar is the deck's upper half: right on the tabs, edge to edge.
-                            val flush = docked && settings.miniPlayerStyle == MiniPlayerStyle.CARD && !(settings.liquidGlass || settings.frostedGlass)
+                            val flush = com.aurix.studio.ui.player.miniDeck(settings)
                             MiniPlayer(
                                 (if (flush) Modifier else Modifier.padding(bottom = 8.dp).then(if (docked) Modifier.padding(horizontal = 10.dp) else Modifier))
                                     .customizable(com.aurix.studio.ui.components.CustomizeTarget.MINI_PLAYER),

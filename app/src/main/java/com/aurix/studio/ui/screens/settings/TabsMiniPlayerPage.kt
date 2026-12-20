@@ -228,8 +228,8 @@ internal fun TabsMiniPlayerMiniRows() {
     val buttons = miniButtonsToMerged(s.miniPrevButton, s.view.miniPlayButton, s.miniSkipButtons)
     val buttonsDefault = miniButtonsToMerged(d.miniPrevButton, d.view.miniPlayButton, d.miniSkipButtons)
     ChoiceRow(tr(R.string.style), MiniPlayerStyle.entries, s.miniPlayerStyle, { it.label }, changed = s.miniPlayerStyle != d.miniPlayerStyle) { prefs.setMiniPlayerStyle(it) }
-    // #601 (1.8.9): a slightly larger album cover on the Card mini player.
-    if (s.miniPlayerStyle == MiniPlayerStyle.CARD) SwitchRow(
+    // #601 (1.8.9): a slightly larger album cover on the Card mini player, where its cover doesn't fill the bar already.
+    if (s.miniPlayerStyle == MiniPlayerStyle.CARD && !com.aurix.studio.ui.player.miniDeck(s)) SwitchRow(
         tr(R.string.larger_cover), s.view.miniLargeCover, info = tr(R.string.larger_cover_info),
         changed = s.view.miniLargeCover != d.view.miniLargeCover,
     ) { prefs.setMiniLargeCover(it) }
@@ -393,7 +393,7 @@ val tabsMiniPlayerIndex: List<SettingEntry> by lazy {
         SettingEntry(page, tabs, tr(R.string.open_prism_on), tr(R.string.start_tab_first_screen)),
         SettingEntry(page, mini, tr(R.string.style), tr(R.string.style_card_slim_pill)),
         SettingEntry(page, mini, tr(R.string.larger_cover), tr(R.string.larger_cover_keywords),
-            needs = Needs(tr(R.string.larger_cover_needs)) { it.miniPlayerStyle == MiniPlayerStyle.CARD }),
+            needs = Needs(tr(R.string.larger_cover_needs) + ". " + tr(R.string.mini_player_joined_needs)) { it.miniPlayerStyle == MiniPlayerStyle.CARD && !com.aurix.studio.ui.player.miniDeck(it) }),
         SettingEntry(page, mini, tr(R.string.joined_to_the_tab_bar), tr(R.string.mini_player_merged_tab_bar_one),
             needs = Needs(tr(R.string.mini_player_joined_needs)) { it.navStyle == NavBarStyle.FLOATING }),
         SettingEntry(page, mini, buttons, tr(R.string.back_skip) + " " + tr(R.string.play_pause) + " " + tr(R.string.skip_forward)),

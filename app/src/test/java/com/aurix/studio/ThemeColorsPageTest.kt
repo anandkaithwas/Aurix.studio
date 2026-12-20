@@ -73,7 +73,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
                 listOf("Preset", "Smooth or bands"),
                 listOf("Accent from", "Accent color", "How it's used", "Light mode accent"),
                 listOf("Page background", "Text contrast", "Page colors", "Playing song in the page's color", "Screen backgrounds"),
-                listOf("Glass", "Blur", "Frost", "Glass also on"),
+                listOf("Glass", "Glass also on"),
             ),
             groups.map { g -> g.second.map { titleOf(it) } },
         )
@@ -89,19 +89,16 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         assertEquals("Smooth", valueOf("Smooth or bands"))
         assertEquals("Your pick", valueOf("Accent from"))
         // W17 (1.8.7.6): the swatch says it; the hex code is read out, and is in the picker, but isn't drawn on the row.
-        assertEquals("#3A86FF", valueOf("Accent color"))
-        assertFalse("#3A86FF" in textsOf(compose.onNodeWithTag(SettingsTags.PAGE_LIST, useUnmergedTree = true).fetchSemanticsNode()))
+        assertEquals("#17D3E6", valueOf("Accent color"))
+        assertFalse("#17D3E6" in textsOf(compose.onNodeWithTag(SettingsTags.PAGE_LIST, useUnmergedTree = true).fetchSemanticsNode()))
         assertEquals("Softened", valueOf("How it's used"))
         assertEquals("The same as your accent", valueOf("Light mode accent"))
         assertEquals("Automatic", valueOf("Page background"))
         assertEquals("Standard", valueOf("Text contrast"))
         assertEquals("Your accent", valueOf("Page colors"))
         assertEquals("Designs or your own photo", valueOf("Screen backgrounds"))
-        assertEquals("Frosted glass", valueOf("Glass"))
-        // W21 (1.8.7.6): 100% is the middle of both sliders, how the glass is designed.
-        assertEquals("As designed", valueOf("Blur"))
-        assertEquals("As designed", valueOf("Frost"))
-        assertEquals("Artist and album pages", valueOf("Glass also on"))
+        assertEquals("Off", valueOf("Glass"))
+        assertEquals("None", valueOf("Glass also on"))
         // Nothing differs from how Prism comes: no dot anywhere, and nothing for Reset this page to do.
         assertTrue(rows().none { it.config[SettingsRowChanged] })
         assertEquals(emptyList<String>(), themeColorsChanges(stored, dark = true))
@@ -130,7 +127,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         await { stored.themeMode == ThemeMode.DARK }
         page()
         assertEquals(defaultGroups, groups().map { it.first })
-        assertEquals(18, rows().size)
+        assertEquals(16, rows().size)
         assertEquals("Dark", valueOf("Theme"))
         assertBudgets()
     }
@@ -140,7 +137,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         await { stored.themeMode == ThemeMode.LIGHT }
         page()
         assertEquals(defaultGroups, groups().map { it.first })
-        assertEquals(18, rows().size)
+        assertEquals(16, rows().size)
         assertEquals("Light", valueOf("Theme"))
         assertBudgets()
     }
@@ -150,10 +147,10 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         await { stored.performanceMode }
         page()
         // The settings shown are the stored ones, not what Performance mode draws.
-        assertEquals("Frosted glass", valueOf("Glass"))
+        assertEquals("Off", valueOf("Glass"))
         assertEquals(listOf("") + defaultGroups, groups().map { it.first })
         assertEquals("Some of these effects are paused for now", valueOf("Lite mode is on"))
-        assertEquals(19, rows().size)
+        assertEquals(17, rows().size)
         tap("Lite mode is on")
         await { !stored.performanceMode }
         assertFalse(hasRow("Lite mode is on"))
@@ -161,7 +158,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
 
     @Test fun atLargeTextNothingIsCutOff() {
         show(fontScale = 1.5f) { ThemeColorsPage(0.dp, onSearch = {}) }
-        assertEquals(18, rows().size)
+        assertEquals(16, rows().size)
         assertNoRowTextIsCutOff()
     }
 
@@ -300,6 +297,13 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
     /** liquid_glass, glass_kind, frosted_glass, glass_blur, glass_frost, glass_more, frosted_pages. */
     @Test fun glassRowsChangeTheirSettings() {
         page()
+        // Off as the app comes: its sliders come with it.
+        pick("Glass", GlassChoice.FROSTED.label)
+        await { stored.frostedGlass }
+        sheetGone()
+        // W21 (1.8.7.6): 100% is the middle of both sliders, how the glass is designed.
+        assertEquals("As designed", valueOf("Blur"))
+        assertEquals("As designed", valueOf("Frost"))
         slide("Blur", 1.5f)
         await { stored.view.glass.blur == 1.5f }
         assertEquals("150%", valueOf("Blur"))
@@ -308,9 +312,10 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
 
         chip("Glass also on", "More of the screen")
         await { stored.view.glass.more }
-        assertEquals("More of the screen · Artist and album pages", valueOf("Glass also on"))
+        assertEquals("More of the screen", valueOf("Glass also on"))
         chip("Glass also on", "Artist and album pages")
-        await { !stored.frostedPages }
+        await { stored.frostedPages }
+        assertEquals("More of the screen · Artist and album pages", valueOf("Glass also on"))
         assertTrue("the other chip stays as it was", stored.view.glass.more)
 
         tap("Glass")
@@ -359,7 +364,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         assertEquals(
             listOf(
                 "Theme: Black → System", "Changing screens: Slide → Fade", "Text contrast: High → Standard",
-                "Glass also on: More of the screen · Artist and album pages → Artist and album pages",
+                "Glass also on: More of the screen → None",
             ),
             listed,
         )
@@ -413,12 +418,13 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         }
         assertEquals(listOf("Glass"), titles(d.copy(liquidGlass = true)))
         assertEquals(listOf("Blur", "Frost"), titles(d.copy(view = d.view.copy(glass = d.view.glass.copy(blur = 1.5f, frost = 0.5f)))))
-        assertEquals(listOf("Glass also on"), titles(d.copy(frostedPages = false)))
-        assertEquals("Glass also on: None → Artist and album pages", themeColorsChanges(d.copy(frostedPages = false), true).single())
+        assertEquals(listOf("Glass also on"), titles(d.copy(frostedPages = true)))
+        assertEquals("Glass also on: Artist and album pages → None", themeColorsChanges(d.copy(frostedPages = true), true).single())
     }
 
     @Test fun theRootsLineNamesTheGlassAndTheTheme() {
-        assertEquals("Frosted glass · System", themeColorsValue(AppSettings(), true))
+        assertEquals("Solid bars · System", themeColorsValue(AppSettings(), true))
+        assertEquals("Frosted glass · System", themeColorsValue(AppSettings(frostedGlass = true), true))
         assertEquals("Liquid glass · Black", themeColorsValue(AppSettings(liquidGlass = true, themeMode = ThemeMode.DARK, pureBlack = true), true))
         assertEquals("Solid bars · Light", themeColorsValue(AppSettings(frostedGlass = false, themeMode = ThemeMode.LIGHT, pureBlack = true), true))
     }

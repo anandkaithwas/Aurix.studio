@@ -134,7 +134,11 @@ class LockScreenPlayerLookTest {
     private fun show(settings: AppSettings = dark, screen: @Composable () -> Unit) {
         compose.setContent {
             PrismTheme(settings, artworkColor = null) {
-                Box(Modifier.fillMaxSize().background(Color.Black).padding(top = 28.dp, bottom = 20.dp)) { screen() }
+                // The kept pictures are from before the redesign: its light and type, so only a real change shows.
+                com.aurix.studio.ui.theme.PrismTokens.light = OldLook.light
+                androidx.compose.material3.MaterialTheme(typography = OldLook.type) {
+                    Box(Modifier.fillMaxSize().background(Color.Black).padding(top = 28.dp, bottom = 20.dp)) { screen() }
+                }
             }
         }
         compose.waitForIdle()

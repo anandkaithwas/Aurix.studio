@@ -239,7 +239,10 @@ fun TvNavFrame(
                             // Reddit (1.8.1): the song's title was cut off at the bottom here. The item leaves its two
                             // lines 32 dp (its height less its padding), so they're sized to that, whatever the text size.
                             val density = androidx.compose.ui.platform.LocalDensity.current
-                            val body = MaterialTheme.typography.bodyMedium
+                            // In the titles' typeface, which needs less room above and below its letters than the text's.
+                            val body = MaterialTheme.typography.bodyMedium.copy(
+                                fontFamily = com.aurix.studio.ui.theme.AppFonts.titles(com.aurix.studio.ui.theme.LocalAppSettings.current.fontChoice),
+                            )
                             fun line(size: androidx.compose.ui.unit.Dp, height: androidx.compose.ui.unit.Dp) = with(density) {
                                 body.copy(fontSize = size.toSp(), lineHeight = height.toSp(), platformStyle = androidx.compose.ui.text.PlatformTextStyle(includeFontPadding = false))
                             }

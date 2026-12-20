@@ -1059,6 +1059,8 @@ internal fun restBreaks(measurer: androidx.compose.ui.text.TextMeasurer, words: 
 private const val LIGHT_WEIGHT = 300
 private const val SUNG_WEIGHT = 500
 private const val WEIGHT_STEP = 20
+/** A sung word ends this much short of its Light width, so a line that fits to the pixel never wraps on rounding. */
+private const val SWEEP_SLACK_PX = 0.5f
 private const val WEIGHT_STEPS = (SUNG_WEIGHT - LIGHT_WEIGHT) / WEIGHT_STEP
 
 /**
@@ -1074,7 +1076,7 @@ internal fun weightSpacing(
     // line that had just fitted once its words were bolder.
     fun width(weight: Int): Float = measurer.measure(word, style.copy(fontWeight = FontWeight(weight), letterSpacing = 0.em)).let { it.getLineRight(0) - it.getLineLeft(0) }
     val base = width(light)
-    return FloatArray(steps + 1) { k -> if (k == 0) 0f else (base - width(light + k * WEIGHT_STEP)) / word.length / fontPx }
+    return FloatArray(steps + 1) { k -> if (k == 0) 0f else (base - SWEEP_SLACK_PX - width(light + k * WEIGHT_STEP)) / word.length / fontPx }
 }
 
 /**

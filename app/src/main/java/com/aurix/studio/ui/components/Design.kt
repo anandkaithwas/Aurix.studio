@@ -249,7 +249,7 @@ fun PrismChip(
     val bg by animateColorAsState(if (selected) scheme.onSurface else if (idle != Color.Unspecified) idle else scheme.surfaceContainerHigh, tween(180), label = "chipBg")
     val fg by animateColorAsState(if (selected) scheme.surface else scheme.onSurfaceVariant, tween(180), label = "chipFg")
     Row(
-        modifier.height(38.dp).clip(shape).background(bg)
+        modifier.height(36.dp).clip(shape).background(bg)
             .semantics { this.selected = selected }
             .then(
                 if (onLongClick == null) Modifier.clickable(onClick = onClick)

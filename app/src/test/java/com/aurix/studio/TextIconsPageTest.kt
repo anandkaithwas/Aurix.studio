@@ -93,7 +93,7 @@ class TextIconsPageTest : TextTabsPageHarness(SettingsPageId.TEXT_ICONS) {
         assertEquals("Same as the text", valueOf(rowNode(text, "Titles")))
         assertEquals("Regular, rounded ends", valueOf(rowNode(icons, "Icon weight")))
         assertEquals("Round", valueOf(rowNode(shapes, "Card and cover corners")))
-        assertEquals("Circle", valueOf(rowNode(shapes, "Artists' pictures")))
+        assertEquals("Rounded", valueOf(rowNode(shapes, "Artists' pictures")))
         assertEquals("Filled", valueOf(rowNode(buttons, "Play button on albums and playlists")))
     }
 

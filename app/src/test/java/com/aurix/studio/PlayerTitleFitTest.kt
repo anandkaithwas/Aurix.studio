@@ -143,14 +143,16 @@ class PlayerTitleFitTest {
         assertWhole("Classic type, Large title, 115 %")
     }
 
-    /** As Prism comes (Outfit, Medium title, the phone's normal text size) the block is 60 dp, as it always was. */
+    /** As the app comes (its own pair of fonts, the phone's normal text size) the block stays about 60 dp in every size. */
     @Test fun theDefaultsKeepTheirRoom() {
-        assertEquals(60f, show(prismTypography(AppFonts.prism)).value, 0.01f)
-        save("outfit-default")
-        assertWhole("Outfit")
-        assertEquals(60f, show(prismTypography(AppFonts.family(FontChoice.SYSTEM))).value, 0.01f)
-        assertEquals(60f, show(classicTypography(AppFonts.prism)).value, 0.01f)
-        assertEquals(60f, show(prismTypography(AppFonts.prism), AppSettings(player = PlayerPrefs(titleSize = PlayerTitleSize.SMALL))).value, 0.01f)
-        assertEquals(60f, show(prismTypography(AppFonts.prism), AppSettings(player = PlayerPrefs(titleSize = PlayerTitleSize.LARGE))).value, 0.01f)
+        val own = prismTypography(AppFonts.prism, AppFonts.titles(FontChoice.PRISM))
+        fun room(what: String, dp: Dp) = assertEquals(what, 61.5f, dp.value, 1.6f)
+        room("as it comes", show(own))
+        save("own-default")
+        assertWhole("as it comes")
+        room("the phone's font", show(prismTypography(AppFonts.family(FontChoice.SYSTEM))))
+        room("classic type", show(classicTypography(AppFonts.prism)))
+        room("a small title", show(own, AppSettings(player = PlayerPrefs(titleSize = PlayerTitleSize.SMALL))))
+        room("a large title", show(own, AppSettings(player = PlayerPrefs(titleSize = PlayerTitleSize.LARGE))))
     }
 }
