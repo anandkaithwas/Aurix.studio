@@ -5598,12 +5598,12 @@
     <string name="ai_eq_by_hand">Настроить звук вручную</string>
     <string name="ai_eq_by_hand_info">Пока это включено, работают ваши полосы и тон, а AI Equalizer отдыхает.</string>
     <string name="vibes_plain">Весь облик одним нажатием</string>
-    <string name="plain_colors">Тема и цвета</string>
-    <string name="plain_text">Текст и значки</string>
-    <string name="plain_player">Плеер</string>
-    <string name="plain_lyrics">Тексты и «Open Mic»</string>
-    <string name="plain_home">Главная и библиотека</string>
-    <string name="plain_bars">Вкладки и мини-плеер</string>
+    <string name="desk_plain_colors">Тема и цвета</string>
+    <string name="desk_plain_text">Текст и значки</string>
+    <string name="desk_plain_player">Плеер</string>
+    <string name="desk_plain_lyrics">Тексты и «Open Mic»</string>
+    <string name="desk_plain_home">Главная и библиотека</string>
+    <string name="desk_plain_bars">Вкладки и мини-плеер</string>
     <string name="style_studio">Style Studio</string>
     <string name="player_desk">Player Desk</string>
 </resources>

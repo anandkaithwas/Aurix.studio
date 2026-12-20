@@ -5458,12 +5458,12 @@
     <string name="ai_eq_by_hand">নিজে সাউন্ড ঠিক করুন</string>
     <string name="ai_eq_by_hand_info">এটি চালু থাকলে আপনার নিজের ব্যান্ড ও টোন ব্যবহার হয়, আর AI Equalizer বিরতিতে থাকে।</string>
     <string name="vibes_plain">এক ট্যাপে পুরো লুক</string>
-    <string name="plain_colors">থিম ও রং</string>
-    <string name="plain_text">লেখা ও আইকন</string>
-    <string name="plain_player">প্লেয়ার</string>
-    <string name="plain_lyrics">লিরিক্স ও Open Mic</string>
-    <string name="plain_home">হোম ও লাইব্রেরি</string>
-    <string name="plain_bars">ট্যাব ও মিনি প্লেয়ার</string>
+    <string name="desk_plain_colors">থিম ও রং</string>
+    <string name="desk_plain_text">লেখা ও আইকন</string>
+    <string name="desk_plain_player">প্লেয়ার</string>
+    <string name="desk_plain_lyrics">লিরিক্স ও Open Mic</string>
+    <string name="desk_plain_home">হোম ও লাইব্রেরি</string>
+    <string name="desk_plain_bars">ট্যাব ও মিনি প্লেয়ার</string>
     <string name="style_studio">Style Studio</string>
     <string name="player_desk">Player Desk</string>
 </resources>

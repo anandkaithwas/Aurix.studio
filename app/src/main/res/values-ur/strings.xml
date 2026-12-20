@@ -5458,12 +5458,12 @@
     <string name="ai_eq_by_hand">آواز خود ترتیب دیں</string>
     <string name="ai_eq_by_hand_info">یہ آن ہو تو آپ کے اپنے بینڈ اور ٹون استعمال ہوتے ہیں، اور AI Equalizer رکا رہتا ہے۔</string>
     <string name="vibes_plain">ایک ٹیپ میں پورا انداز</string>
-    <string name="plain_colors">تھیم اور رنگ</string>
-    <string name="plain_text">متن اور آئیکنز</string>
-    <string name="plain_player">پلیئر</string>
-    <string name="plain_lyrics">بول اور Open Mic</string>
-    <string name="plain_home">ہوم اور لائبریری</string>
-    <string name="plain_bars">ٹیبز اور منی پلیئر</string>
+    <string name="desk_plain_colors">تھیم اور رنگ</string>
+    <string name="desk_plain_text">متن اور آئیکنز</string>
+    <string name="desk_plain_player">پلیئر</string>
+    <string name="desk_plain_lyrics">بول اور Open Mic</string>
+    <string name="desk_plain_home">ہوم اور لائبریری</string>
+    <string name="desk_plain_bars">ٹیبز اور منی پلیئر</string>
     <string name="style_studio">Style Studio</string>
     <string name="player_desk">Player Desk</string>
 </resources>

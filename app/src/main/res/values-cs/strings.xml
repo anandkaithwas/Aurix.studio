@@ -5598,12 +5598,12 @@
     <string name="ai_eq_by_hand">Nastavit zvuk ručně</string>
     <string name="ai_eq_by_hand_info">Když je zapnuto, použijí se vaše vlastní pásma a tón a AI Equalizer odpočívá.</string>
     <string name="vibes_plain">Celý vzhled jedním klepnutím</string>
-    <string name="plain_colors">Motiv a barvy</string>
-    <string name="plain_text">Text a ikony</string>
-    <string name="plain_player">Přehrávač</string>
-    <string name="plain_lyrics">Texty a Open Mic</string>
-    <string name="plain_home">Domů a Knihovna</string>
-    <string name="plain_bars">Karty a minipřehrávač</string>
+    <string name="desk_plain_colors">Motiv a barvy</string>
+    <string name="desk_plain_text">Text a ikony</string>
+    <string name="desk_plain_player">Přehrávač</string>
+    <string name="desk_plain_lyrics">Texty a Open Mic</string>
+    <string name="desk_plain_home">Domů a Knihovna</string>
+    <string name="desk_plain_bars">Karty a minipřehrávač</string>
     <string name="style_studio">Style Studio</string>
     <string name="player_desk">Player Desk</string>
 </resources>

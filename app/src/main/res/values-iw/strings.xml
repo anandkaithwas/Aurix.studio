@@ -5528,12 +5528,12 @@
     <string name="ai_eq_by_hand">כיוון הצליל ידנית</string>
     <string name="ai_eq_by_hand_info">כשזה פועל, נעשה שימוש בתחומים ובטון שלך, וה-AI Equalizer נח.</string>
     <string name="vibes_plain">מראה שלם בהקשה אחת</string>
-    <string name="plain_colors">ערכת נושא וצבעים</string>
-    <string name="plain_text">טקסט וסמלים</string>
-    <string name="plain_player">נגן</string>
-    <string name="plain_lyrics">מילים ו-Open Mic</string>
-    <string name="plain_home">דף הבית וספרייה</string>
-    <string name="plain_bars">כרטיסיות ומיני-נגן</string>
+    <string name="desk_plain_colors">ערכת נושא וצבעים</string>
+    <string name="desk_plain_text">טקסט וסמלים</string>
+    <string name="desk_plain_player">נגן</string>
+    <string name="desk_plain_lyrics">מילים ו-Open Mic</string>
+    <string name="desk_plain_home">דף הבית וספרייה</string>
+    <string name="desk_plain_bars">כרטיסיות ומיני-נגן</string>
     <string name="style_studio">Style Studio</string>
     <string name="player_desk">Player Desk</string>
 </resources>

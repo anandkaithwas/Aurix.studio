@@ -5458,12 +5458,12 @@
     <string name="ai_eq_by_hand">Sesi elle ayarla</string>
     <string name="ai_eq_by_hand_info">Bu açıkken kendi bantların ve tonun kullanılır, AI Equalizer dinlenir.</string>
     <string name="vibes_plain">Tek dokunuşla bütün görünüm</string>
-    <string name="plain_colors">Tema ve renkler</string>
-    <string name="plain_text">Metin ve simgeler</string>
-    <string name="plain_player">Oynatıcı</string>
-    <string name="plain_lyrics">Sözler ve Open Mic</string>
-    <string name="plain_home">Ana sayfa ve Kitaplık</string>
-    <string name="plain_bars">Sekmeler ve mini oynatıcı</string>
+    <string name="desk_plain_colors">Tema ve renkler</string>
+    <string name="desk_plain_text">Metin ve simgeler</string>
+    <string name="desk_plain_player">Oynatıcı</string>
+    <string name="desk_plain_lyrics">Sözler ve Open Mic</string>
+    <string name="desk_plain_home">Ana sayfa ve Kitaplık</string>
+    <string name="desk_plain_bars">Sekmeler ve mini oynatıcı</string>
     <string name="style_studio">Style Studio</string>
     <string name="player_desk">Player Desk</string>
 </resources>

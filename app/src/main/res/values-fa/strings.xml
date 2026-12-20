@@ -5458,12 +5458,12 @@
     <string name="ai_eq_by_hand">تنظیم دستی صدا</string>
     <string name="ai_eq_by_hand_info">تا وقتی روشن است، باندها و تُن خودتان به کار می‌رود و AI Equalizer کنار می‌ماند.</string>
     <string name="vibes_plain">ظاهر کامل با یک ضربه</string>
-    <string name="plain_colors">تم و رنگ‌ها</string>
-    <string name="plain_text">متن و آیکون‌ها</string>
-    <string name="plain_player">پخش‌کننده</string>
-    <string name="plain_lyrics">متن آهنگ و Open Mic</string>
-    <string name="plain_home">صفحه اصلی و کتابخانه</string>
-    <string name="plain_bars">زبانه‌ها و پخش‌کننده کوچک</string>
+    <string name="desk_plain_colors">تم و رنگ‌ها</string>
+    <string name="desk_plain_text">متن و آیکون‌ها</string>
+    <string name="desk_plain_player">پخش‌کننده</string>
+    <string name="desk_plain_lyrics">متن آهنگ و Open Mic</string>
+    <string name="desk_plain_home">صفحه اصلی و کتابخانه</string>
+    <string name="desk_plain_bars">زبانه‌ها و پخش‌کننده کوچک</string>
     <string name="style_studio">Style Studio</string>
     <string name="player_desk">Player Desk</string>
 </resources>

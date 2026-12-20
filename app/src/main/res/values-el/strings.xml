@@ -5458,12 +5458,12 @@
     <string name="ai_eq_by_hand">Ρύθμιση ήχου με το χέρι</string>
     <string name="ai_eq_by_hand_info">Όσο είναι ενεργό, χρησιμοποιούνται οι δικές σου μπάντες και ο τόνος σου και το AI Equalizer σταματά.</string>
     <string name="vibes_plain">Ολόκληρη εμφάνιση με ένα πάτημα</string>
-    <string name="plain_colors">Θέμα &amp; χρώματα</string>
-    <string name="plain_text">Κείμενο &amp; εικονίδια</string>
-    <string name="plain_player">Οθόνη αναπαραγωγής</string>
-    <string name="plain_lyrics">Στίχοι &amp; Open Mic</string>
-    <string name="plain_home">Αρχική &amp; Βιβλιοθήκη</string>
-    <string name="plain_bars">Καρτέλες &amp; μίνι player</string>
+    <string name="desk_plain_colors">Θέμα &amp; χρώματα</string>
+    <string name="desk_plain_text">Κείμενο &amp; εικονίδια</string>
+    <string name="desk_plain_player">Οθόνη αναπαραγωγής</string>
+    <string name="desk_plain_lyrics">Στίχοι &amp; Open Mic</string>
+    <string name="desk_plain_home">Αρχική &amp; Βιβλιοθήκη</string>
+    <string name="desk_plain_bars">Καρτέλες &amp; μίνι player</string>
     <string name="style_studio">Style Studio</string>
     <string name="player_desk">Player Desk</string>
 </resources>

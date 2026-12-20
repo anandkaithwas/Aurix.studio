@@ -5458,12 +5458,12 @@
     <string name="ai_eq_by_hand">Hangzás beállítása kézzel</string>
     <string name="ai_eq_by_hand_info">Amíg be van kapcsolva, a saját sávjaid és hangszíned érvényesek, az AI Equalizer pedig pihen.</string>
     <string name="vibes_plain">Teljes megjelenés egy koppintással</string>
-    <string name="plain_colors">Téma és színek</string>
-    <string name="plain_text">Szöveg és ikonok</string>
-    <string name="plain_player">Lejátszó</string>
-    <string name="plain_lyrics">Dalszöveg és Open Mic</string>
-    <string name="plain_home">Kezdőlap és Könyvtár</string>
-    <string name="plain_bars">Lapok és minilejátszó</string>
+    <string name="desk_plain_colors">Téma és színek</string>
+    <string name="desk_plain_text">Szöveg és ikonok</string>
+    <string name="desk_plain_player">Lejátszó</string>
+    <string name="desk_plain_lyrics">Dalszöveg és Open Mic</string>
+    <string name="desk_plain_home">Kezdőlap és Könyvtár</string>
+    <string name="desk_plain_bars">Lapok és minilejátszó</string>
     <string name="style_studio">Style Studio</string>
     <string name="player_desk">Player Desk</string>
 </resources>

@@ -5458,12 +5458,12 @@
     <string name="ai_eq_by_hand">Ställ in ljudet själv</string>
     <string name="ai_eq_by_hand_info">När detta är på används dina egna band och din ton, och AI Equalizer vilar.</string>
     <string name="vibes_plain">En hel stil med ett tryck</string>
-    <string name="plain_colors">Tema &amp; färger</string>
-    <string name="plain_text">Text &amp; ikoner</string>
-    <string name="plain_player">Spelare</string>
-    <string name="plain_lyrics">Låttexter &amp; Open Mic</string>
-    <string name="plain_home">Hem &amp; Bibliotek</string>
-    <string name="plain_bars">Flikar &amp; minispelare</string>
+    <string name="desk_plain_colors">Tema &amp; färger</string>
+    <string name="desk_plain_text">Text &amp; ikoner</string>
+    <string name="desk_plain_player">Spelare</string>
+    <string name="desk_plain_lyrics">Låttexter &amp; Open Mic</string>
+    <string name="desk_plain_home">Hem &amp; Bibliotek</string>
+    <string name="desk_plain_bars">Flikar &amp; minispelare</string>
     <string name="style_studio">Style Studio</string>
     <string name="player_desk">Player Desk</string>
 </resources>

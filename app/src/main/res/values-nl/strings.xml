@@ -5458,12 +5458,12 @@
     <string name="ai_eq_by_hand">Geluid zelf instellen</string>
     <string name="ai_eq_by_hand_info">Zolang dit aan staat, gelden je eigen banden en toon en rust de AI Equalizer.</string>
     <string name="vibes_plain">Een complete look met één tik</string>
-    <string name="plain_colors">Thema &amp; kleuren</string>
-    <string name="plain_text">Tekst &amp; iconen</string>
-    <string name="plain_player">Speler</string>
-    <string name="plain_lyrics">Songteksten &amp; Open Mic</string>
-    <string name="plain_home">Home &amp; Bibliotheek</string>
-    <string name="plain_bars">Tabbladen &amp; minispeler</string>
+    <string name="desk_plain_colors">Thema &amp; kleuren</string>
+    <string name="desk_plain_text">Tekst &amp; iconen</string>
+    <string name="desk_plain_player">Speler</string>
+    <string name="desk_plain_lyrics">Songteksten &amp; Open Mic</string>
+    <string name="desk_plain_home">Home &amp; Bibliotheek</string>
+    <string name="desk_plain_bars">Tabbladen &amp; minispeler</string>
     <string name="style_studio">Style Studio</string>
     <string name="player_desk">Player Desk</string>
 </resources>

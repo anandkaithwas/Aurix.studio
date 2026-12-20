@@ -5528,12 +5528,12 @@
     <string name="ai_eq_by_hand">Régler le son à la main</string>
     <string name="ai_eq_by_hand_info">Tant que c\'est activé, vos propres bandes et votre tonalité sont utilisées, et l\'AI Equalizer se met en pause.</string>
     <string name="vibes_plain">Un style complet d\'un geste</string>
-    <string name="plain_colors">Thème et couleurs</string>
-    <string name="plain_text">Texte et icônes</string>
-    <string name="plain_player">Lecteur</string>
-    <string name="plain_lyrics">Paroles et Open Mic</string>
-    <string name="plain_home">Accueil et bibliothèque</string>
-    <string name="plain_bars">Onglets et mini-lecteur</string>
+    <string name="desk_plain_colors">Thème et couleurs</string>
+    <string name="desk_plain_text">Texte et icônes</string>
+    <string name="desk_plain_player">Lecteur</string>
+    <string name="desk_plain_lyrics">Paroles et Open Mic</string>
+    <string name="desk_plain_home">Accueil et bibliothèque</string>
+    <string name="desk_plain_bars">Onglets et mini-lecteur</string>
     <string name="style_studio">Style Studio</string>
     <string name="player_desk">Player Desk</string>
 </resources>

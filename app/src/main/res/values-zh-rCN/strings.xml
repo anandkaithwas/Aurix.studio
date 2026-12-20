@@ -5388,12 +5388,12 @@
     <string name="ai_eq_by_hand">手动设置声音</string>
     <string name="ai_eq_by_hand_info">开启后使用你自己的频段和音色，AI Equalizer 会暂停。</string>
     <string name="vibes_plain">轻点一下更换整套外观</string>
-    <string name="plain_colors">主题和颜色</string>
-    <string name="plain_text">文字和图标</string>
-    <string name="plain_player">播放器</string>
-    <string name="plain_lyrics">歌词和Open Mic</string>
-    <string name="plain_home">首页和音乐库</string>
-    <string name="plain_bars">标签和迷你播放器</string>
+    <string name="desk_plain_colors">主题和颜色</string>
+    <string name="desk_plain_text">文字和图标</string>
+    <string name="desk_plain_player">播放器</string>
+    <string name="desk_plain_lyrics">歌词和Open Mic</string>
+    <string name="desk_plain_home">首页和音乐库</string>
+    <string name="desk_plain_bars">标签和迷你播放器</string>
     <string name="style_studio">Style Studio</string>
     <string name="player_desk">Player Desk</string>
 </resources>

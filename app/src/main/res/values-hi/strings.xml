@@ -5458,12 +5458,12 @@
     <string name="ai_eq_by_hand">आवाज़ खुद सेट करें</string>
     <string name="ai_eq_by_hand_info">यह चालू रहने पर आपके अपने बैंड और टोन इस्तेमाल होते हैं, और AI Equalizer रुका रहता है।</string>
     <string name="vibes_plain">एक टैप में पूरा लुक</string>
-    <string name="plain_colors">थीम &amp; रंग</string>
-    <string name="plain_text">टेक्स्ट &amp; आइकन</string>
-    <string name="plain_player">प्लेयर</string>
-    <string name="plain_lyrics">बोल &amp; Open Mic</string>
-    <string name="plain_home">होम &amp; लाइब्रेरी</string>
-    <string name="plain_bars">टैब &amp; मिनी प्लेयर</string>
+    <string name="desk_plain_colors">थीम &amp; रंग</string>
+    <string name="desk_plain_text">टेक्स्ट &amp; आइकन</string>
+    <string name="desk_plain_player">प्लेयर</string>
+    <string name="desk_plain_lyrics">बोल &amp; Open Mic</string>
+    <string name="desk_plain_home">होम &amp; लाइब्रेरी</string>
+    <string name="desk_plain_bars">टैब &amp; मिनी प्लेयर</string>
     <string name="style_studio">Style Studio</string>
     <string name="player_desk">Player Desk</string>
 </resources>

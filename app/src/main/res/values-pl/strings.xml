@@ -5598,12 +5598,12 @@
     <string name="ai_eq_by_hand">Ustaw dźwięk ręcznie</string>
     <string name="ai_eq_by_hand_info">Gdy ta opcja jest włączona, używane są Twoje pasma i ton, a AI Equalizer odpoczywa.</string>
     <string name="vibes_plain">Cały wygląd jednym stuknięciem</string>
-    <string name="plain_colors">Motyw i kolory</string>
-    <string name="plain_text">Tekst i ikony</string>
-    <string name="plain_player">Odtwarzacz</string>
-    <string name="plain_lyrics">Tekst i Open Mic</string>
-    <string name="plain_home">Główna i Biblioteka</string>
-    <string name="plain_bars">Karty i miniodtwarzacz</string>
+    <string name="desk_plain_colors">Motyw i kolory</string>
+    <string name="desk_plain_text">Tekst i ikony</string>
+    <string name="desk_plain_player">Odtwarzacz</string>
+    <string name="desk_plain_lyrics">Tekst i Open Mic</string>
+    <string name="desk_plain_home">Główna i Biblioteka</string>
+    <string name="desk_plain_bars">Karty i miniodtwarzacz</string>
     <string name="style_studio">Style Studio</string>
     <string name="player_desk">Player Desk</string>
 </resources>

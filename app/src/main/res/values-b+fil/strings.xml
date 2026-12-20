@@ -5458,12 +5458,12 @@
     <string name="ai_eq_by_hand">Itakda nang mano-mano ang tunog</string>
     <string name="ai_eq_by_hand_info">Kapag naka-on ito, ang sarili mong mga band at tono ang ginagamit, at nagpapahinga ang AI Equalizer.</string>
     <string name="vibes_plain">Buong itsura sa isang tap</string>
-    <string name="plain_colors">Theme at mga kulay</string>
-    <string name="plain_text">Text at mga icon</string>
-    <string name="plain_player">Player</string>
-    <string name="plain_lyrics">Lyrics at Open Mic</string>
-    <string name="plain_home">Home at Library</string>
-    <string name="plain_bars">Mga tab at mini player</string>
+    <string name="desk_plain_colors">Theme at mga kulay</string>
+    <string name="desk_plain_text">Text at mga icon</string>
+    <string name="desk_plain_player">Player</string>
+    <string name="desk_plain_lyrics">Lyrics at Open Mic</string>
+    <string name="desk_plain_home">Home at Library</string>
+    <string name="desk_plain_bars">Mga tab at mini player</string>
     <string name="style_studio">Style Studio</string>
     <string name="player_desk">Player Desk</string>
 </resources>
