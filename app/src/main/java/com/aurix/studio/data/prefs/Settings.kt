@@ -994,7 +994,7 @@ enum class MenuAction(val group: MenuGroup, val fromPlayer: Boolean = false, val
     /** #345: "Show lyrics" can be folded away while the current lyric (or a cover gesture) opens them too. */
     OPEN_LYRICS(MenuGroup.PLAYING, true, foldable = true), OPEN_QUEUE(MenuGroup.PLAYING, true), VIDEO_SWITCH(MenuGroup.PLAYING, true),
     PREVIOUS(MenuGroup.PLAYING, true), NEXT(MenuGroup.PLAYING, true), EQUALIZER(MenuGroup.PLAYING, true),
-    SLEEP(MenuGroup.PLAYING), SPEED_PITCH(MenuGroup.PLAYING), OUTPUT(MenuGroup.PLAYING), IMMERSIVE(MenuGroup.PLAYING),
+    SLEEP(MenuGroup.PLAYING), SPEED_PITCH(MenuGroup.PLAYING), /** A stretch of the song over and over, on its beats. */ BEAT_LOOP(MenuGroup.PLAYING), OUTPUT(MenuGroup.PLAYING), IMMERSIVE(MenuGroup.PLAYING),
     VIDEO_DOWNLOAD(MenuGroup.PLAYING), LISTEN_TOGETHER(MenuGroup.PLAYING), BEST_PART(MenuGroup.PLAYING),
     /** "Animated cover" for this song, on or off (names are stored). */
     ANIMATED_COVER(MenuGroup.PLAYING),

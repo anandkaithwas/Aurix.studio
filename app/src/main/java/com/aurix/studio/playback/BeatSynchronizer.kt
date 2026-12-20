@@ -85,20 +85,23 @@ class BeatSynchronizer(
             return step()
         }
         steady = match(leaderMs, followerMs)
+        val real = leaderMs / leaderSpeed.coerceAtLeast(0.1)
+        fun asks(s: Step): Step { asked += real to trim; return s }
         // A reading far from the last one is a player's clock settling, or a beat heard elsewhere: believed when it's said twice.
         val strange = !lastError.isNaN() && abs(error - lastError) > STRANGE_MS
-        if (strange && !doubted) { doubted = true; return step() }
+        if (strange && !doubted) { doubted = true; return asks(step()) }
         doubted = false
         lastError = error
         if (mayJump && abs(error) >= JUMP_MS) {
             trim = 0.0
             lastError = Double.NaN
+            asked.clear()
             return step(followerMs - error)
         }
         // Starts closing a gap that could be heard, and stops once it's well within what can't.
         steering = if (steering) abs(error) > CLOSED_MS else abs(error) > HEARD_MS
         // What was asked for last is still on its way through the player: it's counted, not asked for twice.
-        val left = error + trim * PIPE_MS
+        val left = error + coming(real)
         trim = when {
             early && steering && abs(left) > EARLY_OVER_MS -> (-left / EARLY_CLOSE_MS).coerceIn(-EARLY_TRIM, EARLY_TRIM)
             else -> {
@@ -106,7 +109,21 @@ class BeatSynchronizer(
                 toward(if (steering) (-left / CLOSE_OVER_MS).coerceIn(-MOST_TRIM, MOST_TRIM) else 0.0)
             }
         }
-        return step()
+        return asks(step())
+    }
+
+    /** What was asked for and when (real time, ms), as far back as it may still be on its way. */
+    private val asked = ArrayDeque<Pair<Double, Double>>()
+    /** How far (ms) the changes of speed still on their way will move the incoming song against the other, at [now]. */
+    private fun coming(now: Double): Double {
+        while (asked.size > 1 && asked[1].first <= now - PIPE_MS) asked.removeFirst()
+        var ms = 0.0
+        for (i in asked.indices) {
+            val from = maxOf(asked[i].first, now - PIPE_MS)
+            val to = if (i + 1 < asked.size) asked[i + 1].first else now
+            if (to > from) ms += asked[i].second * (to - from)
+        }
+        return ms
     }
 
     private fun toward(wanted: Double): Double = trim + (wanted - trim).coerceIn(-MOST_STEP, MOST_STEP)
@@ -125,8 +142,12 @@ class BeatSynchronizer(
         const val EARLY_TRIM = 0.08
         private const val EARLY_OVER_MS = 25.0
         private const val EARLY_CLOSE_MS = 900.0
-        /** How long a change of speed takes to be heard, about. */
-        private const val PIPE_MS = 300.0
+        /**
+         * How long a change of speed takes to be heard, at most: through the player's buffer (up to 750 ms) and the window a
+         * place is read over. Where it's less, the gap closes a little later; taken for less than it is, the song would be
+         * pushed past the beat and back again.
+         */
+        private const val PIPE_MS = 1_000.0
         /** More than [EARLY_TRIM] closes in time. */
         const val JUMP_MS = 130.0
         private const val STRANGE_MS = 60.0

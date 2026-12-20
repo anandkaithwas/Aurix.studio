@@ -80,6 +80,15 @@ class MashupMaker(private val c: AppContainer) {
 
     private val _state = MutableStateFlow<MashupState>(MashupState.Idle)
     val state: StateFlow<MashupState> = _state
+    /**
+     * The two songs picked on the page and the length, kept here and not on the page: the listener may look round the app
+     * while a mashup is made and come back to it (the page is made anew then).
+     */
+    data class Picks(val first: Song? = null, val second: Song? = null, val length: MashupLength = MashupLength.SONG)
+    private val _picks = MutableStateFlow(Picks())
+    val picks: StateFlow<Picks> = _picks
+    fun pick(p: Picks) { _picks.value = p }
+
     private val _made = MutableStateFlow<List<Mashup>>(emptyList())
     /** The mashups made so far, the newest first. */
     val made: StateFlow<List<Mashup>> = _made
@@ -95,6 +104,8 @@ class MashupMaker(private val c: AppContainer) {
     fun make(first: Song, second: Song, length: MashupLength) {
         if (job?.isActive == true) return
         _state.value = MashupState.Working(MashupStage.GETTING, 0f)
+        // What's being made is what the page shows, whatever was picked meanwhile.
+        _picks.value = Picks(first, second, length)
         job = scope.launch {
             _state.value = try {
                 build(first, second, length)

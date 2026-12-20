@@ -5452,4 +5452,20 @@
     <string name="dj_data_any">Wi-Fi và dữ liệu di động</string>
     <string name="dj_data_wifi">Chỉ Wi-Fi</string>
     <string name="dj_data_info">AI DJ và Mashup nghe vài đoạn của bài hát để tìm giọng và nhịp độ: khoảng 1 MB mỗi bài.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">Lặp các phách tiếp theo</string>
+    <string name="loop_by_ear">Lặp theo tai nghe</string>
+    <string name="loop_start_here">Bắt đầu ở đây</string>
+    <string name="loop_end_here">Kết thúc ở đây</string>
+    <string name="loop_stop">Dừng lặp</string>
+    <string name="loop_n_beats">%1$d phách</string>
+    <string name="loop_from">Từ %1$s</string>
+    <string name="loop_no_beat">Bài này không có nhịp rõ. Hãy lặp theo tai nghe bên dưới.</string>
+    <string name="loop_listening">Đang tìm nhịp…</string>
+    <string name="loop_no_room">Nhịp ở đây không rõ, hoặc bài hát còn quá ít.</string>
+    <string name="loop_bad_length">Vòng lặp dài tối đa 1 phút. Đánh dấu điểm đầu rồi điểm cuối.</string>
+    <string name="queue_rack_info">Các hàng đợi bạn đã rời. Chạm để tiếp tục từ chỗ đã dừng.</string>
+    <string name="queue_rack_empty">Chưa có hàng đợi nào. Khi bạn mở danh sách khác, danh sách trước được giữ ở đây.</string>
+    <string name="queue_rack_place">Bài %1$d trên %2$d, tại %3$s</string>
 </resources>

@@ -5592,4 +5592,20 @@
     <string name="dj_data_any">Wi-Fi ונתונים ניידים</string>
     <string name="dj_data_wifi">Wi-Fi בלבד</string>
     <string name="dj_data_info">ה-AI DJ והמאשאפ מאזינים לחלקים מהשיר כדי למצוא סולם וקצב: בערך 1 MB לכל שיר.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">לולאה על הפעימות הבאות</string>
+    <string name="loop_by_ear">לולאה לפי שמיעה</string>
+    <string name="loop_start_here">התחלה כאן</string>
+    <string name="loop_end_here">סוף כאן</string>
+    <string name="loop_stop">עצירת הלולאה</string>
+    <string name="loop_n_beats">%1$d פעימות</string>
+    <string name="loop_from">מ-%1$s</string>
+    <string name="loop_no_beat">אין לשיר הזה קצב ברור. אפשר לעשות לולאה לפי שמיעה למטה.</string>
+    <string name="loop_listening">מחפש את הקצב…</string>
+    <string name="loop_no_room">הקצב לא ברור כאן, או שנשאר מעט מדי מהשיר.</string>
+    <string name="loop_bad_length">לולאה יכולה להיות עד דקה. סמנו התחלה ואז סוף אחריה.</string>
+    <string name="queue_rack_info">תורים שעזבתם. הקישו על אחד כדי להמשיך מהמקום שבו עצרתם.</string>
+    <string name="queue_rack_empty">עדיין אין כאן תורים. כשמתחילים רשימה אחרת, הקודמת נשמרת כאן.</string>
+    <string name="queue_rack_place">שיר %1$d מתוך %2$d, ב-%3$s</string>
 </resources>

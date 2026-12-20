@@ -372,7 +372,7 @@ class Backup(private val c: AppContainer) {
         private val FILE_PARTS: Map<String, BackupPart?> = buildMap {
             listOf("library", "blends", "covers", "offline", "artwork").forEach { put(it, BackupPart.LIBRARY) }
             // 1.8.1: imports/ holds the library a data download is still bringing over (its plays are in the database).
-            listOf("waves", "queue.json", "imports", com.aurix.studio.data.lyrics.UserLyricsStore.DIR).forEach { put(it, BackupPart.HISTORY) }
+            listOf("waves", "queue.json", "queues", "imports", com.aurix.studio.data.lyrics.UserLyricsStore.DIR).forEach { put(it, BackupPart.HISTORY) }
             put("account", BackupPart.ACCOUNTS)
             listOf("downloads", "canvas_saved").forEach { put(it, BackupPart.DOWNLOADS) }
             // Downloaded data files (models/) can always be downloaded again; stems are made again; staging is a restore's.

@@ -5452,4 +5452,20 @@
     <string name="dj_data_any">Wi-Fi dan data mudah alih</string>
     <string name="dj_data_wifi">Wi-Fi sahaja</string>
     <string name="dj_data_info">AI DJ dan Mashup mendengar sebahagian lagu untuk mencari kunci dan tempo: kira-kira 1 MB setiap satu.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">Ulang rentak seterusnya</string>
+    <string name="loop_by_ear">Ulang ikut pendengaran</string>
+    <string name="loop_start_here">Mula di sini</string>
+    <string name="loop_end_here">Tamat di sini</string>
+    <string name="loop_stop">Hentikan ulangan</string>
+    <string name="loop_n_beats">%1$d rentak</string>
+    <string name="loop_from">Dari %1$s</string>
+    <string name="loop_no_beat">Lagu ini tiada rentak jelas. Ulang ikut pendengaran di bawah.</string>
+    <string name="loop_listening">Mencari rentak…</string>
+    <string name="loop_no_room">Rentak di sini tidak jelas, atau baki lagu terlalu sedikit.</string>
+    <string name="loop_bad_length">Ulangan boleh sehingga 1 minit. Tanda mula, kemudian tamat.</string>
+    <string name="queue_rack_info">Giliran yang anda tinggalkan. Ketik satu untuk sambung dari tempat terakhir.</string>
+    <string name="queue_rack_empty">Belum ada giliran. Apabila anda mulakan senarai lain, yang sebelumnya disimpan di sini.</string>
+    <string name="queue_rack_place">Lagu %1$d daripada %2$d, di %3$s</string>
 </resources>

@@ -5577,4 +5577,20 @@
     <string name="dj_data_any">Wi-Fi and mobile data</string>
     <string name="dj_data_wifi">Wi-Fi only</string>
     <string name="dj_data_info">The AI DJ and Mashup listen to parts of a song to find its key and tempo: about 1 MB for each.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">Loop the next beats</string>
+    <string name="loop_by_ear">Loop by ear</string>
+    <string name="loop_start_here">Start here</string>
+    <string name="loop_end_here">End here</string>
+    <string name="loop_stop">Stop the loop</string>
+    <string name="loop_n_beats">%1$d beats</string>
+    <string name="loop_from">From %1$s</string>
+    <string name="loop_no_beat">This song has no clear beat. Loop it by ear below.</string>
+    <string name="loop_listening">Listening for the beat…</string>
+    <string name="loop_no_room">The beat isn’t clear here, or too little of the song is left.</string>
+    <string name="loop_bad_length">A loop can be up to 1 minute long. Mark a start, then an end after it.</string>
+    <string name="queue_rack_info">Queues you moved on from. Tap one to go on where you left it.</string>
+    <string name="queue_rack_empty">No queues here yet. When you start another list, the one before it is kept here.</string>
+    <string name="queue_rack_place">Song %1$d of %2$d, at %3$s</string>
 </resources>

@@ -5592,4 +5592,20 @@
     <string name="dj_data_any">Wi-Fi y datos móviles</string>
     <string name="dj_data_wifi">Solo Wi-Fi</string>
     <string name="dj_data_info">AI DJ y Mashup escuchan partes de cada canción para saber su tonalidad y tempo: cerca de 1 MB por canción.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">Repetir los próximos tiempos</string>
+    <string name="loop_by_ear">Repetir de oído</string>
+    <string name="loop_start_here">Empieza aquí</string>
+    <string name="loop_end_here">Termina aquí</string>
+    <string name="loop_stop">Detener el bucle</string>
+    <string name="loop_n_beats">%1$d tiempos</string>
+    <string name="loop_from">Desde %1$s</string>
+    <string name="loop_no_beat">Esta canción no tiene un ritmo claro. Repítela de oído abajo.</string>
+    <string name="loop_listening">Buscando el ritmo…</string>
+    <string name="loop_no_room">El ritmo no es claro aquí o queda muy poco de la canción.</string>
+    <string name="loop_bad_length">Un bucle puede durar hasta 1 minuto. Marca un inicio y luego un final.</string>
+    <string name="queue_rack_info">Colas que dejaste. Toca una para seguir donde la dejaste.</string>
+    <string name="queue_rack_empty">Aún no hay colas. Al empezar otra lista, la anterior se guarda aquí.</string>
+    <string name="queue_rack_place">Canción %1$d de %2$d, en %3$s</string>
 </resources>

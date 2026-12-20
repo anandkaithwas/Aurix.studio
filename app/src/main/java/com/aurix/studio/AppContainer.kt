@@ -719,6 +719,8 @@ class AppContainer(val app: Application) {
     fun djMayRead(): Boolean = network.online.value && (settings.current.djOnCellular || !network.metered.value)
     val videoDj by lazy { com.aurix.studio.playback.mashup.VideoDjMaker(this) }
     val dj = com.aurix.studio.playback.DjMode()
+    /** Queues moved on from, to go back to. */
+    val queueRack by lazy { com.aurix.studio.playback.QueueRack(java.io.File(app.filesDir, "queues"), scope) }
     /** Suggestions in Hindi, Punjabi, Bhojpuri and Haryanvi only; everything else by searching. */
     val languages by lazy { com.aurix.studio.data.lang.SuggestLanguages(this) }
     val exclusions by lazy { com.aurix.studio.data.foryou.Exclusions(app) { languages.suits(it) } }

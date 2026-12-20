@@ -5522,4 +5522,20 @@
     <string name="dj_data_any">Wi-Fi ve mobil veri</string>
     <string name="dj_data_wifi">Yalnızca Wi-Fi</string>
     <string name="dj_data_info">AI DJ ve Mashup, ton ve tempoyu bulmak için şarkının bölümlerini dinler: her biri yaklaşık 1 MB.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">Sonraki vuruşları döndür</string>
+    <string name="loop_by_ear">Kulakla döndür</string>
+    <string name="loop_start_here">Burada başla</string>
+    <string name="loop_end_here">Burada bitir</string>
+    <string name="loop_stop">Döngüyü durdur</string>
+    <string name="loop_n_beats">%1$d vuruş</string>
+    <string name="loop_from">%1$s itibarıyla</string>
+    <string name="loop_no_beat">Bu şarkının net bir ritmi yok. Aşağıda kulakla döndür.</string>
+    <string name="loop_listening">Ritim aranıyor…</string>
+    <string name="loop_no_room">Ritim burada net değil ya da şarkıdan çok az kaldı.</string>
+    <string name="loop_bad_length">Bir döngü en çok 1 dakika olabilir. Önce başlangıcı, sonra bitişi işaretle.</string>
+    <string name="queue_rack_info">Bıraktığın sıralar. Kaldığın yerden sürdürmek için birine dokun.</string>
+    <string name="queue_rack_empty">Henüz sıra yok. Başka bir liste başlattığında önceki burada saklanır.</string>
+    <string name="queue_rack_place">Şarkı %1$d / %2$d, %3$s</string>
 </resources>

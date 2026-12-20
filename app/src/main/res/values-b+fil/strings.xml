@@ -5522,4 +5522,20 @@
     <string name="dj_data_any">Wi-Fi at mobile data</string>
     <string name="dj_data_wifi">Wi-Fi lang</string>
     <string name="dj_data_info">Nakikinig ang AI DJ at Mashup sa mga bahagi ng kanta para malaman ang key at tempo: mga 1 MB bawat isa.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">I-loop ang susunod na beats</string>
+    <string name="loop_by_ear">I-loop ayon sa pandinig</string>
+    <string name="loop_start_here">Simula rito</string>
+    <string name="loop_end_here">Tapos dito</string>
+    <string name="loop_stop">Itigil ang loop</string>
+    <string name="loop_n_beats">%1$d beats</string>
+    <string name="loop_from">Mula %1$s</string>
+    <string name="loop_no_beat">Walang malinaw na beat ang kantang ito. I-loop ito sa ibaba.</string>
+    <string name="loop_listening">Pinapakinggan ang beat…</string>
+    <string name="loop_no_room">Hindi malinaw ang beat dito, o kaunti na lang ang natitira.</string>
+    <string name="loop_bad_length">Hanggang 1 minuto ang loop. Markahan ang simula, saka ang dulo.</string>
+    <string name="queue_rack_info">Mga queue na iniwan mo. I-tap ang isa para ituloy kung saan ka huminto.</string>
+    <string name="queue_rack_empty">Wala pang queue rito. Kapag nagsimula ka ng ibang listahan, itinatabi rito ang nauna.</string>
+    <string name="queue_rack_place">Kanta %1$d sa %2$d, sa %3$s</string>
 </resources>

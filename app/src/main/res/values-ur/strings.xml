@@ -5522,4 +5522,20 @@
     <string name="dj_data_any">وائی فائی اور موبائل ڈیٹا</string>
     <string name="dj_data_wifi">صرف وائی فائی</string>
     <string name="dj_data_info">AI DJ اور میش اپ کی اور ٹیمپو جاننے کے لیے گانے کے حصے سنتے ہیں: ہر گانے پر تقریباً 1 MB۔</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">اگلی بیٹس لوپ کریں</string>
+    <string name="loop_by_ear">سن کر لوپ کریں</string>
+    <string name="loop_start_here">یہاں سے شروع</string>
+    <string name="loop_end_here">یہاں ختم</string>
+    <string name="loop_stop">لوپ روکیں</string>
+    <string name="loop_n_beats">%1$d بیٹس</string>
+    <string name="loop_from">%1$s سے</string>
+    <string name="loop_no_beat">اس گانے کی بیٹ واضح نہیں۔ نیچے سن کر لوپ کریں۔</string>
+    <string name="loop_listening">بیٹ سنی جا رہی ہے…</string>
+    <string name="loop_no_room">یہاں بیٹ واضح نہیں، یا گانا تھوڑا ہی باقی ہے۔</string>
+    <string name="loop_bad_length">لوپ 1 منٹ تک ہو سکتا ہے۔ پہلے آغاز، پھر اختتام چنیں۔</string>
+    <string name="queue_rack_info">آپ کی پچھلی قطاریں۔ کسی پر ٹیپ کریں، وہیں سے چلے گی جہاں چھوڑی تھی۔</string>
+    <string name="queue_rack_empty">ابھی کوئی قطار نہیں۔ دوسری فہرست شروع کرنے پر پچھلی یہاں رکھی جاتی ہے۔</string>
+    <string name="queue_rack_place">گانا %1$d / %2$d، %3$s پر</string>
 </resources>

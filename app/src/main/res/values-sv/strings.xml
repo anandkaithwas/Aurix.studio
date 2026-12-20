@@ -5522,4 +5522,20 @@
     <string name="dj_data_any">Wi-Fi och mobildata</string>
     <string name="dj_data_wifi">Endast Wi-Fi</string>
     <string name="dj_data_info">AI DJ och Mashup lyssnar på delar av en låt för att hitta tonart och tempo: cirka 1 MB per låt.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">Loopa nästa taktslag</string>
+    <string name="loop_by_ear">Loopa på gehör</string>
+    <string name="loop_start_here">Börja här</string>
+    <string name="loop_end_here">Sluta här</string>
+    <string name="loop_stop">Stoppa loopen</string>
+    <string name="loop_n_beats">%1$d taktslag</string>
+    <string name="loop_from">Från %1$s</string>
+    <string name="loop_no_beat">Låten har ingen tydlig takt. Loopa den på gehör nedan.</string>
+    <string name="loop_listening">Letar efter takten…</string>
+    <string name="loop_no_room">Takten är inte tydlig här, eller så är för lite av låten kvar.</string>
+    <string name="loop_bad_length">En loop kan vara upp till 1 minut. Markera en början och sedan ett slut.</string>
+    <string name="queue_rack_info">Köer du lämnat. Tryck på en för att fortsätta där du var.</string>
+    <string name="queue_rack_empty">Inga köer än. När du startar en annan lista sparas den förra här.</string>
+    <string name="queue_rack_place">Låt %1$d av %2$d, vid %3$s</string>
 </resources>

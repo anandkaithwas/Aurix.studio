@@ -5662,4 +5662,20 @@
     <string name="dj_data_any">Wi-Fi i dane komórkowe</string>
     <string name="dj_data_wifi">Tylko Wi-Fi</string>
     <string name="dj_data_info">AI DJ i Mashup słuchają fragmentów utworu, by poznać tonację i tempo: około 1 MB na utwór.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">Zapętl następne uderzenia</string>
+    <string name="loop_by_ear">Zapętl ze słuchu</string>
+    <string name="loop_start_here">Początek tutaj</string>
+    <string name="loop_end_here">Koniec tutaj</string>
+    <string name="loop_stop">Zatrzymaj pętlę</string>
+    <string name="loop_n_beats">Uderzenia: %1$d</string>
+    <string name="loop_from">Od %1$s</string>
+    <string name="loop_no_beat">Ten utwór nie ma wyraźnego rytmu. Zapętl go ze słuchu poniżej.</string>
+    <string name="loop_listening">Szukam rytmu…</string>
+    <string name="loop_no_room">Rytm nie jest tu wyraźny albo zostało za mało utworu.</string>
+    <string name="loop_bad_length">Pętla może mieć do 1 minuty. Zaznacz początek, a potem koniec.</string>
+    <string name="queue_rack_info">Kolejki, które zostawiłeś. Dotknij jednej, by wrócić do miejsca przerwania.</string>
+    <string name="queue_rack_empty">Nie ma tu jeszcze kolejek. Gdy zaczniesz inną listę, poprzednia zostanie tutaj.</string>
+    <string name="queue_rack_place">Utwór %1$d z %2$d, w %3$s</string>
 </resources>

@@ -67,6 +67,11 @@ for that reason, and a few depend on timing. Run a failed one again alone before
   (`dj_on_cellular`, `AppContainer.djMayRead`). Ordinary playback's measuring keeps its own switch.
 - Mashup asks for the first song, then the second with suggestions (`playback/mashup/MashupPicks.kt`, ranked by
   `MashupMatch.kt`). It never picks a song by itself, and search and the listener's own songs are always there.
+- Beat Loop (`playback/LoopCore.kt`, `LoopProcessor.kt`, `BeatLoop.kt`) gives a stretch of the song again inside the effects
+  chain, never by seeking. The player's own place waits at the loop's end meanwhile, so read `PlayerConnection.position` for
+  where the song is heard. A change the player makes only once its sound has run out (speed, pitch) goes through `keepingLoop`.
+- The Queue Rack (`playback/QueueRack.kt`) keeps the last 10 queues moved on from, as `SavedQueue` has them. A song tapped by
+  itself, with what Autoplay added, isn't one.
 - How the app looks is in Style Studio (`ui/screens/settings/StyleStudio.kt`), one entry on the Settings root.
 - Features have their own names, the same in all languages (table below). Never show Prism's names for them.
 - Keep the credit to Prism and the GPL text on the licences page and in the README: the licence requires it.
@@ -98,6 +103,7 @@ The code keeps the old names (`sing/`, `LookStore`, `Canvas`); only the text on 
 | Lyrics & Sing | Lyrics Desk | Home & Library | Home Desk |
 | Tabs & mini player | Bar Desk | Customize Home | Home Mixer |
 | Customize this / by tapping | Touch Up | Equalizer | AI Equalizer |
+| A-B repeat, looper | Beat Loop | Saved queues | Queue Rack |
 
 ## The look (redesigned 20 December 2026)
 

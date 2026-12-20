@@ -5662,4 +5662,20 @@
     <string name="dj_data_any">Wi-Fi a mobilní data</string>
     <string name="dj_data_wifi">Jen Wi-Fi</string>
     <string name="dj_data_info">AI DJ a Mashup poslouchají části skladby, aby zjistily tóninu a tempo: asi 1 MB na skladbu.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">Opakovat další doby</string>
+    <string name="loop_by_ear">Opakovat podle sluchu</string>
+    <string name="loop_start_here">Začátek zde</string>
+    <string name="loop_end_here">Konec zde</string>
+    <string name="loop_stop">Zastavit smyčku</string>
+    <string name="loop_n_beats">Dob: %1$d</string>
+    <string name="loop_from">Od %1$s</string>
+    <string name="loop_no_beat">Tato skladba nemá jasný rytmus. Opakujte ji podle sluchu níže.</string>
+    <string name="loop_listening">Hledám rytmus…</string>
+    <string name="loop_no_room">Rytmus tu není jasný, nebo ze skladby zbývá málo.</string>
+    <string name="loop_bad_length">Smyčka může mít nejvýše 1 minutu. Označte začátek a po něm konec.</string>
+    <string name="queue_rack_info">Fronty, které jste opustili. Klepnutím pokračujete, kde jste skončili.</string>
+    <string name="queue_rack_empty">Zatím žádné fronty. Když spustíte jiný seznam, ten předchozí se uloží sem.</string>
+    <string name="queue_rack_place">Skladba %1$d z %2$d, v %3$s</string>
 </resources>

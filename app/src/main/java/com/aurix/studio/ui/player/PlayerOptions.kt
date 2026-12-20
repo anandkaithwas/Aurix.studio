@@ -86,6 +86,7 @@ fun PlayerOptionsSheet(
     onCollapse: () -> Unit,
     /** Speed & pitch for songs (1.7.8, R12). */
     onSpeedPitch: () -> Unit = {},
+    onBeatLoop: () -> Unit = {},
     /** The lyrics have lines in a script other than Latin letters: romanizing them is offered. */
     romanizable: Boolean = false,
     onSing: () -> Unit = {},
@@ -208,6 +209,7 @@ fun PlayerOptionsSheet(
     val cover = com.aurix.studio.data.canvas.CanvasRepository.albumKey(song)
     val musicSpeed by c.player.musicSpeed.collectAsState()
     val musicPitch by c.player.musicPitch.collectAsState()
+    val beatLoop by c.player.loop.collectAsState()
     val local = song.isLocal
     val fromPlayer = settings.menuFromPlayer().toSet()
 
@@ -284,6 +286,10 @@ fun PlayerOptionsSheet(
             value = if (musicSpeed == 1f && musicPitch == 0) null else "${com.aurix.studio.ui.screens.speedText(musicSpeed)} · ${com.aurix.studio.ui.screens.pitchText(musicPitch)}",
             active = musicSpeed != 1f || musicPitch != 0, onClick = onSpeedPitch,
         ),
+    )
+    if (c.player.canLoop()) put(
+        MenuAction.BEAT_LOOP,
+        ActionItem(PrismIcons.Repeat, tr(R.string.beat_loop), value = beatLoopValue(beatLoop), active = beatLoop?.toMs != null, onClick = onBeatLoop),
     )
     put(MenuAction.OUTPUT, ActionItem(PrismIcons.Cast, tr(R.string.play_on_a_speaker_or_tv), keepOpen = true) { outputs = true })
     // The cover fills the screen with the lyrics over it; a tap there brings this back.
@@ -458,6 +464,7 @@ internal fun menuIcon(a: MenuAction): ImageVector = when (a) {
     MenuAction.EQUALIZER -> PrismIcons.Equalizer
     MenuAction.SLEEP -> PrismIcons.Moon
     MenuAction.SPEED_PITCH -> PrismIcons.Speed
+    MenuAction.BEAT_LOOP -> PrismIcons.Repeat
     MenuAction.OUTPUT -> PrismIcons.Cast
     MenuAction.IMMERSIVE -> PrismIcons.Fullscreen
     MenuAction.VIDEO_DOWNLOAD -> PrismIcons.Video
@@ -504,6 +511,7 @@ internal fun menuLabel(a: MenuAction): String = when (a) {
     MenuAction.EQUALIZER -> tr(R.string.equalizer)
     MenuAction.SLEEP -> tr(R.string.sleep_timer)
     MenuAction.SPEED_PITCH -> tr(R.string.speed_pitch_2)
+    MenuAction.BEAT_LOOP -> tr(R.string.beat_loop)
     MenuAction.OUTPUT -> tr(R.string.play_on_a_speaker_or_tv)
     MenuAction.IMMERSIVE -> tr(R.string.immersive_mode)
     MenuAction.VIDEO_DOWNLOAD -> tr(R.string.download_video)

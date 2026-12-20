@@ -5522,4 +5522,20 @@
     <string name="dj_data_any">ওয়াই-ফাই ও মোবাইল ডেটায়</string>
     <string name="dj_data_wifi">শুধু ওয়াই-ফাইয়ে</string>
     <string name="dj_data_info">কী ও টেম্পো জানতে AI DJ ও ম্যাশআপ গানের কিছু অংশ শোনে: প্রতিটিতে প্রায় ১ MB।</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">পরের বিটগুলো লুপ করুন</string>
+    <string name="loop_by_ear">শুনে লুপ করুন</string>
+    <string name="loop_start_here">এখানে শুরু</string>
+    <string name="loop_end_here">এখানে শেষ</string>
+    <string name="loop_stop">লুপ থামান</string>
+    <string name="loop_n_beats">%1$d বিট</string>
+    <string name="loop_from">%1$s থেকে</string>
+    <string name="loop_no_beat">এই গানের স্পষ্ট বিট নেই। নিচে শুনে লুপ করুন।</string>
+    <string name="loop_listening">বিট শোনা হচ্ছে…</string>
+    <string name="loop_no_room">এখানে বিট স্পষ্ট নয়, বা গানের অল্প বাকি আছে।</string>
+    <string name="loop_bad_length">লুপ ১ মিনিট পর্যন্ত হতে পারে। আগে শুরু, পরে শেষ চিহ্নিত করুন।</string>
+    <string name="queue_rack_info">যেসব সারি ছেড়ে এসেছেন। ট্যাপ করলে যেখানে ছেড়েছিলেন সেখান থেকে চলবে।</string>
+    <string name="queue_rack_empty">এখনও কোনো সারি নেই। অন্য তালিকা শুরু করলে আগেরটি এখানে থাকে।</string>
+    <string name="queue_rack_place">গান %1$d / %2$d, %3$s-এ</string>
 </resources>

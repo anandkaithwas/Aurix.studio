@@ -5802,4 +5802,20 @@
     <string name="dj_data_any">Wi-Fi وبيانات الجوال</string>
     <string name="dj_data_wifi">Wi-Fi فقط</string>
     <string name="dj_data_info">يستمع AI DJ والماش أب إلى أجزاء من الأغنية لمعرفة مقامها وسرعتها: نحو 1 ميغابايت لكل أغنية.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">كرر النبضات التالية</string>
+    <string name="loop_by_ear">كرر بالسماع</string>
+    <string name="loop_start_here">البداية هنا</string>
+    <string name="loop_end_here">النهاية هنا</string>
+    <string name="loop_stop">أوقف التكرار</string>
+    <string name="loop_n_beats">%1$d نبضات</string>
+    <string name="loop_from">من %1$s</string>
+    <string name="loop_no_beat">لا إيقاع واضح لهذه الأغنية. كررها بالسماع أدناه.</string>
+    <string name="loop_listening">جارٍ البحث عن الإيقاع…</string>
+    <string name="loop_no_room">الإيقاع غير واضح هنا أو لم يتبقَّ ما يكفي من الأغنية.</string>
+    <string name="loop_bad_length">يمكن أن يصل التكرار إلى دقيقة واحدة. حدد البداية ثم النهاية بعدها.</string>
+    <string name="queue_rack_info">قوائم انتظار انتقلت عنها. اضغط على واحدة لتكملها من حيث توقفت.</string>
+    <string name="queue_rack_empty">لا قوائم هنا بعد. عندما تبدأ قائمة أخرى تُحفظ السابقة هنا.</string>
+    <string name="queue_rack_place">الأغنية %1$d من %2$d، عند %3$s</string>
 </resources>

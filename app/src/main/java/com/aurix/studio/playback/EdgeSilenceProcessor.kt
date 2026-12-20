@@ -76,6 +76,12 @@ class EdgeSilenceProcessor : BaseAudioProcessor() {
         return inputAudioFormat
     }
 
+    /** Where in which song the next frame in is (the playback thread's: [LoopProcessor], just before this one). */
+    internal val songFrame: Long get() = position
+    internal val songUid: Any? get() = periodUid
+    /** The [frames] coming next are some already counted, given again. */
+    internal fun back(frames: Int) { position -= frames }
+
     /** The player's timeline changed (from the player's listener; any thread). Period uids stay the same across it. */
     fun timelineChanged(timeline: Timeline) {
         newTimeline = timeline
@@ -218,15 +224,19 @@ class EdgeSilenceProcessor : BaseAudioProcessor() {
 
     /**
      * Media3's processor chain with [edges] among [processors]: what it leaves out is added to the skipped count the
-     * player's position is worked out with, as Media3's own skipper's is.
+     * player's position is worked out with, as Media3's own skipper's is; what [loop] gives again is taken off it.
      */
-    class Chain(private val edges: EdgeSilenceProcessor, processors: Array<AudioProcessor>) : AudioProcessorChain {
+    class Chain(private val edges: EdgeSilenceProcessor, processors: Array<AudioProcessor>, private val loop: LoopProcessor? = null) : AudioProcessorChain {
         private val inner = DefaultAudioSink.DefaultAudioProcessorChain(*processors)
         override fun getAudioProcessors(): Array<AudioProcessor> = inner.audioProcessors
         override fun applyPlaybackParameters(playbackParameters: PlaybackParameters): PlaybackParameters = inner.applyPlaybackParameters(playbackParameters)
         override fun applySkipSilenceEnabled(skipSilenceEnabled: Boolean): Boolean = inner.applySkipSilenceEnabled(skipSilenceEnabled)
-        override fun getMediaDuration(playoutDuration: Long): Long = inner.getMediaDuration(playoutDuration)
-        override fun getSkippedOutputFrameCount(): Long = inner.skippedOutputFrameCount + edges.skippedFrames
+        override fun getMediaDuration(playoutDuration: Long): Long {
+            val us = inner.getMediaDuration(playoutDuration)
+            loop?.let { it.heardFrames(it.framesOf(us) + edges.skippedFrames) }
+            return us
+        }
+        override fun getSkippedOutputFrameCount(): Long = inner.skippedOutputFrameCount + edges.skippedFrames + (loop?.skipped ?: 0)
     }
 
     companion object {

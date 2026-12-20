@@ -5522,4 +5522,20 @@
     <string name="dj_data_any">Wi-Fi و دادهٔ همراه</string>
     <string name="dj_data_wifi">فقط Wi-Fi</string>
     <string name="dj_data_info">AI DJ و مش‌آپ برای یافتن گام و تمپو بخش‌هایی از آهنگ را گوش می‌دهند: حدود ۱ مگابایت برای هر آهنگ.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">تکرار ضرب‌های بعدی</string>
+    <string name="loop_by_ear">تکرار با گوش</string>
+    <string name="loop_start_here">شروع از اینجا</string>
+    <string name="loop_end_here">پایان اینجا</string>
+    <string name="loop_stop">توقف تکرار</string>
+    <string name="loop_n_beats">%1$d ضرب</string>
+    <string name="loop_from">از %1$s</string>
+    <string name="loop_no_beat">این آهنگ ضرب روشنی ندارد. پایین با گوش تکرارش کنید.</string>
+    <string name="loop_listening">در حال یافتن ضرب…</string>
+    <string name="loop_no_room">اینجا ضرب روشن نیست یا از آهنگ کم مانده است.</string>
+    <string name="loop_bad_length">تکرار تا ۱ دقیقه می‌تواند باشد. اول شروع و بعد پایان را مشخص کنید.</string>
+    <string name="queue_rack_info">صف‌هایی که رها کردید. روی یکی بزنید تا از همان‌جا ادامه یابد.</string>
+    <string name="queue_rack_empty">هنوز صفی نیست. وقتی فهرست دیگری را شروع کنید، قبلی اینجا می‌ماند.</string>
+    <string name="queue_rack_place">آهنگ %1$d از %2$d، در %3$s</string>
 </resources>

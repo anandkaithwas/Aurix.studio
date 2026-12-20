@@ -5452,4 +5452,20 @@
     <string name="dj_data_any">Wi-Fi และข้อมูลมือถือ</string>
     <string name="dj_data_wifi">Wi-Fi เท่านั้น</string>
     <string name="dj_data_info">AI DJ และแมชอัพฟังบางส่วนของเพลงเพื่อหาคีย์และจังหวะ: ประมาณ 1 MB ต่อเพลง</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">วนจังหวะถัดไป</string>
+    <string name="loop_by_ear">วนตามหูฟัง</string>
+    <string name="loop_start_here">เริ่มตรงนี้</string>
+    <string name="loop_end_here">จบตรงนี้</string>
+    <string name="loop_stop">หยุดวน</string>
+    <string name="loop_n_beats">%1$d จังหวะ</string>
+    <string name="loop_from">ตั้งแต่ %1$s</string>
+    <string name="loop_no_beat">เพลงนี้ไม่มีจังหวะชัดเจน วนตามหูฟังด้านล่าง</string>
+    <string name="loop_listening">กำลังหาจังหวะ…</string>
+    <string name="loop_no_room">จังหวะตรงนี้ไม่ชัด หรือเหลือเพลงน้อยเกินไป</string>
+    <string name="loop_bad_length">วนได้นานสุด 1 นาที ทำเครื่องหมายจุดเริ่มแล้วตามด้วยจุดจบ</string>
+    <string name="queue_rack_info">คิวที่คุณออกมา แตะเพื่อเล่นต่อจากจุดเดิม</string>
+    <string name="queue_rack_empty">ยังไม่มีคิว เมื่อเริ่มรายการอื่น รายการก่อนหน้าจะเก็บไว้ที่นี่</string>
+    <string name="queue_rack_place">เพลงที่ %1$d จาก %2$d ที่ %3$s</string>
 </resources>

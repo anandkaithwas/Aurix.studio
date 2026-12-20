@@ -5452,4 +5452,20 @@
     <string name="dj_data_any">Wi-Fi 및 모바일 데이터</string>
     <string name="dj_data_wifi">Wi-Fi만</string>
     <string name="dj_data_info">AI DJ와 매시업은 키와 템포를 찾으려고 노래 일부를 듣습니다. 곡당 약 1MB입니다.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">다음 비트 반복</string>
+    <string name="loop_by_ear">귀로 듣고 반복</string>
+    <string name="loop_start_here">여기서 시작</string>
+    <string name="loop_end_here">여기서 끝</string>
+    <string name="loop_stop">반복 멈추기</string>
+    <string name="loop_n_beats">%1$d비트</string>
+    <string name="loop_from">%1$s부터</string>
+    <string name="loop_no_beat">이 노래는 비트가 뚜렷하지 않습니다. 아래에서 귀로 듣고 반복하세요.</string>
+    <string name="loop_listening">비트를 찾는 중…</string>
+    <string name="loop_no_room">여기서는 비트가 뚜렷하지 않거나 남은 부분이 너무 짧습니다.</string>
+    <string name="loop_bad_length">반복은 최대 1분입니다. 시작을 표시한 뒤 끝을 표시하세요.</string>
+    <string name="queue_rack_info">이전에 듣던 대기열입니다. 누르면 멈춘 곳부터 이어집니다.</string>
+    <string name="queue_rack_empty">아직 대기열이 없습니다. 다른 목록을 시작하면 이전 것이 여기에 보관됩니다.</string>
+    <string name="queue_rack_place">%2$d곡 중 %1$d번째, %3$s</string>
 </resources>
