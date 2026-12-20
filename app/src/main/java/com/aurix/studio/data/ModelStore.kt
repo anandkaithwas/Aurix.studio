@@ -26,7 +26,7 @@ import java.util.zip.ZipInputStream
  * in `filesDir/models` (left out of backups; it can always be downloaded again).
  */
 class ModelStore(private val context: Context, private val http: OkHttpClient) {
-    enum class Model(val id: String, val file: String, val sha256: String, val bytes: Long, val title: String, /** Its size unpacked on the phone. */ val unpacked: Long) {
+    enum class Model(val id: String, val file: String, val sha256: String, val bytes: Long, val title: String, /** Its size unpacked on the phone. */ val unpacked: Long, /** Where it is, when that isn't the release. */ val url: String? = null) {
         /** Kuromoji's IPADIC dictionary (Apache-2.0 / IPADIC licence): readings for Japanese lyrics' kanji. */
         JAPANESE(
             "ja-ipadic", "ja-ipadic-0.9.0.zip",
@@ -49,6 +49,15 @@ class ModelStore(private val context: Context, private val http: OkHttpClient) {
         SING_RUNTIME_X86_64(
             "onnxruntime-x86_64", "onnxruntime-1.31.0-x86_64.zip",
             "3627836c2fdc6837d4f6e5d32abfbbc2b0c3ee565ab249f8bb2c3aaa7b788bfa", 14_993_395, tr(R.string.sing_s_engine), 40_828_092,
+        ),
+        /**
+         * Beat This! (JKU Linz, MIT), its small model as beat-this-rs exported it: hears a song's beats and where its bars
+         * start, for mashups. One file, not a zip, from that project at a fixed commit (the SHA-256 is checked all the same).
+         */
+        BEATS(
+            "beat-this-small", "beat_this_small.onnx",
+            "a5f8d39d989f31859454ba27afe61c5317ca95e4d9373e6853e5361b8937172f", 10_555_592, tr(R.string.beat_finder), 10_555_592,
+            "https://raw.githubusercontent.com/danigb/beat-this-rs/1ae768e78f1ad83b0ed3886241dc29ffde853c40/models/beat_this_small.onnx",
         ),
         ;
 
@@ -121,7 +130,7 @@ class ModelStore(private val context: Context, private val http: OkHttpClient) {
     private fun fetch(m: Model) {
         root.mkdirs()
         val part = File(root, m.file + ".part")
-        val req = Request.Builder().url("$BASE/${m.file}").build()
+        val req = Request.Builder().url(m.url ?: "$BASE/${m.file}").build()
         http.newCall(req).execute().use { resp ->
             if (!resp.isSuccessful) throw IOException(tr(R.string.the_download_answered_http, resp.code))
             val body = resp.body
@@ -154,7 +163,8 @@ class ModelStore(private val context: Context, private val http: OkHttpClient) {
         val dir = dir(m)
         dir.deleteRecursively()
         dir.mkdirs()
-        ZipInputStream(zip.inputStream().buffered()).use { z ->
+        if (!m.file.endsWith(".zip")) zip.copyTo(File(dir, m.file), overwrite = true)
+        else ZipInputStream(zip.inputStream().buffered()).use { z ->
             while (true) {
                 val e = z.nextEntry ?: break
                 val name = File(e.name).name

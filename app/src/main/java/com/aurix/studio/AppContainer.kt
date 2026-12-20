@@ -704,6 +704,9 @@ class AppContainer(val app: Application) {
 
     /** Sing: karaoke with the song's own backing (vocals separated on the phone). */
     val sing by lazy { com.aurix.studio.playback.sing.Sing(this) }
+    /** The AI DJ's mashups: two songs made into one, and the videos cut to them. */
+    val mashups by lazy { com.aurix.studio.playback.mashup.MashupMaker(this) }
+    val videoDj by lazy { com.aurix.studio.playback.mashup.VideoDjMaker(this) }
     val dj = com.aurix.studio.playback.DjMode()
     /** Suggestions in Hindi, Punjabi, Bhojpuri and Haryanvi only; everything else by searching. */
     val languages by lazy { com.aurix.studio.data.lang.SuggestLanguages(this) }

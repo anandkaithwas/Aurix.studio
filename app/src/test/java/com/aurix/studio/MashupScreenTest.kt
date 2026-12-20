@@ -1,0 +1,160 @@
+package com.aurix.studio
+
+import android.app.Application
+import android.graphics.Bitmap
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import com.aurix.studio.data.model.ArtistRef
+import com.aurix.studio.data.model.Song
+import com.aurix.studio.data.prefs.AppSettings
+import com.aurix.studio.data.prefs.ThemeMode
+import com.aurix.studio.playback.mashup.MashupStage
+import com.aurix.studio.playback.mashup.MashupState
+import com.aurix.studio.playback.mashup.VideoState
+import com.aurix.studio.ui.LocalNavigator
+import com.aurix.studio.ui.Navigator
+import com.aurix.studio.ui.screens.MashupScreenActions
+import com.aurix.studio.ui.screens.MashupScreenContent
+import com.aurix.studio.ui.screens.MashupScreenState
+import com.aurix.studio.ui.screens.VideoDjScreenActions
+import com.aurix.studio.ui.screens.VideoDjScreenContent
+import com.aurix.studio.ui.screens.VideoDjScreenState
+import com.aurix.studio.ui.screens.sampleMashup
+import com.aurix.studio.ui.theme.LocalContainer
+import com.aurix.studio.ui.theme.PrismTheme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/** The mashup page and Video DJ in each state, with pictures in `build/dj-screen/`. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w360dp-h1500dp-xhdpi", application = Application::class)
+class MashupScreenTest {
+    @get:Rule val compose = createComposeRule()
+    private val made = lazy { AppContainer(RuntimeEnvironment.getApplication()) }
+    private val c by made
+    @org.junit.After fun close() = made.closeAfterTest()
+
+    private fun song(i: Int) = Song("s$i", "Test song $i with a long name to it", listOf(ArtistRef("Test artist $i")), durationSec = 300)
+
+    private fun show(dark: Boolean = true, fontScale: Float = 1f, page: @Composable () -> Unit) {
+        compose.setContent {
+            val nav = Navigator(androidx.navigation.compose.rememberNavController(), openPlayer = {})
+            val d = LocalDensity.current
+            PrismTheme(AppSettings(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT), artworkColor = null) {
+                CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav, LocalDensity provides Density(d.density, fontScale)) {
+                    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { page() }
+                }
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    private fun shot(name: String) {
+        val page = compose.onRoot().fetchSemanticsNode().size
+        val texts = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
+        for (i in 0 until texts.fetchSemanticsNodes().size) {
+            val at = texts[i].fetchSemanticsNode()
+            val r = mutableListOf<TextLayoutResult>().also { l -> at.config[SemanticsActions.GetTextLayoutResult].action?.invoke(l) }.single()
+            val text = r.layoutInput.text.text
+            assertTrue("\"$text\" is past the edge", at.positionInRoot.x >= 0f && at.positionInRoot.x + at.size.width <= page.width + 0.5f)
+            if (!text.startsWith("Test ")) assertTrue("\"$text\" is cut off", !r.multiParagraph.didExceedMaxLines)
+        }
+        File("build/dj-screen").apply { mkdirs() }.resolve("$name.png").outputStream().use { compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    @Test fun withNothingPickedItCantBeMadeYet() {
+        val picked = mutableListOf<Boolean>()
+        show { MashupScreenContent(MashupScreenState(download = "60 MB download, 84 MB on the phone"), MashupScreenActions(pick = { picked += it }), 0.dp) }
+        compose.onNodeWithTag("mashupMake").assertIsNotEnabled()
+        compose.onNodeWithTag("mashupFirst").performClick()
+        compose.onNodeWithTag("mashupSecond").performClick()
+        assertEquals(listOf(true, false), picked)
+        shot("mashup-empty-dark")
+    }
+
+    @Test fun twoDifferentSongsCanBeMadeIntoOne() {
+        var go = 0
+        show(dark = false) { MashupScreenContent(MashupScreenState(song(1), song(2), made = listOf(sampleMashup())), MashupScreenActions(make = { go++ }), 0.dp) }
+        compose.onNodeWithTag("mashupMake").assertIsEnabled().performClick()
+        assertEquals(1, go)
+        shot("mashup-ready-light")
+    }
+
+    @Test fun aSongIsntMixedWithItself() {
+        show { MashupScreenContent(MashupScreenState(song(1), song(1)), MashupScreenActions(), 0.dp) }
+        compose.onNodeWithTag("mashupMake").assertIsNotEnabled()
+    }
+
+    @Test fun whileItWorksItSaysWhatItsDoingAndCanBeStopped() {
+        var stopped = 0
+        show { MashupScreenContent(MashupScreenState(song(1), song(2), state = MashupState.Working(MashupStage.VOICES, 0.4f)), MashupScreenActions(stop = { stopped++ }), 0.dp) }
+        compose.onNodeWithText(tr(R.string.mashup_stage_voices)).assertExists()
+        compose.onNodeWithTag("mashupMake").assertDoesNotExist()
+        compose.onNodeWithTag("mashupStop").performClick()
+        assertEquals(1, stopped)
+        shot("mashup-working-dark")
+    }
+
+    @Test fun whenItFailsItSaysWhyAndCanBeTriedAgain() {
+        show(fontScale = 1.3f) { MashupScreenContent(MashupScreenState(song(1), song(2), state = MashupState.Failed(tr(R.string.mashup_no_beat)), made = listOf(sampleMashup(turns = true))), MashupScreenActions(), 0.dp) }
+        compose.onNodeWithTag("mashupFailed").assertExists()
+        compose.onNodeWithTag("mashupMake").assertIsEnabled()
+        shot("mashup-failed-large-text")
+    }
+
+    @Test fun videoDjWithoutAMashupLeadsToMakingOne() {
+        var go = 0
+        show { VideoDjScreenContent(VideoDjScreenState(), VideoDjScreenActions(toMashups = { go++ }), 0.dp) }
+        compose.onNodeWithTag("videoToMashups").performClick()
+        compose.onNodeWithTag("videoMake").assertDoesNotExist()
+        assertEquals(1, go)
+        shot("video-empty-dark")
+    }
+
+    @Test fun videoDjWorksWithTheCoversAlone() {
+        var go = 0
+        val m = sampleMashup()
+        show(dark = false) { VideoDjScreenContent(VideoDjScreenState(m, listOf(m)), VideoDjScreenActions(make = { go++ }), 0.dp) }
+        compose.onNodeWithText(tr(R.string.video_covers)).assertExists()
+        compose.onNodeWithTag("videoMake").performClick()
+        assertEquals(1, go)
+        shot("video-ready-light")
+    }
+
+    @Test fun videoDjShowsHowFarItIsAndWhyItFailed() {
+        val m = sampleMashup()
+        show { VideoDjScreenContent(VideoDjScreenState(m, listOf(m), state = VideoState.Working(m.id, 0.42f)), VideoDjScreenActions(), 0.dp) }
+        compose.onNodeWithText(tr(R.string.video_making, 42)).assertExists()
+        compose.onNodeWithTag("videoMake").assertDoesNotExist()
+        shot("video-working-dark")
+    }
+}

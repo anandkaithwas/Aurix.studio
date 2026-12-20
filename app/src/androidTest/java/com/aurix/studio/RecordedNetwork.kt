@@ -73,6 +73,8 @@ class RecordedNetwork(private val record: Boolean) : Interceptor {
             asked += request
             return answer.respond(request)
         }
+        // The big model files go by as they are: nothing to record, and too much to hold.
+        if (record && request.url.encodedPath.let { it.endsWith(".zip") || it.endsWith(".onnx") }) return chain.proceed(request)
         if (record) return chain.proceed(request).also { keep(key, it) }
         val saved = runCatching {
             instrumentation.context.assets.open("recorded/$key.json").use { json.decodeFromString(Recording.serializer(), it.readBytes().decodeToString()) }

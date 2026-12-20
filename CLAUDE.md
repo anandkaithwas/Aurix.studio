@@ -39,6 +39,7 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 | YouTube Music requests and parsing | `data/innertube/`, `data/stream/` |
 | Lyrics | `data/lyrics/` |
 | Suggestions and their language rule | `data/foryou/`, `data/lang/` |
+| Mashups and Video DJ | `playback/mashup/`; `ui/screens/MashupScreen.kt`, `ui/screens/VideoDjScreen.kt` |
 | Database | `data/db/`, schemas in `app/schemas/` |
 | Screens, theme, TV | `ui/`, `ui/theme/`, `ui/tv/` |
 

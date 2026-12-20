@@ -255,6 +255,9 @@ dependencies {
     implementation("androidx.media3:media3-session:$media3")
     implementation("androidx.media3:media3-datasource-okhttp:$media3")
     implementation("androidx.media3:media3-ui:$media3")
+    // Video DJ: cuts clips and photos to a mashup and writes the video file.
+    implementation("androidx.media3:media3-transformer:$media3")
+    implementation("androidx.media3:media3-effect:$media3")
 
     val room = "2.8.5"
     implementation("androidx.room:room-runtime:$room")

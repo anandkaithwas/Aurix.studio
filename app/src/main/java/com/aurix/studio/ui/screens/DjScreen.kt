@@ -1,5 +1,8 @@
 package com.aurix.studio.ui.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,9 +26,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -40,6 +45,8 @@ import com.aurix.studio.playback.QueueEntry
 import com.aurix.studio.playback.QueueKind
 import com.aurix.studio.playback.QueueSource
 import com.aurix.studio.tr
+import com.aurix.studio.ui.LocalNavigator
+import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.Artwork
 import com.aurix.studio.ui.components.PrismButton
 import com.aurix.studio.ui.components.PrismOutlinedButton
@@ -51,6 +58,7 @@ import com.aurix.studio.ui.player.rememberVisualizer
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
 import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.Studio
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -105,6 +113,8 @@ class DjScreenActions(
     val previous: () -> Unit = {},
     val togglePlay: () -> Unit = {},
     val next: () -> Unit = {},
+    val mashup: () -> Unit = {},
+    val video: () -> Unit = {},
 )
 
 /** The AI DJ's own page: its console ([DjConsole]), what DJ mode is doing, and the whole set to come. */
@@ -112,6 +122,7 @@ class DjScreenActions(
 fun DjScreen(bottomPadding: Dp) {
     val c = LocalContainer.current
     val player = c.player
+    val nav = LocalNavigator.current
     val settings by c.settings.flow.collectAsState()
     val on by c.dj.on.collectAsState()
     val progress by c.dj.progress.collectAsState()
@@ -180,6 +191,8 @@ fun DjScreen(bottomPadding: Dp) {
             previous = { player.previous() },
             togglePlay = { player.togglePlay() },
             next = { player.next() },
+            mashup = { nav.go(Routes.MASHUP) },
+            video = { nav.go(Routes.videoDj()) },
         ),
         bottomPadding,
         // Among the tabs it is a page of its own, with nowhere to go back to.
@@ -211,6 +224,7 @@ internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPaddi
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) { DjConsole(s, act, live) }
         }
         item(key = "set") { SetControls(s, act, Modifier.padding(horizontal = 8.dp)) }
+        item(key = "make") { MakeKeys(act, Modifier.padding(horizontal = 8.dp)) }
         if (!s.idle) item(key = "next") { Heading(tr(R.string.up_next)) }
         if (s.idle) Unit else if (s.upcoming.isEmpty()) item(key = "end") { Quiet(tr(R.string.dj_screen_no_up_next), Modifier.padding(horizontal = 8.dp)) }
         // Keyed by the queue's own ids: the same song can be in the queue twice.
@@ -244,6 +258,32 @@ private fun SetControls(s: DjScreenState, act: DjScreenActions, modifier: Modifi
             }
         }
         Quiet(tr(R.string.dj_screen_energy_info, DjFlow.STEADY.label, DjFlow.BUILD.label, DjFlow.WIND_DOWN.label))
+    }
+}
+
+/** What the AI DJ makes to keep: a mashup, and a video to go with one. */
+@Composable
+private fun MakeKeys(act: DjScreenActions, modifier: Modifier) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        MakeKey(PrismIcons.Blend, tr(R.string.mashup_title), tr(R.string.mashup_info), "aiDjMashup", act.mashup)
+        MakeKey(PrismIcons.Video, tr(R.string.video_dj), tr(R.string.video_dj_info), "aiDjVideo", act.video)
+    }
+}
+
+@Composable
+private fun MakeKey(icon: ImageVector, title: String, info: String, tag: String, onClick: () -> Unit) {
+    val lamp = Studio.lamp(MaterialTheme.colorScheme.primary)
+    Row(
+        Modifier.fillMaxWidth().clip(LocalUi.current.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, LocalUi.current.card)
+            .clickable(role = Role.Button, onClick = onClick).testTag(tag).padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Icon(icon, null, Modifier.size(26.dp), tint = lamp)
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.titleMedium, color = Studio.INK)
+            Text(info, style = MaterialTheme.typography.bodySmall, color = Studio.QUIET)
+        }
+        Icon(PrismIcons.ChevronRight, null, Modifier.size(22.dp), tint = Studio.QUIET)
     }
 }
 
