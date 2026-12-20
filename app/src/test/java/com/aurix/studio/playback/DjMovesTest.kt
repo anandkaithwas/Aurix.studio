@@ -29,7 +29,7 @@ class DjMovesTest {
         assertEquals(96 / 100.0, p.ratio.toDouble(), 0.001)
         assertTrue(abs(p.inMs - enters.startMs) <= 1_200)
         assertTrue(p.startMs + p.lengthMs in leaves.endMs - 2_600..leaves.endMs + 2)
-        assertTrue(p.lengthMs <= 9_000 + 1_001)
+        assertEquals("four bars", 10_000, p.lengthMs)
     }
 
     @Test fun `a tempo measured a hair off doesn't slide off the beat over two minutes`() {
@@ -82,4 +82,14 @@ class DjMovesTest {
     }
 
     @Test fun `slow songs overlap for two bars, not four`() = assertEquals(Math.round(8 * 60_000 / 70.0), DjMoves.place(side(tempo(70.0)), leaves, side(tempo(72.0)), enters)!!.lengthMs)
+
+    @Test fun `how late a song starts is learned from the blends before`() {
+        val lag = StartLag()
+        assertEquals(0, lag.ms)
+        lag.read(90); assertEquals(90, lag.ms)
+        lag.read(110); assertEquals(100, lag.ms)
+        lag.read(2_500); assertEquals("one that had to load doesn't count", 100, lag.ms)
+        repeat(8) { lag.read(-30) }
+        assertEquals(0, lag.ms)
+    }
 }

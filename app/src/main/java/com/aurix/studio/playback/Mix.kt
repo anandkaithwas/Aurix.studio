@@ -207,6 +207,10 @@ class MixEngine(
     private var syncActionAt = 0L
     /** While the next song plays a little off tempo to bring its beats in line: when to stop (0 when it isn't). */
     private var catchUpUntil = 0L
+    /** How late a song starts after a blend's hand-over here, what was allowed for it this time, and whether this blend was read. */
+    private val startLag = StartLag()
+    private var leadMs = 0L
+    private var lagRead = false
     /** Each player's position less the clock, at its freshest in the current window of readings. */
     private var mainLead = Long.MIN_VALUE
     private var tailLead = Long.MIN_VALUE
@@ -649,7 +653,6 @@ class MixEngine(
         val fx = MixMoves.scripts(pl)
         if (mainFx == null && fx.second.ramps.isNotEmpty()) return null
         val beats = pl.beatMs > 0 && pl.move != Move.ECHO_OUT
-        note("AI DJ: ${moveName(pl.move)} from ${item.mediaId} at ${pl.startMs} ms for ${pl.lengthMs} ms into ${next.mediaId} at ${pl.inMs} ms, speed ${pl.ratio}")
         return Plan(item.mediaId, next.mediaId, toIndex, pl.startMs, pl.inMs, pl.lengthMs, pl.ratio, beats,
             if (beats) pl.beatMs * pl.ratio else 0.0, move = pl.move, pivot = pl.pivot, fx = fx.takeIf { it.first.ramps.isNotEmpty() || it.second.ramps.isNotEmpty() })
     }
@@ -953,7 +956,10 @@ class MixEngine(
         p.fx?.second?.takeIf { it.ramps.isNotEmpty() }?.let { mainFx?.arm(it, p.inMs, afterNextFlush = true) }
         // #610: said before the seek (the player's listeners hear of the next song's loading from inside it).
         state.carrying.value = p.toId
-        main.seekTo(p.toIndex, p.inMs)
+        // On the beat: further in by what it takes a song to start on this phone ([startLag]), so it's there in time.
+        leadMs = if (p.beats) startLag.ms else 0L
+        lagRead = false
+        main.seekTo(p.toIndex, p.inMs + leadMs)
         main.playbackParameters = at(p.ratio)
         p.move?.let { heard(if (p.plain) Move.BLEND else it) }
         // The next song's bar grows in over the blend, in its own time (faster or slower by the tempo match).
@@ -1111,6 +1117,8 @@ class MixEngine(
         val raw = mainLead - (p.inMs + (tailLead - p.startMs) * p.ratio).toLong()
         val err = raw - (Math.round(raw / p.beatMs) * p.beatMs).toLong()
         Log.d(TAG, "beats ${err} ms apart (${raw} ms in all)")
+        // The first reading of a blend says how long the next song took to start: the next one allows for it.
+        if (!lagRead) { lagRead = true; startLag.read(leadMs - raw) }
         when {
             abs(err) <= BEATS_IN_STEP_MS -> syncActionAt = now
             abs(err) > 60 && progress < 0.2f -> {
@@ -1489,6 +1497,25 @@ data class BlendIn(val songId: String, val inMs: Long, val lengthMs: Long)
 
 /** A crossfade under way: [fromId] fading out into [toId], [progress] (0 … 1) of the way (A6's blended covers). */
 data class BlendNow(val fromId: String, val toId: String, val progress: Float)
+
+/**
+ * How long a song takes to be heard once a blend moves to it (a decoder to start, a buffer to fill): learned from the
+ * blends before, so the next song is taken up that much further in and its beats are right from the start.
+ */
+internal class StartLag {
+    var ms = 0L
+        private set
+    private var known = false
+
+    fun read(late: Long) {
+        // A song that had to load says nothing of the usual.
+        if (late !in -MOST_MS..MOST_MS) return
+        ms = (if (known) (ms + late) / 2 else late).coerceAtLeast(0)
+        known = true
+    }
+
+    private companion object { const val MOST_MS = 400L }
+}
 
 /** What [MixEngine] tells the player about crossfades (one per app, [com.aurix.studio.AppContainer.mixState]). */
 class MixState {

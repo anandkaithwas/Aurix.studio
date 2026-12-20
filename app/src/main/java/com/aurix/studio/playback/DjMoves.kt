@@ -17,7 +17,7 @@ object DjMoves {
     /** How far a song's speed may be moved to meet the other's: a little more than a plain crossfade's 6 %. */
     const val MAX_STRETCH = 0.08
     /** The longest the two are heard together. */
-    internal const val LONGEST_MS = 9_000L
+    internal const val LONGEST_MS = 10_500L
     internal const val NO_BEAT_MS = 4_500L
     private const val BAR = 4
     /** A song that dies away by itself is left as it starts to, at most this long before its end. */

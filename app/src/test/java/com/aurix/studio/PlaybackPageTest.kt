@@ -145,6 +145,9 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
         until("radio_songs_only") { !it.radioSongsOnly && !it.songsEverywhere }
         choose(videos, VideoPolicy.EVERYWHERE.label)
         until("songs_everywhere") { it.radioSongsOnly && it.songsEverywhere }
+        // (As it comes; left on another choice, so the row counts as changed below.)
+        choose(videos, VideoPolicy.RADIOS.label)
+        until("songs_everywhere off") { it.radioSongsOnly && !it.songsEverywhere }
         // video_continues
         tap(keepVideos)
         until("video_continues") { it.videoContinues != d.videoContinues }
