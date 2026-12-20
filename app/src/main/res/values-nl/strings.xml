@@ -983,7 +983,6 @@
     <string name="sign_in">Inloggen</string>
     <string name="the_page_came_back_empty">De pagina kwam leeg terug</string>
     <string name="your_music_refracted">Je muziek, op jouw manier.</string>
-    <string name="make_a_prism_account">Een Aurix.Studio Account maken</string>
     <string name="sign_in_with_google">Inloggen met Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">Account</string>
     <string name="google_youtube_sign_in_sign_out">google youtube inloggen uitloggen account wisselen account toevoegen sign in</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">profiel naam afbeelding foto lokaal op deze telefoon kopiëren bibliotheek youtube playlists</string>
     <string name="performance">Prestaties</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">traag langzaam haperen hapert schokkerig accu batterij oude telefoon snel sneller lichter eenvoudig 1.6 effecten vervaging blur animaties soepel lag</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">Alles wat je bewaart, met of zonder YouTube Music-account.</string>
     <string name="liked_songs_downloads_and_the_music">Gelikete nummers, Downloads en de muziekbestanden op je telefoon</string>
     <string name="make_playlists_and_save_albums_without">Maak playlists en sla albums op: zonder account worden ze op deze telefoon bewaard</string>
-    <string name="a_prism_account_settings_at_the">Een Aurix.Studio Account (Instellingen, bovenaan) is je naam en afbeelding (een foto of een van Aurix.Studio), allemaal op deze telefoon; hij kan een kopie van je YouTube Music-bibliotheek bewaren</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix maakt met een vriend een playlist van twee smaken: scan elkaars code en beide telefoons krijgen hem</string>
     <string name="listen_together_plays_in_step_with">Sync Party speelt gelijk met vrienden op dezelfde wifi</string>
     <string name="music_beyond_your_phone">Muziek verder dan je telefoon.</string>
@@ -4231,8 +4228,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">Bovenaan de wachtrij, naast Opslaan en Wissen</string>
     <string name="menu_lyrics_only_way">Blijft staan zolang het de enige weg van de speler naar de songtekst is</string>
-    <string name="smart_downloads_offer_title">Songs downloaden voordat je ze nodig hebt?</string>
-    <string name="smart_downloads_offer_body">Offline Boost houdt de songs die je waarschijnlijk gaat afspelen offline klaar: tot 1 GB, via Wi-Fi. Wijzig het altijd in Instellingen → Downloads &amp; data.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">\"%1$s\" laden…</string>
     <string name="song_details">Nummerdetails</string>
@@ -4655,7 +4650,6 @@
     <string name="cn_paired_devices">Gekoppelde apparaten</string>
     <string name="cn_paired_keywords">gekoppelde apparaten browsers vergeten ontkoppelen verwijderen paired devices browsers forget unpair remove</string>
     <string name="cn_not_connected">Niet verbonden</string>
-    <string name="cn_not_set_up">Niet ingesteld</string>
     <string name="cn_signed_in_as">Ingelogd als %1$s</string>
     <string name="cn_youtube_account_info">Uitloggen en van account wisselen doe je op de eerste pagina van Instellingen, op de kaart van je account.</string>
     <string name="cn_youtube_keywords">youtube music google account inloggen aanmelden uitloggen afmelden wisselen sign in sign out switch</string>
@@ -5505,4 +5499,6 @@
     <string name="rights_note">Publiceer alleen muziek en beelden waar je de rechten op hebt. Filmliedjes en -clips kunnen worden geclaimd of geblokkeerd.</string>
     <string name="made_saved">Opgeslagen op je telefoon, in de map Aurix.Studio</string>
     <string name="made_not_saved">Opslaan lukte niet. Controleer de vrije ruimte op je telefoon.</string>
+    <string name="theme_shuffle">Elke keer nieuwe kleuren</string>
+    <string name="theme_shuffle_info">De app opent elke keer in andere kleuren. Kies je zelf een kleur, dan gaat dit uit.</string>
 </resources>

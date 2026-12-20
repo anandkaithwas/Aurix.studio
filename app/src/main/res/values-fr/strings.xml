@@ -983,7 +983,6 @@
     <string name="sign_in">Se connecter</string>
     <string name="the_page_came_back_empty">La page est revenue vide</string>
     <string name="your_music_refracted">Votre musique, à votre façon.</string>
-    <string name="make_a_prism_account">Créer un Aurix.Studio Account</string>
     <string name="sign_in_with_google">Se connecter avec Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">Compte</string>
     <string name="google_youtube_sign_in_sign_out">google youtube connexion déconnexion se connecter se déconnecter changer de compte ajouter un compte sign in</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">profil nom image photo local sur ce téléphone copier bibliothèque playlists youtube</string>
     <string name="performance">Performances</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">lent lenteur lag saccades batterie vieux téléphone ancien rapide plus rapide plus léger simple sobre 1.6 effets flou animations fluide</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">Tout ce que vous gardez, avec ou sans compte YouTube Music.</string>
     <string name="liked_songs_downloads_and_the_music">Titres likés, Téléchargements et les fichiers musicaux de votre téléphone</string>
     <string name="make_playlists_and_save_albums_without">Créez des playlists et enregistrez des albums : sans compte, ils sont conservés sur ce téléphone</string>
-    <string name="a_prism_account_settings_at_the">Un Aurix.Studio Account (Paramètres, en haut), c’est votre nom et votre image (une photo ou l’une de celles de Aurix.Studio), le tout sur ce téléphone ; il peut garder une copie de votre bibliothèque YouTube Music</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix crée une playlist de deux goûts avec un ami : scannez le code l’un de l’autre et les deux téléphones l’obtiennent</string>
     <string name="listen_together_plays_in_step_with">Sync Party lit en synchro avec des amis sur le même Wi-Fi</string>
     <string name="music_beyond_your_phone">La musique au-delà de votre téléphone.</string>
@@ -4280,8 +4277,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">En haut de la file d’attente, à côté d’Enregistrer et d’Effacer</string>
     <string name="menu_lyrics_only_way">Reste tant que c’est le seul accès aux paroles depuis le lecteur</string>
-    <string name="smart_downloads_offer_title">Télécharger des titres avant d’en avoir besoin ?</string>
-    <string name="smart_downloads_offer_body">Les Offline Boost gardent prêts hors ligne les titres que vous écouterez probablement : jusqu’à 1 GB, en Wi-Fi. Modifiez cela à tout moment dans Paramètres → Téléchargements et données.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Chargement de « %1$s »…</string>
     <string name="song_details">Détails du titre</string>
@@ -4714,7 +4709,6 @@
     <string name="cn_paired_devices">Appareils associés</string>
     <string name="cn_paired_keywords">appareils associés navigateurs oublier dissocier supprimer paired devices browsers forget unpair remove</string>
     <string name="cn_not_connected">Non connecté</string>
-    <string name="cn_not_set_up">Non configuré</string>
     <string name="cn_signed_in_as">Connecté en tant que %1$s</string>
     <string name="cn_youtube_account_info">La déconnexion et le changement de compte se trouvent sur la première page des Paramètres, sur la carte de votre compte.</string>
     <string name="cn_youtube_keywords">youtube music compte google se connecter connexion se déconnecter changer account sign in log in sign out switch</string>
@@ -5575,4 +5569,6 @@
     <string name="rights_note">Ne publiez que la musique et les images dont vous avez les droits. Les chansons et extraits de films peuvent être revendiqués ou bloqués.</string>
     <string name="made_saved">Enregistré sur votre téléphone, dans le dossier Aurix.Studio</string>
     <string name="made_not_saved">Enregistrement impossible. Vérifiez l’espace libre du téléphone.</string>
+    <string name="theme_shuffle">Nouvelles couleurs à chaque fois</string>
+    <string name="theme_shuffle_info">L’appli s’ouvre avec d’autres couleurs à chaque fois. Choisir une couleur désactive ce réglage.</string>
 </resources>

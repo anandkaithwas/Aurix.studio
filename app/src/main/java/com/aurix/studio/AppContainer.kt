@@ -705,6 +705,14 @@ class AppContainer(val app: Application) {
     /** Sing: karaoke with the song's own backing (vocals separated on the phone). */
     val sing by lazy { com.aurix.studio.playback.sing.Sing(this) }
     /** The AI DJ's mashups: two songs made into one, and the videos cut to them. */
+    val themeShuffle by lazy {
+        com.aurix.studio.ui.theme.ThemeShuffle(app).also { shuffle ->
+            // A color or a Vibe picked is the one to see.
+            scope.launch {
+                settings.lookValues.map { v -> v.filterKeys { it in com.aurix.studio.ui.theme.ThemeShuffle.OWN } }.distinctUntilChanged().drop(1).collect { shuffle.setOn(false) }
+            }
+        }
+    }
     val mashups by lazy { com.aurix.studio.playback.mashup.MashupMaker(this) }
     val videoDj by lazy { com.aurix.studio.playback.mashup.VideoDjMaker(this) }
     val dj = com.aurix.studio.playback.DjMode()

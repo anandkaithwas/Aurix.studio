@@ -43,41 +43,6 @@ class MashupAppTest {
     private val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext
     private val c get() = (app as PrismApp).container
 
-    /** Drums, chords and a tune (the tune in bars 8–23 and 32–55), at [bpm], as a file of the phone's. */
-    private fun song(name: String, bpm: Double, root: Double, seed: Int): Song {
-        val rate = 44_100
-        val beat = 60 / bpm
-        val bars = 60
-        val n = ((bars * 4 * beat + 2) * rate).toInt()
-        val mid = FloatArray(n); val side = FloatArray(n)
-        val r = Random(seed)
-        val chords = listOf(0, 5, 7, 0)
-        fun at(i: Int, len: Double, f: (Double) -> Double, into: FloatArray) { for (k in 0 until (len * rate).toInt()) if (i + k in 0 until n) into[i + k] += f(k.toDouble() / rate).toFloat() }
-        for (b in 0 until bars * 4) {
-            val i = ((0.5 + b * beat) * rate).toInt()
-            if (b % 2 == 0) at(i, 0.3, { t -> 0.5 * sin(2 * PI * (50 * t + 2 * (1 - exp(-t * 30)))) * exp(-t * 9) }, mid)
-            else at(i, 0.2, { t -> 0.25 * (r.nextDouble() * 2 - 1) * exp(-t * 22) }, mid)
-            for (h in 0..1) at(i + (h * beat / 2 * rate).toInt(), 0.04, { t -> 0.06 * (r.nextDouble() * 2 - 1) * exp(-t * 90) }, side)
-            val base = root * Math.pow(2.0, chords[b / 4 % 4] / 12.0)
-            if (b % 4 == 0) for ((k, m) in listOf(1.0, 1.26, 1.5).withIndex()) at(i, beat * 4, { t -> 0.07 * sin(2 * PI * base * m * t) }, if (k == 0) mid else side)
-            if (b / 4 in 8..23 || b / 4 in 32..55) {
-                val f = base * 2 * listOf(1.0, 1.125, 1.26, 1.5)[r.nextInt(4)]
-                at(i, beat * 0.9, { t -> (1..6).sumOf { h -> sin(2 * PI * f * h * t + 0.3 * sin(2 * PI * 5.5 * t)) / h } * 0.16 * minOf(1.0, t * 30, (beat * 0.9 - t) * 20) }, mid)
-            }
-        }
-        val bytes = ByteArray(44 + n * 4)
-        fun int(o: Int, v: Int, size: Int) { for (k in 0 until size) bytes[o + k] = (v shr (8 * k)).toByte() }
-        "RIFF".toByteArray().copyInto(bytes, 0); int(4, 36 + n * 4, 4); "WAVEfmt ".toByteArray().copyInto(bytes, 8)
-        int(16, 16, 4); int(20, 1, 2); int(22, 2, 2); int(24, rate, 4); int(28, rate * 4, 4); int(32, 4, 2); int(34, 16, 2)
-        "data".toByteArray().copyInto(bytes, 36); int(40, n * 4, 4)
-        for (i in 0 until n) { int(44 + i * 4, ((mid[i] + side[i]).coerceIn(-1f, 1f) * 32_000).toInt(), 2); int(46 + i * 4, ((mid[i] - side[i]).coerceIn(-1f, 1f) * 32_000).toInt(), 2) }
-        val uri = app.contentResolver.insert(MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), ContentValues().apply {
-            put(MediaStore.MediaColumns.DISPLAY_NAME, "$name-${System.nanoTime()}.wav"); put(MediaStore.MediaColumns.MIME_TYPE, "audio/x-wav"); put(MediaStore.MediaColumns.RELATIVE_PATH, "Music/")
-        })!!
-        app.contentResolver.openOutputStream(uri)!!.use { it.write(bytes) }
-        return Song(Song.LOCAL_PREFIX + uri.lastPathSegment, name, listOf(ArtistRef("Test")), durationSec = n / rate)
-    }
-
     private fun mashup(a: Song, b: Song, length: MashupLength): Mashup {
         val before = c.mashups.made.value.size
         c.mashups.make(a, b, length)
@@ -101,7 +66,7 @@ class MashupAppTest {
         // With the app on screen, as the page asks: out of sight, heavy work waits (BackgroundBudget).
         app.startActivity(android.content.Intent(app, MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
         val t0 = System.currentTimeMillis()
-        val m = mashup(song("One", 92.0, 220.0, 1), song("Two", 96.0, 246.9, 2), MashupLength.REEL)
+        val m = mashup(MadeSongs.song(app, "One", 92.0, 220.0, 1), MadeSongs.song(app, "Two", 96.0, 246.9, 2), MashupLength.REEL)
         Log.i(TAG, "made in ${System.currentTimeMillis() - t0} ms: ${m.seconds} s, turns ${m.turns}, rough ${m.rough}, parts ${m.parts}")
         assertTrue("the real beat finder should find these two can be laid over each other", !m.turns)
         assertTrue(m.parts.any { it.part == Part.SECOND_OVER_FIRST })

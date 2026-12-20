@@ -983,7 +983,6 @@
     <string name="sign_in">Iniciar sesión</string>
     <string name="the_page_came_back_empty">La página llegó vacía</string>
     <string name="your_music_refracted">Tu música, a tu manera.</string>
-    <string name="make_a_prism_account">Crear una Aurix.Studio Account</string>
     <string name="sign_in_with_google">Iniciar sesión con Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">Cuenta</string>
     <string name="google_youtube_sign_in_sign_out">google youtube iniciar cerrar sesión cambiar cuenta agregar cuenta sign in</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">perfil nombre imagen foto local en este teléfono copiar biblioteca youtube playlists</string>
     <string name="performance">Rendimiento</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">lento lag trabado se traba cortes batería teléfono viejo antiguo rápido más rápido ligero simple 1.6 efectos desenfoque animaciones fluido</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">Todo lo que guardas, con o sin cuenta de YouTube Music.</string>
     <string name="liked_songs_downloads_and_the_music">Canciones que te gustan, Descargas y los archivos de música de tu teléfono</string>
     <string name="make_playlists_and_save_albums_without">Crea playlists y guarda álbumes: sin cuenta se guardan en este teléfono</string>
-    <string name="a_prism_account_settings_at_the">Una Aurix.Studio Account (Configuración, arriba) es tu nombre y tu imagen (una foto o una de Aurix.Studio), todo en este teléfono; puede guardar una copia de tu biblioteca de YouTube Music</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix crea una playlist con los gustos de dos amigos: escaneen el código del otro y ambos teléfonos la tienen</string>
     <string name="listen_together_plays_in_step_with">Sync Party reproduce en sincronía con amigos en la misma red Wi-Fi</string>
     <string name="music_beyond_your_phone">Música más allá de tu teléfono.</string>
@@ -4280,8 +4277,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">En la parte superior de la cola, junto a Guardar y Borrar</string>
     <string name="menu_lyrics_only_way">Se queda mientras sea la única forma de llegar a la letra desde el reproductor</string>
-    <string name="smart_downloads_offer_title">¿Descargar canciones antes de que las necesites?</string>
-    <string name="smart_downloads_offer_body">Offline Boost mantiene listas sin conexión las canciones que probablemente escucharás: hasta 1 GB, con Wi-Fi. Cámbialo cuando quieras en Configuración → Descargas y datos.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Cargando \"%1$s\"…</string>
     <string name="song_details">Detalles de la canción</string>
@@ -4714,7 +4709,6 @@
     <string name="cn_paired_devices">Dispositivos vinculados</string>
     <string name="cn_paired_keywords">dispositivos vinculados navegadores olvidar desvincular quitar paired devices browsers forget unpair remove</string>
     <string name="cn_not_connected">Sin conectar</string>
-    <string name="cn_not_set_up">Sin configurar</string>
     <string name="cn_signed_in_as">Sesión iniciada como %1$s</string>
     <string name="cn_youtube_account_info">Cerrar sesión y cambiar de cuenta están en la primera página de Configuración, en la tarjeta de tu cuenta.</string>
     <string name="cn_youtube_keywords">youtube music cuenta de google iniciar sesión entrar cerrar sesión cambiar account sign in log in sign out switch</string>
@@ -5575,4 +5569,6 @@
     <string name="rights_note">Publica solo música e imágenes de las que tengas derechos. Las canciones y clips de películas pueden reclamarse o bloquearse.</string>
     <string name="made_saved">Guardado en tu teléfono, en la carpeta Aurix.Studio</string>
     <string name="made_not_saved">No se pudo guardar. Comprueba el espacio libre del teléfono.</string>
+    <string name="theme_shuffle">Colores nuevos cada vez</string>
+    <string name="theme_shuffle_info">La app se abre con otros colores cada vez. Elegir un color lo desactiva.</string>
 </resources>

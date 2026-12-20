@@ -983,7 +983,6 @@
     <string name="sign_in">ورود</string>
     <string name="the_page_came_back_empty">صفحه خالی برگشت</string>
     <string name="your_music_refracted">موسیقی شما، به سبک شما.</string>
-    <string name="make_a_prism_account">ساختن Aurix.Studio Account</string>
     <string name="sign_in_with_google">ورود با Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">نمونه Aurix.Studio</string>
@@ -1206,7 +1205,6 @@
     <string name="account">حساب</string>
     <string name="google_youtube_sign_in_sign_out">گوگل یوتیوب ورود خروج تغییر حساب افزودن حساب google youtube sign in account</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">پروفایل نام تصویر عکس محلی روی این گوشی کپی کتابخانه فهرست پخش یوتیوب profile youtube playlists</string>
     <string name="performance">کارایی</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">کند لگ گیر کردن قطع و وصل باتری گوشی قدیمی سریع سریع‌تر سبک‌تر ساده 1.6 جلوه‌ها محوشدگی انیمیشن روان slow lag battery</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">هر چیزی که نگه می‌دارید، با یا بدون حساب YouTube Music.</string>
     <string name="liked_songs_downloads_and_the_music">آهنگ‌های پسندیده، دانلودها و فایل‌های موسیقی روی گوشی شما</string>
     <string name="make_playlists_and_save_albums_without">فهرست پخش بسازید و آلبوم ذخیره کنید: بدون حساب روی همین گوشی نگه داشته می‌شوند</string>
-    <string name="a_prism_account_settings_at_the">Aurix.Studio Account (در بالای تنظیمات) نام و تصویر شماست (یک عکس یا یکی از تصویرهای Aurix.Studio)، همه روی همین گوشی؛ می‌تواند یک نسخه از کتابخانه YouTube Music شما را نگه دارد</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix با یک دوست فهرست پخشی از دو سلیقه می‌سازد: کد همدیگر را اسکن کنید و هر دو گوشی آن را می‌گیرند</string>
     <string name="listen_together_plays_in_step_with">«Sync Party» هم‌زمان با دوستانی روی همان Wi-Fi پخش می‌کند</string>
     <string name="music_beyond_your_phone">موسیقی فراتر از گوشی شما.</string>
@@ -4231,8 +4228,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">بالای صف، کنار ذخیره و پاک کردن</string>
     <string name="menu_lyrics_only_way">تا وقتی تنها راه رسیدن به متن آهنگ از پخش‌کننده است، می‌ماند</string>
-    <string name="smart_downloads_offer_title">آهنگ‌ها را پیش از نیاز دانلود کنیم؟</string>
-    <string name="smart_downloads_offer_body">Offline Boost آهنگ‌هایی را که احتمالاً پخش می‌کنید برای شنیدن بدون اینترنت آماده نگه می‌دارد: تا 1 GB، با Wi-Fi. هر زمان خواستید در تنظیمات ← دانلودها و داده تغییرش دهید.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">در حال بارگیری «%1$s»…</string>
     <string name="song_details">جزئیات آهنگ</string>
@@ -4655,7 +4650,6 @@
     <string name="cn_paired_devices">دستگاه‌های جفت‌شده</string>
     <string name="cn_paired_keywords">دستگاه‌های جفت‌شده مرورگرها فراموش کردن لغو جفت‌سازی حذف paired devices browsers forget unpair remove</string>
     <string name="cn_not_connected">متصل نیست</string>
-    <string name="cn_not_set_up">راه‌اندازی نشده</string>
     <string name="cn_signed_in_as">واردشده با %1$s</string>
     <string name="cn_youtube_account_info">خروج از حساب و تعویض حساب در صفحه اول تنظیمات، روی کارت حساب شماست.</string>
     <string name="cn_youtube_keywords">یوتیوب موزیک حساب گوگل ورود خروج تعویض youtube music google account sign in log in sign out switch</string>
@@ -5505,4 +5499,6 @@
     <string name="rights_note">فقط موسیقی و تصویری را منتشر کنید که حقوقش را دارید. ممکن است آهنگ‌ها و کلیپ‌های فیلم ادعا یا مسدود شوند.</string>
     <string name="made_saved">در گوشی شما، در پوشهٔ Aurix.Studio ذخیره شد</string>
     <string name="made_not_saved">ذخیره نشد. فضای خالی گوشی را بررسی کنید.</string>
+    <string name="theme_shuffle">هر بار رنگ تازه</string>
+    <string name="theme_shuffle_info">برنامه هر بار با رنگ‌های دیگری باز می‌شود. انتخاب رنگ توسط شما آن را خاموش می‌کند.</string>
 </resources>

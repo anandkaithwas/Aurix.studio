@@ -983,7 +983,6 @@
     <string name="sign_in">साइन इन करें</string>
     <string name="the_page_came_back_empty">पेज खाली आया</string>
     <string name="your_music_refracted">आपका संगीत, आपके अंदाज़ में।</string>
-    <string name="make_a_prism_account">Aurix.Studio Account बनाएं</string>
     <string name="sign_in_with_google">Google से साइन इन करें</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">खाता</string>
     <string name="google_youtube_sign_in_sign_out">google youtube साइन इन साइन आउट खाता बदलें खाता जोड़ें लॉगिन अकाउंट sign in</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">प्रोफ़ाइल नाम तस्वीर फ़ोटो इस फ़ोन पर लोकल कॉपी लाइब्रेरी youtube प्लेलिस्ट profile</string>
     <string name="performance">परफ़ॉर्मेंस</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">धीमा लैग अटकना हैंग बैटरी पुराना फ़ोन तेज़ हल्का सादा 1.6 इफ़ेक्ट ब्लर एनिमेशन स्मूद slow lag battery</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">जो कुछ आप रखते हैं, YouTube Music खाते के साथ या उसके बिना।</string>
     <string name="liked_songs_downloads_and_the_music">पसंद किए गाने, डाउनलोड और आपके फ़ोन की म्यूज़िक फ़ाइलें</string>
     <string name="make_playlists_and_save_albums_without">प्लेलिस्ट बनाएं और एल्बम सेव करें: खाते के बिना ये इसी फ़ोन पर रखे जाते हैं</string>
-    <string name="a_prism_account_settings_at_the">Aurix.Studio Account (सेटिंग, सबसे ऊपर) आपका नाम और तस्वीर है (कोई फ़ोटो या Aurix.Studio की कोई तस्वीर), सब इसी फ़ोन पर; यह आपकी YouTube Music लाइब्रेरी की कॉपी रख सकता है</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix किसी दोस्त के साथ दो पसंदों की एक प्लेलिस्ट बनाता है: एक-दूसरे का कोड स्कैन करें और दोनों फ़ोन पर यह आ जाती है</string>
     <string name="listen_together_plays_in_step_with">Sync Party एक ही Wi-Fi पर दोस्तों के साथ एक साथ चलाता है</string>
     <string name="music_beyond_your_phone">आपके फ़ोन से आगे संगीत।</string>
@@ -4231,8 +4228,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">कतार के ऊपर, सेव करें और साफ़ करें के बगल में</string>
     <string name="menu_lyrics_only_way">जब तक प्लेयर से बोल तक पहुंचने का यही अकेला रास्ता है, तब तक यह रहता है</string>
-    <string name="smart_downloads_offer_title">ज़रूरत से पहले गाने डाउनलोड कर लें?</string>
-    <string name="smart_downloads_offer_body">Offline Boost वे गाने ऑफ़लाइन तैयार रखता है जिन्हें आप शायद चलाएंगे: 1 GB तक, Wi-Fi पर। इसे कभी भी सेटिंग → डाउनलोड &amp; डेटा में बदलें।</string>
     <!-- 1.8.2 -->
     <string name="loading_list">\"%1$s\" लोड हो रही है…</string>
     <string name="song_details">गाने की जानकारी</string>
@@ -4655,7 +4650,6 @@
     <string name="cn_paired_devices">जोड़े गए डिवाइस</string>
     <string name="cn_paired_keywords">जोड़े गए डिवाइस ब्राउज़र भूलें हटाएं अनपेयर paired devices browsers forget unpair remove</string>
     <string name="cn_not_connected">कनेक्ट नहीं है</string>
-    <string name="cn_not_set_up">सेट अप नहीं है</string>
     <string name="cn_signed_in_as">%1$s के रूप में साइन इन है</string>
     <string name="cn_youtube_account_info">साइन आउट करना और खाता बदलना सेटिंग के पहले पेज पर, आपके खाते के कार्ड पर है।</string>
     <string name="cn_youtube_keywords">youtube music google खाता साइन इन लॉग इन साइन आउट खाता बदलें account sign in log in sign out switch</string>
@@ -5505,4 +5499,6 @@
     <string name="rights_note">वही संगीत और तस्वीरें प्रकाशित करें जिनके अधिकार आपके पास हैं। फ़िल्मी गानों और क्लिप पर दावा या रोक लग सकती है।</string>
     <string name="made_saved">आपके फ़ोन में Aurix.Studio फ़ोल्डर में सहेजा गया</string>
     <string name="made_not_saved">सहेजा नहीं जा सका। फ़ोन में खाली जगह देखें।</string>
+    <string name="theme_shuffle">हर बार नए रंग</string>
+    <string name="theme_shuffle_info">ऐप हर बार अलग रंगों में खुलता है। खुद कोई रंग चुनने पर यह बंद हो जाता है।</string>
 </resources>

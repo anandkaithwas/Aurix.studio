@@ -55,6 +55,11 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 - No holiday or season message ever comes up by itself. The season's Vibes stay, for who picks them.
 - DJ mode has no button in the player, its menu or the queue: the AI DJ's own page is where it starts and is steered.
   One tap on its Start key must always lead to music, also on a new install (`firstSet` in `DjScreen.kt`).
+- Home never offers to download songs ahead (Offline Boost's switch is in Downloads & data), and the app's own account is
+  never offered: there is no server. Who made one before still sees it.
+- Songs play as songs: a music video in any queue plays as its song until the listener presses Video (`songsEverywhere`).
+- The app opens in other colors each time (`ui/theme/ThemeShuffle.kt`), never touching light or dark or the stored colors.
+- The AI DJ's hand-overs are its own (`playback/DjMoves.kt`): on bar lines, out of one excerpt into the next.
 - How the app looks is in Style Studio (`ui/screens/settings/StyleStudio.kt`), one entry on the Settings root.
 - Features have their own names, the same in all languages (table below). Never show Prism's names for them.
 - Keep the credit to Prism and the GPL text on the licences page and in the README: the licence requires it.

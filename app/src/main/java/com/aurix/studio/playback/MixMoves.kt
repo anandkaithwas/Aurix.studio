@@ -54,10 +54,10 @@ data class MovePlace(
 object MixMoves {
     /**
      * DJ mode always uses track-aware transition processing when a blend is available. Automix can enable
-     * the same moves during ordinary playback; a selected DJ excerpt keeps its segment-safe blend.
+     * the same moves during ordinary playback. Out of an excerpt and into one, the AI DJ places its own ([DjMoves]).
      */
-    fun effectsEnabled(chosenLengthMs: Long?, automix: Boolean, djMode: Boolean, hasDjSegment: Boolean): Boolean =
-        chosenLengthMs != null && (automix || djMode) && !hasDjSegment
+    fun effectsEnabled(chosenLengthMs: Long?, automix: Boolean, djMode: Boolean): Boolean =
+        chosenLengthMs != null && (automix || djMode)
 
     /** How strong the effects are by default (0 … 1; the listening round sets it). */
     const val DEFAULT_STRENGTH = 0.6f

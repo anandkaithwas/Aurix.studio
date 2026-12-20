@@ -983,7 +983,6 @@
     <string name="sign_in">Войти</string>
     <string name="the_page_came_back_empty">Страница пришла пустой</string>
     <string name="your_music_refracted">Твоя музыка — по-твоему.</string>
-    <string name="make_a_prism_account">Создать Aurix.Studio Account</string>
     <string name="sign_in_with_google">Войти через Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">Аккаунт</string>
     <string name="google_youtube_sign_in_sign_out">google youtube вход выход войти выйти сменить аккаунт добавить аккаунт sign in</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">профиль имя картинка фото локально на этом телефоне копировать библиотека youtube плейлисты</string>
     <string name="performance">Производительность</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">медленно тормозит лаги подтормаживает зависает батарея старый телефон быстро быстрее легче просто 1.6 эффекты размытие анимации плавно</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">Всё, что ты сохраняешь, — с аккаунтом YouTube Music или без.</string>
     <string name="liked_songs_downloads_and_the_music">Понравившиеся, скачанное и музыкальные файлы на телефоне</string>
     <string name="make_playlists_and_save_albums_without">Создавай плейлисты и сохраняй альбомы: без аккаунта они хранятся на этом телефоне</string>
-    <string name="a_prism_account_settings_at_the">Aurix.Studio Account (вверху настроек) — это твоё имя и картинка (фото или одна из картинок Aurix.Studio), всё на этом телефоне; он может хранить копию твоей библиотеки YouTube Music</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix составляет плейлист на двоих с другом: отсканируйте коды друг друга — и он появится на обоих телефонах</string>
     <string name="listen_together_plays_in_step_with">«Sync Party» играет синхронно с друзьями в одной сети Wi-Fi</string>
     <string name="music_beyond_your_phone">Музыка не только на телефоне.</string>
@@ -4329,8 +4326,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">Вверху очереди, рядом с «Сохранить» и «Очистить»</string>
     <string name="menu_lyrics_only_way">Остаётся, пока это единственный путь из плеера к тексту</string>
-    <string name="smart_downloads_offer_title">Скачать песни заранее?</string>
-    <string name="smart_downloads_offer_body">«Offline Boost» держат готовыми офлайн песни, которые ты, скорее всего, включишь: до 1 GB, по Wi-Fi. Измени это в любой момент в Настройки → Скачанное и трафик.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Загружается «%1$s»…</string>
     <string name="song_details">О песне</string>
@@ -4773,7 +4768,6 @@
     <string name="cn_paired_devices">Сопряжённые устройства</string>
     <string name="cn_paired_keywords">сопряжённые устройства браузеры забыть отвязать удалить</string>
     <string name="cn_not_connected">Не подключено</string>
-    <string name="cn_not_set_up">Не настроено</string>
     <string name="cn_signed_in_as">Вход выполнен: %1$s</string>
     <string name="cn_youtube_account_info">Выйти и сменить аккаунт можно на первой странице настроек, на карточке твоего аккаунта.</string>
     <string name="cn_youtube_keywords">youtube music google аккаунт войти вход выйти выход сменить</string>
@@ -5645,4 +5639,6 @@
     <string name="rights_note">Публикуйте только музыку и изображения, на которые у вас есть права. Песни и клипы из фильмов могут получить жалобу или блокировку.</string>
     <string name="made_saved">Сохранено на телефоне в папке Aurix.Studio</string>
     <string name="made_not_saved">Не удалось сохранить. Проверьте свободное место на телефоне.</string>
+    <string name="theme_shuffle">Каждый раз новые цвета</string>
+    <string name="theme_shuffle_info">Приложение каждый раз открывается в других цветах. Если выбрать цвет самому, это выключится.</string>
 </resources>

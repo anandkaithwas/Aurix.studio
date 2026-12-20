@@ -983,7 +983,6 @@
     <string name="sign_in">Logga in</string>
     <string name="the_page_came_back_empty">Sidan kom tillbaka tom</string>
     <string name="your_music_refracted">Din musik, på ditt sätt.</string>
-    <string name="make_a_prism_account">Skapa ett Aurix.Studio Account</string>
     <string name="sign_in_with_google">Logga in med Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">Konto</string>
     <string name="google_youtube_sign_in_sign_out">google youtube logga in logga ut byt konto lägg till konto sign in</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">profil namn bild foto lokal på den här telefonen kopiera bibliotek youtube spellistor</string>
     <string name="performance">Prestanda</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">långsam seg laggar hackar batteri gammal telefon snabb snabbare lättare enkel 1.6 effekter oskärpa animationer smidig lag</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">Allt du sparar, med eller utan YouTube Music-konto.</string>
     <string name="liked_songs_downloads_and_the_music">Gillade låtar, Nedladdningar och musikfilerna på din telefon</string>
     <string name="make_playlists_and_save_albums_without">Skapa spellistor och spara album: utan konto sparas de på den här telefonen</string>
-    <string name="a_prism_account_settings_at_the">Ett Aurix.Studio Account (Inställningar, högst upp) är ditt namn och din bild (ett foto eller en av Aurix.Studios), allt på den här telefonen; det kan spara en kopia av ditt YouTube Music-bibliotek</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix skapar en spellista av två smaker med en vän: skanna varandras kod så får båda telefonerna den</string>
     <string name="listen_together_plays_in_step_with">Sync Party spelar i takt med vänner på samma Wi-Fi</string>
     <string name="music_beyond_your_phone">Musik bortom din telefon.</string>
@@ -4231,8 +4228,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">Överst i kön, bredvid Spara och Rensa</string>
     <string name="menu_lyrics_only_way">Finns kvar så länge det är spelarens enda väg till låttexten</string>
-    <string name="smart_downloads_offer_title">Ladda ner låtar innan du behöver dem?</string>
-    <string name="smart_downloads_offer_body">Offline Boost håller de låtar du troligen spelar redo offline: upp till 1 GB, på Wi-Fi. Ändra när du vill under Inställningar → Nedladdningar &amp; data.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Läser in \"%1$s\"…</string>
     <string name="song_details">Låtinformation</string>
@@ -4655,7 +4650,6 @@
     <string name="cn_paired_devices">Parkopplade enheter</string>
     <string name="cn_paired_keywords">parkopplade enheter webbläsare glöm koppla från ta bort</string>
     <string name="cn_not_connected">Inte ansluten</string>
-    <string name="cn_not_set_up">Inte konfigurerad</string>
     <string name="cn_signed_in_as">Inloggad som %1$s</string>
     <string name="cn_youtube_account_info">Logga ut och byta konto gör du på första sidan i Inställningar, på ditt kontos kort.</string>
     <string name="cn_youtube_keywords">youtube music google konto logga in logga ut byt</string>
@@ -5505,4 +5499,6 @@
     <string name="rights_note">Publicera bara musik och bilder du har rätt till. Filmlåtar och filmklipp kan få anspråk eller blockeras.</string>
     <string name="made_saved">Sparad i telefonen, i mappen Aurix.Studio</string>
     <string name="made_not_saved">Det gick inte att spara. Kontrollera telefonens lediga utrymme.</string>
+    <string name="theme_shuffle">Nya färger varje gång</string>
+    <string name="theme_shuffle_info">Appen öppnas i andra färger varje gång. Väljer du själv en färg stängs detta av.</string>
 </resources>

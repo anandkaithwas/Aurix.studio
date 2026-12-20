@@ -983,7 +983,6 @@
     <string name="sign_in">Conectează-te</string>
     <string name="the_page_came_back_empty">Pagina a venit goală</string>
     <string name="your_music_refracted">Muzica ta, în stilul tău.</string>
-    <string name="make_a_prism_account">Creează un Aurix.Studio Account</string>
     <string name="sign_in_with_google">Conectează-te cu Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">Cont</string>
     <string name="google_youtube_sign_in_sign_out">google youtube conectare deconectare schimbă contul adaugă cont sign in</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">profil nume imagine fotografie local pe acest telefon copiază bibliotecă playlisturi youtube</string>
     <string name="performance">Performanță</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">lent sacadat întârziere baterie telefon vechi rapid mai rapid mai ușor simplu 1.6 efecte estompare animații fluid lag slow</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">Tot ce păstrezi, cu sau fără cont YouTube Music.</string>
     <string name="liked_songs_downloads_and_the_music">Melodii apreciate, Descărcări și fișierele de muzică de pe telefon</string>
     <string name="make_playlists_and_save_albums_without">Creează playlisturi și salvează albume: fără cont sunt păstrate pe acest telefon</string>
-    <string name="a_prism_account_settings_at_the">Un Aurix.Studio Account (Setări, sus) înseamnă numele și imaginea ta (o fotografie sau una de la Aurix.Studio), totul pe acest telefon; poate păstra o copie a bibliotecii tale YouTube Music</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix face un playlist cu gusturile tale și ale unui prieten: scanați-vă codurile și îl primesc ambele telefoane</string>
     <string name="listen_together_plays_in_step_with">Sync Party redă sincronizat cu prietenii din același Wi-Fi</string>
     <string name="music_beyond_your_phone">Muzică dincolo de telefonul tău.</string>
@@ -4280,8 +4277,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">Sus în coadă, lângă Salvează și Șterge</string>
     <string name="menu_lyrics_only_way">Rămâne cât timp este singura cale a playerului spre versuri</string>
-    <string name="smart_downloads_offer_title">Descarci melodii înainte să ai nevoie de ele?</string>
-    <string name="smart_downloads_offer_body">Offline Boost țin pregătite offline melodiile pe care probabil le vei asculta: până la 1 GB, pe Wi-Fi. Schimbă oricând în Setări → Descărcări și date.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Se încarcă „%1$s”…</string>
     <string name="song_details">Detaliile melodiei</string>
@@ -4714,7 +4709,6 @@
     <string name="cn_paired_devices">Dispozitive asociate</string>
     <string name="cn_paired_keywords">dispozitive asociate browsere uită disociază elimină</string>
     <string name="cn_not_connected">Neconectat</string>
-    <string name="cn_not_set_up">Neconfigurat</string>
     <string name="cn_signed_in_as">Conectat ca %1$s</string>
     <string name="cn_youtube_account_info">Deconectarea și schimbarea contului sunt pe prima pagină a Setărilor, pe cardul contului tău.</string>
     <string name="cn_youtube_keywords">youtube music cont google conectare autentificare deconectare schimbă</string>
@@ -5575,4 +5569,6 @@
     <string name="rights_note">Publică doar muzică și imagini pentru care ai drepturi. Melodiile și clipurile din filme pot fi revendicate sau blocate.</string>
     <string name="made_saved">Salvat pe telefon, în dosarul Aurix.Studio</string>
     <string name="made_not_saved">Nu s-a putut salva. Verifică spațiul liber de pe telefon.</string>
+    <string name="theme_shuffle">Culori noi de fiecare dată</string>
+    <string name="theme_shuffle_info">Aplicația se deschide de fiecare dată în alte culori. Alegerea unei culori oprește opțiunea.</string>
 </resources>

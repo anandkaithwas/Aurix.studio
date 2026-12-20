@@ -983,7 +983,6 @@
     <string name="sign_in">로그인</string>
     <string name="the_page_came_back_empty">페이지가 비어 있어요</string>
     <string name="your_music_refracted">내 음악, 내 방식대로.</string>
-    <string name="make_a_prism_account">Aurix.Studio Account 만들기</string>
     <string name="sign_in_with_google">Google로 로그인</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">계정</string>
     <string name="google_youtube_sign_in_sign_out">구글 유튜브 로그인 로그아웃 계정 전환 계정 추가 google youtube sign in</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">프로필 이름 사진 이 휴대전화 복사 보관함 유튜브 재생목록 profile</string>
     <string name="performance">성능</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">느림 렉 버벅임 끊김 배터리 오래된 휴대폰 빠르게 가볍게 단순 1.6 효과 흐림 애니메이션 부드럽게 lag</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">YouTube Music 계정이 있든 없든, 내가 모은 모든 것.</string>
     <string name="liked_songs_downloads_and_the_music">좋아요 표시한 곡, 다운로드, 휴대전화의 음악 파일</string>
     <string name="make_playlists_and_save_albums_without">재생목록을 만들고 앨범을 저장하세요. 계정이 없으면 이 휴대전화에 저장돼요</string>
-    <string name="a_prism_account_settings_at_the">Aurix.Studio Account(설정 맨 위)는 내 이름과 사진(내 사진이나 Aurix.Studio 사진)으로, 모두 이 휴대전화에 저장돼요. YouTube Music 보관함의 사본을 보관할 수도 있어요</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix 친구와 두 사람의 취향을 담은 재생목록을 만들어요. 서로의 코드를 스캔하면 두 휴대전화 모두에 생겨요</string>
     <string name="listen_together_plays_in_step_with">Sync Party로 같은 Wi-Fi의 친구와 맞춰서 들어요</string>
     <string name="music_beyond_your_phone">휴대전화를 넘어서는 음악.</string>
@@ -4182,8 +4179,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">대기열 맨 위, 저장 및 지우기 옆</string>
     <string name="menu_lyrics_only_way">플레이어에서 가사로 가는 유일한 방법인 동안은 그대로 있어요</string>
-    <string name="smart_downloads_offer_title">필요하기 전에 곡을 다운로드해 둘까요?</string>
-    <string name="smart_downloads_offer_body">Offline Boost는 들을 가능성이 높은 곡을 오프라인용으로 준비해 둬요: 최대 1 GB, Wi-Fi에서요. 설정 → 다운로드 및 데이터에서 언제든 바꿀 수 있어요.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">\"%1$s\" 불러오는 중…</string>
     <string name="song_details">곡 정보</string>
@@ -4596,7 +4591,6 @@
     <string name="cn_paired_devices">페어링된 기기</string>
     <string name="cn_paired_keywords">페어링된 기기 브라우저 삭제 페어링 해제 제거 paired devices browsers forget unpair remove</string>
     <string name="cn_not_connected">연결 안 됨</string>
-    <string name="cn_not_set_up">설정 안 됨</string>
     <string name="cn_signed_in_as">%1$s(으)로 로그인됨</string>
     <string name="cn_youtube_account_info">로그아웃과 계정 전환은 설정 첫 페이지의 계정 카드에 있어요.</string>
     <string name="cn_youtube_keywords">youtube music google 계정 로그인 로그아웃 계정 전환 account sign in log in sign out switch</string>
@@ -5435,4 +5429,6 @@
     <string name="rights_note">권리가 있는 음악과 영상만 게시하세요. 영화 노래와 클립은 저작권 주장이나 차단을 받을 수 있습니다.</string>
     <string name="made_saved">휴대전화의 Aurix.Studio 폴더에 저장했습니다</string>
     <string name="made_not_saved">저장하지 못했습니다. 휴대전화의 여유 공간을 확인하세요.</string>
+    <string name="theme_shuffle">열 때마다 새 색상</string>
+    <string name="theme_shuffle_info">앱을 열 때마다 다른 색상이 됩니다. 직접 색을 고르면 꺼집니다.</string>
 </resources>

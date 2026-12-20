@@ -34,10 +34,9 @@ class MixMovesTest {
 
     @Test
     fun djModeEnablesIntelligentTransitionEffectsWithoutAutomix() {
-        assertTrue(MixMoves.effectsEnabled(8_000L, automix = false, djMode = true, hasDjSegment = false))
-        assertTrue(MixMoves.effectsEnabled(8_000L, automix = true, djMode = false, hasDjSegment = false))
-        assertTrue(!MixMoves.effectsEnabled(null, automix = false, djMode = true, hasDjSegment = false))
-        assertTrue(!MixMoves.effectsEnabled(8_000L, automix = false, djMode = true, hasDjSegment = true))
+        assertTrue(MixMoves.effectsEnabled(8_000L, automix = false, djMode = true))
+        assertTrue(MixMoves.effectsEnabled(8_000L, automix = true, djMode = false))
+        assertTrue(!MixMoves.effectsEnabled(null, automix = false, djMode = true))
     }
 
     @Test

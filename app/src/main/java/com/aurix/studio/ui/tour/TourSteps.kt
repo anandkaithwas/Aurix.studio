@@ -250,7 +250,6 @@ const val V1_8_9 = 71
             listOf(
                 tr(R.string.liked_songs_downloads_and_the_music),
                 tr(R.string.make_playlists_and_save_albums_without),
-                tr(R.string.a_prism_account_settings_at_the),
                 tr(R.string.blend_makes_a_playlist_of_two),
                 tr(R.string.listen_together_plays_in_step_with),
             ),

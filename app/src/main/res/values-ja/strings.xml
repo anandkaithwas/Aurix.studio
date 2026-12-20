@@ -983,7 +983,6 @@
     <string name="sign_in">ログイン</string>
     <string name="the_page_came_back_empty">ページが空でした</string>
     <string name="your_music_refracted">あなたの音楽を、あなたらしく。</string>
-    <string name="make_a_prism_account">Aurix.Studio Account を作成</string>
     <string name="sign_in_with_google">Google でログイン</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">アカウント</string>
     <string name="google_youtube_sign_in_sign_out">google youtube ログイン ログアウト サインイン アカウント切り替え アカウント追加 sign in</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">プロフィール 名前 画像 写真 ローカル このスマホ コピー ライブラリ youtube プレイリスト profile</string>
     <string name="performance">パフォーマンス</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">遅い 重い カクつく ラグ 途切れ バッテリー 電池 古いスマホ 高速 軽い シンプル 1.6 エフェクト ぼかし アニメーション なめらか lag</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">保存したものすべて。YouTube Music アカウントがあってもなくても。</string>
     <string name="liked_songs_downloads_and_the_music">いいねした曲、ダウンロード、スマホ内の音楽ファイル</string>
     <string name="make_playlists_and_save_albums_without">プレイリストの作成やアルバムの保存：アカウントがなければこのスマホに保存されます</string>
-    <string name="a_prism_account_settings_at_the">Aurix.Studio Account（設定の一番上）は、あなたの名前と画像（写真または Aurix.Studio の画像）で、すべてこのスマホにあります。YouTube Music のライブラリのコピーも保存できます</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix は友達とふたりの好みを合わせたプレイリストを作ります。お互いのコードをスキャンすれば、両方のスマホに届きます</string>
     <string name="listen_together_plays_in_step_with">「Sync Party」では、同じ Wi-Fi の友達と同期して再生します</string>
     <string name="music_beyond_your_phone">スマホの外でも音楽を。</string>
@@ -4182,8 +4179,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">キューの上部、「保存」と「消去」の横</string>
     <string name="menu_lyrics_only_way">プレーヤーから歌詞を開く唯一の方法である間は、表示されたままになります</string>
-    <string name="smart_downloads_offer_title">曲が必要になる前にダウンロードしておきますか？</string>
-    <string name="smart_downloads_offer_body">Offline Boostは、よく再生しそうな曲をオフライン用に準備しておきます（最大 1 GB、Wi-Fi 接続時）。「設定 → ダウンロードとデータ」でいつでも変更できます。</string>
     <!-- 1.8.2 -->
     <string name="loading_list">「%1$s」を読み込み中…</string>
     <string name="song_details">曲の詳細</string>
@@ -4596,7 +4591,6 @@
     <string name="cn_paired_devices">ペアリング済みのデバイス</string>
     <string name="cn_paired_keywords">ペアリング済み デバイス ブラウザ 削除 解除 忘れる paired devices browsers forget unpair remove</string>
     <string name="cn_not_connected">未接続</string>
-    <string name="cn_not_set_up">未設定</string>
     <string name="cn_signed_in_as">%1$s でログイン中</string>
     <string name="cn_youtube_account_info">ログアウトとアカウントの切り替えは、設定の最初のページのアカウントカードにあります。</string>
     <string name="cn_youtube_keywords">youtube music google アカウント ログイン サインイン ログアウト 切り替え account sign in sign out switch</string>
@@ -5435,4 +5429,6 @@
     <string name="rights_note">権利のある音楽と映像だけを公開してください。映画の曲や映像は申し立てやブロックを受けることがあります。</string>
     <string name="made_saved">スマートフォンの Aurix.Studio フォルダーに保存しました</string>
     <string name="made_not_saved">保存できませんでした。空き容量を確認してください。</string>
+    <string name="theme_shuffle">毎回ちがう色</string>
+    <string name="theme_shuffle_info">開くたびに別の色になります。自分で色を選ぶとオフになります。</string>
 </resources>

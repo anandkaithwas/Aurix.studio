@@ -983,7 +983,6 @@
     <string name="sign_in">Iniciar sessão</string>
     <string name="the_page_came_back_empty">A página veio vazia</string>
     <string name="your_music_refracted">A tua música, à tua maneira.</string>
-    <string name="make_a_prism_account">Criar uma Aurix.Studio Account</string>
     <string name="sign_in_with_google">Iniciar sessão com a Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">Conta</string>
     <string name="google_youtube_sign_in_sign_out">google youtube iniciar sessão terminar sessão mudar de conta adicionar conta login</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">perfil nome imagem foto local neste telemóvel copiar biblioteca youtube playlists</string>
     <string name="performance">Desempenho</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">lento lentidão encravar engasga bateria telemóvel antigo rápido mais rápido leve simples 1.6 efeitos desfoque animações fluido lag</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">Tudo o que guardas, com ou sem conta do YouTube Music.</string>
     <string name="liked_songs_downloads_and_the_music">Músicas de que gostaste, Transferências e os ficheiros de música no teu telemóvel</string>
     <string name="make_playlists_and_save_albums_without">Cria playlists e guarda álbuns: sem conta, ficam guardados neste telemóvel</string>
-    <string name="a_prism_account_settings_at_the">Uma Aurix.Studio Account (Definições, no topo) é o teu nome e imagem (uma foto ou uma do Aurix.Studio), tudo neste telemóvel; pode guardar uma cópia da tua biblioteca do YouTube Music</string>
     <string name="blend_makes_a_playlist_of_two">O Duo Mix cria uma playlist com os gostos de duas pessoas: leiam o código um do outro e ambos os telemóveis a recebem</string>
     <string name="listen_together_plays_in_step_with">O Sync Party toca em sincronia com amigos na mesma rede Wi-Fi</string>
     <string name="music_beyond_your_phone">Música para além do teu telemóvel.</string>
@@ -4280,8 +4277,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">No topo da fila, junto a Guardar e Limpar</string>
     <string name="menu_lyrics_only_way">Fica enquanto for a única forma de o leitor chegar à letra</string>
-    <string name="smart_downloads_offer_title">Transferir músicas antes de precisares delas?</string>
-    <string name="smart_downloads_offer_body">As Offline Boost deixam prontas offline as músicas que provavelmente vais ouvir: até 1 GB, por Wi-Fi. Altera quando quiseres em Definições → Transferências e dados.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">A carregar \"%1$s\"…</string>
     <string name="song_details">Detalhes da música</string>
@@ -4714,7 +4709,6 @@
     <string name="cn_paired_devices">Dispositivos emparelhados</string>
     <string name="cn_paired_keywords">dispositivos emparelhados browsers esquecer desemparelhar remover</string>
     <string name="cn_not_connected">Não ligado</string>
-    <string name="cn_not_set_up">Não configurado</string>
     <string name="cn_signed_in_as">Sessão iniciada como %1$s</string>
     <string name="cn_youtube_account_info">Terminar sessão e mudar de conta estão na primeira página das Definições, no cartão da tua conta.</string>
     <string name="cn_youtube_keywords">youtube music google conta iniciar sessão entrar terminar sessão sair mudar</string>
@@ -5575,4 +5569,6 @@
     <string name="rights_note">Publique apenas música e imagens de que tenha os direitos. Músicas e clipes de filmes podem ser reivindicados ou bloqueados.</string>
     <string name="made_saved">Guardado no telemóvel, na pasta Aurix.Studio</string>
     <string name="made_not_saved">Não foi possível guardar. Verifique o espaço livre do telemóvel.</string>
+    <string name="theme_shuffle">Cores novas de cada vez</string>
+    <string name="theme_shuffle_info">A aplicação abre com outras cores de cada vez. Escolher uma cor desativa isto.</string>
 </resources>

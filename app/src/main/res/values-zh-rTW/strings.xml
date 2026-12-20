@@ -983,7 +983,6 @@
     <string name="sign_in">登入</string>
     <string name="the_page_came_back_empty">頁面傳回空白內容</string>
     <string name="your_music_refracted">你的音樂，隨你所想。</string>
-    <string name="make_a_prism_account">建立 Aurix.Studio Account</string>
     <string name="sign_in_with_google">使用 Google 帳戶登入</string>
     <string name="northern_lights">北極光</string>
     <string name="prism_sample">Aurix.Studio 範例</string>
@@ -1206,7 +1205,6 @@
     <string name="account">帳戶</string>
     <string name="google_youtube_sign_in_sign_out">帳戶 登入 登出 切換帳戶 新增帳戶 google youtube sign in</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">個人資料 名稱 照片 相片 本機 這支手機 複製 音樂庫 youtube 播放清單 profile</string>
     <string name="performance">效能</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">慢 卡 延遲 卡頓 電池 耗電 舊手機 快 更快 輕快 簡單 1.6 效果 模糊 動畫 流暢 lag</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">你保存的一切，不論有沒有 YouTube Music 帳戶。</string>
     <string name="liked_songs_downloads_and_the_music">喜歡的歌曲、下載項目和手機上的音樂檔案</string>
     <string name="make_playlists_and_save_albums_without">建立播放清單和儲存專輯：沒有帳戶時會保存在這支手機上</string>
-    <string name="a_prism_account_settings_at_the">Aurix.Studio Account（位於「設定」頂端）包含你的名稱和照片（相片或 Aurix.Studio 提供的圖案），全都保存在這支手機上；它也可以保留你 YouTube Music 音樂庫的副本</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix 會與朋友一起建立融合兩人喜好的播放清單：互相掃描代碼，兩支手機都會取得</string>
     <string name="listen_together_plays_in_step_with">Sync Party可與同一個 Wi-Fi 下的朋友同步播放</string>
     <string name="music_beyond_your_phone">音樂不只在手機上。</string>
@@ -4182,8 +4179,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">位於待播清單頂端，在「儲存」和「清除」旁</string>
     <string name="menu_lyrics_only_way">只要它是播放器通往歌詞的唯一途徑，就會保留</string>
-    <string name="smart_downloads_offer_title">在需要之前先下載歌曲？</string>
-    <string name="smart_downloads_offer_body">Offline Boost會把你可能會播放的歌曲準備好供離線使用：最多 1 GB，透過 Wi-Fi。隨時可在「設定」→「下載和數據」中變更。</string>
     <!-- 1.8.2 -->
     <string name="loading_list">正在載入「%1$s」…</string>
     <string name="song_details">歌曲詳細資料</string>
@@ -4596,7 +4591,6 @@
     <string name="cn_paired_devices">已配對的裝置</string>
     <string name="cn_paired_keywords">已配對 裝置 瀏覽器 忘記 取消配對 移除</string>
     <string name="cn_not_connected">未連線</string>
-    <string name="cn_not_set_up">未設定</string>
     <string name="cn_signed_in_as">已登入為 %1$s</string>
     <string name="cn_youtube_account_info">登出和切換帳戶在設定第一頁你的帳戶卡片上。</string>
     <string name="cn_youtube_keywords">youtube music google 帳戶 登入 登出 切換</string>
@@ -5435,4 +5429,6 @@
     <string name="rights_note">請只發布你擁有權利的音樂和畫面。電影歌曲和片段可能被主張版權或封鎖。</string>
     <string name="made_saved">已儲存到手機的 Aurix.Studio 資料夾</string>
     <string name="made_not_saved">無法儲存，請檢查手機的可用空間。</string>
+    <string name="theme_shuffle">每次換新顏色</string>
+    <string name="theme_shuffle_info">應用程式每次開啟都換一組顏色。自行選擇顏色後會關閉。</string>
 </resources>

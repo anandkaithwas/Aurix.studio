@@ -983,7 +983,6 @@
     <string name="sign_in">登录</string>
     <string name="the_page_came_back_empty">页面返回为空</string>
     <string name="your_music_refracted">你的音乐，随你所想。</string>
-    <string name="make_a_prism_account">创建 Aurix.Studio Account</string>
     <string name="sign_in_with_google">使用 Google 登录</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">账号</string>
     <string name="google_youtube_sign_in_sign_out">google youtube 登录 退出 退出登录 切换账号 添加账号 sign in</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">个人资料 名字 头像 照片 本地 这台手机 复制 音乐库 youtube 播放列表 profile</string>
     <string name="performance">性能</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">慢 卡 卡顿 掉帧 电池 耗电 旧手机 快 更快 轻快 简单 朴素 1.6 特效 模糊 动画 流畅 lag</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">你保存的一切，无论有没有 YouTube Music 账号。</string>
     <string name="liked_songs_downloads_and_the_music">喜欢的歌曲、下载内容和你手机上的音乐文件</string>
     <string name="make_playlists_and_save_albums_without">创建播放列表、收藏专辑：没有账号时它们保存在这台手机上</string>
-    <string name="a_prism_account_settings_at_the">Aurix.Studio Account（在设置顶部）就是你的名字和头像（一张照片或 Aurix.Studio 提供的头像），全部保存在这台手机上；它可以保存一份你的 YouTube Music 音乐库副本</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix 与朋友一起生成融合两种口味的播放列表：互相扫描代码，两台手机上都会有</string>
     <string name="listen_together_plays_in_step_with">Sync Party：与同一 Wi-Fi 下的朋友同步播放</string>
     <string name="music_beyond_your_phone">让音乐走出手机。</string>
@@ -4182,8 +4179,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">位于队列顶部，在“保存”和“清除”旁</string>
     <string name="menu_lyrics_only_way">只要它是播放器通往歌词的唯一途径，就会保留</string>
-    <string name="smart_downloads_offer_title">在需要之前先下载歌曲？</string>
-    <string name="smart_downloads_offer_body">Offline Boost会把你可能会播放的歌曲准备好供离线使用：最多 1 GB，通过 Wi-Fi。随时可在“设置 → 下载和数据”中更改。</string>
     <!-- 1.8.2 -->
     <string name="loading_list">正在加载“%1$s”…</string>
     <string name="song_details">歌曲详情</string>
@@ -4596,7 +4591,6 @@
     <string name="cn_paired_devices">已配对的设备</string>
     <string name="cn_paired_keywords">已配对 设备 浏览器 忘记 取消配对 移除</string>
     <string name="cn_not_connected">未连接</string>
-    <string name="cn_not_set_up">未设置</string>
     <string name="cn_signed_in_as">已登录为 %1$s</string>
     <string name="cn_youtube_account_info">退出登录和切换账号在设置第一页你的账号卡片上。</string>
     <string name="cn_youtube_keywords">youtube music google 账号 登录 退出 切换</string>
@@ -5435,4 +5429,6 @@
     <string name="rights_note">请只发布你拥有权利的音乐和画面。电影歌曲和片段可能被主张版权或屏蔽。</string>
     <string name="made_saved">已保存到手机的 Aurix.Studio 文件夹</string>
     <string name="made_not_saved">无法保存，请检查手机的可用空间。</string>
+    <string name="theme_shuffle">每次换新颜色</string>
+    <string name="theme_shuffle_info">应用每次打开都换一组颜色。自己选择颜色后会关闭。</string>
 </resources>

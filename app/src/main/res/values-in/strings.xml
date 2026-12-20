@@ -983,7 +983,6 @@
     <string name="sign_in">Login</string>
     <string name="the_page_came_back_empty">Halamannya kosong</string>
     <string name="your_music_refracted">Musikmu, dengan caramu.</string>
-    <string name="make_a_prism_account">Buat Aurix.Studio Account</string>
     <string name="sign_in_with_google">Login dengan Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">Akun</string>
     <string name="google_youtube_sign_in_sign_out">google youtube login masuk keluar logout ganti akun tambah akun sign in</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">profil nama gambar foto lokal di ponsel ini salin koleksi playlist youtube</string>
     <string name="performance">Performa</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">lambat lag lemot patah-patah baterai ponsel lama cepat lebih cepat ringan sederhana polos 1.6 efek blur animasi mulus</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">Semua yang kamu simpan, dengan atau tanpa akun YouTube Music.</string>
     <string name="liked_songs_downloads_and_the_music">Lagu yang disukai, Download, dan file musik di ponselmu</string>
     <string name="make_playlists_and_save_albums_without">Buat playlist dan simpan album: tanpa akun, semuanya disimpan di ponsel ini</string>
-    <string name="a_prism_account_settings_at_the">Aurix.Studio Account (Setelan, di bagian atas) adalah nama dan gambarmu (foto atau salah satu milik Aurix.Studio), semuanya di ponsel ini; bisa menyimpan salinan koleksi YouTube Music kamu</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix membuat playlist dari dua selera bersama teman: pindai kode masing-masing dan kedua ponsel mendapatkannya</string>
     <string name="listen_together_plays_in_step_with">Sync Party memutar musik selaras dengan teman di Wi-Fi yang sama</string>
     <string name="music_beyond_your_phone">Musik di luar ponselmu.</string>
@@ -4182,8 +4179,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">Di atas antrean, di samping Simpan dan Hapus</string>
     <string name="menu_lyrics_only_way">Tetap ada selama menjadi satu-satunya jalan ke lirik dari pemutar</string>
-    <string name="smart_downloads_offer_title">Download lagu sebelum dibutuhkan?</string>
-    <string name="smart_downloads_offer_body">Offline Boost menyiapkan lagu yang kemungkinan besar diputar agar siap offline: hingga 1 GB, lewat Wi-Fi. Ubah kapan saja di Setelan → Download &amp; data.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Memuat \"%1$s\"…</string>
     <string name="song_details">Detail lagu</string>
@@ -4596,7 +4591,6 @@
     <string name="cn_paired_devices">Perangkat yang tersambung</string>
     <string name="cn_paired_keywords">perangkat tersambung browser lupakan putuskan hapus pair paired devices browsers forget unpair remove</string>
     <string name="cn_not_connected">Tidak terhubung</string>
-    <string name="cn_not_set_up">Belum disiapkan</string>
     <string name="cn_signed_in_as">Login sebagai %1$s</string>
     <string name="cn_youtube_account_info">Logout dan ganti akun ada di halaman pertama Setelan, di kartu akunmu.</string>
     <string name="cn_youtube_keywords">youtube music google akun login masuk logout keluar ganti account sign in sign out switch</string>
@@ -5435,4 +5429,6 @@
     <string name="rights_note">Terbitkan hanya musik dan gambar yang kamu punya haknya. Lagu dan klip film bisa diklaim atau diblokir.</string>
     <string name="made_saved">Disimpan di ponselmu, di folder Aurix.Studio</string>
     <string name="made_not_saved">Tidak bisa menyimpan. Periksa ruang kosong di ponsel.</string>
+    <string name="theme_shuffle">Warna baru setiap kali</string>
+    <string name="theme_shuffle_info">Aplikasi terbuka dengan warna lain setiap kali. Memilih warna sendiri mematikan ini.</string>
 </resources>

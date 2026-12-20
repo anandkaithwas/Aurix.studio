@@ -983,7 +983,6 @@
     <string name="sign_in">Mag-sign in</string>
     <string name="the_page_came_back_empty">Walang laman ang ibinalik na page</string>
     <string name="your_music_refracted">Ang musika mo, sa paraan mo.</string>
-    <string name="make_a_prism_account">Gumawa ng Aurix.Studio Account</string>
     <string name="sign_in_with_google">Mag-sign in gamit ang Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">Account</string>
     <string name="google_youtube_sign_in_sign_out">google youtube sign in sign out mag-sign in mag-sign out lumipat ng account magdagdag ng account switch add</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">profile pangalan larawan litrato lokal sa phone na ito kopyahin library youtube playlist</string>
     <string name="performance">Performance</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">mabagal lag laggy nag-hang stutter battery baterya lumang phone mabilis mas mabilis mas magaan simple 1.6 effects blur animation makinis</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">Lahat ng itinatago mo, may YouTube Music account man o wala.</string>
     <string name="liked_songs_downloads_and_the_music">Mga nagustuhang kanta, Mga Download at ang mga music file sa phone mo</string>
     <string name="make_playlists_and_save_albums_without">Gumawa ng mga playlist at mag-save ng mga album: kung walang account, nakatago sila sa phone na ito</string>
-    <string name="a_prism_account_settings_at_the">Ang Aurix.Studio Account (Mga Setting, sa itaas) ay ang pangalan at larawan mo (isang litrato o isa sa mga ng Aurix.Studio), lahat sa phone na ito; kaya nitong magtago ng kopya ng YouTube Music library mo</string>
     <string name="blend_makes_a_playlist_of_two">Gumagawa ang Duo Mix ng playlist ng dalawang panlasa kasama ang isang kaibigan: i-scan ang code ng isa\'t isa at pareho ninyong makukuha ito</string>
     <string name="listen_together_plays_in_step_with">Nagpe-play nang sabay ang Sync Party kasama ng mga kaibigan sa iisang Wi-Fi</string>
     <string name="music_beyond_your_phone">Musika lampas sa phone mo.</string>
@@ -4231,8 +4228,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">Sa itaas ng queue, katabi ng I-save at I-clear</string>
     <string name="menu_lyrics_only_way">Nananatili habang ito ang tanging daan papunta sa lyrics mula sa player</string>
-    <string name="smart_downloads_offer_title">I-download ang mga kanta bago mo pa kailanganin?</string>
-    <string name="smart_downloads_offer_body">Pinapanatiling handa offline ng Offline Boost ang mga kantang malamang mong pakinggan: hanggang 1 GB, sa Wi-Fi. Baguhin ito anumang oras sa Mga Setting → Mga download at data.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Nilo-load ang \"%1$s\"…</string>
     <string name="song_details">Mga detalye ng kanta</string>
@@ -4655,7 +4650,6 @@
     <string name="cn_paired_devices">Mga naka-pair na device</string>
     <string name="cn_paired_keywords">naka-pair na device browser kalimutan i-unpair alisin paired devices browsers forget unpair remove</string>
     <string name="cn_not_connected">Hindi nakakonekta</string>
-    <string name="cn_not_set_up">Hindi pa naka-set up</string>
     <string name="cn_signed_in_as">Naka-sign in bilang %1$s</string>
     <string name="cn_youtube_account_info">Ang pag-sign out at pagpapalit ng account ay nasa unang page ng Mga Setting, sa card ng account mo.</string>
     <string name="cn_youtube_keywords">youtube music google account mag-sign in mag-log in mag-sign out magpalit sign in log in sign out switch</string>
@@ -5505,4 +5499,6 @@
     <string name="rights_note">I-publish lang ang musika at larawang may karapatan ka. Maaaring i-claim o i-block ang mga kanta at clip ng pelikula.</string>
     <string name="made_saved">Na-save sa telepono mo, sa folder na Aurix.Studio</string>
     <string name="made_not_saved">Hindi na-save. Tingnan ang bakanteng espasyo sa telepono mo.</string>
+    <string name="theme_shuffle">Bagong kulay bawat bukas</string>
+    <string name="theme_shuffle_info">Iba ang mga kulay ng app sa bawat bukas. Kapag pumili ka ng kulay, papatay ito.</string>
 </resources>

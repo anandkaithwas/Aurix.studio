@@ -983,7 +983,6 @@
     <string name="sign_in">Bejelentkezés</string>
     <string name="the_page_came_back_empty">Az oldal üresen jött vissza</string>
     <string name="your_music_refracted">A zenéd, a te módodon.</string>
-    <string name="make_a_prism_account">Aurix.Studio Account létrehozása</string>
     <string name="sign_in_with_google">Bejelentkezés Google-fiókkal</string>
     <string name="northern_lights">Északi fény</string>
     <string name="prism_sample">Aurix.Studio-minta</string>
@@ -1206,7 +1205,6 @@
     <string name="account">Fiók</string>
     <string name="google_youtube_sign_in_sign_out">google youtube bejelentkezés kijelentkezés fiókváltás fiók hozzáadása sign in account</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">profil név kép fotó helyi ezen a telefonon másolás könyvtár youtube lejátszási listák</string>
     <string name="performance">Teljesítmény</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">lassú akadozik szaggat lag akkumulátor régi telefon gyors gyorsabb könnyebb egyszerű 1.6 effektek elmosás animációk sima</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">Minden, amit megtartasz, YouTube Music-fiókkal vagy anélkül.</string>
     <string name="liked_songs_downloads_and_the_music">Kedvelt dalok, Letöltések és a telefonodon lévő zenefájlok</string>
     <string name="make_playlists_and_save_albums_without">Készíts lejátszási listákat és ments albumokat: fiók nélkül ezen a telefonon maradnak</string>
-    <string name="a_prism_account_settings_at_the">A Aurix.Studio Account (Beállítások, felül) a neved és a képed (egy fotó vagy a Aurix.Studio egyik képe), mind ezen a telefonon; másolatot tarthat a YouTube Music-könyvtáradról</string>
     <string name="blend_makes_a_playlist_of_two">A Duo Mix két ízlés lejátszási listáját készíti el egy barátoddal: olvassátok be egymás kódját, és mindkét telefon megkapja</string>
     <string name="listen_together_plays_in_step_with">A Sync Party szinkronban szól az ugyanazon a Wi-Fi-n lévő barátaiddal</string>
     <string name="music_beyond_your_phone">Zene a telefonodon túl.</string>
@@ -4231,8 +4228,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">A lejátszási sor tetején, a Mentés és a Törlés mellett</string>
     <string name="menu_lyrics_only_way">Addig marad, amíg ez a lejátszó egyetlen útja a dalszöveghez</string>
-    <string name="smart_downloads_offer_title">Letöltöd a dalokat, mielőtt szükséged lenne rájuk?</string>
-    <string name="smart_downloads_offer_body">Az Offline Boost offline készenlétben tartják a dalokat, amelyeket valószínűleg meghallgatsz: legfeljebb 1 GB, Wi-Fi-n. Bármikor módosíthatod itt: Beállítások → Letöltések és adatok.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">„%1$s” betöltése…</string>
     <string name="song_details">A dal adatai</string>
@@ -4655,7 +4650,6 @@
     <string name="cn_paired_devices">Párosított eszközök</string>
     <string name="cn_paired_keywords">párosított eszközök böngészők elfelejtés párosítás bontása eltávolítás paired devices browsers forget unpair remove</string>
     <string name="cn_not_connected">Nincs csatlakoztatva</string>
-    <string name="cn_not_set_up">Nincs beállítva</string>
     <string name="cn_signed_in_as">Bejelentkezve: %1$s</string>
     <string name="cn_youtube_account_info">A kijelentkezés és a fiókváltás a Beállítások első oldalán, a fiókod kártyáján van.</string>
     <string name="cn_youtube_keywords">youtube music google fiók bejelentkezés belépés kijelentkezés fiókváltás account sign in sign out switch</string>
@@ -5505,4 +5499,6 @@
     <string name="rights_note">Csak olyan zenét és képet tegyél közzé, amelyhez jogod van. A filmdalokat és filmrészleteket igényelhetik vagy letilthatják.</string>
     <string name="made_saved">Mentve a telefonodra, az Aurix.Studio mappába</string>
     <string name="made_not_saved">Nem sikerült menteni. Ellenőrizd a telefon szabad helyét.</string>
+    <string name="theme_shuffle">Mindig új színek</string>
+    <string name="theme_shuffle_info">Az alkalmazás minden alkalommal más színekkel nyílik meg. Ha színt választasz, ez kikapcsol.</string>
 </resources>

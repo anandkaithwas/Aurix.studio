@@ -983,7 +983,6 @@
     <string name="sign_in">تسجيل الدخول</string>
     <string name="the_page_came_back_empty">عادت الصفحة فارغة</string>
     <string name="your_music_refracted">موسيقاك، على طريقتك.</string>
-    <string name="make_a_prism_account">إنشاء Aurix.Studio Account</string>
     <string name="sign_in_with_google">تسجيل الدخول باستخدام Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">الحساب</string>
     <string name="google_youtube_sign_in_sign_out">google youtube تسجيل الدخول تسجيل الخروج تبديل الحساب إضافة حساب sign in account</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">الملف الشخصي الاسم الصورة محلي على هذا الهاتف نسخ المكتبة قوائم تشغيل youtube profile</string>
     <string name="performance">الأداء</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">بطيء تأخير تقطيع تعليق بطارية هاتف قديم سريع أسرع أخف بسيط 1.6 تأثيرات تمويه حركات سلس lag battery</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">كل ما تحتفظ به، مع حساب YouTube Music أو بدونه.</string>
     <string name="liked_songs_downloads_and_the_music">الأغاني التي نالت إعجابك، والتنزيلات، وملفات الموسيقى على هاتفك</string>
     <string name="make_playlists_and_save_albums_without">أنشئ قوائم تشغيل واحفظ ألبومات: بدون حساب تُحفظ على هذا الهاتف</string>
-    <string name="a_prism_account_settings_at_the">Aurix.Studio Account (الإعدادات، في الأعلى) هو اسمك وصورتك (صورة فوتوغرافية أو واحدة من صور Aurix.Studio)، وكله على هذا الهاتف، ويمكنه الاحتفاظ بنسخة من مكتبتك على YouTube Music</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix يصنع قائمة تشغيل من ذوقين مع صديق: امسحا رمزي بعضكما ويحصل عليها الهاتفان</string>
     <string name="listen_together_plays_in_step_with">«Sync Party» يشغّل بالتزامن مع أصدقاء على شبكة Wi-Fi نفسها</string>
     <string name="music_beyond_your_phone">موسيقى تتجاوز هاتفك.</string>
@@ -4427,8 +4424,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">أعلى قائمة الانتظار، بجانب حفظ ومحو</string>
     <string name="menu_lyrics_only_way">يبقى ما دام الطريقة الوحيدة للوصول إلى الكلمات من المشغّل</string>
-    <string name="smart_downloads_offer_title">هل تريد تنزيل الأغاني قبل أن تحتاج إليها؟</string>
-    <string name="smart_downloads_offer_body">تُبقي Offline Boost الأغاني التي ستشغّلها غالبًا جاهزة دون اتصال: حتى 1 GB، عبر Wi-Fi. غيّر ذلك في أي وقت من الإعدادات ← التنزيلات والبيانات.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">جارٍ تحميل «%1$s»…</string>
     <string name="song_details">تفاصيل الأغنية</string>
@@ -4891,7 +4886,6 @@
     <string name="cn_paired_devices">الأجهزة المقترنة</string>
     <string name="cn_paired_keywords">أجهزة مقترنة متصفحات نسيان إلغاء الإقران إزالة paired devices browsers forget unpair</string>
     <string name="cn_not_connected">غير متصل</string>
-    <string name="cn_not_set_up">غير مُعدّ</string>
     <string name="cn_signed_in_as">مسجّل الدخول باسم %1$s</string>
     <string name="cn_youtube_account_info">تسجيل الخروج وتبديل الحسابات موجودان في الصفحة الأولى من الإعدادات، على بطاقة حسابك.</string>
     <string name="cn_youtube_keywords">يوتيوب ميوزك حساب جوجل تسجيل الدخول تسجيل الخروج تبديل youtube music google account sign in</string>
@@ -5785,4 +5779,6 @@
     <string name="rights_note">انشر فقط الموسيقى والصور التي تملك حقوقها. قد تُحجب أغاني الأفلام ومقاطعها أو يُطالَب بها.</string>
     <string name="made_saved">حُفظ على هاتفك في مجلد Aurix.Studio</string>
     <string name="made_not_saved">تعذّر الحفظ. تحقّق من المساحة الفارغة في هاتفك.</string>
+    <string name="theme_shuffle">ألوان جديدة كل مرة</string>
+    <string name="theme_shuffle_info">يفتح التطبيق بألوان مختلفة في كل مرة. اختيار لون بنفسك يوقف هذا.</string>
 </resources>

@@ -983,7 +983,6 @@
     <string name="sign_in">Log masuk</string>
     <string name="the_page_came_back_empty">Halaman itu kosong</string>
     <string name="your_music_refracted">Muzik anda, cara anda.</string>
-    <string name="make_a_prism_account">Buat Aurix.Studio Account</string>
     <string name="sign_in_with_google">Log masuk dengan Google</string>
     <string name="northern_lights">Cahaya Utara</string>
     <string name="prism_sample">Contoh Aurix.Studio</string>
@@ -1206,7 +1205,6 @@
     <string name="account">Akaun</string>
     <string name="google_youtube_sign_in_sign_out">google youtube log masuk log keluar tukar akaun tambah akaun sign in sign out</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">profil nama gambar foto setempat pada telefon ini salin pustaka senarai main youtube profile</string>
     <string name="performance">Prestasi</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">perlahan lambat lag tersekat bateri telefon lama laju pantas ringan ringkas biasa 1.6 kesan kabur animasi lancar slow laggy</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">Semua yang anda simpan, dengan atau tanpa akaun YouTube Music.</string>
     <string name="liked_songs_downloads_and_the_music">Lagu yang disukai, Muat turun dan fail muzik pada telefon anda</string>
     <string name="make_playlists_and_save_albums_without">Buat senarai main dan simpan album: tanpa akaun ia disimpan pada telefon ini</string>
-    <string name="a_prism_account_settings_at_the">Aurix.Studio Account (Tetapan, di bahagian atas) ialah nama dan gambar anda (foto atau salah satu milik Aurix.Studio), semuanya pada telefon ini; ia boleh menyimpan salinan pustaka YouTube Music anda</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix membuat senarai main dua citarasa bersama rakan: imbas kod masing-masing dan kedua-dua telefon mendapatnya</string>
     <string name="listen_together_plays_in_step_with">Sync Party bermain seiring dengan rakan pada Wi-Fi yang sama</string>
     <string name="music_beyond_your_phone">Muzik di luar telefon anda.</string>
@@ -4182,8 +4179,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">Di atas baris gilir, di sebelah Simpan dan Kosongkan</string>
     <string name="menu_lyrics_only_way">Kekal selagi ia satu-satunya cara pemain ke lirik</string>
-    <string name="smart_downloads_offer_title">Muat turun lagu sebelum anda memerlukannya?</string>
-    <string name="smart_downloads_offer_body">Offline Boost menyediakan lagu yang mungkin anda mainkan untuk kegunaan luar talian: sehingga 1 GB, melalui Wi-Fi. Tukar pada bila-bila masa dalam Tetapan → Muat turun &amp; data.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Memuatkan \"%1$s\"…</string>
     <string name="song_details">Butiran lagu</string>
@@ -4596,7 +4591,6 @@
     <string name="cn_paired_devices">Peranti yang digandingkan</string>
     <string name="cn_paired_keywords">peranti digandingkan pelayar lupakan nyahganding buang paired devices browsers forget unpair remove</string>
     <string name="cn_not_connected">Tidak disambungkan</string>
-    <string name="cn_not_set_up">Belum disediakan</string>
     <string name="cn_signed_in_as">Log masuk sebagai %1$s</string>
     <string name="cn_youtube_account_info">Log keluar dan tukar akaun ada di halaman pertama Tetapan, pada kad akaun anda.</string>
     <string name="cn_youtube_keywords">youtube music google akaun log masuk daftar masuk log keluar tukar account sign in sign out switch</string>
@@ -5435,4 +5429,6 @@
     <string name="rights_note">Terbitkan hanya muzik dan gambar yang anda ada haknya. Lagu dan klip filem boleh dituntut atau disekat.</string>
     <string name="made_saved">Disimpan pada telefon anda, dalam folder Aurix.Studio</string>
     <string name="made_not_saved">Tidak dapat disimpan. Semak ruang kosong telefon anda.</string>
+    <string name="theme_shuffle">Warna baharu setiap kali</string>
+    <string name="theme_shuffle_info">Apl dibuka dengan warna lain setiap kali. Memilih warna sendiri mematikan ini.</string>
 </resources>

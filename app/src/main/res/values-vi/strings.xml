@@ -983,7 +983,6 @@
     <string name="sign_in">Đăng nhập</string>
     <string name="the_page_came_back_empty">Trang trả về trống</string>
     <string name="your_music_refracted">Âm nhạc của bạn, theo cách của bạn.</string>
-    <string name="make_a_prism_account">Tạo Aurix.Studio Account</string>
     <string name="sign_in_with_google">Đăng nhập bằng Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">Tài khoản</string>
     <string name="google_youtube_sign_in_sign_out">tài khoản đăng nhập đăng xuất chuyển tài khoản thêm tài khoản google youtube sign in sign out account</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">hồ sơ tên ảnh đại diện trên điện thoại sao chép thư viện danh sách phát youtube profile</string>
     <string name="performance">Hiệu năng</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">chậm lag giật pin điện thoại cũ nhanh nhẹ đơn giản 1.6 hiệu ứng làm mờ hoạt ảnh mượt slow lag battery</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">Mọi thứ bạn lưu giữ, có hoặc không có tài khoản YouTube Music.</string>
     <string name="liked_songs_downloads_and_the_music">Bài hát đã thích, Nội dung tải xuống và tệp nhạc trên điện thoại</string>
     <string name="make_playlists_and_save_albums_without">Tạo danh sách phát và lưu album: không có tài khoản thì chúng được lưu trên điện thoại này</string>
-    <string name="a_prism_account_settings_at_the">Aurix.Studio Account (Cài đặt, ở trên cùng) là tên và ảnh của bạn (ảnh chụp hoặc ảnh của Aurix.Studio), tất cả trên điện thoại này; nó có thể giữ bản sao thư viện YouTube Music của bạn</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix tạo danh sách phát từ gu nhạc của bạn và một người bạn: quét mã của nhau và cả hai điện thoại đều có</string>
     <string name="listen_together_plays_in_step_with">Sync Party phát đồng bộ với bạn bè trên cùng Wi-Fi</string>
     <string name="music_beyond_your_phone">Âm nhạc vượt ra ngoài điện thoại.</string>
@@ -4182,8 +4179,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">Ở đầu danh sách chờ, cạnh Lưu và Xóa</string>
     <string name="menu_lyrics_only_way">Được giữ lại khi đây là cách duy nhất để vào lời bài hát từ trình phát</string>
-    <string name="smart_downloads_offer_title">Tải nhạc xuống trước khi bạn cần?</string>
-    <string name="smart_downloads_offer_body">Offline Boost giữ sẵn các bài bạn có thể sẽ nghe để dùng ngoại tuyến: tối đa 1 GB, qua Wi-Fi. Đổi bất cứ lúc nào trong Cài đặt → Tải xuống &amp; dữ liệu.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Đang tải \"%1$s\"…</string>
     <string name="song_details">Chi tiết bài hát</string>
@@ -4596,7 +4591,6 @@
     <string name="cn_paired_devices">Thiết bị đã ghép nối</string>
     <string name="cn_paired_keywords">thiết bị đã ghép nối trình duyệt quên hủy ghép nối xóa</string>
     <string name="cn_not_connected">Chưa kết nối</string>
-    <string name="cn_not_set_up">Chưa thiết lập</string>
     <string name="cn_signed_in_as">Đã đăng nhập: %1$s</string>
     <string name="cn_youtube_account_info">Đăng xuất và chuyển tài khoản nằm ở trang đầu của Cài đặt, trên thẻ tài khoản của bạn.</string>
     <string name="cn_youtube_keywords">youtube music tài khoản google đăng nhập đăng xuất chuyển</string>
@@ -5435,4 +5429,6 @@
     <string name="rights_note">Chỉ đăng nhạc và hình bạn có quyền. Bài hát và clip phim có thể bị khiếu nại hoặc chặn.</string>
     <string name="made_saved">Đã lưu trên điện thoại, trong thư mục Aurix.Studio</string>
     <string name="made_not_saved">Không lưu được. Hãy kiểm tra dung lượng trống của điện thoại.</string>
+    <string name="theme_shuffle">Màu mới mỗi lần</string>
+    <string name="theme_shuffle_info">Ứng dụng mở với màu khác mỗi lần. Tự chọn một màu sẽ tắt tùy chọn này.</string>
 </resources>

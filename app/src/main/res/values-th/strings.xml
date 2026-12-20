@@ -983,7 +983,6 @@
     <string name="sign_in">ลงชื่อเข้าใช้</string>
     <string name="the_page_came_back_empty">หน้าเว็บว่างเปล่า</string>
     <string name="your_music_refracted">เพลงของคุณ ในแบบของคุณ</string>
-    <string name="make_a_prism_account">สร้าง Aurix.Studio Account</string>
     <string name="sign_in_with_google">ลงชื่อเข้าใช้ด้วย Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">บัญชี</string>
     <string name="google_youtube_sign_in_sign_out">กูเกิล ยูทูบ ลงชื่อเข้าใช้ ออกจากระบบ เปลี่ยนบัญชี เพิ่มบัญชี google youtube sign in account</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">โปรไฟล์ ชื่อ รูป รูปภาพ ในเครื่อง โทรศัพท์ คัดลอก คลังเพลง เพลย์ลิสต์ ยูทูบ profile youtube playlists</string>
     <string name="performance">ประสิทธิภาพ</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">ช้า แลค กระตุก ค้าง แบตเตอรี่ แบต เครื่องเก่า โทรศัพท์เก่า เร็ว เร็วขึ้น เบา เรียบง่าย 1.6 เอฟเฟกต์ เบลอ แอนิเมชัน ลื่น lag slow battery</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">ทุกอย่างที่คุณเก็บไว้ จะมีหรือไม่มีบัญชี YouTube Music ก็ได้</string>
     <string name="liked_songs_downloads_and_the_music">เพลงที่ชอบ ดาวน์โหลด และไฟล์เพลงในโทรศัพท์ของคุณ</string>
     <string name="make_playlists_and_save_albums_without">สร้างเพลย์ลิสต์และบันทึกอัลบั้ม: ถ้าไม่มีบัญชี จะเก็บไว้ในโทรศัพท์เครื่องนี้</string>
-    <string name="a_prism_account_settings_at_the">Aurix.Studio Account (การตั้งค่า ที่ด้านบน) คือชื่อและรูปของคุณ (รูปภาพหรือรูปจาก Aurix.Studio) ทั้งหมดอยู่ในโทรศัพท์เครื่องนี้ และเก็บสำเนาคลังเพลง YouTube Music ของคุณได้</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix สร้างเพลย์ลิสต์จากสองรสนิยมกับเพื่อน: สแกนรหัสของกันและกัน แล้วโทรศัพท์ทั้งสองเครื่องจะได้เพลย์ลิสต์</string>
     <string name="listen_together_plays_in_step_with">Sync Partyจะเล่นพร้อมกันกับเพื่อนที่ใช้ Wi-Fi เดียวกัน</string>
     <string name="music_beyond_your_phone">เพลงที่ไปได้ไกลกว่าโทรศัพท์ของคุณ</string>
@@ -4182,8 +4179,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">ด้านบนของคิว ข้างปุ่มบันทึกและล้าง</string>
     <string name="menu_lyrics_only_way">จะคงอยู่ตราบที่เป็นทางเดียวของเพลเยอร์ไปยังเนื้อเพลง</string>
-    <string name="smart_downloads_offer_title">ดาวน์โหลดเพลงไว้ก่อนที่จะต้องใช้ไหม</string>
-    <string name="smart_downloads_offer_body">Offline Boostจะเตรียมเพลงที่คุณน่าจะฟังไว้ใช้แบบออฟไลน์ สูงสุด 1 GB ผ่าน Wi-Fi เปลี่ยนได้ทุกเมื่อใน การตั้งค่า → ดาวน์โหลดและข้อมูล</string>
     <!-- 1.8.2 -->
     <string name="loading_list">กำลังโหลด \"%1$s\"…</string>
     <string name="song_details">รายละเอียดเพลง</string>
@@ -4596,7 +4591,6 @@
     <string name="cn_paired_devices">อุปกรณ์ที่จับคู่แล้ว</string>
     <string name="cn_paired_keywords">อุปกรณ์ที่จับคู่ เบราว์เซอร์ ลืม เลิกจับคู่ ลบ</string>
     <string name="cn_not_connected">ไม่ได้เชื่อมต่อ</string>
-    <string name="cn_not_set_up">ยังไม่ได้ตั้งค่า</string>
     <string name="cn_signed_in_as">ลงชื่อเข้าใช้เป็น %1$s</string>
     <string name="cn_youtube_account_info">การออกจากระบบและการสลับบัญชีอยู่ที่หน้าแรกของการตั้งค่า บนการ์ดบัญชีของคุณ</string>
     <string name="cn_youtube_keywords">youtube music บัญชี google ลงชื่อเข้าใช้ เข้าสู่ระบบ ออกจากระบบ สลับ</string>
@@ -5435,4 +5429,6 @@
     <string name="rights_note">เผยแพร่เฉพาะเพลงและภาพที่คุณมีสิทธิ์ เพลงและคลิปจากหนังอาจถูกอ้างสิทธิ์หรือบล็อก</string>
     <string name="made_saved">บันทึกในโทรศัพท์แล้ว ในโฟลเดอร์ Aurix.Studio</string>
     <string name="made_not_saved">บันทึกไม่ได้ ตรวจสอบพื้นที่ว่างในโทรศัพท์</string>
+    <string name="theme_shuffle">สีใหม่ทุกครั้ง</string>
+    <string name="theme_shuffle_info">แอปเปิดด้วยสีที่ต่างไปทุกครั้ง เมื่อเลือกสีเอง ตัวเลือกนี้จะปิด</string>
 </resources>

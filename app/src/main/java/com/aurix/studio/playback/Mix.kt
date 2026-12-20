@@ -356,7 +356,7 @@ class MixEngine(
         val saved = savedNext(item)?.fit(dur)
         val segment = outgoingDjSegment(item.mediaId)
         // 1.8.8 Automix: only with Crossfade on (it's one of its choices).
-        val moves = MixMoves.effectsEnabled(chosen, automixOn(), djMode(), segment != null)
+        val moves = MixMoves.effectsEnabled(chosen, automixOn(), djMode())
         // With Auto, plans are made as early as the longest blend could need (with Automix, the earliest a move starts).
         val length = saved?.lengthMs ?: if (moves) AUTOMIX_AHEAD_MS else if (auto()) AUTO_MAX_MS else chosen ?: run { state.mark.value = null; return 1000 }
         // Counted to where the music ends, not the file: a song with a long silent tail blends that much earlier (counted
@@ -584,6 +584,8 @@ class MixEngine(
     private fun chosenLength(item: MediaItem, next: MediaItem, a: Tempo?, b: Tempo?, length: Long): Long {
         // (Automix implies the automatic length, for a pair it blends the plain way too.)
         var chosen = if (auto() || automixOn()) autoLengthMs(a, b) else length
+        // In the middle of both songs (the AI DJ's excerpts) a long plain fade is two songs at once.
+        if (djMode() && (djSegment(item.mediaId) != null || djSegment(next.mediaId) != null)) return minOf(chosen, DjMoves.NO_BEAT_MS)
         harmonic(item.mediaId, next.mediaId)?.let { clash ->
             chosen = when {
                 clash <= 0.25 -> maxOf(chosen, HARMONIC_LONG_MS)
@@ -620,6 +622,7 @@ class MixEngine(
     private fun movePlan(item: MediaItem, next: MediaItem, toIndex: Int, dur: Long, a: Tempo?, b: Tempo?): Plan? {
         val ending = MixSide(a, keyOf(item.mediaId), shapeFor(item.mediaId), dur)
         val coming = MixSide(b, keyOf(next.mediaId), shapeFor(next.mediaId), next.mediaMetadata.durationMs?.takeIf { it > 0 } ?: 0L)
+        if (djMode()) return djPlan(item, next, toIndex, ending, coming)
         val picked = MixMoves.pick(ending, coming, recent)
         var place = MixMoves.place(picked, ending, coming)
         var scripts = place?.let { MixMoves.scripts(it) }
@@ -635,6 +638,20 @@ class MixEngine(
         val fx = scripts?.takeIf { it.first.ramps.isNotEmpty() || it.second.ramps.isNotEmpty() }
         return Plan(item.mediaId, next.mediaId, toIndex, pl.startMs, pl.inMs, pl.lengthMs, pl.ratio, beats,
             if (beats) a!!.periodMs * pl.ratio else 0.0, move = pl.move, pivot = pl.pivot, fx = fx).also { it.fellBack = why }
+    }
+
+    /**
+     * The AI DJ's own hand-over ([DjMoves]), out of the ending song's excerpt into the next one's. Null when it can't be
+     * placed (or there are no effects to play it with): a plain blend is planned instead.
+     */
+    private fun djPlan(item: MediaItem, next: MediaItem, toIndex: Int, ending: MixSide, coming: MixSide): Plan? {
+        val pl = DjMoves.place(ending, outgoingDjSegment(item.mediaId), coming, djSegment(next.mediaId), recent) ?: return null
+        val fx = MixMoves.scripts(pl)
+        if (mainFx == null && fx.second.ramps.isNotEmpty()) return null
+        val beats = pl.beatMs > 0 && pl.move != Move.ECHO_OUT
+        note("AI DJ: ${moveName(pl.move)} from ${item.mediaId} at ${pl.startMs} ms for ${pl.lengthMs} ms into ${next.mediaId} at ${pl.inMs} ms, speed ${pl.ratio}")
+        return Plan(item.mediaId, next.mediaId, toIndex, pl.startMs, pl.inMs, pl.lengthMs, pl.ratio, beats,
+            if (beats) pl.beatMs * pl.ratio else 0.0, move = pl.move, pivot = pl.pivot, fx = fx.takeIf { it.first.ramps.isNotEmpty() || it.second.ramps.isNotEmpty() })
     }
 
     /** [moves]: Automix picks this pair's move ([movePlan]). */
@@ -676,7 +693,7 @@ class MixEngine(
                 val beat = a.periodMs
                 val k = floor((start - a.outroBeatMs) / beat)
                 start = (a.outroBeatMs + k * beat).toLong()
-                inMs = nextSegment?.startMs ?: b.firstBeatMs
+                inMs = nextSegment?.let { DjMoves.Beats(b).barNear(it.startMs.toDouble()).toLong() } ?: b.firstBeatMs
                 ratio = r.toFloat()
                 beats = true
                 beatMs = beat * r
@@ -706,7 +723,7 @@ class MixEngine(
         val length = minOf(p.lengthMs, nextDur / 3)
         if (length < 1000) { followingWhy = MixWhy.NEXT_SHORT; return null }
         note("the next song changed to ${next.mediaId} (was ${p.toId}): the blend goes into it")
-        val inMs = (tempo.cached(next.mediaId)?.firstSoundMs ?: 0L).coerceIn(0, 10_000)
+        val inMs = (if (djMode()) djSegment(next.mediaId)?.startMs else null) ?: (tempo.cached(next.mediaId)?.firstSoundMs ?: 0L).coerceIn(0, 10_000)
         state.mark.value = BlendMark(p.fromId, p.startMs, length)
         return Plan(p.fromId, next.mediaId, at, p.startMs, inMs, length, 1f, false).also { it.postponed = p.postponed; plan = it }
     }

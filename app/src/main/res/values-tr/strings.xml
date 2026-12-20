@@ -983,7 +983,6 @@
     <string name="sign_in">Oturum aç</string>
     <string name="the_page_came_back_empty">Sayfa boş geldi</string>
     <string name="your_music_refracted">Müziğin, senin tarzınla.</string>
-    <string name="make_a_prism_account">Aurix.Studio Hesabı oluştur</string>
     <string name="sign_in_with_google">Google ile oturum aç</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">Hesap</string>
     <string name="google_youtube_sign_in_sign_out">google youtube oturum aç oturumu kapat giriş çıkış hesap değiştir hesap ekle sign in</string>
     <string name="prism_account">Aurix.Studio Hesabı</string>
-    <string name="profile_name_picture_photo_local_on">profil ad resim fotoğraf yerel bu telefonda kopyala kitaplık youtube çalma listeleri</string>
     <string name="performance">Performans</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">yavaş kasma donma takılma pil batarya eski telefon hızlı daha hızlı hafif basit sade 1.6 efektler bulanıklık animasyonlar akıcı lag</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">Sakladığın her şey, YouTube Music hesabıyla ya da hesapsız.</string>
     <string name="liked_songs_downloads_and_the_music">Beğenilen şarkılar, İndirilenler ve telefonundaki müzik dosyaları</string>
     <string name="make_playlists_and_save_albums_without">Çalma listeleri oluştur ve albümleri kaydet: hesap olmadan bu telefonda saklanırlar</string>
-    <string name="a_prism_account_settings_at_the">Aurix.Studio Hesabı (Ayarlar\'ın en üstünde) adın ve resmindir (bir fotoğraf ya da Aurix.Studio\'inkilerden biri), hepsi bu telefonda; YouTube Music kitaplığının bir kopyasını saklayabilir</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix, bir arkadaşınla iki zevkten bir çalma listesi yapar: birbirinizin kodunu tarayın, iki telefon da alsın</string>
     <string name="listen_together_plays_in_step_with">Sync Party, aynı Wi-Fi\'daki arkadaşlarla senkronize çalar</string>
     <string name="music_beyond_your_phone">Telefonunun ötesinde müzik.</string>
@@ -4231,8 +4228,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">Sıranın en üstünde, Kaydet ve Temizle\'nin yanında</string>
     <string name="menu_lyrics_only_way">Oynatıcının şarkı sözlerine tek yolu olduğu sürece kalır</string>
-    <string name="smart_downloads_offer_title">Şarkıları ihtiyacın olmadan önce indirelim mi?</string>
-    <string name="smart_downloads_offer_body">Offline Boost, çalma ihtimalin yüksek şarkıları çevrimdışı hazır tutar: 1 GB\'a kadar, Wi-Fi\'da. İstediğin zaman Ayarlar → İndirilenler ve veri bölümünden değiştir.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">“%1$s” yükleniyor…</string>
     <string name="song_details">Şarkı ayrıntıları</string>
@@ -4655,7 +4650,6 @@
     <string name="cn_paired_devices">Eşlenmiş cihazlar</string>
     <string name="cn_paired_keywords">eşlenmiş cihazlar tarayıcılar unut eşlemeyi kaldır sil</string>
     <string name="cn_not_connected">Bağlı değil</string>
-    <string name="cn_not_set_up">Ayarlanmadı</string>
     <string name="cn_signed_in_as">%1$s olarak oturum açıldı</string>
     <string name="cn_youtube_account_info">Oturumu kapatma ve hesap değiştirme, Ayarlar\'ın ilk sayfasında, hesabının kartında.</string>
     <string name="cn_youtube_keywords">youtube music google hesap oturum aç giriş yap oturumu kapat çıkış değiştir</string>
@@ -5505,4 +5499,6 @@
     <string name="rights_note">Yalnızca haklarına sahip olduğun müzik ve görüntüleri yayınla. Film şarkıları ve klipleri için hak talebi veya engel gelebilir.</string>
     <string name="made_saved">Telefonuna, Aurix.Studio klasörüne kaydedildi</string>
     <string name="made_not_saved">Kaydedilemedi. Telefonundaki boş alanı kontrol et.</string>
+    <string name="theme_shuffle">Her seferinde yeni renkler</string>
+    <string name="theme_shuffle_info">Uygulama her seferinde başka renklerle açılır. Kendin renk seçersen bu kapanır.</string>
 </resources>

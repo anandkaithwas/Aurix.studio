@@ -21,11 +21,14 @@ class FirstRunOrderTest {
 
     @Test fun homeAsksBeforeEitherOfferCard() {
         val home = source("ui/screens/HomeScreen.kt")
-        for (offer in listOf("PerformanceOffer(", "SmartDownloadsOffer(smartAnswered")) {
+        for (offer in listOf("PerformanceOffer(")) {
             val line = home.lines().single { offer in it && "item(key" in it }
             assertTrue("$offer waits for First steps: $line", "FirstSteps.offersWait(" in line && line.indexOf("FirstSteps.offersWait(") < line.indexOf(offer))
         }
     }
+
+    /** The owner, 20 December 2026: Home never asks about downloading ahead. Its switch is in Downloads & data. */
+    @Test fun homeDoesNotOfferDownloads() = assertFalse("SmartDownloadsOffer" in source("ui/screens/HomeScreen.kt"))
 
     @Test fun noSeasonAsksAnything() {
         val main = source("MainActivity.kt") + source("ui/screens/LookSettings.kt")

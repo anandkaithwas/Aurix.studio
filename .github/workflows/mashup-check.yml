@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - 'fix/mashup*'
+      - 'fix/home-dj*'
 
 permissions:
   contents: read
@@ -46,13 +47,16 @@ jobs:
           nohup "$ANDROID_HOME/emulator/emulator" -avd check -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 -cores 4 -gpu swiftshader_indirect > emulator.log 2>&1 &
           timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -50 emulator.log; exit 1; }
 
-      - name: Make a mashup and a video
+      - name: Make a mashup and a video, play an AI DJ set
+        env:
+          # The set alone where only the AI DJ changed.
+          TESTS: ${{ startsWith(github.ref_name, 'fix/home-dj') && 'com.aurix.studio.DjBlendAppTest' || 'com.aurix.studio.MashupAppTest,com.aurix.studio.DjBlendAppTest' }}
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           adb install -r -t "$(ls app/build/outputs/apk/debug/*.apk | head -1)"
           adb install -r -t "$(ls app/build/outputs/apk/androidTest/debug/*.apk | head -1)"
           adb logcat -G 16M
           PKG="$(adb shell pm list instrumentation | grep -m1 'PrismTestRunner' | sed 's/instrumentation:\([^ ]*\).*/\1/')"
-          adb shell am instrument -w -e record true -e class com.aurix.studio.MashupAppTest "$PKG" | tee result.txt
-          adb logcat -d -s MashupAppTest AurixMashup AurixVideoDj PrismSing AndroidRuntime | tail -200
+          adb shell am instrument -w -e record true -e class "$TESTS" "$PKG" | tee result.txt
+          adb logcat -d -v time -s DjBlendAppTest PrismMix MashupAppTest AurixMashup AurixVideoDj PrismSing AndroidRuntime | tail -260
           grep -q '^OK (' result.txt

@@ -983,7 +983,6 @@
     <string name="sign_in">Σύνδεση</string>
     <string name="the_page_came_back_empty">Η σελίδα επέστρεψε κενή</string>
     <string name="your_music_refracted">Η μουσική σου, με τον δικό σου τρόπο.</string>
-    <string name="make_a_prism_account">Φτιάξε Aurix.Studio Account</string>
     <string name="sign_in_with_google">Σύνδεση με Google</string>
     <string name="northern_lights">Βόρειο Σέλας</string>
     <string name="prism_sample">Δείγμα Aurix.Studio</string>
@@ -1206,7 +1205,6 @@
     <string name="account">Λογαριασμός</string>
     <string name="google_youtube_sign_in_sign_out">google youtube σύνδεση αποσύνδεση αλλαγή λογαριασμού προσθήκη λογαριασμού λογαριασμός sign in</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">προφίλ όνομα εικόνα φωτογραφία τοπικό σε αυτό το τηλέφωνο αντιγραφή βιβλιοθήκη youtube playlist</string>
     <string name="performance">Απόδοση</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">αργό κολλάει καθυστέρηση κόμπιασμα μπαταρία παλιό τηλέφωνο γρήγορο γρηγορότερο ελαφρύ απλό 1.6 εφέ θάμπωμα κινούμενα ομαλό lag</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">Ό,τι κρατάς, με ή χωρίς λογαριασμό YouTube Music.</string>
     <string name="liked_songs_downloads_and_the_music">Αγαπημένα τραγούδια, Λήψεις και τα αρχεία μουσικής στο τηλέφωνό σου</string>
     <string name="make_playlists_and_save_albums_without">Φτιάξε playlist και αποθήκευσε άλμπουμ: χωρίς λογαριασμό κρατιούνται σε αυτό το τηλέφωνο</string>
-    <string name="a_prism_account_settings_at_the">Ένας Aurix.Studio Account (Ρυθμίσεις, στην κορυφή) είναι το όνομα και η εικόνα σου (μια φωτογραφία ή μία του Aurix.Studio), όλα σε αυτό το τηλέφωνο· μπορεί να κρατά αντίγραφο της βιβλιοθήκης σου στο YouTube Music</string>
     <string name="blend_makes_a_playlist_of_two">Το Duo Mix φτιάχνει μια playlist από δύο γούστα με έναν φίλο: σαρώστε ο ένας τον κωδικό του άλλου και την παίρνουν και τα δύο τηλέφωνα</string>
     <string name="listen_together_plays_in_step_with">Το Sync Party παίζει συγχρονισμένα με φίλους στο ίδιο Wi-Fi</string>
     <string name="music_beyond_your_phone">Μουσική πέρα από το τηλέφωνό σου.</string>
@@ -4231,8 +4228,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">Στην κορυφή της ουράς, δίπλα στα Αποθήκευση και Διαγραφή</string>
     <string name="menu_lyrics_only_way">Μένει όσο είναι ο μόνος τρόπος να φτάσεις στους στίχους από την οθόνη αναπαραγωγής</string>
-    <string name="smart_downloads_offer_title">Λήψη τραγουδιών πριν τα χρειαστείς;</string>
-    <string name="smart_downloads_offer_body">Οι Offline Boost κρατούν έτοιμα εκτός σύνδεσης τα τραγούδια που πιθανώς θα παίξεις: έως 1 GB, μέσω Wi-Fi. Άλλαξέ το όποτε θέλεις στις Ρυθμίσεις → Λήψεις &amp; δεδομένα.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Φόρτωση του «%1$s»…</string>
     <string name="song_details">Λεπτομέρειες τραγουδιού</string>
@@ -4655,7 +4650,6 @@
     <string name="cn_paired_devices">Συζευγμένες συσκευές</string>
     <string name="cn_paired_keywords">συζευγμένες συσκευές προγράμματα περιήγησης ξέχασε κατάργηση σύζευξης αφαίρεση paired devices browsers forget unpair remove</string>
     <string name="cn_not_connected">Δεν είναι συνδεδεμένο</string>
-    <string name="cn_not_set_up">Δεν έχει ρυθμιστεί</string>
     <string name="cn_signed_in_as">Συνδεδεμένος ως %1$s</string>
     <string name="cn_youtube_account_info">Η αποσύνδεση και η αλλαγή λογαριασμού βρίσκονται στην πρώτη σελίδα των Ρυθμίσεων, στην κάρτα του λογαριασμού σου.</string>
     <string name="cn_youtube_keywords">youtube music google λογαριασμός σύνδεση είσοδος αποσύνδεση αλλαγή account sign in log in sign out switch</string>
@@ -5505,4 +5499,6 @@
     <string name="rights_note">Δημοσιεύετε μόνο μουσική και εικόνες για τις οποίες έχετε δικαιώματα. Τραγούδια και κλιπ ταινιών μπορεί να διεκδικηθούν ή να αποκλειστούν.</string>
     <string name="made_saved">Αποθηκεύτηκε στο τηλέφωνο, στον φάκελο Aurix.Studio</string>
     <string name="made_not_saved">Δεν αποθηκεύτηκε. Ελέγξτε τον ελεύθερο χώρο του τηλεφώνου.</string>
+    <string name="theme_shuffle">Νέα χρώματα κάθε φορά</string>
+    <string name="theme_shuffle_info">Η εφαρμογή ανοίγει κάθε φορά με άλλα χρώματα. Αν διαλέξετε χρώμα, απενεργοποιείται.</string>
 </resources>

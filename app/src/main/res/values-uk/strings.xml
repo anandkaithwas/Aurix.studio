@@ -983,7 +983,6 @@
     <string name="sign_in">Увійти</string>
     <string name="the_page_came_back_empty">Сторінка повернулася порожньою</string>
     <string name="your_music_refracted">Твоя музика — по-твоєму.</string>
-    <string name="make_a_prism_account">Створити Aurix.Studio Account</string>
     <string name="sign_in_with_google">Увійти через Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">Акаунт</string>
     <string name="google_youtube_sign_in_sign_out">google youtube увійти вийти вхід вихід змінити акаунт додати акаунт обліковий запис sign in</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">профіль ім\'я зображення фото локальний на цьому телефоні копіювати бібліотека youtube плейлисти profile</string>
     <string name="performance">Продуктивність</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">повільно гальмує лаги зависає батарея старий телефон швидко швидший легший простий 1.6 ефекти розмиття анімації плавно lag slow</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">Усе, що ти зберігаєш, з акаунтом YouTube Music чи без нього.</string>
     <string name="liked_songs_downloads_and_the_music">Пісні, що сподобалися, Завантаження й музичні файли на твоєму телефоні</string>
     <string name="make_playlists_and_save_albums_without">Створюй плейлисти й зберігай альбоми: без акаунта вони зберігаються на цьому телефоні</string>
-    <string name="a_prism_account_settings_at_the">Aurix.Studio Account (Налаштування, угорі) — це твоє ім\'я й зображення (фото або одне з Aurix.Studio), усе на цьому телефоні; він може зберігати копію твоєї бібліотеки YouTube Music</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix створює плейлист двох смаків із другом: відскануйте коди одне одного — і плейлист буде на обох телефонах</string>
     <string name="listen_together_plays_in_step_with">«Sync Party» грає синхронно з друзями в одній мережі Wi-Fi</string>
     <string name="music_beyond_your_phone">Музика за межами телефона.</string>
@@ -4329,8 +4326,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">Угорі черги, поруч із «Зберегти» й «Очистити»</string>
     <string name="menu_lyrics_only_way">Залишається, поки це єдиний шлях із плеєра до тексту</string>
-    <string name="smart_downloads_offer_title">Завантажити пісні заздалегідь?</string>
-    <string name="smart_downloads_offer_body">«Offline Boost» тримають готовими офлайн пісні, які ти, імовірно, увімкнеш: до 1 GB, через Wi-Fi. Змінюй будь-коли в Налаштування → Завантаження й дані.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Завантажується «%1$s»…</string>
     <string name="song_details">Про пісню</string>
@@ -4773,7 +4768,6 @@
     <string name="cn_paired_devices">Під\'єднані пристрої</string>
     <string name="cn_paired_keywords">під\'єднані пристрої браузери забути від\'єднати видалити</string>
     <string name="cn_not_connected">Не під\'єднано</string>
-    <string name="cn_not_set_up">Не налаштовано</string>
     <string name="cn_signed_in_as">Вхід виконано: %1$s</string>
     <string name="cn_youtube_account_info">Вийти й змінити акаунт можна на першій сторінці налаштувань, на картці твого акаунта.</string>
     <string name="cn_youtube_keywords">youtube music google акаунт увійти вхід вийти вихід змінити</string>
@@ -5645,4 +5639,6 @@
     <string name="rights_note">Публікуйте лише музику й зображення, на які маєте права. Пісні та кліпи з фільмів можуть отримати скаргу або блокування.</string>
     <string name="made_saved">Збережено на телефоні в папці Aurix.Studio</string>
     <string name="made_not_saved">Не вдалося зберегти. Перевірте вільне місце на телефоні.</string>
+    <string name="theme_shuffle">Щоразу нові кольори</string>
+    <string name="theme_shuffle_info">Застосунок щоразу відкривається в інших кольорах. Якщо вибрати колір самому, це вимкнеться.</string>
 </resources>

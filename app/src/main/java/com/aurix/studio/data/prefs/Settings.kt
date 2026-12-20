@@ -1824,7 +1824,7 @@ data class AppSettings(
      * "Songs, not videos" everywhere (#80): with [radioSongsOnly], a music video in any queue (search, albums, playlists,
      * Liked songs, downloads) plays as its song, the video kept for the Video button; without a song it plays as it is.
      */
-    val songsEverywhere: Boolean = false,
+    val songsEverywhere: Boolean = true,
     /** The player's right-hand time shows the song's length instead of the time left (#82; tapping it switches). */
     val showTrackLength: Boolean = false,
     /** Playback diagnostics (Settings → About): a log of what the audio did, for chasing stutters ([AudioDiagnostics]). */
@@ -3527,8 +3527,6 @@ class SettingsRepository(
         }
     }
 
-    /** Whether the listener has an answer for Smart Downloads (#339): Home offers it once until they do. */
-    suspend fun smartDownloadsChosen(): Boolean = context.dataStore.data.first()[K.smartDownloads] != null
 
     suspend fun saveAccount(cookie: String, visitorData: String, dataSyncId: String) = editNow {
         it[K.cookie] = cookie

@@ -446,8 +446,6 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
 
     val list = rememberLazyListState()
     // Whether Smart Downloads was ever answered (#339): its card shows until it is, and no other offer shows beside it.
-    var smartAnswered by remember { mutableStateOf<Boolean?>(null) }
-    LaunchedEffect(Unit) { smartAnswered = c.settings.smartDownloadsChosen() }
     // Content melts away under the status bar once the greeting has scrolled off.
     val scrolled by remember { derivedStateOf { list.firstVisibleItemIndex > 0 || list.firstVisibleItemScrollOffset > 24 } }
     val edge by animateFloatAsState(if (scrolled) 1f else 0f, tween(220), label = "edge")
@@ -461,12 +459,11 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
         LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = bottomPadding + 16.dp)) {
             item { HomeTopBar() }
             item(key = "update") { UpdateBanner() }
-            // 1.8.8 (plan-tour.md D11): neither offer while a new install's First steps is still to come.
+            // 1.8.8 (plan-tour.md D11): no offer while a new install's First steps is still to come.
             item(key = "performance") { if (!com.aurix.studio.ui.tour.FirstSteps.offersWait()) PerformanceOffer() }
-            item(key = "smartDownloads") { if (!com.aurix.studio.ui.tour.FirstSteps.offersWait()) SmartDownloadsOffer(smartAnswered) { smartAnswered = true } }
             // 1.8.7.6: the 100-hour card, never beside another offer (one ask at a time).
             item(key = "support") {
-                com.aurix.studio.ui.support.SupportHomeCard(otherOffer = performanceOfferShows() || smartAnswered != true && settings.onboarded)
+                com.aurix.studio.ui.support.SupportHomeCard(otherOffer = performanceOfferShows())
             }
             if (!online) item(key = "offline") { OfflineNote() }
             if (online && home.state is Load.Loading && shelves.isEmpty()) item { LoadingState() }
@@ -632,38 +629,6 @@ private fun PerformanceOffer() {
         Row(Modifier.align(Alignment.End)) {
             com.aurix.studio.ui.components.PrismTextButton(onClick = { c.settings.setPerformanceOffered() }) { Text(tr(R.string.no_thanks)) }
             com.aurix.studio.ui.components.PrismTextButton(onClick = { c.settings.setPerformanceMode(true) }) { Text(tr(R.string.turn_on)) }
-        }
-    }
-}
-
-/**
- * Once, after setting up (#339, 1.8.1.1): Smart Downloads is off on a new install, so Home offers it. Either answer puts
- * the card away for good (Downloads, storage & data has the switch); it never shows to anyone who had it before.
- */
-@Composable
-private fun SmartDownloadsOffer(answered: Boolean?, onAnswered: () -> Unit) {
-    val c = LocalContainer.current
-    val settings = LocalAppSettings.current
-    if (answered != false || !settings.onboarded) return
-    val ui = com.aurix.studio.ui.theme.LocalUi.current
-    val answer = { on: Boolean -> c.settings.setSmartDownloads(on); onAnswered() }
-    Column(
-        Modifier.padding(start = 16.dp, end = 16.dp, top = ui.gap(14.dp)).fillMaxWidth().pane(ui.tile).padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(PrismIcons.Download, null, tint = MaterialTheme.colorScheme.onSurface)
-            Spacer(Modifier.width(14.dp))
-            Column(Modifier.weight(1f)) {
-                Text(tr(R.string.smart_downloads_offer_title), style = MaterialTheme.typography.titleSmall)
-                Text(
-                    tr(R.string.smart_downloads_offer_body),
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-        Row(Modifier.align(Alignment.End)) {
-            com.aurix.studio.ui.components.PrismTextButton(onClick = { answer(false) }) { Text(tr(R.string.not_now)) }
-            com.aurix.studio.ui.components.PrismTextButton(onClick = { answer(true) }) { Text(tr(R.string.turn_on)) }
         }
     }
 }

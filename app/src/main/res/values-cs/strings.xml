@@ -983,7 +983,6 @@
     <string name="sign_in">Přihlásit se</string>
     <string name="the_page_came_back_empty">Stránka se vrátila prázdná</string>
     <string name="your_music_refracted">Tvoje hudba, po tvém.</string>
-    <string name="make_a_prism_account">Vytvořit Aurix.Studio Account</string>
     <string name="sign_in_with_google">Přihlásit se přes Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1206,7 +1205,6 @@
     <string name="account">Účet</string>
     <string name="google_youtube_sign_in_sign_out">google youtube přihlásit odhlásit přepnout účet přidat účet sign in</string>
     <string name="prism_account">Aurix.Studio Account</string>
-    <string name="profile_name_picture_photo_local_on">profil jméno obrázek fotka místní v telefonu kopírovat knihovna youtube playlisty</string>
     <string name="performance">Výkon</string>
     <string name="performance_mode">Lite mode</string>
     <string name="slow_lag_laggy_stutter_battery_old">pomalý seká zasekává lag baterie starý telefon rychlý rychlejší lehčí jednoduchý 1.6 efekty rozmazání animace plynulý</string>
@@ -2369,7 +2367,6 @@
     <string name="everything_you_keep_with_or_without">Vše, co si uchováváš, s účtem YouTube Music i bez něj.</string>
     <string name="liked_songs_downloads_and_the_music">Oblíbené skladby, Stažené a hudební soubory v telefonu</string>
     <string name="make_playlists_and_save_albums_without">Vytvářej playlisty a ukládej alba: bez účtu se uchovávají v tomto telefonu</string>
-    <string name="a_prism_account_settings_at_the">Aurix.Studio Account (Nastavení, nahoře) je tvoje jméno a obrázek (fotka nebo jeden z Aurix.Studiou), vše v tomto telefonu; může uchovávat kopii tvé knihovny YouTube Music</string>
     <string name="blend_makes_a_playlist_of_two">Duo Mix vytvoří s kamarádem playlist dvou vkusů: naskenujte si navzájem kódy a dostanou ho oba telefony</string>
     <string name="listen_together_plays_in_step_with">Sync Party hraje synchronně s kamarády na stejné Wi-Fi</string>
     <string name="music_beyond_your_phone">Hudba i mimo tvůj telefon.</string>
@@ -4329,8 +4326,6 @@
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
     <string name="dj_in_the_queue_detail">Nahoře ve frontě, vedle Uložit a Vymazat</string>
     <string name="menu_lyrics_only_way">Zůstává, dokud je to jediná cesta z přehrávače k textům</string>
-    <string name="smart_downloads_offer_title">Stáhnout písně dřív, než je budeš potřebovat?</string>
-    <string name="smart_downloads_offer_body">Offline Boost připraví offline písně, které budeš nejspíš přehrávat: až 1 GB, přes Wi-Fi. Kdykoli to změníš v Nastavení → Stahování a data.</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Načítá se „%1$s“…</string>
     <string name="song_details">Podrobnosti o skladbě</string>
@@ -4773,7 +4768,6 @@
     <string name="cn_paired_devices">Spárovaná zařízení</string>
     <string name="cn_paired_keywords">spárovaná zařízení prohlížeče zapomenout zrušit spárování odebrat paired devices browsers forget unpair</string>
     <string name="cn_not_connected">Nepřipojeno</string>
-    <string name="cn_not_set_up">Nenastaveno</string>
     <string name="cn_signed_in_as">Přihlášen(a) jako %1$s</string>
     <string name="cn_youtube_account_info">Odhlášení a přepnutí účtu najdeš na první stránce Nastavení, na kartě svého účtu.</string>
     <string name="cn_youtube_keywords">youtube music google účet přihlásit přihlášení odhlásit přepnout account sign in log in sign out switch</string>
@@ -5645,4 +5639,6 @@
     <string name="rights_note">Zveřejňujte jen hudbu a obrázky, ke kterým máte práva. Filmové písně a klipy mohou být nárokovány nebo zablokovány.</string>
     <string name="made_saved">Uloženo v telefonu ve složce Aurix.Studio</string>
     <string name="made_not_saved">Nepodařilo se uložit. Zkontrolujte volné místo v telefonu.</string>
+    <string name="theme_shuffle">Pokaždé nové barvy</string>
+    <string name="theme_shuffle_info">Aplikace se pokaždé otevře v jiných barvách. Výběrem vlastní barvy se to vypne.</string>
 </resources>
