@@ -220,6 +220,8 @@ class MixEngine(
     private val startLag = StartLag(lagStore, "start")
     /** The same for a jump in the song playing. */
     private val jumpLag = StartLag(lagStore, "jump")
+    /** How long a change of speed takes to be heard here, learned from the blends before ([SpeedLag]). */
+    private val speedLag = SpeedLag(lagStore)
     private var jumped = false
     private var leadMs = 0L
     private var jumpLead = 0L
@@ -989,7 +991,8 @@ class MixEngine(
         blendStartedAt = now
         syncActionAt = now
         windowFrom = 0L
-        sync = if (!p.beats) null else clockFor(p.fromId)?.let { a -> clockFor(p.toId)?.let { b -> BeatSynchronizer(a, b, p.startMs.toDouble(), p.inMs.toDouble()) } }
+        endSync()
+        sync = if (!p.beats) null else clockFor(p.fromId)?.let { a -> clockFor(p.toId)?.let { b -> BeatSynchronizer(a, b, p.startMs.toDouble(), p.inMs.toDouble(), speedLag.ms) } }
         rushedAt = 0L
         tailStalledAt = 0L
         blendFurthest = p.inMs
@@ -1149,6 +1152,15 @@ class MixEngine(
         if (abs(step.speed - speed) >= SPEED_WORTH) main.playbackParameters = at(step.speed.toFloat())
     }
 
+    /** The blend's beats are let go of; what it showed of the phone's speed-change delay is kept for the next ones. */
+    private fun endSync() {
+        val s = sync ?: return
+        sync = null
+        val found = s.heardAfterMs()
+        if (found != null) Log.d(TAG, "a change of speed was heard after about %.0f ms".format(found))
+        speedLag.read(found)
+    }
+
     /** ", beats …": how well this blend's beats were kept together, for Share diagnostics. */
     private fun beatsSummary(p: Plan): String {
         if (sync == null || beatReadings.isEmpty()) return ""
@@ -1182,7 +1194,7 @@ class MixEngine(
         state.mark.value = null
         state.into.value = null
         if (main.playbackParameters.speed != 1f) main.playbackParameters = at(1f)
-        sync = null
+        endSync()
         resetMainStall()
         plan = null
         // The song skipped to plays as itself; the ending song's effects go with it.
@@ -1210,7 +1222,7 @@ class MixEngine(
         shifter = null
         tailFx = null
         main.volume = 1f
-        sync = null
+        endSync()
         phase = Phase.IDLE
         plan = null
         refusal = null
@@ -1223,7 +1235,7 @@ class MixEngine(
         state.carrying.value = null
         state.mark.value = null
         disarmMain()
-        sync = null
+        endSync()
         resetMainStall()
         phase = Phase.IDLE
         plan = null
@@ -1267,7 +1279,7 @@ class MixEngine(
         if (main.volume != 1f) main.volume = 1f
         if (main.playbackParameters.speed != 1f) main.playbackParameters = at(1f)
         if (!again && (phase == Phase.PREPARED || phase == Phase.SYNCING)) plan?.let { refuse(it.fromId) }
-        sync = null
+        endSync()
         resetMainStall()
         phase = Phase.IDLE
         plan = null

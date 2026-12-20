@@ -83,6 +83,9 @@ class BeatClock private constructor(private val times: DoubleArray, private val 
         return t
     }
 
+    /** Where [ms] is in its bar, in beats: 0 on the bar line, up to [BAR] (counted from the bar's first beat). */
+    fun beatInBar(ms: Double): Double = (beatAt(ms) - bar).mod(BAR.toDouble())
+
     /** The bar line at or before [ms]; nearest it with [near], never before the song's first beat. */
     fun barAt(ms: Double, near: Boolean = false): Double {
         val bars = (beatAt(ms) - bar) / BAR

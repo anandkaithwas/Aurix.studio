@@ -26,6 +26,8 @@ class BeatSynchronizer(
     /** A place in each song where a beat of the one should be heard with a beat of the other. */
     leaderFrom: Double,
     followerFrom: Double,
+    /** How long a change of speed takes to be heard on this phone ([PIPE_MS] until learned: [heardAfterMs]). */
+    private val pipeMs: Double = PIPE_MS,
 ) {
     /** Beats of the incoming song to one of the other's: 1, or 2 or a half for a song counted at double or half the speed. */
     val perBeat: Double = listOf(1.0, 2.0, 0.5).minBy { abs(it * follower.periodAt(followerFrom) / leader.periodAt(leaderFrom) - 1) }
@@ -61,6 +63,19 @@ class BeatSynchronizer(
     private fun match(leaderMs: Double, followerMs: Double): Double =
         (perBeat * follower.periodAt(followerMs) / leader.periodAt(leaderMs)).coerceIn(1 - MOST_STRETCH, 1 + MOST_STRETCH)
 
+    /** Both songs' bars are sure, and they count beats alike: a gap can be told to the bar line, not only the beat. */
+    private val bars = perBeat == 1.0 && leader.barsSure && follower.barsSure
+
+    /**
+     * The gap to the nearest bar line of the other song (ms of the incoming song), where both songs' bars are sure; else
+     * null. [errorMs] goes to the nearest beat, so a song a whole beat out would be kept there, in time but off the bar.
+     */
+    fun barErrorMs(leaderMs: Double, followerMs: Double): Double? {
+        if (!bars) return null
+        val off = follower.beatInBar(followerMs) - leader.beatInBar(leaderMs)
+        return (off - BeatClock.BAR * Math.round(off / BeatClock.BAR)) * follower.periodAt(followerMs)
+    }
+
     /** The gap at [leaderMs] and [followerMs] (ms of the incoming song), to the nearest beat. */
     fun errorMs(leaderMs: Double, followerMs: Double): Double {
         val off = (follower.beatAt(followerMs) - follower0) - perBeat * (leader.beatAt(leaderMs) - leader0)
@@ -86,18 +101,22 @@ class BeatSynchronizer(
         }
         steady = match(leaderMs, followerMs)
         val real = leaderMs / leaderSpeed.coerceAtLeast(0.1)
-        fun asks(s: Step): Step { asked += real to trim; return s }
+        fun asks(s: Step): Step { asked += real to trim; if (allAsked.size < MOST_KEPT) allAsked += doubleArrayOf(real, trim); return s }
         // A reading far from the last one is a player's clock settling, or a beat heard elsewhere: believed when it's said twice.
         val strange = !lastError.isNaN() && abs(error - lastError) > STRANGE_MS
         if (strange && !doubted) { doubted = true; return asks(step()) }
         doubted = false
         lastError = error
-        if (mayJump && abs(error) >= JUMP_MS) {
+        // While it's still all but silent, a song off the other's bar line by whole beats is put on it.
+        val offBar = if (mayJump) barErrorMs(leaderMs, followerMs)?.takeIf { abs(it - error) >= follower.periodAt(followerMs) / 2 } else null
+        if (mayJump && (abs(error) >= JUMP_MS || offBar != null)) {
             trim = 0.0
             lastError = Double.NaN
             asked.clear()
-            return step(followerMs - error)
+            heard += doubleArrayOf(real, Double.NaN)
+            return step(followerMs - (offBar ?: error))
         }
+        if (heard.size < MOST_KEPT) heard += doubleArrayOf(real, error)
         // Starts closing a gap that could be heard, and stops once it's well within what can't.
         steering = if (steering) abs(error) > CLOSED_MS else abs(error) > HEARD_MS
         // What was asked for last is still on its way through the player: it's counted, not asked for twice.
@@ -112,14 +131,56 @@ class BeatSynchronizer(
         return asks(step())
     }
 
+    /** Every trim asked for, and when (real time, ms), for [heardAfterMs]. */
+    private val allAsked = ArrayList<DoubleArray>()
+    /** Clear readings: real time and gap (NaN: a jump, after which gaps aren't comparable with those before). */
+    private val heard = ArrayList<DoubleArray>()
+
+    /** The trim being played at [t] (real ms), if what was asked for is heard [delay] ms later. */
+    private fun trimHeard(t: Double, delay: Double): Double {
+        var v = 0.0
+        for (a in allAsked) if (a[0] + delay <= t) v = a[1] else break
+        return v
+    }
+
+    /** How far the trims heard between [from] and [to] (real ms) moved the incoming song, if heard [delay] ms late. */
+    private fun movedBy(from: Double, to: Double, delay: Double): Double {
+        var ms = 0.0
+        var t = from
+        val changes = allAsked.map { it[0] + delay }.filter { it > from && it < to }
+        for (c in changes + to) { ms += trimHeard(t, delay) * (c - t); t = c }
+        return ms
+    }
+
+    /**
+     * How long a change of speed took to be heard in this blend (ms), worked out from it: the delay that best explains how
+     * the gap moved, given the trims asked for. Null where the blend says too little (few readings, hardly any trim,
+     * or no delay explains the gap better than leaving the trims out).
+     */
+    fun heardAfterMs(): Double? {
+        val pairs = heard.zipWithNext().filter { (a, b) -> !a[1].isNaN() && !b[1].isNaN() && b[0] > a[0] }
+        if (pairs.size < MIN_PAIRS) return null
+        if (allAsked.zipWithNext { a, b -> abs(b[1] - a[1]) }.sum() < MIN_TRIM_MOVED) return null
+        fun sse(delay: Double?): Double {
+            val ys = pairs.map { (a, b) -> (b[1] - a[1]) - (if (delay == null) 0.0 else movedBy(a[0], b[0], delay)) }
+            val dts = pairs.map { (a, b) -> b[0] - a[0] }
+            // What's left at a steady rate (the two songs' speeds a hair apart) isn't the trims' doing.
+            val c = ys.indices.sumOf { ys[it] * dts[it] } / dts.sumOf { it * it }
+            return ys.indices.sumOf { (ys[it] - c * dts[it]).let { r -> r * r } }
+        }
+        val fits = (FIT_FROM_MS..FIT_TO_MS step FIT_STEP_MS).map { it.toDouble() to sse(it.toDouble()) }
+        val best = fits.minBy { it.second }
+        return best.first.takeIf { best.second < sse(null) * FIT_BETTER }
+    }
+
     /** What was asked for and when (real time, ms), as far back as it may still be on its way. */
     private val asked = ArrayDeque<Pair<Double, Double>>()
     /** How far (ms) the changes of speed still on their way will move the incoming song against the other, at [now]. */
     private fun coming(now: Double): Double {
-        while (asked.size > 1 && asked[1].first <= now - PIPE_MS) asked.removeFirst()
+        while (asked.size > 1 && asked[1].first <= now - pipeMs) asked.removeFirst()
         var ms = 0.0
         for (i in asked.indices) {
-            val from = maxOf(asked[i].first, now - PIPE_MS)
+            val from = maxOf(asked[i].first, now - pipeMs)
             val to = if (i + 1 < asked.size) asked[i + 1].first else now
             if (to > from) ms += asked[i].second * (to - from)
         }
@@ -147,7 +208,16 @@ class BeatSynchronizer(
          * place is read over. Where it's less, the gap closes a little later; taken for less than it is, the song would be
          * pushed past the beat and back again.
          */
-        private const val PIPE_MS = 1_000.0
+        const val PIPE_MS = 1_000.0
+        /** What can be learned of it ([heardAfterMs]), and the readings and trims that takes. */
+        const val FIT_FROM_MS = 100
+        const val FIT_TO_MS = 2_000
+        private const val FIT_STEP_MS = 50
+        private const val MIN_PAIRS = 12
+        private const val MIN_TRIM_MOVED = 0.02
+        /** The best delay must explain the gap this much better than the trims left out (its squared misses, as a share). */
+        private const val FIT_BETTER = 0.5
+        private const val MOST_KEPT = 120
         /** More than [EARLY_TRIM] closes in time. */
         const val JUMP_MS = 130.0
         private const val STRANGE_MS = 60.0

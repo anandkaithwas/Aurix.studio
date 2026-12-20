@@ -63,6 +63,10 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 - Beats are kept together by each song's own beats, never by one tempo for the whole song: `playback/BeatTracker.kt` hears
   them, `BeatClock.kt` says where they are, `BeatSynchronizer.kt` steers (bounded; it lets go where the beat isn't clear).
   Mashups stretch beat by beat by the same (`playback/mashup/BarGrid.kt`).
+- An AI DJ set opens on its first song's intro, the way a DJ set opens; every song after it comes in at its excerpt
+  (`playback/DjOpener.kt`).
+- While the next song is still all but silent, it's put on the other's bar line, not only its beat, where both songs'
+  bars are sure. How late a change of speed is heard is learned per phone (`playback/SpeedLag.kt`), never assumed.
 - The AI DJ and Mashup read keys and tempos over Wi-Fi and mobile data, or Wi-Fi only: one choice, on the AI DJ's page
   (`dj_on_cellular`, `AppContainer.djMayRead`). Ordinary playback's measuring keeps its own switch.
 - Mashup asks for the first song, then the second with suggestions (`playback/mashup/MashupPicks.kt`, ranked by

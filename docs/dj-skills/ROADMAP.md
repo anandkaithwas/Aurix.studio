@@ -10,16 +10,20 @@ merged only when asked. Nothing here is built until it is approved.
 
 ## Phase 1: beat accuracy (no new feature, no new library)
 
-1. Measure the speed-change delay across emulator and CI devices from `OutputTap` recordings (§2). Log only.
-2. If the spread is wide: learn the delay per device in `BeatSynchronizer`, replacing the fixed `PIPE_MS`.
-3. Error to the nearest bar line where bars are sure (§3).
-4. Offline render checks of §2 in `TESTS.md`, as a CI step with a spectrogram sheet.
-5. Blend tests at 90, 128 and 150+ BPM.
+Done on `fix/dj-phase1` (21 December 2026):
+
+- The delay is learned per phone (§2): each blend fits it from its own readings (`BeatSynchronizer.heardAfterMs`), and
+  `SpeedLag` keeps the middle of the last five, plus 100 ms, from the second blend on. Measuring a spread across phones
+  first was dropped: the app sends nothing anywhere, so only the phone itself can know its own figure.
+- With sure bars, a song still all but silent is put on the other's bar line (§3).
+- Blend tests at 90, 128, 150 and 172 BPM, songs 6 % apart, starting late either way.
+- The set's first song opens on its intro (§7, issue 2).
+
+Still to do: offline render checks of §2 in `TESTS.md`, as a CI step with a spectrogram sheet.
 
 ## Phase 2: the three reported issues
 
-1. **Issue 2: the set's first song starts on its intro**, not its Peak Moment (§7). Small change in
-   `startDjSegmentIfFresh`. Waiting for your answer: intro (recommended), or keep the Peak Moment.
+1. **Issue 2**: done in phase 1.
 2. **Issue 1: a continuous stream like the sets you sent.**
    - Set tempo, in bands, with a ±8 % limit (§6). A switch on the AI DJ's page, off by default at first.
    - Excerpts of 60–90 s (`DjSegmentPlanner` already makes about 75 s, between 45 and 105).

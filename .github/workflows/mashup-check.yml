@@ -8,6 +8,7 @@ on:
       - 'fix/mashup*'
       - 'fix/home-dj*'
       - 'fix/reference*'
+      - 'fix/dj*'
 
 permissions:
   contents: read

@@ -474,6 +474,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // DJ mode: the set is worked out when it's turned on, and again when its energy curve changes.
         scope.launch { c.dj.on.collect { on ->
             if (on) {
+                djOpener.djOn(player.currentMediaItem?.mediaId)
                 djAhead()
                 prefetchNext()
                 player.currentMediaItem?.toSong()?.let { song -> scope.launch { prepareDjSegment(song) } }
@@ -481,6 +482,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 djJob?.cancel()
                 djSoon?.cancel()
                 djSegments.clear()
+                djOpener.djOff()
             }
         } }
         // Wi-Fi come or gone, or the listener's choice of network changed: songs left waiting are looked at again.
@@ -2706,13 +2708,19 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     private var djMoving = false
     /** Cached excerpts are prepared only for the current and immediately upcoming DJ tracks. */
     private val djSegments = java.util.concurrent.ConcurrentHashMap<String, DjSegment>()
+    /** The set's first song opens on its intro ([DjOpener]). */
+    private val djOpener = DjOpener()
 
     /** Apply a prepared excerpt only at the very beginning; never override a real seek or a song already heard. */
     private fun startDjSegmentIfFresh(song: Song, fromId: String?) {
+        if (player.currentMediaItem?.mediaId != song.id) return
+        if (djOpener.started(song.id)) {
+            AudioDiagnostics.log("dj", "${song.id}: opens the set, from its start")
+            return
+        }
         val playlistId = c.queue.source.value.takeIf { it.kind == QueueKind.PLAYLIST }?.originId
         if (playlistId != null && fromId != null && c.transitions.cached(playlistId, fromId, song.id) != null) return
         val segment = djSegments[song.id] ?: return
-        if (player.currentMediaItem?.mediaId != song.id) return
         val position = player.currentPosition
         if (position <= DJ_SEGMENT_LATE_SEEK_LIMIT_MS && segment.startMs > position + 1_000L) {
             player.seekTo(segment.startMs)
