@@ -93,7 +93,7 @@ object AiEqCurve {
      * looked after elsewhere, and louder would only seem better.
      */
     fun profile(gains: DoubleArray, levels: DoubleArray?): EqProfile {
-        val filters = gains.mapIndexedNotNull { i, g -> if (abs(g) < 0.05) null else EqFilter(EqFilter.Type.PEAK, HZ[i], g * OVERLAP, 1.2) }
+        val filters = gains.toList().mapIndexedNotNull { i, g -> if (abs(g) < 0.05) null else EqFilter(EqFilter.Type.PEAK, HZ[i], g * OVERLAP, 1.2) }
         val bare = EqProfile(NAME, 0.0, filters)
         if (filters.isEmpty()) return bare
         val curve = response(bare)
