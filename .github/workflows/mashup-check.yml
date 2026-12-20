@@ -18,6 +18,8 @@ jobs:
   device:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      ANDROID_AVD_HOME: /home/runner/avd
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,11 +39,12 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          mkdir -p "$ANDROID_AVD_HOME"; df -h / | tail -1; ls -l /dev/kvm
           T="$ANDROID_HOME/cmdline-tools/latest/bin"
           yes | "$T/sdkmanager" --install 'system-images;android-34;google_apis;x86_64' emulator platform-tools > /dev/null
           echo no | "$T/avdmanager" create avd -n check -k 'system-images;android-34;google_apis;x86_64' -d pixel_6 --force
-          nohup "$ANDROID_HOME/emulator/emulator" -avd check -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 -cores 4 -partition-size 6000 -gpu swiftshader_indirect > emulator.log 2>&1 &
-          timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          nohup "$ANDROID_HOME/emulator/emulator" -avd check -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 -cores 4 -gpu swiftshader_indirect > emulator.log 2>&1 &
+          timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -50 emulator.log; exit 1; }
 
       - name: Make a mashup and a video
         run: |

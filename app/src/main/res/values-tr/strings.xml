@@ -5468,6 +5468,7 @@
     <string name="player_desk">Player Desk</string>
     <string name="beat_finder">Ritim bulucu</string>
     <string name="beat_this_license">Beat This! (mashup için ritmi bulur, indirilir)</string>
+    <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
     <string name="mashup_info">İki şarkı tek şarkıda, birinin sesi diğerinin müziği üzerinde.</string>
     <string name="mashup_first">İlk şarkı</string>

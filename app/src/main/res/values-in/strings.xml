@@ -5398,6 +5398,7 @@
     <string name="player_desk">Player Desk</string>
     <string name="beat_finder">Pencari ketukan</string>
     <string name="beat_this_license">Beat This! (mencari ketukan untuk mashup, diunduh)</string>
+    <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
     <string name="mashup_info">Dua lagu jadi satu, suara yang satu di atas musik yang lain.</string>
     <string name="mashup_first">Lagu pertama</string>

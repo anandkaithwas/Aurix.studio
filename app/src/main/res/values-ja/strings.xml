@@ -5398,6 +5398,7 @@
     <string name="player_desk">Player Desk</string>
     <string name="beat_finder">ビート検出</string>
     <string name="beat_this_license">Beat This!（マッシュアップ用の拍を検出、ダウンロード）</string>
+    <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">マッシュアップ</string>
     <string name="mashup_info">2曲を1曲に。片方の歌声をもう片方の音楽に重ねます。</string>
     <string name="mashup_first">1曲目</string>

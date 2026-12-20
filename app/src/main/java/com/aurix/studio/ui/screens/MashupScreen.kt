@@ -74,11 +74,9 @@ import com.aurix.studio.data.innertube.SearchFilter
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.data.model.SongItem
 import com.aurix.studio.data.model.formatDuration
-import com.aurix.studio.playback.mashup.MadePart
 import com.aurix.studio.playback.mashup.Mashup
 import com.aurix.studio.playback.mashup.MashupLength
 import com.aurix.studio.playback.mashup.MashupMaker
-import com.aurix.studio.playback.mashup.MashupOf
 import com.aurix.studio.playback.mashup.MashupStage
 import com.aurix.studio.playback.mashup.MashupState
 import com.aurix.studio.playback.mashup.Part
@@ -88,7 +86,6 @@ import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.Artwork
 import com.aurix.studio.ui.components.PrismButton
 import com.aurix.studio.ui.components.PrismChip
-import com.aurix.studio.ui.components.PrismOutlinedButton
 import com.aurix.studio.ui.components.PrismProgressBar
 import com.aurix.studio.ui.components.PrismSheet
 import com.aurix.studio.ui.components.PrismTextButton
@@ -498,9 +495,3 @@ internal fun shareMade(context: Context, file: File, name: String, mime: String)
         context.startActivity(Intent.createChooser(send, name))
     }
 }
-
-/** Something to draw the page with: a made mashup with every kind of part. */
-internal fun sampleMashup(id: String = "demo", turns: Boolean = false) = Mashup(
-    id, 0, MashupOf("a", "First song", "One"), MashupOf("b", "Second song", "Two"), 96.0, List(49) { it * 2.0 },
-    listOf(MadePart(0.0, Part.FIRST), MadePart(32.0, Part.SECOND_OVER_FIRST), MadePart(48.0, Part.SECOND), MadePart(80.0, Part.FIRST_OVER_SECOND)), turns,
-)

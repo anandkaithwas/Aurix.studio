@@ -5468,6 +5468,7 @@
     <string name="player_desk">Player Desk</string>
     <string name="beat_finder">Beat-Finder</string>
     <string name="beat_this_license">Beat This! (findet den Takt für Mashups, wird heruntergeladen)</string>
+    <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
     <string name="mashup_info">Zwei Songs in einem, jede Stimme über der Musik des anderen.</string>
     <string name="mashup_first">Erster Song</string>

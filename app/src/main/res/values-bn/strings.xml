@@ -5468,6 +5468,7 @@
     <string name="player_desk">Player Desk</string>
     <string name="beat_finder">বিট খোঁজার টুল</string>
     <string name="beat_this_license">Beat This! (ম্যাশআপের জন্য বিট খোঁজে, ডাউনলোড হয়)</string>
+    <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">ম্যাশআপ</string>
     <string name="mashup_info">দুটি গান মিলে একটি, একটির কণ্ঠ অন্যটির সুরের উপর।</string>
     <string name="mashup_first">প্রথম গান</string>

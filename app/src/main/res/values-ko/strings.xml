@@ -5398,6 +5398,7 @@
     <string name="player_desk">Player Desk</string>
     <string name="beat_finder">비트 찾기</string>
     <string name="beat_this_license">Beat This! (매시업용 비트 감지, 다운로드)</string>
+    <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">매시업</string>
     <string name="mashup_info">두 곡을 하나로, 한 곡의 목소리를 다른 곡의 음악 위에.</string>
     <string name="mashup_first">첫 번째 곡</string>

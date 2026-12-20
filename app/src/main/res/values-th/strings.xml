@@ -5398,6 +5398,7 @@
     <string name="player_desk">Player Desk</string>
     <string name="beat_finder">ตัวหาจังหวะ</string>
     <string name="beat_this_license">Beat This! (หาจังหวะสำหรับแมชอัพ, ดาวน์โหลด)</string>
+    <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">แมชอัพ</string>
     <string name="mashup_info">สองเพลงรวมเป็นหนึ่ง เสียงร้องของเพลงหนึ่งบนดนตรีของอีกเพลง</string>
     <string name="mashup_first">เพลงแรก</string>

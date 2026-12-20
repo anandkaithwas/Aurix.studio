@@ -5398,6 +5398,7 @@
     <string name="player_desk">Player Desk</string>
     <string name="beat_finder">节拍检测</string>
     <string name="beat_this_license">Beat This!（为混搭查找节拍，需下载）</string>
+    <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">混搭</string>
     <string name="mashup_info">两首歌合成一首，一首的人声配另一首的音乐。</string>
     <string name="mashup_first">第一首歌</string>

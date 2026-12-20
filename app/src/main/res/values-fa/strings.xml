@@ -5468,6 +5468,7 @@
     <string name="player_desk">Player Desk</string>
     <string name="beat_finder">یابندهٔ ضرب</string>
     <string name="beat_this_license">Beat This! (ضرب را برای مش‌آپ پیدا می‌کند، دانلود می‌شود)</string>
+    <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">مش‌آپ</string>
     <string name="mashup_info">دو آهنگ در یکی، صدای هرکدام روی موسیقی دیگری.</string>
     <string name="mashup_first">آهنگ اول</string>

@@ -5538,6 +5538,7 @@
     <string name="player_desk">Player Desk</string>
     <string name="beat_finder">Detetor de batida</string>
     <string name="beat_this_license">Beat This! (encontra a batida para mashups, transferido)</string>
+    <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
     <string name="mashup_info">Duas músicas numa só, a voz de uma sobre o som da outra.</string>
     <string name="mashup_first">Primeira música</string>

@@ -5608,6 +5608,7 @@
     <string name="player_desk">Player Desk</string>
     <string name="beat_finder">Поиск ритма</string>
     <string name="beat_this_license">Beat This! (находит ритм для мэшапов, скачивается)</string>
+    <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Мэшап</string>
     <string name="mashup_info">Две песни в одной: голос одной поверх музыки другой.</string>
     <string name="mashup_first">Первая песня</string>

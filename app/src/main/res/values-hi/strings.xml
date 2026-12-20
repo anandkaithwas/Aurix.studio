@@ -5468,6 +5468,7 @@
     <string name="player_desk">Player Desk</string>
     <string name="beat_finder">बीट खोजक</string>
     <string name="beat_this_license">Beat This! (मैशअप के लिए बीट खोजता है, डाउनलोड होता है)</string>
+    <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">मैशअप</string>
     <string name="mashup_info">दो गानों से एक गाना, एक की आवाज़ दूसरे के संगीत पर।</string>
     <string name="mashup_first">पहला गाना</string>

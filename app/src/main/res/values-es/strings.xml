@@ -5538,6 +5538,7 @@
     <string name="player_desk">Player Desk</string>
     <string name="beat_finder">Detector de ritmo</string>
     <string name="beat_this_license">Beat This! (encuentra el ritmo para los mashups, se descarga)</string>
+    <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
     <string name="mashup_info">Dos canciones en una, la voz de cada una sobre la música de la otra.</string>
     <string name="mashup_first">Primera canción</string>

@@ -5538,6 +5538,7 @@
     <string name="player_desk">Player Desk</string>
     <string name="beat_finder">מאתר הקצב</string>
     <string name="beat_this_license">Beat This! (מוצא את הקצב למאשאפים, יורד מהרשת)</string>
+    <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">מאשאפ</string>
     <string name="mashup_info">שני שירים באחד, הקול של האחד על המוזיקה של השני.</string>
     <string name="mashup_first">שיר ראשון</string>

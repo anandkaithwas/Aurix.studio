@@ -5468,6 +5468,7 @@
     <string name="player_desk">Player Desk</string>
     <string name="beat_finder">بیٹ تلاش کار</string>
     <string name="beat_this_license">Beat This! (میش اپ کے لیے بیٹ تلاش کرتا ہے، ڈاؤن لوڈ ہوتا ہے)</string>
+    <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">میش اپ</string>
     <string name="mashup_info">دو گانوں سے ایک گانا، ایک کی آواز دوسرے کی موسیقی پر۔</string>
     <string name="mashup_first">پہلا گانا</string>

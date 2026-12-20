@@ -28,8 +28,12 @@ import com.aurix.studio.data.model.ArtistRef
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.data.prefs.ThemeMode
+import com.aurix.studio.playback.mashup.MadePart
+import com.aurix.studio.playback.mashup.Mashup
+import com.aurix.studio.playback.mashup.MashupOf
 import com.aurix.studio.playback.mashup.MashupStage
 import com.aurix.studio.playback.mashup.MashupState
+import com.aurix.studio.playback.mashup.Part
 import com.aurix.studio.playback.mashup.VideoState
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Navigator
@@ -39,7 +43,6 @@ import com.aurix.studio.ui.screens.MashupScreenState
 import com.aurix.studio.ui.screens.VideoDjScreenActions
 import com.aurix.studio.ui.screens.VideoDjScreenContent
 import com.aurix.studio.ui.screens.VideoDjScreenState
-import com.aurix.studio.ui.screens.sampleMashup
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.PrismTheme
 import org.junit.Assert.assertEquals
@@ -158,3 +161,9 @@ class MashupScreenTest {
         shot("video-working-dark")
     }
 }
+
+/** Something to draw the page with: a made mashup with every kind of part. */
+private fun sampleMashup(id: String = "demo", turns: Boolean = false) = Mashup(
+    id, 0, MashupOf("a", "First song", "One"), MashupOf("b", "Second song", "Two"), 96.0, List(49) { it * 2.0 },
+    listOf(MadePart(0.0, Part.FIRST), MadePart(32.0, Part.SECOND_OVER_FIRST), MadePart(48.0, Part.SECOND), MadePart(80.0, Part.FIRST_OVER_SECOND)), turns,
+)
