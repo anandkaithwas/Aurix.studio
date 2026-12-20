@@ -41,11 +41,24 @@ class DjBlendAppTest {
         return (d - Math.round(d)) * beat * 1000
     }
 
+    /** Who uses the processor before the set starts: what came before (a mashup, a video) has to have let go of it. */
+    private fun busy() {
+        fun used() = java.io.File("/proc/self/task").listFiles().orEmpty().mapNotNull { t ->
+            runCatching { val x = java.io.File(t, "stat").readText(); val p = x.substringAfterLast(')').trim().split(' '); t.name to (x.substringAfter('(').substringBeforeLast(')') to p[11].toLong() + p[12].toLong()) }.getOrNull()
+        }.toMap()
+        val before = used(); Thread.sleep(5_000); val after = used()
+        val mine = after.map { (id, v) -> v.first to v.second - (before[id]?.second ?: 0) }.filter { it.second > 0 }.sortedByDescending { it.second }
+        Log.i(TAG, "in 5 s this app used ${mine.sumOf { it.second } * 10} ms of processor: ${mine.take(8).joinToString { "${it.first} ${it.second * 10}" }}")
+        val top = InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("top -b -n 1 -m 10 -s 9")
+        android.os.ParcelFileDescriptor.AutoCloseInputStream(top).bufferedReader().readLines().forEach { if (it.isNotBlank()) Log.i(TAG, "top: $it") }
+    }
+
     private fun set(sway: Double, mostMs: Double) {
         assumeTrue("live test: run with record=true", InstrumentationRegistry.getArguments().getString("record") == "true")
         app.startActivity(Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         c.settings.setOnboarded(true)
         Thread.sleep(8_000)
+        busy()
         val bpm = listOf(96.0, 100.0, 98.0)
         val songs = listOf(220.0, 246.9, 220.0).mapIndexed { i, root -> MadeSongs.song(app, "Set $i", bpm[i], root, i + 5, sway) }
         kotlinx.coroutines.runBlocking { for (s in songs) c.mixTempo.measure(s.id, network = false, edges = true, key = true, wave = true, beats = true) }
