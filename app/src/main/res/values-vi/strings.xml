@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">Thư viện Phong cách cần Aurix.Studio mới hơn</string>
     <string name="by_2">bởi %1$s</string>
     <string name="a_look">Một Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Mặc định: phông chữ riêng của Aurix.Studio, màu quang phổ, góc mềm</string>
+    <string name="how_prism_comes_outfit_the_split">Mặc định: các phông chữ riêng của Aurix.Studio, ánh sáng lục lam, góc dứt khoát</string>
     <string name="paper">Giấy</string>
     <string name="light_serif_type_ink_instead_of">Sáng, chữ có chân, mực thay cho màu, giấy ấm</string>
     <string name="midnight">Nửa đêm</string>
@@ -5179,8 +5179,8 @@
     <string name="performance_part_backgrounds">Hình nền chuyển động</string>
     <string name="performance_part_glass">Làm mờ và kính</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Ẩn đường kẻ của thẻ</string>
-    <string name="hide_the_tab_line_info">Đường sáng ngắn trên thẻ đang mở. Khi ẩn, thẻ chỉ nổi bật bằng biểu tượng và tên sáng hơn.</string>
+    <string name="hide_the_tab_line">Không làm sáng thẻ</string>
+    <string name="hide_the_tab_line_info">Thẻ đang mở là một phím sáng. Khi bật tùy chọn này, phím không sáng và chỉ biểu tượng cùng tên cho biết thẻ đó.</string>
     <string name="hide_the_tab_line_keywords">thanh thẻ đường kẻ gạch chân chỉ báo ánh sáng dấu thẻ hiện tại</string>
     <string name="hide_the_tab_line_needs">Chỉ khi có tên dưới các thẻ</string>
     <string name="artist_liked_title">Bài hát bạn đã thích</string>

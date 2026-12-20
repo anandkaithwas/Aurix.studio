@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">Galeria are nevoie de un Aurix.Studio mai nou</string>
     <string name="by_2">de %1$s</string>
     <string name="a_look">Un Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Cum vine: fontul propriu Aurix.Studio, culorile spectrului, colțuri blânde</string>
+    <string name="how_prism_comes_outfit_the_split">Cum vine: fonturile proprii Aurix.Studio, lumină cyan, colțuri ferme</string>
     <string name="paper">Hârtie</string>
     <string name="light_serif_type_ink_instead_of">Luminos, font serif, cerneală în loc de culoare, hârtie caldă</string>
     <string name="midnight">Miezul nopții</string>
@@ -5309,8 +5309,8 @@
     <string name="performance_part_backgrounds">Fundaluri animate</string>
     <string name="performance_part_glass">Estompare și sticlă</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Ascunde linia filei</string>
-    <string name="hide_the_tab_line_info">Linia scurtă de lumină de pe fila curentă. Ascunsă, fila se vede doar prin pictograma și numele mai luminoase.</string>
+    <string name="hide_the_tab_line">Nu lumina fila</string>
+    <string name="hide_the_tab_line_info">Fila curentă este o tastă luminată. Cu această opțiune activă rămâne stinsă și o arată doar pictograma și numele.</string>
     <string name="hide_the_tab_line_keywords">bara de file linie subliniere indicator lumină marcaj filă curentă</string>
     <string name="hide_the_tab_line_needs">Doar cu nume sub file</string>
     <string name="artist_liked_title">Melodiile tale apreciate</string>

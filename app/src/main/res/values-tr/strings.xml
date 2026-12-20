@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">Galeri için Aurix.Studio\'in daha yeni bir sürümü gerekiyor</string>
     <string name="by_2">yapan: %1$s</string>
     <string name="a_look">Bir Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Varsayılan hâli: Aurix.Studio\'in kendi yazı tipi, spektrum renkleri, yumuşak köşeler</string>
+    <string name="how_prism_comes_outfit_the_split">Varsayılan hâli: Aurix.Studio\'in kendi yazı tipleri, camgöbeği ışık, net köşeler</string>
     <string name="paper">Kâğıt</string>
     <string name="light_serif_type_ink_instead_of">Açık, serifli yazı, renk yerine mürekkep, sıcak kâğıt</string>
     <string name="midnight">Gece Yarısı</string>
@@ -5244,8 +5244,8 @@
     <string name="performance_part_backgrounds">Hareketli arka planlar</string>
     <string name="performance_part_glass">Bulanıklık ve cam</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Sekmenin çizgisini gizle</string>
-    <string name="hide_the_tab_line_info">Bulunduğun sekmedeki kısa ışık çizgisi. Gizlenince sekme yalnızca daha parlak simgesi ve adıyla görünür.</string>
+    <string name="hide_the_tab_line">Sekmeyi aydınlatma</string>
+    <string name="hide_the_tab_line_info">Bulunduğun sekme ışıklı bir tuştur. Bu açıkken sönük kalır, onu yalnızca simgesi ve adı gösterir.</string>
     <string name="hide_the_tab_line_keywords">sekme çubuğu çizgi alt çizgi gösterge ışık işaret geçerli sekme</string>
     <string name="hide_the_tab_line_needs">Yalnızca sekmelerin altında adlar varken</string>
     <string name="artist_liked_title">Beğendiğin şarkılar</string>

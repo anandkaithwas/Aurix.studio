@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">A galeria precisa de um Aurix.Studio mais recente</string>
     <string name="by_2">de %1$s</string>
     <string name="a_look">Um Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Tal como vem: tipo de letra próprio do Aurix.Studio, cores do espectro, cantos suaves</string>
+    <string name="how_prism_comes_outfit_the_split">Tal como vem: tipos de letra próprios do Aurix.Studio, luz ciano, cantos firmes</string>
     <string name="paper">Papel</string>
     <string name="light_serif_type_ink_instead_of">Claro, letra serifada, tinta em vez de cor, papel quente</string>
     <string name="midnight">Meia-noite</string>
@@ -5309,8 +5309,8 @@
     <string name="performance_part_backgrounds">Fundos em movimento</string>
     <string name="performance_part_glass">Desfoque e vidro</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Esconder a linha do separador</string>
-    <string name="hide_the_tab_line_info">A pequena linha de luz no separador em que estás. Escondida, o separador só se distingue pelo ícone e pelo nome mais brilhantes.</string>
+    <string name="hide_the_tab_line">Não iluminar o separador</string>
+    <string name="hide_the_tab_line_info">O separador atual é uma tecla iluminada. Com esta opção ativa fica apagada, e só o ícone e o nome o indicam.</string>
     <string name="hide_the_tab_line_keywords">barra de separadores linha sublinhado indicador luz marca separador atual</string>
     <string name="hide_the_tab_line_needs">Só com nomes por baixo dos separadores</string>
     <string name="artist_liked_title">Músicas de que gostaste</string>

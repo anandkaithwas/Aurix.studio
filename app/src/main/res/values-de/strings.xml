@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">Die Galerie braucht ein neueres Aurix.Studio</string>
     <string name="by_2">von %1$s</string>
     <string name="a_look">Ein Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">So kommt es: Aurix.Studios eigene Schrift, Spektralfarben, weiche Ecken</string>
+    <string name="how_prism_comes_outfit_the_split">So kommt es: Aurix.Studios eigene Schriften, cyanfarbenes Licht, klare Ecken</string>
     <string name="paper">Papier</string>
     <string name="light_serif_type_ink_instead_of">Hell, Serifenschrift, Tinte statt Farbe, warmes Papier</string>
     <string name="midnight">Mitternacht</string>
@@ -5244,8 +5244,8 @@
     <string name="performance_part_backgrounds">Bewegte Hintergründe</string>
     <string name="performance_part_glass">Unschärfe und Glas</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Linie des Tabs ausblenden</string>
-    <string name="hide_the_tab_line_info">Die kurze Lichtlinie am aktuellen Tab. Ausgeblendet erkennst du den Tab nur an seinem helleren Symbol und Namen.</string>
+    <string name="hide_the_tab_line">Tab nicht beleuchten</string>
+    <string name="hide_the_tab_line_info">Der aktuelle Tab ist eine beleuchtete Taste. Ist dies an, bleibt sie dunkel, und nur Symbol und Name zeigen ihn an.</string>
     <string name="hide_the_tab_line_keywords">Tab-Leiste Linie Unterstrich Anzeige Licht Markierung aktueller Tab</string>
     <string name="hide_the_tab_line_needs">Nur mit Namen unter den Tabs</string>
     <string name="artist_liked_title">Deine Lieblingssongs</string>

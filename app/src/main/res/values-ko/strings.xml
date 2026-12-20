@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">갤러리를 보려면 최신 Aurix.Studio이 필요해요</string>
     <string name="by_2">%1$s 제작</string>
     <string name="a_look">Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">기본 상태: Aurix.Studio 고유 글꼴, 스펙트럼 색, 부드러운 모서리</string>
+    <string name="how_prism_comes_outfit_the_split">기본 상태: Aurix.Studio 고유 글꼴, 청록색 빛, 단단한 모서리</string>
     <string name="paper">페이퍼</string>
     <string name="light_serif_type_ink_instead_of">밝은 테마, 세리프 글꼴, 색 대신 잉크, 따뜻한 종이</string>
     <string name="midnight">미드나잇</string>
@@ -5179,8 +5179,8 @@
     <string name="performance_part_backgrounds">움직이는 배경</string>
     <string name="performance_part_glass">흐림과 유리</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">탭 선 숨기기</string>
-    <string name="hide_the_tab_line_info">현재 탭에 표시되는 짧은 빛 선이에요. 숨기면 탭은 더 밝은 아이콘과 이름으로만 표시돼요.</string>
+    <string name="hide_the_tab_line">탭에 불 켜지 않기</string>
+    <string name="hide_the_tab_line_info">현재 탭은 불이 켜진 키입니다. 이 옵션을 켜면 불이 꺼진 채로 아이콘과 이름으로만 표시됩니다.</string>
     <string name="hide_the_tab_line_keywords">탭 바 선 밑줄 표시 빛 표시선 현재 탭</string>
     <string name="hide_the_tab_line_needs">탭 아래에 이름이 있을 때만</string>
     <string name="artist_liked_title">좋아요 표시한 곡</string>

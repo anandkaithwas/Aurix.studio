@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">Galeri memerlukan Aurix.Studio yang lebih baharu</string>
     <string name="by_2">oleh %1$s</string>
     <string name="a_look">Satu Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Seperti asal: fon Aurix.Studio sendiri, warna spektrum, bucu lembut</string>
+    <string name="how_prism_comes_outfit_the_split">Seperti asal: fon Aurix.Studio sendiri, cahaya sian, bucu kemas</string>
     <string name="paper">Kertas</string>
     <string name="light_serif_type_ink_instead_of">Cerah, tulisan serif, dakwat dan bukan warna, kertas hangat</string>
     <string name="midnight">Tengah Malam</string>
@@ -5179,8 +5179,8 @@
     <string name="performance_part_backgrounds">Latar belakang bergerak</string>
     <string name="performance_part_glass">Kabur dan kaca</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Sembunyikan garisan tab</string>
-    <string name="hide_the_tab_line_info">Garisan cahaya pendek pada tab semasa anda. Apabila disembunyikan, tab hanya ditunjukkan oleh ikon dan nama yang lebih terang.</string>
+    <string name="hide_the_tab_line">Jangan nyalakan tab</string>
+    <string name="hide_the_tab_line_info">Tab semasa ialah kekunci yang menyala. Apabila ini hidup, ia kekal malap dan hanya ikon serta namanya menunjukkannya.</string>
     <string name="hide_the_tab_line_keywords">bar tab garisan garis bawah penunjuk cahaya tanda tab semasa</string>
     <string name="hide_the_tab_line_needs">Hanya dengan nama di bawah tab</string>
     <string name="artist_liked_title">Lagu yang anda sukai</string>

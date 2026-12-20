@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">Galeria wymaga nowszego Aurix.Studio</string>
     <string name="by_2">autor: %1$s</string>
     <string name="a_look">Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Domyślnie: własna czcionka Aurix.Studio, kolory spektrum, łagodne rogi</string>
+    <string name="how_prism_comes_outfit_the_split">Domyślnie: własne czcionki Aurix.Studio, cyjanowe światło, wyraźne rogi</string>
     <string name="paper">Papier</string>
     <string name="light_serif_type_ink_instead_of">Jasny, szeryfowe pismo, atrament zamiast koloru, ciepły papier</string>
     <string name="midnight">Północ</string>
@@ -5374,8 +5374,8 @@
     <string name="performance_part_backgrounds">Ruchome tła</string>
     <string name="performance_part_glass">Rozmycie i szkło</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Ukryj linię karty</string>
-    <string name="hide_the_tab_line_info">Krótka linia światła na bieżącej karcie. Po ukryciu karta wyróżnia się tylko jaśniejszą ikoną i nazwą.</string>
+    <string name="hide_the_tab_line">Nie podświetlaj karty</string>
+    <string name="hide_the_tab_line_info">Bieżąca karta to podświetlony klawisz. Po włączeniu tej opcji pozostaje zgaszony, a wskazują ją tylko ikona i nazwa.</string>
     <string name="hide_the_tab_line_keywords">pasek kart linia podkreślenie wskaźnik światło znacznik bieżąca karta</string>
     <string name="hide_the_tab_line_needs">Tylko z nazwami pod kartami</string>
     <string name="artist_liked_title">Twoje polubione utwory</string>

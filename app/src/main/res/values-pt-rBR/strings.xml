@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">A galeria precisa de um Aurix.Studio mais recente</string>
     <string name="by_2">por %1$s</string>
     <string name="a_look">Um Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Como ele vem: fonte própria do Aurix.Studio, cores do espectro, cantos suaves</string>
+    <string name="how_prism_comes_outfit_the_split">Como ele vem: fontes próprias do Aurix.Studio, luz ciano, cantos firmes</string>
     <string name="paper">Papel</string>
     <string name="light_serif_type_ink_instead_of">Claro, fonte serifada, tinta em vez de cor, papel quente</string>
     <string name="midnight">Meia-noite</string>
@@ -5309,8 +5309,8 @@
     <string name="performance_part_backgrounds">Fundos animados</string>
     <string name="performance_part_glass">Desfoque e vidro</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Ocultar a linha da aba</string>
-    <string name="hide_the_tab_line_info">A linha curta de luz na aba em que você está. Oculta, a aba aparece só pelo ícone e pelo nome mais brilhantes.</string>
+    <string name="hide_the_tab_line">Não iluminar a aba</string>
+    <string name="hide_the_tab_line_info">A aba atual é uma tecla iluminada. Com isto ativado ela fica apagada, e só o ícone e o nome a indicam.</string>
     <string name="hide_the_tab_line_keywords">barra de abas linha sublinhado indicador luz marca aba atual</string>
     <string name="hide_the_tab_line_needs">Só com nomes sob as abas</string>
     <string name="artist_liked_title">Suas músicas curtidas</string>

@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">Η συλλογή χρειάζεται νεότερο Aurix.Studio</string>
     <string name="by_2">από %1$s</string>
     <string name="a_look">Ένα Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Όπως έρχεται: η γραμματοσειρά του Aurix.Studio, χρώματα φάσματος, απαλές γωνίες</string>
+    <string name="how_prism_comes_outfit_the_split">Όπως έρχεται: γραμματοσειρές του Aurix.Studio, κυανό φως, καθαρές γωνίες</string>
     <string name="paper">Χαρτί</string>
     <string name="light_serif_type_ink_instead_of">Ανοιχτό, γράμματα serif, μελάνι αντί για χρώμα, ζεστό χαρτί</string>
     <string name="midnight">Μεσάνυχτα</string>
@@ -5244,8 +5244,8 @@
     <string name="performance_part_backgrounds">Κινούμενα φόντα</string>
     <string name="performance_part_glass">Θάμπωμα και γυαλί</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Απόκρυψη της γραμμής της καρτέλας</string>
-    <string name="hide_the_tab_line_info">Η μικρή γραμμή φωτός στην καρτέλα όπου βρίσκεσαι. Αν κρυφτεί, η καρτέλα φαίνεται μόνο από το πιο φωτεινό εικονίδιο και όνομά της.</string>
+    <string name="hide_the_tab_line">Χωρίς φωτισμό καρτέλας</string>
+    <string name="hide_the_tab_line_info">Η τρέχουσα καρτέλα είναι φωτισμένο πλήκτρο. Με αυτό ενεργό μένει σβηστό και τη δείχνουν μόνο το εικονίδιο και το όνομά της.</string>
     <string name="hide_the_tab_line_keywords">γραμμή καρτελών υπογράμμιση δείκτης φως σημάδι τρέχουσα καρτέλα</string>
     <string name="hide_the_tab_line_needs">Μόνο με ονόματα κάτω από τις καρτέλες</string>
     <string name="artist_liked_title">Τα αγαπημένα σου τραγούδια</string>

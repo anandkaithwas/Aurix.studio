@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">风格库需要更新版本的 Aurix.Studio</string>
     <string name="by_2">作者：%1$s</string>
     <string name="a_look">一个Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">默认样子：Aurix.Studio 自带字体、光谱色、柔和圆角</string>
+    <string name="how_prism_comes_outfit_the_split">默认样子：Aurix.Studio 自带字体、青色灯光、利落边角</string>
     <string name="paper">纸张</string>
     <string name="light_serif_type_ink_instead_of">浅色、衬线字体、以墨色代替彩色、温暖的纸张</string>
     <string name="midnight">午夜</string>
@@ -5179,8 +5179,8 @@
     <string name="performance_part_backgrounds">动态背景</string>
     <string name="performance_part_glass">模糊和玻璃</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">隐藏标签线</string>
-    <string name="hide_the_tab_line_info">当前标签上那条短短的光线。隐藏后，标签只靠更亮的图标和名称来区分。</string>
+    <string name="hide_the_tab_line">不点亮标签页</string>
+    <string name="hide_the_tab_line_info">当前标签页是一个点亮的按键。开启后按键不亮，只用图标和名称表示。</string>
     <string name="hide_the_tab_line_keywords">标签栏 线 下划线 指示条 光 标记 当前标签</string>
     <string name="hide_the_tab_line_needs">仅在标签下方显示名称时可用</string>
     <string name="artist_liked_title">你喜欢的歌曲</string>

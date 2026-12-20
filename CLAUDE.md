@@ -76,6 +76,18 @@ The code keeps the old names (`sing/`, `LookStore`, `Canvas`); only the text on 
 | First steps | Quick Start | Split light | Aurix Colors |
 | Your light | Halo | Spectrum / White light | Vivid / Pearl |
 
+## The look (redesigned 20 December 2026)
+
+One idea: a studio. Keep it when adding screens, and don't bring back Prism's rainbow, frosted grey pages, thin titles,
+floating glass pills or pastel tiles.
+
+- Colours: cool grey or blue-black pages with lifted panels; one lit color from the accent (`colorScheme.signal` /
+  `onSignal`). Hardware (the DJ console, Home's "last played" deck) uses `Studio` in `ui/theme/Studio.kt` and is dark on
+  light pages too.
+- Type: Manrope, with heavy Urbanist titles (`AppFonts.titles`). Corners: `LocalUi.current` `card`, `tile`, `key`.
+- The console is `ui/screens/DjConsole.kt`. Its meters, tempos, keys and fader show real readings or nothing: never
+  animate made-up ones. Moving values are read inside draw blocks.
+
 ## Rules that must not break
 
 - A database change needs a version bump, a migration and its schema file. Never drop user data.

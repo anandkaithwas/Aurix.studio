@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">گالری به نسخه جدیدتر Aurix.Studio نیاز دارد</string>
     <string name="by_2">از %1$s</string>
     <string name="a_look">یک Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">ظاهر پیش‌فرض: فونت خود Aurix.Studio، نور طیفی، گوشه‌های نرم</string>
+    <string name="how_prism_comes_outfit_the_split">ظاهر پیش‌فرض: فونت‌های خود Aurix.Studio، نور فیروزه‌ای، گوشه‌های محکم</string>
     <string name="paper">کاغذ</string>
     <string name="light_serif_type_ink_instead_of">روشن، حروف سریف، جوهر به‌جای رنگ، کاغذ گرم</string>
     <string name="midnight">نیمه‌شب</string>
@@ -5244,8 +5244,8 @@
     <string name="performance_part_backgrounds">پس‌زمینه‌های متحرک</string>
     <string name="performance_part_glass">محوشدگی و شیشه</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">پنهان کردن خط زبانه</string>
-    <string name="hide_the_tab_line_info">خط کوتاه نورانی روی زبانه‌ای که در آن هستید. با پنهان شدن، زبانه فقط با نماد و نام روشن‌ترش دیده می‌شود.</string>
+    <string name="hide_the_tab_line">زبانه روشن نشود</string>
+    <string name="hide_the_tab_line_info">زبانهٔ فعلی یک کلید روشن است. با روشن‌بودن این گزینه، کلید خاموش می‌ماند و فقط نماد و نامش آن را نشان می‌دهد.</string>
     <string name="hide_the_tab_line_keywords">نوار زبانه خط زیرخط نشانگر نور علامت زبانه فعلی</string>
     <string name="hide_the_tab_line_needs">فقط با نام‌ها زیر زبانه‌ها</string>
     <string name="artist_liked_title">آهنگ‌های پسندیده شما</string>

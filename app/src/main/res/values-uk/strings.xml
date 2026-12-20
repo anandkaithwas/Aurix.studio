@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">Для галереї потрібна новіша версія Aurix.Studio</string>
     <string name="by_2">від %1$s</string>
     <string name="a_look">Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Як є: власний шрифт Aurix.Studio, кольори спектра, м\'які кути</string>
+    <string name="how_prism_comes_outfit_the_split">Як є: власні шрифти Aurix.Studio, бірюзове світло, чіткі кути</string>
     <string name="paper">Папір</string>
     <string name="light_serif_type_ink_instead_of">Світлий, шрифт із засічками, чорнило замість кольору, теплий папір</string>
     <string name="midnight">Північ</string>
@@ -5374,8 +5374,8 @@
     <string name="performance_part_backgrounds">Рухомі фони</string>
     <string name="performance_part_glass">Розмиття і скло</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Сховати лінію вкладки</string>
-    <string name="hide_the_tab_line_info">Коротка світла лінія на поточній вкладці. Якщо сховати, вкладка виділяється лише яскравішими значком і назвою.</string>
+    <string name="hide_the_tab_line">Не підсвічувати вкладку</string>
+    <string name="hide_the_tab_line_info">Поточна вкладка — підсвічена клавіша. Якщо ввімкнути, вона лишиться погашеною, і її покажуть лише значок і назва.</string>
     <string name="hide_the_tab_line_keywords">панель вкладок лінія підкреслення індикатор світло позначка поточна вкладка</string>
     <string name="hide_the_tab_line_needs">Лише з назвами під вкладками</string>
     <string name="artist_liked_title">Пісні, що тобі сподобалися</string>

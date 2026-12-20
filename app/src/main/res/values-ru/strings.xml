@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">Для галереи нужна более новая версия Aurix.Studio</string>
     <string name="by_2">от %1$s</string>
     <string name="a_look">Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Как есть: свой шрифт Aurix.Studio, цвета спектра, мягкие углы</string>
+    <string name="how_prism_comes_outfit_the_split">Как есть: свои шрифты Aurix.Studio, бирюзовый свет, чёткие углы</string>
     <string name="paper">Бумага</string>
     <string name="light_serif_type_ink_instead_of">Светлый, шрифт с засечками, чернила вместо цвета, тёплая бумага</string>
     <string name="midnight">Полночь</string>
@@ -5374,8 +5374,8 @@
     <string name="performance_part_backgrounds">Движущиеся фоны</string>
     <string name="performance_part_glass">Размытие и стекло</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Скрыть линию вкладки</string>
-    <string name="hide_the_tab_line_info">Короткая светлая линия на текущей вкладке. Если скрыть, вкладка выделяется только более яркими значком и названием.</string>
+    <string name="hide_the_tab_line">Не подсвечивать вкладку</string>
+    <string name="hide_the_tab_line_info">Текущая вкладка — подсвеченная клавиша. Если включить, она останется погашенной, и её покажут только значок и название.</string>
     <string name="hide_the_tab_line_keywords">панель вкладок линия подчёркивание индикатор свет метка текущая вкладка</string>
     <string name="hide_the_tab_line_needs">Только с названиями под вкладками</string>
     <string name="artist_liked_title">Понравившиеся тебе песни</string>

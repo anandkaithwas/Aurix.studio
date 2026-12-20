@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">Galeri butuh Aurix.Studio versi lebih baru</string>
     <string name="by_2">oleh %1$s</string>
     <string name="a_look">Sebuah Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Bawaan: font Aurix.Studio sendiri, warna spektrum, sudut lembut</string>
+    <string name="how_prism_comes_outfit_the_split">Bawaan: font Aurix.Studio sendiri, cahaya sian, sudut tegas</string>
     <string name="paper">Paper</string>
     <string name="light_serif_type_ink_instead_of">Terang, huruf serif, tinta sebagai ganti warna, kertas hangat</string>
     <string name="midnight">Midnight</string>
@@ -5179,8 +5179,8 @@
     <string name="performance_part_backgrounds">Latar bergerak</string>
     <string name="performance_part_glass">Blur dan kaca</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Sembunyikan garis tab</string>
-    <string name="hide_the_tab_line_info">Garis cahaya pendek pada tab yang sedang dibuka. Jika disembunyikan, tab hanya terlihat dari ikon dan nama yang lebih terang.</string>
+    <string name="hide_the_tab_line">Jangan nyalakan tab</string>
+    <string name="hide_the_tab_line_info">Tab yang sedang dibuka adalah tombol yang menyala. Jika ini aktif, tombol tetap redup dan hanya ikon serta namanya yang menandainya.</string>
     <string name="hide_the_tab_line_keywords">bilah tab garis garis bawah indikator cahaya tanda tab saat ini</string>
     <string name="hide_the_tab_line_needs">Hanya dengan nama di bawah tab</string>
     <string name="artist_liked_title">Lagu yang kamu sukai</string>

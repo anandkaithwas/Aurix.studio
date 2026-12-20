@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">風格庫需要較新版本的 Aurix.Studio</string>
     <string name="by_2">作者：%1$s</string>
     <string name="a_look">Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">預設樣子：Aurix.Studio 內建字型、分光、柔和圓角</string>
+    <string name="how_prism_comes_outfit_the_split">預設樣子：Aurix.Studio 內建字型、青色燈光、俐落邊角</string>
     <string name="paper">紙張</string>
     <string name="light_serif_type_ink_instead_of">淺色、襯線字體、以墨色取代彩色、溫暖的紙張質感</string>
     <string name="midnight">午夜</string>
@@ -5179,8 +5179,8 @@
     <string name="performance_part_backgrounds">動態背景</string>
     <string name="performance_part_glass">模糊和玻璃</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">隱藏分頁線</string>
-    <string name="hide_the_tab_line_info">目前分頁上那條短短的光線。隱藏後，分頁只靠較亮的圖示和名稱來辨識。</string>
+    <string name="hide_the_tab_line">不點亮分頁</string>
+    <string name="hide_the_tab_line_info">目前的分頁是一個點亮的按鍵。開啟後按鍵不亮，只以圖示和名稱表示。</string>
     <string name="hide_the_tab_line_keywords">分頁列 線 底線 指示條 光 標記 目前分頁</string>
     <string name="hide_the_tab_line_needs">僅在分頁下方顯示名稱時可用</string>
     <string name="artist_liked_title">你喜歡的歌曲</string>

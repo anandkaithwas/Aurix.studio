@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">Galleriet kräver en nyare Aurix.Studio</string>
     <string name="by_2">av %1$s</string>
     <string name="a_look">En Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Som den levereras: Aurix.Studios egen font, spektrumfärger, mjuka hörn</string>
+    <string name="how_prism_comes_outfit_the_split">Som den levereras: Aurix.Studios egna typsnitt, cyanblått ljus, fasta hörn</string>
     <string name="paper">Papper</string>
     <string name="light_serif_type_ink_instead_of">Ljus, typsnitt med serifer, bläck i stället för färg, varmt papper</string>
     <string name="midnight">Midnatt</string>
@@ -5244,8 +5244,8 @@
     <string name="performance_part_backgrounds">Rörliga bakgrunder</string>
     <string name="performance_part_glass">Oskärpa och glas</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Dölj flikens linje</string>
-    <string name="hide_the_tab_line_info">Den korta ljuslinjen på fliken du är på. När den är dold syns fliken bara på sin ljusare ikon och sitt namn.</string>
+    <string name="hide_the_tab_line">Lys inte upp fliken</string>
+    <string name="hide_the_tab_line_info">Den aktuella fliken är en upplyst knapp. Med detta på förblir den släckt och bara ikonen och namnet visar den.</string>
     <string name="hide_the_tab_line_keywords">flikfält linje understrykning indikator ljus markering aktuell flik</string>
     <string name="hide_the_tab_line_needs">Bara med namn under flikarna</string>
     <string name="artist_liked_title">Dina gillade låtar</string>

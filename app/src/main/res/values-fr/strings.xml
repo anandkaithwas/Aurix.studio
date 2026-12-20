@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">La galerie nécessite une version plus récente de Aurix.Studio</string>
     <string name="by_2">par %1$s</string>
     <string name="a_look">Un Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Tel qu’il est livré : la police propre à Aurix.Studio, couleurs du spectre, coins doux</string>
+    <string name="how_prism_comes_outfit_the_split">Tel qu’il est livré : les polices propres à Aurix.Studio, lumière cyan, coins nets</string>
     <string name="paper">Papier</string>
     <string name="light_serif_type_ink_instead_of">Clair, police à empattements, de l’encre au lieu de la couleur, un papier chaleureux</string>
     <string name="midnight">Minuit</string>
@@ -5309,8 +5309,8 @@
     <string name="performance_part_backgrounds">Arrière-plans animés</string>
     <string name="performance_part_glass">Flou et verre</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Masquer le trait de l’onglet</string>
-    <string name="hide_the_tab_line_info">Le court trait de lumière sur l’onglet actif. Masqué, l’onglet ne se repère plus qu’à son icône et son nom plus clairs.</string>
+    <string name="hide_the_tab_line">Ne pas éclairer l’onglet</string>
+    <string name="hide_the_tab_line_info">L’onglet actuel est une touche éclairée. Avec ce réglage, elle reste éteinte et seuls son icône et son nom l’indiquent.</string>
     <string name="hide_the_tab_line_keywords">barre d’onglets trait soulignement indicateur lumière repère onglet actif</string>
     <string name="hide_the_tab_line_needs">Seulement avec les noms sous les onglets</string>
     <string name="artist_liked_title">Vos titres likés</string>

@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">ギャラリーには新しい Aurix.Studio が必要です</string>
     <string name="by_2">%1$s</string>
     <string name="a_look">Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">初期状態：Aurix.Studio 独自のフォント、スペクトルの色、やわらかい角</string>
+    <string name="how_prism_comes_outfit_the_split">初期状態：Aurix.Studio 独自のフォント、シアンの光、引き締まった角</string>
     <string name="paper">ペーパー</string>
     <string name="light_serif_type_ink_instead_of">ライト、セリフ体、色の代わりにインク、温かみのある紙</string>
     <string name="midnight">ミッドナイト</string>
@@ -5179,8 +5179,8 @@
     <string name="performance_part_backgrounds">動く背景</string>
     <string name="performance_part_glass">ぼかしとガラス</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">タブの線を隠す</string>
-    <string name="hide_the_tab_line_info">選択中のタブに表示される、光の短い線です。隠すと、タブは明るいアイコンと名前だけで示されます。</string>
+    <string name="hide_the_tab_line">タブを光らせない</string>
+    <string name="hide_the_tab_line_info">開いているタブは光るキーになっています。オンにすると光らず、アイコンと名前だけで示します。</string>
     <string name="hide_the_tab_line_keywords">タブバー 線 下線 インジケーター 光 目印 現在のタブ</string>
     <string name="hide_the_tab_line_needs">タブの下に名前を表示しているときのみ</string>
     <string name="artist_liked_title">いいねした曲</string>

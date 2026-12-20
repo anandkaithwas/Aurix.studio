@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">Kailangan ng gallery ng mas bagong Aurix.Studio</string>
     <string name="by_2">ni %1$s</string>
     <string name="a_look">Isang Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Ang default: sariling font ng Aurix.Studio, mga kulay ng spectrum, malalambot na sulok</string>
+    <string name="how_prism_comes_outfit_the_split">Ang default: sariling mga font ng Aurix.Studio, ilaw na cyan, matatag na sulok</string>
     <string name="paper">Paper</string>
     <string name="light_serif_type_ink_instead_of">Maliwanag, serif na font, tinta sa halip na kulay, mainit na papel</string>
     <string name="midnight">Midnight</string>
@@ -5244,8 +5244,8 @@
     <string name="performance_part_backgrounds">Gumagalaw na background</string>
     <string name="performance_part_glass">Blur at glass</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Itago ang linya ng tab</string>
-    <string name="hide_the_tab_line_info">Ang maikling linya ng liwanag sa tab na kinaroroonan mo. Kapag itinago, makikita lang ang tab sa mas maliwanag nitong icon at pangalan.</string>
+    <string name="hide_the_tab_line">Huwag pailawin ang tab</string>
+    <string name="hide_the_tab_line_info">Nakailaw na button ang kasalukuyang tab. Kapag naka-on ito, hindi ito iilaw at ang icon at pangalan lang ang magpapakita nito.</string>
     <string name="hide_the_tab_line_keywords">tab bar linya underline indicator ilaw marka kasalukuyang tab</string>
     <string name="hide_the_tab_line_needs">Kapag may mga pangalan lang sa ilalim ng mga tab</string>
     <string name="artist_liked_title">Mga nagustuhan mong kanta</string>

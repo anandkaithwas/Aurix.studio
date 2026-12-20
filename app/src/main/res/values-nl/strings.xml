@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">De galerij heeft een nieuwere Aurix.Studio nodig</string>
     <string name="by_2">door %1$s</string>
     <string name="a_look">Een Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Zoals het komt: het eigen lettertype van Aurix.Studio, spectrumkleuren, zachte hoeken</string>
+    <string name="how_prism_comes_outfit_the_split">Zoals het komt: de eigen lettertypen van Aurix.Studio, cyaan licht, strakke hoeken</string>
     <string name="paper">Paper</string>
     <string name="light_serif_type_ink_instead_of">Licht, schreefletters, inkt in plaats van kleur, warm papier</string>
     <string name="midnight">Midnight</string>
@@ -5244,8 +5244,8 @@
     <string name="performance_part_backgrounds">Bewegende achtergronden</string>
     <string name="performance_part_glass">Vervaging en glas</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Verberg de lijn van het tabblad</string>
-    <string name="hide_the_tab_line_info">De korte lichtlijn op het tabblad waarop je bent. Verborgen is het tabblad alleen te herkennen aan het helderdere pictogram en de naam.</string>
+    <string name="hide_the_tab_line">Tab niet verlichten</string>
+    <string name="hide_the_tab_line_info">Het huidige tabblad is een verlichte toets. Staat dit aan, dan blijft die donker en tonen alleen pictogram en naam het.</string>
     <string name="hide_the_tab_line_keywords">tabbalk lijn onderstreping indicator licht markering huidig tabblad</string>
     <string name="hide_the_tab_line_needs">Alleen met namen onder de tabbladen</string>
     <string name="artist_liked_title">Je gelikete nummers</string>

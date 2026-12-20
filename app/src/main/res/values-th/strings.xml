@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">แกลเลอรีต้องใช้ Aurix.Studio เวอร์ชันใหม่กว่านี้</string>
     <string name="by_2">โดย %1$s</string>
     <string name="a_look">Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">แบบที่มาให้: ฟอนต์ของ Aurix.Studio เอง สีสเปกตรัม มุมมน</string>
+    <string name="how_prism_comes_outfit_the_split">แบบที่มาให้: ฟอนต์ของ Aurix.Studio เอง แสงสีฟ้าอมเขียว มุมคมชัด</string>
     <string name="paper">กระดาษ</string>
     <string name="light_serif_type_ink_instead_of">สว่าง ตัวอักษรมีเชิง หมึกแทนสี กระดาษโทนอุ่น</string>
     <string name="midnight">เที่ยงคืน</string>
@@ -5179,8 +5179,8 @@
     <string name="performance_part_backgrounds">พื้นหลังเคลื่อนไหว</string>
     <string name="performance_part_glass">เบลอและกระจก</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">ซ่อนเส้นของแท็บ</string>
-    <string name="hide_the_tab_line_info">เส้นแสงสั้นๆ บนแท็บที่คุณอยู่ เมื่อซ่อน แท็บจะแสดงด้วยไอคอนและชื่อที่สว่างขึ้นเท่านั้น</string>
+    <string name="hide_the_tab_line">ไม่เปิดไฟที่แท็บ</string>
+    <string name="hide_the_tab_line_info">แท็บที่เปิดอยู่เป็นปุ่มที่มีไฟ เมื่อเปิดตัวเลือกนี้ ปุ่มจะไม่ติดไฟ และแสดงด้วยไอคอนกับชื่อเท่านั้น</string>
     <string name="hide_the_tab_line_keywords">แถบแท็บ เส้น ขีดเส้นใต้ ตัวบ่งชี้ แสง เครื่องหมาย แท็บปัจจุบัน</string>
     <string name="hide_the_tab_line_needs">ใช้ได้เมื่อมีชื่อใต้แท็บเท่านั้น</string>
     <string name="artist_liked_title">เพลงที่คุณชอบ</string>

@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">يحتاج المعرض إلى إصدار أحدث من Aurix.Studio</string>
     <string name="by_2">بواسطة %1$s</string>
     <string name="a_look">Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">كما يأتي: خط Aurix.Studio الخاص، وألوان الطيف، وزوايا ناعمة</string>
+    <string name="how_prism_comes_outfit_the_split">كما يأتي: خطوط Aurix.Studio الخاصة، وضوء سماوي، وزوايا محددة</string>
     <string name="paper">ورق</string>
     <string name="light_serif_type_ink_instead_of">فاتح، وخط بأطراف مذيّلة، وحبر بدلًا من الألوان، وورق دافئ</string>
     <string name="midnight">منتصف الليل</string>
@@ -5504,8 +5504,8 @@
     <string name="performance_part_backgrounds">الخلفيات المتحركة</string>
     <string name="performance_part_glass">التمويه والزجاج</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">إخفاء خط علامة التبويب</string>
-    <string name="hide_the_tab_line_info">الخط الضوئي القصير على علامة التبويب الحالية. عند إخفائه، تظهر علامة التبويب فقط بأيقونتها واسمها الأكثر سطوعًا.</string>
+    <string name="hide_the_tab_line">عدم إضاءة علامة التبويب</string>
+    <string name="hide_the_tab_line_info">علامة التبويب الحالية زر مضاء. عند تشغيل هذا الخيار تبقى بلا إضاءة، ويدل عليها رمزها واسمها فقط.</string>
     <string name="hide_the_tab_line_keywords">شريط علامات التبويب خط تحته خط مؤشر ضوء علامة علامة التبويب الحالية</string>
     <string name="hide_the_tab_line_needs">فقط مع الأسماء تحت علامات التبويب</string>
     <string name="artist_liked_title">أغانيك التي أعجبتك</string>

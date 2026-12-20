@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">Galerie potřebuje novější Aurix.Studio</string>
     <string name="by_2">od %1$s</string>
     <string name="a_look">Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Jak přichází: vlastní písmo Aurix.Studio, spektrální barvy, jemné rohy</string>
+    <string name="how_prism_comes_outfit_the_split">Jak přichází: vlastní písma Aurix.Studio, azurové světlo, pevné rohy</string>
     <string name="paper">Paper</string>
     <string name="light_serif_type_ink_instead_of">Světlý, patkové písmo, inkoust místo barvy, teplý papír</string>
     <string name="midnight">Midnight</string>
@@ -5374,8 +5374,8 @@
     <string name="performance_part_backgrounds">Pohyblivá pozadí</string>
     <string name="performance_part_glass">Rozmazání a sklo</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Skrýt linku karty</string>
-    <string name="hide_the_tab_line_info">Krátká světelná linka na kartě, na které jsi. Když ji skryješ, karta se pozná jen podle světlejší ikony a názvu.</string>
+    <string name="hide_the_tab_line">Nerozsvěcovat kartu</string>
+    <string name="hide_the_tab_line_info">Aktuální karta je rozsvícené tlačítko. Když je tato volba zapnutá, zůstane zhasnuté a ukazuje ji jen ikona a název.</string>
     <string name="hide_the_tab_line_keywords">lišta karet linka podtržení indikátor světlo značka aktuální karta</string>
     <string name="hide_the_tab_line_needs">Jen s názvy pod kartami</string>
     <string name="artist_liked_title">Tvé oblíbené skladby</string>

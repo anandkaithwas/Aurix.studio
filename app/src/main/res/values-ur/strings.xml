@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">گیلری کے لیے نیا Aurix.Studio درکار ہے</string>
     <string name="by_2">از %1$s</string>
     <string name="a_look">ایک Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">جیسا آتا ہے: Aurix.Studio کا اپنا فونٹ، اسپیکٹرم رنگ، نرم کونے</string>
+    <string name="how_prism_comes_outfit_the_split">جیسا آتا ہے: Aurix.Studio کے اپنے فونٹ، سیان روشنی، مضبوط کونے</string>
     <string name="paper">کاغذ</string>
     <string name="light_serif_type_ink_instead_of">ہلکا، سیرف فونٹ، رنگ کی بجائے سیاہی، گرم کاغذ</string>
     <string name="midnight">آدھی رات</string>
@@ -5244,8 +5244,8 @@
     <string name="performance_part_backgrounds">متحرک پس منظر</string>
     <string name="performance_part_glass">دھندلاہٹ اور شیشہ</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">ٹیب کی لکیر چھپائیں</string>
-    <string name="hide_the_tab_line_info">جس ٹیب پر آپ ہیں اس پر روشنی کی مختصر لکیر۔ چھپانے پر ٹیب صرف اپنے زیادہ روشن آئیکن اور نام سے نظر آتا ہے۔</string>
+    <string name="hide_the_tab_line">ٹیب کو روشن نہ کریں</string>
+    <string name="hide_the_tab_line_info">آپ جس ٹیب پر ہیں وہ ایک روشن بٹن ہے۔ اسے آن کرنے پر وہ روشن نہیں ہوتا، اور صرف اس کا آئیکن اور نام اسے دکھاتے ہیں۔</string>
     <string name="hide_the_tab_line_keywords">ٹیب بار لکیر انڈر لائن اشارہ روشنی نشان موجودہ ٹیب</string>
     <string name="hide_the_tab_line_needs">صرف ٹیبز کے نیچے ناموں کے ساتھ</string>
     <string name="artist_liked_title">آپ کے پسندیدہ گانے</string>

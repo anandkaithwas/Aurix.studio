@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">הגלריה דורשת גרסה חדשה יותר של Aurix.Studio</string>
     <string name="by_2">מאת %1$s</string>
     <string name="a_look">Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">כברירת מחדל: הגופן של Aurix.Studio, צבעי הספקטרום, פינות רכות</string>
+    <string name="how_prism_comes_outfit_the_split">כברירת מחדל: הגופנים של Aurix.Studio, אור ציאן, פינות מוצקות</string>
     <string name="paper">נייר</string>
     <string name="light_serif_type_ink_instead_of">בהיר, כתב עם סריפים, דיו במקום צבע, נייר חמים</string>
     <string name="midnight">חצות</string>
@@ -5309,8 +5309,8 @@
     <string name="performance_part_backgrounds">רקעים זזים</string>
     <string name="performance_part_glass">טשטוש וזכוכית</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">הסתר את הקו של הכרטיסייה</string>
-    <string name="hide_the_tab_line_info">קו האור הקצר על הכרטיסייה הנוכחית. כשהוא מוסתר, הכרטיסייה ניכרת רק בסמל ובשם הבהירים יותר שלה.</string>
+    <string name="hide_the_tab_line">בלי הארת הלשונית</string>
+    <string name="hide_the_tab_line_info">הלשונית הנוכחית היא מקש מואר. כשהאפשרות פועלת הוא נשאר כבוי, ורק הסמל והשם מסמנים אותה.</string>
     <string name="hide_the_tab_line_keywords">סרגל כרטיסיות קו קו תחתון מחוון אור סימן כרטיסייה נוכחית</string>
     <string name="hide_the_tab_line_needs">רק עם שמות מתחת לכרטיסיות</string>
     <string name="artist_liked_title">השירים שאהבת</string>

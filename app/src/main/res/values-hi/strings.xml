@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">गैलरी के लिए Aurix.Studio का नया वर्शन चाहिए</string>
     <string name="by_2">%1$s का</string>
     <string name="a_look">एक Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">जैसा आता है: Aurix.Studio का अपना फ़ॉन्ट, स्पेक्ट्रम रंग, नरम कोने</string>
+    <string name="how_prism_comes_outfit_the_split">जैसा आता है: Aurix.Studio के अपने फ़ॉन्ट, सियान रोशनी, सधे हुए कोने</string>
     <string name="paper">पेपर</string>
     <string name="light_serif_type_ink_instead_of">हल्का, सेरिफ़ टाइप, रंग की जगह स्याही, गर्म कागज़</string>
     <string name="midnight">मिडनाइट</string>
@@ -5244,8 +5244,8 @@
     <string name="performance_part_backgrounds">चलते बैकग्राउंड</string>
     <string name="performance_part_glass">ब्लर और ग्लास</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">टैब की रेखा छिपाएं</string>
-    <string name="hide_the_tab_line_info">जिस टैब पर आप हैं, उस पर बनी रोशनी की छोटी रेखा। छिपाने पर टैब सिर्फ़ अपने ज़्यादा चमकीले आइकन और नाम से दिखता है।</string>
+    <string name="hide_the_tab_line">टैब को रोशन न करें</string>
+    <string name="hide_the_tab_line_info">आप जिस टैब पर हैं, वह एक रोशन बटन है। इसे चालू करने पर वह रोशन नहीं होता, और सिर्फ़ उसका आइकन और नाम उसे दिखाते हैं।</string>
     <string name="hide_the_tab_line_keywords">टैब बार रेखा अंडरलाइन संकेतक रोशनी निशान मौजूदा टैब</string>
     <string name="hide_the_tab_line_needs">सिर्फ़ टैब के नीचे नाम होने पर</string>
     <string name="artist_liked_title">आपके पसंद किए गए गाने</string>

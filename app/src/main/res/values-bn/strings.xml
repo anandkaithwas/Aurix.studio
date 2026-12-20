@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">গ্যালারির জন্য Aurix.Studio-এর নতুন সংস্করণ লাগবে</string>
     <string name="by_2">%1$s-এর</string>
     <string name="a_look">একটি Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">যেমন আসে: Aurix.Studio-এর নিজের ফন্ট, বর্ণালি রং, নরম কোণ</string>
+    <string name="how_prism_comes_outfit_the_split">যেমন আসে: Aurix.Studio-এর নিজের ফন্ট, সায়ান আলো, দৃঢ় কোণ</string>
     <string name="paper">Paper</string>
     <string name="light_serif_type_ink_instead_of">লাইট, সেরিফ লেখা, রঙের বদলে কালি, উষ্ণ কাগজ</string>
     <string name="midnight">Midnight</string>
@@ -5244,8 +5244,8 @@
     <string name="performance_part_backgrounds">চলমান ব্যাকগ্রাউন্ড</string>
     <string name="performance_part_glass">ব্লার আর কাচ</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">ট্যাবের রেখা লুকান</string>
-    <string name="hide_the_tab_line_info">আপনি যে ট্যাবে আছেন তার ওপরের ছোট আলোর রেখা। লুকালে ট্যাবটি শুধু উজ্জ্বল আইকন আর নামে দেখা যায়।</string>
+    <string name="hide_the_tab_line">ট্যাবে আলো জ্বালাবেন না</string>
+    <string name="hide_the_tab_line_info">আপনি যে ট্যাবে আছেন সেটি একটি আলোকিত বোতাম। এটি চালু থাকলে আলো জ্বলে না, শুধু আইকন ও নাম দিয়ে বোঝা যায়।</string>
     <string name="hide_the_tab_line_keywords">ট্যাব বার রেখা আন্ডারলাইন নির্দেশক আলো চিহ্ন বর্তমান ট্যাব</string>
     <string name="hide_the_tab_line_needs">শুধু ট্যাবের নিচে নাম থাকলে</string>
     <string name="artist_liked_title">আপনার পছন্দের গান</string>

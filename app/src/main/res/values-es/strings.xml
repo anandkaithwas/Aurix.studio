@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">La galería necesita una versión más reciente de Aurix.Studio</string>
     <string name="by_2">de %1$s</string>
     <string name="a_look">Un Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Como viene: la fuente propia de Aurix.Studio, colores del espectro, esquinas suaves</string>
+    <string name="how_prism_comes_outfit_the_split">Como viene: fuentes propias de Aurix.Studio, luz cian, esquinas firmes</string>
     <string name="paper">Papel</string>
     <string name="light_serif_type_ink_instead_of">Claro, tipografía con serifa, tinta en lugar de color, papel cálido</string>
     <string name="midnight">Medianoche</string>
@@ -5309,8 +5309,8 @@
     <string name="performance_part_backgrounds">Fondos en movimiento</string>
     <string name="performance_part_glass">Desenfoque y cristal</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Ocultar la línea de la pestaña</string>
-    <string name="hide_the_tab_line_info">La breve línea de luz de la pestaña en la que estás. Oculta, la pestaña solo se distingue por su icono y nombre más brillantes.</string>
+    <string name="hide_the_tab_line">No iluminar la pestaña</string>
+    <string name="hide_the_tab_line_info">La pestaña actual es una tecla iluminada. Con esto activado queda apagada y solo la indican su icono y su nombre.</string>
     <string name="hide_the_tab_line_keywords">barra de pestañas línea subrayado indicador luz marca pestaña actual</string>
     <string name="hide_the_tab_line_needs">Solo con nombres bajo las pestañas</string>
     <string name="artist_liked_title">Canciones que te gustan</string>

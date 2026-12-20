@@ -1430,8 +1430,8 @@
     <string name="widget_background_transparent_see_through_color">widget background transparent see-through color buttons home screen</string>
     <string name="the_tab_you_re_on">The tab you\'re on</string>
     <string name="tab_icon_color_tint_accent_light">tab icon color tint accent light current tab</string>
-    <string name="hide_the_tab_line">Hide the tab\'s line</string>
-    <string name="hide_the_tab_line_info">The short line of light on the tab you\'re on. Hidden, the tab shows only in its brighter icon and name.</string>
+    <string name="hide_the_tab_line">Don\'t light the tab</string>
+    <string name="hide_the_tab_line_info">The tab you\'re on is a lit key. With this on it stays unlit, and only its icon and name show it.</string>
     <string name="hide_the_tab_line_keywords">tab bar line underline indicator light mark current tab</string>
     <string name="hide_the_tab_line_needs">Only with names under the tabs</string>
     <string name="versions_filter">Filter the versions</string>
@@ -3239,7 +3239,7 @@
     <string name="the_gallery_needs_a_newer_prism">The gallery needs a newer Aurix.Studio</string>
     <string name="by_2">by %1$s</string>
     <string name="a_look">A Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">As it comes: Aurix.Studio\'s own font, spectrum colors, soft corners</string>
+    <string name="how_prism_comes_outfit_the_split">As it comes: Aurix.Studio\'s own fonts, cyan light, firm corners</string>
     <string name="paper">Paper</string>
     <string name="light_serif_type_ink_instead_of">Light, serif type, ink instead of color, warm paper</string>
     <string name="midnight">Midnight</string>

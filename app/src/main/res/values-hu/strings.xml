@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">A galériához újabb Aurix.Studio kell</string>
     <string name="by_2">készítette: %1$s</string>
     <string name="a_look">Egy Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Alapból: a Aurix.Studio saját betűtípusa, spektrumszínek, lágy sarkok</string>
+    <string name="how_prism_comes_outfit_the_split">Alapból: a Aurix.Studio saját betűtípusai, ciánkék fény, határozott sarkok</string>
     <string name="paper">Papír</string>
     <string name="light_serif_type_ink_instead_of">Világos, talpas betűk, tinta szín helyett, meleg papír</string>
     <string name="midnight">Éjfél</string>
@@ -5244,8 +5244,8 @@
     <string name="performance_part_backgrounds">Mozgó hátterek</string>
     <string name="performance_part_glass">Elmosás és üveg</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">A lap vonalának elrejtése</string>
-    <string name="hide_the_tab_line_info">A rövid fénysáv az aktuális lapon. Elrejtve a lapot csak a fényesebb ikonja és neve jelzi.</string>
+    <string name="hide_the_tab_line">Ne világítson a lap</string>
+    <string name="hide_the_tab_line_info">Az aktuális lap egy világító gomb. Ha ez be van kapcsolva, sötét marad, és csak az ikonja és a neve jelzi.</string>
     <string name="hide_the_tab_line_keywords">lapsáv vonal aláhúzás jelző fény jelölés aktuális lap</string>
     <string name="hide_the_tab_line_needs">Csak a lapok alatti nevekkel</string>
     <string name="artist_liked_title">Kedvelt dalaid</string>

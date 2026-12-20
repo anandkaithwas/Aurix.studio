@@ -41,6 +41,8 @@ import com.aurix.studio.ui.components.pageTitleStyle
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalUi
 import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.onSignal
+import com.aurix.studio.ui.theme.signal
 import com.aurix.studio.ui.theme.ThemeColors
 
 /** Home as [c]'s settings draw it: its background, title, a card, a list and a row of covers, then the mini player and tab bar. */
@@ -96,22 +98,28 @@ private fun MiniBar(c: ThemeColors, song: Song?) {
     val shape = when (s.miniPlayerStyle) { MiniPlayerStyle.PILL -> CircleShape; MiniPlayerStyle.SLIM -> ui.shape(14.dp); MiniPlayerStyle.CARD -> ui.card }
     val height = when (s.miniPlayerStyle) { MiniPlayerStyle.CARD -> 64.dp; MiniPlayerStyle.SLIM -> 54.dp; MiniPlayerStyle.PILL -> 56.dp }
     val light = Brush.horizontalGradient(*c.run.toTypedArray())
-    Box(Modifier.fillMaxWidth().height(height).clip(shape).background(frostFill(2.6f)).border(1.dp, c.line, shape)) {
+    // As in the app: over the docked tabs with no glass it's the deck's upper half, the cover filling its end.
+    val deck = s.navStyle == NavBarStyle.DOCKED && s.miniPlayerStyle == MiniPlayerStyle.CARD && !(s.liquidGlass || s.frostedGlass)
+    Box(
+        if (deck) Modifier.fillMaxWidth().height(height).background(scheme.surfaceContainerHighest)
+        else Modifier.fillMaxWidth().height(height).clip(shape).background(frostFill(2.6f)).border(1.dp, c.line, shape),
+    ) {
         if (s.miniProgress == MiniProgress.FILL) Box(Modifier.fillMaxHeight().fillMaxWidth(0.42f).background(scheme.onBackground.copy(alpha = 0.08f)))
-        Row(Modifier.fillMaxSize().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            StandIn(song, Modifier.size(if (s.miniPlayerStyle == MiniPlayerStyle.CARD && s.view.miniLargeCover) 52.dp else height - 20.dp), if (s.miniPlayerStyle == MiniPlayerStyle.PILL) CircleShape else ui.smallArt, standIns[0])
+        Row(Modifier.fillMaxSize().padding(start = if (deck) 0.dp else 10.dp, end = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            StandIn(song, Modifier.size(if (deck) height else if (s.miniPlayerStyle == MiniPlayerStyle.CARD && s.view.miniLargeCover) 52.dp else height - 20.dp), if (deck) RoundedCornerShape(0.dp) else if (s.miniPlayerStyle == MiniPlayerStyle.PILL) CircleShape else ui.smallArt, standIns[0])
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(song?.title ?: tr(R.string.northern_lights), style = MaterialTheme.typography.bodyMedium, color = scheme.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(song?.artistText ?: tr(R.string.prism_sample), style = MaterialTheme.typography.bodySmall, color = c.ink2, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             if (s.miniPrevButton) Icon(PrismIcons.Previous, null, Modifier.size(22.dp), tint = scheme.onBackground)
-            if (s.view.miniPlayButton) Box(Modifier.padding(horizontal = 6.dp).size(36.dp).clip(CircleShape).border(1.5.dp, Brush.sweepGradient(c.ring), CircleShape), contentAlignment = Alignment.Center) {
-                Icon(PrismIcons.Play, null, Modifier.size(16.dp), tint = scheme.onBackground)
+            if (s.view.miniPlayButton) Box(Modifier.padding(horizontal = 6.dp).size(36.dp), contentAlignment = Alignment.Center) {
+                Icon(PrismIcons.Play, null, Modifier.size(24.dp), tint = scheme.onBackground)
             }
             if (s.miniSkipButtons) Icon(PrismIcons.Next, null, Modifier.size(22.dp), tint = scheme.onBackground)
         }
-        if (s.miniProgress == MiniProgress.LINE) Box(Modifier.align(Alignment.BottomStart).padding(horizontal = 14.dp).fillMaxWidth(0.42f).height(2.dp).clip(CircleShape).background(light))
+        if (s.miniProgress == MiniProgress.LINE) if (deck) Box(Modifier.align(Alignment.TopStart).fillMaxWidth(0.42f).height(3.dp).background(light))
+        else Box(Modifier.align(Alignment.BottomStart).padding(horizontal = 14.dp).fillMaxWidth(0.42f).height(2.dp).clip(CircleShape).background(light))
     }
 }
 
@@ -132,26 +140,28 @@ private fun NavTab.icon(): ImageVector = when (this) {
 private fun TabBarPreview(c: ThemeColors) {
     val s = LocalAppSettings.current
     val scheme = c.scheme
-    val light = Brush.horizontalGradient(*c.run.toTypedArray())
+    val lit = s.shapes.tabTint == com.aurix.studio.data.prefs.TabTint.INK && !s.shapes.tabLineHidden
     val docked = s.navStyle == NavBarStyle.DOCKED
     val minimal = s.navStyle == NavBarStyle.MINIMAL
     val shape = if (docked) RoundedCornerShape(0.dp) else CircleShape
     Row(
         Modifier.fillMaxWidth().height(if (minimal) 54.dp else 62.dp).clip(shape)
-            .background(if (docked) scheme.background.copy(alpha = 0.94f) else frostFill(2.6f))
+            .background(if (docked) scheme.surfaceContainerHigh else frostFill(2.6f))
             .then(if (docked) Modifier else Modifier.border(1.dp, c.line, shape)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         s.navTabs.forEachIndexed { i, tab ->
             val on = i == 0
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (docked && on) Box(Modifier.width(24.dp).height(2.dp).clip(CircleShape).background(light))
-                if (docked) Spacer(Modifier.height(6.dp))
+            val key = LocalUi.current.key
+            val ink = if (on && lit && !minimal) scheme.onSignal else if (on) scheme.onBackground else c.ink2
+            Column(
+                Modifier.weight(1f).fillMaxHeight().padding(4.dp).clip(key).then(if (on && lit && !minimal) Modifier.background(scheme.signal) else Modifier),
+                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
+            ) {
                 val words = !minimal && s.navLabels == NavLabels.WORDS
-                if (!words) Icon(tab.icon(), null, Modifier.size(22.dp), tint = if (on) scheme.onBackground else c.ink3)
+                if (!words) Icon(tab.icon(), null, Modifier.size(22.dp), tint = ink)
                 val showLabel = !minimal && (s.navLabels == NavLabels.ALWAYS || words || (s.navLabels == NavLabels.SELECTED && on))
-                if (showLabel) Text(s.tabNames[tab] ?: tab.label, style = MaterialTheme.typography.labelSmall, color = if (on) scheme.onBackground else c.ink3, maxLines = 1)
-                if (!docked && on) Box(Modifier.padding(top = 3.dp).width(14.dp).height(2.dp).clip(CircleShape).background(light))
+                if (showLabel) Text(s.tabNames[tab] ?: tab.label, style = MaterialTheme.typography.labelSmall, color = ink, maxLines = 1)
             }
         }
     }

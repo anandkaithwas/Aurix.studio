@@ -2980,7 +2980,7 @@
     <string name="the_gallery_needs_a_newer_prism">La galleria richiede una versione più recente di Aurix.Studio</string>
     <string name="by_2">di %1$s</string>
     <string name="a_look">Un Vibe</string>
-    <string name="how_prism_comes_outfit_the_split">Com\'è all\'installazione: font di Aurix.Studio, colori dello spettro, angoli morbidi</string>
+    <string name="how_prism_comes_outfit_the_split">Com\'è all\'installazione: caratteri di Aurix.Studio, luce ciano, angoli decisi</string>
     <string name="paper">Paper</string>
     <string name="light_serif_type_ink_instead_of">Chiaro, caratteri con grazie, inchiostro al posto del colore, carta calda</string>
     <string name="midnight">Midnight</string>
@@ -5309,8 +5309,8 @@
     <string name="performance_part_backgrounds">Sfondi animati</string>
     <string name="performance_part_glass">Sfocatura e vetro</string>
     <!-- 1.8.8.5 Reddit fixes -->
-    <string name="hide_the_tab_line">Nascondi la linea della scheda</string>
-    <string name="hide_the_tab_line_info">La breve linea di luce sulla scheda in cui sei. Nascosta, la scheda si distingue solo per l\'icona e il nome più luminosi.</string>
+    <string name="hide_the_tab_line">Non illuminare la scheda</string>
+    <string name="hide_the_tab_line_info">La scheda attuale è un tasto illuminato. Con questa opzione resta spento e la indicano solo icona e nome.</string>
     <string name="hide_the_tab_line_keywords">barra schede linea sottolineatura indicatore luce segno scheda attuale</string>
     <string name="hide_the_tab_line_needs">Solo con i nomi sotto le schede</string>
     <string name="artist_liked_title">I brani che ti piacciono</string>
