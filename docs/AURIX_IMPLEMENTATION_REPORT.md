@@ -56,7 +56,22 @@ None added. All code is new and under the app's GPL-3.0. No database change.
 
 ## Tests and results
 
-@RESULTS@
+Run on GitHub Actions: build-check run 50670108858 and the device check 50670108865, on 21 December 2026.
+
+| Check | Result |
+|---|---|
+| Android debug build | Passed |
+| All unit tests | Passed (the job reruns any failed test on its own, and the job passed) |
+| New: `LoopCoreTest` (8), `BeatLoopTest` (5), `LoopChainTest` (4, in Media3's own processor pipeline), `QueueRackTest` (4), screen tests in `MashupScreenTest` (2), `BeatSyncTest` (+1, 19 in all) | Passed |
+| Device, `BeatLoopAppTest` | Passed. 4 beats of a song swaying 2 %, start and end 9 and 11 ms off its real beats. 18 rounds in 45 s, past the player's 30 s stuck-player limit, no error. Kept going after a speed change. After it, 8,017 ms of song in 8,001 ms. Back from the Queue Rack at 43,056 ms, left at 43,016 |
+| Device, `DjBlendAppTest` | Passed, 2 sets. True beats apart: typically 5 to 20 ms. The worst after the first reading was 54 ms, closing to 20 ms or less within about 3 s. The first reading of a blend was up to 272 ms off |
+| Device, `MashupAppTest` | Passed, 28 of 28 bars with the drum in place, both videos made |
+
+Along the way, also seen and fixed:
+- A blend swung past the beat, caught on a device.
+- My first chain test expected the output to stop at an exact frame.
+
+Two old tests (`LookTest`, `CastNoRunAheadTest`) failed once each on timing and passed when run alone.
 
 ## What the task asked to test, and where
 
