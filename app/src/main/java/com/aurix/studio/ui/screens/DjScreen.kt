@@ -128,6 +128,8 @@ fun DjScreen(bottomPadding: Dp) {
     val begin: () -> Unit = {
         when {
             queue.size >= MIN_SET -> { player.setDjMode(true); if (!playing) player.togglePlay() }
+            // One song on its own: it goes on, and the set follows it.
+            current != null && first != null -> { player.addToQueue(first.songs.filter { it.id != current?.id }, null); player.setDjMode(true); if (!playing) player.togglePlay() }
             first != null -> player.playDjSet(first.songs, QueueSource(QueueKind.PLAYLIST, first.title, originId = first.id))
             start != DjStart.FINDING -> {
                 start = DjStart.FINDING

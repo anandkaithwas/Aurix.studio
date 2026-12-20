@@ -116,15 +116,10 @@ class MixEngine(
         skip?.dropMix = { dropForSkip() }
     }
 
-    /** A segment is usable only before it starts or while the listener is actually within that excerpt. */
+    /** The song playing is left at its excerpt's end, wherever it started (the set's first song, from its top); gone past that, it plays out. */
     private fun outgoingDjSegment(id: String): DjSegment? {
         if (!djMode()) return null
-        val segment = djSegment(id) ?: return null
-        val position = main.currentPosition
-        return segment.takeIf {
-            position <= DJ_SEGMENT_START_TOLERANCE_MS ||
-                (position >= it.startMs - DJ_SEGMENT_START_TOLERANCE_MS && position < it.endMs - 1_000L)
-        }
+        return djSegment(id)?.takeIf { main.currentPosition < it.endMs - 1_000L }
     }
 
     /** The main player at [speed], in the music's key. */
@@ -1235,7 +1230,6 @@ class MixEngine(
     }
 
     companion object {
-        private const val DJ_SEGMENT_START_TOLERANCE_MS = 5_000L
         private const val TAG = "PrismMix"
         /** Automix's moves kept as heard ([recentMoves]). */
         const val RECENT_MOVES = 16
