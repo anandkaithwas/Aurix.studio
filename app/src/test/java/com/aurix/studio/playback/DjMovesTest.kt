@@ -87,9 +87,24 @@ class DjMovesTest {
         val lag = StartLag()
         assertEquals(0, lag.ms)
         lag.read(90); assertEquals(90, lag.ms)
-        lag.read(110); assertEquals(100, lag.ms)
-        lag.read(2_500); assertEquals("one that had to load doesn't count", 100, lag.ms)
+        lag.read(110); lag.read(100); assertEquals("the middle one", 100, lag.ms)
+        lag.read(390); assertTrue("one slow start changes little", lag.ms in 100..110)
+        lag.read(2_500); assertTrue("one that had to load doesn't count", lag.ms in 100..110)
         repeat(8) { lag.read(-30) }
         assertEquals(0, lag.ms)
+    }
+
+    /** The first blend after the app opens is on the beat as well. */
+    @Test fun `what was learned is there after the app is opened again`() {
+        val kept = HashMap<String, List<Long>>()
+        val store = object : LagStore {
+            override val usualMs = 60L
+            override fun read(name: String) = kept[name].orEmpty()
+            override fun write(name: String, ms: List<Long>) { kept[name] = ms }
+        }
+        assertEquals("a guess at first", 60, StartLag(store, "start").ms)
+        StartLag(store, "start").apply { read(120); read(130); read(125) }
+        assertEquals(125, StartLag(store, "start").ms)
+        assertEquals("each delay by itself", 60, StartLag(store, "jump").ms)
     }
 }

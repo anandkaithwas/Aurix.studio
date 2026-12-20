@@ -50,7 +50,7 @@ jobs:
       - name: Make a mashup and a video, play an AI DJ set
         env:
           # The set alone where only the AI DJ changed.
-          TESTS: ${{ startsWith(github.ref_name, 'fix/home-dj') && 'com.aurix.studio.DjBlendAppTest' || 'com.aurix.studio.MashupAppTest,com.aurix.studio.DjBlendAppTest' }}
+          TESTS: com.aurix.studio.MashupAppTest,com.aurix.studio.DjBlendAppTest
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           adb install -r -t "$(ls app/build/outputs/apk/debug/*.apk | head -1)"
