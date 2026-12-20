@@ -24,6 +24,7 @@ import androidx.media3.effect.OverlayEffect
 import androidx.media3.effect.Presentation
 import androidx.media3.effect.RgbMatrix
 import androidx.media3.effect.StaticOverlaySettings
+import androidx.media3.effect.TextureOverlay
 import androidx.media3.transformer.Composition
 import androidx.media3.transformer.EditedMediaItem
 import androidx.media3.transformer.EditedMediaItemSequence
@@ -124,7 +125,7 @@ class VideoDjMaker(private val c: AppContainer) {
             }
             val whole = ArrayList<Effect>()
             whole += Fade((m.seconds * 1_000_000).toLong())
-            if (wish.titles) whole += OverlayEffect(ImmutableList.of(Names(m, w)))
+            if (wish.titles) whole += OverlayEffect(ImmutableList.of<TextureOverlay>(Names(m, w)))
             val sound = EditedMediaItem.Builder(MediaItem.fromUri(c.mashups.fileOf(m).toUri())).build()
             val composition = Composition.Builder(EditedMediaItemSequence.withVideoFrom(items), EditedMediaItemSequence.withAudioFrom(listOf(sound)))
                 .setEffects(Effects(emptyList(), whole))
