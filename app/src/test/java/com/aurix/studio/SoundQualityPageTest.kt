@@ -77,7 +77,7 @@ class SoundQualityPageTest : ListeningPageHarness(SettingsPageId.SOUND_QUALITY) 
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(spatial))
         assertEquals(SettingsTags.ROW_LINK, typeOf(equalizer))
         // The AI Equalizer is on as the app comes.
-        assertEquals(t(R.string.on, t(R.string.balanced)), valueOf(equalizer))
+        assertEquals(tr(R.string.on, tr(R.string.balanced)), valueOf(equalizer))
         assertEquals(SettingsTags.ROW_CHOICE, typeOf(skipSilence))
         assertFalse("with lossless on there is no quality to pick", hasRow(streaming) || hasRow(mobileOnly))
         assertFalse("Premium quality needs the account", hasRow(premium))
