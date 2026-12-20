@@ -445,7 +445,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         // The old names still find the rows that took them over.
         fun finds(query: String, title: String) = assertTrue("\"$query\" finds $title", SettingsIndex.search(query).any { it.page == p && it.title == title })
         finds("pure black", "Theme"); finds("amoled", "Theme"); finds("frosted pages", "Glass also on"); finds("artist album pages", "Page colors")
-        finds("spectrum", "Preset"); finds("motion", "Reduce motion")
+        finds("vivid", "Preset"); finds("motion", "Reduce motion")
     }
 
     // ------------------------------------------------------------------ Drawn for real (PNGs in app/build/settings-pages/theme-colors/)

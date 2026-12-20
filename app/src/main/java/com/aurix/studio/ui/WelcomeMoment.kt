@@ -47,9 +47,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.R
-import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.tr
-import com.aurix.studio.ui.theme.PrismTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -66,19 +64,15 @@ private const val LEAVE_MS = 320
 
 /**
  * "Welcome to Aurix.Studio." as the app opens: the mark grows in, the words rise one after another, and it all fades
- * into Home, which loads behind it all the while. A tap (or Back) goes straight there. With motion reduced, or in
- * Performance mode, the words just show for a moment.
+ * into Home, which loads behind it all the while. A tap (or Back) goes straight there. [still], with motion reduced
+ * (Lite mode reduces it too), the words just show for a moment.
  *
- * The words move whole, never letter by letter: Hindi, Arabic and others join their letters.
+ * The words move whole, never letter by letter: Hindi, Arabic and others join their letters. Drawn inside the app's own
+ * theme, so there is only ever one of those.
  */
-@Composable
-internal fun WelcomeMoment(settings: AppSettings, onDone: () -> Unit) {
-    PrismTheme(settings, artworkColor = null) { WelcomeMomentContent(still = settings.reduceMotion || settings.performanceMode, onDone = onDone) }
-}
-
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun WelcomeMomentContent(still: Boolean, onDone: () -> Unit) {
+internal fun WelcomeMoment(still: Boolean, onDone: () -> Unit) {
     val message = tr(R.string.welcome_message)
     val words = remember(message) { message.split(' ').filter { it.isNotBlank() } }
     val scope = rememberCoroutineScope()

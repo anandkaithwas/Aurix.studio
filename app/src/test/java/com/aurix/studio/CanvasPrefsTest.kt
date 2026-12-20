@@ -96,21 +96,21 @@ class CanvasPrefsTest {
      */
     @Test fun aNewInstallsOwnDefaults() = runBlocking {
         val names = NewInstall.on + NewInstall.motion
-        assertEquals(listOf("canvas_fills_background", "pause_fade", "artist_you", "finish_lyric", "album_hero_cover", "canvas_lyrics"), NewInstall.on)
+        assertEquals(listOf("canvas_fills_background", "pause_fade", "artist_you", "album_hero_cover", "canvas_lyrics"), NewInstall.on)
         assertEquals(listOf("cover_flight", "cover_flight_back", "backdrop_fade"), NewInstall.motion)
         for (n in names) assertTrue("$n is stored", n in repo.allKeyNames)
         // The data classes keep them off.
-        assertEquals(List(9) { false }, on(AppSettings()))
+        assertEquals(List(8) { false }, on(AppSettings()))
         // Not onboarded: nothing written.
         repo.setOnboarded(false); repo.editNow { }
-        assertEquals(List(9) { false }, on(read { true }))
+        assertEquals(List(8) { false }, on(read { true }))
         assertTrue(repo.forBackup(settings = true, accounts = false).keys.none { it in names })
         // Onboarded on a fresh store: all of them.
         repo.setOnboarded(true)
-        assertEquals(List(9) { true }, on(read { it.onboarded }))
+        assertEquals(List(8) { true }, on(read { it.onboarded }))
     }
 
-    /** The nine, in [NewInstall]'s order ([NewInstall.on], then [NewInstall.motion]). */
+    /** The eight, in [NewInstall]'s order ([NewInstall.on], then [NewInstall.motion]). */
     private fun on(s: AppSettings) = listOf(
         s.behavior.canvas.fillsBackground, s.sound.pauseFade, s.behavior.artistYou, s.view.albumHeroCover, s.behavior.canvas.lyrics,
         s.view.coverFlight, s.view.coverFlightBack, s.view.backdropFade,

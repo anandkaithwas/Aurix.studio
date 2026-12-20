@@ -17,10 +17,10 @@ Lyrics that light up word by word, mixes made on your phone, and no ads or track
 [What's new](../../releases/latest) · [All changes](CHANGELOG.md)
 
 
-<img src="docs/screenshots/home.jpg" width="24%" alt="Home with the Replay card, shortcuts and Made for you">
+<img src="docs/screenshots/home.jpg" width="24%" alt="Home with shortcuts and Aurix Mixes">
 <img src="docs/screenshots/player.jpg" width="24%" alt="Now playing, colored by the album art">
 <img src="docs/screenshots/lyrics.jpg" width="24%" alt="Lyrics that light up word by word">
-<img src="docs/screenshots/sing.jpg" width="24%" alt="Sing: the voice taken out of the song">
+<img src="docs/screenshots/sing.jpg" width="24%" alt="Open Mic: the voice taken out of the song">
 
 </div>
 
@@ -55,7 +55,7 @@ It just plays: this release is about the song you picked playing, and playing on
 - **"This song can't be played" on one Wi-Fi network:** Aurix.Studio tries another way and remembers what worked there.
 - **Is playback working?** A check in Settings → Backup & about that says, in plain words, what works on your phone and network.
 - **The right lyrics:** another song's lyrics are refused, and missing lyrics come back sooner.
-- **Keep lyrics showing:** the line being sung stays over a full-screen Canvas.
+- **Keep lyrics showing:** the line being sung stays over full-screen Live Loops.
 - **Lighter:** the open player asks less of the phone's processor.
 
 Everything is worked out on your phone. See every change in the [changelog](CHANGELOG.md).
@@ -65,7 +65,7 @@ Everything is worked out on your phone. See every change in the [changelog](CHAN
 <table>
 <tr>
 <td width="25%"><img src="docs/screenshots/lyrics.jpg" alt="Word-by-word lyrics"></td>
-<td width="25%"><img src="docs/screenshots/immersive.jpg" alt="Immersive mode"></td>
+<td width="25%"><img src="docs/screenshots/immersive.jpg" alt="Theatre mode"></td>
 <td width="50%">
 
 ### Lyrics, word by word
@@ -74,32 +74,22 @@ Lyrics from ten sources, with translations and pronunciation for languages like 
 </td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/sing.jpg" alt="Sing"></td>
-<td><img src="docs/screenshots/dj.jpg" alt="DJ mode in the queue"></td>
+<td><img src="docs/screenshots/sing.jpg" alt="Open Mic"></td>
+<td><img src="docs/screenshots/dj.jpg" alt="AI DJ in the queue"></td>
 <td>
 
-### Sing and DJ mode
-**Sing** takes the singer's voice out of the song, so you can sing along to the real track. **DJ mode** puts your queue in an order where each song blends into the next.
+### Open Mic and AI DJ
+**Open Mic** takes the singer's voice out of the song, so you can sing along to the real track. **AI DJ** has a tab of its own: it starts a set from your songs and puts them in an order where each one blends into the next.
 
 </td>
 </tr>
 <tr>
 <td><img src="docs/screenshots/home.jpg" alt="Home"></td>
-<td><img src="docs/screenshots/mix.jpg" alt="A Daily Mix"></td>
+<td><img src="docs/screenshots/mix.jpg" alt="A Daily Wave"></td>
 <td>
 
 ### Mixes made on your phone
-Daily Mixes, new music from your artists, and a radio that keeps playing when your queue ends. Your listening history never leaves your phone.
-
-</td>
-</tr>
-<tr>
-<td><img src="docs/screenshots/replay.jpg" alt="Replay"></td>
-<td><img src="docs/screenshots/rewind.jpg" alt="Rewind story"></td>
-<td>
-
-### Replay and Rewind
-See your top songs, artists and genres for any time you pick. Every December, you get a **Rewind** story of your year to share.
+Daily Waves, new music from your artists, and a radio that keeps playing when your queue ends. Your listening history never leaves your phone.
 
 </td>
 </tr>
@@ -127,10 +117,10 @@ Make playlists and save albums without signing in. Or sign in to sync your likes
 
 ### Aurix.Studio on your TV
 
-Big lyrics, music videos and Sing, with screens made for a remote. Your phone can act as the remote too, and sign the TV in for you.
+Big lyrics, music videos and Open Mic, with screens made for a remote. Your phone can act as the remote too, and sign the TV in for you.
 
 <p align="center">
-<img src="docs/screenshots/tv-home.jpg" width="49%" alt="Aurix.Studio TV's Home: Quick picks and holiday mixes">
+<img src="docs/screenshots/tv-home.jpg" width="49%" alt="Aurix.Studio TV's Home: Jump In and holiday mixes">
 <img src="docs/screenshots/tv-player.jpg" width="49%" alt="Aurix.Studio TV's full-screen player">
 </p>
 
@@ -138,18 +128,18 @@ Big lyrics, music videos and Sing, with screens made for a remote. Your phone ca
 
 | | |
 |---|---|
-| **Make it yours** | Colors, fonts, icons, backgrounds, and layouts for the player and lyrics. Save them as a Look, share it, or try one from the community. |
+| **Make it yours** | Colors, fonts, icons, backgrounds, and layouts for the player and lyrics. Save them as a Vibe, share it, or try one from the community. |
 | **Lock screen player** | Turn it on to see the cover, controls and lyrics on your lock screen. |
 | **Offline** | Download songs with their lyrics and covers. Aurix.Studio can also download songs you'll likely play next, and it plays your own music files. Artist pages work offline too. |
 | **Sound** | Equalizer, headphone correction, even volume between songs, crossfades, speed and pitch, and lossless playback of your own files. |
 | **Play anywhere** | Send music to Chromecast, Google TV and other speakers and TVs on your Wi-Fi. Control Aurix.Studio from a browser, or move playback to another phone. |
-| **Listen together** | Phones on the same Wi-Fi play in step, and friends can add songs to your queue. Make a shared Blend playlist with a friend from a QR code. |
+| **Sync Party** | Phones on the same Wi-Fi play in step, and friends can add songs to your queue. Make a shared Duo Mix playlist with a friend from a QR code. |
 | **Music videos** | Switch any song to its official video in one tap, with the lyrics still in sync. |
 | **Bring your history** | Bring in your plays from YouTube Music or Last.fm. They stay on your phone. |
 | **Connect other services** | Optional Last.fm scrobbling. |
 | **Android Auto** | Your library, your mixes, and lyrics on the car screen. |
 | **Your language** | Aurix.Studio comes in 31 languages. They were translated by AI (Claude), so [corrections are welcome](CONTRIBUTING.md#translations). |
-| **Slower phones** | Performance mode is one switch that makes Aurix.Studio much lighter to run. |
+| **Slower phones** | Lite mode is one switch that makes Aurix.Studio much lighter to run. |
 
 <img src="docs/screenshots/android-auto-lyrics.jpg" width="600" alt="Aurix.Studio on Android Auto, the sung line shown in place of the song title">
 
@@ -169,7 +159,7 @@ Aurix.Studio connects directly from your phone to YouTube Music, to lyric servic
 - **Share to LRCLIB** sends lyrics you synced yourself to [LRCLIB](https://lrclib.net), only when you tap it. It shows you everything first: the song's title, artist, album, length and the lyrics. No account and nothing about you.
 - **Extras you turn on,** such as Last.fm, Wikipedia bios and RSS podcasts, talk to those services.
 
-Listen Together, Blend and moving playback to another phone only talk to other devices on your Wi-Fi, and only while they're open.
+Sync Party, Duo Mix and moving playback to another phone only talk to other devices on your Wi-Fi, and only while they're open.
 
 ## Help out
 
@@ -181,7 +171,7 @@ Aurix.Studio doesn't copy artwork, fonts or code from other apps, but many of it
 
 **Ideas**
 
-- **Apple Music:** artist pages, starred album tracks, artist name styles, animated covers and Sing's controls. **BitChord**, itself modeled on Apple Music, inspired the player.
+- **Apple Music:** artist pages, starred album tracks, artist name styles, animated covers and Open Mic's controls. **BitChord**, itself modeled on Apple Music, inspired the player.
 - **Apple's Handoff:** playing on and moving music between devices. Open-source projects such as [pychromecast](https://github.com/home-assistant-libs/pychromecast) and [node-castv2](https://github.com/thibauts/node-castv2) document how Google Cast works.
 
 **Sources and code**
@@ -192,7 +182,7 @@ Aurix.Studio doesn't copy artwork, fonts or code from other apps, but many of it
 - **Playlist import:** handed off to [TuneMyMusic](https://www.tunemymusic.com), a separate service. Aurix.Studio shares nothing with it.
 - **Signed-in playback:** [yt-dlp's EJS solver](https://github.com/yt-dlp/ejs) (Unlicense), with [meriyah](https://github.com/meriyah/meriyah) and [astring](https://github.com/davidbonnet/astring).
 - **Song recognition:** Shazam's service, with the fingerprint code ported from [SongRec](https://github.com/marin-m/SongRec) (GPL-3.0).
-- **Sing:** Deezer's [Spleeter](https://github.com/deezer/spleeter) model (MIT), converted by [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), on [ONNX Runtime](https://github.com/microsoft/onnxruntime).
+- **Open Mic:** Deezer's [Spleeter](https://github.com/deezer/spleeter) model (MIT), converted by [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), on [ONNX Runtime](https://github.com/microsoft/onnxruntime).
 - **Headphone correction:** [AutoEq](https://github.com/jaakkopasanen/AutoEq) (MIT).
 - **Fonts:** Outfit, Manrope, Plus Jakarta Sans, Urbanist, Nunito, Fraunces, Geist Mono, Atkinson Hyperlegible Next and OpenDyslexic, all under the SIL Open Font License.
 - **Libraries:** [NewPipe Extractor](https://github.com/TeamNewPipe/NewPipeExtractor), [Haze](https://github.com/chrisbanes/haze), [Coil](https://coil-kt.github.io/coil/), Media3 ExoPlayer and more. The app lists them all with their licenses in Settings → Backup & about → Open-source licenses.

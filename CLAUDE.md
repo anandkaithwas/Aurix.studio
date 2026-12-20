@@ -34,7 +34,7 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 | Area | Place in `app/src/main/java/com/aurix/studio/` |
 |---|---|
 | Wiring of all classes, by hand (no Hilt or Dagger) | `AppContainer.kt` |
-| Playback, DJ mode, Sing, Android Auto | `playback/` |
+| Playback, AI DJ, Open Mic, Android Auto | `playback/` |
 | YouTube Music requests and parsing | `data/innertube/`, `data/stream/` |
 | Lyrics | `data/lyrics/` |
 | Suggestions and their language rule | `data/foryou/`, `data/lang/` |
@@ -48,7 +48,33 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 - Suggest only Hindi, Bhojpuri, Punjabi and Haryanvi music. Other languages appear only when searched for. Search, the
   library, playlists and history are never filtered.
 - Visible text says Aurix.Studio, never Prism. Internal class names such as `PrismTheme` and `PrismDatabase` stay.
+- Replay is gone on purpose (Rewind, recaps, milestones, its widgets and notices). Play history stays: the mixes and the AI DJ
+  use it. The AI DJ has Replay's tab. There is no artist picker.
+- Features have their own names, the same in all languages (table below). Never show Prism's names for them.
 - Keep the credit to Prism and the GPL text on the licences page and in the README: the licence requires it.
+
+### Feature names
+
+The code keeps the old names (`sing/`, `LookStore`, `Canvas`); only the text on screen changed.
+
+| In the code | On screen | In the code | On screen |
+|---|---|---|---|
+| Sing | Open Mic | Immersive mode | Theatre mode |
+| DJ mode | AI DJ | Performance mode | Lite mode |
+| Smart Shuffle | Flow Shuffle | Smart Downloads | Offline Boost |
+| Made for you | Aurix Mixes | Daily Mix | Daily Wave |
+| Release Radar | Fresh Drops | Quick picks | Jump In |
+| Speed dial | Quick Grid | On repeat | Heavy Rotation |
+| Repeat rewind | Throwbacks | Forgotten favorites | Rediscover |
+| New to you | First Listen | Deep cuts | Hidden Gems |
+| On this day | Time Machine | Best part | Peak Moment |
+| Look | Vibe | Canvas | Live Loops |
+| Blend | Duo Mix | Listen together | Sync Party |
+| Connect | Aurix Link | Spatial | Aurix Surround |
+| Handoff | Device Switch | Bring your history | History Import |
+| Saved while playing | Play Cache | Guide | Handbook |
+| First steps | Quick Start | Split light | Aurix Colors |
+| Your light | Halo | Spectrum / White light | Vivid / Pearl |
 
 ## Rules that must not break
 
@@ -58,8 +84,8 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 - A new library needs a GPL-compatible licence and an entry in `ui/screens/LicensesPage.kt`.
 - No tracking or analytics. Never send the YouTube session to another service.
 - Never change the application ID or the signing key: installed apps could no longer update.
-- `sync-upstream.yml` merges Prism into `main` every day by itself. After a sync, check that Spotify, Discord or the
-  Prism name did not come back.
+- `sync-upstream.yml` merges Prism into `main` every day by itself. After a sync, check that Spotify, Discord, Replay,
+  the artist picker, the Prism name or its feature names did not come back.
 
 ## Finishing a change
 

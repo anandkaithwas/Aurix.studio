@@ -216,12 +216,9 @@ open class MainActivity : ComponentActivity() {
                 com.aurix.studio.ui.player.LocalPip provides inPip.value,
                 com.aurix.studio.ui.theme.LocalWindowLayout provides com.aurix.studio.ui.theme.rememberWindowLayout(),
             ) {
-                androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
-                    PrismRoot(deepLink)
-                    // Opened by hand, not by a link or after a turn of the phone: hello first, while Home loads behind it.
-                    var welcoming by rememberSaveable { mutableStateOf(savedInstanceState == null && deepLink.value == null) }
-                    if (welcoming) com.aurix.studio.ui.WelcomeMoment(c.settings.current) { welcoming = false }
-                }
+                // Opened by hand, not by a link or after a turn of the phone: hello first, while Home loads behind it.
+                var welcoming by rememberSaveable { mutableStateOf(savedInstanceState == null && deepLink.value == null) }
+                PrismRoot(deepLink, welcoming) { welcoming = false }
             }
         }
         quietGraphicsLayers()
@@ -470,7 +467,7 @@ private fun rememberArtworkColor(song: Song?, settings: com.aurix.studio.data.pr
 }
 
 @Composable
-private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
+private fun PrismRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWelcomed: () -> Unit) {
     val c = LocalContainer.current
     val settings by c.settings.flow.collectAsState()
     val song by c.player.currentSong.collectAsState()
@@ -1026,6 +1023,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                 }
             }
         }
+        if (welcoming) com.aurix.studio.ui.WelcomeMoment(still = settings.reduceMotion, onDone = onWelcomed)
     }
 }
 

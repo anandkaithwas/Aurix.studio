@@ -102,8 +102,5 @@ class HistoryRulesTest {
             assertTrue("$it is listed as not a Look", it in repo.notLookNames)
             assertTrue("$it isn't in a Look", it !in repo.lookKinds)
         }
-        // The Replay looks (#286, #287) are part of one.
-        assertEquals('s', repo.lookKinds["replay_card_graph"])
-        assertEquals('b', repo.lookKinds["replay_story_font"])
     }
 }

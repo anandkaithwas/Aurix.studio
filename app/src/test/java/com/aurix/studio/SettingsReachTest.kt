@@ -158,8 +158,6 @@ class SettingsReachTest {
         mapOf(
             "home_header" to "Customize Home",
             "home_header_height" to "Customize Home",
-            "replay_theme_colors" to SettingsPageId.RECOMMENDATIONS_HISTORY.title,
-            "replay_story_font" to SettingsPageId.RECOMMENDATIONS_HISTORY.title,
         )
     }
 

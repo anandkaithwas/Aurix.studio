@@ -152,7 +152,7 @@ class SupportAsksTest {
         assertTrue(taken.toString(), "shared_prefs/${SupportMarks.PREFS}.xml" in taken)
         assertFalse("not with the history alone", "shared_prefs/${SupportMarks.PREFS}.xml" in Backup.filesToBackUp(data, app.filesDir, setOf(BackupPart.HISTORY)).map { it.relativeTo(data).invariantSeparatorsPath })
         val saved = file.readText()
-        assertTrue(saved, "home_hours" in saved && "rewind_year" in saved)
+        assertTrue(saved, "home_hours" in saved && "whats_new_68" in saved)
 
         // Restored on a phone that never asked: the backup's marks are put in place.
         file.writeText("""<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map />""")
@@ -161,7 +161,7 @@ class SupportAsksTest {
         File(app.filesDir, "restore_pending/shared_prefs/${SupportMarks.PREFS}.xml").writeText(saved)
         Backup.applyPending(app)
         val back = file.readText()
-        assertTrue(back, "home_hours" in back && "rewind_year" in back)
+        assertTrue(back, "home_hours" in back && "whats_new_68" in back)
 
         // The switch is a setting: a settings backup holds it and puts it back.
         val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default)

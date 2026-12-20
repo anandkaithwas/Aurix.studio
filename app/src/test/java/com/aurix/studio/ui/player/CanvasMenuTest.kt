@@ -129,7 +129,7 @@ class CanvasMenuTest {
         assertEquals(tr(R.string.animated_cover), menuLabel(MenuAction.ANIMATED_COVER))
         assertEquals(tr(R.string.prism_canvas), menuLabel(MenuAction.CANVAS))
         // The menu retains the two supported local Canvas controls.
-        assertEquals("Aurix.Studio Canvas", tr(R.string.prism_canvas))
+        assertEquals("Live Loops", tr(R.string.prism_canvas))
         assertEquals(2, setOf(menuLabel(MenuAction.ANIMATED_COVER), menuLabel(MenuAction.CANVAS)).size)
     }
 

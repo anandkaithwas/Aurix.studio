@@ -133,7 +133,7 @@ class SettingsKitAdoptionTest {
         show(SettingsPageId.RECOMMENDATIONS_HISTORY)
         assertActions(
             actions = listOf(tr(R.string.make_my_mixes_again), tr(R.string.forget_skipped_suggestions)),
-            links = listOf(tr(R.string.your_artists), tr(R.string.exclusions)),
+            links = listOf(tr(R.string.exclusions)),
         )
     }
 

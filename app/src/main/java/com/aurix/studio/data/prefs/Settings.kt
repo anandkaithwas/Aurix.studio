@@ -1601,32 +1601,32 @@ object HomeSections {
 
     val defaults = listOf(
         HomeSectionConfig(GREETING, TILES_TITLE, style = SectionStyle.HERO),
-        HomeSectionConfig(QUICK_PICKS, "Quick picks", style = SectionStyle.LIST),
-        HomeSectionConfig(MADE_FOR_YOU, "Made for you"),
+        HomeSectionConfig(QUICK_PICKS, "Jump In", style = SectionStyle.LIST),
+        HomeSectionConfig(MADE_FOR_YOU, "Aurix Mixes"),
         HomeSectionConfig(NEW_RELEASES, NEW_RELEASES_TITLE),
         HomeSectionConfig(RECENT, "Recently played"),
         HomeSectionConfig(GENRES, "Your top genres", style = SectionStyle.GRID),
         HomeSectionConfig(MOODS, "Moods & genres", style = SectionStyle.GRID),
         HomeSectionConfig(LIKED, "Liked songs"),
         HomeSectionConfig(DOWNLOADS, "Downloads", visible = false),
-        HomeSectionConfig(SPEED_DIAL, "Speed dial", style = SectionStyle.GRID),
-        HomeSectionConfig(ON_REPEAT, "On repeat"),
-        HomeSectionConfig(REPEAT_REWIND, "Repeat rewind"),
-        HomeSectionConfig(FORGOTTEN, "Forgotten favorites"),
+        HomeSectionConfig(SPEED_DIAL, "Quick Grid", style = SectionStyle.GRID),
+        HomeSectionConfig(ON_REPEAT, "Heavy Rotation"),
+        HomeSectionConfig(REPEAT_REWIND, "Throwbacks"),
+        HomeSectionConfig(FORGOTTEN, "Rediscover"),
         HomeSectionConfig(SEASONAL, "Holiday music"),
-        HomeSectionConfig(NEW_TO_YOU, "New to you"),
-        HomeSectionConfig(DEEP_CUTS, "Deep cuts"),
-        HomeSectionConfig(ON_THIS_DAY, "On this day"),
+        HomeSectionConfig(NEW_TO_YOU, "First Listen"),
+        HomeSectionConfig(DEEP_CUTS, "Hidden Gems"),
+        HomeSectionConfig(ON_THIS_DAY, "Time Machine"),
     )
 
     /** What a fresh install's Home shows (and what Reset goes back to). */
     val initial = listOf(
         HomeSectionConfig(GREETING, TILES_TITLE, style = SectionStyle.HERO),
-        HomeSectionConfig(QUICK_PICKS, "Quick picks", style = SectionStyle.LIST),
+        HomeSectionConfig(QUICK_PICKS, "Jump In", style = SectionStyle.LIST),
         HomeSectionConfig(SEASONAL, "Holiday music"),
-        HomeSectionConfig(MADE_FOR_YOU, "Made for you"),
+        HomeSectionConfig(MADE_FOR_YOU, "Aurix Mixes"),
         HomeSectionConfig(NEW_RELEASES, NEW_RELEASES_TITLE),
-        HomeSectionConfig(ON_REPEAT, "On repeat"),
+        HomeSectionConfig(ON_REPEAT, "Heavy Rotation"),
         HomeSectionConfig("${YT_PREFIX}mixed for you", "Mixed for you"),
     )
 
@@ -1636,7 +1636,7 @@ object HomeSections {
      */
     fun withNewSections(
         layout: List<HomeSectionConfig>,
-        sections: List<HomeSectionConfig> = listOf(HomeSectionConfig(MADE_FOR_YOU, "Made for you"), HomeSectionConfig(NEW_RELEASES, NEW_RELEASES_TITLE)),
+        sections: List<HomeSectionConfig> = listOf(HomeSectionConfig(MADE_FOR_YOU, "Aurix Mixes"), HomeSectionConfig(NEW_RELEASES, NEW_RELEASES_TITLE)),
         after: String = QUICK_PICKS,
     ): List<HomeSectionConfig> {
         val add = sections.filter { n -> layout.none { it.key == n.key } }
@@ -1654,7 +1654,7 @@ object HomeSections {
         val old = layout.indexOfFirst { it.key == YOUR_MIXES }
         if (old < 0) return layout
         if (layout.any { it.key == MADE_FOR_YOU }) return layout.filterNot { it.key == YOUR_MIXES }
-        return layout.toMutableList().apply { this[old] = this[old].copy(key = MADE_FOR_YOU, title = "Made for you") }
+        return layout.toMutableList().apply { this[old] = this[old].copy(key = MADE_FOR_YOU, title = "Aurix Mixes") }
     }
 
     /**
@@ -3467,7 +3467,7 @@ class SettingsRepository(
         // Made on the phone (1.7): On repeat and Mixes from your music, after Made for you.
         once("home_sections_local") {
             HomeSections.withNewSections(
-                it, listOf(HomeSectionConfig(HomeSections.ON_REPEAT, "On repeat")),
+                it, listOf(HomeSectionConfig(HomeSections.ON_REPEAT, "Heavy Rotation")),
                 after = HomeSections.MADE_FOR_YOU,
             )
         }

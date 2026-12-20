@@ -121,7 +121,7 @@ home_header|String|NONE: homeHeader=NONE
 home_header_height|String|SHORT: homeHeaderHeight=SHORT
 home_header_picture|String|v_home_header_picture: homeHeaderPicture=v_home_header_picture
 home_hide_kinds|String|v_home_hide_kinds: homeHideKinds=[v_home_hide_kinds]
-home_layout|String|[{"key":"local:quick_picks","title":"Quick picks","visible":false,"style":"CAROUSEL","name":null,"art":null,"tile":true}]: homeLayout=[HomeSectionConfig(key=local:quick_picks, title=Quick picks, visible=false, style=CAROUSEL, name=null, art=null, tile=true)]
+home_layout|String|[{"key":"local:quick_picks","title":"Quick picks","visible":false,"style":"CAROUSEL","name":null,"art":null,"tile":true}]: homeLayout=[HomeSectionConfig(key=local:quick_picks, title=Jump In, visible=false, style=CAROUSEL, name=null, art=null, tile=true)]
 home_playlists|String|[{"id":"PL1","title":"A playlist","thumbnail":null}]: homePlaylists=[PinnedPlaylist(id=PL1, title=A playlist, thumbnail=null)]
 home_podcasts_button|Boolean|true/false: homePodcastsButton=true/false
 home_recent_tiles|Integer|3125: homeRecentTiles=3125
@@ -537,7 +537,7 @@ homeHeaderHeight=SHORT
 homeHeaderPicture=v_home_header_picture
 homeHideKinds=[v_home_hide_kinds]
 homeLayout=[HomeSectionConfig(key=local:liked, title=Liked, visible=false, style=CAROUSEL, name=null, art=null, tile=false)]
-homeLayout=[HomeSectionConfig(key=local:quick_picks, title=Quick picks, visible=false, style=CAROUSEL, name=null, art=null, tile=true)]
+homeLayout=[HomeSectionConfig(key=local:quick_picks, title=Jump In, visible=false, style=CAROUSEL, name=null, art=null, tile=true)]
 homePlaylists=[PinnedPlaylist(id=PL1, title=A playlist, thumbnail=null)]
 homePodcastsButton=true
 homeRecentTiles=3125

@@ -6,7 +6,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.click
 import com.aurix.studio.ui.WELCOME_TAG
-import com.aurix.studio.ui.WelcomeMomentContent
+import com.aurix.studio.ui.WelcomeMoment
 import com.aurix.studio.ui.theme.PrismTheme
 import com.aurix.studio.data.prefs.AppSettings
 import org.junit.Assert.assertEquals
@@ -26,7 +26,7 @@ class WelcomeMomentTest {
 
     private fun show(still: Boolean) {
         compose.mainClock.autoAdvance = false
-        compose.setContent { PrismTheme(AppSettings(), artworkColor = null) { WelcomeMomentContent(still) { done++ } } }
+        compose.setContent { PrismTheme(AppSettings(), artworkColor = null) { WelcomeMoment(still) { done++ } } }
         compose.mainClock.advanceTimeByFrame()
     }
 

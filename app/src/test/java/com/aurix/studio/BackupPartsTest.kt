@@ -283,7 +283,6 @@ class BackupPartsTest {
         assertEquals(null, Backup.filePart("datastore"))
         assertEquals(null, Backup.filePart("diagnostics"))
         assertEquals(null, Backup.prefsPart("premium_quality"))
-        assertEquals(BackupPart.HISTORY, Backup.prefsPart("milestones"))
         assertEquals(BackupPart.HISTORY, Backup.prefsPart("search"))
         assertEquals(BackupPart.LIBRARY, Backup.prefsPart("artist_prefs"))
         assertEquals(BackupPart.SETTINGS, Backup.prefsPart("icon_style"))

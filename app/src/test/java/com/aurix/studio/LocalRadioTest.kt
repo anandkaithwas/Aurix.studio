@@ -116,7 +116,7 @@ class LocalRadioTest {
         val onlyOld = listOf(HomeSectionConfig("x", "X"), HomeSectionConfig(HomeSections.YOUR_MIXES, "Mixes from your music", style = com.aurix.studio.data.prefs.SectionStyle.GRID))
         val merged = HomeSections.mergeYourMixes(onlyOld)
         assertEquals(listOf("x", HomeSections.MADE_FOR_YOU), merged.map { it.key })
-        assertEquals("Made for you", merged[1].title)
+        assertEquals("Aurix Mixes", merged[1].title)
         assertEquals(com.aurix.studio.data.prefs.SectionStyle.GRID, merged[1].style)
         assertTrue(HomeSections.initial.none { it.key == HomeSections.YOUR_MIXES } && HomeSections.defaults.none { it.key == HomeSections.YOUR_MIXES })
     }

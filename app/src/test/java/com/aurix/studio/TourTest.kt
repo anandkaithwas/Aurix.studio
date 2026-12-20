@@ -258,7 +258,7 @@ class TourTest {
         assertEquals(com.aurix.studio.ui.Routes.BRING_HISTORY, new[0].showMe)
         assertEquals("settings/library?find=History", new[1].showMe)
         // Short pages: a few points each.
-        assertTrue(new.all { it.points.size in 2..5 })
+        assertTrue(new.all { it.points.size in 1..5 })
     }
 
     /** 1.8.2 (build 57): the lock screen player has its page, which opens where it's switched on. */

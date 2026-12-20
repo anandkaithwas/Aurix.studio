@@ -183,7 +183,7 @@ class SettingsIndexTest {
         org.junit.Assert.assertEquals(com.aurix.studio.ui.Routes.CATALOGUE + "?find=" + com.aurix.studio.tr(R.string.options), e.opens)
         org.junit.Assert.assertEquals(com.aurix.studio.tr(R.string.customize_home), e.pageTitle)
         // Still found by the page's name, and still says what to turn off first.
-        assertTrue(SettingsIndex.search("customize home speed dial").contains(e))
+        assertTrue(SettingsIndex.search("customize home quick grid").contains(e))
         assertTrue(e.needs != null)
         // Every other result opens a settings page at its group, as before (1.8.4: the page of the map it's on now).
         val haptics = SettingsIndex.entries.first { it.title == "Haptics" }
