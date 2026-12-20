@@ -90,6 +90,7 @@ fun androidx.compose.ui.test.junit4.ComposeTestRule.openSettingsPage(page: Setti
 
 /** On the Settings root: taps [page]'s row and waits for the page (it opens at its top, its large title showing). */
 fun androidx.compose.ui.test.junit4.ComposeTestRule.openFromSettingsRoot(page: SettingsPageId) {
+    if (page in com.aurix.studio.ui.screens.settings.stylePages) clickWhenFound(androidx.compose.ui.test.SemanticsMatcher.expectValue(com.aurix.studio.ui.screens.settings.SettingsRootEntry, com.aurix.studio.ui.screens.settings.STYLE_STUDIO), 15_000)
     clickWhenFound(settingsRootRow(page), 15_000)
     waitUntil(10_000) { onAllNodes(hasTestTag(SettingsTags.PAGE_TITLE) and androidx.compose.ui.test.hasText(page.title)).fetchSemanticsNodes().isNotEmpty() }
     waitForIdle()

@@ -26,6 +26,7 @@ object Routes {
     const val SEARCH = "search"
     const val LIBRARY = "library"
     const val SETTINGS = "settings"
+    const val STYLE_STUDIO = "style_studio"
     const val EQ = "eq"
     const val DJ = "dj"
     const val CATALOGUE = "catalogue"

@@ -102,7 +102,7 @@
     <string name="save">I-save</string>
     <string name="cancel">Kanselahin</string>
     <string name="share_2">I-share ang %1$s</string>
-    <string name="scan_it_in_prism_settings_customize">I-scan ito sa Aurix.Studio: Mga Setting → Mga Vibe → Kumuha ng Vibe</string>
+    <string name="scan_it_in_prism_settings_customize">I-scan ito sa Aurix.Studio: Mga Setting → Style Studio → Mga Vibe → Kumuha ng Vibe</string>
     <string name="too_much_for_a_qr_code">Masyadong marami para sa QR code: ipadala ito bilang text o file</string>
     <string name="codes_leave_out_photos_and_your">Hindi kasama sa mga code ang mga larawan at sarili mong font; kaya itong dalhin ng file.</string>
     <string name="here_s_my_prism_look_share">Heto ang Aurix.Studio Vibe ko, \"%1$s\". I-share ang mensaheng ito sa Aurix.Studio para makita ito:\n\n%2$s</string>
@@ -421,7 +421,7 @@
     <string name="point_at_your_friend_s_blend">Itutok sa Duo Mix code ng kaibigan mo</string>
     <string name="prism_needs_the_camera_to_scan">Kailangan ng Aurix.Studio ang camera para mag-scan ng code</string>
     <string name="allow_the_camera">Payagan ang camera</string>
-    <string name="customize_home">I-customize ang Home</string>
+    <string name="customize_home">Home Mixer</string>
     <string name="tv_home_editor_how">Ipinapakita o itinatago ng OK ang isang row. Para ilipat ito, piliin ang Ilipat sa tabi nito (o pindutin nang matagal ang OK), saka Taas o Baba.</string>
     <string name="tv_home_moving">Inililipat ang %1$s: dinadala ito ng Taas at Baba, inilalapag ito ng OK.</string>
     <string name="tv_home_move">Ilipat ang %1$s</string>
@@ -704,7 +704,7 @@
     <string name="top_color">Kulay sa itaas</string>
     <string name="bottom_color">Kulay sa ibaba</string>
     <string name="change_the_color">Palitan ang kulay na %1$s</string>
-    <string name="equalizer">Equalizer</string>
+    <string name="equalizer">AI Equalizer</string>
     <string name="on">On · %1$s</string>
     <string name="t_10_band_equalizer">10-band equalizer · %1$s</string>
     <string name="custom">Custom</string>
@@ -984,7 +984,6 @@
     <string name="the_page_came_back_empty">Walang laman ang ibinalik na page</string>
     <string name="your_music_refracted">Ang musika mo, sa paraan mo.</string>
     <string name="make_a_prism_account">Gumawa ng Aurix.Studio Account</string>
-    <string name="kept_on_this_phone_no_email">Nakatago sa phone na ito. Walang email, walang password, walang server.</string>
     <string name="sign_in_with_google">Mag-sign in gamit ang Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1084,7 +1083,7 @@
     <string name="in_the_middle">Sa gitna</string>
     <string name="title_size">Laki ng pamagat</string>
     <string name="title_weight">Kapal ng pamagat</string>
-    <string name="light_is_prism_s_own_and">Sariling estilo ng Aurix.Studio ang Light, at sinusunod nito ang Text at mga icon → Kapal. Pinakakapal din ng Bold ang pangalan ng artist.</string>
+    <string name="light_is_prism_s_own_and">Sariling estilo ng Aurix.Studio ang Light, at sinusunod nito ang Type Desk → Kapal. Pinakakapal din ng Bold ang pangalan ng artist.</string>
     <string name="scrolling_titles">Gumagalaw na pamagat</string>
     <string name="a_long_title_scrolls_across_off">Gumagalaw pahalang ang mahabang pamagat (off: nagtatapos ito sa …)</string>
     <string name="times_under_the_progress_bar">Oras sa ilalim ng progress bar</string>
@@ -1228,16 +1227,16 @@
     <string name="glass_backgrounds">Glass at mga background</string>
     <string name="blur_backgrounds_motion">blur background galaw motion</string>
     <string name="each_part">Bawat bahagi</string>
-    <string name="tabs_mini_player">Mga tab at mini player</string>
+    <string name="tabs_mini_player">Bar Desk</string>
     <string name="layout_navigation_tab_bar_bottom_bar">layout navigation tab bar bottom bar mini player mga page</string>
-    <string name="home_library">Home at Library</string>
+    <string name="home_library">Home Desk</string>
     <string name="home_screen_library_look_views">home screen library itsura look view</string>
     <string name="now_playing_look_layout_cover">nagpe-play now playing itsura look layout cover</string>
     <string name="lyrics_look_style_colors">lyrics itsura look istilo style kulay colors</string>
     <string name="looks">Vibes</string>
     <string name="theme_preset_save_switch_share_style">theme preset i-save lumipat i-share istilo style outfit skin itsura</string>
-    <string name="customize_this">I-customize ito</string>
-    <string name="customize_by_tapping">I-customize sa pag-tap</string>
+    <string name="customize_this">Touch Up</string>
+    <string name="customize_by_tapping">Touch Up</string>
     <string name="edit_mode_customise_tap_long_press">edit mode i-customize customize tap pindot nang matagal long press mini player tab bar player seksyon sa home</string>
     <string name="theme_preset_paper_midnight_neon_soft">theme preset paper midnight neon soft studio built in kasama na</string>
     <string name="saved_theme_preset_save_rename_duplicate">naka-save theme preset i-save palitan ang pangalan kopya burahin i-share qr code</string>
@@ -1718,7 +1717,7 @@
     <string name="shown">Ipinapakita</string>
     <string name="customize_prism">I-customize ang Aurix.Studio</string>
     <string name="playback_sound">Playback at tunog</string>
-    <string name="lyrics_sing">Lyrics at Open Mic</string>
+    <string name="lyrics_sing">Lyrics Desk</string>
     <string name="controls_gestures">Mga kontrol at galaw</string>
     <string name="recommendations_replay">Mga rekomendasyon at History</string>
     <string name="downloads_storage_data">Mga download, storage at data</string>
@@ -1749,7 +1748,7 @@
     <string name="solid_bars">Solid na bar</string>
     <string name="reduced_motion">Binawasang galaw</string>
     <string name="save_switch_and_share_whole_looks">Mag-save, magpalit at mag-share ng buong Vibes; araw at gabi</string>
-    <string name="make_it_yours">Gawin itong sa iyo</string>
+    <string name="make_it_yours">Style Studio</string>
     <string name="your_music">Ang musika mo</string>
     <string name="devices">Mga device</string>
     <string name="search_settings">Maghanap sa mga setting</string>
@@ -1851,7 +1850,7 @@
     <string name="more_room_swipe_down_from_the">Mas maluwag; mag-swipe pababa mula sa itaas para makita ito</string>
     <string name="the_clock_battery_and_notification_icons">Nakatago ang orasan, baterya at mga icon ng notification sa itaas habang bukas ang Aurix.Studio. Mag-swipe pababa mula sa gilid sa itaas at sandali silang lalabas. Itinatago rin ng Theatre mode at full-screen na video ang ibang bar, gaya ng dati.</string>
     <string name="never_shows_only_the_icons_words">Palagi: icon at pangalan. Napili: pangalan lang sa tab na kinaroroonan mo. Hindi kailanman: icon lang. Salita lang: pangalan lang.</string>
-    <string name="see_through_lets_the_page_show">Hinahayaan ng Tagusan na makita ang page sa likod ng bar; itinatago ito ng Solid. Ang blur mismo ay galing sa Glass (Theme at mga kulay → Glass).</string>
+    <string name="see_through_lets_the_page_show">Hinahayaan ng Tagusan na makita ang page sa likod ng bar; itinatago ito ng Solid. Ang blur mismo ay galing sa Glass (Color Desk → Glass).</string>
     <string name="slims_down_as_you_scroll">Numinipis habang nag-i-scroll ka</string>
     <string name="swipe_sideways_on_a_tab_s">Mag-swipe patagilid sa page ng tab</string>
     <string name="a_sideways_swipe_on_a_tab">Ang patagilid na swipe sa sariling page ng tab ay pupunta sa katabing tab. Mananatili ang swipe ng mga hilerang nag-i-scroll patagilid (at ng sariling mga page ng Library).</string>
@@ -1861,7 +1860,7 @@
     <string name="swiping_left_skips_too">Lumalaktaw din ang pag-swipe pakaliwa</string>
     <string name="reset_2">I-reset ang %1$s?</string>
     <string name="this_page_s_look_goes_back">Babalik sa default ng Aurix.Studio ang itsura ng page na ito. Mananatili ang lahat ng iba, at ibabalik ito ng I-undo.</string>
-    <string name="bring_it_back_from_customize_home">Ibalik ito mula sa I-customize ang Home</string>
+    <string name="bring_it_back_from_customize_home">Ibalik ito mula sa Home Mixer</string>
     <string name="undo_2">I-undo: %1$s</string>
     <string name="all_settings">Lahat ng setting ng %1$s</string>
     <string name="tick_up_to_tabs_and_hold">I-tsek ang hanggang %1$s tab at pindutin nang matagal ang isa para ilipat; i-tap ang pangalan ng tab para palitan ito. Panatilihin ang Home, Library o Mga Setting, para laging maabot ang Mga Setting.</string>
@@ -2345,14 +2344,14 @@
     <string name="open_them_from_the_button_under">Buksan sila mula sa button sa ilalim ng mga kontrol. Maraming kanta ang umiilaw bawat salita.</string>
     <string name="tap_a_line_to_jump_there">I-tap ang isang linya para tumalon doon</string>
     <string name="their_source_is_at_the_bottom">Nasa ibaba ang source nila: i-tap ito para pumili ng iba, o ayusin ang timing mula sa ⋯</string>
-    <string name="translate_them_or_read_other_scripts">Isalin sila, o basahin ang ibang sulat sa Latin na titik (Mga Setting → Lyrics at Open Mic)</string>
+    <string name="translate_them_or_read_other_scripts">Isalin sila, o basahin ang ibang sulat sa Latin na titik (Mga Setting → Style Studio → Lyrics Desk)</string>
     <string name="karaoke_with_the_song_s_own">Karaoke gamit ang sariling musika ng kanta: tinatanggal ng Aurix.Studio ang boses, sa phone mo.</string>
     <string name="with_the_lyrics_open_tap_the">Habang bukas ang lyrics, i-tap ang mikropono sa kanang ibaba nila</string>
     <string name="hold_it_and_slide_for_how">Pindutin ito nang matagal at i-slide para sa dami ng boses na maiiwan, o wala</string>
     <string name="move_the_key_up_or_down">Itaas o ibaba ang key sa ⋯ ng player → Open Mic</string>
     <string name="let_prism_mix_your_music_songs">Hayaang i-mix ng Aurix.Studio ang musika mo: naghahalo ang mga kanta sa isa\'t isa, nasa tono at nasa beat.</string>
-    <string name="in_the_queue_tap_dj_then">Sa queue, i-tap ang DJ, tapos piliin ang Tuloy-tuloy, Paakyat o Pababa</string>
-    <string name="long_press_an_album_or_playlist">Pindutin nang matagal ang album o playlist → I-play bilang DJ set</string>
+    <string name="in_the_queue_tap_dj_then">Buksan ang tab na AI DJ at i-tap ang Simulan ang AI DJ</string>
+    <string name="long_press_an_album_or_playlist">Pindutin nang matagal ang album o playlist → I-play kasama ang AI DJ</string>
     <string name="crossfade_settings_playback_sound_blends_any">Hinahalo ng Crossfade (Mga Setting → Playback) ang kahit anong dalawang kanta</string>
     <string name="mixes_made_on_your_phone_from">Mga mix na ginawa sa phone mo mula sa mga pinapakinggan mo. Walang lumalabas tungkol sa pakikinig mo.</string>
     <string name="daily_mixes_group_the_artists_you">Pinagpapangkat ng mga Daily Waves ang mga artist na pinapakinggan mo ayon sa kung ano ang bagay sa isa\'t isa</string>
@@ -2378,11 +2377,11 @@
     <string name="control_prism_from_a_browser_on">Kontrolin ang Aurix.Studio mula sa browser sa computer mo</string>
     <string name="hand_what_s_playing_to_another">Ipasa ang nagpe-play sa ibang phone o tablet na may Aurix.Studio</string>
     <string name="prism_takes_its_color_from_what">Kinukuha ng Aurix.Studio ang kulay nito mula sa nagpe-play. Baguhin ito hangga\'t gusto mo.</string>
-    <string name="appearance_the_spectrum_s_colors_or">Theme at mga kulay, Text at mga icon: mga kulay ng liwanag (o simpleng puti), ang accent mo, mga font, icon at background</string>
-    <string name="layout_the_tab_bar_your_tabs">Mga tab at mini player: ang tab bar, mga tab mo at ang mini player</string>
+    <string name="appearance_the_spectrum_s_colors_or">Color Desk, Type Desk: mga kulay ng liwanag (o simpleng puti), ang accent mo, mga font, icon at background</string>
+    <string name="layout_the_tab_bar_your_tabs">Bar Desk: ang tab bar, mga tab mo at ang mini player</string>
     <string name="player_its_background_the_cover_and">Player: ang background nito, ang cover at ang lumalabas dito</string>
     <string name="search_settings_from_the_box_at">Maghanap sa Mga Setting mula sa box sa itaas ng Mga Setting</string>
-    <string name="settings_customize_prism_color_every_choice">Mga Setting → Theme at mga kulay: ipinapakita ng bawat pagpipilian ang itsura nito bago mo ito piliin.</string>
+    <string name="settings_customize_prism_color_every_choice">Mga Setting → Style Studio → Color Desk: ipinapakita ng bawat pagpipilian ang itsura nito bago mo ito piliin.</string>
     <string name="the_light_12_presets_white_black">Ang liwanag: 12 preset, Puti (Itim sa light mode), o sarili mong mga kulay</string>
     <string name="your_accent_any_color_from_a">Ang accent mo: kahit anong kulay, mula sa wheel, code o eyedropper</string>
     <string name="the_page_background_plain_tinted_with">Ang background ng page: simple, may tint ng accent mo, o sariling kulay</string>
@@ -2390,17 +2389,17 @@
     <string name="smaller_things_that_make_prism_yours">Maliliit na bagay na gumagawang sa iyo ang Aurix.Studio.</string>
     <string name="hold_prism_s_icon_for_search">Pindutin nang matagal ang icon ng Aurix.Studio para sa Search, Kilalanin, Mga nagustuhang kanta at Mga Download</string>
     <string name="library_pick_its_tiles_or_put">Library: piliin ang mga tile nito, o unahin ang mga playlist mo (ang edit button sa itaas ng Library)</string>
-    <string name="pin_prism_playlists_to_home_customize">I-pin ang mga Aurix.Studio playlist sa Home (I-customize ang Home → Mga naka-pin na playlist)</string>
+    <string name="pin_prism_playlists_to_home_customize">I-pin ang mga Aurix.Studio playlist sa Home (Home Mixer → Mga naka-pin na playlist)</string>
     <string name="song_credits_in_any_song_s">Credits ng kanta sa menu ng kahit anong kanta</string>
     <string name="see_which_downloads_failed_and_why">Tingnan kung aling mga download ang nabigo, at bakit</string>
-    <string name="settings_customize_prism_looks_your_whole">Mga Setting → Mga Vibes: ang buong itsura mo, naka-save, napapalitan at naibabahagi sa isang tap.</string>
+    <string name="settings_customize_prism_looks_your_whole">Mga Setting → Style Studio → Mga Vibes: ang buong itsura mo, naka-save, napapalitan at naibabahagi sa isang tap.</string>
     <string name="try_prism_s_own_paper_midnight">Subukan ang mga sa Aurix.Studio: Paper, Midnight, Neon, Soft, Studio at Vinyl</string>
     <string name="save_yours_update_it_when_you">I-save ang sa iyo, i-update ito kapag binago mo, at i-share ito bilang QR code, code o file</string>
     <string name="browse_looks_people_shared_under_from">Tingnan ang mga Vibes na ibinahagi ng iba, sa Mula sa komunidad</string>
     <string name="one_look_by_day_and_another">Isang Vibe sa araw at iba sa gabi, sa pagsikat at paglubog ng araw</string>
     <string name="every_look_page_shows_home_the">Ipinapakita ng bawat page ng itsura ang Home, player at lyrics habang binabago mo sila; binabawi ng I-undo ang isang pagbabago</string>
-    <string name="customize_by_tapping_hold_the_settings">I-customize sa pag-tap: pindutin nang matagal ang tab ng Mga Setting, o i-on ito sa Mga Vibes, tapos i-tap ang mini player, tab bar, player o isang seksyon sa Home</string>
-    <string name="settings_customize_prism_player_or_player">Mga Setting → Player, o ⋯ → Mga setting ng Player sa mismong player.</string>
+    <string name="customize_by_tapping_hold_the_settings">Touch Up: pindutin nang matagal ang tab ng Mga Setting, o i-on ito sa Mga Vibes, tapos i-tap ang mini player, tab bar, player o isang seksyon sa Home</string>
+    <string name="settings_customize_prism_player_or_player">Mga Setting → Style Studio → Player Desk, o ⋯ → Mga setting ng Player sa mismong player.</string>
     <string name="layouts_standard_a_big_cover_lyrics">Mga layout: Standard, malaking Cover, Lyrics muna, Minimal, Vinyl o Cassette (umiikot sila habang tumutugtog)</string>
     <string name="a_visualizer_if_you_d_like">Visualizer kung gusto mo: mga bar, alon, singsing, pulso o kinang (naka-off maliban kung piliin mo)</string>
     <string name="pick_the_buttons_under_the_controls">Piliin ang mga button sa ilalim ng mga kontrol (isa ang bilis), at ang dalawa sa tabi ng play sa notification at kotse mo</string>
@@ -2411,7 +2410,7 @@
     <string name="prism_tells_android_which_of_its">Sinasabi ng Aurix.Studio sa Android kung aling mga bahagi nito ang ihahanda nang maaga, at handa na ang mga update mula sa banner, kaya hindi na sila mabagal</string>
     <string name="less_work_while_lists_scroll_while">Mas kaunting trabaho habang nag-i-scroll ang mga listahan, habang nagta-type ka sa Search, at habang may nagpe-play na kanta</string>
     <string name="if_something_still_stutters_settings_backup">Kung may pumuputol pa rin, itinatala ng Mga Setting → Backup at tungkol → Diagnostics kung saan ito nangyari, para i-share</string>
-    <string name="settings_customize_prism_lyrics_how_your">Mga Setting → Lyrics at Open Mic: ang itsura ng lyrics mo, may halimbawa ng bawat pagpipilian.</string>
+    <string name="settings_customize_prism_lyrics_how_your">Mga Setting → Style Studio → Lyrics Desk: ang itsura ng lyrics mo, may halimbawa ng bawat pagpipilian.</string>
     <string name="six_styles_prism_classic_karaoke_bold">Anim na istilo: Aurix.Studio, Classic karaoke, Bold card, Glow, Typewriter at Calm</string>
     <string name="the_sung_line_and_the_others">Ang kinakantang linya at ang iba sa puti, liwanag mo, accent, kulay ng cover o sarili mong kulay</string>
     <string name="weight_line_spacing_how_dim_the">Kapal, pagitan ng linya, gaano kalamlam ang ibang linya, lakas ng blur, malalaking titik at anino</string>
@@ -2421,11 +2420,11 @@
     <string name="a_few_things_you_asked_for">Ilang bagay na hiniling mo.</string>
     <string name="library_history_what_you_played_by">Library → History: ang mga pinakinggan mo, bawat araw, sa phone na ito o sa account mo</string>
     <string name="liked_a_song_and_its_video">Na-like mo ang kanta at ang video nito? Isang beses lang sila lalabas, bilang kanta</string>
-    <string name="prism_s_own_volume_apart_from">Sariling volume ng Aurix.Studio, hiwalay sa phone (Mga Setting → Player)</string>
-    <string name="hide_the_status_bar_customize_prism">Itago ang status bar (Mga Setting → Mga tab at mini player)</string>
+    <string name="prism_s_own_volume_apart_from">Sariling volume ng Aurix.Studio, hiwalay sa phone (Mga Setting → Style Studio → Player Desk)</string>
+    <string name="hide_the_status_bar_customize_prism">Itago ang status bar (Mga Setting → Style Studio → Bar Desk)</string>
     <string name="settings_pages_are_tidier_tap_beside">Mas maayos na ang mga page ng Mga Setting: i-tap ang ⓘ sa tabi ng setting para sa mga detalye</string>
     <string name="library_s_tiles_the_edit_button">Mga tile ng Library: ang edit button sa itaas ng Library</string>
-    <string name="customize_home_the_button_at_the">Mas marami na ang laman ng I-customize ang Home (ang button sa itaas ng Home).</string>
+    <string name="customize_home_the_button_at_the">Mas marami na ang laman ng Home Mixer (ang button sa itaas ng Home).</string>
     <string name="hold_any_album_playlist_artist_or">Pindutin nang matagal ang anumang album, playlist, artist o mix → I-pin sa Home: may sarili itong seksyon</string>
     <string name="sections_from_your_own_listening_liked">Mga seksyon mula sa sarili mong pakikinig: Na-like ngayong buwan, Mga download na hindi mo pa napapakinggan, Pinakamadalas na pinakinggan sa isang taon</string>
     <string name="rename_any_section_leave_youtube_music">Palitan ang pangalan ng kahit anong seksyon; huwag isama ang mga seksyon ng video o podcast ng YouTube Music</string>
@@ -2443,7 +2442,7 @@
     <string name="artists_and_songs_with_their_pictures">Mga artist at kanta na may larawan habang nagta-type ka</string>
     <string name="results_already_in_your_library_right">Mga resultang nasa library mo na, kasunod mismo ng nangunguna</string>
     <string name="settings_are_sorted_by_what_they">Inayos ang Mga Setting ayon sa ginagawa nila.</string>
-    <string name="everything_about_how_prism_looks_is">Nasa \"Gawin itong sa iyo\" ang lahat tungkol sa itsura ng Aurix.Studio</string>
+    <string name="everything_about_how_prism_looks_is">Nasa \"Style Studio\" ang lahat tungkol sa itsura ng Aurix.Studio</string>
     <string name="gestures_and_buttons_in_controls_gestures">Mga galaw at button sa \"Pakikinig\"</string>
     <string name="every_mobile_data_choice_on_one">Lahat ng pagpipilian sa mobile data sa iisang page</string>
     <string name="android_auto_speakers_and_last">Android Auto, mga speaker at Last.fm sa \"Mga koneksyon\"</string>
@@ -2457,7 +2456,7 @@
     <string name="from_your_requests">Mula sa mga hiling mo.</string>
     <string name="rearrange_your_playlists_songs_rearrange_songs">Ayusin ang mga kanta ng mga playlist mo: ⋯ → Ayusin ang mga kanta</string>
     <string name="swipe_a_song_out_of_the">I-swipe palabas ng queue ang isang kanta, i-swipe pataas ang mini player para buksan ito</string>
-    <string name="the_light_from_the_playing_cover">Ang liwanag mula sa nagpe-play na cover: Theme at mga kulay → Ang liwanag → Mula sa cover</string>
+    <string name="the_light_from_the_playing_cover">Ang liwanag mula sa nagpe-play na cover: Color Desk → Ang liwanag → Mula sa cover</string>
     <string name="ribbons_a_progress_bar_with_strands">Ribbons, progress bar na may mga hiblang dumadaloy rito</string>
     <string name="a_bold_title_on_the_player">Makapal na pamagat sa player, buong album papunta sa playlist, at mga YouTube link na ishe-share</string>
     <string name="settings_playback_sound">Mga Setting → Playback, at Mga Setting → Tunog at kalidad.</string>
@@ -2467,7 +2466,7 @@
     <string name="your_own_equalizer_presets_shared_as">Sarili mong mga preset ng equalizer, naibabahagi bilang code, isa para sa kotse at isa para sa earbuds mo</string>
     <string name="fades_for_the_sleep_timer_and">Mga fade para sa sleep timer at para sa pause at play</string>
     <string name="liked_how_prism_1_6_looked">Nagustuhan mo ang itsura ng Aurix.Studio 1.6? Bumalik na ito, bilang pagpipilian.</string>
-    <string name="the_classic_look_customize_prism_looks">Ang Classic na Vibe: Mga Setting → Mga Vibe</string>
+    <string name="the_classic_look_customize_prism_looks">Ang Classic na Vibe: Mga Setting → Style Studio → Mga Vibe</string>
     <string name="or_only_its_icons_its_bold">O ang mga icon lang nito, ang makapal nitong font o ang simple nitong mga kontrol</string>
     <string name="the_player_s_buttons_apart_instead">Magkakahiwalay ang mga button ng player sa halip na nasa kapsula</string>
     <string name="last_fm_scrobbling_devices_connections_and">Last.fm scrobbling (Mga account at pag-share)</string>
@@ -2501,7 +2500,7 @@
     <string name="go_to">Pumunta kay %1$s</string>
     <string name="shuffle">Shuffle</string>
     <string name="remove_from_library">Alisin sa library</string>
-    <string name="play_as_a_dj_set">I-play bilang DJ set</string>
+    <string name="play_as_a_dj_set">I-play kasama ang AI DJ</string>
     <string name="save_a_copy_as_a_prism">Mag-save ng kopya bilang Aurix.Studio playlist</string>
     <string name="unpin_from_home">I-unpin sa Home</string>
     <string name="pin_to_home">I-pin sa Home</string>
@@ -2547,7 +2546,7 @@
     <string name="unpair">I-unpair ang %1$s</string>
     <string name="forget">Kalimutan ang %1$s</string>
     <string name="look_now">Tingnan ngayon</string>
-    <string name="customize_home_2">I-customize ang home</string>
+    <string name="customize_home_2">Home Mixer</string>
     <string name="dismiss">Isara</string>
     <string name="sign_in_to_import_playlists">Mag-sign in para mag-import ng mga playlist</string>
     <string name="imported_playlists_go_to_your_youtube">Mapupunta sa YouTube Music account mo ang mga na-import na playlist, tapos lalabas sila sa Aurix.Studio.</string>
@@ -2635,7 +2634,6 @@
     <string name="repeat">Repeat</string>
     <string name="close_lyrics">Isara ang lyrics</string>
     <string name="speed_pitch_pitch_moved">Bilis at pitch, binago ang pitch</string>
-    <string name="dj_mode_off">Naka-off ang AI DJ</string>
     <string name="dj_mode">AI DJ</string>
     <string name="other_bluetooth_devices">Ibang Bluetooth device</string>
     <string name="ones_that_aren_t_connected_yet">Mga hindi pa nakakonekta</string>
@@ -2698,7 +2696,6 @@
     <string name="search_for_it">Hanapin ito</string>
     <string name="recently_opened">Kamakailang binuksan</string>
     <string name="recent_searches">Mga kamakailang hinanap</string>
-    <string name="moods_genres_for_you">Mga mood at genre para sa iyo</string>
     <string name="prism_playback_diagnostics">Diagnostics ng playback ng Aurix.Studio</string>
     <string name="now_playing">Nagpe-play ngayon</string>
     <string name="next_in_queue">Susunod sa queue</string>
@@ -3891,9 +3888,6 @@
     <string name="season_info">Para lang sa buwang ito. Pagkatapos nito, babalik ang Aurix.Studio sa Vibe na gamit mo dati.</string>
     <string name="season_over_back_to">Tapos na ang %1$s: balik sa %2$s</string>
     <string name="season_over_backgrounds">Tapos na ang %1$s: inalis na ang background nito</string>
-    <string name="holiday_mode">Holiday Mode</string>
-    <string name="holiday_mode_harvest">I-on ang Holiday Mode para sa Thanksgiving? Magkakaroon ang Aurix.Studio ng kulay ng taglagas, may nalalaglag na dahon, pabo, pie at kalabasa sa likod ng musika mo. Babalik ang sarili mong look sa Disyembre 1.</string>
-    <string name="holiday_mode_holiday">I-on ang Holiday Mode para sa Pasko? Magiging pula, berde at ginto ang Aurix.Studio, may niyebe, puno, palamuti at regalo sa likod ng musika mo. Babalik ang sarili mong look sa Enero 1.</string>
     <string name="section_holiday_music">Musika para sa holiday</string>
     <string name="section_thanksgiving">Thanksgiving</string>
     <string name="holiday_mixes_strapline">Mga mix para sa season, gawa ng Aurix.Studio</string>
@@ -4235,10 +4229,7 @@
         <item quantity="other">%1$s bago · %2$s kantang idaragdag sa mga dinala dati</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue">DJ button sa queue</string>
     <string name="dj_in_the_queue_detail">Sa itaas ng queue, katabi ng I-save at I-clear</string>
-    <string name="dj_in_the_queue_info">Kapag naka-off, mas maluwag ang itaas ng queue. Puwede pa ring maging isa sa mga button ng player ang AI DJ (Ano ang nasa player).</string>
-    <string name="dj_in_the_queue_keywords">dj mode button queue itaas espasyo itago</string>
     <string name="menu_lyrics_only_way">Nananatili habang ito ang tanging daan papunta sa lyrics mula sa player</string>
     <string name="smart_downloads_offer_title">I-download ang mga kanta bago mo pa kailanganin?</string>
     <string name="smart_downloads_offer_body">Pinapanatiling handa offline ng Offline Boost ang mga kantang malamang mong pakinggan: hanggang 1 GB, sa Wi-Fi. Baguhin ito anumang oras sa Mga Setting → Mga download at data.</string>
@@ -4437,7 +4428,7 @@
     <string name="tour_182_lock_point_2">Ang pinapatugtog lang ang kinokontrol: walang ibang bubukas habang naka-lock</string>
     <string name="tour_182_lock_point_3">Puwedeng itago ang pangalan at cover ng kanta</string>
     <string name="tour_182_discover_title">Humanap ng bago</string>
-    <string name="tour_182_discover_body">Tatlong bagong seksyon na idadagdag sa Customize Home, at mga radyong puwede mong patnubayan.</string>
+    <string name="tour_182_discover_body">Tatlong bagong seksyon na idadagdag sa Home Mixer, at mga radyong puwede mong patnubayan.</string>
     <string name="tour_182_discover_new">First Listen: mga kantang hindi mo pa napapakinggan, bago tuwing Lunes</string>
     <string name="tour_182_discover_deep">Hidden Gems: mga kanta sa album ng mga artist na gusto mo</string>
     <string name="tour_182_discover_day">Time Machine: ang pinakinggan mo sa petsang ito noong mga nakaraang taon</string>
@@ -4482,7 +4473,7 @@
     <string name="glass_blur">Blur</string>
     <string name="glass_blur_info">Kung gaano kalayo kumakalat ang mga kulay sa likod ng glass. Ang maliliit na bagay tulad ng text ay may mahinang balangkas sa likod ng Liquid Glass gaano man kataas ito; tinutunaw din sila ng Frosted Glass. Ang 100% ang sariling default ng Aurix.Studio. Higit pa roon, mas mabigat ito para sa mas mabagal na telepono.</string>
     <string name="glass_frost">Frost</string>
-    <string name="glass_frost_info">Kung gaano kakapal ang tabing sa ibabaw ng glass: kapag mas mababa, mas marami ang lumulusot mula sa likod nito; kapag mas mataas, mas maputi ito sa light mode at mas madilim sa dark mode, at mas madaling basahin sa ibabaw ng magugulong larawan. Ang 100% ang sariling default ng Aurix.Studio. Ang tab bar na may sariling background (Mga tab at mini player → Navigation bar) ay pinananatili ang background na iyon.</string>
+    <string name="glass_frost_info">Kung gaano kakapal ang tabing sa ibabaw ng glass: kapag mas mababa, mas marami ang lumulusot mula sa likod nito; kapag mas mataas, mas maputi ito sa light mode at mas madilim sa dark mode, at mas madaling basahin sa ibabaw ng magugulong larawan. Ang 100% ang sariling default ng Aurix.Studio. Ang tab bar na may sariling background (Bar Desk → Navigation bar) ay pinananatili ang background na iyon.</string>
     <string name="glass_needs_android_12">Kailangan nito ang blur na dumating kasama ng Android 12. Sa teleponong ito, solid ang mga bar, kaya walang mababago ang setting ng blur o frost.</string>
     <string name="glass_on_more_of_the_screen">Glass sa mas maraming bahagi ng screen</string>
     <string name="glass_on_more_of_the_screen_detail">Mga card, chip, bilog na button, at ang Undo bar</string>
@@ -4796,7 +4787,6 @@
     <string name="settings_player_while_panels_open">Habang nakabukas ang lyrics o queue</string>
     <string name="settings_player_in_the_queue">Sa queue</string>
     <string name="settings_player_queue_headings">Mga heading</string>
-    <string name="settings_player_queue_dj">Button ng DJ</string>
     <string name="settings_player_queue_lengths">Haba ng mga kanta</string>
     <string name="settings_player_queue_move_played">Ilipat ang mga natugtog na</string>
     <string name="settings_player_queue_tidier">Mas kaunting button</string>
@@ -4809,8 +4799,8 @@
     <string name="settings_player_chip_info">%1$s: %2$s</string>
     <string name="root_app">App</string>
     <string name="root_listening">Pakikinig</string>
-    <string name="root_theme_colors">Theme at mga kulay</string>
-    <string name="root_text_icons">Text at mga icon</string>
+    <string name="root_theme_colors">Color Desk</string>
+    <string name="root_text_icons">Type Desk</string>
     <string name="root_sound_quality">Tunog at kalidad</string>
     <string name="root_gestures_buttons">Mga galaw at button</string>
     <string name="root_downloads_data">Mga download at data</string>
@@ -4959,7 +4949,6 @@
     <string name="saved_copy_plays_its_format">Ang kopyang naka-save sa phone na ito ay pinapatugtog sa format na ginamit sa pag-save: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">Napipigilan ng kalidad ng mobile data mo (%1$s) ang pinakamahusay na quality ng Premium; sa Wi-Fi, tutugtog ito</string>
     <string name="mix_why_last">Huling beses: %1$s</string>
-    <string name="mix_why_last_blend">Bakit hindi nag-blend ang mga huling kanta</string>
     <string name="mix_why_nothing_next">Walang susunod sa queue.</string>
     <string name="mix_why_repeat_one">Naka-on ang Ulitin ang isa.</string>
     <string name="mix_why_same_song">Ang parehong kanta ang susunod.</string>
@@ -5093,9 +5082,6 @@
     <string name="first_steps_looks">Puwedeng ayon sa gusto mo ang itsura ng lahat.</string>
     <string name="first_steps_closing">Iyon ang simula. Nasa Handbook ang iba pa, kahit kailan mo gusto.</string>
     <string name="first_steps_open_guide">Buksan ang Handbook</string>
-    <string name="welcome_line_music">Ang YouTube Music mo, walang ad na humaharang</string>
-    <string name="welcome_line_lyrics">Lyrics na sumusunod sa kanta</string>
-    <string name="welcome_line_looks">Mga Vibes, tunog at player na magagawa mong sa iyo</string>
     <string name="whats_new">Ano\'ng bago</string>
     <string name="back_to_whats_new">Bumalik sa ano\'ng bago</string>
     <string name="whats_new_in_the_guide">Nasa Handbook rin ang bawat tip, sa Mga Setting → Backup at tungkol.</string>
@@ -5131,7 +5117,7 @@
     <string name="guide_how_library">Dito nakatago ang mga kantang na-like mo.</string>
     <string name="tour_188_also_about">Mas maikling tour, at ilang maliliit na bagay.</string>
     <string name="tour_188_also_guide">Quick Start para sa mga bago, at ang Handbook: bawat tip ayon sa paksa, sa Mga Setting → Backup at tungkol</string>
-    <string name="tour_188_also_sing">%1$s (Lyrics at Open Mic): itago ang mikropono sa ilalim ng lyrics</string>
+    <string name="tour_188_also_sing">%1$s (Lyrics Desk): itago ang mikropono sa ilalim ng lyrics</string>
     <string name="tour_188_also_radio">Sinasabi ito ng \"%1$s\" kapag nagsimula ang radio</string>
     <string name="tour_188_also_tv">Sa TV: Mga Setting → Storage → %1$s. At mga ayos mula sa mga report ninyo</string>
     <!-- 1.8.8 tour and fixes -->
@@ -5196,7 +5182,6 @@
     <string name="video_controls_always_shown">Laging ipinapakita</string>
     <string name="supporters_line">Ang mga taong tumutulong para magpatuloy ang Aurix.Studio</string>
     <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
-    <string name="equalizer_info">Hubugin ang tunog gamit ang mga preset o sarili mong band. Nalalapat ito sa lahat ng pinapatugtog ng Aurix.Studio.</string>
     <plurals name="buttons_and_n_more">
         <item quantity="one">%1$s at %2$d pa</item>
         <item quantity="other">%1$s at %2$d pa</item>
@@ -5457,4 +5442,28 @@
     <string name="dj_screen_footer">Gumagana ang AI DJ sa kasalukuyang queue. Naghihintay ng Wi-Fi ang mga kantang wala sa teleponong ito maliban kung papayagan mo ang mobile data.</string>
     <string name="dj_screen_new_set">Gumawa ng bagong DJ set</string>
     <string name="welcome_message">Maligayang pagdating sa Aurix.Studio.</string>
+    <string name="welcome_go_on">Magpatuloy nang walang account</string>
+    <string name="dj_ready">Handa nang magsimula</string>
+    <string name="dj_start">Simulan ang AI DJ</string>
+    <string name="dj_start_title">Ang AI DJ ang pumipili ng musika</string>
+    <string name="dj_start_info">Isang tap: pumipili ito ng mga kantang gusto mo, inaayos para magtugma, at mini-mix.</string>
+    <string name="dj_finding">Naghahanap ng mga kanta…</string>
+    <string name="dj_start_failed">Walang nahanap na kantang mapagsisimulan. Tingnan ang koneksyon mo at subukan ulit.</string>
+    <string name="tune_to_a_mood">Pumili ng mood</string>
+    <string name="ai_eq_waiting">Magsisimula sa susunod mong kanta</string>
+    <string name="ai_eq_listening">Pinakikinggan ang kantang ito…</string>
+    <string name="ai_eq_flat">Balanse na ang kantang ito</string>
+    <string name="ai_eq_tuned">Nakatono sa kantang ito</string>
+    <string name="ai_eq_info">Pinakikinggan nito ang bawat kanta habang tumutugtog at inaayos ang bass, boses at treble para bumagay. Nangyayari ito sa phone mo.</string>
+    <string name="ai_eq_by_hand">Itakda nang mano-mano ang tunog</string>
+    <string name="ai_eq_by_hand_info">Kapag naka-on ito, ang sarili mong mga band at tono ang ginagamit, at nagpapahinga ang AI Equalizer.</string>
+    <string name="vibes_plain">Buong itsura sa isang tap</string>
+    <string name="plain_colors">Theme at mga kulay</string>
+    <string name="plain_text">Text at mga icon</string>
+    <string name="plain_player">Player</string>
+    <string name="plain_lyrics">Lyrics at Open Mic</string>
+    <string name="plain_home">Home at Library</string>
+    <string name="plain_bars">Mga tab at mini player</string>
+    <string name="style_studio">Style Studio</string>
+    <string name="player_desk">Player Desk</string>
 </resources>

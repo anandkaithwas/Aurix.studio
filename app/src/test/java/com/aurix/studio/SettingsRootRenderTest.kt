@@ -47,7 +47,7 @@ import java.io.File
 /**
  * 1.8.4, the new Settings root drawn for real (plan §2.2, §2.3), as [SettingsKitRenderTest] draws the kit: in light,
  * dark and Performance mode at 360 dp, at large text, and with a search typed. The screen is tall enough to hold the
- * whole root, so one picture shows all 17 entries. PNGs go to app/build/settings-root/.
+ * whole root, so one picture shows Style Studio and the 10 other pages. PNGs go to app/build/settings-root/.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -94,9 +94,9 @@ class SettingsRootRenderTest {
         show(settings, glass)
         val shot = save(name)
         assertEquals("360 dp wide at xxhdpi", 1080, shot.width)
-        // The whole root is in the picture: all 17 entries, none below the fold.
+        // The whole root is in the picture: Style Studio and the 10 other pages, none below the fold.
         val rows = rows()
-        assertEquals(SettingsPageId.entries.map { it.key }, rows.map { it.config[SettingsRootEntry] })
+        assertEquals(listOf(com.aurix.studio.ui.screens.settings.STYLE_STUDIO) + (SettingsPageId.entries - com.aurix.studio.ui.screens.settings.stylePages.toSet()).map { it.key }, rows.map { it.config[SettingsRootEntry] })
         val bottom = shot.height
         assertTrue("an entry is cut off at the foot of the picture", rows.all { it.boundsInRoot.bottom <= bottom })
         // No two entries overlap, and each is at least a finger tall.

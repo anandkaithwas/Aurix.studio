@@ -170,8 +170,8 @@ fun SoundQualityPage(bottomPadding: Dp, find: String? = null, showBack: Boolean 
             if (s.spatial) SliderRow(tr(R.string.intensity), s.spatialAmount, 0.1f..1f, percent, changed = intensityChanged) { prefs.setSpatialAmount(it) }
             LinkRow(
                 tr(R.string.equalizer),
-                value = if (s.eq.enabled) tr(R.string.on, EqPresets.label(s.eq.preset)) else tr(R.string.off),
-                info = tr(R.string.equalizer_info),
+                value = if (s.eq.enabled) tr(R.string.on, EqPresets.label(s.eq.preset)) else if (s.eq.aiOn) tr(R.string.on, s.eq.aiAmount.label) else tr(R.string.off),
+                info = tr(R.string.ai_eq_info),
                 changed = s.eq.enabled,
             ) { nav.go(Routes.EQ) }
             // #325: plainer names, and "Songs only".

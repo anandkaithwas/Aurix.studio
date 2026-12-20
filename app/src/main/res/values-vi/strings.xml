@@ -102,7 +102,7 @@
     <string name="save">Lưu</string>
     <string name="cancel">Hủy</string>
     <string name="share_2">Chia sẻ %1$s</string>
-    <string name="scan_it_in_prism_settings_customize">Quét trong Aurix.Studio: Cài đặt → Vibe → Nhận Vibe</string>
+    <string name="scan_it_in_prism_settings_customize">Quét trong Aurix.Studio: Cài đặt → Style Studio → Vibe → Nhận Vibe</string>
     <string name="too_much_for_a_qr_code">Quá nhiều cho một mã QR: hãy gửi dạng văn bản hoặc tệp</string>
     <string name="codes_leave_out_photos_and_your">Mã không chứa ảnh và phông chữ riêng của bạn; tệp thì có thể.</string>
     <string name="here_s_my_prism_look_share">Đây là Vibe Aurix.Studio của mình, \"%1$s\". Chia sẻ tin nhắn này tới Aurix.Studio để xem:\n\n%2$s</string>
@@ -421,7 +421,7 @@
     <string name="point_at_your_friend_s_blend">Hướng vào mã Duo Mix của bạn bè</string>
     <string name="prism_needs_the_camera_to_scan">Aurix.Studio cần máy ảnh để quét mã</string>
     <string name="allow_the_camera">Cho phép máy ảnh</string>
-    <string name="customize_home">Tùy chỉnh Trang chủ</string>
+    <string name="customize_home">Home Mixer</string>
     <string name="tv_home_editor_how">OK hiện hoặc ẩn một hàng. Để di chuyển, chọn Di chuyển bên cạnh (hoặc giữ OK), rồi Lên hoặc Xuống.</string>
     <string name="tv_home_moving">Đang di chuyển %1$s: Lên và Xuống để mang đi, OK để đặt xuống.</string>
     <string name="tv_home_move">Di chuyển %1$s</string>
@@ -704,7 +704,7 @@
     <string name="top_color">Màu trên</string>
     <string name="bottom_color">Màu dưới</string>
     <string name="change_the_color">Đổi màu %1$s</string>
-    <string name="equalizer">Bộ chỉnh âm</string>
+    <string name="equalizer">AI Equalizer</string>
     <string name="on">Bật · %1$s</string>
     <string name="t_10_band_equalizer">Bộ chỉnh âm 10 dải · %1$s</string>
     <string name="custom">Tùy chỉnh</string>
@@ -984,7 +984,6 @@
     <string name="the_page_came_back_empty">Trang trả về trống</string>
     <string name="your_music_refracted">Âm nhạc của bạn, theo cách của bạn.</string>
     <string name="make_a_prism_account">Tạo Aurix.Studio Account</string>
-    <string name="kept_on_this_phone_no_email">Lưu trên điện thoại này. Không email, không mật khẩu, không máy chủ.</string>
     <string name="sign_in_with_google">Đăng nhập bằng Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1084,7 +1083,7 @@
     <string name="in_the_middle">Ở giữa</string>
     <string name="title_size">Cỡ tên bài</string>
     <string name="title_weight">Độ đậm tên bài</string>
-    <string name="light_is_prism_s_own_and">Mảnh là kiểu riêng của Aurix.Studio, theo Chữ &amp; biểu tượng → Độ đậm. Đậm cũng làm tên nghệ sĩ đậm hơn.</string>
+    <string name="light_is_prism_s_own_and">Mảnh là kiểu riêng của Aurix.Studio, theo Type Desk → Độ đậm. Đậm cũng làm tên nghệ sĩ đậm hơn.</string>
     <string name="scrolling_titles">Tên bài cuộn</string>
     <string name="a_long_title_scrolls_across_off">Tên bài dài sẽ cuộn ngang (tắt: kết thúc bằng …)</string>
     <string name="times_under_the_progress_bar">Thời gian dưới thanh tiến trình</string>
@@ -1228,16 +1227,16 @@
     <string name="glass_backgrounds">Kính &amp; hình nền</string>
     <string name="blur_backgrounds_motion">làm mờ hình nền chuyển động blur</string>
     <string name="each_part">Từng phần</string>
-    <string name="tabs_mini_player">Thẻ &amp; trình phát thu nhỏ</string>
+    <string name="tabs_mini_player">Bar Desk</string>
     <string name="layout_navigation_tab_bar_bottom_bar">bố cục điều hướng thanh thẻ thanh dưới trình phát thu nhỏ trang</string>
-    <string name="home_library">Trang chủ &amp; Thư viện</string>
+    <string name="home_library">Home Desk</string>
     <string name="home_screen_library_look_views">trang chủ thư viện giao diện chế độ xem</string>
     <string name="now_playing_look_layout_cover">đang phát giao diện bố cục ảnh bìa trình phát</string>
     <string name="lyrics_look_style_colors">lời bài hát giao diện kiểu màu lyrics</string>
     <string name="looks">Vibes</string>
     <string name="theme_preset_save_switch_share_style">chủ đề cài đặt sẵn lưu chuyển chia sẻ phong cách giao diện theme look skin</string>
-    <string name="customize_this">Tùy chỉnh mục này</string>
-    <string name="customize_by_tapping">Tùy chỉnh bằng cách nhấn</string>
+    <string name="customize_this">Touch Up</string>
+    <string name="customize_by_tapping">Touch Up</string>
     <string name="edit_mode_customise_tap_long_press">chế độ chỉnh sửa tùy chỉnh nhấn nhấn giữ trình phát thu nhỏ thanh thẻ trình phát mục trang chủ</string>
     <string name="theme_preset_paper_midnight_neon_soft">chủ đề cài đặt sẵn paper midnight neon soft studio có sẵn</string>
     <string name="saved_theme_preset_save_rename_duplicate">đã lưu chủ đề cài đặt sẵn lưu đổi tên nhân bản xóa chia sẻ mã qr</string>
@@ -1718,7 +1717,7 @@
     <string name="shown">Đang hiện</string>
     <string name="customize_prism">Tùy chỉnh Aurix.Studio</string>
     <string name="playback_sound">Phát nhạc &amp; âm thanh</string>
-    <string name="lyrics_sing">Lời bài hát &amp; Open Mic</string>
+    <string name="lyrics_sing">Lyrics Desk</string>
     <string name="controls_gestures">Điều khiển &amp; cử chỉ</string>
     <string name="recommendations_replay">Đề xuất &amp; Lịch sử</string>
     <string name="downloads_storage_data">Tải xuống, bộ nhớ &amp; dữ liệu</string>
@@ -1749,7 +1748,7 @@
     <string name="solid_bars">Thanh đặc</string>
     <string name="reduced_motion">Đã giảm chuyển động</string>
     <string name="save_switch_and_share_whole_looks">Lưu, chuyển và chia sẻ toàn bộ Vibes; ngày và đêm</string>
-    <string name="make_it_yours">Biến nó thành của bạn</string>
+    <string name="make_it_yours">Style Studio</string>
     <string name="your_music">Nhạc của bạn</string>
     <string name="devices">Thiết bị</string>
     <string name="search_settings">Tìm trong cài đặt</string>
@@ -1851,7 +1850,7 @@
     <string name="more_room_swipe_down_from_the">Thêm không gian; vuốt xuống từ trên cùng để xem</string>
     <string name="the_clock_battery_and_notification_icons">Đồng hồ, pin và biểu tượng thông báo ở trên cùng được ẩn khi Aurix.Studio đang mở. Vuốt xuống từ mép trên và chúng sẽ hiện trong giây lát. Theatre mode và video toàn màn hình cũng ẩn các thanh khác, như trước.</string>
     <string name="never_shows_only_the_icons_words">Luôn luôn: biểu tượng và tên. Đã chọn: tên chỉ ở tab bạn đang mở. Không bao giờ: chỉ biểu tượng. Chỉ chữ: chỉ tên.</string>
-    <string name="see_through_lets_the_page_show">Nhìn xuyên cho thấy trang phía sau thanh; Đặc thì che đi. Hiệu ứng mờ đến từ Kính (Chủ đề &amp; màu sắc → Kính).</string>
+    <string name="see_through_lets_the_page_show">Nhìn xuyên cho thấy trang phía sau thanh; Đặc thì che đi. Hiệu ứng mờ đến từ Kính (Color Desk → Kính).</string>
     <string name="slims_down_as_you_scroll">Thu gọn khi bạn cuộn</string>
     <string name="swipe_sideways_on_a_tab_s">Vuốt ngang trên trang của một thẻ</string>
     <string name="a_sideways_swipe_on_a_tab">Vuốt ngang trên trang của một thẻ sẽ chuyển sang thẻ bên cạnh. Các hàng cuộn ngang (và các trang riêng của Thư viện) vẫn giữ thao tác vuốt của chúng.</string>
@@ -1861,7 +1860,7 @@
     <string name="swiping_left_skips_too">Vuốt trái cũng bỏ qua bài</string>
     <string name="reset_2">Đặt lại %1$s?</string>
     <string name="this_page_s_look_goes_back">Giao diện trang này trở về như mặc định của Aurix.Studio. Mọi thứ khác vẫn giữ, và Hoàn tác sẽ khôi phục.</string>
-    <string name="bring_it_back_from_customize_home">Khôi phục từ Tùy chỉnh Trang chủ</string>
+    <string name="bring_it_back_from_customize_home">Khôi phục từ Home Mixer</string>
     <string name="undo_2">Hoàn tác: %1$s</string>
     <string name="all_settings">Tất cả cài đặt %1$s</string>
     <string name="tick_up_to_tabs_and_hold">Đánh dấu tối đa %1$s thẻ và nhấn giữ một thẻ để di chuyển; nhấn tên thẻ để đổi tên. Giữ Trang chủ, Thư viện hoặc Cài đặt, để luôn vào được Cài đặt.</string>
@@ -2345,14 +2344,14 @@
     <string name="open_them_from_the_button_under">Mở từ nút dưới các nút điều khiển. Nhiều bài sáng lên theo từng từ.</string>
     <string name="tap_a_line_to_jump_there">Nhấn một dòng để nhảy tới đó</string>
     <string name="their_source_is_at_the_bottom">Nguồn ở dưới cùng: nhấn để chọn nguồn khác, hoặc chỉnh thời gian từ ⋯</string>
-    <string name="translate_them_or_read_other_scripts">Dịch lời, hoặc đọc các hệ chữ khác bằng chữ Latin (Cài đặt → Lời bài hát &amp; Open Mic)</string>
+    <string name="translate_them_or_read_other_scripts">Dịch lời, hoặc đọc các hệ chữ khác bằng chữ Latin (Cài đặt → Style Studio → Lyrics Desk)</string>
     <string name="karaoke_with_the_song_s_own">Karaoke với nhạc của chính bài hát: Aurix.Studio tách giọng ngay trên điện thoại.</string>
     <string name="with_the_lyrics_open_tap_the">Khi lời bài hát đang mở, nhấn micrô ở góc dưới bên phải</string>
     <string name="hold_it_and_slide_for_how">Nhấn giữ và trượt để chọn giữ lại bao nhiêu giọng hát, hoặc bỏ hết</string>
     <string name="move_the_key_up_or_down">Nâng hoặc hạ tông trong ⋯ của trình phát → Open Mic</string>
     <string name="let_prism_mix_your_music_songs">Để Aurix.Studio mix nhạc của bạn: các bài hòa vào nhau, đúng tông và đúng nhịp.</string>
-    <string name="in_the_queue_tap_dj_then">Trong danh sách chờ, nhấn DJ, rồi chọn Đều đặn, Tăng dần hoặc Lắng dần</string>
-    <string name="long_press_an_album_or_playlist">Nhấn giữ một album hoặc danh sách phát → Phát dạng set DJ</string>
+    <string name="in_the_queue_tap_dj_then">Mở thẻ AI DJ rồi chạm vào Bắt đầu AI DJ</string>
+    <string name="long_press_an_album_or_playlist">Nhấn giữ một album hoặc danh sách phát → Phát với AI DJ</string>
     <string name="crossfade_settings_playback_sound_blends_any">Chuyển tiếp mượt (Cài đặt → Phát nhạc) hòa hai bài bất kỳ</string>
     <string name="mixes_made_on_your_phone_from">Mix được tạo trên điện thoại từ những gì bạn nghe. Không gì về thói quen nghe của bạn rời khỏi máy.</string>
     <string name="daily_mixes_group_the_artists_you">Daily Waves nhóm các nghệ sĩ bạn nghe theo những gì hợp nhau</string>
@@ -2378,11 +2377,11 @@
     <string name="control_prism_from_a_browser_on">Điều khiển Aurix.Studio từ trình duyệt trên máy tính</string>
     <string name="hand_what_s_playing_to_another">Chuyển bài đang phát sang điện thoại hoặc máy tính bảng khác có Aurix.Studio</string>
     <string name="prism_takes_its_color_from_what">Aurix.Studio lấy màu từ bài đang phát. Thay đổi bao nhiêu tùy thích.</string>
-    <string name="appearance_the_spectrum_s_colors_or">Chủ đề &amp; màu sắc, Chữ &amp; biểu tượng: màu của dải sáng (hoặc trắng trơn), màu nhấn, phông chữ, biểu tượng và hình nền</string>
-    <string name="layout_the_tab_bar_your_tabs">Thẻ &amp; trình phát thu nhỏ: thanh thẻ, các thẻ của bạn và trình phát thu nhỏ</string>
+    <string name="appearance_the_spectrum_s_colors_or">Color Desk, Type Desk: màu của dải sáng (hoặc trắng trơn), màu nhấn, phông chữ, biểu tượng và hình nền</string>
+    <string name="layout_the_tab_bar_your_tabs">Bar Desk: thanh thẻ, các thẻ của bạn và trình phát thu nhỏ</string>
     <string name="player_its_background_the_cover_and">Trình phát: hình nền, ảnh bìa và những gì hiện trên đó</string>
     <string name="search_settings_from_the_box_at">Tìm cài đặt từ ô ở đầu trang Cài đặt</string>
-    <string name="settings_customize_prism_color_every_choice">Cài đặt → Chủ đề &amp; màu sắc: mọi lựa chọn đều cho thấy trông ra sao trước khi bạn chọn.</string>
+    <string name="settings_customize_prism_color_every_choice">Cài đặt → Style Studio → Color Desk: mọi lựa chọn đều cho thấy trông ra sao trước khi bạn chọn.</string>
     <string name="the_light_12_presets_white_black">Dải sáng: 12 cài đặt sẵn, Trắng (Đen ở chế độ sáng), hoặc màu của riêng bạn</string>
     <string name="your_accent_any_color_from_a">Màu nhấn của bạn: bất kỳ màu nào, từ bánh xe màu, mã màu hoặc ống nhỏ giọt</string>
     <string name="the_page_background_plain_tinted_with">Nền trang: trơn, phủ màu nhấn, hoặc một màu của riêng bạn</string>
@@ -2390,17 +2389,17 @@
     <string name="smaller_things_that_make_prism_yours">Những điều nhỏ giúp Aurix.Studio thành của bạn.</string>
     <string name="hold_prism_s_icon_for_search">Nhấn giữ biểu tượng Aurix.Studio để mở Tìm kiếm, Nhận dạng, Bài hát đã thích và Nội dung tải xuống</string>
     <string name="library_pick_its_tiles_or_put">Thư viện: chọn các ô, hoặc đưa danh sách phát lên trước (nút chỉnh sửa ở đầu Thư viện)</string>
-    <string name="pin_prism_playlists_to_home_customize">Ghim danh sách phát Aurix.Studio vào Trang chủ (Tùy chỉnh Trang chủ → Danh sách phát đã ghim)</string>
+    <string name="pin_prism_playlists_to_home_customize">Ghim danh sách phát Aurix.Studio vào Trang chủ (Home Mixer → Danh sách phát đã ghim)</string>
     <string name="song_credits_in_any_song_s">Thông tin ghi công trong trình đơn của mọi bài hát</string>
     <string name="see_which_downloads_failed_and_why">Xem nội dung tải xuống nào thất bại, và vì sao</string>
-    <string name="settings_customize_prism_looks_your_whole">Cài đặt → Vibes: toàn bộ giao diện của bạn, lưu, chuyển và chia sẻ chỉ với một lần nhấn.</string>
+    <string name="settings_customize_prism_looks_your_whole">Cài đặt → Style Studio → Vibes: toàn bộ giao diện của bạn, lưu, chuyển và chia sẻ chỉ với một lần nhấn.</string>
     <string name="try_prism_s_own_paper_midnight">Thử các Phong cách của Aurix.Studio: Giấy, Nửa đêm, Neon, Dịu, Studio và Đĩa than</string>
     <string name="save_yours_update_it_when_you">Lưu của bạn, cập nhật khi bạn thay đổi, và chia sẻ dạng mã QR, mã hoặc tệp</string>
     <string name="browse_looks_people_shared_under_from">Duyệt các Vibes mọi người chia sẻ, trong Từ cộng đồng</string>
     <string name="one_look_by_day_and_another">Một Vibe ban ngày và một ban đêm, đổi lúc bình minh và hoàng hôn</string>
     <string name="every_look_page_shows_home_the">Mọi trang giao diện đều hiện Trang chủ, trình phát và lời bài hát khi bạn thay đổi; Hoàn tác sẽ trả lại thay đổi</string>
-    <string name="customize_by_tapping_hold_the_settings">Tùy chỉnh bằng cách nhấn: giữ thẻ Cài đặt, hoặc bật trong Vibes, rồi nhấn vào trình phát thu nhỏ, thanh thẻ, trình phát hoặc một mục Trang chủ</string>
-    <string name="settings_customize_prism_player_or_player">Cài đặt → Trình phát, hoặc ⋯ → Cài đặt trình phát ngay trên trình phát.</string>
+    <string name="customize_by_tapping_hold_the_settings">Touch Up: giữ thẻ Cài đặt, hoặc bật trong Vibes, rồi nhấn vào trình phát thu nhỏ, thanh thẻ, trình phát hoặc một mục Trang chủ</string>
+    <string name="settings_customize_prism_player_or_player">Cài đặt → Style Studio → Player Desk, hoặc ⋯ → Cài đặt trình phát ngay trên trình phát.</string>
     <string name="layouts_standard_a_big_cover_lyrics">Bố cục: Tiêu chuẩn, Ảnh bìa lớn, Lời bài hát trước, Tối giản, Đĩa than hoặc Băng cassette (chúng xoay khi phát)</string>
     <string name="a_visualizer_if_you_d_like">Hiệu ứng nhạc nếu bạn muốn: cột, sóng, vòng, nhịp đập hoặc ánh sáng (tắt trừ khi bạn chọn)</string>
     <string name="pick_the_buttons_under_the_controls">Chọn các nút dưới nút điều khiển (tốc độ là một trong số đó), và hai nút bên cạnh nút phát trong thông báo và trên xe</string>
@@ -2411,7 +2410,7 @@
     <string name="prism_tells_android_which_of_its">Aurix.Studio báo cho Android biết phần nào cần chuẩn bị trước, và bản cập nhật từ biểu ngữ đã được chuẩn bị sẵn, nên không còn chạy chậm</string>
     <string name="less_work_while_lists_scroll_while">Ít xử lý hơn khi cuộn danh sách, khi gõ trong Tìm kiếm, và khi phát nhạc</string>
     <string name="if_something_still_stutters_settings_backup">Nếu vẫn còn giật, Cài đặt → Sao lưu &amp; giới thiệu → Chẩn đoán sẽ ghi lại chỗ xảy ra, để chia sẻ</string>
-    <string name="settings_customize_prism_lyrics_how_your">Cài đặt → Lời bài hát &amp; Open Mic: giao diện lời bài hát, với ví dụ cho từng lựa chọn.</string>
+    <string name="settings_customize_prism_lyrics_how_your">Cài đặt → Style Studio → Lyrics Desk: giao diện lời bài hát, với ví dụ cho từng lựa chọn.</string>
     <string name="six_styles_prism_classic_karaoke_bold">Sáu kiểu: Aurix.Studio, Karaoke cổ điển, Thẻ đậm, Phát sáng, Máy đánh chữ và Êm dịu</string>
     <string name="the_sung_line_and_the_others">Dòng đang hát và các dòng khác màu trắng, dải sáng của bạn, màu nhấn, màu ảnh bìa hoặc màu của riêng bạn</string>
     <string name="weight_line_spacing_how_dim_the">Độ đậm, giãn dòng, độ mờ của các dòng khác, mức làm mờ, chữ in hoa và bóng đổ</string>
@@ -2421,11 +2420,11 @@
     <string name="a_few_things_you_asked_for">Vài điều bạn đã yêu cầu.</string>
     <string name="library_history_what_you_played_by">Thư viện → Lịch sử: những gì bạn đã nghe, theo ngày, trên điện thoại này hoặc trên tài khoản</string>
     <string name="liked_a_song_and_its_video">Đã thích một bài hát và video của nó? Chúng hiện một lần, dưới dạng bài hát</string>
-    <string name="prism_s_own_volume_apart_from">Âm lượng riêng của Aurix.Studio, tách khỏi âm lượng điện thoại (Cài đặt → Trình phát)</string>
-    <string name="hide_the_status_bar_customize_prism">Ẩn thanh trạng thái (Cài đặt → Thẻ &amp; trình phát thu nhỏ)</string>
+    <string name="prism_s_own_volume_apart_from">Âm lượng riêng của Aurix.Studio, tách khỏi âm lượng điện thoại (Cài đặt → Style Studio → Player Desk)</string>
+    <string name="hide_the_status_bar_customize_prism">Ẩn thanh trạng thái (Cài đặt → Style Studio → Bar Desk)</string>
     <string name="settings_pages_are_tidier_tap_beside">Các trang cài đặt gọn gàng hơn: nhấn ⓘ bên cạnh một cài đặt để xem chi tiết</string>
     <string name="library_s_tiles_the_edit_button">Các ô trong Thư viện: nút chỉnh sửa ở đầu Thư viện</string>
-    <string name="customize_home_the_button_at_the">Tùy chỉnh Trang chủ (nút ở đầu Trang chủ) có thêm nhiều thứ.</string>
+    <string name="customize_home_the_button_at_the">Home Mixer (nút ở đầu Trang chủ) có thêm nhiều thứ.</string>
     <string name="hold_any_album_playlist_artist_or">Nhấn giữ album, danh sách phát, nghệ sĩ hoặc mix bất kỳ → Ghim vào Trang chủ: thành một mục riêng</string>
     <string name="sections_from_your_own_listening_liked">Các mục từ lượt nghe của bạn: Đã thích tháng này, Bài đã tải mà bạn chưa nghe, Nghe nhiều nhất trong một năm</string>
     <string name="rename_any_section_leave_youtube_music">Đổi tên bất kỳ mục nào; bỏ các mục video hoặc podcast của YouTube Music</string>
@@ -2443,7 +2442,7 @@
     <string name="artists_and_songs_with_their_pictures">Nghệ sĩ và bài hát kèm ảnh khi bạn gõ</string>
     <string name="results_already_in_your_library_right">Kết quả đã có trong thư viện, ngay sau kết quả hàng đầu</string>
     <string name="settings_are_sorted_by_what_they">Cài đặt được sắp xếp theo chức năng.</string>
-    <string name="everything_about_how_prism_looks_is">Mọi thứ về giao diện của Aurix.Studio nằm trong \"Biến nó thành của bạn\"</string>
+    <string name="everything_about_how_prism_looks_is">Mọi thứ về giao diện của Aurix.Studio nằm trong \"Style Studio\"</string>
     <string name="gestures_and_buttons_in_controls_gestures">Cử chỉ và nút trong \"Nghe nhạc\"</string>
     <string name="every_mobile_data_choice_on_one">Mọi lựa chọn dữ liệu di động trên một trang</string>
     <string name="android_auto_speakers_and_last">Android Auto, loa và Last.fm trong \"Kết nối\"</string>
@@ -2457,7 +2456,7 @@
     <string name="from_your_requests">Từ yêu cầu của bạn.</string>
     <string name="rearrange_your_playlists_songs_rearrange_songs">Sắp xếp lại bài hát trong danh sách phát: ⋯ → Sắp xếp lại bài hát</string>
     <string name="swipe_a_song_out_of_the">Vuốt bài hát ra khỏi danh sách chờ, vuốt trình phát thu nhỏ lên để mở</string>
-    <string name="the_light_from_the_playing_cover">Dải sáng từ ảnh bìa đang phát: Chủ đề &amp; màu sắc → Dải sáng → Từ ảnh bìa</string>
+    <string name="the_light_from_the_playing_cover">Dải sáng từ ảnh bìa đang phát: Color Desk → Dải sáng → Từ ảnh bìa</string>
     <string name="ribbons_a_progress_bar_with_strands">Dải lụa, thanh tiến trình có các sợi trôi dọc theo</string>
     <string name="a_bold_title_on_the_player">Tên bài đậm trên trình phát, thêm cả album vào danh sách phát, và chia sẻ liên kết YouTube</string>
     <string name="settings_playback_sound">Cài đặt → Phát nhạc, và Cài đặt → Âm thanh &amp; chất lượng.</string>
@@ -2467,7 +2466,7 @@
     <string name="your_own_equalizer_presets_shared_as">Cài đặt sẵn bộ chỉnh âm của riêng bạn, chia sẻ dạng mã, một cho xe hơi và một cho tai nghe</string>
     <string name="fades_for_the_sleep_timer_and">Nhỏ dần cho hẹn giờ ngủ và khi tạm dừng, phát</string>
     <string name="liked_how_prism_1_6_looked">Thích giao diện Aurix.Studio 1.6? Nó đã trở lại, như một lựa chọn.</string>
-    <string name="the_classic_look_customize_prism_looks">Vibe Cổ điển: Cài đặt → Vibe</string>
+    <string name="the_classic_look_customize_prism_looks">Vibe Cổ điển: Cài đặt → Style Studio → Vibe</string>
     <string name="or_only_its_icons_its_bold">Hoặc chỉ biểu tượng, chữ đậm hay nút điều khiển trơn của nó</string>
     <string name="the_player_s_buttons_apart_instead">Các nút của trình phát tách rời thay vì trong viên nang</string>
     <string name="last_fm_scrobbling_devices_connections_and">Scrobble Last.fm (Tài khoản &amp; chia sẻ)</string>
@@ -2501,7 +2500,7 @@
     <string name="go_to">Chuyển đến %1$s</string>
     <string name="shuffle">Phát ngẫu nhiên</string>
     <string name="remove_from_library">Xóa khỏi thư viện</string>
-    <string name="play_as_a_dj_set">Phát dạng set DJ</string>
+    <string name="play_as_a_dj_set">Phát với AI DJ</string>
     <string name="save_a_copy_as_a_prism">Lưu bản sao thành danh sách phát Aurix.Studio</string>
     <string name="unpin_from_home">Bỏ ghim khỏi Trang chủ</string>
     <string name="pin_to_home">Ghim vào Trang chủ</string>
@@ -2547,7 +2546,7 @@
     <string name="unpair">Hủy ghép nối %1$s</string>
     <string name="forget">Quên %1$s</string>
     <string name="look_now">Xem ngay</string>
-    <string name="customize_home_2">Tùy chỉnh Trang chủ</string>
+    <string name="customize_home_2">Home Mixer</string>
     <string name="dismiss">Bỏ qua</string>
     <string name="sign_in_to_import_playlists">Đăng nhập để nhập danh sách phát</string>
     <string name="imported_playlists_go_to_your_youtube">Danh sách phát được nhập sẽ vào tài khoản YouTube Music của bạn, rồi hiện trong Aurix.Studio.</string>
@@ -2635,7 +2634,6 @@
     <string name="repeat">Lặp lại</string>
     <string name="close_lyrics">Đóng lời bài hát</string>
     <string name="speed_pitch_pitch_moved">Tốc độ &amp; cao độ, đã đổi cao độ</string>
-    <string name="dj_mode_off">Đã tắt AI DJ</string>
     <string name="dj_mode">AI DJ</string>
     <string name="other_bluetooth_devices">Thiết bị Bluetooth khác</string>
     <string name="ones_that_aren_t_connected_yet">Những thiết bị chưa kết nối</string>
@@ -2698,7 +2696,6 @@
     <string name="search_for_it">Tìm nó</string>
     <string name="recently_opened">Đã mở gần đây</string>
     <string name="recent_searches">Tìm kiếm gần đây</string>
-    <string name="moods_genres_for_you">Tâm trạng &amp; thể loại dành cho bạn</string>
     <string name="prism_playback_diagnostics">Chẩn đoán phát nhạc Aurix.Studio</string>
     <string name="now_playing">Đang phát</string>
     <string name="next_in_queue">Tiếp theo trong danh sách chờ</string>
@@ -3854,9 +3851,6 @@
     <string name="season_info">Chỉ trong tháng này. Khi tháng kết thúc, Aurix.Studio quay lại Vibe bạn dùng trước đó.</string>
     <string name="season_over_back_to">%1$s đã hết: quay lại %2$s</string>
     <string name="season_over_backgrounds">%1$s đã hết: hình nền của nó đã được cất đi</string>
-    <string name="holiday_mode">Chế độ lễ hội</string>
-    <string name="holiday_mode_harvest">Bật chế độ lễ hội cho Lễ Tạ ơn? Aurix.Studio khoác màu thu với lá rơi, gà tây, bánh pie và bầu bí phía sau âm nhạc của bạn. Phong cách riêng của bạn trở lại vào ngày 1 tháng 12.</string>
-    <string name="holiday_mode_holiday">Bật chế độ lễ hội cho Giáng sinh? Aurix.Studio chuyển sang đỏ, xanh lá và vàng, với tuyết rơi, cây thông, đồ trang trí và quà phía sau âm nhạc của bạn. Phong cách riêng của bạn trở lại vào ngày 1 tháng 1.</string>
     <string name="section_holiday_music">Nhạc mùa lễ hội</string>
     <string name="section_thanksgiving">Lễ Tạ ơn</string>
     <string name="holiday_mixes_strapline">Mix theo mùa, do Aurix.Studio tạo</string>
@@ -4186,10 +4180,7 @@
         <item quantity="other">%1$s danh sách mới · %2$s bài sẽ thêm vào các danh sách đã mang sang trước đó</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue">Nút DJ trong danh sách chờ</string>
     <string name="dj_in_the_queue_detail">Ở đầu danh sách chờ, cạnh Lưu và Xóa</string>
-    <string name="dj_in_the_queue_info">Khi tắt, phần đầu danh sách chờ có thêm chỗ. AI DJ vẫn có thể là một trong các nút của trình phát (Hiện trên trình phát).</string>
-    <string name="dj_in_the_queue_keywords">dj chế độ nút danh sách chờ tiêu đề đầu chỗ ẩn</string>
     <string name="menu_lyrics_only_way">Được giữ lại khi đây là cách duy nhất để vào lời bài hát từ trình phát</string>
     <string name="smart_downloads_offer_title">Tải nhạc xuống trước khi bạn cần?</string>
     <string name="smart_downloads_offer_body">Offline Boost giữ sẵn các bài bạn có thể sẽ nghe để dùng ngoại tuyến: tối đa 1 GB, qua Wi-Fi. Đổi bất cứ lúc nào trong Cài đặt → Tải xuống &amp; dữ liệu.</string>
@@ -4386,7 +4377,7 @@
     <string name="tour_182_lock_point_2">Chỉ điều khiển nội dung đang phát: không mở được gì khác khi khóa</string>
     <string name="tour_182_lock_point_3">Có thể ẩn tên bài hát và ảnh bìa</string>
     <string name="tour_182_discover_title">Tìm điều mới mẻ</string>
-    <string name="tour_182_discover_body">Ba mục mới để thêm trong Tùy chỉnh Trang chủ, và các đài bạn có thể điều chỉnh.</string>
+    <string name="tour_182_discover_body">Ba mục mới để thêm trong Home Mixer, và các đài bạn có thể điều chỉnh.</string>
     <string name="tour_182_discover_new">First Listen: bài hát bạn chưa từng nghe, mới mỗi thứ Hai</string>
     <string name="tour_182_discover_deep">Hidden Gems: các bài trong album của nghệ sĩ bạn yêu thích</string>
     <string name="tour_182_discover_day">Time Machine: những gì bạn nghe vào ngày này ở các năm trước</string>
@@ -4431,7 +4422,7 @@
     <string name="glass_blur">Làm mờ</string>
     <string name="glass_blur_info">Màu phía sau kính lan ra xa đến đâu. Những thứ nhỏ như chữ vẫn giữ đường viền mờ nhạt sau Kính lỏng dù tăng bao nhiêu; Kính mờ thì làm tan cả chúng. 100% là mức của riêng Aurix.Studio. Cao hơn thế, máy chậm sẽ phải làm việc vất vả hơn.</string>
     <string name="glass_frost">Sương mờ</string>
-    <string name="glass_frost_info">Lớp màn phủ trên kính dày đến đâu: ít hơn thì thấy rõ hơn những gì phía sau, nhiều hơn thì đục như sữa hơn ở chế độ sáng và tối hơn ở chế độ tối, đồng thời dễ đọc hơn trên những hình ảnh rối mắt. 100% là mức của riêng Aurix.Studio. Thanh tab có nền riêng (Thẻ &amp; trình phát thu nhỏ → Thanh điều hướng) sẽ giữ nền đó.</string>
+    <string name="glass_frost_info">Lớp màn phủ trên kính dày đến đâu: ít hơn thì thấy rõ hơn những gì phía sau, nhiều hơn thì đục như sữa hơn ở chế độ sáng và tối hơn ở chế độ tối, đồng thời dễ đọc hơn trên những hình ảnh rối mắt. 100% là mức của riêng Aurix.Studio. Thanh tab có nền riêng (Bar Desk → Thanh điều hướng) sẽ giữ nền đó.</string>
     <string name="glass_needs_android_12">Các tùy chọn này cần tính năng làm mờ có từ Android 12. Trên điện thoại này các thanh là nền đặc, nên cài đặt làm mờ hay sương mờ không có gì để thay đổi.</string>
     <string name="glass_on_more_of_the_screen">Kính trên nhiều phần màn hình hơn</string>
     <string name="glass_on_more_of_the_screen_detail">Thẻ, chip, nút tròn và thanh Hoàn tác</string>
@@ -4737,7 +4728,6 @@
     <string name="settings_player_while_panels_open">Khi lời bài hát hoặc danh sách chờ đang mở</string>
     <string name="settings_player_in_the_queue">Trong danh sách chờ</string>
     <string name="settings_player_queue_headings">Tiêu đề</string>
-    <string name="settings_player_queue_dj">Nút DJ</string>
     <string name="settings_player_queue_lengths">Độ dài bài hát</string>
     <string name="settings_player_queue_move_played">Dời bài đã phát</string>
     <string name="settings_player_queue_tidier">Ít nút hơn</string>
@@ -4750,8 +4740,8 @@
     <string name="settings_player_chip_info">%1$s: %2$s</string>
     <string name="root_app">Ứng dụng</string>
     <string name="root_listening">Nghe nhạc</string>
-    <string name="root_theme_colors">Chủ đề &amp; màu sắc</string>
-    <string name="root_text_icons">Chữ &amp; biểu tượng</string>
+    <string name="root_theme_colors">Color Desk</string>
+    <string name="root_text_icons">Type Desk</string>
     <string name="root_sound_quality">Âm thanh &amp; chất lượng</string>
     <string name="root_gestures_buttons">Cử chỉ &amp; nút</string>
     <string name="root_downloads_data">Tải xuống &amp; dữ liệu</string>
@@ -4899,7 +4889,6 @@
     <string name="saved_copy_plays_its_format">Bản đã lưu trên điện thoại này phát theo đúng định dạng đã lưu: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">Chất lượng tốt nhất của Premium bị giới hạn bởi chất lượng dữ liệu di động của bạn (%1$s); trên Wi-Fi thì phát được</string>
     <string name="mix_why_last">Lần trước: %1$s</string>
-    <string name="mix_why_last_blend">Vì sao các bài gần đây không chuyển tiếp mượt</string>
     <string name="mix_why_nothing_next">Không có bài nào tiếp theo trong hàng đợi.</string>
     <string name="mix_why_repeat_one">Đang bật lặp lại một bài.</string>
     <string name="mix_why_same_song">Bài tiếp theo là cùng một bài.</string>
@@ -5033,9 +5022,6 @@
     <string name="first_steps_looks">Mọi thứ đều có thể theo phong cách của bạn.</string>
     <string name="first_steps_closing">Đó là phần mở đầu. Phần còn lại có trong Handbook, khi nào bạn muốn.</string>
     <string name="first_steps_open_guide">Mở Handbook</string>
-    <string name="welcome_line_music">YouTube Music của bạn, không quảng cáo chen ngang</string>
-    <string name="welcome_line_lyrics">Lời bài hát chạy theo bài</string>
-    <string name="welcome_line_looks">Vibes, âm thanh và trình phát do bạn tạo nên</string>
     <string name="whats_new">Có gì mới</string>
     <string name="back_to_whats_new">Quay lại Có gì mới</string>
     <string name="whats_new_in_the_guide">Mọi mẹo cũng có trong Handbook, tại Cài đặt → Sao lưu &amp; giới thiệu.</string>
@@ -5070,7 +5056,7 @@
     <string name="guide_how_library">Các bài hát bạn đã thích được lưu ở đây.</string>
     <string name="tour_188_also_about">Một chuyến tham quan ngắn hơn và vài điều nhỏ khác.</string>
     <string name="tour_188_also_guide">Quick Start cho người mới, và Handbook: mọi mẹo theo chủ đề, tại Cài đặt → Sao lưu &amp; giới thiệu</string>
-    <string name="tour_188_also_sing">%1$s (Lời bài hát &amp; Open Mic): ẩn micro dưới lời bài hát</string>
+    <string name="tour_188_also_sing">%1$s (Lyrics Desk): ẩn micro dưới lời bài hát</string>
     <string name="tour_188_also_radio">\"%1$s\" thông báo khi một đài phát bắt đầu</string>
     <string name="tour_188_also_tv">Trên TV, Cài đặt → Bộ nhớ → %1$s. Và các bản sửa lỗi từ báo cáo của bạn</string>
     <!-- 1.8.8 tour and fixes -->
@@ -5135,7 +5121,6 @@
     <string name="video_controls_always_shown">Luôn hiện</string>
     <string name="supporters_line">Những người giúp Aurix.Studio tiếp tục hoạt động</string>
     <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
-    <string name="equalizer_info">Chỉnh âm thanh bằng các cài đặt sẵn hoặc dải tần của riêng bạn. Áp dụng cho mọi thứ Aurix.Studio phát.</string>
     <plurals name="buttons_and_n_more">
         <item quantity="other">%1$s và %2$d nút khác</item>
     </plurals>
@@ -5387,4 +5372,28 @@
     <string name="dj_screen_footer">AI DJ hoạt động trên danh sách chờ hiện tại. Bài hát không có trên điện thoại này sẽ chờ Wi-Fi, trừ khi bạn cho phép dùng dữ liệu di động.</string>
     <string name="dj_screen_new_set">Tạo set DJ mới</string>
     <string name="welcome_message">Chào mừng bạn đến với Aurix.Studio.</string>
+    <string name="welcome_go_on">Tiếp tục không cần tài khoản</string>
+    <string name="dj_ready">Sẵn sàng bắt đầu</string>
+    <string name="dj_start">Bắt đầu AI DJ</string>
+    <string name="dj_start_title">AI DJ chọn nhạc cho bạn</string>
+    <string name="dj_start_info">Một lần chạm: chọn bài bạn thích, xếp theo thứ tự hòa hợp rồi phối chúng.</string>
+    <string name="dj_finding">Đang tìm bài hát…</string>
+    <string name="dj_start_failed">Không tìm thấy bài hát để bắt đầu. Hãy kiểm tra kết nối rồi thử lại.</string>
+    <string name="tune_to_a_mood">Dò theo tâm trạng</string>
+    <string name="ai_eq_waiting">Bắt đầu từ bài hát tiếp theo</string>
+    <string name="ai_eq_listening">Đang nghe bài hát này…</string>
+    <string name="ai_eq_flat">Bài hát này đã cân bằng tốt</string>
+    <string name="ai_eq_tuned">Đã chỉnh theo bài hát này</string>
+    <string name="ai_eq_info">Nghe từng bài khi phát và điều chỉnh âm trầm, giọng hát và âm cao cho phù hợp. Mọi thứ diễn ra trên điện thoại của bạn.</string>
+    <string name="ai_eq_by_hand">Tự chỉnh âm thanh</string>
+    <string name="ai_eq_by_hand_info">Khi bật, các dải và âm sắc của riêng bạn được dùng, còn AI Equalizer tạm nghỉ.</string>
+    <string name="vibes_plain">Cả giao diện chỉ với một lần chạm</string>
+    <string name="plain_colors">Chủ đề &amp; màu sắc</string>
+    <string name="plain_text">Chữ &amp; biểu tượng</string>
+    <string name="plain_player">Trình phát</string>
+    <string name="plain_lyrics">Lời bài hát &amp; Open Mic</string>
+    <string name="plain_home">Trang chủ &amp; Thư viện</string>
+    <string name="plain_bars">Thẻ &amp; trình phát thu nhỏ</string>
+    <string name="style_studio">Style Studio</string>
+    <string name="player_desk">Player Desk</string>
 </resources>

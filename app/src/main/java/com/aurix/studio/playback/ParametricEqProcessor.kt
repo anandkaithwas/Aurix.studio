@@ -14,7 +14,7 @@ import kotlin.math.roundToInt
  * clicks; with none, the audio passes straight through untouched.
  */
 @UnstableApi
-class ParametricEqProcessor : BaseAudioProcessor() {
+class ParametricEqProcessor(private val what: String = "headphone EQ") : BaseAudioProcessor() {
     private class Setting(val profile: EqProfile?, val strength: Double)
 
     @Volatile private var wanted = Setting(null, 1.0)
@@ -109,7 +109,7 @@ class ParametricEqProcessor : BaseAudioProcessor() {
         }
         inputBuffer.position(inputBuffer.limit())
         out.flip()
-        if (t0 != 0L) AudioDiagnostics.processed("headphone EQ", t0, frames, rate)
+        if (t0 != 0L) AudioDiagnostics.processed(what, t0, frames, rate)
     }
 
     /** The sound before the next flush was played out to its end ([onQueueEndOfStream]): what follows goes on from it. */

@@ -137,6 +137,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** Sing: the song's vocals taken out as it plays (first, on the music as it came from the decoder). */
     private val vocals by lazy { com.aurix.studio.playback.sing.VocalStemProcessor(c.sing) }
     private val headphoneEq = ParametricEqProcessor()
+    /** The AI Equalizer's filters, set by its ear just before them. Not for podcasts: it knows how music sounds, not speech. */
+    private val aiEq = ParametricEqProcessor("AI EQ")
+    private val aiEar by lazy { AiEqEar(c.aiEq, aiEq) { item -> item.toSong()?.isEpisode != true } }
     /** Skip silence for songs: their start and end only (#210); episodes keep Media3's skipper. */
     private val edges = EdgeSilenceProcessor()
     /**
@@ -255,7 +258,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     // was left out (#210).
                     .setAudioProcessorChain(
                         EdgeSilenceProcessor.Chain(
-                            edges, listOfNotNull(vocals, edges, transitionFx, headphoneEq, spatial, normalizer, mainLevel, mainTap, androidx.media3.exoplayer.audio.TeeAudioProcessor(VisualizerTap)).toTypedArray(),
+                            edges, listOfNotNull(vocals, edges, transitionFx, aiEar, aiEq, headphoneEq, spatial, normalizer, mainLevel, mainTap, androidx.media3.exoplayer.audio.TeeAudioProcessor(VisualizerTap)).toTypedArray(),
                         )
                     )
                     .build()
@@ -379,7 +382,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         scope.launch {
             kotlinx.coroutines.flow.combine(c.settings.flow.map { it.eq }, c.headphoneEq.output, c.eqPresets.outputs, c.eqPresets.saved) { eq, out, map, saved ->
                 com.aurix.studio.data.prefs.EqPresetStore.effective(eq, out?.key, map, saved)
-            }.distinctUntilChanged().collect { eqNow = it; effects.apply(it) }
+            }.distinctUntilChanged().collect { eqNow = it; effects.apply(it); c.aiEq.amount = it.aiAmount.takeIf { _ -> it.aiOn } }
         }
         scope.launch { c.settings.flow.map { it.skipSilence to it.sound.skipSilenceEpisodes }.distinctUntilChanged().collect { applySkipSilence() } }
         scope.launch { c.settings.flow.map { it.sound.normalizeTarget to it.sound.normalizeAlbums }.distinctUntilChanged().drop(1).collect { applyNormalization() } }
@@ -694,6 +697,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val tailNormalizer = NormalizerProcessor().apply { setGainDb(gainDb) }
         // The same headphone correction as the main player, so a blend doesn't change the sound.
         val tailEq = ParametricEqProcessor().apply { c.headphoneEq.active.value.let { configure(it?.profile, it?.strength ?: 1f) } }
+        // And the AI Equalizer as it is on the song that's ending.
+        val tailAi = ParametricEqProcessor("AI EQ").apply { configure(aiEq.active, 1f) }
         // 1.8.8.1: debug builds' output recorder (OutputTap); null in release builds.
         val tap = OutputTap.recorder?.processor("second") { shift.shiftedMs }
         // Audio renderers only: it plays a song's ending and nothing else (plan 5.1).
@@ -702,7 +707,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 DefaultAudioSink.Builder(context)
                     .setEnableFloatOutput(enableFloatOutput || s.lossless)
                     .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
-                    .setAudioProcessors(listOfNotNull(shift, fx, tailEq, tailSpatial, tailNormalizer, level, tap).toTypedArray())
+                    .setAudioProcessors(listOfNotNull(shift, fx, tailAi, tailEq, tailSpatial, tailNormalizer, level, tap).toTypedArray())
                     .build()
 
             override fun buildAudioRenderers(

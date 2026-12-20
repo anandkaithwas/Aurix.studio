@@ -16,12 +16,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -45,7 +51,9 @@ import com.aurix.studio.ui.player.rememberVisualizer
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
 import com.aurix.studio.ui.theme.PrismIcons
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
@@ -54,6 +62,9 @@ private const val MIN_SET = 2
 
 /** How many liked songs a first set is made of. */
 private const val STARTERS = 50
+
+/** Where starting a set has got to: the songs may have to be looked up first. */
+enum class DjStart { IDLE, FINDING, FAILED }
 
 /** What the AI DJ page shows. */
 data class DjScreenState(
@@ -65,8 +76,11 @@ data class DjScreenState(
     val playing: Boolean = false,
     /** The songs still to come, in the order they'll play. */
     val upcoming: List<QueueEntry> = emptyList(),
-    /** Songs a first set can be made of while nothing's queued: your own mix, or what you've liked. */
+    /** Songs a first set can be made of while nothing's queued: your own mix, what you've liked, or what you've played. */
     val starters: List<Song> = emptyList(),
+    /** What [starters] are, as the listener knows them ("Liked songs"). */
+    val startersFrom: String = "",
+    val start: DjStart = DjStart.IDLE,
     /** The song on the deck that isn't playing: the next one, or the one a blend is leaving or reaching. */
     val onOtherDeck: Song? = upcoming.firstOrNull()?.song,
     /** Whether the left deck is the one playing. */
@@ -74,7 +88,8 @@ data class DjScreenState(
     /** Tempos and keys read so far, by song. */
     val readings: Map<String, DjReading> = emptyMap(),
 ) {
-    val canStart: Boolean get() = !canTurnOn && starters.size >= MIN_SET
+    /** Nothing on the decks: the console offers to start instead of its transport. */
+    val idle: Boolean get() = current == null
     val canTurnOn: Boolean get() = queueSize >= MIN_SET
 }
 
@@ -83,7 +98,7 @@ class DjScreenActions(
     val setOn: (Boolean) -> Unit = {},
     val setFlow: (DjFlow) -> Unit = {},
     val newSet: () -> Unit = {},
-    /** Queues the starters as a DJ set and plays it. */
+    /** Starts the AI DJ: with the queue there is, with the starters, or with songs looked up for it. */
     val start: () -> Unit = {},
     /** Looks at the songs again; true: mobile data may be used for it. */
     val rescan: (Boolean) -> Unit = {},
@@ -106,8 +121,25 @@ fun DjScreen(bottomPadding: Dp) {
     val upNext by player.upNext.collectAsState()
     val mixes by c.forYou.mixes.collectAsState()
     val liked by c.library.likedShown.collectAsState()
-    val mix = remember(mixes) { mixes.orEmpty().firstOrNull { it.songs.size >= MIN_SET } }
-    val starters = remember(mix, liked) { mix?.songs ?: liked.shuffled().take(STARTERS) }
+    val recent by c.library.recent.collectAsState()
+    val first = remember(mixes, liked, recent.size >= MIN_SET) { firstSet(mixes.orEmpty(), liked, recent) }
+    var start by remember { mutableStateOf(DjStart.IDLE) }
+    val scope = rememberCoroutineScope()
+    val begin: () -> Unit = {
+        when {
+            queue.size >= MIN_SET -> { player.setDjMode(true); if (!playing) player.togglePlay() }
+            first != null -> player.playDjSet(first.songs, QueueSource(QueueKind.PLAYLIST, first.title, originId = first.id))
+            start != DjStart.FINDING -> {
+                start = DjStart.FINDING
+                scope.launch {
+                    // Nothing played or liked yet: the four languages' own songs. Off the phone's network this comes back empty.
+                    val found = runCatching { c.languages.firstSet() }.getOrElse { if (it is CancellationException) throw it else emptyList() }.take(STARTERS)
+                    start = if (found.size >= MIN_SET) DjStart.IDLE else DjStart.FAILED
+                    if (found.size >= MIN_SET) player.playDjSet(found, QueueSource(QueueKind.PLAYLIST, tr(R.string.dj_screen_title)))
+                }
+            }
+        }
+    }
     val upcoming = remember(queue, upNext) { queue.associateBy { it.index }.let { byIndex -> upNext.mapNotNull(byIndex::get) } }
     // A blend's two songs, not its progress: that moves many times a second and is read where it's drawn.
     val blend = c.mixState.blend.collectAsState()
@@ -135,12 +167,13 @@ fun DjScreen(bottomPadding: Dp) {
         played = { position.value.toFloat() / player.shownDuration.coerceAtLeast(1) },
     )
     DjScreenContent(
-        DjScreenState(on, progress, settings.djFlow, queue.size, current, playing, upcoming, starters, other, leftPlays, readings),
+        DjScreenState(on, progress, settings.djFlow, queue.size, current, playing, upcoming, first?.songs.orEmpty(), first?.title.orEmpty(), start, other, leftPlays, readings),
         DjScreenActions(
-            setOn = player::setDjMode,
+            // Its switch starts it too: there's no other "on" with nothing queued.
+            setOn = { if (it && queue.size < MIN_SET) begin() else player.setDjMode(it) },
             setFlow = { c.settings.setDjFlow(it) },
             newSet = { c.dj.newSet() },
-            start = { player.playDjSet(starters, QueueSource(QueueKind.PLAYLIST, mix?.title ?: tr(R.string.liked_songs), originId = mix?.id)) },
+            start = begin,
             rescan = { c.dj.rescan(allowData = it) },
             previous = { player.previous() },
             togglePlay = { player.togglePlay() },
@@ -153,20 +186,31 @@ fun DjScreen(bottomPadding: Dp) {
     )
 }
 
+/** The songs of a first set, and what they're called. */
+internal class FirstSet(val title: String, val id: String?, val songs: List<Song>)
+
+/** A first set from what's on the phone: one of your own mixes, what you've liked, or what you've played. Null: nothing yet. */
+internal fun firstSet(mixes: List<com.aurix.studio.data.foryou.Mix>, liked: List<Song>, recent: List<Song>): FirstSet? {
+    mixes.firstOrNull { it.songs.size >= MIN_SET }?.let { return FirstSet(it.title, it.id, it.songs) }
+    fun of(title: String, songs: List<Song>) = songs.filter { !it.isLive && !it.isEpisode }.distinctBy { it.id }
+        .takeIf { it.size >= MIN_SET }?.let { FirstSet(title, null, it.shuffled().take(STARTERS)) }
+    return of(tr(R.string.liked_songs), liked) ?: of(tr(R.string.recently_played), recent)
+}
+
 @Composable
 internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPadding: Dp, showBack: Boolean = true, live: DjLive = DjLive()) {
     val ui = LocalUi.current
     SubPage(
         tr(R.string.dj_screen_title), bottomPadding, Modifier.testTag("aiDjScreen"),
         horizontalPadding = 12.dp, spacing = ui.gap(12.dp), showBack = showBack,
-        actions = { OnAirSwitch(s.on, enabled = s.on || s.canTurnOn, act.setOn) },
+        actions = { OnAirSwitch(s.on, enabled = s.start != DjStart.FINDING, onChange = act.setOn) },
     ) {
         item(key = "console") {
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) { DjConsole(s, act, live) }
         }
         item(key = "set") { SetControls(s, act, Modifier.padding(horizontal = 8.dp)) }
-        item(key = "next") { Heading(tr(R.string.up_next)) }
-        if (s.upcoming.isEmpty()) item(key = "end") { Quiet(tr(R.string.dj_screen_no_up_next), Modifier.padding(horizontal = 8.dp)) }
+        if (!s.idle) item(key = "next") { Heading(tr(R.string.up_next)) }
+        if (s.idle) Unit else if (s.upcoming.isEmpty()) item(key = "end") { Quiet(tr(R.string.dj_screen_no_up_next), Modifier.padding(horizontal = 8.dp)) }
         // Keyed by the queue's own ids: the same song can be in the queue twice.
         else items(s.upcoming, key = { "song:" + it.uid }) { SongLine(it.song, s.readings[it.song.id]) }
         item(key = "footer") { Quiet(tr(R.string.dj_screen_footer), Modifier.padding(horizontal = 8.dp)) }
@@ -178,9 +222,16 @@ internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPaddi
 private fun SetControls(s: DjScreenState, act: DjScreenActions, modifier: Modifier) {
     val ui = LocalUi.current
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ui.gap(10.dp))) {
-        Text(tr(if (s.on) R.string.dj_screen_active else R.string.dj_screen_inactive), style = MaterialTheme.typography.titleMedium)
-        Quiet(if (s.canTurnOn) tr(R.string.dj_screen_queue_ready, s.queueSize) else tr(R.string.a_dj_set_needs_more_than))
-        if (s.canStart) PrismButton(onClick = act.start, Modifier.testTag("aiDjStart")) { Label(PrismIcons.Play, tr(R.string.dj_screen_new_set)) }
+        Text(
+            tr(if (s.on) R.string.dj_screen_active else if (s.idle) R.string.dj_start_title else R.string.dj_screen_inactive),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        if (s.start == DjStart.FAILED) Text(
+            tr(R.string.dj_start_failed), Modifier.testTag("aiDjFailed").semantics { liveRegion = LiveRegionMode.Polite },
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error,
+        ) else Quiet(if (s.idle && !s.on) tr(R.string.dj_start_info) else tr(R.string.dj_screen_queue_ready, s.queueSize))
+        // Something is playing without it: the same key, under the console, whose transport is in use.
+        if (!s.on && !s.idle) PrismButton(onClick = act.start, Modifier.testTag("aiDjStart")) { Label(PrismIcons.Play, tr(R.string.dj_start)) }
         if (s.on) {
             val (status, offerData) = DjStatus.of(s.progress)
             if (s.progress != null && s.progress.all > 0) Text(status, Modifier.testTag("aiDjStatus"), style = MaterialTheme.typography.bodyMedium)

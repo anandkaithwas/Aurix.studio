@@ -11,7 +11,8 @@ import com.aurix.studio.ui.theme.PrismIcons
 
 /** The five groups of the Settings root, top to bottom (1.8.4, plan §2.3). */
 enum class SettingsRootGroup(val title: String) {
-    MAKE_IT_YOURS(tr(R.string.make_it_yours)),
+    /** Style Studio: one entry on the root, with its pages inside it ([stylePages]). */
+    MAKE_IT_YOURS(tr(R.string.style_studio)),
     // Its own string: `listening` is Replay's listening time ("再生時間" in Japanese), not this heading.
     LISTENING(tr(R.string.root_listening)),
     YOUR_MUSIC(tr(R.string.your_music)),
@@ -20,7 +21,8 @@ enum class SettingsRootGroup(val title: String) {
 }
 
 /**
- * The map of Settings (1.8.4, plan §2.3, approved): 17 pages in 5 groups, each one tap from the root. It is fixed: a
+ * The map of Settings: 17 pages in 5 groups. The first group's seven are in Style Studio, one entry on the root; the
+ * other ten are each one tap from it (the owner's word, 20 December 2026). It is fixed: a
  * new setting joins an existing page and group; a new page or root entry needs the owner's word.
  *
  * A page's [title] is its root entry's name. Everything else about a page lives in its own file,
@@ -39,27 +41,33 @@ enum class SettingsPageId(
     val icon: ImageVector,
     val oldNames: String,
     val words: String = "",
+    /** Style Studio's pages have names of their own: what's on the page, in plain words (and its name before). */
+    val plain: String = "",
 ) {
-    LOOKS("looks", SettingsRootGroup.MAKE_IT_YOURS, tr(R.string.looks), PrismIcons.Looks, tr(R.string.customize_prism), tr(R.string.theme_preset_save_switch_share_style)),
+    LOOKS("looks", SettingsRootGroup.MAKE_IT_YOURS, tr(R.string.looks), PrismIcons.Looks, tr(R.string.customize_prism), tr(R.string.theme_preset_save_switch_share_style), plain = tr(R.string.vibes_plain)),
     THEME_COLORS(
         "theme_colors", SettingsRootGroup.MAKE_IT_YOURS, tr(R.string.root_theme_colors), PrismIcons.Palette,
         listOf(R.string.customize_prism, R.string.color_2, R.string.glass_backgrounds).joinToString(" ") { tr(it) },
         tr(R.string.color_colors_colour_accent_split_light) + " " + tr(R.string.blur_backgrounds_motion),
+        plain = tr(R.string.plain_colors),
     ),
     TEXT_ICONS(
         "text_icons", SettingsRootGroup.MAKE_IT_YOURS, tr(R.string.root_text_icons), PrismIcons.Signature,
         listOf(R.string.customize_prism, R.string.text, R.string.icons_shapes).joinToString(" ") { tr(it) },
         tr(R.string.font_typeface_size) + " " + tr(R.string.icon_pack_app_icon_corners),
+        plain = tr(R.string.plain_text),
     ),
-    PLAYER("player", SettingsRootGroup.MAKE_IT_YOURS, tr(R.string.player), PrismIcons.PlayCircle, tr(R.string.customize_prism), tr(R.string.now_playing_look_layout_cover)),
+    PLAYER("player", SettingsRootGroup.MAKE_IT_YOURS, tr(R.string.player_desk), PrismIcons.PlayCircle, tr(R.string.customize_prism), tr(R.string.now_playing_look_layout_cover), plain = tr(R.string.plain_player)),
     LYRICS_SING(
         "lyrics_sing", SettingsRootGroup.MAKE_IT_YOURS, tr(R.string.lyrics_sing), PrismIcons.Lyrics,
         tr(R.string.customize_prism) + " " + tr(R.string.lyrics), tr(R.string.lyrics_look_style_colors),
+        plain = tr(R.string.plain_lyrics),
     ),
-    HOME_LIBRARY("home_library", SettingsRootGroup.MAKE_IT_YOURS, tr(R.string.home_library), PrismIcons.Home, tr(R.string.customize_prism), tr(R.string.home_screen_library_look_views)),
+    HOME_LIBRARY("home_library", SettingsRootGroup.MAKE_IT_YOURS, tr(R.string.home_library), PrismIcons.Home, tr(R.string.customize_prism), tr(R.string.home_screen_library_look_views), plain = tr(R.string.plain_home)),
     TABS_MINI_PLAYER(
         "tabs_mini_player", SettingsRootGroup.MAKE_IT_YOURS, tr(R.string.tabs_mini_player), PrismIcons.Customize,
         tr(R.string.customize_prism), tr(R.string.layout_navigation_tab_bar_bottom_bar),
+        plain = tr(R.string.plain_bars),
     ),
     PLAYBACK("playback", SettingsRootGroup.LISTENING, tr(R.string.playback), PrismIcons.PlaylistPlay, tr(R.string.playback_sound)),
     SOUND_QUALITY("sound_quality", SettingsRootGroup.LISTENING, tr(R.string.root_sound_quality), PrismIcons.Equalizer, tr(R.string.playback_sound)),

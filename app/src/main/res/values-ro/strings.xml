@@ -102,7 +102,7 @@
     <string name="save">Salvează</string>
     <string name="cancel">Anulează</string>
     <string name="share_2">Distribuie %1$s</string>
-    <string name="scan_it_in_prism_settings_customize">Scanează-l în Aurix.Studio: Setări → Vibe-uri → Ia un Vibe</string>
+    <string name="scan_it_in_prism_settings_customize">Scanează-l în Aurix.Studio: Setări → Style Studio → Vibe-uri → Ia un Vibe</string>
     <string name="too_much_for_a_qr_code">Prea mult pentru un cod QR: trimite-l ca text sau ca fișier</string>
     <string name="codes_leave_out_photos_and_your">Codurile nu includ fotografiile și fontul tău; un fișier le poate conține.</string>
     <string name="here_s_my_prism_look_share">Uite Vibe-ul meu Aurix.Studio, „%1$s”. Distribuie mesajul ăsta către Aurix.Studio ca să-l vezi:\n\n%2$s</string>
@@ -421,7 +421,7 @@
     <string name="point_at_your_friend_s_blend">Îndreaptă camera spre codul Duo Mix al prietenului</string>
     <string name="prism_needs_the_camera_to_scan">Aurix.Studio are nevoie de cameră ca să scaneze un cod</string>
     <string name="allow_the_camera">Permite camera</string>
-    <string name="customize_home">Personalizează Acasă</string>
+    <string name="customize_home">Home Mixer</string>
     <string name="tv_home_editor_how">OK afișează sau ascunde un rând. Ca să-l muți, alege Mută de lângă el (sau ține apăsat OK), apoi Sus sau Jos.</string>
     <string name="tv_home_moving">Se mută %1$s: Sus și Jos îl duc, OK îl lasă.</string>
     <string name="tv_home_move">Mută %1$s</string>
@@ -704,7 +704,7 @@
     <string name="top_color">Culoarea de sus</string>
     <string name="bottom_color">Culoarea de jos</string>
     <string name="change_the_color">Schimbă culoarea %1$s</string>
-    <string name="equalizer">Egalizator</string>
+    <string name="equalizer">AI Equalizer</string>
     <string name="on">Pornit · %1$s</string>
     <string name="t_10_band_equalizer">Egalizator cu 10 benzi · %1$s</string>
     <string name="custom">Personalizat</string>
@@ -984,7 +984,6 @@
     <string name="the_page_came_back_empty">Pagina a venit goală</string>
     <string name="your_music_refracted">Muzica ta, în stilul tău.</string>
     <string name="make_a_prism_account">Creează un Aurix.Studio Account</string>
-    <string name="kept_on_this_phone_no_email">Păstrat pe acest telefon. Fără e-mail, fără parolă, fără server.</string>
     <string name="sign_in_with_google">Conectează-te cu Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1084,7 +1083,7 @@
     <string name="in_the_middle">La mijloc</string>
     <string name="title_size">Dimensiunea titlului</string>
     <string name="title_weight">Grosimea titlului</string>
-    <string name="light_is_prism_s_own_and">Subțire e varianta Aurix.Studio și urmează Text și pictograme → Grosime. Îngroșat face și numele artistului mai gros.</string>
+    <string name="light_is_prism_s_own_and">Subțire e varianta Aurix.Studio și urmează Type Desk → Grosime. Îngroșat face și numele artistului mai gros.</string>
     <string name="scrolling_titles">Titluri care derulează</string>
     <string name="a_long_title_scrolls_across_off">Un titlu lung derulează (oprit: se termină cu …)</string>
     <string name="times_under_the_progress_bar">Durate sub bara de progres</string>
@@ -1228,16 +1227,16 @@
     <string name="glass_backgrounds">Sticlă și fundaluri</string>
     <string name="blur_backgrounds_motion">estompare fundaluri mișcare blur</string>
     <string name="each_part">Fiecare parte</string>
-    <string name="tabs_mini_player">File și mini player</string>
+    <string name="tabs_mini_player">Bar Desk</string>
     <string name="layout_navigation_tab_bar_bottom_bar">aranjament navigare bara de file bara de jos mini player pagini</string>
-    <string name="home_library">Acasă și Bibliotecă</string>
+    <string name="home_library">Home Desk</string>
     <string name="home_screen_library_look_views">ecran acasă bibliotecă aspect vizualizări</string>
     <string name="now_playing_look_layout_cover">se redă acum aspect aranjament copertă player</string>
     <string name="lyrics_look_style_colors">versuri aspect stil culori</string>
     <string name="looks">Vibes</string>
     <string name="theme_preset_save_switch_share_style">temă presetare salvează schimbă distribuie stil ținută look</string>
-    <string name="customize_this">Personalizează asta</string>
-    <string name="customize_by_tapping">Personalizează prin atingere</string>
+    <string name="customize_this">Touch Up</string>
+    <string name="customize_by_tapping">Touch Up</string>
     <string name="edit_mode_customise_tap_long_press">mod editare personalizează atingere apăsare lungă mini player bara de file player secțiune acasă</string>
     <string name="theme_preset_paper_midnight_neon_soft">temă presetare hârtie miezul nopții neon delicat studio integrat</string>
     <string name="saved_theme_preset_save_rename_duplicate">salvate temă presetare salvează redenumește duplică șterge distribuie cod qr</string>
@@ -1718,7 +1717,7 @@
     <string name="shown">Afișat</string>
     <string name="customize_prism">Personalizează Aurix.Studio</string>
     <string name="playback_sound">Redare și sunet</string>
-    <string name="lyrics_sing">Versuri și Open Mic</string>
+    <string name="lyrics_sing">Lyrics Desk</string>
     <string name="controls_gestures">Controale și gesturi</string>
     <string name="recommendations_replay">Recomandări și Istoric</string>
     <string name="downloads_storage_data">Descărcări, stocare și date</string>
@@ -1749,7 +1748,7 @@
     <string name="solid_bars">Bare solide</string>
     <string name="reduced_motion">Mișcare redusă</string>
     <string name="save_switch_and_share_whole_looks">Salvează, schimbă și distribuie Vibes-uri întregi; zi și noapte</string>
-    <string name="make_it_yours">Fă-l al tău</string>
+    <string name="make_it_yours">Style Studio</string>
     <string name="your_music">Muzica ta</string>
     <string name="devices">Dispozitive</string>
     <string name="search_settings">Caută în setări</string>
@@ -1851,7 +1850,7 @@
     <string name="more_room_swipe_down_from_the">Mai mult spațiu; glisează în jos de sus ca s-o vezi</string>
     <string name="the_clock_battery_and_notification_icons">Ceasul, bateria și pictogramele de notificare de sus rămân ascunse cât Aurix.Studio e deschis. Glisează în jos de la marginea de sus și apar pentru o clipă. Theatre mode și videoclipurile pe ecran complet ascund și celelalte bare, ca înainte.</string>
     <string name="never_shows_only_the_icons_words">Mereu: pictograme și nume. Selectat: numele doar pe fila curentă. Niciodată: doar pictograme. Doar cuvinte: doar nume.</string>
-    <string name="see_through_lets_the_page_show">Transparentă lasă pagina să se vadă prin bară; Solidă o ascunde. Estomparea vine din Sticlă (Temă și culori → Sticlă).</string>
+    <string name="see_through_lets_the_page_show">Transparentă lasă pagina să se vadă prin bară; Solidă o ascunde. Estomparea vine din Sticlă (Color Desk → Sticlă).</string>
     <string name="slims_down_as_you_scroll">Se subțiază când derulezi</string>
     <string name="swipe_sideways_on_a_tab_s">Glisează lateral pe pagina unei file</string>
     <string name="a_sideways_swipe_on_a_tab">O glisare laterală pe pagina unei file duce la fila de alături. Rândurile care derulează lateral (și paginile proprii ale Bibliotecii) își păstrează glisările.</string>
@@ -1861,7 +1860,7 @@
     <string name="swiping_left_skips_too">Glisarea la stânga sare și înainte</string>
     <string name="reset_2">Resetezi %1$s?</string>
     <string name="this_page_s_look_goes_back">Aspectul acestei pagini revine la cum vine Aurix.Studio. Tot restul rămâne, iar Anulează îl aduce înapoi.</string>
-    <string name="bring_it_back_from_customize_home">Adu-o înapoi din Personalizează Acasă</string>
+    <string name="bring_it_back_from_customize_home">Adu-o înapoi din Home Mixer</string>
     <string name="undo_2">Anulează: %1$s</string>
     <string name="all_settings">Toate setările pentru %1$s</string>
     <string name="tick_up_to_tabs_and_hold">Bifează până la %1$s file și ține apăsat pe una ca s-o muți; atinge numele unei file ca s-o redenumești. Păstrează Acasă, Bibliotecă sau Setări, ca Setările să fie mereu accesibile.</string>
@@ -2345,14 +2344,14 @@
     <string name="open_them_from_the_button_under">Deschide-le din butonul de sub controale. Multe melodii se luminează cuvânt cu cuvânt.</string>
     <string name="tap_a_line_to_jump_there">Atinge un rând ca să sari acolo</string>
     <string name="their_source_is_at_the_bottom">Sursa lor e jos: atinge-o ca să alegi alta sau corectează sincronizarea din ⋯</string>
-    <string name="translate_them_or_read_other_scripts">Tradu-le sau citește alte alfabete cu litere latine (Setări → Versuri și Open Mic)</string>
+    <string name="translate_them_or_read_other_scripts">Tradu-le sau citește alte alfabete cu litere latine (Setări → Style Studio → Lyrics Desk)</string>
     <string name="karaoke_with_the_song_s_own">Karaoke cu muzica melodiei: Aurix.Studio scoate vocea, pe telefonul tău.</string>
     <string name="with_the_lyrics_open_tap_the">Cu versurile deschise, atinge microfonul din dreapta jos</string>
     <string name="hold_it_and_slide_for_how">Ține-l apăsat și glisează pentru cât din voce rămâne, sau deloc</string>
     <string name="move_the_key_up_or_down">Mută tonalitatea în sus sau în jos din ⋯ al playerului → Open Mic</string>
     <string name="let_prism_mix_your_music_songs">Lasă Aurix.Studio să-ți mixeze muzica: melodiile se îmbină una în alta, în aceeași tonalitate și pe ritm.</string>
-    <string name="in_the_queue_tap_dj_then">În coadă, atinge DJ, apoi alege Constant, Crescendo sau Relaxare</string>
-    <string name="long_press_an_album_or_playlist">Apasă lung pe un album sau playlist → Redă ca set DJ</string>
+    <string name="in_the_queue_tap_dj_then">Deschide fila AI DJ și atinge Pornește AI DJ</string>
+    <string name="long_press_an_album_or_playlist">Apasă lung pe un album sau playlist → Redă cu AI DJ</string>
     <string name="crossfade_settings_playback_sound_blends_any">Tranziția (Setări → Redare) îmbină oricare două melodii</string>
     <string name="mixes_made_on_your_phone_from">Mixuri create pe telefonul tău din ce asculți. Nimic despre ce asculți nu pleacă de pe el.</string>
     <string name="daily_mixes_group_the_artists_you">Daily Waves-urile grupează artiștii pe care îi asculți după ce se potrivește împreună</string>
@@ -2378,11 +2377,11 @@
     <string name="control_prism_from_a_browser_on">Controlează Aurix.Studio dintr-un browser de pe computer</string>
     <string name="hand_what_s_playing_to_another">Mută ce se redă pe alt telefon sau altă tabletă cu Aurix.Studio</string>
     <string name="prism_takes_its_color_from_what">Aurix.Studio își ia culoarea din ce se redă. Schimbă cât vrei din ea.</string>
-    <string name="appearance_the_spectrum_s_colors_or">Temă și culori, Text și pictograme: culorile Luminii (sau alb simplu), accentul tău, fonturile, pictogramele și fundalurile</string>
-    <string name="layout_the_tab_bar_your_tabs">File și mini player: bara de file, filele tale și mini playerul</string>
+    <string name="appearance_the_spectrum_s_colors_or">Color Desk, Type Desk: culorile Luminii (sau alb simplu), accentul tău, fonturile, pictogramele și fundalurile</string>
+    <string name="layout_the_tab_bar_your_tabs">Bar Desk: bara de file, filele tale și mini playerul</string>
     <string name="player_its_background_the_cover_and">Player: fundalul, coperta și ce apare pe el</string>
     <string name="search_settings_from_the_box_at">Caută în setări din caseta din partea de sus a Setărilor</string>
-    <string name="settings_customize_prism_color_every_choice">Setări → Temă și culori: fiecare opțiune arată cum va arăta înainte s-o alegi.</string>
+    <string name="settings_customize_prism_color_every_choice">Setări → Style Studio → Color Desk: fiecare opțiune arată cum va arăta înainte s-o alegi.</string>
     <string name="the_light_12_presets_white_black">Lumina: 12 presetări, Alb (Negru în modul luminos) sau propriile culori</string>
     <string name="your_accent_any_color_from_a">Accentul tău: orice culoare, dintr-o roată, un cod sau cu pipeta</string>
     <string name="the_page_background_plain_tinted_with">Fundalul paginii: simplu, nuanțat cu accentul tău sau o culoare a ta</string>
@@ -2390,17 +2389,17 @@
     <string name="smaller_things_that_make_prism_yours">Lucruri mai mici care fac Aurix.Studio al tău.</string>
     <string name="hold_prism_s_icon_for_search">Ține apăsat pe pictograma Aurix.Studio pentru Căutare, Recunoaștere, Melodii apreciate și Descărcări</string>
     <string name="library_pick_its_tiles_or_put">Bibliotecă: alege-i plăcile sau pune playlisturile tale primele (butonul de editare din partea de sus a Bibliotecii)</string>
-    <string name="pin_prism_playlists_to_home_customize">Fixează playlisturi Aurix.Studio pe Acasă (Personalizează Acasă → Playlisturi fixate)</string>
+    <string name="pin_prism_playlists_to_home_customize">Fixează playlisturi Aurix.Studio pe Acasă (Home Mixer → Playlisturi fixate)</string>
     <string name="song_credits_in_any_song_s">Creditele melodiei în meniul oricărei melodii</string>
     <string name="see_which_downloads_failed_and_why">Vezi ce descărcări au eșuat și de ce</string>
-    <string name="settings_customize_prism_looks_your_whole">Setări → Vibes-uri: tot aspectul tău, salvat, schimbat și distribuit dintr-o atingere.</string>
+    <string name="settings_customize_prism_looks_your_whole">Setări → Style Studio → Vibes-uri: tot aspectul tău, salvat, schimbat și distribuit dintr-o atingere.</string>
     <string name="try_prism_s_own_paper_midnight">Încearcă-le pe cele Aurix.Studio: Hârtie, Miezul nopții, Neon, Delicat, Studio și Vinil</string>
     <string name="save_yours_update_it_when_you">Salvează-l pe al tău, actualizează-l când îl schimbi și distribuie-l ca un cod QR, un cod sau un fișier</string>
     <string name="browse_looks_people_shared_under_from">Răsfoiește Vibes-urile distribuite de alții, la De la comunitate</string>
     <string name="one_look_by_day_and_another">Un Vibe ziua și altul noaptea, la răsărit și la apus</string>
     <string name="every_look_page_shows_home_the">Fiecare pagină de aspect arată Acasă, playerul și versurile pe măsură ce le schimbi; Anulează retrage o modificare</string>
-    <string name="customize_by_tapping_hold_the_settings">Personalizează prin atingere: ține apăsat pe fila Setări sau pornește opțiunea în Vibes-uri, apoi atinge mini playerul, bara de file, playerul sau o secțiune Acasă</string>
-    <string name="settings_customize_prism_player_or_player">Setări → Player sau ⋯ → Setările playerului, chiar din player.</string>
+    <string name="customize_by_tapping_hold_the_settings">Touch Up: ține apăsat pe fila Setări sau pornește opțiunea în Vibes-uri, apoi atinge mini playerul, bara de file, playerul sau o secțiune Acasă</string>
+    <string name="settings_customize_prism_player_or_player">Setări → Style Studio → Player Desk sau ⋯ → Setările playerului, chiar din player.</string>
     <string name="layouts_standard_a_big_cover_lyrics">Aranjamente: Standard, Copertă mare, Versuri întâi, Minimal, Vinil sau Casetă (se rotesc cât se redă)</string>
     <string name="a_visualizer_if_you_d_like">Un vizualizator, dacă vrei: bare, o undă, un inel, un puls sau o strălucire (oprit dacă nu-l alegi)</string>
     <string name="pick_the_buttons_under_the_controls">Alege butoanele de sub controale (viteza e unul dintre ele) și cele două de lângă redare din notificare și din mașină</string>
@@ -2411,7 +2410,7 @@
     <string name="prism_tells_android_which_of_its">Aurix.Studio îi spune lui Android ce părți să pregătească din timp, iar actualizările din banner vin pregătite, așa că nu mai merg greu</string>
     <string name="less_work_while_lists_scroll_while">Mai puțină muncă la derularea listelor, când scrii în Căutare și cât se redă o melodie</string>
     <string name="if_something_still_stutters_settings_backup">Dacă ceva tot sacadează, Setări → Backup și despre → Diagnosticare notează unde s-a întâmplat, ca să poți distribui</string>
-    <string name="settings_customize_prism_lyrics_how_your">Setări → Versuri și Open Mic: cum arată versurile, cu un exemplu pentru fiecare opțiune.</string>
+    <string name="settings_customize_prism_lyrics_how_your">Setări → Style Studio → Lyrics Desk: cum arată versurile, cu un exemplu pentru fiecare opțiune.</string>
     <string name="six_styles_prism_classic_karaoke_bold">Șase stiluri: Aurix.Studio, Karaoke clasic, Card îndrăzneț, Strălucire, Mașină de scris și Calm</string>
     <string name="the_sung_line_and_the_others">Rândul cântat și celelalte în alb, în lumina ta, în accent, în culoarea copertei sau într-una a ta</string>
     <string name="weight_line_spacing_how_dim_the">Grosime, spațiere între rânduri, cât de estompate sunt celelalte rânduri, intensitatea estompării, majuscule și o umbră</string>
@@ -2421,11 +2420,11 @@
     <string name="a_few_things_you_asked_for">Câteva lucruri pe care le-ai cerut.</string>
     <string name="library_history_what_you_played_by">Bibliotecă → Istoric: ce ai ascultat, pe zile, pe acest telefon sau în contul tău</string>
     <string name="liked_a_song_and_its_video">Ai apreciat o melodie și videoclipul ei? Apar o singură dată, ca melodia</string>
-    <string name="prism_s_own_volume_apart_from">Volumul propriu Aurix.Studio, separat de cel al telefonului (Setări → Player)</string>
-    <string name="hide_the_status_bar_customize_prism">Ascunde bara de stare (Setări → File și mini player)</string>
+    <string name="prism_s_own_volume_apart_from">Volumul propriu Aurix.Studio, separat de cel al telefonului (Setări → Style Studio → Player Desk)</string>
+    <string name="hide_the_status_bar_customize_prism">Ascunde bara de stare (Setări → Style Studio → Bar Desk)</string>
     <string name="settings_pages_are_tidier_tap_beside">Paginile de setări sunt mai ordonate: atinge ⓘ de lângă o setare pentru detalii</string>
     <string name="library_s_tiles_the_edit_button">Plăcile Bibliotecii: butonul de editare din partea de sus a Bibliotecii</string>
-    <string name="customize_home_the_button_at_the">Personalizează Acasă (butonul din partea de sus a ecranului Acasă) are mai multe lucruri.</string>
+    <string name="customize_home_the_button_at_the">Home Mixer (butonul din partea de sus a ecranului Acasă) are mai multe lucruri.</string>
     <string name="hold_any_album_playlist_artist_or">Ține apăsat pe orice album, playlist, artist sau mix → Fixează pe Acasă: o secțiune proprie</string>
     <string name="sections_from_your_own_listening_liked">Secțiuni din ce asculți: Apreciate luna asta, Descărcări pe care nu le-ai ascultat, Cele mai ascultate într-un an</string>
     <string name="rename_any_section_leave_youtube_music">Redenumește orice secțiune; lasă deoparte secțiunile YouTube Music cu videoclipuri sau podcasturi</string>
@@ -2443,7 +2442,7 @@
     <string name="artists_and_songs_with_their_pictures">Artiști și melodii cu imaginile lor cât scrii</string>
     <string name="results_already_in_your_library_right">Rezultatele deja aflate în biblioteca ta, imediat după cel de top</string>
     <string name="settings_are_sorted_by_what_they">Setările sunt ordonate după ce fac.</string>
-    <string name="everything_about_how_prism_looks_is">Tot ce ține de cum arată Aurix.Studio e la Fă-l al tău</string>
+    <string name="everything_about_how_prism_looks_is">Tot ce ține de cum arată Aurix.Studio e la Style Studio</string>
     <string name="gestures_and_buttons_in_controls_gestures">Gesturi și butoane în Ascultat</string>
     <string name="every_mobile_data_choice_on_one">Toate opțiunile pentru date mobile pe o singură pagină</string>
     <string name="android_auto_speakers_and_last">Android Auto, boxe și Last.fm în Conexiuni</string>
@@ -2457,7 +2456,7 @@
     <string name="from_your_requests">Din cererile voastre.</string>
     <string name="rearrange_your_playlists_songs_rearrange_songs">Rearanjează melodiile din playlisturile tale: ⋯ → Rearanjează melodiile</string>
     <string name="swipe_a_song_out_of_the">Glisează o melodie afară din coadă, glisează mini playerul în sus ca să-l deschizi</string>
-    <string name="the_light_from_the_playing_cover">Lumina din coperta redată: Temă și culori → Lumina → Din copertă</string>
+    <string name="the_light_from_the_playing_cover">Lumina din coperta redată: Color Desk → Lumina → Din copertă</string>
     <string name="ribbons_a_progress_bar_with_strands">Panglici, o bară de progres cu fire care curg de-a lungul ei</string>
     <string name="a_bold_title_on_the_player">Un titlu îngroșat pe player, albume întregi într-un playlist și linkuri YouTube de distribuit</string>
     <string name="settings_playback_sound">Setări → Redare și Setări → Sunet și calitate.</string>
@@ -2467,7 +2466,7 @@
     <string name="your_own_equalizer_presets_shared_as">Propriile presetări de egalizator, distribuite ca coduri, una pentru mașină și una pentru căști</string>
     <string name="fades_for_the_sleep_timer_and">Estompări pentru temporizatorul de somn și pentru pauză și redare</string>
     <string name="liked_how_prism_1_6_looked">Îți plăcea cum arăta Aurix.Studio 1.6? S-a întors, ca opțiune.</string>
-    <string name="the_classic_look_customize_prism_looks">Vibe-ul Clasic: Setări → Vibe-uri</string>
+    <string name="the_classic_look_customize_prism_looks">Vibe-ul Clasic: Setări → Style Studio → Vibe-uri</string>
     <string name="or_only_its_icons_its_bold">Sau doar pictogramele, scrisul îngroșat ori controalele simple</string>
     <string name="the_player_s_buttons_apart_instead">Butoanele playerului separate în loc să fie într-o capsulă</string>
     <string name="last_fm_scrobbling_devices_connections_and">Scrobbling Last.fm (Conturi și distribuire)</string>
@@ -2501,7 +2500,7 @@
     <string name="go_to">Accesează %1$s</string>
     <string name="shuffle">Amestecă</string>
     <string name="remove_from_library">Elimină din bibliotecă</string>
-    <string name="play_as_a_dj_set">Redă ca set DJ</string>
+    <string name="play_as_a_dj_set">Redă cu AI DJ</string>
     <string name="save_a_copy_as_a_prism">Salvează o copie ca playlist Aurix.Studio</string>
     <string name="unpin_from_home">Anulează fixarea pe Acasă</string>
     <string name="pin_to_home">Fixează pe Acasă</string>
@@ -2547,7 +2546,7 @@
     <string name="unpair">Disociază %1$s</string>
     <string name="forget">Uită %1$s</string>
     <string name="look_now">Uită-te acum</string>
-    <string name="customize_home_2">Personalizează Acasă</string>
+    <string name="customize_home_2">Home Mixer</string>
     <string name="dismiss">Închide</string>
     <string name="sign_in_to_import_playlists">Conectează-te ca să imporți playlisturi</string>
     <string name="imported_playlists_go_to_your_youtube">Playlisturile importate ajung în contul tău YouTube Music, apoi apar în Aurix.Studio.</string>
@@ -2635,7 +2634,6 @@
     <string name="repeat">Repetă</string>
     <string name="close_lyrics">Închide versurile</string>
     <string name="speed_pitch_pitch_moved">Viteză și ton, ton modificat</string>
-    <string name="dj_mode_off">AI DJ oprit</string>
     <string name="dj_mode">AI DJ</string>
     <string name="other_bluetooth_devices">Alte dispozitive Bluetooth</string>
     <string name="ones_that_aren_t_connected_yet">Cele care nu sunt încă conectate</string>
@@ -2698,7 +2696,6 @@
     <string name="search_for_it">Caută-l</string>
     <string name="recently_opened">Deschise recent</string>
     <string name="recent_searches">Căutări recente</string>
-    <string name="moods_genres_for_you">Stări și genuri pentru tine</string>
     <string name="prism_playback_diagnostics">Diagnosticarea redării Aurix.Studio</string>
     <string name="now_playing">Se redă acum</string>
     <string name="next_in_queue">Următoarea în coadă</string>
@@ -3928,9 +3925,6 @@
     <string name="season_info">Doar luna aceasta. Când se termină, Aurix.Studio revine la Vibe-ul pe care îl aveai înainte.</string>
     <string name="season_over_back_to">%1$s s-a terminat: înapoi la %2$s</string>
     <string name="season_over_backgrounds">%1$s s-a terminat: fundalul lui a fost pus deoparte</string>
-    <string name="holiday_mode">Modul de sărbători</string>
-    <string name="holiday_mode_harvest">Pornești modul de sărbători pentru Ziua Recunoștinței? Aurix.Studio capătă culori de toamnă, cu frunze care cad, curcani, plăcinte și dovleci în spatele muzicii tale. Look-ul tău revine pe 1 decembrie.</string>
-    <string name="holiday_mode_holiday">Pornești modul de sărbători pentru Crăciun? Aurix.Studio devine roșu, verde și auriu, cu ninsoare, brazi, globuri și cadouri în spatele muzicii tale. Look-ul tău revine pe 1 ianuarie.</string>
     <string name="section_holiday_music">Muzică de sărbători</string>
     <string name="section_thanksgiving">Ziua Recunoștinței</string>
     <string name="holiday_mixes_strapline">Mixuri pentru sezon, făcute de Aurix.Studio</string>
@@ -4284,10 +4278,7 @@
         <item quantity="other">Noi: %1$s · melodii de adăugat la cele aduse înainte: %2$s</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue">Butonul DJ din coadă</string>
     <string name="dj_in_the_queue_detail">Sus în coadă, lângă Salvează și Șterge</string>
-    <string name="dj_in_the_queue_info">Dezactivat, partea de sus a cozii are mai mult spațiu. AI DJ poate rămâne unul dintre butoanele playerului (Afișează pe player).</string>
-    <string name="dj_in_the_queue_keywords">dj mod buton coadă antet sus spațiu ascunde</string>
     <string name="menu_lyrics_only_way">Rămâne cât timp este singura cale a playerului spre versuri</string>
     <string name="smart_downloads_offer_title">Descarci melodii înainte să ai nevoie de ele?</string>
     <string name="smart_downloads_offer_body">Offline Boost țin pregătite offline melodiile pe care probabil le vei asculta: până la 1 GB, pe Wi-Fi. Schimbă oricând în Setări → Descărcări și date.</string>
@@ -4488,7 +4479,7 @@
     <string name="tour_182_lock_point_2">Controlează doar ce se redă: nimic altceva nu se deschide cât e blocat</string>
     <string name="tour_182_lock_point_3">Poate ascunde numele și coperta melodiei</string>
     <string name="tour_182_discover_title">Găsește ceva nou</string>
-    <string name="tour_182_discover_body">Trei secțiuni noi de adăugat în Personalizează Acasă și radiouri pe care le poți dirija.</string>
+    <string name="tour_182_discover_body">Trei secțiuni noi de adăugat în Home Mixer și radiouri pe care le poți dirija.</string>
     <string name="tour_182_discover_new">First Listen: melodii pe care nu le-ai ascultat niciodată, noi în fiecare luni</string>
     <string name="tour_182_discover_deep">Hidden Gems: melodii de pe albume ale artiștilor pe care îi iubești</string>
     <string name="tour_182_discover_day">Time Machine: ce ai ascultat la această dată în anii trecuți</string>
@@ -4533,7 +4524,7 @@
     <string name="glass_blur">Estompare</string>
     <string name="glass_blur_info">Cât de departe se întind culorile din spatele sticlei. Lucrurile mici, cum e textul, păstrează un contur subțire în spatele Sticlei lichide oricât de mare ar fi valoarea; Sticla mată le topește și pe ele. 100% e valoarea Aurix.Studio. Peste ea, un telefon mai lent muncește mai mult.</string>
     <string name="glass_frost">Mat</string>
-    <string name="glass_frost_info">Cât de gros e vălul peste sticlă: mai puțin lasă să treacă mai mult din ce e în spate, mai mult o face mai lăptoasă în modul luminos și mai întunecată în cel întunecat și mai ușor de citit peste imagini încărcate. 100% este valoarea Aurix.Studio. O bară de file cu fundal propriu (File și mini player → Bara de navigare) își păstrează fundalul.</string>
+    <string name="glass_frost_info">Cât de gros e vălul peste sticlă: mai puțin lasă să treacă mai mult din ce e în spate, mai mult o face mai lăptoasă în modul luminos și mai întunecată în cel întunecat și mai ușor de citit peste imagini încărcate. 100% este valoarea Aurix.Studio. O bară de file cu fundal propriu (Bar Desk → Bara de navigare) își păstrează fundalul.</string>
     <string name="glass_needs_android_12">Acestea au nevoie de estomparea apărută odată cu Android 12. Pe acest telefon barele sunt pline, așa că setările de estompare și mat nu au ce schimba.</string>
     <string name="glass_on_more_of_the_screen">Sticlă pe mai mult din ecran</string>
     <string name="glass_on_more_of_the_screen_detail">Carduri, chip-uri, butoane rotunde și bara Anulează</string>
@@ -4855,7 +4846,6 @@
     <string name="settings_player_while_panels_open">Cât timp versurile sau coada sunt deschise</string>
     <string name="settings_player_in_the_queue">În coadă</string>
     <string name="settings_player_queue_headings">Titluri</string>
-    <string name="settings_player_queue_dj">Butonul DJ</string>
     <string name="settings_player_queue_lengths">Durate</string>
     <string name="settings_player_queue_move_played">Mută cele redate</string>
     <string name="settings_player_queue_tidier">Mai puține butoane</string>
@@ -4868,8 +4858,8 @@
     <string name="settings_player_chip_info">%1$s: %2$s</string>
     <string name="root_app">Aplicație</string>
     <string name="root_listening">Ascultat</string>
-    <string name="root_theme_colors">Temă și culori</string>
-    <string name="root_text_icons">Text și pictograme</string>
+    <string name="root_theme_colors">Color Desk</string>
+    <string name="root_text_icons">Type Desk</string>
     <string name="root_sound_quality">Sunet și calitate</string>
     <string name="root_gestures_buttons">Gesturi și butoane</string>
     <string name="root_downloads_data">Descărcări și date</string>
@@ -5019,7 +5009,6 @@
     <string name="saved_copy_plays_its_format">Se redă copia salvată pe acest telefon, în formatul în care a fost salvată: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">Cea mai bună calitate Premium este limitată de calitatea datelor mobile (%1$s); pe Wi-Fi se redă</string>
     <string name="mix_why_last">Data trecută: %1$s</string>
-    <string name="mix_why_last_blend">De ce ultimele melodii nu s-au contopit</string>
     <string name="mix_why_nothing_next">Nu era nimic după în coadă.</string>
     <string name="mix_why_repeat_one">Repetă una este activat.</string>
     <string name="mix_why_same_song">Următoarea melodie era aceeași.</string>
@@ -5153,9 +5142,6 @@
     <string name="first_steps_looks">Totul poate arăta cum vrei tu.</string>
     <string name="first_steps_closing">Acesta e începutul. Restul îl găsești în Handbook, oricând dorești.</string>
     <string name="first_steps_open_guide">Deschide Handbook</string>
-    <string name="welcome_line_music">YouTube Music al tău, fără reclame în cale</string>
-    <string name="welcome_line_lyrics">Versuri care urmăresc melodia</string>
-    <string name="welcome_line_looks">Vibes-uri, sunet și un player pe care îl faci al tău</string>
     <string name="whats_new">Noutăți</string>
     <string name="back_to_whats_new">Înapoi la noutăți</string>
     <string name="whats_new_in_the_guide">Fiecare sfat se găsește și în Handbook, la Setări → Backup și despre.</string>
@@ -5192,7 +5178,7 @@
     <string name="guide_how_library">Melodiile apreciate de tine sunt păstrate aici.</string>
     <string name="tour_188_also_about">Un tur mai scurt și câteva lucruri mai mici.</string>
     <string name="tour_188_also_guide">Quick Start pentru oamenii noi și Handbook: fiecare sfat pe subiecte, la Setări → Backup și despre</string>
-    <string name="tour_188_also_sing">%1$s (Versuri și Open Mic): ascunde microfonul de sub versuri</string>
+    <string name="tour_188_also_sing">%1$s (Lyrics Desk): ascunde microfonul de sub versuri</string>
     <string name="tour_188_also_radio">\"%1$s\" anunță când pornește un radio</string>
     <string name="tour_188_also_tv">Pe TV, Setări → Stocare → %1$s. Și remedieri din raportările voastre</string>
     <!-- 1.8.8 tour and fixes -->
@@ -5257,7 +5243,6 @@
     <string name="video_controls_always_shown">Mereu afișate</string>
     <string name="supporters_line">Oamenii care ajută Aurix.Studio să meargă mai departe</string>
     <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
-    <string name="equalizer_info">Modelează sunetul cu presetări sau cu benzile tale. Se aplică la tot ce redă Aurix.Studio.</string>
     <plurals name="buttons_and_n_more">
         <item quantity="one">%1$s și încă %2$d</item>
         <item quantity="few">%1$s și încă %2$d</item>
@@ -5527,4 +5512,28 @@
     <string name="dj_screen_footer">AI DJ lucrează cu coada curentă. Melodiile care nu sunt pe acest telefon așteaptă Wi-Fi, dacă nu permiți datele mobile.</string>
     <string name="dj_screen_new_set">Creează un set DJ nou</string>
     <string name="welcome_message">Bun venit în Aurix.Studio.</string>
+    <string name="welcome_go_on">Continuă fără cont</string>
+    <string name="dj_ready">Gata de pornire</string>
+    <string name="dj_start">Pornește AI DJ</string>
+    <string name="dj_start_title">AI DJ alege muzica</string>
+    <string name="dj_start_info">O atingere: alege melodii care îți plac, le pune într-o ordine care se leagă și le mixează.</string>
+    <string name="dj_finding">Se caută melodii…</string>
+    <string name="dj_start_failed">Nu s-au găsit melodii pentru început. Verifică conexiunea și încearcă din nou.</string>
+    <string name="tune_to_a_mood">Alege starea</string>
+    <string name="ai_eq_waiting">Începe cu următoarea melodie</string>
+    <string name="ai_eq_listening">Ascultă această melodie…</string>
+    <string name="ai_eq_flat">Melodia este deja bine echilibrată</string>
+    <string name="ai_eq_tuned">Reglat pentru această melodie</string>
+    <string name="ai_eq_info">Ascultă fiecare melodie în timp ce se redă și ajustează bașii, vocile și înaltele. Totul se întâmplă pe telefonul tău.</string>
+    <string name="ai_eq_by_hand">Reglează sunetul manual</string>
+    <string name="ai_eq_by_hand_info">Cât timp este activat, se folosesc benzile și tonul tău, iar AI Equalizer se odihnește.</string>
+    <string name="vibes_plain">Un aspect complet dintr-o atingere</string>
+    <string name="plain_colors">Temă și culori</string>
+    <string name="plain_text">Text și pictograme</string>
+    <string name="plain_player">Player</string>
+    <string name="plain_lyrics">Versuri și Open Mic</string>
+    <string name="plain_home">Acasă și Bibliotecă</string>
+    <string name="plain_bars">File și mini player</string>
+    <string name="style_studio">Style Studio</string>
+    <string name="player_desk">Player Desk</string>
 </resources>

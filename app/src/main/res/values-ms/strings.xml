@@ -102,7 +102,7 @@
     <string name="save">Simpan</string>
     <string name="cancel">Batal</string>
     <string name="share_2">Kongsi %1$s</string>
-    <string name="scan_it_in_prism_settings_customize">Imbasnya dalam Aurix.Studio: Tetapan → Vibe → Dapatkan Vibe</string>
+    <string name="scan_it_in_prism_settings_customize">Imbasnya dalam Aurix.Studio: Tetapan → Style Studio → Vibe → Dapatkan Vibe</string>
     <string name="too_much_for_a_qr_code">Terlalu banyak untuk kod QR: hantar sebagai teks atau fail</string>
     <string name="codes_leave_out_photos_and_your">Kod tidak termasuk foto dan fon anda sendiri; fail boleh membawanya.</string>
     <string name="here_s_my_prism_look_share">Ini Vibe Aurix.Studio saya, \"%1$s\". Kongsi mesej ini ke Aurix.Studio untuk melihatnya:\n\n%2$s</string>
@@ -421,7 +421,7 @@
     <string name="point_at_your_friend_s_blend">Halakan ke kod Duo Mix rakan anda</string>
     <string name="prism_needs_the_camera_to_scan">Aurix.Studio memerlukan kamera untuk mengimbas kod</string>
     <string name="allow_the_camera">Benarkan kamera</string>
-    <string name="customize_home">Sesuaikan Laman Utama</string>
+    <string name="customize_home">Home Mixer</string>
     <string name="tv_home_editor_how">OK memaparkan atau menyembunyikan baris. Untuk mengalihkannya, pilih Alih di sebelahnya (atau tahan OK), kemudian Atas atau Bawah.</string>
     <string name="tv_home_moving">Mengalihkan %1$s: Atas dan Bawah membawanya, OK meletakkannya.</string>
     <string name="tv_home_move">Alih %1$s</string>
@@ -704,7 +704,7 @@
     <string name="top_color">Warna atas</string>
     <string name="bottom_color">Warna bawah</string>
     <string name="change_the_color">Tukar warna %1$s</string>
-    <string name="equalizer">Penyama</string>
+    <string name="equalizer">AI Equalizer</string>
     <string name="on">Hidup · %1$s</string>
     <string name="t_10_band_equalizer">Penyama 10 jalur · %1$s</string>
     <string name="custom">Tersuai</string>
@@ -984,7 +984,6 @@
     <string name="the_page_came_back_empty">Halaman itu kosong</string>
     <string name="your_music_refracted">Muzik anda, cara anda.</string>
     <string name="make_a_prism_account">Buat Aurix.Studio Account</string>
-    <string name="kept_on_this_phone_no_email">Disimpan pada telefon ini. Tiada e-mel, tiada kata laluan, tiada pelayan.</string>
     <string name="sign_in_with_google">Log masuk dengan Google</string>
     <string name="northern_lights">Cahaya Utara</string>
     <string name="prism_sample">Contoh Aurix.Studio</string>
@@ -1084,7 +1083,7 @@
     <string name="in_the_middle">Di tengah</string>
     <string name="title_size">Saiz tajuk</string>
     <string name="title_weight">Ketebalan tajuk</string>
-    <string name="light_is_prism_s_own_and">Nipis ialah gaya Aurix.Studio sendiri, dan mengikut Teks &amp; ikon → Ketebalan. Tebal turut menebalkan nama artis.</string>
+    <string name="light_is_prism_s_own_and">Nipis ialah gaya Aurix.Studio sendiri, dan mengikut Type Desk → Ketebalan. Tebal turut menebalkan nama artis.</string>
     <string name="scrolling_titles">Tajuk menatal</string>
     <string name="a_long_title_scrolls_across_off">Tajuk panjang menatal melintang (mati: ia berakhir dengan …)</string>
     <string name="times_under_the_progress_bar">Masa di bawah bar kemajuan</string>
@@ -1228,16 +1227,16 @@
     <string name="glass_backgrounds">Kaca &amp; latar belakang</string>
     <string name="blur_backgrounds_motion">kabur latar belakang gerakan blur</string>
     <string name="each_part">Setiap bahagian</string>
-    <string name="tabs_mini_player">Tab &amp; pemain mini</string>
+    <string name="tabs_mini_player">Bar Desk</string>
     <string name="layout_navigation_tab_bar_bottom_bar">reka letak navigasi bar tab bar bawah pemain mini halaman</string>
-    <string name="home_library">Laman Utama &amp; Pustaka</string>
+    <string name="home_library">Home Desk</string>
     <string name="home_screen_library_look_views">skrin laman utama pustaka rupa paparan home library</string>
     <string name="now_playing_look_layout_cover">sedang dimainkan rupa reka letak kulit pemain now playing</string>
     <string name="lyrics_look_style_colors">lirik rupa gaya warna lyrics</string>
     <string name="looks">Vibes</string>
     <string name="theme_preset_save_switch_share_style">tema pratetap simpan tukar kongsi gaya rupa kulit look theme</string>
-    <string name="customize_this">Sesuaikan ini</string>
-    <string name="customize_by_tapping">Sesuaikan dengan mengetik</string>
+    <string name="customize_this">Touch Up</string>
+    <string name="customize_by_tapping">Touch Up</string>
     <string name="edit_mode_customise_tap_long_press">mod edit sesuaikan ketik tekan lama pemain mini bar tab pemain bahagian laman utama</string>
     <string name="theme_preset_paper_midnight_neon_soft">tema pratetap kertas tengah malam neon lembut studio vinil terbina dalam paper midnight soft</string>
     <string name="saved_theme_preset_save_rename_duplicate">disimpan tema pratetap simpan namakan semula salin padam kongsi kod qr</string>
@@ -1718,7 +1717,7 @@
     <string name="shown">Dipaparkan</string>
     <string name="customize_prism">Sesuaikan Aurix.Studio</string>
     <string name="playback_sound">Main balik &amp; bunyi</string>
-    <string name="lyrics_sing">Lirik &amp; Open Mic</string>
+    <string name="lyrics_sing">Lyrics Desk</string>
     <string name="controls_gestures">Kawalan &amp; gerak isyarat</string>
     <string name="recommendations_replay">Cadangan &amp; Sejarah</string>
     <string name="downloads_storage_data">Muat turun, storan &amp; data</string>
@@ -1749,7 +1748,7 @@
     <string name="solid_bars">Bar padu</string>
     <string name="reduced_motion">Gerakan dikurangkan</string>
     <string name="save_switch_and_share_whole_looks">Simpan, tukar dan kongsi keseluruhan Vibes; siang dan malam</string>
-    <string name="make_it_yours">Jadikan milik anda</string>
+    <string name="make_it_yours">Style Studio</string>
     <string name="your_music">Muzik anda</string>
     <string name="devices">Peranti</string>
     <string name="search_settings">Cari tetapan</string>
@@ -1851,7 +1850,7 @@
     <string name="more_room_swipe_down_from_the">Lebih banyak ruang; leret ke bawah dari atas untuk melihatnya</string>
     <string name="the_clock_battery_and_notification_icons">Ikon jam, bateri dan pemberitahuan di bahagian atas kekal tersembunyi semasa Aurix.Studio dibuka. Leret ke bawah dari tepi atas dan ia dipaparkan seketika. Theatre mode dan video skrin penuh turut menyembunyikan bar lain, seperti sebelum ini.</string>
     <string name="never_shows_only_the_icons_words">Sentiasa: ikon dan nama. Dipilih: nama hanya pada tab yang sedang dibuka. Tidak sekali-kali: ikon sahaja. Perkataan sahaja: nama sahaja.</string>
-    <string name="see_through_lets_the_page_show">Lutsinar membolehkan halaman kelihatan melalui bar; Padu menyembunyikannya. Kabur itu sendiri datang daripada Kaca (Tema &amp; warna → Kaca).</string>
+    <string name="see_through_lets_the_page_show">Lutsinar membolehkan halaman kelihatan melalui bar; Padu menyembunyikannya. Kabur itu sendiri datang daripada Kaca (Color Desk → Kaca).</string>
     <string name="slims_down_as_you_scroll">Menipis semasa anda menatal</string>
     <string name="swipe_sideways_on_a_tab_s">Leret ke sisi pada halaman tab</string>
     <string name="a_sideways_swipe_on_a_tab">Leretan ke sisi pada halaman tab sendiri pergi ke tab di sebelahnya. Baris yang menatal ke sisi (dan halaman Pustaka sendiri) mengekalkan leretannya.</string>
@@ -1861,7 +1860,7 @@
     <string name="swiping_left_skips_too">Leret ke kiri juga melangkau</string>
     <string name="reset_2">Tetapkan semula %1$s?</string>
     <string name="this_page_s_look_goes_back">Rupa halaman ini kembali seperti asal Aurix.Studio. Semua yang lain kekal, dan Buat asal mengembalikannya.</string>
-    <string name="bring_it_back_from_customize_home">Kembalikannya daripada Sesuaikan Laman Utama</string>
+    <string name="bring_it_back_from_customize_home">Kembalikannya daripada Home Mixer</string>
     <string name="undo_2">Buat asal: %1$s</string>
     <string name="all_settings">Semua tetapan %1$s</string>
     <string name="tick_up_to_tabs_and_hold">Tandakan sehingga %1$s tab dan tahan satu untuk mengalihkannya; ketik nama tab untuk menamakannya semula. Kekalkan Laman Utama, Pustaka atau Tetapan, supaya Tetapan sentiasa boleh dicapai.</string>
@@ -2345,14 +2344,14 @@
     <string name="open_them_from_the_button_under">Bukanya daripada butang di bawah kawalan. Banyak lagu menyala perkataan demi perkataan.</string>
     <string name="tap_a_line_to_jump_there">Ketik baris untuk melompat ke situ</string>
     <string name="their_source_is_at_the_bottom">Sumbernya di bahagian bawah: ketik untuk memilih yang lain, atau betulkan masanya daripada ⋯</string>
-    <string name="translate_them_or_read_other_scripts">Terjemahkannya, atau baca tulisan lain dalam huruf Latin (Tetapan → Lirik &amp; Open Mic)</string>
+    <string name="translate_them_or_read_other_scripts">Terjemahkannya, atau baca tulisan lain dalam huruf Latin (Tetapan → Style Studio → Lyrics Desk)</string>
     <string name="karaoke_with_the_song_s_own">Karaoke dengan muzik lagu itu sendiri: Aurix.Studio mengeluarkan suara, pada telefon anda.</string>
     <string name="with_the_lyrics_open_tap_the">Dengan lirik dibuka, ketik mikrofon di kanan bawahnya</string>
     <string name="hold_it_and_slide_for_how">Tahan dan luncurkan untuk menentukan berapa banyak suara yang kekal, atau tiada langsung</string>
     <string name="move_the_key_up_or_down">Naikkan atau turunkan kunci dalam ⋯ pemain → Open Mic</string>
     <string name="let_prism_mix_your_music_songs">Biarkan Aurix.Studio mencampurkan muzik anda: lagu beradun antara satu sama lain, sekunci dan seirama.</string>
-    <string name="in_the_queue_tap_dj_then">Dalam baris gilir, ketik DJ, kemudian pilih Stabil, Membina atau Menurun</string>
-    <string name="long_press_an_album_or_playlist">Tekan lama album atau senarai main → Main sebagai set DJ</string>
+    <string name="in_the_queue_tap_dj_then">Buka tab AI DJ dan ketik Mulakan AI DJ</string>
+    <string name="long_press_an_album_or_playlist">Tekan lama album atau senarai main → Mainkan dengan AI DJ</string>
     <string name="crossfade_settings_playback_sound_blends_any">Pudar silang (Tetapan → Main balik) mengadunkan mana-mana dua lagu</string>
     <string name="mixes_made_on_your_phone_from">Campuran dibuat pada telefon anda daripada apa yang anda mainkan. Tiada apa-apa tentang pendengaran anda yang keluar darinya.</string>
     <string name="daily_mixes_group_the_artists_you">Daily Waves mengumpulkan artis yang anda mainkan mengikut kesesuaian</string>
@@ -2378,11 +2377,11 @@
     <string name="control_prism_from_a_browser_on">Kawal Aurix.Studio daripada pelayar pada komputer anda</string>
     <string name="hand_what_s_playing_to_another">Serahkan apa yang dimainkan ke telefon atau tablet lain yang ada Aurix.Studio</string>
     <string name="prism_takes_its_color_from_what">Aurix.Studio mengambil warnanya daripada lagu yang dimainkan. Ubah sebanyak mana yang anda suka.</string>
-    <string name="appearance_the_spectrum_s_colors_or">Tema &amp; warna, Teks &amp; ikon: warna Cahaya (atau putih biasa), aksen, fon, ikon dan latar belakang anda</string>
-    <string name="layout_the_tab_bar_your_tabs">Tab &amp; pemain mini: bar tab, tab anda dan pemain mini</string>
+    <string name="appearance_the_spectrum_s_colors_or">Color Desk, Type Desk: warna Cahaya (atau putih biasa), aksen, fon, ikon dan latar belakang anda</string>
+    <string name="layout_the_tab_bar_your_tabs">Bar Desk: bar tab, tab anda dan pemain mini</string>
     <string name="player_its_background_the_cover_and">Pemain: latar belakangnya, kulit album dan apa yang dipaparkan padanya</string>
     <string name="search_settings_from_the_box_at">Cari Tetapan daripada kotak di bahagian atas Tetapan</string>
-    <string name="settings_customize_prism_color_every_choice">Tetapan → Tema &amp; warna: setiap pilihan menunjukkan rupanya sebelum anda memilihnya.</string>
+    <string name="settings_customize_prism_color_every_choice">Tetapan → Style Studio → Color Desk: setiap pilihan menunjukkan rupanya sebelum anda memilihnya.</string>
     <string name="the_light_12_presets_white_black">Cahaya: 12 pratetap, Putih (Hitam dalam mod cerah), atau warna anda sendiri</string>
     <string name="your_accent_any_color_from_a">Aksen anda: apa jua warna, daripada roda, kod atau penitis mata</string>
     <string name="the_page_background_plain_tinted_with">Latar belakang halaman: biasa, dironakan dengan aksen anda, atau warna anda sendiri</string>
@@ -2390,17 +2389,17 @@
     <string name="smaller_things_that_make_prism_yours">Perkara kecil yang menjadikan Aurix.Studio milik anda.</string>
     <string name="hold_prism_s_icon_for_search">Tahan ikon Aurix.Studio untuk Carian, Kenal pasti, Lagu yang disukai dan Muat turun</string>
     <string name="library_pick_its_tiles_or_put">Pustaka: pilih jubinnya, atau letakkan senarai main anda dahulu (butang edit di bahagian atas Pustaka)</string>
-    <string name="pin_prism_playlists_to_home_customize">Semat senarai main Aurix.Studio ke Laman Utama (Sesuaikan Laman Utama → Senarai main disemat)</string>
+    <string name="pin_prism_playlists_to_home_customize">Semat senarai main Aurix.Studio ke Laman Utama (Home Mixer → Senarai main disemat)</string>
     <string name="song_credits_in_any_song_s">Kredit lagu dalam menu mana-mana lagu</string>
     <string name="see_which_downloads_failed_and_why">Lihat muat turun yang gagal, dan sebabnya</string>
-    <string name="settings_customize_prism_looks_your_whole">Tetapan → Vibes: keseluruhan rupa anda, disimpan, ditukar dan dikongsi dengan satu ketikan.</string>
+    <string name="settings_customize_prism_looks_your_whole">Tetapan → Style Studio → Vibes: keseluruhan rupa anda, disimpan, ditukar dan dikongsi dengan satu ketikan.</string>
     <string name="try_prism_s_own_paper_midnight">Cuba gaya Aurix.Studio sendiri: Kertas, Tengah Malam, Neon, Lembut, Studio dan Vinil</string>
     <string name="save_yours_update_it_when_you">Simpan gaya anda, kemas kininya apabila anda mengubahnya, dan kongsinya sebagai kod QR, kod atau fail</string>
     <string name="browse_looks_people_shared_under_from">Layari Vibes yang dikongsi orang, di bawah Daripada komuniti</string>
     <string name="one_look_by_day_and_another">Satu Vibe pada siang hari dan satu lagi pada malam hari, ketika matahari terbit dan terbenam</string>
     <string name="every_look_page_shows_home_the">Setiap halaman rupa memaparkan Laman Utama, pemain dan lirik semasa anda mengubahnya; Buat asal mengundurkan perubahan</string>
-    <string name="customize_by_tapping_hold_the_settings">Sesuaikan dengan mengetik: tahan tab Tetapan, atau hidupkannya dalam Vibes, kemudian ketik pemain mini, bar tab, pemain atau bahagian Laman Utama</string>
-    <string name="settings_customize_prism_player_or_player">Tetapan → Pemain, atau ⋯ → Tetapan pemain pada pemain itu sendiri.</string>
+    <string name="customize_by_tapping_hold_the_settings">Touch Up: tahan tab Tetapan, atau hidupkannya dalam Vibes, kemudian ketik pemain mini, bar tab, pemain atau bahagian Laman Utama</string>
+    <string name="settings_customize_prism_player_or_player">Tetapan → Style Studio → Player Desk, atau ⋯ → Tetapan pemain pada pemain itu sendiri.</string>
     <string name="layouts_standard_a_big_cover_lyrics">Reka letak: Standard, Kulit besar, Lirik dahulu, Minimal, Vinil atau Kaset (ia berputar semasa bermain)</string>
     <string name="a_visualizer_if_you_d_like">Visualisasi jika anda mahu: bar, gelombang, gelang, denyut atau cahaya (mati melainkan anda memilihnya)</string>
     <string name="pick_the_buttons_under_the_controls">Pilih butang di bawah kawalan (kelajuan salah satunya), dan dua di sebelah main dalam pemberitahuan dan kereta anda</string>
@@ -2411,7 +2410,7 @@
     <string name="prism_tells_android_which_of_its">Aurix.Studio memberitahu Android bahagian mana yang perlu disediakan lebih awal, dan kemas kini daripada sepanduk datang sedia, jadi ia tidak lagi perlahan</string>
     <string name="less_work_while_lists_scroll_while">Kurang kerja semasa senarai ditatal, semasa anda menaip dalam Carian, dan semasa lagu dimainkan</string>
     <string name="if_something_still_stutters_settings_backup">Jika sesuatu masih tersekat, Tetapan → Sandaran &amp; perihal → Diagnostik mencatat di mana ia berlaku, untuk dikongsi</string>
-    <string name="settings_customize_prism_lyrics_how_your">Tetapan → Lirik &amp; Open Mic: rupa lirik anda, dengan contoh setiap pilihan.</string>
+    <string name="settings_customize_prism_lyrics_how_your">Tetapan → Style Studio → Lyrics Desk: rupa lirik anda, dengan contoh setiap pilihan.</string>
     <string name="six_styles_prism_classic_karaoke_bold">Enam gaya: Aurix.Studio, Karaoke klasik, Kad tebal, Cahaya, Mesin taip dan Tenang</string>
     <string name="the_sung_line_and_the_others">Baris yang dinyanyikan dan yang lain dalam putih, cahaya anda, aksen, warna kulit album atau warna anda sendiri</string>
     <string name="weight_line_spacing_how_dim_the">Ketebalan, jarak baris, kemalapan baris lain, kekuatan kabur, huruf besar dan bayang</string>
@@ -2421,11 +2420,11 @@
     <string name="a_few_things_you_asked_for">Beberapa perkara yang anda minta.</string>
     <string name="library_history_what_you_played_by">Pustaka → Sejarah: apa yang anda mainkan, mengikut hari, pada telefon ini atau pada akaun anda</string>
     <string name="liked_a_song_and_its_video">Suka lagu dan videonya? Ia dipaparkan sekali, sebagai lagu</string>
-    <string name="prism_s_own_volume_apart_from">Kelantangan Aurix.Studio sendiri, berasingan daripada telefon (Tetapan → Pemain)</string>
-    <string name="hide_the_status_bar_customize_prism">Sembunyikan bar status (Tetapan → Tab &amp; pemain mini)</string>
+    <string name="prism_s_own_volume_apart_from">Kelantangan Aurix.Studio sendiri, berasingan daripada telefon (Tetapan → Style Studio → Player Desk)</string>
+    <string name="hide_the_status_bar_customize_prism">Sembunyikan bar status (Tetapan → Style Studio → Bar Desk)</string>
     <string name="settings_pages_are_tidier_tap_beside">Halaman tetapan lebih kemas: ketik ⓘ di sebelah tetapan untuk butirannya</string>
     <string name="library_s_tiles_the_edit_button">Jubin Pustaka: butang edit di bahagian atas Pustaka</string>
-    <string name="customize_home_the_button_at_the">Sesuaikan Laman Utama (butang di bahagian atas Laman Utama) ada lebih banyak pilihan.</string>
+    <string name="customize_home_the_button_at_the">Home Mixer (butang di bahagian atas Laman Utama) ada lebih banyak pilihan.</string>
     <string name="hold_any_album_playlist_artist_or">Tahan mana-mana album, senarai main, artis atau campuran → Semat ke Laman Utama: bahagiannya sendiri</string>
     <string name="sections_from_your_own_listening_liked">Bahagian daripada pendengaran anda sendiri: Disukai bulan ini, Muat turun yang belum anda mainkan, Paling kerap dimainkan dalam setahun</string>
     <string name="rename_any_section_leave_youtube_music">Namakan semula mana-mana bahagian; abaikan bahagian video atau podcast YouTube Music</string>
@@ -2443,7 +2442,7 @@
     <string name="artists_and_songs_with_their_pictures">Artis dan lagu dengan gambarnya semasa anda menaip</string>
     <string name="results_already_in_your_library_right">Hasil yang sudah ada dalam pustaka anda, betul-betul selepas hasil teratas</string>
     <string name="settings_are_sorted_by_what_they">Tetapan disusun mengikut fungsinya.</string>
-    <string name="everything_about_how_prism_looks_is">Semua tentang rupa Aurix.Studio ada di bawah Jadikan milik anda</string>
+    <string name="everything_about_how_prism_looks_is">Semua tentang rupa Aurix.Studio ada di bawah Style Studio</string>
     <string name="gestures_and_buttons_in_controls_gestures">Gerak isyarat dan butang di bawah Mendengar</string>
     <string name="every_mobile_data_choice_on_one">Setiap pilihan data mudah alih dalam satu halaman</string>
     <string name="android_auto_speakers_and_last">Android Auto, pembesar suara dan Last.fm di bawah Sambungan</string>
@@ -2457,7 +2456,7 @@
     <string name="from_your_requests">Daripada permintaan anda.</string>
     <string name="rearrange_your_playlists_songs_rearrange_songs">Susun semula lagu dalam senarai main anda: ⋯ → Susun semula lagu</string>
     <string name="swipe_a_song_out_of_the">Leret lagu keluar dari baris gilir, leret pemain mini ke atas untuk membukanya</string>
-    <string name="the_light_from_the_playing_cover">Cahaya daripada kulit lagu yang dimainkan: Tema &amp; warna → Cahaya → Daripada kulit album</string>
+    <string name="the_light_from_the_playing_cover">Cahaya daripada kulit lagu yang dimainkan: Color Desk → Cahaya → Daripada kulit album</string>
     <string name="ribbons_a_progress_bar_with_strands">Reben, bar kemajuan dengan helaian yang mengalir di sepanjangnya</string>
     <string name="a_bold_title_on_the_player">Tajuk tebal pada pemain, album penuh ke dalam senarai main, dan pautan YouTube untuk dikongsi</string>
     <string name="settings_playback_sound">Tetapan → Main balik, dan Tetapan → Bunyi &amp; kualiti.</string>
@@ -2467,7 +2466,7 @@
     <string name="your_own_equalizer_presets_shared_as">Pratetap penyama anda sendiri, dikongsi sebagai kod, satu untuk kereta dan satu untuk fon telinga anda</string>
     <string name="fades_for_the_sleep_timer_and">Pudar untuk pemasa tidur dan untuk jeda dan main</string>
     <string name="liked_how_prism_1_6_looked">Suka rupa Aurix.Studio 1.6? Ia kembali, sebagai pilihan.</string>
-    <string name="the_classic_look_customize_prism_looks">Vibe Klasik: Tetapan → Vibe</string>
+    <string name="the_classic_look_customize_prism_looks">Vibe Klasik: Tetapan → Style Studio → Vibe</string>
     <string name="or_only_its_icons_its_bold">Atau hanya ikonnya, tulisan tebalnya atau kawalan ringkasnya</string>
     <string name="the_player_s_buttons_apart_instead">Butang pemain berasingan dan bukan dalam kapsul</string>
     <string name="last_fm_scrobbling_devices_connections_and">Scrobble Last.fm (Akaun &amp; perkongsian)</string>
@@ -2501,7 +2500,7 @@
     <string name="go_to">Pergi ke %1$s</string>
     <string name="shuffle">Rombak</string>
     <string name="remove_from_library">Alih keluar daripada pustaka</string>
-    <string name="play_as_a_dj_set">Main sebagai set DJ</string>
+    <string name="play_as_a_dj_set">Mainkan dengan AI DJ</string>
     <string name="save_a_copy_as_a_prism">Simpan salinan sebagai senarai main Aurix.Studio</string>
     <string name="unpin_from_home">Nyahsemat daripada Laman Utama</string>
     <string name="pin_to_home">Semat ke Laman Utama</string>
@@ -2547,7 +2546,7 @@
     <string name="unpair">Nyahgandingkan %1$s</string>
     <string name="forget">Lupakan %1$s</string>
     <string name="look_now">Lihat sekarang</string>
-    <string name="customize_home_2">Sesuaikan laman utama</string>
+    <string name="customize_home_2">Home Mixer</string>
     <string name="dismiss">Ketepikan</string>
     <string name="sign_in_to_import_playlists">Log masuk untuk mengimport senarai main</string>
     <string name="imported_playlists_go_to_your_youtube">Senarai main yang diimport masuk ke akaun YouTube Music anda, kemudian dipaparkan dalam Aurix.Studio.</string>
@@ -2635,7 +2634,6 @@
     <string name="repeat">Ulang</string>
     <string name="close_lyrics">Tutup lirik</string>
     <string name="speed_pitch_pitch_moved">Kelajuan &amp; pic, pic diubah</string>
-    <string name="dj_mode_off">AI DJ mati</string>
     <string name="dj_mode">AI DJ</string>
     <string name="other_bluetooth_devices">Peranti Bluetooth lain</string>
     <string name="ones_that_aren_t_connected_yet">Yang belum disambungkan</string>
@@ -2698,7 +2696,6 @@
     <string name="search_for_it">Cari</string>
     <string name="recently_opened">Dibuka baru-baru ini</string>
     <string name="recent_searches">Carian terkini</string>
-    <string name="moods_genres_for_you">Mood &amp; genre untuk anda</string>
     <string name="prism_playback_diagnostics">Diagnostik main balik Aurix.Studio</string>
     <string name="now_playing">Sedang Dimainkan</string>
     <string name="next_in_queue">Seterusnya dalam baris gilir</string>
@@ -3854,9 +3851,6 @@
     <string name="season_info">Hanya untuk bulan ini. Apabila tamat, Aurix.Studio kembali ke Vibe yang anda guna sebelum ini.</string>
     <string name="season_over_back_to">%1$s sudah tamat: kembali ke %2$s</string>
     <string name="season_over_backgrounds">%1$s sudah tamat: latar belakangnya disimpan</string>
-    <string name="holiday_mode">Mod Perayaan</string>
-    <string name="holiday_mode_harvest">Hidupkan Mod Perayaan untuk Thanksgiving? Aurix.Studio bertukar ke warna musim luruh dengan daun gugur, ayam belanda, pai dan labu di belakang muzik anda. Gaya anda sendiri kembali pada 1 Disember.</string>
-    <string name="holiday_mode_holiday">Hidupkan Mod Perayaan untuk Krismas? Aurix.Studio bertukar merah, hijau dan emas, dengan salji, pokok, hiasan dan hadiah di belakang muzik anda. Gaya anda sendiri kembali pada 1 Januari.</string>
     <string name="section_holiday_music">Muzik musim perayaan</string>
     <string name="section_thanksgiving">Hari Kesyukuran</string>
     <string name="holiday_mixes_strapline">Campuran bermusim, dibuat oleh Aurix.Studio</string>
@@ -4186,10 +4180,7 @@
         <item quantity="other">%1$s baharu · %2$s lagu untuk ditambah ke senarai main yang dibawa sebelum ini</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue">Butang DJ dalam baris gilir</string>
     <string name="dj_in_the_queue_detail">Di atas baris gilir, di sebelah Simpan dan Kosongkan</string>
-    <string name="dj_in_the_queue_info">Jika dimatikan, bahagian atas baris gilir mempunyai lebih banyak ruang. AI DJ masih boleh menjadi salah satu butang pemain (Tunjukkan pada pemain).</string>
-    <string name="dj_in_the_queue_keywords">dj mod butang baris gilir kepala atas ruang sembunyi</string>
     <string name="menu_lyrics_only_way">Kekal selagi ia satu-satunya cara pemain ke lirik</string>
     <string name="smart_downloads_offer_title">Muat turun lagu sebelum anda memerlukannya?</string>
     <string name="smart_downloads_offer_body">Offline Boost menyediakan lagu yang mungkin anda mainkan untuk kegunaan luar talian: sehingga 1 GB, melalui Wi-Fi. Tukar pada bila-bila masa dalam Tetapan → Muat turun &amp; data.</string>
@@ -4386,7 +4377,7 @@
     <string name="tour_182_lock_point_2">Hanya mengawal apa yang dimainkan: tiada apa-apa lain dibuka semasa dikunci</string>
     <string name="tour_182_lock_point_3">Boleh menyembunyikan nama dan muka depan lagu</string>
     <string name="tour_182_discover_title">Temui sesuatu yang baharu</string>
-    <string name="tour_182_discover_body">Tiga bahagian baharu untuk ditambah dalam Suaikan Laman Utama, dan radio yang boleh anda arahkan.</string>
+    <string name="tour_182_discover_body">Tiga bahagian baharu untuk ditambah dalam Home Mixer, dan radio yang boleh anda arahkan.</string>
     <string name="tour_182_discover_new">First Listen: lagu yang belum pernah anda main, baharu setiap Isnin</string>
     <string name="tour_182_discover_deep">Hidden Gems: lagu album oleh artis kegemaran anda</string>
     <string name="tour_182_discover_day">Time Machine: apa yang anda main pada tarikh ini pada tahun lalu</string>
@@ -4431,7 +4422,7 @@
     <string name="glass_blur">Kabur</string>
     <string name="glass_blur_info">Sejauh mana warna di belakang kaca menyebar. Perkara kecil seperti teks tetap mempunyai garis luar samar di belakang Kaca Cecair walau setinggi mana pun nilainya; Kaca Kabur melenyapkannya juga. 100% ialah lalai Aurix.Studio. Melebihi itu, kerjanya lebih berat untuk telefon yang lebih perlahan.</string>
     <string name="glass_frost">Fros</string>
-    <string name="glass_frost_info">Setebal mana tirai di atas kaca: lebih rendah membenarkan lebih banyak yang di belakangnya kelihatan, lebih tinggi menjadikannya lebih keruh dalam mod cerah dan lebih gelap dalam mod gelap, serta lebih mudah dibaca di atas gambar yang sibuk. 100% ialah lalai Aurix.Studio. Bar tab dengan latar belakangnya sendiri (Tab &amp; pemain mini → Bar navigasi) mengekalkan latar belakang itu.</string>
+    <string name="glass_frost_info">Setebal mana tirai di atas kaca: lebih rendah membenarkan lebih banyak yang di belakangnya kelihatan, lebih tinggi menjadikannya lebih keruh dalam mod cerah dan lebih gelap dalam mod gelap, serta lebih mudah dibaca di atas gambar yang sibuk. 100% ialah lalai Aurix.Studio. Bar tab dengan latar belakangnya sendiri (Bar Desk → Bar navigasi) mengekalkan latar belakang itu.</string>
     <string name="glass_needs_android_12">Ini memerlukan kabur yang datang bersama Android 12. Pada telefon ini bar berwarna pepejal, jadi tiada apa yang boleh diubah oleh tetapan kabur atau fros.</string>
     <string name="glass_on_more_of_the_screen">Kaca pada lebih banyak bahagian skrin</string>
     <string name="glass_on_more_of_the_screen_detail">Kad, cip, butang bulat dan bar Buat asal</string>
@@ -4737,7 +4728,6 @@
     <string name="settings_player_while_panels_open">Semasa lirik atau baris gilir terbuka</string>
     <string name="settings_player_in_the_queue">Dalam baris gilir</string>
     <string name="settings_player_queue_headings">Tajuk</string>
-    <string name="settings_player_queue_dj">Butang DJ</string>
     <string name="settings_player_queue_lengths">Panjang lagu</string>
     <string name="settings_player_queue_move_played">Alihkan lagu yang dimainkan</string>
     <string name="settings_player_queue_tidier">Lebih sedikit butang</string>
@@ -4750,8 +4740,8 @@
     <string name="settings_player_chip_info">%1$s: %2$s</string>
     <string name="root_app">Apl</string>
     <string name="root_listening">Mendengar</string>
-    <string name="root_theme_colors">Tema &amp; warna</string>
-    <string name="root_text_icons">Teks &amp; ikon</string>
+    <string name="root_theme_colors">Color Desk</string>
+    <string name="root_text_icons">Type Desk</string>
     <string name="root_sound_quality">Bunyi &amp; kualiti</string>
     <string name="root_gestures_buttons">Gerak isyarat &amp; butang</string>
     <string name="root_downloads_data">Muat turun &amp; data</string>
@@ -4899,7 +4889,6 @@
     <string name="saved_copy_plays_its_format">Salinan yang disimpan pada telefon ini dimainkan dalam format ketika ia disimpan: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">Kualiti terbaik Premium terhalang oleh kualiti data mudah alih anda (%1$s); pada Wi-Fi ia dimainkan</string>
     <string name="mix_why_last">Kali terakhir: %1$s</string>
-    <string name="mix_why_last_blend">Mengapa lagu terakhir tidak bergabung</string>
     <string name="mix_why_nothing_next">Tiada lagu seterusnya dalam baris gilir.</string>
     <string name="mix_why_repeat_one">Ulang satu sedang dihidupkan.</string>
     <string name="mix_why_same_song">Lagu yang sama ialah lagu seterusnya.</string>
@@ -5033,9 +5022,6 @@
     <string name="first_steps_looks">Semuanya boleh dipelbagaikan mengikut citarasa anda.</string>
     <string name="first_steps_closing">Itulah permulaannya. Selebihnya ada dalam Handbook, bila-bila masa anda mahu.</string>
     <string name="first_steps_open_guide">Buka Handbook</string>
-    <string name="welcome_line_music">YouTube Music anda, tanpa iklan yang mengganggu</string>
-    <string name="welcome_line_lyrics">Lirik yang mengikut lagu</string>
-    <string name="welcome_line_looks">Vibes, bunyi dan pemain yang boleh anda jadikan milik anda</string>
     <string name="whats_new">Apa yang baharu</string>
     <string name="back_to_whats_new">Kembali ke apa yang baharu</string>
     <string name="whats_new_in_the_guide">Setiap petua juga ada dalam Handbook, di Tetapan → Sandaran &amp; perihal.</string>
@@ -5070,7 +5056,7 @@
     <string name="guide_how_library">Lagu yang anda suka disimpan di sini.</string>
     <string name="tour_188_also_about">Lawatan yang lebih ringkas, dan beberapa perkara kecil.</string>
     <string name="tour_188_also_guide">Quick Start untuk orang baharu, dan Handbook: setiap petua mengikut topik, di Tetapan → Sandaran &amp; perihal</string>
-    <string name="tour_188_also_sing">%1$s (Lirik &amp; Open Mic): sembunyikan mikrofon di bawah lirik</string>
+    <string name="tour_188_also_sing">%1$s (Lyrics Desk): sembunyikan mikrofon di bawah lirik</string>
     <string name="tour_188_also_radio">\"%1$s\" memberitahu apabila radio bermula</string>
     <string name="tour_188_also_tv">Pada TV, Tetapan → Storan → %1$s. Dan pembetulan daripada laporan anda</string>
     <!-- 1.8.8 tour and fixes -->
@@ -5135,7 +5121,6 @@
     <string name="video_controls_always_shown">Sentiasa dipaparkan</string>
     <string name="supporters_line">Mereka yang membantu Aurix.Studio terus berjalan</string>
     <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
-    <string name="equalizer_info">Bentuk bunyi dengan pratetap atau jalur anda sendiri. Ia digunakan untuk semua yang dimainkan oleh Aurix.Studio.</string>
     <plurals name="buttons_and_n_more">
         <item quantity="other">%1$s dan %2$d lagi</item>
     </plurals>
@@ -5387,4 +5372,28 @@
     <string name="dj_screen_footer">AI DJ berfungsi pada baris gilir semasa. Lagu yang tiada pada telefon ini menunggu Wi-Fi melainkan anda membenarkan data mudah alih.</string>
     <string name="dj_screen_new_set">Buat set DJ baharu</string>
     <string name="welcome_message">Selamat datang ke Aurix.Studio.</string>
+    <string name="welcome_go_on">Teruskan tanpa akaun</string>
+    <string name="dj_ready">Sedia untuk bermula</string>
+    <string name="dj_start">Mulakan AI DJ</string>
+    <string name="dj_start_title">AI DJ memilih muziknya</string>
+    <string name="dj_start_info">Satu ketikan: ia memilih lagu yang anda suka, menyusunnya supaya serasi dan mengadunkannya.</string>
+    <string name="dj_finding">Mencari lagu…</string>
+    <string name="dj_start_failed">Tiada lagu ditemui untuk bermula. Semak sambungan anda dan cuba lagi.</string>
+    <string name="tune_to_a_mood">Pilih suasana</string>
+    <string name="ai_eq_waiting">Bermula dengan lagu anda yang seterusnya</string>
+    <string name="ai_eq_listening">Mendengar lagu ini…</string>
+    <string name="ai_eq_flat">Lagu ini sudah seimbang</string>
+    <string name="ai_eq_tuned">Dilaras untuk lagu ini</string>
+    <string name="ai_eq_info">Ia mendengar setiap lagu semasa dimainkan dan melaraskan bes, suara dan trebel. Semuanya berlaku pada telefon anda.</string>
+    <string name="ai_eq_by_hand">Tetapkan bunyi sendiri</string>
+    <string name="ai_eq_by_hand_info">Semasa ini dihidupkan, jalur dan nada anda sendiri digunakan, dan AI Equalizer berehat.</string>
+    <string name="vibes_plain">Keseluruhan gaya dengan satu ketikan</string>
+    <string name="plain_colors">Tema &amp; warna</string>
+    <string name="plain_text">Teks &amp; ikon</string>
+    <string name="plain_player">Pemain</string>
+    <string name="plain_lyrics">Lirik &amp; Open Mic</string>
+    <string name="plain_home">Laman Utama &amp; Pustaka</string>
+    <string name="plain_bars">Tab &amp; pemain mini</string>
+    <string name="style_studio">Style Studio</string>
+    <string name="player_desk">Player Desk</string>
 </resources>

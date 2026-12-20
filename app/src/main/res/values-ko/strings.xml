@@ -102,7 +102,7 @@
     <string name="save">저장</string>
     <string name="cancel">취소</string>
     <string name="share_2">%1$s 공유</string>
-    <string name="scan_it_in_prism_settings_customize">Aurix.Studio에서 스캔하세요: 설정 → Vibe → Vibe 가져오기</string>
+    <string name="scan_it_in_prism_settings_customize">Aurix.Studio에서 스캔하세요: 설정 → Style Studio → Vibe → Vibe 가져오기</string>
     <string name="too_much_for_a_qr_code">QR 코드에 담기엔 너무 커요. 텍스트나 파일로 보내세요</string>
     <string name="codes_leave_out_photos_and_your">코드에는 사진과 내 글꼴이 빠져요. 파일에는 담을 수 있어요.</string>
     <string name="here_s_my_prism_look_share">내 Aurix.Studio Vibe \"%1$s\"이에요. 이 메시지를 Aurix.Studio으로 공유하면 볼 수 있어요:\n\n%2$s</string>
@@ -421,7 +421,7 @@
     <string name="point_at_your_friend_s_blend">친구의 Duo Mix 코드를 비추세요</string>
     <string name="prism_needs_the_camera_to_scan">코드를 스캔하려면 카메라가 필요해요</string>
     <string name="allow_the_camera">카메라 허용</string>
-    <string name="customize_home">홈 맞춤 설정</string>
+    <string name="customize_home">Home Mixer</string>
     <string name="tv_home_editor_how">OK로 행을 표시하거나 숨깁니다. 옮기려면 옆의 이동을 고르고(또는 OK 길게 누르기) 위나 아래를 누르세요.</string>
     <string name="tv_home_moving">%1$s 이동 중: 위아래로 옮기고 OK로 놓습니다.</string>
     <string name="tv_home_move">%1$s 이동</string>
@@ -704,7 +704,7 @@
     <string name="top_color">위 색상</string>
     <string name="bottom_color">아래 색상</string>
     <string name="change_the_color">%1$s 색상 바꾸기</string>
-    <string name="equalizer">이퀄라이저</string>
+    <string name="equalizer">AI Equalizer</string>
     <string name="on">사용 · %1$s</string>
     <string name="t_10_band_equalizer">10밴드 이퀄라이저 · %1$s</string>
     <string name="custom">사용자 지정</string>
@@ -984,7 +984,6 @@
     <string name="the_page_came_back_empty">페이지가 비어 있어요</string>
     <string name="your_music_refracted">내 음악, 내 방식대로.</string>
     <string name="make_a_prism_account">Aurix.Studio Account 만들기</string>
-    <string name="kept_on_this_phone_no_email">이 휴대전화에 저장돼요. 이메일도, 비밀번호도, 서버도 없어요.</string>
     <string name="sign_in_with_google">Google로 로그인</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1084,7 +1083,7 @@
     <string name="in_the_middle">가운데</string>
     <string name="title_size">제목 크기</string>
     <string name="title_weight">제목 굵기</string>
-    <string name="light_is_prism_s_own_and">가늘게는 Aurix.Studio 기본값으로 텍스트 및 아이콘 → 굵기를 따라요. 굵게를 고르면 아티스트 이름도 더 굵어져요.</string>
+    <string name="light_is_prism_s_own_and">가늘게는 Aurix.Studio 기본값으로 Type Desk → 굵기를 따라요. 굵게를 고르면 아티스트 이름도 더 굵어져요.</string>
     <string name="scrolling_titles">제목 스크롤</string>
     <string name="a_long_title_scrolls_across_off">긴 제목이 옆으로 흘러가요(끄면 …로 끝나요)</string>
     <string name="times_under_the_progress_bar">진행 표시줄 아래 시간</string>
@@ -1228,16 +1227,16 @@
     <string name="glass_backgrounds">유리 및 배경</string>
     <string name="blur_backgrounds_motion">흐림 배경 움직임 블러 blur</string>
     <string name="each_part">각 부분</string>
-    <string name="tabs_mini_player">탭 및 미니 플레이어</string>
+    <string name="tabs_mini_player">Bar Desk</string>
     <string name="layout_navigation_tab_bar_bottom_bar">레이아웃 내비게이션 탭 바 하단 바 미니 플레이어 페이지</string>
-    <string name="home_library">홈 및 보관함</string>
+    <string name="home_library">Home Desk</string>
     <string name="home_screen_library_look_views">홈 화면 보관함 모양 보기</string>
     <string name="now_playing_look_layout_cover">지금 재생 중 모양 레이아웃 커버 플레이어</string>
     <string name="lyrics_look_style_colors">가사 모양 스타일 색상</string>
     <string name="looks">Vibes</string>
     <string name="theme_preset_save_switch_share_style">테마 프리셋 저장 전환 공유 스타일 스킨 룩 look</string>
-    <string name="customize_this">이 부분 맞춤 설정</string>
-    <string name="customize_by_tapping">탭해서 맞춤 설정</string>
+    <string name="customize_this">Touch Up</string>
+    <string name="customize_by_tapping">Touch Up</string>
     <string name="edit_mode_customise_tap_long_press">편집 모드 맞춤 설정 탭 길게 누르기 미니 플레이어 탭 바 플레이어 홈 섹션</string>
     <string name="theme_preset_paper_midnight_neon_soft">테마 프리셋 페이퍼 미드나잇 네온 소프트 스튜디오 기본 제공</string>
     <string name="saved_theme_preset_save_rename_duplicate">저장된 테마 프리셋 저장 이름 바꾸기 복제 삭제 공유 QR 코드</string>
@@ -1718,7 +1717,7 @@
     <string name="shown">표시됨</string>
     <string name="customize_prism">Aurix.Studio 맞춤 설정</string>
     <string name="playback_sound">재생 및 사운드</string>
-    <string name="lyrics_sing">가사 및 Open Mic</string>
+    <string name="lyrics_sing">Lyrics Desk</string>
     <string name="controls_gestures">컨트롤 및 제스처</string>
     <string name="recommendations_replay">추천 및 기록</string>
     <string name="downloads_storage_data">다운로드, 저장공간, 데이터</string>
@@ -1749,7 +1748,7 @@
     <string name="solid_bars">불투명 바</string>
     <string name="reduced_motion">동작 줄임</string>
     <string name="save_switch_and_share_whole_looks">전체 Vibes을 저장, 전환, 공유하고 낮과 밤에 맞게 바꾸기</string>
-    <string name="make_it_yours">나만의 스타일로</string>
+    <string name="make_it_yours">Style Studio</string>
     <string name="your_music">내 음악</string>
     <string name="devices">기기</string>
     <string name="search_settings">설정 검색</string>
@@ -1851,7 +1850,7 @@
     <string name="more_room_swipe_down_from_the">화면을 더 넓게. 위에서 아래로 스와이프하면 보여요</string>
     <string name="the_clock_battery_and_notification_icons">Aurix.Studio이 열려 있는 동안 위쪽의 시계, 배터리, 알림 아이콘이 숨겨져요. 화면 위쪽 끝에서 아래로 스와이프하면 잠시 보여요. Theatre mode와 전체 화면 동영상은 이전처럼 다른 바도 숨겨요.</string>
     <string name="never_shows_only_the_icons_words">항상: 아이콘과 이름. 선택됨: 보고 있는 탭에만 이름. 표시 안 함: 아이콘만. 글자만: 이름만.</string>
-    <string name="see_through_lets_the_page_show">\'반투명\'은 바 너머로 페이지가 비쳐 보이고, \'불투명\'은 가려요. 흐림 효과는 유리 설정(테마 및 색상 → 유리)에서 정해져요.</string>
+    <string name="see_through_lets_the_page_show">\'반투명\'은 바 너머로 페이지가 비쳐 보이고, \'불투명\'은 가려요. 흐림 효과는 유리 설정(Color Desk → 유리)에서 정해져요.</string>
     <string name="slims_down_as_you_scroll">스크롤하면 얇아져요</string>
     <string name="swipe_sideways_on_a_tab_s">탭 페이지에서 옆으로 스와이프</string>
     <string name="a_sideways_swipe_on_a_tab">탭 페이지에서 옆으로 스와이프하면 옆 탭으로 이동해요. 옆으로 스크롤되는 줄(과 보관함 페이지)에서는 원래 스와이프가 유지돼요.</string>
@@ -1861,7 +1860,7 @@
     <string name="swiping_left_skips_too">왼쪽으로 스와이프하면 다음 곡으로도 가요</string>
     <string name="reset_2">%1$s을(를) 초기화할까요?</string>
     <string name="this_page_s_look_goes_back">이 페이지의 모양이 Aurix.Studio 기본값으로 돌아가요. 나머지는 그대로 유지되고, 실행취소로 되돌릴 수 있어요.</string>
-    <string name="bring_it_back_from_customize_home">홈 맞춤 설정에서 다시 표시할 수 있어요</string>
+    <string name="bring_it_back_from_customize_home">Home Mixer에서 다시 표시할 수 있어요</string>
     <string name="undo_2">실행취소: %1$s</string>
     <string name="all_settings">%1$s 설정 전체</string>
     <string name="tick_up_to_tabs_and_hold">탭을 최대 %1$s개까지 체크하고, 길게 눌러 옮기세요. 탭 이름을 탭하면 이름을 바꿀 수 있어요. 설정에 항상 갈 수 있도록 홈, 보관함, 설정 중 하나는 남겨 두세요.</string>
@@ -2345,14 +2344,14 @@
     <string name="open_them_from_the_button_under">컨트롤 아래 버튼으로 열어요. 많은 곡이 단어별로 밝아져요.</string>
     <string name="tap_a_line_to_jump_there">줄을 탭하면 그 부분으로 이동해요</string>
     <string name="their_source_is_at_the_bottom">맨 아래에 가사 소스가 있어요. 탭해서 다른 소스를 고르거나 ⋯에서 타이밍을 맞추세요</string>
-    <string name="translate_them_or_read_other_scripts">번역하거나 다른 문자를 로마자로 읽을 수 있어요(설정 → 가사 및 Open Mic)</string>
+    <string name="translate_them_or_read_other_scripts">번역하거나 다른 문자를 로마자로 읽을 수 있어요(설정 → Style Studio → Lyrics Desk)</string>
     <string name="karaoke_with_the_song_s_own">곡 본래의 반주로 부르는 노래방: Aurix.Studio이 휴대전화에서 보컬을 빼 줘요.</string>
     <string name="with_the_lyrics_open_tap_the">가사를 연 상태에서 오른쪽 아래의 마이크를 탭하세요</string>
     <string name="hold_it_and_slide_for_how">길게 누른 채 밀어서 보컬을 얼마나 남길지, 또는 완전히 뺄지 정하세요</string>
     <string name="move_the_key_up_or_down">키는 플레이어의 ⋯ → Open Mic에서 올리거나 내려요</string>
     <string name="let_prism_mix_your_music_songs">Aurix.Studio이 음악을 믹스해 줘요: 키와 비트에 맞춰 곡이 자연스럽게 이어져요.</string>
-    <string name="in_the_queue_tap_dj_then">대기열에서 DJ를 탭하고, 일정하게, 점점 고조, 점점 차분하게 중에서 고르세요</string>
-    <string name="long_press_an_album_or_playlist">앨범이나 재생목록을 길게 누르고 → DJ 세트로 재생</string>
+    <string name="in_the_queue_tap_dj_then">AI DJ 탭을 열고 ‘AI DJ 시작’을 탭하세요</string>
+    <string name="long_press_an_album_or_playlist">앨범이나 재생목록을 길게 누르고 → AI DJ로 재생</string>
     <string name="crossfade_settings_playback_sound_blends_any">크로스페이드(설정 → 재생)는 어떤 두 곡이든 자연스럽게 이어 줘요</string>
     <string name="mixes_made_on_your_phone_from">내가 듣는 음악으로 휴대전화에서 만드는 믹스. 감상 기록은 휴대전화 밖으로 나가지 않아요.</string>
     <string name="daily_mixes_group_the_artists_you">Daily Waves는 내가 듣는 아티스트를 잘 어울리는 것끼리 묶어요</string>
@@ -2378,11 +2377,11 @@
     <string name="control_prism_from_a_browser_on">컴퓨터 브라우저로 Aurix.Studio 제어</string>
     <string name="hand_what_s_playing_to_another">재생 중인 음악을 Aurix.Studio이 있는 다른 휴대전화나 태블릿으로 넘기기</string>
     <string name="prism_takes_its_color_from_what">Aurix.Studio은 재생 중인 곡에서 색상을 가져와요. 원하는 만큼 바꿔 보세요.</string>
-    <string name="appearance_the_spectrum_s_colors_or">테마 및 색상, 텍스트 및 아이콘: 빛의 색상(또는 흰색), 강조 색상, 글꼴, 아이콘, 배경</string>
-    <string name="layout_the_tab_bar_your_tabs">탭 및 미니 플레이어: 탭 바, 내 탭, 미니 플레이어</string>
+    <string name="appearance_the_spectrum_s_colors_or">Color Desk, Type Desk: 빛의 색상(또는 흰색), 강조 색상, 글꼴, 아이콘, 배경</string>
+    <string name="layout_the_tab_bar_your_tabs">Bar Desk: 탭 바, 내 탭, 미니 플레이어</string>
     <string name="player_its_background_the_cover_and">플레이어: 배경, 커버, 표시되는 항목</string>
     <string name="search_settings_from_the_box_at">설정 맨 위의 검색창에서 설정을 검색하세요</string>
-    <string name="settings_customize_prism_color_every_choice">설정 → 테마 및 색상: 고르기 전에 각 선택지가 어떻게 보이는지 확인할 수 있어요.</string>
+    <string name="settings_customize_prism_color_every_choice">설정 → Style Studio → Color Desk: 고르기 전에 각 선택지가 어떻게 보이는지 확인할 수 있어요.</string>
     <string name="the_light_12_presets_white_black">빛: 12가지 프리셋, 흰색(라이트 모드에서는 검은색), 또는 내 색상</string>
     <string name="your_accent_any_color_from_a">강조 색상: 휠, 코드, 스포이트로 어떤 색이든</string>
     <string name="the_page_background_plain_tinted_with">페이지 배경: 단색, 강조 색상으로 물든 색, 또는 내 색상</string>
@@ -2390,17 +2389,17 @@
     <string name="smaller_things_that_make_prism_yours">Aurix.Studio을 나답게 만드는 작은 것들.</string>
     <string name="hold_prism_s_icon_for_search">Aurix.Studio 아이콘을 길게 누르면 검색, 노래 인식, 좋아요 표시한 곡, 다운로드</string>
     <string name="library_pick_its_tiles_or_put">보관함: 타일을 고르거나 재생목록을 먼저 표시(보관함 맨 위의 편집 버튼)</string>
-    <string name="pin_prism_playlists_to_home_customize">Aurix.Studio 재생목록을 홈에 고정(홈 맞춤 설정 → 고정된 재생목록)</string>
+    <string name="pin_prism_playlists_to_home_customize">Aurix.Studio 재생목록을 홈에 고정(Home Mixer → 고정된 재생목록)</string>
     <string name="song_credits_in_any_song_s">모든 곡의 메뉴에서 곡 크레딧 보기</string>
     <string name="see_which_downloads_failed_and_why">어떤 다운로드가 왜 실패했는지 확인</string>
-    <string name="settings_customize_prism_looks_your_whole">설정 → Vibes: 전체 모양을 한 번의 탭으로 저장, 전환, 공유해요.</string>
+    <string name="settings_customize_prism_looks_your_whole">설정 → Style Studio → Vibes: 전체 모양을 한 번의 탭으로 저장, 전환, 공유해요.</string>
     <string name="try_prism_s_own_paper_midnight">Aurix.Studio 기본 룩을 써 보세요: 페이퍼, 미드나잇, 네온, 소프트, 스튜디오, 바이닐</string>
     <string name="save_yours_update_it_when_you">내 룩을 저장하고, 바꾸면 업데이트하고, QR 코드나 코드, 파일로 공유하세요</string>
     <string name="browse_looks_people_shared_under_from">커뮤니티에서 사람들이 공유한 Vibes을 둘러보세요</string>
     <string name="one_look_by_day_and_another">일출과 일몰에 맞춰 낮에는 이 Vibe, 밤에는 저 룩</string>
     <string name="every_look_page_shows_home_the">모든 모양 설정 페이지에서 바꾸는 대로 홈, 플레이어, 가사가 보이고, 실행취소로 되돌릴 수 있어요</string>
-    <string name="customize_by_tapping_hold_the_settings">탭해서 맞춤 설정: 설정 탭을 길게 누르거나 Vibes에서 켠 다음, 미니 플레이어, 탭 바, 플레이어, 홈 섹션을 탭하세요</string>
-    <string name="settings_customize_prism_player_or_player">설정 → 플레이어, 또는 플레이어에서 ⋯ → 플레이어 설정.</string>
+    <string name="customize_by_tapping_hold_the_settings">Touch Up: 설정 탭을 길게 누르거나 Vibes에서 켠 다음, 미니 플레이어, 탭 바, 플레이어, 홈 섹션을 탭하세요</string>
+    <string name="settings_customize_prism_player_or_player">설정 → Style Studio → Player Desk, 또는 플레이어에서 ⋯ → 플레이어 설정.</string>
     <string name="layouts_standard_a_big_cover_lyrics">레이아웃: 기본, 큰 커버, 가사 우선, 미니멀, 바이닐, 카세트(재생하면 돌아가요)</string>
     <string name="a_visualizer_if_you_d_like">원한다면 비주얼라이저: 막대, 파형, 링, 펄스, 글로우(고르기 전엔 꺼져 있어요)</string>
     <string name="pick_the_buttons_under_the_controls">컨트롤 아래 버튼(속도도 있어요)과, 알림과 자동차에서 재생 버튼 옆에 둘 두 개를 고르세요</string>
@@ -2411,7 +2410,7 @@
     <string name="prism_tells_android_which_of_its">Aurix.Studio이 Android에 어떤 부분을 미리 준비할지 알려 주고, 배너로 받는 업데이트도 미리 준비된 상태로 와서 더 이상 느리지 않아요</string>
     <string name="less_work_while_lists_scroll_while">목록을 스크롤할 때, 검색에 입력할 때, 곡을 재생할 때 할 일을 줄였어요</string>
     <string name="if_something_still_stutters_settings_backup">여전히 버벅이는 곳이 있다면 설정 → 백업 및 정보 → 진단에 어디서 그랬는지 기록되니 공유해 주세요</string>
-    <string name="settings_customize_prism_lyrics_how_your">설정 → 가사 및 Open Mic: 모든 선택지의 예시와 함께 가사 모양을 정해요.</string>
+    <string name="settings_customize_prism_lyrics_how_your">설정 → Style Studio → Lyrics Desk: 모든 선택지의 예시와 함께 가사 모양을 정해요.</string>
     <string name="six_styles_prism_classic_karaoke_bold">6가지 스타일: Aurix.Studio, 클래식 노래방, 볼드 카드, 글로우, 타자기, 차분하게</string>
     <string name="the_sung_line_and_the_others">부르는 줄과 다른 줄을 흰색, 내 빛, 강조 색상, 커버 색상, 또는 내 색상으로</string>
     <string name="weight_line_spacing_how_dim_the">굵기, 줄 간격, 다른 줄의 흐린 정도, 흐림 강도, 대문자, 그림자</string>
@@ -2421,11 +2420,11 @@
     <string name="a_few_things_you_asked_for">요청하신 몇 가지.</string>
     <string name="library_history_what_you_played_by">보관함 → 기록: 이 휴대전화나 계정에서 들은 곡을 날짜별로</string>
     <string name="liked_a_song_and_its_video">노래와 동영상 둘 다 좋아요 했나요? 노래로 한 번만 표시돼요</string>
-    <string name="prism_s_own_volume_apart_from">휴대전화와 별개인 Aurix.Studio 자체 볼륨(설정 → 플레이어)</string>
-    <string name="hide_the_status_bar_customize_prism">상태 표시줄 숨기기(설정 → 탭 및 미니 플레이어)</string>
+    <string name="prism_s_own_volume_apart_from">휴대전화와 별개인 Aurix.Studio 자체 볼륨(설정 → Style Studio → Player Desk)</string>
+    <string name="hide_the_status_bar_customize_prism">상태 표시줄 숨기기(설정 → Style Studio → Bar Desk)</string>
     <string name="settings_pages_are_tidier_tap_beside">설정 페이지가 더 깔끔해졌어요. 설정 옆의 ⓘ를 탭하면 자세히 볼 수 있어요</string>
     <string name="library_s_tiles_the_edit_button">보관함 타일: 보관함 맨 위의 편집 버튼</string>
-    <string name="customize_home_the_button_at_the">홈 맞춤 설정(홈 맨 위의 버튼)에 더 많은 기능이 생겼어요.</string>
+    <string name="customize_home_the_button_at_the">Home Mixer(홈 맨 위의 버튼)에 더 많은 기능이 생겼어요.</string>
     <string name="hold_any_album_playlist_artist_or">앨범, 재생목록, 아티스트, 믹스를 길게 누르고 → 홈에 고정: 별도 섹션이 생겨요</string>
     <string name="sections_from_your_own_listening_liked">내 감상 기록으로 만든 섹션: 이번 달에 좋아요 표시한 곡, 아직 듣지 않은 다운로드, 그해 가장 많이 들은 곡</string>
     <string name="rename_any_section_leave_youtube_music">어떤 섹션이든 이름을 바꾸고, YouTube Music의 동영상이나 팟캐스트 섹션은 빼세요</string>
@@ -2443,7 +2442,7 @@
     <string name="artists_and_songs_with_their_pictures">입력하는 동안 사진과 함께 표시되는 아티스트와 곡</string>
     <string name="results_already_in_your_library_right">보관함에 이미 있는 결과를 상위 검색결과 바로 다음에</string>
     <string name="settings_are_sorted_by_what_they">설정이 하는 일에 따라 정리됐어요.</string>
-    <string name="everything_about_how_prism_looks_is">Aurix.Studio의 모양에 관한 모든 설정은 \'나만의 스타일로\'에</string>
+    <string name="everything_about_how_prism_looks_is">Aurix.Studio의 모양에 관한 모든 설정은 \'Style Studio\'에</string>
     <string name="gestures_and_buttons_in_controls_gestures">제스처와 버튼은 \'감상\'에</string>
     <string name="every_mobile_data_choice_on_one">모바일 데이터 설정을 한 페이지에</string>
     <string name="android_auto_speakers_and_last">Android Auto, 스피커, Last.fm은 \'연결\'에</string>
@@ -2457,7 +2456,7 @@
     <string name="from_your_requests">요청하신 기능.</string>
     <string name="rearrange_your_playlists_songs_rearrange_songs">재생목록의 곡 순서 바꾸기: ⋯ → 곡 순서 바꾸기</string>
     <string name="swipe_a_song_out_of_the">곡을 스와이프해서 대기열에서 빼고, 미니 플레이어를 위로 스와이프해서 열기</string>
-    <string name="the_light_from_the_playing_cover">재생 중인 커버에서 가져온 빛: 테마 및 색상 → 빛 → 커버에서</string>
+    <string name="the_light_from_the_playing_cover">재생 중인 커버에서 가져온 빛: Color Desk → 빛 → 커버에서</string>
     <string name="ribbons_a_progress_bar_with_strands">리본: 가닥들이 흐르는 진행 표시줄</string>
     <string name="a_bold_title_on_the_player">플레이어의 굵은 제목, 앨범 전체를 재생목록에 추가, 공유용 YouTube 링크</string>
     <string name="settings_playback_sound">설정 → 재생, 그리고 설정 → 사운드 및 음질.</string>
@@ -2467,7 +2466,7 @@
     <string name="your_own_equalizer_presets_shared_as">코드로 공유하는 나만의 이퀄라이저 프리셋, 자동차용과 이어폰용 따로</string>
     <string name="fades_for_the_sleep_timer_and">취침 타이머와 일시중지·재생 시 페이드</string>
     <string name="liked_how_prism_1_6_looked">Aurix.Studio 1.6의 모양이 좋았나요? 선택할 수 있게 돌아왔어요.</string>
-    <string name="the_classic_look_customize_prism_looks">클래식 Vibe: 설정 → Vibe</string>
+    <string name="the_classic_look_customize_prism_looks">클래식 Vibe: 설정 → Style Studio → Vibe</string>
     <string name="or_only_its_icons_its_bold">또는 아이콘, 굵은 글자, 단순한 컨트롤만</string>
     <string name="the_player_s_buttons_apart_instead">플레이어 버튼을 캡슐 대신 따로따로</string>
     <string name="last_fm_scrobbling_devices_connections_and">Last.fm 스크로블(계정 및 공유)</string>
@@ -2501,7 +2500,7 @@
     <string name="go_to">%1$s(으)로 이동</string>
     <string name="shuffle">셔플</string>
     <string name="remove_from_library">보관함에서 삭제</string>
-    <string name="play_as_a_dj_set">DJ 세트로 재생</string>
+    <string name="play_as_a_dj_set">AI DJ로 재생</string>
     <string name="save_a_copy_as_a_prism">사본을 Aurix.Studio 재생목록으로 저장</string>
     <string name="unpin_from_home">홈에서 고정 해제</string>
     <string name="pin_to_home">홈에 고정</string>
@@ -2547,7 +2546,7 @@
     <string name="unpair">%1$s 페어링 해제</string>
     <string name="forget">%1$s 삭제</string>
     <string name="look_now">지금 보기</string>
-    <string name="customize_home_2">홈 맞춤 설정</string>
+    <string name="customize_home_2">Home Mixer</string>
     <string name="dismiss">닫기</string>
     <string name="sign_in_to_import_playlists">재생목록을 가져오려면 로그인하세요</string>
     <string name="imported_playlists_go_to_your_youtube">가져온 재생목록은 YouTube Music 계정에 추가된 뒤 Aurix.Studio에 표시돼요.</string>
@@ -2635,7 +2634,6 @@
     <string name="repeat">반복</string>
     <string name="close_lyrics">가사 닫기</string>
     <string name="speed_pitch_pitch_moved">속도 및 음높이, 음높이 변경됨</string>
-    <string name="dj_mode_off">AI DJ 꺼짐</string>
     <string name="dj_mode">AI DJ</string>
     <string name="other_bluetooth_devices">다른 Bluetooth 기기</string>
     <string name="ones_that_aren_t_connected_yet">아직 연결되지 않은 기기</string>
@@ -2698,7 +2696,6 @@
     <string name="search_for_it">검색하기</string>
     <string name="recently_opened">최근에 연 항목</string>
     <string name="recent_searches">최근 검색어</string>
-    <string name="moods_genres_for_you">나를 위한 분위기 및 장르</string>
     <string name="prism_playback_diagnostics">Aurix.Studio 재생 진단</string>
     <string name="now_playing">지금 재생 중</string>
     <string name="next_in_queue">대기열의 다음 곡</string>
@@ -3854,9 +3851,6 @@
     <string name="season_info">이번 달에만 있어요. 달이 끝나면 Aurix.Studio이 이전 Vibe으로 돌아가요.</string>
     <string name="season_over_back_to">%1$s 종료: %2$s(으)로 돌아감</string>
     <string name="season_over_backgrounds">%1$s 종료: 배경을 치웠어요</string>
-    <string name="holiday_mode">홀리데이 모드</string>
-    <string name="holiday_mode_harvest">추수감사절 홀리데이 모드를 켤까요? 음악 뒤로 떨어지는 낙엽, 칠면조, 파이, 조롱박과 함께 Aurix.Studio이 가을 색으로 물들어요. 12월 1일에 원래 룩으로 돌아와요.</string>
-    <string name="holiday_mode_holiday">크리스마스 홀리데이 모드를 켤까요? 음악 뒤로 내리는 눈, 트리, 장식, 선물과 함께 Aurix.Studio이 빨강, 초록, 금색으로 바뀌어요. 1월 1일에 원래 룩으로 돌아와요.</string>
     <string name="section_holiday_music">홀리데이 뮤직</string>
     <string name="section_thanksgiving">추수감사절</string>
     <string name="holiday_mixes_strapline">Aurix.Studio이 만든 시즌 믹스</string>
@@ -4186,10 +4180,7 @@
         <item quantity="other">새로 %1$s개 · 전에 가져온 재생목록에 추가할 곡 %2$s곡</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue">대기열의 DJ 버튼</string>
     <string name="dj_in_the_queue_detail">대기열 맨 위, 저장 및 지우기 옆</string>
-    <string name="dj_in_the_queue_info">꺼 두면 대기열 맨 위에 공간이 더 생겨요. AI DJ는 플레이어 버튼 중 하나로 계속 둘 수 있어요(플레이어에 표시할 항목).</string>
-    <string name="dj_in_the_queue_keywords">dj 모드 버튼 대기열 상단 공간 숨기기</string>
     <string name="menu_lyrics_only_way">플레이어에서 가사로 가는 유일한 방법인 동안은 그대로 있어요</string>
     <string name="smart_downloads_offer_title">필요하기 전에 곡을 다운로드해 둘까요?</string>
     <string name="smart_downloads_offer_body">Offline Boost는 들을 가능성이 높은 곡을 오프라인용으로 준비해 둬요: 최대 1 GB, Wi-Fi에서요. 설정 → 다운로드 및 데이터에서 언제든 바꿀 수 있어요.</string>
@@ -4386,7 +4377,7 @@
     <string name="tour_182_lock_point_2">재생 중인 곡만 제어해요. 잠금 중에는 다른 것이 열리지 않아요</string>
     <string name="tour_182_lock_point_3">곡 이름과 커버를 숨길 수 있어요</string>
     <string name="tour_182_discover_title">새로운 음악 찾기</string>
-    <string name="tour_182_discover_body">홈 맞춤 설정에서 추가할 수 있는 새 섹션 세 가지와, 직접 조절하는 라디오예요.</string>
+    <string name="tour_182_discover_body">Home Mixer에서 추가할 수 있는 새 섹션 세 가지와, 직접 조절하는 라디오예요.</string>
     <string name="tour_182_discover_new">First Listen: 한 번도 재생하지 않은 곡, 매주 월요일 새로 업데이트</string>
     <string name="tour_182_discover_deep">Hidden Gems: 좋아하는 아티스트의 앨범 수록곡</string>
     <string name="tour_182_discover_day">Time Machine: 지난 몇 년간 이 날짜에 재생한 곡</string>
@@ -4431,7 +4422,7 @@
     <string name="glass_blur">흐림</string>
     <string name="glass_blur_info">유리 뒤의 색이 얼마나 퍼질지 정합니다. 리퀴드 글래스에서는 아무리 높여도 글자 같은 작은 것이 희미한 윤곽으로 남고, 반투명 유리에서는 그것도 녹아 사라집니다. 100%가 Aurix.Studio 기본값입니다. 그보다 높이면 처리가 무거워져 느린 휴대전화에서는 부담이 됩니다.</string>
     <string name="glass_frost">서리</string>
-    <string name="glass_frost_info">유리 위에 덮인 막의 두께를 정합니다. 낮추면 뒤가 더 비쳐 보이고, 높이면 라이트 모드에서는 더 뽀얗게, 다크 모드에서는 더 어둡게 되어 복잡한 이미지 위에서도 읽기 쉬워집니다. 100%가 Aurix.Studio 기본값입니다. 자체 배경이 있는 탭 바(탭 및 미니 플레이어 → 내비게이션 바)는 그 배경을 그대로 유지합니다.</string>
+    <string name="glass_frost_info">유리 위에 덮인 막의 두께를 정합니다. 낮추면 뒤가 더 비쳐 보이고, 높이면 라이트 모드에서는 더 뽀얗게, 다크 모드에서는 더 어둡게 되어 복잡한 이미지 위에서도 읽기 쉬워집니다. 100%가 Aurix.Studio 기본값입니다. 자체 배경이 있는 탭 바(Bar Desk → 내비게이션 바)는 그 배경을 그대로 유지합니다.</string>
     <string name="glass_needs_android_12">이 설정에는 Android 12부터 제공되는 흐림 효과가 필요합니다. 이 휴대전화에서는 바가 단색이라 흐림이나 서리 설정으로 바뀌는 것이 없습니다.</string>
     <string name="glass_on_more_of_the_screen">화면 곳곳에 유리 효과</string>
     <string name="glass_on_more_of_the_screen_detail">카드, 칩, 둥근 버튼, 실행취소 바</string>
@@ -4737,7 +4728,6 @@
     <string name="settings_player_while_panels_open">가사나 대기열이 열려 있을 때</string>
     <string name="settings_player_in_the_queue">대기열에서</string>
     <string name="settings_player_queue_headings">제목</string>
-    <string name="settings_player_queue_dj">DJ 버튼</string>
     <string name="settings_player_queue_lengths">곡 길이</string>
     <string name="settings_player_queue_move_played">재생한 곡 옮기기</string>
     <string name="settings_player_queue_tidier">버튼 줄이기</string>
@@ -4750,8 +4740,8 @@
     <string name="settings_player_chip_info">%1$s: %2$s</string>
     <string name="root_app">앱</string>
     <string name="root_listening">감상</string>
-    <string name="root_theme_colors">테마 및 색상</string>
-    <string name="root_text_icons">텍스트 및 아이콘</string>
+    <string name="root_theme_colors">Color Desk</string>
+    <string name="root_text_icons">Type Desk</string>
     <string name="root_sound_quality">사운드 및 음질</string>
     <string name="root_gestures_buttons">제스처 및 버튼</string>
     <string name="root_downloads_data">다운로드 및 데이터</string>
@@ -4899,7 +4889,6 @@
     <string name="saved_copy_plays_its_format">이 휴대전화에 저장된 사본을 저장된 형식 그대로 재생해요: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">모바일 데이터 음질(%1$s) 설정 때문에 Premium의 최고 음질이 제한돼요. Wi-Fi에서는 재생돼요</string>
     <string name="mix_why_last">지난번: %1$s</string>
-    <string name="mix_why_last_blend">지난 곡들이 이어지지 않은 이유</string>
     <string name="mix_why_nothing_next">대기열에 다음 곡이 없었어요.</string>
     <string name="mix_why_repeat_one">한 곡 반복이 켜져 있었어요.</string>
     <string name="mix_why_same_song">다음 곡이 같은 곡이었어요.</string>
@@ -5033,9 +5022,6 @@
     <string name="first_steps_looks">모든 걸 내 취향대로 꾸밀 수 있어요.</string>
     <string name="first_steps_closing">시작은 여기까지예요. 나머지는 Handbook에서 언제든 볼 수 있어요.</string>
     <string name="first_steps_open_guide">Handbook 열기</string>
-    <string name="welcome_line_music">광고 없이 즐기는 나만의 YouTube Music</string>
-    <string name="welcome_line_lyrics">노래를 따라가는 가사</string>
-    <string name="welcome_line_looks">Vibes, 사운드, 내 스타일로 만드는 플레이어</string>
     <string name="whats_new">새로운 기능</string>
     <string name="back_to_whats_new">새로운 기능으로 돌아가기</string>
     <string name="whats_new_in_the_guide">모든 팁은 설정 → 백업 및 정보의 Handbook에도 있어요.</string>
@@ -5070,7 +5056,7 @@
     <string name="guide_how_library">좋아요 표시한 노래는 여기에 저장돼요.</string>
     <string name="tour_188_also_about">더 짧아진 둘러보기와 몇 가지 작은 변화.</string>
     <string name="tour_188_also_guide">처음 쓰는 분을 위한 Quick Start, 그리고 주제별 팁이 모인 Handbook: 설정 → 백업 및 정보</string>
-    <string name="tour_188_also_sing">%1$s(가사 및 Open Mic): 가사 아래 마이크 숨기기</string>
+    <string name="tour_188_also_sing">%1$s(Lyrics Desk): 가사 아래 마이크 숨기기</string>
     <string name="tour_188_also_radio">라디오가 시작되면 \"%1$s\"로 알려줘요</string>
     <string name="tour_188_also_tv">TV에서는 설정 → 저장공간 → %1$s. 제보해 주신 문제 수정도 있어요</string>
     <!-- 1.8.8 tour and fixes -->
@@ -5135,7 +5121,6 @@
     <string name="video_controls_always_shown">항상 표시</string>
     <string name="supporters_line">Aurix.Studio이 계속될 수 있게 도와주시는 분들</string>
     <string name="lyrics_source_ytm">YouTube Music(LyricFind)</string>
-    <string name="equalizer_info">프리셋이나 직접 조절한 밴드로 소리를 다듬어 보세요. Aurix.Studio이 재생하는 모든 소리에 적용돼요.</string>
     <plurals name="buttons_and_n_more">
         <item quantity="other">%1$s 외 %2$d개</item>
     </plurals>
@@ -5387,4 +5372,28 @@
     <string name="dj_screen_footer">AI DJ는 현재 대기열에서 작동해요. 이 휴대전화에 없는 곡은 모바일 데이터를 허용하지 않으면 Wi-Fi를 기다려요.</string>
     <string name="dj_screen_new_set">새 DJ 세트 만들기</string>
     <string name="welcome_message">Aurix.Studio에 오신 것을 환영합니다.</string>
+    <string name="welcome_go_on">계정 없이 계속하기</string>
+    <string name="dj_ready">시작할 준비 완료</string>
+    <string name="dj_start">AI DJ 시작</string>
+    <string name="dj_start_title">AI DJ가 음악을 골라요</string>
+    <string name="dj_start_info">한 번 탭하면 좋아하는 곡을 골라 자연스럽게 이어지는 순서로 놓고 믹스해요.</string>
+    <string name="dj_finding">곡을 찾는 중…</string>
+    <string name="dj_start_failed">시작할 곡을 찾지 못했어요. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="tune_to_a_mood">분위기 맞추기</string>
+    <string name="ai_eq_waiting">다음 곡부터 시작해요</string>
+    <string name="ai_eq_listening">이 곡을 듣는 중…</string>
+    <string name="ai_eq_flat">이 곡은 이미 균형이 잘 맞아요</string>
+    <string name="ai_eq_tuned">이 곡에 맞춰 조정됨</string>
+    <string name="ai_eq_info">재생되는 모든 곡을 듣고 저음, 목소리, 고음을 곡에 맞게 조정해요. 모두 휴대전화에서 처리돼요.</string>
+    <string name="ai_eq_by_hand">소리 직접 설정</string>
+    <string name="ai_eq_by_hand_info">켜져 있는 동안 직접 설정한 밴드와 톤이 쓰이고 AI Equalizer는 쉬어요.</string>
+    <string name="vibes_plain">한 번의 탭으로 전체 스타일 변경</string>
+    <string name="plain_colors">테마 및 색상</string>
+    <string name="plain_text">텍스트 및 아이콘</string>
+    <string name="plain_player">플레이어</string>
+    <string name="plain_lyrics">가사 및 Open Mic</string>
+    <string name="plain_home">홈 및 보관함</string>
+    <string name="plain_bars">탭 및 미니 플레이어</string>
+    <string name="style_studio">Style Studio</string>
+    <string name="player_desk">Player Desk</string>
 </resources>

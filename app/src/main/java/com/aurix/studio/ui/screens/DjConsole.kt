@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -72,6 +73,7 @@ import com.aurix.studio.R
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.playback.DjFlow
 import com.aurix.studio.tr
+import com.aurix.studio.trp
 import com.aurix.studio.ui.components.Record
 import com.aurix.studio.ui.player.VisualizerState
 import com.aurix.studio.ui.theme.LocalContainer
@@ -151,8 +153,8 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
         verticalArrangement = Arrangement.spacedBy(ui.gap(10.dp)),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            DeckTitle(leftSong, s.leftPlays, live.blending, first, Modifier.weight(1f), TextAlign.Start)
-            DeckTitle(rightSong, !s.leftPlays, live.blending, second, Modifier.weight(1f), TextAlign.End)
+            if (s.idle) ReadyTitle(s, Modifier.weight(1f)) else DeckTitle(leftSong, s.leftPlays, live.blending, first, Modifier.weight(1f), TextAlign.Start)
+            if (!s.idle) DeckTitle(rightSong, !s.leftPlays, live.blending, second, Modifier.weight(1f), TextAlign.End)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Deck(leftSong, s.leftPlays || live.blending, s, live, first, mirrored = false, Modifier.weight(1f))
@@ -165,14 +167,14 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
         }
         Scope(live, if (s.leftPlays) first else second, Modifier.fillMaxWidth().height(50.dp))
         Crossfader(s.leftPlays, live, first, second, enabled = other != null, onAcross = act.next, Modifier.padding(horizontal = 28.dp).fillMaxWidth().height(48.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            val on = s.current != null
-            Key(PrismIcons.Previous, tr(R.string.widget_previous), on, Studio.KEY, Studio.INK, Modifier.weight(1f), act.previous)
+        if (s.idle) StartKey(s.start == DjStart.FINDING, first, act.start)
+        else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Key(PrismIcons.Previous, tr(R.string.widget_previous), true, Studio.KEY, Studio.INK, Modifier.weight(1f), act.previous)
             Key(
                 if (s.playing) PrismIcons.Pause else PrismIcons.Play, tr(if (s.playing) R.string.widget_pause else R.string.widget_play),
-                on, first, Studio.inkOn(first), Modifier.weight(1.5f), act.togglePlay,
+                true, first, Studio.inkOn(first), Modifier.weight(1.5f), act.togglePlay,
             )
-            Key(PrismIcons.Next, tr(R.string.widget_next), on, Studio.KEY, Studio.INK, Modifier.weight(1f), act.next)
+            Key(PrismIcons.Next, tr(R.string.widget_next), true, Studio.KEY, Studio.INK, Modifier.weight(1f), act.next)
         }
         Text(tr(R.string.dj_screen_energy_curve), style = MaterialTheme.typography.labelMedium, color = Studio.QUIET)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -181,22 +183,49 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
     }
 }
 
-/** The AI DJ's switch, a lamp on a key: lit while it's on. */
+/** A machine's switch ([name]: the AI DJ's, the AI Equalizer's), a lamp on a key: lit while it's on. */
 @Composable
-internal fun OnAirSwitch(on: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
+internal fun OnAirSwitch(on: Boolean, enabled: Boolean, name: String = tr(R.string.dj_mode), tag: String = "aiDjToggle", onChange: (Boolean) -> Unit) {
     val ui = LocalUi.current
     val lamp = Studio.lamp(MaterialTheme.colorScheme.primary)
     val fill by animateColorAsState(if (on) lamp else Studio.KEY, tween(if (ui.reduceMotion) 0 else 220), label = "air")
     val ink = if (on) Studio.inkOn(lamp) else Studio.INK
-    val name = tr(R.string.dj_mode)
     Row(
-        Modifier.testTag("aiDjToggle").semantics { contentDescription = name }.minimumInteractiveComponentSize()
+        Modifier.testTag(tag).semantics { contentDescription = name }.minimumInteractiveComponentSize()
             .toggleable(on, enabled = enabled, role = Role.Switch, onValueChange = onChange)
             .alpha(if (enabled) 1f else 0.5f).heightIn(min = 42.dp).clip(ui.key).background(fill).padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Box(Modifier.size(9.dp).background(if (on) ink else Studio.QUIET.copy(alpha = 0.6f), CircleShape))
         Text(tr(if (on) R.string.on_2 else R.string.off), style = MaterialTheme.typography.labelLarge, color = ink, maxLines = 1)
+    }
+}
+
+/** Over the empty decks: ready, and with what. */
+@Composable
+private fun ReadyTitle(s: DjScreenState, modifier: Modifier) {
+    Column(modifier) {
+        Text(tr(R.string.dj_ready), style = MaterialTheme.typography.titleMedium, color = Studio.INK)
+        if (s.starters.isNotEmpty()) Text(
+            trp(R.plurals.n_songs, s.starters.size) + " · " + s.startersFrom, style = MaterialTheme.typography.bodySmall, color = Studio.QUIET,
+            maxLines = 2, overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+/** The one key that starts the AI DJ, in the transport's place while nothing is on the decks. */
+@Composable
+private fun StartKey(finding: Boolean, lamp: Color, onClick: () -> Unit) {
+    val ink = if (finding) Studio.INK else Studio.inkOn(lamp)
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 60.dp).clip(LocalUi.current.tile).background(if (finding) Studio.KEY else lamp)
+            .clickable(enabled = !finding, role = Role.Button, onClick = onClick).testTag("aiDjStart")
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+    ) {
+        if (finding) CircularProgressIndicator(Modifier.size(22.dp), color = lamp, trackColor = Studio.LED_OFF, strokeWidth = 2.5.dp)
+        else Icon(PrismIcons.Play, null, Modifier.size(26.dp), tint = ink)
+        Text(tr(if (finding) R.string.dj_finding else R.string.dj_start), Modifier.weight(1f, fill = false), style = MaterialTheme.typography.titleMedium, color = ink)
     }
 }
 
@@ -207,8 +236,8 @@ private fun DeckTitle(song: Song?, plays: Boolean, blending: Boolean, lamp: Colo
         val label = if (song == null) "" else tr(if (plays || blending) R.string.playing_now else R.string.widget_next)
         Text(label, Modifier.fillMaxWidth(), style = MaterialTheme.typography.labelMedium, color = lamp, textAlign = align, maxLines = 1)
         Text(
-            song?.title ?: if (plays) tr(R.string.widget_nothing) else "", Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleMedium,
-            color = Studio.INK, textAlign = align, maxLines = if (song == null) 2 else 1, overflow = TextOverflow.Ellipsis,
+            song?.title.orEmpty(), Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleMedium,
+            color = Studio.INK, textAlign = align, maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
         Text(
             song?.artistText.orEmpty(), Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall, color = Studio.QUIET,
@@ -216,6 +245,9 @@ private fun DeckTitle(song: Song?, plays: Boolean, blending: Boolean, lamp: Colo
         )
     }
 }
+
+/** How far the arm is turned away from the record while it isn't played. */
+private const val REST = -3f
 
 /** One turntable: the record set down as its song changes, and the arm, over the grooves while [heard]. */
 @Composable
@@ -228,7 +260,8 @@ private fun Deck(song: Song?, heard: Boolean, s: DjScreenState, live: DjLive, la
     val lowered by animateFloatAsState(if (spinning) 1f else 0f, if (still) tween(0) else spring(dampingRatio = 0.8f, stiffness = 70f), label = "arm")
     val ring by animateColorAsState(if (spinning) lamp else Studio.EDGE, tween(if (still) 0 else 300), label = "ring")
     Box(modifier.aspectRatio(1f)) {
-        Box(Modifier.fillMaxSize().border(2.dp, ring, CircleShape).padding(4.dp)) {
+        // A little smaller than the deck, on the side away from the meters: the arm has its own room to rest in.
+        Box(Modifier.fillMaxSize(0.94f).align(if (mirrored) Alignment.CenterEnd else Alignment.CenterStart).border(2.dp, ring, CircleShape).padding(4.dp)) {
             Record(
                 song?.let { LocalContainer.current.covers.art(it) }, turning = spinning && !hidden,
                 Modifier.fillMaxSize().graphicsLayer {
@@ -240,10 +273,10 @@ private fun Deck(song: Song?, heard: Boolean, s: DjScreenState, live: DjLive, la
         val side = heard
         Canvas(Modifier.fillMaxSize().graphicsLayer { scaleX = if (mirrored) -1f else 1f }) {
             val w = size.minDimension
-            val pivot = Offset(size.width - w * 0.03f, w * 0.07f)
+            val pivot = Offset(size.width - w * 0.07f, w * 0.08f)
             // In over the outer grooves as it's lowered, then slowly toward the label as the song plays.
             val over = 7f + 14f * (if (side) live.played().coerceIn(0f, 1f) else 0f)
-            rotate(-9f + (over + 9f) * lowered, pivot) {
+            rotate(REST + (over - REST) * lowered, pivot) {
                 val elbow = Offset(pivot.x, pivot.y + w * 0.44f)
                 val needle = Offset(pivot.x - w * 0.05f, pivot.y + w * 0.60f)
                 drawLine(Color.Black.copy(alpha = 0.4f), pivot + Offset(3f, 4f), elbow + Offset(3f, 4f), w * 0.03f, StrokeCap.Round)

@@ -50,14 +50,14 @@ class BigTextFirstRunTest {
         shell("wm density ${(density * 1.25f).toInt()}")
         Thread.sleep(1500)
         Fixture.launch()
-        val skip = tr(R.string.skip_for_now)
+        val skip = tr(R.string.welcome_go_on)
         compose.waitUntil(20_000) { compose.onAllNodes(hasText(skip) and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
         compose.waitForIdle(); Thread.sleep(800)
         shot("welcome")
         // On screen without the listener having to find it (before, it was below the bottom, unreachable).
-        compose.onAllNodes(hasText(tr(R.string.make_a_prism_account)) and hasClickAction()).onFirst().assertIsDisplayed()
+        compose.onAllNodes(hasText(tr(R.string.sign_in_with_google)) and hasClickAction()).onFirst().assertIsDisplayed()
         // And their words fit inside them (fixed heights cut "Make a Prism Account" to "Make a Prism").
-        for (label in listOf(tr(R.string.make_a_prism_account), tr(R.string.sign_in_with_google))) {
+        for (label in listOf(tr(R.string.sign_in_with_google), tr(R.string.welcome_go_on))) {
             val button = compose.onAllNodes(hasText(label) and hasClickAction()).fetchSemanticsNodes().first().boundsInRoot
             val text = compose.onAllNodes(hasText(label), useUnmergedTree = true).fetchSemanticsNodes()
                 .map { it.boundsInRoot }.filter { it != button }.minByOrNull { it.height } ?: continue

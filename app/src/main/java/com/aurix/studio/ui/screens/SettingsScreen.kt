@@ -62,6 +62,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
+import com.aurix.studio.ui.screens.settings.STYLE_STUDIO
+import com.aurix.studio.ui.screens.settings.StyleStudioContent
+import com.aurix.studio.ui.screens.settings.stylePages
 import com.aurix.studio.ui.screens.settings.LicensesScreen
 import com.aurix.studio.ui.screens.settings.LinkRow
 import com.aurix.studio.ui.screens.settings.LsStyleRows
@@ -119,7 +122,7 @@ enum class SettingsSection(val key: String, val title: String, val icon: ImageVe
     GLASS("glass", tr(R.string.glass_backgrounds), PrismIcons.Photo),
     INTERFACE("interface", tr(R.string.tabs_mini_player), PrismIcons.Customize),
     HOME("home", tr(R.string.home_library), PrismIcons.Home),
-    PLAYER("player", tr(R.string.player), PrismIcons.PlayCircle),
+    PLAYER("player", tr(R.string.player_desk), PrismIcons.PlayCircle),
     LYRICS_LOOK("lyrics_look", tr(R.string.lyrics), PrismIcons.Lyrics);
 
     fun summary(s: AppSettings, dark: Boolean = true): String = when (this) {
@@ -192,21 +195,27 @@ private fun SettingsHost(bottomPadding: Dp, target: SettingsTarget?) {
     // As a tab, the root is a root page and has nothing to go back to.
     val showBack = NavTab.SETTINGS !in LocalAppSettings.current.navTabs
     if (!com.aurix.studio.ui.theme.LocalWindowLayout.current.listDetail) {
-        SettingsRoot(bottomPadding, showBack) { page, group -> nav.go(Routes.settings(page.key, group)) }
+        SettingsRoot(bottomPadding, showBack, onStudio = { nav.go(Routes.STYLE_STUDIO) }) { page, group -> nav.go(Routes.settings(page.key, group)) }
         return
     }
     // A wide window: the root down the side (400 dp), the picked page beside it.
-    var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(SettingsPageId.entries.first().key) }
+    var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(STYLE_STUDIO) }
     var openFind by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     val searchFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     Row(Modifier.fillMaxSize()) {
         Box(Modifier.width(400.dp).fillMaxHeight()) {
-            SettingsRoot(bottomPadding, showBack, selected = SettingsPageId.of(open), searchFocus = searchFocus) { page, group -> open = page.key; openFind = group }
+            SettingsRoot(
+                bottomPadding, showBack, selected = SettingsPageId.of(open), inStudio = open == STYLE_STUDIO || SettingsPageId.of(open) in stylePages,
+                searchFocus = searchFocus, onStudio = { open = STYLE_STUDIO; openFind = null },
+            ) { page, group -> open = page.key; openFind = group }
         }
         Box(Modifier.weight(1f).fillMaxHeight()) {
+            // Style Studio and its pages take turns beside the root: Back goes from a page to the studio.
+            androidx.activity.compose.BackHandler(SettingsPageId.of(open) in stylePages) { open = STYLE_STUDIO; openFind = null }
             androidx.compose.runtime.key(open, openFind) {
-                SettingsDestination(
-                    bottomPadding, SettingsTarget(SettingsPageId.of(open) ?: SettingsPageId.entries.first(), openFind), showBack = false,
+                if (open == STYLE_STUDIO) StyleStudioContent(bottomPadding, LocalAppSettings.current, com.aurix.studio.ui.theme.LocalIsDark.current, showBack = false) { open = it.key }
+                else SettingsDestination(
+                    bottomPadding, SettingsTarget(SettingsPageId.of(open) ?: SettingsPageId.LOOKS, openFind), showBack = false,
                     // The search is the root's, right beside the page.
                     onSearch = { runCatching { searchFocus.requestFocus() } },
                 )

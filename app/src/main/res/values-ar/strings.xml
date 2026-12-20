@@ -102,7 +102,7 @@
     <string name="save">حفظ</string>
     <string name="cancel">إلغاء</string>
     <string name="share_2">مشاركة %1$s</string>
-    <string name="scan_it_in_prism_settings_customize">امسحه في Aurix.Studio: الإعدادات ← Vibe ← الحصول على Vibe</string>
+    <string name="scan_it_in_prism_settings_customize">امسحه في Aurix.Studio: الإعدادات ← Style Studio ← Vibe ← الحصول على Vibe</string>
     <string name="too_much_for_a_qr_code">أكبر من أن يتسع له رمز QR: أرسله كنص أو كملف</string>
     <string name="codes_leave_out_photos_and_your">الرموز لا تتضمن الصور ولا خطك الخاص، أما الملف فيمكنه حملها.</string>
     <string name="here_s_my_prism_look_share">هذا Vibe في Aurix.Studio، «%1$s». شارك هذه الرسالة مع Aurix.Studio لتراه:\n\n%2$s</string>
@@ -421,7 +421,7 @@
     <string name="point_at_your_friend_s_blend">وجّه الكاميرا إلى رمز Duo Mix لدى صديقك</string>
     <string name="prism_needs_the_camera_to_scan">يحتاج Aurix.Studio إلى الكاميرا لمسح الرمز</string>
     <string name="allow_the_camera">السماح بالكاميرا</string>
-    <string name="customize_home">تخصيص الرئيسية</string>
+    <string name="customize_home">Home Mixer</string>
     <string name="tv_home_editor_how">زر OK يُظهر الصف أو يخفيه. لنقل صف، اختر «نقل» بجانبه (أو اضغط OK مطوّلًا)، ثم أعلى أو أسفل.</string>
     <string name="tv_home_moving">جارٍ نقل %1$s: أعلى وأسفل لتحريكه، وOK لوضعه.</string>
     <string name="tv_home_move">نقل %1$s</string>
@@ -704,7 +704,7 @@
     <string name="top_color">اللون العلوي</string>
     <string name="bottom_color">اللون السفلي</string>
     <string name="change_the_color">تغيير لون %1$s</string>
-    <string name="equalizer">المعادل الصوتي</string>
+    <string name="equalizer">AI Equalizer</string>
     <string name="on">مفعّل · %1$s</string>
     <string name="t_10_band_equalizer">معادل صوتي من 10 نطاقات · %1$s</string>
     <string name="custom">مخصّص</string>
@@ -984,7 +984,6 @@
     <string name="the_page_came_back_empty">عادت الصفحة فارغة</string>
     <string name="your_music_refracted">موسيقاك، على طريقتك.</string>
     <string name="make_a_prism_account">إنشاء Aurix.Studio Account</string>
-    <string name="kept_on_this_phone_no_email">محفوظ على هذا الهاتف. بلا بريد إلكتروني، ولا كلمة مرور، ولا خادم.</string>
     <string name="sign_in_with_google">تسجيل الدخول باستخدام Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1084,7 +1083,7 @@
     <string name="in_the_middle">في المنتصف</string>
     <string name="title_size">حجم العنوان</string>
     <string name="title_weight">سُمك العنوان</string>
-    <string name="light_is_prism_s_own_and">«رفيع» هو خط Aurix.Studio الخاص، ويتبع النص والأيقونات ← السُّمك. و«عريض» يجعل اسم الفنان أثقل أيضًا.</string>
+    <string name="light_is_prism_s_own_and">«رفيع» هو خط Aurix.Studio الخاص، ويتبع Type Desk ← السُّمك. و«عريض» يجعل اسم الفنان أثقل أيضًا.</string>
     <string name="scrolling_titles">العناوين المتحركة</string>
     <string name="a_long_title_scrolls_across_off">يتحرك العنوان الطويل أفقيًا (عند الإيقاف: ينتهي بـ …)</string>
     <string name="times_under_the_progress_bar">الأوقات تحت شريط التقدّم</string>
@@ -1228,16 +1227,16 @@
     <string name="glass_backgrounds">الزجاج والخلفيات</string>
     <string name="blur_backgrounds_motion">تمويه خلفيات حركة blur</string>
     <string name="each_part">كل جزء</string>
-    <string name="tabs_mini_player">علامات التبويب والمشغّل المصغّر</string>
+    <string name="tabs_mini_player">Bar Desk</string>
     <string name="layout_navigation_tab_bar_bottom_bar">تخطيط تنقل شريط علامات التبويب الشريط السفلي المشغّل المصغّر صفحات</string>
-    <string name="home_library">الرئيسية والمكتبة</string>
+    <string name="home_library">Home Desk</string>
     <string name="home_screen_library_look_views">الشاشة الرئيسية المكتبة مظهر طرق العرض</string>
     <string name="now_playing_look_layout_cover">قيد التشغيل الآن مظهر تخطيط غلاف</string>
     <string name="lyrics_look_style_colors">كلمات مظهر نمط ألوان lyrics</string>
     <string name="looks">Vibes</string>
     <string name="theme_preset_save_switch_share_style">سمة إعداد مسبق حفظ تبديل مشاركة نمط ستايل مظهر theme look</string>
-    <string name="customize_this">تخصيص هذا</string>
-    <string name="customize_by_tapping">التخصيص بالنقر</string>
+    <string name="customize_this">Touch Up</string>
+    <string name="customize_by_tapping">Touch Up</string>
     <string name="edit_mode_customise_tap_long_press">وضع التعديل تخصيص نقر ضغط مطول المشغّل المصغّر شريط علامات التبويب المشغّل قسم الرئيسية</string>
     <string name="theme_preset_paper_midnight_neon_soft">سمة إعداد مسبق ورق منتصف الليل نيون هادئ استوديو مدمج paper midnight neon soft studio</string>
     <string name="saved_theme_preset_save_rename_duplicate">محفوظ سمة إعداد مسبق حفظ إعادة تسمية تكرار حذف مشاركة رمز qr</string>
@@ -1718,7 +1717,7 @@
     <string name="shown">ظاهر</string>
     <string name="customize_prism">تخصيص Aurix.Studio</string>
     <string name="playback_sound">التشغيل والصوت</string>
-    <string name="lyrics_sing">الكلمات وOpen Mic</string>
+    <string name="lyrics_sing">Lyrics Desk</string>
     <string name="controls_gestures">عناصر التحكم والإيماءات</string>
     <string name="recommendations_replay">التوصيات والسجلّ</string>
     <string name="downloads_storage_data">التنزيلات والتخزين والبيانات</string>
@@ -1749,7 +1748,7 @@
     <string name="solid_bars">أشرطة مصمتة</string>
     <string name="reduced_motion">حركة مقلّلة</string>
     <string name="save_switch_and_share_whole_looks">احفظ Vibes كاملة وبدّلها وشاركها، للنهار والليل</string>
-    <string name="make_it_yours">اجعله خاصًا بك</string>
+    <string name="make_it_yours">Style Studio</string>
     <string name="your_music">موسيقاك</string>
     <string name="devices">الأجهزة</string>
     <string name="search_settings">البحث في الإعدادات</string>
@@ -1851,7 +1850,7 @@
     <string name="more_room_swipe_down_from_the">مساحة أكبر، اسحب من الأعلى لرؤيته</string>
     <string name="the_clock_battery_and_notification_icons">تبقى الساعة والبطارية وأيقونات الإشعارات في الأعلى مخفية أثناء فتح Aurix.Studio. اسحب للأسفل من الحافة العلوية فتظهر للحظة. ويُخفي Theatre mode والفيديو بملء الشاشة الأشرطة الأخرى أيضًا، كما كان من قبل.</string>
     <string name="never_shows_only_the_icons_words">دائمًا: الأيقونات والأسماء. محدَّد: الاسم في علامة التبويب الحالية فقط. أبدًا: الأيقونات فقط. الكلمات فقط: الأسماء فقط.</string>
-    <string name="see_through_lets_the_page_show">«شفاف» يُظهر الصفحة عبر الشريط، و«مصمت» يخفيها. ويأتي التمويه نفسه من الزجاج (السمة والألوان ← الزجاج).</string>
+    <string name="see_through_lets_the_page_show">«شفاف» يُظهر الصفحة عبر الشريط، و«مصمت» يخفيها. ويأتي التمويه نفسه من الزجاج (Color Desk ← الزجاج).</string>
     <string name="slims_down_as_you_scroll">يصبح أنحف أثناء التمرير</string>
     <string name="swipe_sideways_on_a_tab_s">اسحب جانبيًا على صفحة علامة التبويب</string>
     <string name="a_sideways_swipe_on_a_tab">السحب الجانبي على صفحة علامة التبويب ينتقل إلى علامة التبويب المجاورة. الصفوف التي تتمرر جانبيًا (وصفحات المكتبة نفسها) تحتفظ بسحبها.</string>
@@ -1861,7 +1860,7 @@
     <string name="swiping_left_skips_too">السحب لليسار يتخطى أيضًا</string>
     <string name="reset_2">هل تريد إعادة ضبط %1$s؟</string>
     <string name="this_page_s_look_goes_back">يعود مظهر هذه الصفحة إلى ما يأتي به Aurix.Studio. يبقى كل شيء آخر، والتراجع يعيده.</string>
-    <string name="bring_it_back_from_customize_home">أعده من «تخصيص الرئيسية»</string>
+    <string name="bring_it_back_from_customize_home">أعده من «Home Mixer»</string>
     <string name="undo_2">تراجع: %1$s</string>
     <string name="all_settings">كل إعدادات %1$s</string>
     <string name="tick_up_to_tabs_and_hold">حدّد حتى %1$s علامات تبويب واضغط مطولًا على إحداها لنقلها، وانقر على اسم علامة التبويب لإعادة تسميتها. أبقِ الرئيسية أو المكتبة أو الإعدادات، ليظل الوصول إلى الإعدادات ممكنًا دائمًا.</string>
@@ -2345,14 +2344,14 @@
     <string name="open_them_from_the_button_under">افتحها من الزر أسفل عناصر التحكم. كثير من الأغاني تضيء كلمة بكلمة.</string>
     <string name="tap_a_line_to_jump_there">انقر على سطر للانتقال إليه</string>
     <string name="their_source_is_at_the_bottom">مصدرها في الأسفل: انقر عليه لاختيار غيره، أو اضبط التوقيت من ⋯</string>
-    <string name="translate_them_or_read_other_scripts">ترجمها، أو اقرأ الأبجديات الأخرى بالحروف اللاتينية (الإعدادات ← الكلمات وOpen Mic)</string>
+    <string name="translate_them_or_read_other_scripts">ترجمها، أو اقرأ الأبجديات الأخرى بالحروف اللاتينية (الإعدادات ← Style Studio ← Lyrics Desk)</string>
     <string name="karaoke_with_the_song_s_own">كاريوكي بموسيقى الأغنية نفسها: يزيل Aurix.Studio الصوت، على هاتفك.</string>
     <string name="with_the_lyrics_open_tap_the">مع فتح الكلمات، انقر على الميكروفون أسفلها</string>
     <string name="hold_it_and_slide_for_how">اضغط عليه مطولًا واسحب لتحديد مقدار الصوت المتبقي، أو لا شيء</string>
     <string name="move_the_key_up_or_down">ارفع المقام أو اخفضه من ⋯ في المشغّل ← Open Mic</string>
     <string name="let_prism_mix_your_music_songs">دع Aurix.Studio يمزج موسيقاك: تمتزج الأغاني ببعضها، على المقام والإيقاع.</string>
-    <string name="in_the_queue_tap_dj_then">في قائمة الانتظار، انقر على DJ، ثم اختر «ثابت» أو «تصاعدي» أو «تهدئة»</string>
-    <string name="long_press_an_album_or_playlist">اضغط مطولًا على ألبوم أو قائمة تشغيل ← تشغيل كمجموعة DJ</string>
+    <string name="in_the_queue_tap_dj_then">افتح علامة تبويب AI DJ وانقر على «تشغيل AI DJ»</string>
+    <string name="long_press_an_album_or_playlist">اضغط مطولًا على ألبوم أو قائمة تشغيل ← التشغيل مع AI DJ</string>
     <string name="crossfade_settings_playback_sound_blends_any">التلاشي المتداخل (الإعدادات ← التشغيل) يمزج أي أغنيتين</string>
     <string name="mixes_made_on_your_phone_from">ميكسات تُصنع على هاتفك مما تشغّله. لا يغادره شيء عن استماعك.</string>
     <string name="daily_mixes_group_the_artists_you">Daily Waves تجمع الفنانين الذين تشغّلهم حسب ما يتناسب معًا</string>
@@ -2378,11 +2377,11 @@
     <string name="control_prism_from_a_browser_on">تحكّم في Aurix.Studio من متصفح على كمبيوترك</string>
     <string name="hand_what_s_playing_to_another">سلّم ما يُشغَّل إلى هاتف أو جهاز لوحي آخر عليه Aurix.Studio</string>
     <string name="prism_takes_its_color_from_what">يأخذ Aurix.Studio لونه مما يُشغَّل. غيّر منه ما تشاء.</string>
-    <string name="appearance_the_spectrum_s_colors_or">السمة والألوان، النص والأيقونات: ألوان الضوء (أو الأبيض السادة)، ولون التمييز، والخطوط، والأيقونات، والخلفيات</string>
-    <string name="layout_the_tab_bar_your_tabs">علامات التبويب والمشغّل المصغّر: شريط علامات التبويب، وعلامات التبويب الخاصة بك، والمشغّل المصغّر</string>
+    <string name="appearance_the_spectrum_s_colors_or">Color Desk، Type Desk: ألوان الضوء (أو الأبيض السادة)، ولون التمييز، والخطوط، والأيقونات، والخلفيات</string>
+    <string name="layout_the_tab_bar_your_tabs">Bar Desk: شريط علامات التبويب، وعلامات التبويب الخاصة بك، والمشغّل المصغّر</string>
     <string name="player_its_background_the_cover_and">المشغّل: خلفيته، والغلاف، وما يظهر عليه</string>
     <string name="search_settings_from_the_box_at">ابحث في الإعدادات من المربع أعلى صفحة الإعدادات</string>
-    <string name="settings_customize_prism_color_every_choice">الإعدادات ← السمة والألوان: كل خيار يُظهر شكله قبل أن تختاره.</string>
+    <string name="settings_customize_prism_color_every_choice">الإعدادات ← Style Studio ← Color Desk: كل خيار يُظهر شكله قبل أن تختاره.</string>
     <string name="the_light_12_presets_white_black">الضوء: 12 إعدادًا مسبقًا، أو الأبيض (الأسود في الوضع الفاتح)، أو ألوانك الخاصة</string>
     <string name="your_accent_any_color_from_a">لون التمييز: أي لون، من عجلة أو رمز أو قطارة الألوان</string>
     <string name="the_page_background_plain_tinted_with">خلفية الصفحة: سادة، أو بمسحة من لون التمييز، أو لون خاص بك</string>
@@ -2390,17 +2389,17 @@
     <string name="smaller_things_that_make_prism_yours">أشياء أصغر تجعل Aurix.Studio خاصًا بك.</string>
     <string name="hold_prism_s_icon_for_search">اضغط مطولًا على أيقونة Aurix.Studio للبحث والتعرّف والأغاني التي نالت إعجابك والتنزيلات</string>
     <string name="library_pick_its_tiles_or_put">المكتبة: اختر مربعاتها، أو ضع قوائم تشغيلك أولًا (زر التعديل أعلى المكتبة)</string>
-    <string name="pin_prism_playlists_to_home_customize">ثبّت قوائم تشغيل Aurix.Studio في الرئيسية (تخصيص الرئيسية ← قوائم التشغيل المثبّتة)</string>
+    <string name="pin_prism_playlists_to_home_customize">ثبّت قوائم تشغيل Aurix.Studio في الرئيسية (Home Mixer ← قوائم التشغيل المثبّتة)</string>
     <string name="song_credits_in_any_song_s">شارة الأغنية في قائمة أي أغنية</string>
     <string name="see_which_downloads_failed_and_why">اعرف أي التنزيلات فشلت، ولماذا</string>
-    <string name="settings_customize_prism_looks_your_whole">الإعدادات ← Vibes: مظهرك كله، يُحفظ ويُبدَّل ويُشارك بنقرة واحدة.</string>
+    <string name="settings_customize_prism_looks_your_whole">الإعدادات ← Style Studio ← Vibes: مظهرك كله، يُحفظ ويُبدَّل ويُشارك بنقرة واحدة.</string>
     <string name="try_prism_s_own_paper_midnight">جرّب مظاهر Aurix.Studio: ورق، ومنتصف الليل، ونيون، وهادئ، واستوديو، وفينيل</string>
     <string name="save_yours_update_it_when_you">احفظ مظهرك، وحدّثه عندما تغيّره، وشاركه كرمز QR أو رمز أو ملف</string>
     <string name="browse_looks_people_shared_under_from">تصفّح Vibes شاركها الناس، ضمن «من المجتمع»</string>
     <string name="one_look_by_day_and_another">Vibe في النهار وآخر في الليل، عند الشروق والغروب</string>
     <string name="every_look_page_shows_home_the">كل صفحة مظهر تعرض الرئيسية والمشغّل والكلمات أثناء تغييرها، والتراجع يلغي التغيير</string>
-    <string name="customize_by_tapping_hold_the_settings">التخصيص بالنقر: اضغط مطولًا على علامة تبويب الإعدادات، أو فعّله من Vibes، ثم انقر على المشغّل المصغّر أو شريط علامات التبويب أو المشغّل أو قسم في الرئيسية</string>
-    <string name="settings_customize_prism_player_or_player">الإعدادات ← المشغّل، أو ⋯ ← إعدادات المشغّل في المشغّل نفسه.</string>
+    <string name="customize_by_tapping_hold_the_settings">Touch Up: اضغط مطولًا على علامة تبويب الإعدادات، أو فعّله من Vibes، ثم انقر على المشغّل المصغّر أو شريط علامات التبويب أو المشغّل أو قسم في الرئيسية</string>
+    <string name="settings_customize_prism_player_or_player">الإعدادات ← Style Studio ← Player Desk، أو ⋯ ← إعدادات المشغّل في المشغّل نفسه.</string>
     <string name="layouts_standard_a_big_cover_lyrics">التخطيطات: قياسي، أو غلاف كبير، أو الكلمات أولًا، أو بسيط، أو فينيل، أو كاسيت (يدوران أثناء التشغيل)</string>
     <string name="a_visualizer_if_you_d_like">مؤثرات مرئية إن أردت: أشرطة، أو موجة، أو حلقة، أو نبض، أو توهج (متوقفة ما لم تخترها)</string>
     <string name="pick_the_buttons_under_the_controls">اختر الأزرار أسفل عناصر التحكم (السرعة أحدها)، والزرين بجانب التشغيل في الإشعار والسيارة</string>
@@ -2411,7 +2410,7 @@
     <string name="prism_tells_android_which_of_its">يخبر Aurix.Studio نظام Android بأي أجزائه يجهّزها مسبقًا، وتأتي التحديثات من الشريط جاهزة، فلم تعد بطيئة</string>
     <string name="less_work_while_lists_scroll_while">عمل أقل أثناء تمرير القوائم، وأثناء الكتابة في البحث، وأثناء تشغيل أغنية</string>
     <string name="if_something_still_stutters_settings_backup">إذا ظل شيء يتقطع، فإن الإعدادات ← النسخ الاحتياطي وحول ← التشخيص يسجّل أين حدث ذلك، لمشاركته</string>
-    <string name="settings_customize_prism_lyrics_how_your">الإعدادات ← الكلمات وOpen Mic: شكل كلماتك، مع مثال لكل خيار.</string>
+    <string name="settings_customize_prism_lyrics_how_your">الإعدادات ← Style Studio ← Lyrics Desk: شكل كلماتك، مع مثال لكل خيار.</string>
     <string name="six_styles_prism_classic_karaoke_bold">ستة أنماط: Aurix.Studio، وكاريوكي كلاسيكي، وبطاقة جريئة، وتوهج، وآلة كاتبة، وهادئ</string>
     <string name="the_sung_line_and_the_others">السطر المُغنّى والأسطر الأخرى بالأبيض، أو بضوئك، أو بلون التمييز، أو بلون الغلاف، أو بلونك الخاص</string>
     <string name="weight_line_spacing_how_dim_the">السُّمك، وتباعد الأسطر، ومدى إعتام الأسطر الأخرى، وقوة التمويه، والأحرف الكبيرة، والظل</string>
@@ -2421,11 +2420,11 @@
     <string name="a_few_things_you_asked_for">بعض الأشياء التي طلبتها.</string>
     <string name="library_history_what_you_played_by">المكتبة ← السجلّ: ما شغّلته، يومًا بيوم، على هذا الهاتف أو على حسابك</string>
     <string name="liked_a_song_and_its_video">أعجبتك أغنية وفيديوها؟ يظهران مرة واحدة، كأغنية</string>
-    <string name="prism_s_own_volume_apart_from">مستوى صوت Aurix.Studio الخاص، بمعزل عن صوت الهاتف (الإعدادات ← المشغّل)</string>
-    <string name="hide_the_status_bar_customize_prism">إخفاء شريط الحالة (الإعدادات ← علامات التبويب والمشغّل المصغّر)</string>
+    <string name="prism_s_own_volume_apart_from">مستوى صوت Aurix.Studio الخاص، بمعزل عن صوت الهاتف (الإعدادات ← Style Studio ← Player Desk)</string>
+    <string name="hide_the_status_bar_customize_prism">إخفاء شريط الحالة (الإعدادات ← Style Studio ← Bar Desk)</string>
     <string name="settings_pages_are_tidier_tap_beside">صفحات الإعدادات أكثر ترتيبًا: انقر على ⓘ بجانب أي إعداد للتفاصيل</string>
     <string name="library_s_tiles_the_edit_button">مربعات المكتبة: زر التعديل أعلى المكتبة</string>
-    <string name="customize_home_the_button_at_the">في «تخصيص الرئيسية» (الزر أعلى الرئيسية) المزيد.</string>
+    <string name="customize_home_the_button_at_the">في «Home Mixer» (الزر أعلى الرئيسية) المزيد.</string>
     <string name="hold_any_album_playlist_artist_or">اضغط مطولًا على أي ألبوم أو قائمة تشغيل أو فنان أو ميكس ← تثبيت في الرئيسية: قسم خاص به</string>
     <string name="sections_from_your_own_listening_liked">أقسام من استماعك: أعجبتك هذا الشهر، وتنزيلات لم تشغّلها، والأكثر تشغيلًا في سنة</string>
     <string name="rename_any_section_leave_youtube_music">أعد تسمية أي قسم، واستبعد أقسام الفيديو أو البودكاست من YouTube Music</string>
@@ -2443,7 +2442,7 @@
     <string name="artists_and_songs_with_their_pictures">الفنانون والأغاني مع صورهم أثناء الكتابة</string>
     <string name="results_already_in_your_library_right">النتائج الموجودة في مكتبتك، بعد أفضل نتيجة مباشرة</string>
     <string name="settings_are_sorted_by_what_they">الإعدادات مرتبة حسب وظيفتها.</string>
-    <string name="everything_about_how_prism_looks_is">كل ما يخص شكل Aurix.Studio موجود في «اجعله خاصًا بك»</string>
+    <string name="everything_about_how_prism_looks_is">كل ما يخص شكل Aurix.Studio موجود في «Style Studio»</string>
     <string name="gestures_and_buttons_in_controls_gestures">الإيماءات والأزرار في «الاستماع»</string>
     <string name="every_mobile_data_choice_on_one">كل خيارات بيانات الجوّال في صفحة واحدة</string>
     <string name="android_auto_speakers_and_last">Android Auto ومكبرات الصوت وLast.fm في «الاتصالات»</string>
@@ -2457,7 +2456,7 @@
     <string name="from_your_requests">من طلباتكم.</string>
     <string name="rearrange_your_playlists_songs_rearrange_songs">أعد ترتيب أغاني قوائم تشغيلك: ⋯ ← إعادة ترتيب الأغاني</string>
     <string name="swipe_a_song_out_of_the">اسحب أغنية خارج قائمة الانتظار، واسحب المشغّل المصغّر للأعلى لفتحه</string>
-    <string name="the_light_from_the_playing_cover">الضوء من الغلاف قيد التشغيل: السمة والألوان ← الضوء ← من الغلاف</string>
+    <string name="the_light_from_the_playing_cover">الضوء من الغلاف قيد التشغيل: Color Desk ← الضوء ← من الغلاف</string>
     <string name="ribbons_a_progress_bar_with_strands">الأشرطة: شريط تقدّم تنساب عليه خيوط</string>
     <string name="a_bold_title_on_the_player">عنوان عريض في المشغّل، وألبومات كاملة في قائمة تشغيل، وروابط YouTube للمشاركة</string>
     <string name="settings_playback_sound">الإعدادات ← التشغيل، والإعدادات ← الصوت والجودة.</string>
@@ -2467,7 +2466,7 @@
     <string name="your_own_equalizer_presets_shared_as">إعداداتك المسبقة للمعادل الصوتي، تُشارك كرموز، واحد للسيارة وآخر لسماعاتك</string>
     <string name="fades_for_the_sleep_timer_and">تلاشٍ لمؤقت النوم وللإيقاف المؤقت والتشغيل</string>
     <string name="liked_how_prism_1_6_looked">أعجبك شكل Aurix.Studio 1.6؟ لقد عاد، كخيار.</string>
-    <string name="the_classic_look_customize_prism_looks">Vibe الكلاسيكي: الإعدادات ← Vibe</string>
+    <string name="the_classic_look_customize_prism_looks">Vibe الكلاسيكي: الإعدادات ← Style Studio ← Vibe</string>
     <string name="or_only_its_icons_its_bold">أو أيقوناته فقط، أو خطه العريض، أو عناصر تحكمه البسيطة</string>
     <string name="the_player_s_buttons_apart_instead">أزرار المشغّل متباعدة بدلًا من داخل كبسولة</string>
     <string name="last_fm_scrobbling_devices_connections_and">تسجيل الاستماع في Last.fm (الحسابات والمشاركة)</string>
@@ -2501,7 +2500,7 @@
     <string name="go_to">الانتقال إلى %1$s</string>
     <string name="shuffle">ترتيب عشوائي</string>
     <string name="remove_from_library">إزالة من المكتبة</string>
-    <string name="play_as_a_dj_set">تشغيل كمجموعة DJ</string>
+    <string name="play_as_a_dj_set">التشغيل مع AI DJ</string>
     <string name="save_a_copy_as_a_prism">حفظ نسخة كقائمة تشغيل Aurix.Studio</string>
     <string name="unpin_from_home">إلغاء التثبيت من الرئيسية</string>
     <string name="pin_to_home">تثبيت في الرئيسية</string>
@@ -2547,7 +2546,7 @@
     <string name="unpair">إلغاء إقران %1$s</string>
     <string name="forget">نسيان %1$s</string>
     <string name="look_now">المظهر الحالي</string>
-    <string name="customize_home_2">تخصيص الرئيسية</string>
+    <string name="customize_home_2">Home Mixer</string>
     <string name="dismiss">تجاهل</string>
     <string name="sign_in_to_import_playlists">سجّل الدخول لاستيراد قوائم التشغيل</string>
     <string name="imported_playlists_go_to_your_youtube">تذهب قوائم التشغيل المستوردة إلى حسابك على YouTube Music، ثم تظهر في Aurix.Studio.</string>
@@ -2635,7 +2634,6 @@
     <string name="repeat">تكرار</string>
     <string name="close_lyrics">إغلاق الكلمات</string>
     <string name="speed_pitch_pitch_moved">السرعة وطبقة الصوت، تم تغيير طبقة الصوت</string>
-    <string name="dj_mode_off">AI DJ متوقف</string>
     <string name="dj_mode">AI DJ</string>
     <string name="other_bluetooth_devices">أجهزة Bluetooth أخرى</string>
     <string name="ones_that_aren_t_connected_yet">الأجهزة غير المتصلة بعد</string>
@@ -2698,7 +2696,6 @@
     <string name="search_for_it">البحث عنها</string>
     <string name="recently_opened">فُتحت مؤخرًا</string>
     <string name="recent_searches">عمليات البحث الأخيرة</string>
-    <string name="moods_genres_for_you">حالات مزاجية وأنواع لك</string>
     <string name="prism_playback_diagnostics">تشخيص التشغيل في Aurix.Studio</string>
     <string name="now_playing">قيد التشغيل الآن</string>
     <string name="next_in_queue">التالي في قائمة الانتظار</string>
@@ -4039,9 +4036,6 @@
     <string name="season_info">متاح هذا الشهر فقط. عند انتهائه يعود Aurix.Studio إلى Vibe الذي كان لديك من قبل.</string>
     <string name="season_over_back_to">انتهى %1$s: عودة إلى %2$s</string>
     <string name="season_over_backgrounds">انتهى %1$s: أُزيلت خلفيته</string>
-    <string name="holiday_mode">وضع الأعياد</string>
-    <string name="holiday_mode_harvest">هل تريد تشغيل وضع الأعياد لعيد الشكر؟ يكتسي Aurix.Studio بألوان الخريف مع أوراق متساقطة وديوك رومية وفطائر وقرع خلف موسيقاك. يعود مظهرك في 1 ديسمبر.</string>
-    <string name="holiday_mode_holiday">هل تريد تشغيل وضع الأعياد لعيد الميلاد؟ يكتسي Aurix.Studio بالأحمر والأخضر والذهبي، مع تساقط الثلج والأشجار والزينة والهدايا خلف موسيقاك. يعود مظهرك في 1 يناير.</string>
     <string name="section_holiday_music">موسيقى الأعياد</string>
     <string name="section_thanksgiving">عيد الشكر</string>
     <string name="holiday_mixes_strapline">ميكسات للموسم من صنع Aurix.Studio</string>
@@ -4431,10 +4425,7 @@
         <item quantity="other">جديدة: %1$s · %2$s أغنية لإضافتها إلى ما أُحضر من قبل</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue">زر DJ في قائمة الانتظار</string>
     <string name="dj_in_the_queue_detail">أعلى قائمة الانتظار، بجانب حفظ ومحو</string>
-    <string name="dj_in_the_queue_info">عند إيقافه تصبح لأعلى قائمة الانتظار مساحة أكبر. ويمكن أن يبقى AI DJ أحد أزرار المشغّل (ما يظهر على المشغّل).</string>
-    <string name="dj_in_the_queue_keywords">dj وضع زر قائمة الانتظار أعلى مساحة إخفاء</string>
     <string name="menu_lyrics_only_way">يبقى ما دام الطريقة الوحيدة للوصول إلى الكلمات من المشغّل</string>
     <string name="smart_downloads_offer_title">هل تريد تنزيل الأغاني قبل أن تحتاج إليها؟</string>
     <string name="smart_downloads_offer_body">تُبقي Offline Boost الأغاني التي ستشغّلها غالبًا جاهزة دون اتصال: حتى 1 GB، عبر Wi-Fi. غيّر ذلك في أي وقت من الإعدادات ← التنزيلات والبيانات.</string>
@@ -4641,7 +4632,7 @@
     <string name="tour_182_lock_point_2">يتحكم فيما يُشغَّل فقط: لا شيء آخر يُفتح أثناء القفل</string>
     <string name="tour_182_lock_point_3">يمكنه إخفاء اسم الأغنية وغلافها</string>
     <string name="tour_182_discover_title">اكتشف شيئًا جديدًا</string>
-    <string name="tour_182_discover_body">ثلاثة أقسام جديدة لإضافتها في تخصيص الرئيسية، وراديوهات يمكنك توجيهها.</string>
+    <string name="tour_182_discover_body">ثلاثة أقسام جديدة لإضافتها في Home Mixer، وراديوهات يمكنك توجيهها.</string>
     <string name="tour_182_discover_new">First Listen: أغانٍ لم تشغّلها قط، جديدة كل اثنين</string>
     <string name="tour_182_discover_deep">Hidden Gems: أغاني ألبومات لفنانين تحبهم</string>
     <string name="tour_182_discover_day">Time Machine: ما شغّلته في هذا التاريخ في السنوات الماضية</string>
@@ -4686,7 +4677,7 @@
     <string name="glass_blur">التمويه</string>
     <string name="glass_blur_info">مدى انتشار الألوان خلف الزجاج. تحتفظ التفاصيل الصغيرة مثل النص بحدّ خفيف خلف الزجاج السائل مهما زاد هذا الإعداد، أما الزجاج المصنفر فيذيبها أيضًا. 100% هي قيمة Aurix.Studio الأصلية. وما فوقها يُجهد الهاتف الأبطأ أكثر.</string>
     <string name="glass_frost">الصقيع</string>
-    <string name="glass_frost_info">سُمك الغشاء فوق الزجاج: الأقل يُظهر المزيد مما خلفه، والأكثر يجعله أكثر بياضًا في الوضع الفاتح وأغمق في الوضع الداكن، ويسهّل القراءة فوق الصور المزدحمة. 100% هي قيمة Aurix.Studio الأصلية. أما شريط التبويبات الذي له خلفية خاصة (علامات التبويب والمشغّل المصغّر ← شريط التنقل) فيحتفظ بخلفيته.</string>
+    <string name="glass_frost_info">سُمك الغشاء فوق الزجاج: الأقل يُظهر المزيد مما خلفه، والأكثر يجعله أكثر بياضًا في الوضع الفاتح وأغمق في الوضع الداكن، ويسهّل القراءة فوق الصور المزدحمة. 100% هي قيمة Aurix.Studio الأصلية. أما شريط التبويبات الذي له خلفية خاصة (Bar Desk ← شريط التنقل) فيحتفظ بخلفيته.</string>
     <string name="glass_needs_android_12">تحتاج هذه الخيارات إلى التمويه الذي جاء مع Android 12. على هذا الهاتف تكون الأشرطة معتمة، فلا شيء يغيّره إعداد التمويه أو الصقيع.</string>
     <string name="glass_on_more_of_the_screen">الزجاج على مساحة أكبر من الشاشة</string>
     <string name="glass_on_more_of_the_screen_detail">البطاقات والرقائق والأزرار الدائرية وشريط التراجع</string>
@@ -5032,7 +5023,6 @@
     <string name="settings_player_while_panels_open">أثناء فتح الكلمات أو قائمة الانتظار</string>
     <string name="settings_player_in_the_queue">في قائمة الانتظار</string>
     <string name="settings_player_queue_headings">العناوين</string>
-    <string name="settings_player_queue_dj">زر DJ</string>
     <string name="settings_player_queue_lengths">مدد الأغاني</string>
     <string name="settings_player_queue_move_played">نقل الأغاني المشغّلة</string>
     <string name="settings_player_queue_tidier">أزرار أقل</string>
@@ -5045,8 +5035,8 @@
     <string name="settings_player_chip_info">%1$s: %2$s</string>
     <string name="root_app">التطبيق</string>
     <string name="root_listening">الاستماع</string>
-    <string name="root_theme_colors">السمة والألوان</string>
-    <string name="root_text_icons">النص والأيقونات</string>
+    <string name="root_theme_colors">Color Desk</string>
+    <string name="root_text_icons">Type Desk</string>
     <string name="root_sound_quality">الصوت والجودة</string>
     <string name="root_gestures_buttons">الإيماءات والأزرار</string>
     <string name="root_downloads_data">التنزيلات والبيانات</string>
@@ -5199,7 +5189,6 @@
     <string name="saved_copy_plays_its_format">تُشغَّل النسخة المحفوظة على هذا الهاتف بالصيغة التي حُفظت بها: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">أفضل جودة في Premium مقيّدة بجودة بيانات الجوال لديك (%1$s)؛ وعلى Wi-Fi تُشغَّل</string>
     <string name="mix_why_last">آخر مرة: %1$s</string>
-    <string name="mix_why_last_blend">لماذا لم تتداخل الأغاني الأخيرة</string>
     <string name="mix_why_nothing_next">لم تكن هناك أغنية تالية في قائمة الانتظار.</string>
     <string name="mix_why_repeat_one">تكرار أغنية واحدة مفعّل.</string>
     <string name="mix_why_same_song">كانت الأغنية التالية هي نفسها.</string>
@@ -5333,9 +5322,6 @@
     <string name="first_steps_looks">كل شيء يمكن أن يبدو على ذوقك.</string>
     <string name="first_steps_closing">هذه هي البداية. في Handbook كل الباقي متى شئت.</string>
     <string name="first_steps_open_guide">افتح Handbook</string>
-    <string name="welcome_line_music">YouTube Music الخاص بك، بلا إعلانات في الطريق</string>
-    <string name="welcome_line_lyrics">كلمات تتبع الأغنية</string>
-    <string name="welcome_line_looks">Vibes وصوت ومشغّل تجعله لك</string>
     <string name="whats_new">الجديد</string>
     <string name="back_to_whats_new">العودة إلى الجديد</string>
     <string name="whats_new_in_the_guide">كل نصيحة موجودة أيضًا في Handbook، في الإعدادات ← النسخ الاحتياطي وحول.</string>
@@ -5375,7 +5361,7 @@
     <string name="guide_how_library">أغانيك المفضّلة محفوظة هنا.</string>
     <string name="tour_188_also_about">جولة أقصر، وبضعة أشياء أصغر.</string>
     <string name="tour_188_also_guide">Quick Start للمستخدمين الجدد، وHandbook: كل نصيحة حسب الموضوع، في الإعدادات ← النسخ الاحتياطي وحول</string>
-    <string name="tour_188_also_sing">%1$s (الكلمات وOpen Mic): إخفاء الميكروفون أسفل الكلمات</string>
+    <string name="tour_188_also_sing">%1$s (Lyrics Desk): إخفاء الميكروفون أسفل الكلمات</string>
     <string name="tour_188_also_radio">\"%1$s\" يخبرك بذلك عند بدء راديو</string>
     <string name="tour_188_also_tv">على التلفاز: الإعدادات ← التخزين ← %1$s. وإصلاحات من بلاغاتك</string>
     <!-- 1.8.8 tour and fixes -->
@@ -5440,7 +5426,6 @@
     <string name="video_controls_always_shown">تظهر دائمًا</string>
     <string name="supporters_line">الذين يساعدون Aurix.Studio على الاستمرار</string>
     <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
-    <string name="equalizer_info">شكّل الصوت بإعدادات جاهزة أو بنطاقاتك الخاصة. ينطبق على كل ما يشغّله Aurix.Studio.</string>
     <plurals name="buttons_and_n_more">
         <item quantity="zero">%1$s و%2$d أخرى</item>
         <item quantity="one">%1$s و%2$d أخرى</item>
@@ -5737,4 +5722,28 @@
     <string name="dj_screen_footer">يعمل AI DJ على قائمة الانتظار الحالية. الأغاني غير الموجودة على هذا الهاتف تنتظر Wi-Fi ما لم تسمح ببيانات الجوّال.</string>
     <string name="dj_screen_new_set">إنشاء مجموعة DJ جديدة</string>
     <string name="welcome_message">مرحبًا بك في Aurix.Studio.</string>
+    <string name="welcome_go_on">المتابعة بدون حساب</string>
+    <string name="dj_ready">جاهز للبدء</string>
+    <string name="dj_start">تشغيل AI DJ</string>
+    <string name="dj_start_title">AI DJ يختار الموسيقى</string>
+    <string name="dj_start_info">نقرة واحدة: يختار أغاني تحبها ويرتبها لتتداخل بسلاسة ثم يمزجها.</string>
+    <string name="dj_finding">جارٍ البحث عن أغانٍ…</string>
+    <string name="dj_start_failed">تعذّر العثور على أغانٍ للبدء. تحقّق من اتصالك وحاول مجددًا.</string>
+    <string name="tune_to_a_mood">اضبط على مزاج</string>
+    <string name="ai_eq_waiting">يبدأ مع أغنيتك التالية</string>
+    <string name="ai_eq_listening">يستمع إلى هذه الأغنية…</string>
+    <string name="ai_eq_flat">هذه الأغنية متوازنة بالفعل</string>
+    <string name="ai_eq_tuned">مضبوط على هذه الأغنية</string>
+    <string name="ai_eq_info">يستمع إلى كل أغنية أثناء تشغيلها ويضبط الجهير والأصوات والطبقات العالية لتناسبها. يحدث ذلك على هاتفك.</string>
+    <string name="ai_eq_by_hand">ضبط الصوت يدويًا</string>
+    <string name="ai_eq_by_hand_info">عند تفعيل هذا الخيار تُستخدم نطاقاتك ونغمتك الخاصة، ويتوقف AI Equalizer مؤقتًا.</string>
+    <string name="vibes_plain">مظهر كامل بنقرة واحدة</string>
+    <string name="plain_colors">السمة والألوان</string>
+    <string name="plain_text">النص والأيقونات</string>
+    <string name="plain_player">المشغّل</string>
+    <string name="plain_lyrics">الكلمات وOpen Mic</string>
+    <string name="plain_home">الرئيسية والمكتبة</string>
+    <string name="plain_bars">علامات التبويب والمشغّل المصغّر</string>
+    <string name="style_studio">Style Studio</string>
+    <string name="player_desk">Player Desk</string>
 </resources>

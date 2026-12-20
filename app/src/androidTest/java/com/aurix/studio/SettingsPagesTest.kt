@@ -106,6 +106,8 @@ class SettingsPagesTest {
             // window (an unfolded Fold, a tablet) the page opens beside the root, which stays on screen, and Back would
             // leave Settings: the next row is tapped from there instead (1.8.9, Test Lab's Pixel Fold ran unfolded).
             if (compose.onAllNodes(settingsRootRow(page)).fetchSemanticsNodes().isEmpty()) back()
+            // A look page goes back to Style Studio first; the next page is opened from the root.
+            if (page in com.aurix.studio.ui.screens.settings.stylePages) { back(); continue }
             compose.waitUntil(10_000) { compose.onAllNodes(settingsRootRow(page)).fetchSemanticsNodes().isNotEmpty() }
         }
     }

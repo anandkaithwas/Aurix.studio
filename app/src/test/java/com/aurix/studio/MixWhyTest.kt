@@ -2,10 +2,6 @@ package com.aurix.studio
 
 import android.content.Context
 import android.os.Looper
-import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
@@ -22,9 +18,6 @@ import com.aurix.studio.playback.MixWhy
 import com.aurix.studio.playback.mixWhyHeld
 import com.aurix.studio.playback.mixWhyNot
 import com.aurix.studio.playback.toMediaItem
-import com.aurix.studio.ui.player.QUEUE_DJ_WHY
-import com.aurix.studio.ui.player.QueueHeader
-import com.aurix.studio.ui.player.queueDjWhy
 import com.aurix.studio.ui.screens.settings.crossfadeInfo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -32,7 +25,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -52,7 +44,6 @@ import java.time.Duration
  */
 @RunWith(RobolectricTestRunner::class)
 class MixWhyTest {
-    @get:Rule val compose = createComposeRule()
 
     private val context = ApplicationProvider.getApplicationContext<PrismApp>()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -281,23 +272,5 @@ class MixWhyTest {
         assertEquals(base, crossfadeInfo(null))
         val with = crossfadeInfo(MixRefusal(MixWhy.SHORT, "a", "b"))
         assertTrue(with, with.startsWith(base) && with.endsWith("\n\nLast time: This song is shorter than 30 seconds."))
-    }
-
-    @Test fun theDjChipsInfoShowsWhyOnATap() {
-        assertNull("no reason: no ⓘ", queueDjWhy(null, mixing = true))
-        assertNull("Mix and DJ off: no ⓘ", queueDjWhy(MixWhy.VIDEO, mixing = false))
-        val line = queueDjWhy(MixWhy.SLOW, mixing = true)!!
-        compose.setContent { QueueHeader("Queue", dj = true, onDj = {}, djWhy = line, onSave = null, onClear = null, locked = false, onLock = {}) }
-        compose.waitForIdle()
-        assertEquals("behind the ⓘ, not on the row", 0, compose.onAllNodes(hasText(line)).fetchSemanticsNodes().size)
-        compose.onNodeWithTag(QUEUE_DJ_WHY).performClick()
-        compose.waitForIdle()
-        assertEquals(1, compose.onAllNodes(hasText("Last time: Getting the blend ready took too long.")).fetchSemanticsNodes().size)
-    }
-
-    @Test fun withNoReasonTheDjChipHasNoInfo() {
-        compose.setContent { QueueHeader("Queue", dj = true, onDj = {}, djWhy = null, onSave = null, onClear = null, locked = false, onLock = {}) }
-        compose.waitForIdle()
-        assertFalse(compose.onAllNodes(androidx.compose.ui.test.hasTestTag(QUEUE_DJ_WHY)).fetchSemanticsNodes().isNotEmpty())
     }
 }

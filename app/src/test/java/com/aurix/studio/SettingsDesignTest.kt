@@ -401,15 +401,17 @@ class SettingsDesignTest {
         none("Two search lines with the same page, group and title", twice.map { "${it.first} › ${it.second} › ${it.third}" })
     }
 
-    /** Principle 1, first tap: the root has a row for every page, and the row opens it. */
+    /** Principle 1, first tap: the root (or Style Studio, for how the app looks) has a row for every page, and the row opens it. */
     @Test fun everyPageIsOneTapFromTheRoot() {
         val opened = ArrayList<Pair<SettingsPageId, String?>>()
+        var studio by mutableStateOf(false)
         compose.setContent {
             val s by container.settings.stored.collectAsState()
             PrismTheme(s, artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides container, LocalAppSettings provides s, LocalFrosted provides false) {
                     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-                        SettingsRootContent(0.dp, s, dark = true, showBack = false, selected = null, account = {}, onPerformance = {}, onOpen = { p, g -> opened += p to g }, onRoute = {})
+                        if (studio) com.aurix.studio.ui.screens.settings.StyleStudioContent(0.dp, s, dark = true, showBack = false) { p -> opened += p to null }
+                        else SettingsRootContent(0.dp, s, dark = true, showBack = false, selected = null, account = {}, onPerformance = {}, onOpen = { p, g -> opened += p to g }, onRoute = {})
                     }
                 }
             }
@@ -417,6 +419,8 @@ class SettingsDesignTest {
         compose.waitForIdle()
         val wrong = ArrayList<String>()
         for (p in SettingsPageId.entries) {
+            val inStudio = p in com.aurix.studio.ui.screens.settings.stylePages
+            if (studio != inStudio) { compose.runOnIdle { studio = inStudio }; compose.waitForIdle() }
             val rows = compose.onAllNodes(SemanticsMatcher.expectValue(SettingsRootEntry, p.key)).fetchSemanticsNodes()
             if (rows.size != 1) { wrong += "${p.title}: ${rows.size} rows on the root"; continue }
             if (tag(rows.single()) != SettingsTags.ROW_LINK || p.title !in texts(rows.single())) wrong += "${p.title}: its root row is not a Link row with its name"

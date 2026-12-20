@@ -169,7 +169,7 @@ class DesignGalleryTest {
                 player = base.player.copy(
                     buttons = listOf(
                         com.aurix.studio.data.prefs.PlayerButton.LIKE, com.aurix.studio.data.prefs.PlayerButton.LYRICS, com.aurix.studio.data.prefs.PlayerButton.QUEUE,
-                        com.aurix.studio.data.prefs.PlayerButton.SLEEP, com.aurix.studio.data.prefs.PlayerButton.DJ,
+                        com.aurix.studio.data.prefs.PlayerButton.SLEEP, com.aurix.studio.data.prefs.PlayerButton.SPEED,
                     ),
                 ),
             ),

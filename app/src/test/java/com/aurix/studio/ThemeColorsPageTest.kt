@@ -63,7 +63,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
 
     @Test fun withDefaultsItIsFiveGroupsOfKitRows() {
         page()
-        assertEquals("Theme & colors", compose.onNodeWithTag(SettingsTags.PAGE_TITLE).fetchSemanticsNode().config[SemanticsProperties.Text].first().text)
+        assertEquals("Color Desk", compose.onNodeWithTag(SettingsTags.PAGE_TITLE).fetchSemanticsNode().config[SemanticsProperties.Text].first().text)
         val groups = groups()
         // The sixth, Home-screen widgets, only shows while a Prism widget is on the home screen.
         assertEquals(defaultGroups, groups.map { it.first })

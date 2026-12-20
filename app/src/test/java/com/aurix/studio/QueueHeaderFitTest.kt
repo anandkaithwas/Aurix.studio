@@ -45,7 +45,7 @@ class QueueHeaderFitTest {
             val base = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(base.density * displaySize, fontScale)) {
                 Box(Modifier.width(widthDp.dp).background(Color.Black)) {
-                    QueueHeader(title, dj = false, onDj = {}, onSave = {}, onClear = {}, locked = false, onLock = {})
+                    QueueHeader(title, onSave = {}, onClear = {}, locked = false, onLock = {})
                 }
             }
         }

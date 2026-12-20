@@ -210,7 +210,7 @@ class SettingsIndexTest {
     fun findsBySynonymAndTitle() {
         assertTrue(SettingsIndex.search("vibration").any { it.title == "Haptics" })
         assertTrue(SettingsIndex.search("crossfade").first().title.startsWith("Crossfade"))
-        assertTrue(SettingsIndex.search("eq").any { it.title == "Equalizer" })
+        assertTrue(SettingsIndex.search("eq").any { it.title == "AI Equalizer" })
         assertTrue(SettingsIndex.search("zzzz").isEmpty())
     }
 }

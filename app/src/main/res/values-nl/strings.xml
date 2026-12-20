@@ -102,7 +102,7 @@
     <string name="save">Opslaan</string>
     <string name="cancel">Annuleren</string>
     <string name="share_2">%1$s delen</string>
-    <string name="scan_it_in_prism_settings_customize">Scan hem in Aurix.Studio: Instellingen → Vibe → Een Vibe ophalen</string>
+    <string name="scan_it_in_prism_settings_customize">Scan hem in Aurix.Studio: Instellingen → Style Studio → Vibe → Een Vibe ophalen</string>
     <string name="too_much_for_a_qr_code">Te veel voor een QR-code: stuur hem als tekst of bestand</string>
     <string name="codes_leave_out_photos_and_your">Codes laten foto\'s en je eigen lettertype weg; een bestand kan ze meenemen.</string>
     <string name="here_s_my_prism_look_share">Hier is mijn Aurix.Studio-Vibe, \"%1$s\". Deel dit bericht met Aurix.Studio om hem te zien:\n\n%2$s</string>
@@ -421,7 +421,7 @@
     <string name="point_at_your_friend_s_blend">Richt op de Duo Mix-code van je vriend</string>
     <string name="prism_needs_the_camera_to_scan">Aurix.Studio heeft de camera nodig om een code te scannen</string>
     <string name="allow_the_camera">Camera toestaan</string>
-    <string name="customize_home">Home aanpassen</string>
+    <string name="customize_home">Home Mixer</string>
     <string name="tv_home_editor_how">OK toont of verbergt een rij. Om er een te verplaatsen kies je Verplaatsen ernaast (of houd je OK ingedrukt), dan Omhoog of Omlaag.</string>
     <string name="tv_home_moving">%1$s verplaatsen: Omhoog en Omlaag dragen hem, OK zet hem neer.</string>
     <string name="tv_home_move">%1$s verplaatsen</string>
@@ -704,7 +704,7 @@
     <string name="top_color">Bovenste kleur</string>
     <string name="bottom_color">Onderste kleur</string>
     <string name="change_the_color">De kleur van %1$s wijzigen</string>
-    <string name="equalizer">Equalizer</string>
+    <string name="equalizer">AI Equalizer</string>
     <string name="on">Aan · %1$s</string>
     <string name="t_10_band_equalizer">10-bands equalizer · %1$s</string>
     <string name="custom">Aangepast</string>
@@ -984,7 +984,6 @@
     <string name="the_page_came_back_empty">De pagina kwam leeg terug</string>
     <string name="your_music_refracted">Je muziek, op jouw manier.</string>
     <string name="make_a_prism_account">Een Aurix.Studio Account maken</string>
-    <string name="kept_on_this_phone_no_email">Bewaard op deze telefoon. Geen e-mail, geen wachtwoord, geen server.</string>
     <string name="sign_in_with_google">Inloggen met Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1084,7 +1083,7 @@
     <string name="in_the_middle">In het midden</string>
     <string name="title_size">Titelgrootte</string>
     <string name="title_weight">Titeldikte</string>
-    <string name="light_is_prism_s_own_and">Licht is die van Aurix.Studio zelf en volgt Tekst &amp; iconen → Dikte. Vet maakt de naam van de artiest ook dikker.</string>
+    <string name="light_is_prism_s_own_and">Licht is die van Aurix.Studio zelf en volgt Type Desk → Dikte. Vet maakt de naam van de artiest ook dikker.</string>
     <string name="scrolling_titles">Scrollende titels</string>
     <string name="a_long_title_scrolls_across_off">Een lange titel schuift voorbij (uit: hij eindigt met …)</string>
     <string name="times_under_the_progress_bar">Tijden onder de voortgangsbalk</string>
@@ -1228,16 +1227,16 @@
     <string name="glass_backgrounds">Glas &amp; achtergronden</string>
     <string name="blur_backgrounds_motion">vervaging blur achtergronden beweging</string>
     <string name="each_part">Elk onderdeel</string>
-    <string name="tabs_mini_player">Tabbladen &amp; minispeler</string>
+    <string name="tabs_mini_player">Bar Desk</string>
     <string name="layout_navigation_tab_bar_bottom_bar">indeling navigatie tabbalk onderbalk minispeler pagina\'s</string>
-    <string name="home_library">Home &amp; Bibliotheek</string>
+    <string name="home_library">Home Desk</string>
     <string name="home_screen_library_look_views">home scherm bibliotheek stijl weergaven</string>
     <string name="now_playing_look_layout_cover">nu afspelen speler stijl indeling cover</string>
     <string name="lyrics_look_style_colors">songtekst stijl kleuren lyrics</string>
     <string name="looks">Vibes</string>
     <string name="theme_preset_save_switch_share_style">thema preset opslaan wisselen delen stijl uiterlijk skin look</string>
-    <string name="customize_this">Dit aanpassen</string>
-    <string name="customize_by_tapping">Aanpassen door te tikken</string>
+    <string name="customize_this">Touch Up</string>
+    <string name="customize_by_tapping">Touch Up</string>
     <string name="edit_mode_customise_tap_long_press">bewerkmodus aanpassen tikken lang indrukken minispeler tabbalk speler home sectie</string>
     <string name="theme_preset_paper_midnight_neon_soft">thema preset paper midnight neon soft studio ingebouwd</string>
     <string name="saved_theme_preset_save_rename_duplicate">opgeslagen thema preset opslaan naam wijzigen dupliceren verwijderen delen qr-code</string>
@@ -1718,7 +1717,7 @@
     <string name="shown">Getoond</string>
     <string name="customize_prism">Aurix.Studio aanpassen</string>
     <string name="playback_sound">Afspelen &amp; geluid</string>
-    <string name="lyrics_sing">Songteksten &amp; Open Mic</string>
+    <string name="lyrics_sing">Lyrics Desk</string>
     <string name="controls_gestures">Bediening &amp; gebaren</string>
     <string name="recommendations_replay">Aanbevelingen &amp; Geschiedenis</string>
     <string name="downloads_storage_data">Downloads, opslag &amp; data</string>
@@ -1749,7 +1748,7 @@
     <string name="solid_bars">Massieve balken</string>
     <string name="reduced_motion">Minder beweging</string>
     <string name="save_switch_and_share_whole_looks">Hele stijlen opslaan, wisselen en delen; dag en nacht</string>
-    <string name="make_it_yours">Maak het van jou</string>
+    <string name="make_it_yours">Style Studio</string>
     <string name="your_music">Je muziek</string>
     <string name="devices">Apparaten</string>
     <string name="search_settings">Instellingen zoeken</string>
@@ -1851,7 +1850,7 @@
     <string name="more_room_swipe_down_from_the">Meer ruimte; veeg van boven omlaag om hem te zien</string>
     <string name="the_clock_battery_and_notification_icons">De klok, batterij en meldingsiconen bovenaan blijven verborgen zolang Aurix.Studio open is. Veeg omlaag vanaf de bovenrand en ze verschijnen even. Theatre mode en video op volledig scherm verbergen ook de andere balken, zoals voorheen.</string>
     <string name="never_shows_only_the_icons_words">Altijd: iconen en namen. Geselecteerd: de naam alleen op het tabblad waar je bent. Nooit: alleen iconen. Alleen woorden: alleen namen.</string>
-    <string name="see_through_lets_the_page_show">Doorzichtig laat de pagina door de balk heen zien; Massief verbergt hem. De vervaging zelf komt van Glas (Thema &amp; kleuren → Glas).</string>
+    <string name="see_through_lets_the_page_show">Doorzichtig laat de pagina door de balk heen zien; Massief verbergt hem. De vervaging zelf komt van Glas (Color Desk → Glas).</string>
     <string name="slims_down_as_you_scroll">Wordt smaller als je scrolt</string>
     <string name="swipe_sideways_on_a_tab_s">Veeg opzij op de pagina van een tabblad</string>
     <string name="a_sideways_swipe_on_a_tab">Opzij vegen op de eigen pagina van een tabblad gaat naar het tabblad ernaast. Rijen die opzij scrollen (en de eigen pagina\'s van Bibliotheek) houden hun veeggebaren.</string>
@@ -1861,7 +1860,7 @@
     <string name="swiping_left_skips_too">Naar links vegen slaat ook over</string>
     <string name="reset_2">%1$s herstellen?</string>
     <string name="this_page_s_look_goes_back">De stijl van deze pagina gaat terug naar hoe Aurix.Studio standaard is. Al het andere blijft, en Ongedaan maken zet het terug.</string>
-    <string name="bring_it_back_from_customize_home">Haal hem terug via Home aanpassen</string>
+    <string name="bring_it_back_from_customize_home">Haal hem terug via Home Mixer</string>
     <string name="undo_2">Ongedaan maken: %1$s</string>
     <string name="all_settings">Alle instellingen voor %1$s</string>
     <string name="tick_up_to_tabs_and_hold">Vink tot %1$s tabbladen aan en houd er een ingedrukt om hem te verplaatsen; tik op de naam van een tabblad om die te wijzigen. Houd Home, Bibliotheek of Instellingen, zodat Instellingen altijd bereikbaar is.</string>
@@ -2345,14 +2344,14 @@
     <string name="open_them_from_the_button_under">Open ze via de knop onder de bediening. Veel nummers lichten woord voor woord op.</string>
     <string name="tap_a_line_to_jump_there">Tik op een regel om ernaartoe te springen</string>
     <string name="their_source_is_at_the_bottom">De bron staat onderaan: tik erop om een andere te kiezen, of pas de timing aan via ⋯</string>
-    <string name="translate_them_or_read_other_scripts">Vertaal ze, of lees andere schriften in Latijnse letters (Instellingen → Songteksten &amp; Open Mic)</string>
+    <string name="translate_them_or_read_other_scripts">Vertaal ze, of lees andere schriften in Latijnse letters (Instellingen → Style Studio → Lyrics Desk)</string>
     <string name="karaoke_with_the_song_s_own">Karaoke met de eigen muziek van het nummer: Aurix.Studio haalt de stem eruit, op je telefoon.</string>
     <string name="with_the_lyrics_open_tap_the">Tik met de songtekst open op de microfoon rechtsonder</string>
     <string name="hold_it_and_slide_for_how">Houd hem vast en schuif om te kiezen hoeveel van de stem blijft, of niets</string>
     <string name="move_the_key_up_or_down">Verschuif de toonsoort omhoog of omlaag via ⋯ in de speler → Open Mic</string>
     <string name="let_prism_mix_your_music_songs">Laat Aurix.Studio je muziek mixen: nummers vloeien in elkaar over, in de juiste toonsoort en op de beat.</string>
-    <string name="in_the_queue_tap_dj_then">Tik in de wachtrij op DJ en kies dan Gelijkmatig, Opbouwen of Afbouwen</string>
-    <string name="long_press_an_album_or_playlist">Houd een album of playlist ingedrukt → Afspelen als DJ-set</string>
+    <string name="in_the_queue_tap_dj_then">Open het tabblad AI DJ en tik op AI DJ starten</string>
+    <string name="long_press_an_album_or_playlist">Houd een album of playlist ingedrukt → Afspelen met AI DJ</string>
     <string name="crossfade_settings_playback_sound_blends_any">Crossfade (Instellingen → Afspelen) laat elke twee nummers in elkaar overvloeien</string>
     <string name="mixes_made_on_your_phone_from">Mixen gemaakt op je telefoon uit wat je afspeelt. Niets over je luistergedrag verlaat hem.</string>
     <string name="daily_mixes_group_the_artists_you">Daily Waves groeperen de artiesten die je afspeelt op wat bij elkaar past</string>
@@ -2378,11 +2377,11 @@
     <string name="control_prism_from_a_browser_on">Bedien Aurix.Studio vanuit een browser op je computer</string>
     <string name="hand_what_s_playing_to_another">Geef wat er speelt door aan een andere telefoon of tablet met Aurix.Studio</string>
     <string name="prism_takes_its_color_from_what">Aurix.Studio neemt zijn kleur van wat er speelt. Pas er zoveel van aan als je wilt.</string>
-    <string name="appearance_the_spectrum_s_colors_or">Thema &amp; kleuren, Tekst &amp; iconen: de kleuren van het licht (of gewoon wit), je accent, lettertypen, iconen en achtergronden</string>
-    <string name="layout_the_tab_bar_your_tabs">Tabbladen &amp; minispeler: de tabbalk, je tabbladen en de minispeler</string>
+    <string name="appearance_the_spectrum_s_colors_or">Color Desk, Type Desk: de kleuren van het licht (of gewoon wit), je accent, lettertypen, iconen en achtergronden</string>
+    <string name="layout_the_tab_bar_your_tabs">Bar Desk: de tabbalk, je tabbladen en de minispeler</string>
     <string name="player_its_background_the_cover_and">Speler: de achtergrond, de cover en wat erop staat</string>
     <string name="search_settings_from_the_box_at">Doorzoek de instellingen via het vak bovenaan Instellingen</string>
-    <string name="settings_customize_prism_color_every_choice">Instellingen → Thema &amp; kleuren: elke keuze laat zien hoe het eruitziet voordat je kiest.</string>
+    <string name="settings_customize_prism_color_every_choice">Instellingen → Style Studio → Color Desk: elke keuze laat zien hoe het eruitziet voordat je kiest.</string>
     <string name="the_light_12_presets_white_black">Het licht: 12 presets, Wit (Zwart in lichte modus), of je eigen kleuren</string>
     <string name="your_accent_any_color_from_a">Je accent: elke kleur, via een wiel, een code of de pipet</string>
     <string name="the_page_background_plain_tinted_with">De paginaachtergrond: effen, getint met je accent, of een eigen kleur</string>
@@ -2390,17 +2389,17 @@
     <string name="smaller_things_that_make_prism_yours">Kleinere dingen die Aurix.Studio van jou maken.</string>
     <string name="hold_prism_s_icon_for_search">Houd het icoon van Aurix.Studio ingedrukt voor Zoeken, Herkennen, Gelikete nummers en Downloads</string>
     <string name="library_pick_its_tiles_or_put">Bibliotheek: kies de tegels, of zet je playlists bovenaan (de bewerkknop bovenaan Bibliotheek)</string>
-    <string name="pin_prism_playlists_to_home_customize">Zet Aurix.Studio-playlists vast op Home (Home aanpassen → Vastgezette playlists)</string>
+    <string name="pin_prism_playlists_to_home_customize">Zet Aurix.Studio-playlists vast op Home (Home Mixer → Vastgezette playlists)</string>
     <string name="song_credits_in_any_song_s">Credits in het menu van elk nummer</string>
     <string name="see_which_downloads_failed_and_why">Bekijk welke downloads mislukt zijn, en waarom</string>
-    <string name="settings_customize_prism_looks_your_whole">Instellingen → Vibes: je hele stijl, opgeslagen, gewisseld en gedeeld met één tik.</string>
+    <string name="settings_customize_prism_looks_your_whole">Instellingen → Style Studio → Vibes: je hele stijl, opgeslagen, gewisseld en gedeeld met één tik.</string>
     <string name="try_prism_s_own_paper_midnight">Probeer die van Aurix.Studio: Paper, Midnight, Neon, Soft, Studio en Vinyl</string>
     <string name="save_yours_update_it_when_you">Sla de jouwe op, werk hem bij als je hem verandert, en deel hem als QR-code, code of bestand</string>
     <string name="browse_looks_people_shared_under_from">Bekijk Vibes die mensen deelden, onder Uit de community</string>
     <string name="one_look_by_day_and_another">Overdag de ene Vibe en \'s nachts een andere, bij zonsopgang en zonsondergang</string>
     <string name="every_look_page_shows_home_the">Elke stijlpagina toont Home, de speler en songteksten terwijl je ze aanpast; Ongedaan maken draait een wijziging terug</string>
-    <string name="customize_by_tapping_hold_the_settings">Aanpassen door te tikken: houd het tabblad Instellingen ingedrukt, of zet het aan in Vibes, en tik dan op de minispeler, tabbalk, speler of een Home-sectie</string>
-    <string name="settings_customize_prism_player_or_player">Instellingen → Speler, of ⋯ → Spelerinstellingen in de speler zelf.</string>
+    <string name="customize_by_tapping_hold_the_settings">Touch Up: houd het tabblad Instellingen ingedrukt, of zet het aan in Vibes, en tik dan op de minispeler, tabbalk, speler of een Home-sectie</string>
+    <string name="settings_customize_prism_player_or_player">Instellingen → Style Studio → Player Desk, of ⋯ → Spelerinstellingen in de speler zelf.</string>
     <string name="layouts_standard_a_big_cover_lyrics">Indelingen: Standaard, een grote Cover, Songtekst eerst, Minimaal, Vinyl of Cassette (die draaien mee terwijl het speelt)</string>
     <string name="a_visualizer_if_you_d_like">Een visualizer als je dat wilt: balken, een golf, een ring, een puls of een gloed (uit tenzij je hem kiest)</string>
     <string name="pick_the_buttons_under_the_controls">Kies de knoppen onder de bediening (snelheid is er een), en de twee naast afspelen in je melding en auto</string>
@@ -2411,7 +2410,7 @@
     <string name="prism_tells_android_which_of_its">Aurix.Studio vertelt Android welke onderdelen het vooraf klaar moet zetten, en updates via de banner komen klaar binnen, zodat ze niet meer traag lopen</string>
     <string name="less_work_while_lists_scroll_while">Minder werk tijdens het scrollen door lijsten, tijdens het typen in Zoeken, en terwijl een nummer speelt</string>
     <string name="if_something_still_stutters_settings_backup">Hapert er nog iets, dan noteert Instellingen → Back-up &amp; over → Diagnose waar het gebeurde, om te delen</string>
-    <string name="settings_customize_prism_lyrics_how_your">Instellingen → Songteksten &amp; Open Mic: hoe je songteksten eruitzien, met een voorbeeld van elke keuze.</string>
+    <string name="settings_customize_prism_lyrics_how_your">Instellingen → Style Studio → Lyrics Desk: hoe je songteksten eruitzien, met een voorbeeld van elke keuze.</string>
     <string name="six_styles_prism_classic_karaoke_bold">Zes stijlen: Aurix.Studio, Klassieke karaoke, Opvallende kaart, Gloed, Typemachine en Kalm</string>
     <string name="the_sung_line_and_the_others">De gezongen regel en de andere in wit, jouw licht, het accent, de kleur van de cover of je eigen kleur</string>
     <string name="weight_line_spacing_how_dim_the">Dikte, regelafstand, hoe gedimd de andere regels zijn, sterkte van de vervaging, hoofdletters en een schaduw</string>
@@ -2421,11 +2420,11 @@
     <string name="a_few_things_you_asked_for">Een paar dingen waar je om vroeg.</string>
     <string name="library_history_what_you_played_by">Bibliotheek → Geschiedenis: wat je afspeelde, per dag, op deze telefoon of in je account</string>
     <string name="liked_a_song_and_its_video">Een nummer en de video geliket? Ze verschijnen één keer, als het nummer</string>
-    <string name="prism_s_own_volume_apart_from">Een eigen volume voor Aurix.Studio, los van dat van de telefoon (Instellingen → Speler)</string>
-    <string name="hide_the_status_bar_customize_prism">Verberg de statusbalk (Instellingen → Tabbladen &amp; minispeler)</string>
+    <string name="prism_s_own_volume_apart_from">Een eigen volume voor Aurix.Studio, los van dat van de telefoon (Instellingen → Style Studio → Player Desk)</string>
+    <string name="hide_the_status_bar_customize_prism">Verberg de statusbalk (Instellingen → Style Studio → Bar Desk)</string>
     <string name="settings_pages_are_tidier_tap_beside">Instellingenpagina\'s zijn overzichtelijker: tik op ⓘ naast een instelling voor de details</string>
     <string name="library_s_tiles_the_edit_button">De tegels van Bibliotheek: de bewerkknop bovenaan Bibliotheek</string>
-    <string name="customize_home_the_button_at_the">Home aanpassen (de knop bovenaan Home) kan meer.</string>
+    <string name="customize_home_the_button_at_the">Home Mixer (de knop bovenaan Home) kan meer.</string>
     <string name="hold_any_album_playlist_artist_or">Houd een album, playlist, artiest of mix ingedrukt → Vastzetten op Home: een eigen sectie</string>
     <string name="sections_from_your_own_listening_liked">Secties uit je eigen luistergedrag: Deze maand geliket, Downloads die je nog niet hebt afgespeeld, Meest afgespeeld in een jaar</string>
     <string name="rename_any_section_leave_youtube_music">Wijzig de naam van elke sectie; laat de video- of podcastsecties van YouTube Music weg</string>
@@ -2443,7 +2442,7 @@
     <string name="artists_and_songs_with_their_pictures">Artiesten en nummers met hun afbeeldingen terwijl je typt</string>
     <string name="results_already_in_your_library_right">Resultaten die al in je bibliotheek staan, direct na het topresultaat</string>
     <string name="settings_are_sorted_by_what_they">Instellingen zijn gesorteerd op wat ze doen.</string>
-    <string name="everything_about_how_prism_looks_is">Alles over hoe Aurix.Studio eruitziet, staat onder Maak het van jou</string>
+    <string name="everything_about_how_prism_looks_is">Alles over hoe Aurix.Studio eruitziet, staat onder Style Studio</string>
     <string name="gestures_and_buttons_in_controls_gestures">Gebaren en knoppen onder Luisteren</string>
     <string name="every_mobile_data_choice_on_one">Elke keuze voor mobiele data op één pagina</string>
     <string name="android_auto_speakers_and_last">Android Auto, speakers en Last.fm onder Verbindingen</string>
@@ -2457,7 +2456,7 @@
     <string name="from_your_requests">Op jullie verzoek.</string>
     <string name="rearrange_your_playlists_songs_rearrange_songs">Herschik de nummers in je playlists: ⋯ → Nummers herschikken</string>
     <string name="swipe_a_song_out_of_the">Veeg een nummer uit de wachtrij, veeg de minispeler omhoog om hem te openen</string>
-    <string name="the_light_from_the_playing_cover">Het licht uit de spelende cover: Thema &amp; kleuren → Het licht → Uit de cover</string>
+    <string name="the_light_from_the_playing_cover">Het licht uit de spelende cover: Color Desk → Het licht → Uit de cover</string>
     <string name="ribbons_a_progress_bar_with_strands">Linten, een voortgangsbalk met draden die erlangs stromen</string>
     <string name="a_bold_title_on_the_player">Een vette titel in de speler, hele albums in een playlist, en YouTube-links om te delen</string>
     <string name="settings_playback_sound">Instellingen → Afspelen, en Instellingen → Geluid &amp; kwaliteit.</string>
@@ -2467,7 +2466,7 @@
     <string name="your_own_equalizer_presets_shared_as">Je eigen equalizerpresets, gedeeld als code, één voor de auto en één voor je oordopjes</string>
     <string name="fades_for_the_sleep_timer_and">Fades voor de slaaptimer en voor pauzeren en afspelen</string>
     <string name="liked_how_prism_1_6_looked">Vond je Aurix.Studio 1.6 mooi? Die stijl is terug, als keuze.</string>
-    <string name="the_classic_look_customize_prism_looks">De Vibe Klassiek: Instellingen → Vibe</string>
+    <string name="the_classic_look_customize_prism_looks">De Vibe Klassiek: Instellingen → Style Studio → Vibe</string>
     <string name="or_only_its_icons_its_bold">Of alleen de iconen, de vette letters of de gewone bediening</string>
     <string name="the_player_s_buttons_apart_instead">De knoppen van de speler los in plaats van in een capsule</string>
     <string name="last_fm_scrobbling_devices_connections_and">Last.fm-scrobbling (Accounts &amp; delen)</string>
@@ -2501,7 +2500,7 @@
     <string name="go_to">Naar %1$s</string>
     <string name="shuffle">Shuffle</string>
     <string name="remove_from_library">Verwijderen uit bibliotheek</string>
-    <string name="play_as_a_dj_set">Afspelen als DJ-set</string>
+    <string name="play_as_a_dj_set">Afspelen met AI DJ</string>
     <string name="save_a_copy_as_a_prism">Kopie opslaan als Aurix.Studio-playlist</string>
     <string name="unpin_from_home">Losmaken van Home</string>
     <string name="pin_to_home">Vastzetten op Home</string>
@@ -2547,7 +2546,7 @@
     <string name="unpair">%1$s ontkoppelen</string>
     <string name="forget">%1$s vergeten</string>
     <string name="look_now">Nu zoeken</string>
-    <string name="customize_home_2">Home aanpassen</string>
+    <string name="customize_home_2">Home Mixer</string>
     <string name="dismiss">Sluiten</string>
     <string name="sign_in_to_import_playlists">Log in om playlists te importeren</string>
     <string name="imported_playlists_go_to_your_youtube">Geïmporteerde playlists gaan naar je YouTube Music-account en verschijnen daarna in Aurix.Studio.</string>
@@ -2635,7 +2634,6 @@
     <string name="repeat">Herhalen</string>
     <string name="close_lyrics">Songtekst sluiten</string>
     <string name="speed_pitch_pitch_moved">Snelheid &amp; toonhoogte, toonhoogte verschoven</string>
-    <string name="dj_mode_off">AI DJ uit</string>
     <string name="dj_mode">AI DJ</string>
     <string name="other_bluetooth_devices">Andere Bluetooth-apparaten</string>
     <string name="ones_that_aren_t_connected_yet">Apparaten die nog niet verbonden zijn</string>
@@ -2698,7 +2696,6 @@
     <string name="search_for_it">Zoek ernaar</string>
     <string name="recently_opened">Onlangs geopend</string>
     <string name="recent_searches">Recente zoekopdrachten</string>
-    <string name="moods_genres_for_you">Stemmingen &amp; genres voor jou</string>
     <string name="prism_playback_diagnostics">Aurix.Studio-afspeeldiagnose</string>
     <string name="now_playing">Wordt nu afgespeeld</string>
     <string name="next_in_queue">Volgende in wachtrij</string>
@@ -3891,9 +3888,6 @@
     <string name="season_info">Alleen deze maand. Als die voorbij is, gaat Aurix.Studio terug naar de Vibe die je eerder had.</string>
     <string name="season_over_back_to">%1$s is voorbij: terug naar %2$s</string>
     <string name="season_over_backgrounds">%1$s is voorbij: de achtergrond is opgeborgen</string>
-    <string name="holiday_mode">Feestdagenmodus</string>
-    <string name="holiday_mode_harvest">Feestdagenmodus aanzetten voor Thanksgiving? Aurix.Studio krijgt herfstkleuren met vallende bladeren, kalkoenen, taarten en kalebassen achter je muziek. Je eigen look komt terug op 1 december.</string>
-    <string name="holiday_mode_holiday">Feestdagenmodus aanzetten voor Kerstmis? Aurix.Studio wordt rood, groen en goud, met sneeuw, bomen, kerstballen en cadeaus achter je muziek. Je eigen look komt terug op 1 januari.</string>
     <string name="section_holiday_music">Feestdagenmuziek</string>
     <string name="section_thanksgiving">Thanksgiving</string>
     <string name="holiday_mixes_strapline">Mixen voor het seizoen, gemaakt door Aurix.Studio</string>
@@ -4235,10 +4229,7 @@
         <item quantity="other">%1$s nieuw · %2$s nummers om toe te voegen aan eerder meegenomen playlists</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue">DJ-knop in de wachtrij</string>
     <string name="dj_in_the_queue_detail">Bovenaan de wachtrij, naast Opslaan en Wissen</string>
-    <string name="dj_in_the_queue_info">Uit, dan heeft de bovenkant van de wachtrij meer ruimte. De AI DJ kan nog steeds een van de knoppen van de speler zijn (Tonen in de speler).</string>
-    <string name="dj_in_the_queue_keywords">dj modus knop wachtrij kop boven ruimte verbergen</string>
     <string name="menu_lyrics_only_way">Blijft staan zolang het de enige weg van de speler naar de songtekst is</string>
     <string name="smart_downloads_offer_title">Songs downloaden voordat je ze nodig hebt?</string>
     <string name="smart_downloads_offer_body">Offline Boost houdt de songs die je waarschijnlijk gaat afspelen offline klaar: tot 1 GB, via Wi-Fi. Wijzig het altijd in Instellingen → Downloads &amp; data.</string>
@@ -4437,7 +4428,7 @@
     <string name="tour_182_lock_point_2">Bedient alleen wat speelt: niets anders opent als je telefoon vergrendeld is</string>
     <string name="tour_182_lock_point_3">Kan de naam en cover van het nummer verbergen</string>
     <string name="tour_182_discover_title">Ontdek iets nieuws</string>
-    <string name="tour_182_discover_body">Drie nieuwe secties om toe te voegen in Home aanpassen, en radio\'s die je kunt bijsturen.</string>
+    <string name="tour_182_discover_body">Drie nieuwe secties om toe te voegen in Home Mixer, en radio\'s die je kunt bijsturen.</string>
     <string name="tour_182_discover_new">First Listen: nummers die je nog nooit hebt afgespeeld, elke maandag nieuw</string>
     <string name="tour_182_discover_deep">Hidden Gems: albumtracks van artiesten van wie je houdt</string>
     <string name="tour_182_discover_day">Time Machine: wat je op deze datum in eerdere jaren afspeelde</string>
@@ -4482,7 +4473,7 @@
     <string name="glass_blur">Vervaging</string>
     <string name="glass_blur_info">Hoe ver de kleuren achter het glas uitspreiden. Kleine dingen zoals tekst houden achter Liquid Glass een vage omlijning, hoe hoog je dit ook zet; Matglas laat ze ook smelten. 100% is de eigen waarde van Aurix.Studio. Daarboven is het zwaarder voor een tragere telefoon.</string>
     <string name="glass_frost">Matheid</string>
-    <string name="glass_frost_info">Hoe dik de sluier over het glas is: minder laat meer door van wat erachter zit, meer maakt het melkachtiger in de lichte modus en donkerder in de donkere modus, en beter leesbaar boven drukke afbeeldingen. 100% is de eigen waarde van Aurix.Studio. Een tabbalk met een eigen achtergrond (Tabbladen &amp; minispeler → Navigatiebalk) houdt in plaats daarvan die achtergrond.</string>
+    <string name="glass_frost_info">Hoe dik de sluier over het glas is: minder laat meer door van wat erachter zit, meer maakt het melkachtiger in de lichte modus en donkerder in de donkere modus, en beter leesbaar boven drukke afbeeldingen. 100% is de eigen waarde van Aurix.Studio. Een tabbalk met een eigen achtergrond (Bar Desk → Navigatiebalk) houdt in plaats daarvan die achtergrond.</string>
     <string name="glass_needs_android_12">Hiervoor is de vervaging nodig die met Android 12 kwam. Op deze telefoon zijn de balken ondoorzichtig, dus er valt niets te veranderen met een vervagings- of matheidsinstelling.</string>
     <string name="glass_on_more_of_the_screen">Glas op meer van het scherm</string>
     <string name="glass_on_more_of_the_screen_detail">Kaarten, chips, ronde knoppen en de balk Ongedaan maken</string>
@@ -4796,7 +4787,6 @@
     <string name="settings_player_while_panels_open">Als songtekst of wachtrij open is</string>
     <string name="settings_player_in_the_queue">In de wachtrij</string>
     <string name="settings_player_queue_headings">Kopjes</string>
-    <string name="settings_player_queue_dj">DJ-knop</string>
     <string name="settings_player_queue_lengths">Lengte van nummers</string>
     <string name="settings_player_queue_move_played">Gespeelde verplaatsen</string>
     <string name="settings_player_queue_tidier">Minder knoppen</string>
@@ -4809,8 +4799,8 @@
     <string name="settings_player_chip_info">%1$s: %2$s</string>
     <string name="root_app">App</string>
     <string name="root_listening">Luisteren</string>
-    <string name="root_theme_colors">Thema &amp; kleuren</string>
-    <string name="root_text_icons">Tekst &amp; iconen</string>
+    <string name="root_theme_colors">Color Desk</string>
+    <string name="root_text_icons">Type Desk</string>
     <string name="root_sound_quality">Geluid &amp; kwaliteit</string>
     <string name="root_gestures_buttons">Gebaren &amp; knoppen</string>
     <string name="root_downloads_data">Downloads &amp; data</string>
@@ -4959,7 +4949,6 @@
     <string name="saved_copy_plays_its_format">De kopie die op deze telefoon is opgeslagen, wordt afgespeeld in het formaat waarin ze is opgeslagen: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">Het beste van Premium wordt tegengehouden door je kwaliteit via mobiele data (%1$s); via Wi-Fi wordt het afgespeeld</string>
     <string name="mix_why_last">Vorige keer: %1$s</string>
-    <string name="mix_why_last_blend">Waarom de laatste nummers niet in elkaar overliepen</string>
     <string name="mix_why_nothing_next">Er stond niets als volgende in de wachtrij.</string>
     <string name="mix_why_repeat_one">Eén herhalen staat aan.</string>
     <string name="mix_why_same_song">Hetzelfde nummer stond als volgende klaar.</string>
@@ -5093,9 +5082,6 @@
     <string name="first_steps_looks">Alles kan er uitzien zoals jij wilt.</string>
     <string name="first_steps_closing">Dat was het begin. De Handbook heeft de rest, wanneer je maar wilt.</string>
     <string name="first_steps_open_guide">Open de Handbook</string>
-    <string name="welcome_line_music">Je YouTube Music, zonder advertenties in de weg</string>
-    <string name="welcome_line_lyrics">Songteksten die het nummer volgen</string>
-    <string name="welcome_line_looks">Vibes, geluid en een speler die je van jou kunt maken</string>
     <string name="whats_new">Wat is er nieuw</string>
     <string name="back_to_whats_new">Terug naar wat er nieuw is</string>
     <string name="whats_new_in_the_guide">Elke tip staat ook in de Handbook, via Instellingen → Back-up &amp; over.</string>
@@ -5131,7 +5117,7 @@
     <string name="guide_how_library">Je gelikete nummers staan hier.</string>
     <string name="tour_188_also_about">Een kortere rondleiding en een paar kleinere dingen.</string>
     <string name="tour_188_also_guide">Quick Start voor nieuwe mensen en de Handbook: elke tip per onderwerp, via Instellingen → Back-up &amp; over</string>
-    <string name="tour_188_also_sing">%1$s (Songteksten &amp; Open Mic): verberg de microfoon onder de songtekst</string>
+    <string name="tour_188_also_sing">%1$s (Lyrics Desk): verberg de microfoon onder de songtekst</string>
     <string name="tour_188_also_radio">\"%1$s\" meldt het als er een radio start</string>
     <string name="tour_188_also_tv">Op de tv: Instellingen → Opslag → %1$s. En fixes uit je meldingen</string>
     <!-- 1.8.8 tour and fixes -->
@@ -5196,7 +5182,6 @@
     <string name="video_controls_always_shown">Altijd getoond</string>
     <string name="supporters_line">De mensen die Aurix.Studio draaiende houden</string>
     <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
-    <string name="equalizer_info">Vorm het geluid met presets of je eigen banden. Het geldt voor alles wat Aurix.Studio afspeelt.</string>
     <plurals name="buttons_and_n_more">
         <item quantity="one">%1$s en nog %2$d</item>
         <item quantity="other">%1$s en nog %2$d</item>
@@ -5457,4 +5442,28 @@
     <string name="dj_screen_footer">AI DJ werkt met de huidige wachtrij. Nummers die niet op deze telefoon staan, wachten op wifi, tenzij je mobiele data toestaat.</string>
     <string name="dj_screen_new_set">Nieuwe DJ-set maken</string>
     <string name="welcome_message">Welkom bij Aurix.Studio.</string>
+    <string name="welcome_go_on">Doorgaan zonder account</string>
+    <string name="dj_ready">Klaar om te starten</string>
+    <string name="dj_start">AI DJ starten</string>
+    <string name="dj_start_title">De AI DJ kiest de muziek</string>
+    <string name="dj_start_info">Eén tik: hij kiest nummers die je goed vindt, zet ze in een volgorde die klopt en mixt ze.</string>
+    <string name="dj_finding">Nummers zoeken…</string>
+    <string name="dj_start_failed">Geen nummers gevonden om mee te starten. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="tune_to_a_mood">Stem af op een sfeer</string>
+    <string name="ai_eq_waiting">Begint met je volgende nummer</string>
+    <string name="ai_eq_listening">Luistert naar dit nummer…</string>
+    <string name="ai_eq_flat">Dit nummer is al goed in balans</string>
+    <string name="ai_eq_tuned">Afgestemd op dit nummer</string>
+    <string name="ai_eq_info">Hij luistert mee met elk nummer en past bas, stemmen en hoge tonen erop aan. Dat gebeurt op je telefoon.</string>
+    <string name="ai_eq_by_hand">Geluid zelf instellen</string>
+    <string name="ai_eq_by_hand_info">Zolang dit aan staat, gelden je eigen banden en toon en rust de AI Equalizer.</string>
+    <string name="vibes_plain">Een complete look met één tik</string>
+    <string name="plain_colors">Thema &amp; kleuren</string>
+    <string name="plain_text">Tekst &amp; iconen</string>
+    <string name="plain_player">Speler</string>
+    <string name="plain_lyrics">Songteksten &amp; Open Mic</string>
+    <string name="plain_home">Home &amp; Bibliotheek</string>
+    <string name="plain_bars">Tabbladen &amp; minispeler</string>
+    <string name="style_studio">Style Studio</string>
+    <string name="player_desk">Player Desk</string>
 </resources>

@@ -8,13 +8,11 @@ import com.aurix.studio.ui.theme.signal
 import com.aurix.studio.ui.theme.PrismIcons
 import com.aurix.studio.data.friendlyMessage
 import android.content.Context
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.ui.unit.em
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -25,28 +23,21 @@ import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -89,7 +80,6 @@ import com.aurix.studio.ui.components.Artwork
 import com.aurix.studio.ui.components.ErrorState
 import com.aurix.studio.ui.components.ItemCarousel
 import com.aurix.studio.ui.components.LoadingState
-import com.aurix.studio.ui.components.MoodTile
 import com.aurix.studio.ui.components.SectionHeader
 import com.aurix.studio.ui.components.SongRow
 import com.aurix.studio.ui.components.playable
@@ -296,11 +286,8 @@ fun SearchScreen(bottomPadding: Dp) {
 
     val ui = com.aurix.studio.ui.theme.LocalUi.current
     Column(Modifier.fillMaxSize()) {
-        // The title steps aside while you type, leaving the results more room.
-        androidx.compose.animation.AnimatedVisibility(!focused && query.isBlank()) {
-            com.aurix.studio.ui.components.ScreenHeader(tr(R.string.search), Modifier.padding(bottom = 2.dp))
-        }
-        if (focused || query.isNotBlank()) Spacer(Modifier.statusBarsPadding())
+        // The box is the page's head: no title over it, and it doesn't move when you start typing.
+        Spacer(Modifier.statusBarsPadding())
         GlassSurface(Modifier.padding(horizontal = 16.dp, vertical = 10.dp).fillMaxWidth().height(60.dp), shape = ui.tile, elevation = 0.dp, inPage = true) {
             Row(Modifier.fillMaxSize().padding(start = 16.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(PrismIcons.Search, null, tint = MaterialTheme.colorScheme.onSurface)
@@ -341,6 +328,7 @@ fun SearchScreen(bottomPadding: Dp) {
             SearchLanding(
                 recents, moods, bottomPadding, opened,
                 onPick = { submit(it) },
+                onFill = { query = it; runCatching { focusRequester.requestFocus() }; keyboard?.show() },
                 onRemove = { r -> recents.remove(r); history(context).edit().putString("q", recents.joinToString("\n")).apply() },
                 onClearAll = { recents.clear(); history(context).edit().remove("q").apply() },
                 onForget = { o -> SearchMemory.forget(context, o); opened = SearchMemory.opened(context) },
@@ -654,12 +642,13 @@ private fun TopCard(item: BrowseItem, onClick: () -> Unit, onPlay: () -> Unit) {
 }
 
 @Composable
-private fun SuggestionRow(
+internal fun SuggestionRow(
     icon: androidx.compose.ui.graphics.vector.ImageVector, text: String, onFill: ((String) -> Unit)?,
-    strong: Boolean = false, onClick: () -> Unit,
+    strong: Boolean = false, onLongClick: (() -> Unit)? = null, onClick: () -> Unit,
 ) {
     Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(start = 20.dp, end = 8.dp, top = 4.dp, bottom = 4.dp).height(40.dp),
+        Modifier.fillMaxWidth().combinedClickable(onLongClickLabel = onLongClick?.let { tr(R.string.remove) }, onLongClick = onLongClick, onClick = onClick)
+            .padding(start = 20.dp, end = 8.dp, top = 4.dp, bottom = 4.dp).heightIn(min = 40.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(icon, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)

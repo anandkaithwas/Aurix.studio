@@ -440,14 +440,12 @@ internal fun PlayerOnItRows() {
         tr(R.string.settings_player_in_the_queue),
         listOf(
             ShowOption(QueueChip.HEADINGS.label, s.view.queueHeadings) { prefs.setQueueHeadings(it) },
-            ShowOption(QueueChip.DJ.label, s.view.queueDjChip) { prefs.setQueueDjChip(it) },
             ShowOption(QueueChip.LENGTHS.label, s.view.queueLengths) { prefs.setQueueLengths(it) },
             ShowOption(QueueChip.MOVE_PLAYED.label, s.view.queuePlayedMoves) { prefs.setQueuePlayedMoves(it) },
             ShowOption(QueueChip.TIDIER.label, s.view.queueTidy) { prefs.setQueueTidy(it) },
         ),
         info = chipInfo(
             QueueChip.HEADINGS.label to tr(R.string.off_the_queue_is_one_list),
-            QueueChip.DJ.label to tr(R.string.dj_in_the_queue_info),
             QueueChip.MOVE_PLAYED.label to tr(R.string.move_songs_you_have_played_info),
             QueueChip.TIDIER.label to tr(R.string.tidier_queue_info),
         ),
@@ -665,7 +663,7 @@ val playerLookKeys: List<String> = listOf(
     "cover_flight", "cover_flight_back", "canvas_fills_background",
     "player_hidden_parts", "player_handle", "show_playing_from", "player_shuffle_repeat", "hide_volume_bar", "show_output_device",
     "player_nav_band", "crossfade_mark", "blend_covers", "player_deck", "player_buttons",
-    "panel_player", "queue_headings", "queue_dj_chip", "queue_lengths", "queue_played_moves", "queue_tidy",
+    "panel_player", "queue_headings", "queue_lengths", "queue_played_moves", "queue_tidy",
     "visualizer", "visualizer_color", "immersive_art", "immersive_lyrics", "immersive_controls", "immersive_video",
     // Immersive's background has its one home here (it came from Lyrics → Background).
     "immersive_background", "lock_screen_player_look",
@@ -807,7 +805,7 @@ val playerIndex: List<SettingEntry> by lazy {
             ),
             SettingEntry(
                 page, g.onIt, tr(R.string.settings_player_in_the_queue),
-                listOf(R.string.queue_headings, R.string.played_now_playing_up_next_headings, R.string.dj_in_the_queue, R.string.dj_in_the_queue_keywords, R.string.song_lengths_in_the_queue,
+                listOf(R.string.queue_headings, R.string.played_now_playing_up_next_headings, R.string.song_lengths_in_the_queue,
                     R.string.song_lengths_in_the_queue_keywords, R.string.move_songs_you_have_played, R.string.move_songs_you_have_played_keywords, R.string.tidier_queue, R.string.tidier_queue_keywords,
                 ).joinToString(" ") { tr(it) },
             ),

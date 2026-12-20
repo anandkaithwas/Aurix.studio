@@ -168,13 +168,6 @@ private fun WorkingDialog(text: String) {
     )
 }
 
-/** On the welcome screen, for a fresh install coming from a backup. */
-@Composable
-fun WelcomeRestoreButton() {
-    val restore = rememberRestoreFlow()
-    PrismTextButton(onClick = restore, Modifier.fillMaxWidth()) { Text(tr(R.string.restore_from_a_backup), color = Color.White.copy(alpha = 0.8f)) }
-}
-
 /**
  * The new Prism is signed with a new key, so Android can't install it over this one. Three steps:
  * back up, keep the new Prism somewhere safe, uninstall this one; then open the saved file and restore.

@@ -92,9 +92,9 @@ object SettingsRootTags {
 }
 
 /**
- * The Settings root (1.8.4, plan §2.3): the search field, the account card, Performance mode, then the map's 17 pages
- * in its 5 groups, each a row with its icon on a tile and its state in words. Every page is one tap away: there are no
- * pages of pages any more ("two taps, never three").
+ * The Settings root (1.8.4, plan §2.3): the search field, the account card, Performance mode, then Style
+ * Studio ([StyleStudioScreen], how the app looks) and the map's other 10 pages in their 4 groups, each a row with its
+ * icon on a tile and its state in words.
  *
  * - [showBack] false: Settings is a tab (a root page with nothing to go back to).
  * - [selected]: the page open beside the root on a wide window, marked in the list.
@@ -109,6 +109,9 @@ fun SettingsRoot(
     showBack: Boolean,
     selected: SettingsPageId? = null,
     searchFocus: FocusRequester? = null,
+    /** Style Studio, or one of its pages, is the one open beside the root. */
+    inStudio: Boolean = false,
+    onStudio: () -> Unit = {},
     onOpen: (SettingsPageId, String?) -> Unit,
 ) {
     val c = LocalContainer.current
@@ -123,7 +126,7 @@ fun SettingsRoot(
     SettingsRootContent(
         bottomPadding, LocalAppSettings.current, LocalIsDark.current, showBack, selected,
         account = { AccountCard() }, onPerformance = { c.settings.setPerformanceMode(it) },
-        onOpen = onOpen, onRoute = { nav.go(it) }, searchFocus = searchFocus,
+        onOpen = onOpen, onRoute = { nav.go(it) }, searchFocus = searchFocus, inStudio = inStudio, onStudio = onStudio,
         fastScreen = fastScreen, onSmoothScrolling = { c.settings.setSmoothScrolling(it) },
         onPerformanceKeep = { part, keep -> c.settings.setPerformanceKeeps(part, keep) },
     )
@@ -146,6 +149,8 @@ internal fun SettingsRootContent(
     onRoute: (String) -> Unit,
     onBack: (() -> Unit)? = null,
     searchFocus: FocusRequester? = null,
+    inStudio: Boolean = false,
+    onStudio: () -> Unit = {},
     /** #336: the screen can go faster than 60 Hz; on a screen that can't, "Smoother scrolling" is left out (unless on). */
     fastScreen: Boolean = false,
     onSmoothScrolling: (Boolean) -> Unit = {},
@@ -222,7 +227,10 @@ internal fun SettingsRootContent(
             item("group:" + group.name) {
                 // Each group's tiles are one stop of the listener's light, red at the top to violet at the foot.
                 val tile = PrismTokens.spectrumAt(i / (groupCount - 1).coerceAtLeast(1).toFloat())
-                SettingsGroup(group.title) {
+                // Style Studio's pages are inside it; its one row needs no heading of the same name.
+                if (group == SettingsRootGroup.MAKE_IT_YOURS) SettingsGroup(null) {
+                    RootRow(STYLE_STUDIO, PrismIcons.Palette, tile, group.title, listOf(SettingsPageId.LOOKS, SettingsPageId.THEME_COLORS, SettingsPageId.PLAYER).joinToString(" · ") { it.title }, selected = inStudio, onClick = onStudio)
+                } else SettingsGroup(group.title) {
                     pages.forEach { p ->
                         RootRow(p.key, p.icon, tile, p.title, p.value(settings, dark), selected = p == selected) { onOpen(p, null) }
                     }

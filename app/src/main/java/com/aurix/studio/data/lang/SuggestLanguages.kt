@@ -142,6 +142,13 @@ class SuggestLanguages(private val c: AppContainer) {
 
     private suspend fun starters(): List<Song> = ownShelves().flatMap { s -> s.items.filterIsInstance<SongItem>().map { it.song } }
 
+    /** Songs for a first AI DJ set when nothing has been played or liked yet: the four languages' own, taken in turn. */
+    suspend fun firstSet(): List<Song> {
+        val shelves = if (on) ownShelves().map { s -> s.items.filterIsInstance<SongItem>() }
+        else coroutineScope { SuggestLanguage.entries.map { l -> async { songsFor(l.searches.first()).orEmpty() } }.awaitAll() }
+        return inTurn(shelves).map { it.song }.distinctBy { it.id }
+    }
+
     private val shelvesLock = Mutex()
     private var kept: Pair<String, List<Shelf>>? = null
 

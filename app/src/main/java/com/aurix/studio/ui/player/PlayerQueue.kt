@@ -135,23 +135,9 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
     }
     adding?.let { songs -> com.aurix.studio.ui.components.PlaylistPicker(songs, tr(R.string.from_your_queue)) { adding = null } }
 
-    // DJ mode: its switch, energy curve and how far the scans have got; each song's key and tempo as badges.
-    val dj by c.dj.on.collectAsState()
-    val djProgress by c.dj.progress.collectAsState()
-    val djRevision by c.dj.revision.collectAsState()
-    // #493: why the last two songs didn't blend, behind an ⓘ by the DJ chip.
-    val lastWhy by c.mixState.why.collectAsState()
-    // Smart Shuffle's picks are marked ✦.
+    // Flow Shuffle's picks are marked. The AI DJ has its own page: nothing of it is switched or shown here.
     val smartPicks by c.queue.smartPicks.collectAsState()
-    val badge: (Song) -> String? = remember(dj, djRevision, smartPicks) {
-        { song ->
-            when {
-                dj -> if (!c.mixTempo.keyed(song.id)) "…" else djBadge(c.mixTempo.key(song.id), c.mixTempo.djBpm(song.id))
-                song.id in smartPicks -> tr(R.string.pick)
-                else -> null
-            }
-        }
-    }
+    val badge: (Song) -> String? = remember(smartPicks) { { song -> if (song.id in smartPicks) tr(R.string.pick) else null } }
 
     var saving by remember { mutableStateOf(false) }
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -203,8 +189,6 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
             }
         } else QueueHeader(
             title = tr(R.string.queue),
-            dj = if (order.size > 1 && settings.view.queueDjChip) dj else null, onDj = { pc.setDjMode(!dj) },
-            djWhy = queueDjWhy(lastWhy?.why, dj || settings.mix.on),
             onSave = if (queue.size > 1) ({ saving = true }) else null,
             onClear = if (order.isNotEmpty()) ({ pc.clearUpcoming() }) else null,
             locked = locked, onLock = { c.settings.setQueueLocked(!locked) },
@@ -214,26 +198,6 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
         if (!selecting && settings.view.queueLengths) {
             com.aurix.studio.playback.QueueEdit.summary((queued + upcoming).map { it.song })?.let {
                 Text(it, style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.6f), maxLines = 1, modifier = Modifier.padding(top = 2.dp).testTag("queueSummary"))
-            }
-        }
-        if (dj) {
-            Spacer(Modifier.height(10.dp))
-            Row(Modifier.horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
-                for (flow in com.aurix.studio.playback.DjFlow.entries) {
-                    QueueChip(flow.label, selected = settings.djFlow == flow) { c.settings.setDjFlow(flow) }
-                    Spacer(Modifier.width(8.dp))
-                }
-            }
-            Spacer(Modifier.height(6.dp))
-            // Only an order it has: how far the scans are, songs waiting for Wi-Fi (with mobile data offered), or how many are in order.
-            val (status, offerData) = com.aurix.studio.playback.DjStatus.of(djProgress)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(status, style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.6f), modifier = Modifier.weight(1f, fill = false))
-                if (offerData) {
-                    Spacer(Modifier.width(8.dp))
-                    // For this DJ set only (until Prism closes): "Measure songs on mobile data" stays as the listener set it.
-                    QueueChip(tr(R.string.use_mobile_data)) { c.dj.rescan(allowData = true) }
-                }
             }
         }
         undo?.let { (title, putBack) ->
@@ -476,14 +440,11 @@ private fun LazyListScope.queueSection(
 }
 
 /**
- * The queue's top row: its title, then DJ ([dj] null: no button), Save and Clear (null: not offered) and the lock.
+ * The queue's top row: its title, then Save and Clear (null: not offered) and the lock.
  */
 @Composable
 internal fun QueueHeader(
     title: String,
-    dj: Boolean?, onDj: () -> Unit,
-    /** #493: "Last time: …", behind an ⓘ by the DJ chip (null: no ⓘ). */
-    djWhy: String? = null,
     onSave: (() -> Unit)?,
     onClear: (() -> Unit)?,
     locked: Boolean, onLock: () -> Unit,
@@ -500,8 +461,6 @@ internal fun QueueHeader(
                 Modifier.horizontalScroll(rememberScrollState()),
                 horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (dj != null) QueueChip("DJ", selected = dj, onClick = onDj)
-                if (dj != null && djWhy != null) QueueWhy(djWhy)
                 if (onSave != null) QueueChip(tr(R.string.save), onClick = onSave)
                 if (onClear != null) QueueChip(tr(R.string.clear), onClick = onClear)
             }
@@ -541,29 +500,7 @@ internal fun QueueHeader(
     }
 }
 
-/** The DJ chip's ⓘ line (#493): why the last two songs didn't blend, while DJ mode or Crossfade is on and there's a reason. */
-internal fun queueDjWhy(why: com.aurix.studio.playback.MixWhy?, mixing: Boolean): String? =
-    if (why == null || !mixing) null else com.aurix.studio.ui.screens.settings.mixWhyLine(why)
-
-/** Test tag of the DJ chip's ⓘ. */
-internal const val QUEUE_DJ_WHY = "queue/dj-why"
-
-/** The small ⓘ by the DJ chip: [text] opens under it (#493). */
-@Composable
-private fun QueueWhy(text: String) {
-    var open by remember { mutableStateOf(false) }
-    Box {
-        Icon(
-            PrismIcons.Info, tr(R.string.mix_why_last_blend), tint = Color.White.copy(alpha = if (open) 1f else 0.7f),
-            modifier = Modifier.testTag(QUEUE_DJ_WHY).size(30.dp).clip(CircleShape).clickable { open = !open }.padding(6.dp),
-        )
-        androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).width(240.dp))
-        }
-    }
-}
-
-/** A small action at the top of the queue ("Save", "Clear"; [selected] for a switch like "DJ"). */
+/** A small action at the top of the queue ("Save", "Clear"; [selected] for one that's on). */
 @Composable
 private fun QueueChip(label: String, selected: Boolean = false, onClick: () -> Unit) {
     Text(
@@ -573,13 +510,6 @@ private fun QueueChip(label: String, selected: Boolean = false, onClick: () -> U
         modifier = Modifier.clip(RoundedCornerShape(50)).background(if (selected) Color.White else Color.White.copy(alpha = 0.12f))
             .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 7.dp),
     )
-}
-
-/** A scanned song's key on the Camelot wheel and its tempo ("8A · 124"), as DJ mode sees them (what's clear of them). */
-private fun djBadge(key: com.aurix.studio.playback.MusicKey?, bpmValue: Double?): String? {
-    val k = key?.takeIf { it.sure }?.camelot
-    val bpm = bpmValue?.roundToInt()?.toString()
-    return listOfNotNull(k, bpm).joinToString(" · ").ifEmpty { null }
 }
 
 @Composable

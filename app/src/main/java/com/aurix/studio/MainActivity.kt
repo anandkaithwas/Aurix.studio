@@ -763,6 +763,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                                 SettingsScreen(bottomPadding, key = it.arguments?.getString("section"), find = it.arguments?.getString("find"))
                             }
                         }
+                        composable(Routes.STYLE_STUDIO) { ScreenBackdrop(BackdropScreen.SETTINGS) { com.aurix.studio.ui.screens.settings.StyleStudioScreen(bottomPadding) } }
                         composable(Routes.EQ) { ScreenBackdrop(BackdropScreen.SETTINGS) { EqualizerScreen(bottomPadding) } }
                         composable(Routes.DJ) { ScreenBackdrop(BackdropScreen.HOME) { DjScreen(bottomPadding) } }
                         composable(Routes.CATALOGUE + "?find={find}", listOf(navArgument("find") { type = NavType.StringType; nullable = true; defaultValue = null })) { ScreenBackdrop(BackdropScreen.HOME) { CatalogueScreen(bottomPadding) } }
@@ -999,31 +1000,6 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                 )
                 // What's new's "Show me" (1.8.8): the chip back to the next card, over the coach. Nothing otherwise.
                 com.aurix.studio.ui.tour.BackToWhatsNew { tour = it }
-
-                // Holiday Mode (1.8.0): once a season, the first time Prism opens in its month after setting up and the
-                // tour; never over the welcome screen, the tour, the player or another question.
-                var seasonAsk by remember { mutableStateOf<com.aurix.studio.data.looks.Season?>(null) }
-                val lookPending by c.looks.pending.collectAsState()
-                val blendPending by c.blends.pending.collectAsState()
-                // 1.8.8 (D11): not while First steps is to come or its card is up, nor in a new install's first session.
-                val clear = showChrome && tour == null && !playerOpen && customizing == null && lookPending == null && blendPending == null && com.aurix.studio.ui.tour.Coach.run == null && !com.aurix.studio.ui.tour.FirstSteps.holidayWaits(newInstallSession = c.returningUser == false)
-                LaunchedEffect(clear) {
-                    if (!clear || seasonAsk != null) return@LaunchedEffect
-                    kotlinx.coroutines.delay(1_500) // after the tour would have come up
-                    if (com.aurix.studio.ui.tour.pendingTour(context, c.returningUser == true) != null) return@LaunchedEffect
-                    val today = com.aurix.studio.data.looks.Seasons.today()
-                    val now = c.settings.current
-                    val onLook = com.aurix.studio.data.looks.Seasons.current(today)?.let { com.aurix.studio.data.looks.BuiltInLooks.of(it.lookId) }
-                        ?.takeIf { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { c.looks.isOn(it) } }?.id
-                    seasonAsk = com.aurix.studio.data.looks.SeasonPrompt.due(today, com.aurix.studio.data.looks.SeasonPrompt.asked(context), now.onboarded || now.isLoggedIn, onLook)
-                }
-                seasonAsk?.let { season ->
-                    com.aurix.studio.ui.screens.HolidayModeDialog(season) { yes ->
-                        com.aurix.studio.data.looks.SeasonPrompt.markAsked(context, season, com.aurix.studio.data.looks.Seasons.today())
-                        seasonAsk = null
-                        if (yes) com.aurix.studio.data.looks.BuiltInLooks.of(season.lookId)?.let { look -> c.scope.launch { c.looks.apply(look) } }
-                    }
-                }
             }
         }
         if (welcoming) com.aurix.studio.ui.WelcomeMoment(still = settings.reduceMotion, onDone = onWelcomed)

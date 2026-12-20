@@ -4,12 +4,15 @@ import com.aurix.studio.data.model.UNKNOWN_ARTIST
 import java.text.Normalizer
 
 /** The languages Aurix.Studio suggests music in. Anything else plays when it's searched for. */
-enum class SuggestLanguage(val label: String, val searches: List<String>) {
-    HINDI("Hindi", listOf("latest hindi songs", "bollywood hit songs", "hindi romantic songs", "90s hindi songs", "new bollywood songs")),
-    PUNJABI("Punjabi", listOf("latest punjabi songs", "punjabi hit songs", "punjabi romantic songs", "punjabi bhangra songs")),
-    BHOJPURI("Bhojpuri", listOf("latest bhojpuri songs", "bhojpuri hit songs", "pawan singh bhojpuri songs", "khesari lal yadav bhojpuri songs")),
-    HARYANVI("Haryanvi", listOf("latest haryanvi songs", "haryanvi hit songs", "renuka panwar haryanvi songs", "masoom sharma haryanvi songs")),
+enum class SuggestLanguage(val label: String, /** Its name as its readers write it. */ val own: String, val searches: List<String>) {
+    HINDI("Hindi", "हिन्दी", listOf("latest hindi songs", "bollywood hit songs", "hindi romantic songs", "90s hindi songs", "new bollywood songs")),
+    PUNJABI("Punjabi", "ਪੰਜਾਬੀ", listOf("latest punjabi songs", "punjabi hit songs", "punjabi romantic songs", "punjabi bhangra songs")),
+    BHOJPURI("Bhojpuri", "भोजपुरी", listOf("latest bhojpuri songs", "bhojpuri hit songs", "pawan singh bhojpuri songs", "khesari lal yadav bhojpuri songs")),
+    HARYANVI("Haryanvi", "हरियाणवी", listOf("latest haryanvi songs", "haryanvi hit songs", "renuka panwar haryanvi songs", "masoom sharma haryanvi songs")),
 }
+
+/** The lists' firsts, then their seconds, and so on, until each has run out. */
+internal fun <T> inTurn(lists: List<List<T>>): List<T> = (0 until (lists.maxOfOrNull { it.size } ?: 0)).flatMap { i -> lists.mapNotNull { it.getOrNull(i) } }
 
 enum class LanguageVerdict { YES, NO, UNKNOWN }
 

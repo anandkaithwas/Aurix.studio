@@ -102,7 +102,7 @@
     <string name="save">सेव करें</string>
     <string name="cancel">रद्द करें</string>
     <string name="share_2">%1$s शेयर करें</string>
-    <string name="scan_it_in_prism_settings_customize">इसे Aurix.Studio में स्कैन करें: सेटिंग → Vibe → Vibe पाएं</string>
+    <string name="scan_it_in_prism_settings_customize">इसे Aurix.Studio में स्कैन करें: सेटिंग → Style Studio → Vibe → Vibe पाएं</string>
     <string name="too_much_for_a_qr_code">QR कोड के लिए बहुत ज़्यादा: इसे टेक्स्ट या फ़ाइल के रूप में भेजें</string>
     <string name="codes_leave_out_photos_and_your">कोड में फ़ोटो और आपका अपना फ़ॉन्ट नहीं जाते; फ़ाइल में जा सकते हैं।</string>
     <string name="here_s_my_prism_look_share">यह रहा मेरा Aurix.Studio Vibe, \"%1$s\"। इसे देखने के लिए यह मैसेज Aurix.Studio पर शेयर करें:\n\n%2$s</string>
@@ -421,7 +421,7 @@
     <string name="point_at_your_friend_s_blend">अपने दोस्त के Duo Mix कोड की ओर कैमरा करें</string>
     <string name="prism_needs_the_camera_to_scan">कोड स्कैन करने के लिए Aurix.Studio को कैमरा चाहिए</string>
     <string name="allow_the_camera">कैमरे की अनुमति दें</string>
-    <string name="customize_home">होम कस्टमाइज़ करें</string>
+    <string name="customize_home">Home Mixer</string>
     <string name="tv_home_editor_how">OK से पंक्ति दिखती या छिपती है। हटाने के लिए उसके बगल में खिसकाएँ चुनें (या OK दबाकर रखें), फिर ऊपर या नीचे।</string>
     <string name="tv_home_moving">%1$s को खिसकाया जा रहा है: ऊपर और नीचे से ले जाएँ, OK से रखें।</string>
     <string name="tv_home_move">%1$s खिसकाएँ</string>
@@ -704,7 +704,7 @@
     <string name="top_color">ऊपर का रंग</string>
     <string name="bottom_color">नीचे का रंग</string>
     <string name="change_the_color">%1$s रंग बदलें</string>
-    <string name="equalizer">इक्वलाइज़र</string>
+    <string name="equalizer">AI Equalizer</string>
     <string name="on">चालू · %1$s</string>
     <string name="t_10_band_equalizer">10-बैंड इक्वलाइज़र · %1$s</string>
     <string name="custom">कस्टम</string>
@@ -984,7 +984,6 @@
     <string name="the_page_came_back_empty">पेज खाली आया</string>
     <string name="your_music_refracted">आपका संगीत, आपके अंदाज़ में।</string>
     <string name="make_a_prism_account">Aurix.Studio Account बनाएं</string>
-    <string name="kept_on_this_phone_no_email">इसी फ़ोन पर रखा जाता है। न ईमेल, न पासवर्ड, न सर्वर।</string>
     <string name="sign_in_with_google">Google से साइन इन करें</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1084,7 +1083,7 @@
     <string name="in_the_middle">बीच में</string>
     <string name="title_size">टाइटल का साइज़</string>
     <string name="title_weight">टाइटल की मोटाई</string>
-    <string name="light_is_prism_s_own_and">हल्का Aurix.Studio का अपना है, और टेक्स्ट &amp; आइकन → मोटाई को मानता है। बोल्ड से कलाकार का नाम भी मोटा हो जाता है।</string>
+    <string name="light_is_prism_s_own_and">हल्का Aurix.Studio का अपना है, और Type Desk → मोटाई को मानता है। बोल्ड से कलाकार का नाम भी मोटा हो जाता है।</string>
     <string name="scrolling_titles">स्क्रॉल होते टाइटल</string>
     <string name="a_long_title_scrolls_across_off">लंबा टाइटल स्क्रॉल होता है (बंद: यह … पर खत्म होता है)</string>
     <string name="times_under_the_progress_bar">प्रोग्रेस बार के नीचे समय</string>
@@ -1228,16 +1227,16 @@
     <string name="glass_backgrounds">ग्लास &amp; बैकग्राउंड</string>
     <string name="blur_backgrounds_motion">ब्लर बैकग्राउंड हलचल blur</string>
     <string name="each_part">हर हिस्सा</string>
-    <string name="tabs_mini_player">टैब &amp; मिनी प्लेयर</string>
+    <string name="tabs_mini_player">Bar Desk</string>
     <string name="layout_navigation_tab_bar_bottom_bar">लेआउट नेविगेशन टैब बार नीचे का बार मिनी प्लेयर पेज</string>
-    <string name="home_library">होम &amp; लाइब्रेरी</string>
+    <string name="home_library">Home Desk</string>
     <string name="home_screen_library_look_views">होम स्क्रीन लाइब्रेरी लुक व्यू</string>
     <string name="now_playing_look_layout_cover">अभी चल रहा लुक लेआउट कवर प्लेयर</string>
     <string name="lyrics_look_style_colors">बोल लुक स्टाइल रंग lyrics</string>
     <string name="looks">Vibes</string>
     <string name="theme_preset_save_switch_share_style">थीम प्रीसेट सेव बदलें शेयर स्टाइल स्किन लुक look theme</string>
-    <string name="customize_this">इसे कस्टमाइज़ करें</string>
-    <string name="customize_by_tapping">टैप करके कस्टमाइज़ करें</string>
+    <string name="customize_this">Touch Up</string>
+    <string name="customize_by_tapping">Touch Up</string>
     <string name="edit_mode_customise_tap_long_press">एडिट मोड कस्टमाइज़ टैप दबाकर रखें मिनी प्लेयर टैब बार प्लेयर होम सेक्शन</string>
     <string name="theme_preset_paper_midnight_neon_soft">थीम प्रीसेट paper midnight neon soft studio बिल्ट इन</string>
     <string name="saved_theme_preset_save_rename_duplicate">सेव थीम प्रीसेट नाम बदलें डुप्लिकेट मिटाएं शेयर qr कोड</string>
@@ -1718,7 +1717,7 @@
     <string name="shown">दिख रहा है</string>
     <string name="customize_prism">Aurix.Studio कस्टमाइज़ करें</string>
     <string name="playback_sound">प्लेबैक &amp; साउंड</string>
-    <string name="lyrics_sing">बोल &amp; Open Mic</string>
+    <string name="lyrics_sing">Lyrics Desk</string>
     <string name="controls_gestures">कंट्रोल &amp; जेस्चर</string>
     <string name="recommendations_replay">सुझाव &amp; इतिहास</string>
     <string name="downloads_storage_data">डाउनलोड, स्टोरेज &amp; डेटा</string>
@@ -1749,7 +1748,7 @@
     <string name="solid_bars">ठोस बार</string>
     <string name="reduced_motion">कम मोशन</string>
     <string name="save_switch_and_share_whole_looks">पूरे Vibes सेव करें, बदलें और शेयर करें; दिन और रात</string>
-    <string name="make_it_yours">इसे अपना बनाएं</string>
+    <string name="make_it_yours">Style Studio</string>
     <string name="your_music">आपका संगीत</string>
     <string name="devices">डिवाइस</string>
     <string name="search_settings">सेटिंग खोजें</string>
@@ -1851,7 +1850,7 @@
     <string name="more_room_swipe_down_from_the">ज़्यादा जगह; इसे देखने के लिए ऊपर से नीचे स्वाइप करें</string>
     <string name="the_clock_battery_and_notification_icons">Aurix.Studio खुला रहने पर ऊपर की घड़ी, बैटरी और नोटिफ़िकेशन आइकन छिपे रहते हैं। ऊपरी किनारे से नीचे स्वाइप करें और वे एक पल के लिए दिखते हैं। Theatre mode और फ़ुल-स्क्रीन वीडियो पहले की तरह दूसरे बार भी छिपाते हैं।</string>
     <string name="never_shows_only_the_icons_words">हमेशा: आइकन और नाम। चुना गया: नाम सिर्फ़ उसी टैब पर जिस पर आप हैं। कभी नहीं: सिर्फ़ आइकन। सिर्फ़ शब्द: सिर्फ़ नाम।</string>
-    <string name="see_through_lets_the_page_show">आर-पार में पेज बार के पीछे से दिखता है; ठोस उसे छिपाता है। ब्लर खुद ग्लास से आता है (थीम &amp; रंग → ग्लास)।</string>
+    <string name="see_through_lets_the_page_show">आर-पार में पेज बार के पीछे से दिखता है; ठोस उसे छिपाता है। ब्लर खुद ग्लास से आता है (Color Desk → ग्लास)।</string>
     <string name="slims_down_as_you_scroll">स्क्रॉल करने पर पतला होता है</string>
     <string name="swipe_sideways_on_a_tab_s">टैब के पेज पर बगल में स्वाइप करें</string>
     <string name="a_sideways_swipe_on_a_tab">टैब के अपने पेज पर बगल में स्वाइप करने से बगल वाले टैब पर जाते हैं। बगल में स्क्रॉल होने वाली पंक्तियां (और लाइब्रेरी के अपने पेज) अपने स्वाइप रखते हैं।</string>
@@ -1861,7 +1860,7 @@
     <string name="swiping_left_skips_too">बाएं स्वाइप करने से भी स्किप होता है</string>
     <string name="reset_2">%1$s रीसेट करें?</string>
     <string name="this_page_s_look_goes_back">इस पेज का रूप वैसा हो जाता है जैसा Aurix.Studio में आता है। बाकी सब बना रहता है, और पहले जैसा करें इसे वापस लाता है।</string>
-    <string name="bring_it_back_from_customize_home">होम कस्टमाइज़ करें से इसे वापस लाएं</string>
+    <string name="bring_it_back_from_customize_home">Home Mixer से इसे वापस लाएं</string>
     <string name="undo_2">पहले जैसा करें: %1$s</string>
     <string name="all_settings">%1$s की सभी सेटिंग</string>
     <string name="tick_up_to_tabs_and_hold">ज़्यादा से ज़्यादा %1$s टैब पर टिक करें और खिसकाने के लिए किसी को दबाकर रखें; नाम बदलने के लिए टैब के नाम पर टैप करें। होम, लाइब्रेरी या सेटिंग रखें, ताकि सेटिंग तक हमेशा पहुंचा जा सके।</string>
@@ -2345,14 +2344,14 @@
     <string name="open_them_from_the_button_under">इन्हें कंट्रोल के नीचे वाले बटन से खोलें। कई गाने शब्द दर शब्द जगमगाते हैं।</string>
     <string name="tap_a_line_to_jump_there">किसी लाइन पर जाने के लिए उस पर टैप करें</string>
     <string name="their_source_is_at_the_bottom">इनका सोर्स नीचे है: दूसरा चुनने के लिए उस पर टैप करें, या ⋯ से टाइमिंग ठीक करें</string>
-    <string name="translate_them_or_read_other_scripts">इनका अनुवाद करें, या दूसरी लिपियां लैटिन अक्षरों में पढ़ें (सेटिंग → बोल &amp; Open Mic)</string>
+    <string name="translate_them_or_read_other_scripts">इनका अनुवाद करें, या दूसरी लिपियां लैटिन अक्षरों में पढ़ें (सेटिंग → Style Studio → Lyrics Desk)</string>
     <string name="karaoke_with_the_song_s_own">गाने के अपने संगीत के साथ कराओके: Aurix.Studio आपके फ़ोन पर ही आवाज़ निकाल देता है।</string>
     <string name="with_the_lyrics_open_tap_the">बोल खुले होने पर, उनके नीचे दाईं ओर माइक्रोफ़ोन पर टैप करें</string>
     <string name="hold_it_and_slide_for_how">इसे दबाकर खिसकाएं कि आवाज़ कितनी रहे, या बिल्कुल नहीं</string>
     <string name="move_the_key_up_or_down">प्लेयर के ⋯ → Open Mic में स्केल ऊपर या नीचे करें</string>
     <string name="let_prism_mix_your_music_songs">Aurix.Studio को आपका संगीत मिक्स करने दें: गाने एक-दूसरे में घुलते हैं, सही स्केल में और बीट पर।</string>
-    <string name="in_the_queue_tap_dj_then">कतार में DJ पर टैप करें, फिर एक जैसा, धीरे-धीरे ऊपर या धीरे-धीरे नीचे चुनें</string>
-    <string name="long_press_an_album_or_playlist">किसी एल्बम या प्लेलिस्ट को दबाकर रखें → DJ सेट के रूप में चलाएं</string>
+    <string name="in_the_queue_tap_dj_then">AI DJ टैब खोलें और “AI DJ शुरू करें” पर टैप करें</string>
+    <string name="long_press_an_album_or_playlist">किसी एल्बम या प्लेलिस्ट को दबाकर रखें → AI DJ के साथ चलाएं</string>
     <string name="crossfade_settings_playback_sound_blends_any">क्रॉसफ़ेड (सेटिंग → प्लेबैक) किन्हीं भी दो गानों को मिलाता है</string>
     <string name="mixes_made_on_your_phone_from">आप जो सुनते हैं उससे आपके फ़ोन पर बने मिक्स। आपके सुनने के बारे में कुछ भी फ़ोन से बाहर नहीं जाता।</string>
     <string name="daily_mixes_group_the_artists_you">Daily Waves आपके सुने कलाकारों को इस हिसाब से जोड़ते हैं कि कौन किसके साथ जंचता है</string>
@@ -2378,11 +2377,11 @@
     <string name="control_prism_from_a_browser_on">अपने कंप्यूटर के ब्राउज़र से Aurix.Studio कंट्रोल करें</string>
     <string name="hand_what_s_playing_to_another">जो चल रहा है उसे Aurix.Studio वाले दूसरे फ़ोन या टैबलेट पर भेजें</string>
     <string name="prism_takes_its_color_from_what">Aurix.Studio जो चल रहा है उससे अपना रंग लेता है। जितना चाहें उतना बदलें।</string>
-    <string name="appearance_the_spectrum_s_colors_or">थीम &amp; रंग, टेक्स्ट &amp; आइकन: रोशनी के रंग (या सादा सफ़ेद), आपका एक्सेंट, फ़ॉन्ट, आइकन और बैकग्राउंड</string>
-    <string name="layout_the_tab_bar_your_tabs">टैब &amp; मिनी प्लेयर: टैब बार, आपके टैब और मिनी प्लेयर</string>
+    <string name="appearance_the_spectrum_s_colors_or">Color Desk, Type Desk: रोशनी के रंग (या सादा सफ़ेद), आपका एक्सेंट, फ़ॉन्ट, आइकन और बैकग्राउंड</string>
+    <string name="layout_the_tab_bar_your_tabs">Bar Desk: टैब बार, आपके टैब और मिनी प्लेयर</string>
     <string name="player_its_background_the_cover_and">प्लेयर: इसका बैकग्राउंड, कवर और उस पर क्या दिखे</string>
     <string name="search_settings_from_the_box_at">सेटिंग में सबसे ऊपर के बॉक्स से सेटिंग खोजें</string>
-    <string name="settings_customize_prism_color_every_choice">सेटिंग → थीम &amp; रंग: हर विकल्प चुनने से पहले दिखाता है कि वह कैसा दिखेगा।</string>
+    <string name="settings_customize_prism_color_every_choice">सेटिंग → Style Studio → Color Desk: हर विकल्प चुनने से पहले दिखाता है कि वह कैसा दिखेगा।</string>
     <string name="the_light_12_presets_white_black">रोशनी: 12 प्रीसेट, सफ़ेद (लाइट मोड में काला), या आपके अपने रंग</string>
     <string name="your_accent_any_color_from_a">आपका एक्सेंट: कोई भी रंग, व्हील, कोड या आईड्रॉपर से</string>
     <string name="the_page_background_plain_tinted_with">पेज बैकग्राउंड: सादा, आपके एक्सेंट से रंगा, या आपका अपना रंग</string>
@@ -2390,17 +2389,17 @@
     <string name="smaller_things_that_make_prism_yours">छोटी चीज़ें जो Aurix.Studio को आपका बनाती हैं।</string>
     <string name="hold_prism_s_icon_for_search">खोज, पहचानें, पसंद किए गाने और डाउनलोड के लिए Aurix.Studio का आइकन दबाकर रखें</string>
     <string name="library_pick_its_tiles_or_put">लाइब्रेरी: इसकी टाइलें चुनें, या अपनी प्लेलिस्ट पहले रखें (लाइब्रेरी में सबसे ऊपर का एडिट बटन)</string>
-    <string name="pin_prism_playlists_to_home_customize">Aurix.Studio प्लेलिस्ट होम पर पिन करें (होम कस्टमाइज़ करें → पिन की गई प्लेलिस्ट)</string>
+    <string name="pin_prism_playlists_to_home_customize">Aurix.Studio प्लेलिस्ट होम पर पिन करें (Home Mixer → पिन की गई प्लेलिस्ट)</string>
     <string name="song_credits_in_any_song_s">किसी भी गाने के मेन्यू में गाने के क्रेडिट</string>
     <string name="see_which_downloads_failed_and_why">देखें कि कौन से डाउनलोड नहीं हुए, और क्यों</string>
-    <string name="settings_customize_prism_looks_your_whole">सेटिंग → Vibes: आपका पूरा रूप, एक टैप में सेव, बदलें और शेयर करें।</string>
+    <string name="settings_customize_prism_looks_your_whole">सेटिंग → Style Studio → Vibes: आपका पूरा रूप, एक टैप में सेव, बदलें और शेयर करें।</string>
     <string name="try_prism_s_own_paper_midnight">Aurix.Studio के अपने आज़माएं: पेपर, मिडनाइट, नियॉन, सॉफ़्ट, स्टूडियो और विनाइल</string>
     <string name="save_yours_update_it_when_you">अपना सेव करें, बदलने पर अपडेट करें, और QR कोड, कोड या फ़ाइल के रूप में शेयर करें</string>
     <string name="browse_looks_people_shared_under_from">कम्युनिटी से में लोगों के शेयर किए Vibes देखें</string>
     <string name="one_look_by_day_and_another">दिन में एक Vibe और रात में दूसरा, सूर्योदय और सूर्यास्त पर</string>
     <string name="every_look_page_shows_home_the">हर लुक पेज होम, प्लेयर और बोल को आपके बदलने के साथ दिखाता है; पहले जैसा करें कोई बदलाव वापस लेता है</string>
-    <string name="customize_by_tapping_hold_the_settings">टैप करके कस्टमाइज़ करें: सेटिंग टैब दबाकर रखें, या Vibes में इसे चालू करें, फिर मिनी प्लेयर, टैब बार, प्लेयर या होम के किसी सेक्शन पर टैप करें</string>
-    <string name="settings_customize_prism_player_or_player">सेटिंग → प्लेयर, या खुद प्लेयर पर ⋯ → प्लेयर की सेटिंग।</string>
+    <string name="customize_by_tapping_hold_the_settings">Touch Up: सेटिंग टैब दबाकर रखें, या Vibes में इसे चालू करें, फिर मिनी प्लेयर, टैब बार, प्लेयर या होम के किसी सेक्शन पर टैप करें</string>
+    <string name="settings_customize_prism_player_or_player">सेटिंग → Style Studio → Player Desk, या खुद प्लेयर पर ⋯ → प्लेयर की सेटिंग।</string>
     <string name="layouts_standard_a_big_cover_lyrics">लेआउट: स्टैंडर्ड, बड़ा कवर, पहले बोल, मिनिमल, विनाइल या कैसेट (गाना चलने पर ये घूमते हैं)</string>
     <string name="a_visualizer_if_you_d_like">अगर आप चाहें तो एक विज़ुअलाइज़र: बार, लहर, रिंग, धड़कन या चमक (जब तक आप न चुनें, बंद)</string>
     <string name="pick_the_buttons_under_the_controls">कंट्रोल के नीचे के बटन चुनें (स्पीड उनमें से एक है), और नोटिफ़िकेशन और कार में प्ले के पास वाले दो</string>
@@ -2411,7 +2410,7 @@
     <string name="prism_tells_android_which_of_its">Aurix.Studio Android को बताता है कि उसके कौन से हिस्से पहले से तैयार करने हैं, और बैनर से आने वाले अपडेट तैयार होकर आते हैं, इसलिए वे अब धीमे नहीं चलते</string>
     <string name="less_work_while_lists_scroll_while">सूचियां स्क्रॉल करते समय, खोज में टाइप करते समय और गाना चलते समय कम काम</string>
     <string name="if_something_still_stutters_settings_backup">अगर कुछ अब भी अटकता है, तो सेटिंग → बैकअप &amp; जानकारी → डायग्नोस्टिक्स नोट करता है कि कहां हुआ, शेयर करने के लिए</string>
-    <string name="settings_customize_prism_lyrics_how_your">सेटिंग → बोल &amp; Open Mic: आपके बोल कैसे दिखें, हर विकल्प के उदाहरण के साथ।</string>
+    <string name="settings_customize_prism_lyrics_how_your">सेटिंग → Style Studio → Lyrics Desk: आपके बोल कैसे दिखें, हर विकल्प के उदाहरण के साथ।</string>
     <string name="six_styles_prism_classic_karaoke_bold">छह स्टाइल: Aurix.Studio, क्लासिक कराओके, बोल्ड कार्ड, चमक, टाइपराइटर और शांत</string>
     <string name="the_sung_line_and_the_others">गाई जा रही लाइन और बाकी लाइनें सफ़ेद, आपकी रोशनी, एक्सेंट, कवर के रंग या आपके अपने रंग में</string>
     <string name="weight_line_spacing_how_dim_the">मोटाई, लाइनों के बीच जगह, बाकी लाइनें कितनी धीमी हों, ब्लर की तीव्रता, कैपिटल अक्षर और परछाई</string>
@@ -2421,11 +2420,11 @@
     <string name="a_few_things_you_asked_for">कुछ चीज़ें जो आपने मांगी थीं।</string>
     <string name="library_history_what_you_played_by">लाइब्रेरी → इतिहास: आपने क्या सुना, दिन के हिसाब से, इस फ़ोन पर या आपके खाते पर</string>
     <string name="liked_a_song_and_its_video">कोई गाना और उसका वीडियो पसंद किया? ये एक बार, गाने के रूप में दिखते हैं</string>
-    <string name="prism_s_own_volume_apart_from">Aurix.Studio का अपना वॉल्यूम, फ़ोन से अलग (सेटिंग → प्लेयर)</string>
-    <string name="hide_the_status_bar_customize_prism">स्टेटस बार छिपाएं (सेटिंग → टैब &amp; मिनी प्लेयर)</string>
+    <string name="prism_s_own_volume_apart_from">Aurix.Studio का अपना वॉल्यूम, फ़ोन से अलग (सेटिंग → Style Studio → Player Desk)</string>
+    <string name="hide_the_status_bar_customize_prism">स्टेटस बार छिपाएं (सेटिंग → Style Studio → Bar Desk)</string>
     <string name="settings_pages_are_tidier_tap_beside">सेटिंग पेज ज़्यादा साफ़-सुथरे हैं: जानकारी के लिए किसी सेटिंग के पास ⓘ पर टैप करें</string>
     <string name="library_s_tiles_the_edit_button">लाइब्रेरी की टाइलें: लाइब्रेरी में सबसे ऊपर का एडिट बटन</string>
-    <string name="customize_home_the_button_at_the">होम कस्टमाइज़ करें (होम में सबसे ऊपर का बटन) में और भी बहुत कुछ है।</string>
+    <string name="customize_home_the_button_at_the">Home Mixer (होम में सबसे ऊपर का बटन) में और भी बहुत कुछ है।</string>
     <string name="hold_any_album_playlist_artist_or">किसी भी एल्बम, प्लेलिस्ट, कलाकार या मिक्स को दबाकर रखें → होम पर पिन करें: उसका अपना सेक्शन</string>
     <string name="sections_from_your_own_listening_liked">आपके अपने सुनने से सेक्शन: इस महीने पसंद किए गए, डाउनलोड जो आपने नहीं सुने, किसी साल में सबसे ज़्यादा सुने गए</string>
     <string name="rename_any_section_leave_youtube_music">किसी भी सेक्शन का नाम बदलें; YouTube Music के वीडियो या पॉडकास्ट सेक्शन छोड़ें</string>
@@ -2443,7 +2442,7 @@
     <string name="artists_and_songs_with_their_pictures">टाइप करते समय कलाकार और गाने उनकी तस्वीरों के साथ</string>
     <string name="results_already_in_your_library_right">आपकी लाइब्रेरी में पहले से मौजूद नतीजे, टॉप नतीजे के ठीक बाद</string>
     <string name="settings_are_sorted_by_what_they">सेटिंग इस हिसाब से लगी हैं कि वे क्या करती हैं।</string>
-    <string name="everything_about_how_prism_looks_is">Aurix.Studio कैसा दिखे, इसके बारे में सब कुछ इसे अपना बनाएं के नीचे है</string>
+    <string name="everything_about_how_prism_looks_is">Aurix.Studio कैसा दिखे, इसके बारे में सब कुछ Style Studio के नीचे है</string>
     <string name="gestures_and_buttons_in_controls_gestures">जेस्चर और बटन सुनना के नीचे</string>
     <string name="every_mobile_data_choice_on_one">मोबाइल डेटा का हर विकल्प एक ही पेज पर</string>
     <string name="android_auto_speakers_and_last">Android Auto, स्पीकर और Last.fm कनेक्शन के नीचे</string>
@@ -2457,7 +2456,7 @@
     <string name="from_your_requests">आपकी मांगों से।</string>
     <string name="rearrange_your_playlists_songs_rearrange_songs">अपनी प्लेलिस्ट के गानों का क्रम बदलें: ⋯ → गानों का क्रम बदलें</string>
     <string name="swipe_a_song_out_of_the">कतार से गाना स्वाइप करके हटाएं, खोलने के लिए मिनी प्लेयर ऊपर स्वाइप करें</string>
-    <string name="the_light_from_the_playing_cover">चल रहे कवर से रोशनी: थीम &amp; रंग → रोशनी → कवर से</string>
+    <string name="the_light_from_the_playing_cover">चल रहे कवर से रोशनी: Color Desk → रोशनी → कवर से</string>
     <string name="ribbons_a_progress_bar_with_strands">रिबन, साथ-साथ बहते धागों वाला प्रोग्रेस बार</string>
     <string name="a_bold_title_on_the_player">प्लेयर पर बोल्ड टाइटल, पूरे एल्बम एक प्लेलिस्ट में, और शेयर करने के लिए YouTube लिंक</string>
     <string name="settings_playback_sound">सेटिंग → प्लेबैक, और सेटिंग → साउंड &amp; क्वालिटी।</string>
@@ -2467,7 +2466,7 @@
     <string name="your_own_equalizer_presets_shared_as">आपके अपने इक्वलाइज़र प्रीसेट, कोड के रूप में शेयर किए, एक कार के लिए और एक आपके ईयरबड के लिए</string>
     <string name="fades_for_the_sleep_timer_and">स्लीप टाइमर और रोकने-चलाने के लिए फ़ेड</string>
     <string name="liked_how_prism_1_6_looked">Aurix.Studio 1.6 का रूप पसंद था? वह वापस आ गया है, एक विकल्प के रूप में।</string>
-    <string name="the_classic_look_customize_prism_looks">क्लासिक Vibe: सेटिंग → Vibe</string>
+    <string name="the_classic_look_customize_prism_looks">क्लासिक Vibe: सेटिंग → Style Studio → Vibe</string>
     <string name="or_only_its_icons_its_bold">या सिर्फ़ इसके आइकन, इसका बोल्ड टाइप या इसके सादे कंट्रोल</string>
     <string name="the_player_s_buttons_apart_instead">प्लेयर के बटन कैप्सूल में नहीं, अलग-अलग</string>
     <string name="last_fm_scrobbling_devices_connections_and">Last.fm स्क्रॉबलिंग (खाते &amp; शेयरिंग)</string>
@@ -2501,7 +2500,7 @@
     <string name="go_to">%1$s पर जाएं</string>
     <string name="shuffle">शफ़ल करें</string>
     <string name="remove_from_library">लाइब्रेरी से हटाएं</string>
-    <string name="play_as_a_dj_set">DJ सेट के रूप में चलाएं</string>
+    <string name="play_as_a_dj_set">AI DJ के साथ चलाएं</string>
     <string name="save_a_copy_as_a_prism">Aurix.Studio प्लेलिस्ट के रूप में कॉपी सेव करें</string>
     <string name="unpin_from_home">होम से अनपिन करें</string>
     <string name="pin_to_home">होम पर पिन करें</string>
@@ -2547,7 +2546,7 @@
     <string name="unpair">%1$s अनपेयर करें</string>
     <string name="forget">%1$s भूलें</string>
     <string name="look_now">अभी देखें</string>
-    <string name="customize_home_2">होम कस्टमाइज़ करें</string>
+    <string name="customize_home_2">Home Mixer</string>
     <string name="dismiss">खारिज करें</string>
     <string name="sign_in_to_import_playlists">प्लेलिस्ट इंपोर्ट करने के लिए साइन इन करें</string>
     <string name="imported_playlists_go_to_your_youtube">इंपोर्ट की गई प्लेलिस्ट आपके YouTube Music खाते में जाती हैं, फिर Aurix.Studio में दिखती हैं।</string>
@@ -2635,7 +2634,6 @@
     <string name="repeat">रिपीट</string>
     <string name="close_lyrics">बोल बंद करें</string>
     <string name="speed_pitch_pitch_moved">स्पीड &amp; पिच, पिच बदली हुई</string>
-    <string name="dj_mode_off">AI DJ बंद</string>
     <string name="dj_mode">AI DJ</string>
     <string name="other_bluetooth_devices">दूसरे Bluetooth डिवाइस</string>
     <string name="ones_that_aren_t_connected_yet">जो अभी कनेक्ट नहीं हैं</string>
@@ -2698,7 +2696,6 @@
     <string name="search_for_it">इसे खोजें</string>
     <string name="recently_opened">हाल ही में खोले गए</string>
     <string name="recent_searches">हाल की खोजें</string>
-    <string name="moods_genres_for_you">आपके लिए मूड &amp; शैलियां</string>
     <string name="prism_playback_diagnostics">Aurix.Studio प्लेबैक डायग्नोस्टिक्स</string>
     <string name="now_playing">अभी चल रहा है</string>
     <string name="next_in_queue">कतार में अगला</string>
@@ -3891,9 +3888,6 @@
     <string name="season_info">सिर्फ़ इसी महीने के लिए। महीना खत्म होने पर Aurix.Studio आपके पिछले Vibe पर लौट जाता है।</string>
     <string name="season_over_back_to">%1$s खत्म: %2$s पर वापस</string>
     <string name="season_over_backgrounds">%1$s खत्म: इसका बैकग्राउंड हटा दिया गया</string>
-    <string name="holiday_mode">त्योहार मोड</string>
-    <string name="holiday_mode_harvest">थैंक्सगिविंग के लिए त्योहार मोड चालू करें? आपके संगीत के पीछे गिरते पत्तों, टर्की, पाई और कद्दू के साथ Aurix.Studio पतझड़ के रंगों में रंग जाता है। आपका अपना लुक 1 दिसंबर को लौट आता है।</string>
-    <string name="holiday_mode_holiday">क्रिसमस के लिए त्योहार मोड चालू करें? आपके संगीत के पीछे बर्फ़बारी, पेड़, सजावट और तोहफ़ों के साथ Aurix.Studio लाल, हरा और सुनहरा हो जाता है। आपका अपना लुक 1 जनवरी को लौट आता है।</string>
     <string name="section_holiday_music">छुट्टियों का संगीत</string>
     <string name="section_thanksgiving">थैंक्सगिविंग</string>
     <string name="holiday_mixes_strapline">सीज़न के लिए मिक्स, Aurix.Studio की ओर से</string>
@@ -4235,10 +4229,7 @@
         <item quantity="other">%1$s नई · पहले लाई गई प्लेलिस्ट में जोड़ने के लिए %2$s गाने</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue">कतार में DJ बटन</string>
     <string name="dj_in_the_queue_detail">कतार के ऊपर, सेव करें और साफ़ करें के बगल में</string>
-    <string name="dj_in_the_queue_info">बंद होने पर कतार के ऊपर ज़्यादा जगह रहती है। AI DJ फिर भी प्लेयर के बटनों में से एक हो सकता है (प्लेयर पर क्या दिखे)।</string>
-    <string name="dj_in_the_queue_keywords">dj मोड बटन कतार ऊपर जगह छिपाएं</string>
     <string name="menu_lyrics_only_way">जब तक प्लेयर से बोल तक पहुंचने का यही अकेला रास्ता है, तब तक यह रहता है</string>
     <string name="smart_downloads_offer_title">ज़रूरत से पहले गाने डाउनलोड कर लें?</string>
     <string name="smart_downloads_offer_body">Offline Boost वे गाने ऑफ़लाइन तैयार रखता है जिन्हें आप शायद चलाएंगे: 1 GB तक, Wi-Fi पर। इसे कभी भी सेटिंग → डाउनलोड &amp; डेटा में बदलें।</string>
@@ -4437,7 +4428,7 @@
     <string name="tour_182_lock_point_2">सिर्फ़ जो चल रहा है उसे नियंत्रित करता है: लॉक में और कुछ नहीं खुलता</string>
     <string name="tour_182_lock_point_3">गाने का नाम और कवर छिपा सकता है</string>
     <string name="tour_182_discover_title">कुछ नया खोजें</string>
-    <string name="tour_182_discover_body">होम को अपनी पसंद का बनाएँ में जोड़ने के लिए तीन नए सेक्शन, और रेडियो जिन्हें आप दिशा दे सकते हैं।</string>
+    <string name="tour_182_discover_body">Home Mixer में जोड़ने के लिए तीन नए सेक्शन, और रेडियो जिन्हें आप दिशा दे सकते हैं।</string>
     <string name="tour_182_discover_new">First Listen: वे गाने जो आपने कभी नहीं सुने, हर सोमवार नए</string>
     <string name="tour_182_discover_deep">Hidden Gems: आपके पसंदीदा कलाकारों के एल्बम ट्रैक</string>
     <string name="tour_182_discover_day">Time Machine: पिछले सालों में आपने इस तारीख़ को क्या सुना</string>
@@ -4482,7 +4473,7 @@
     <string name="glass_blur">ब्लर</string>
     <string name="glass_blur_info">काँच के पीछे के रंग कितने फैलते हैं। टेक्स्ट जैसी छोटी चीज़ें लिक्विड ग्लास के पीछे हल्की रूपरेखा बनाए रखती हैं, चाहे यह कितना भी बढ़ा लें; फ़्रॉस्टेड ग्लास उन्हें भी घोल देता है। 100% Aurix.Studio का अपना मान है। इससे ऊपर धीमे फ़ोन पर ज़्यादा मेहनत लगती है।</string>
     <string name="glass_frost">फ़्रॉस्ट</string>
-    <string name="glass_frost_info">काँच पर परदा कितना मोटा है: कम हो तो उसके पीछे का ज़्यादा हिस्सा दिखता है, ज़्यादा हो तो लाइट मोड में दूधिया और डार्क मोड में गहरा हो जाता है, और भरी-भरी तस्वीरों पर पढ़ना आसान होता है। 100% Aurix.Studio का अपना मान है। जिस टैब बार का अपना बैकग्राउंड हो (टैब &amp; मिनी प्लेयर → नेविगेशन बार), वह वही बैकग्राउंड रखता है।</string>
+    <string name="glass_frost_info">काँच पर परदा कितना मोटा है: कम हो तो उसके पीछे का ज़्यादा हिस्सा दिखता है, ज़्यादा हो तो लाइट मोड में दूधिया और डार्क मोड में गहरा हो जाता है, और भरी-भरी तस्वीरों पर पढ़ना आसान होता है। 100% Aurix.Studio का अपना मान है। जिस टैब बार का अपना बैकग्राउंड हो (Bar Desk → नेविगेशन बार), वह वही बैकग्राउंड रखता है।</string>
     <string name="glass_needs_android_12">इनके लिए वह ब्लर चाहिए जो Android 12 के साथ आया। इस फ़ोन पर बार ठोस हैं, इसलिए ब्लर या फ़्रॉस्ट सेटिंग के बदलने के लिए कुछ नहीं है।</string>
     <string name="glass_on_more_of_the_screen">स्क्रीन के ज़्यादा हिस्से पर ग्लास</string>
     <string name="glass_on_more_of_the_screen_detail">कार्ड, चिप, गोल बटन और पहले जैसा करें बार</string>
@@ -4796,7 +4787,6 @@
     <string name="settings_player_while_panels_open">जब बोल या कतार खुली हो</string>
     <string name="settings_player_in_the_queue">कतार में</string>
     <string name="settings_player_queue_headings">हेडिंग</string>
-    <string name="settings_player_queue_dj">DJ बटन</string>
     <string name="settings_player_queue_lengths">गानों की लंबाई</string>
     <string name="settings_player_queue_move_played">चल चुके गाने खिसकाएं</string>
     <string name="settings_player_queue_tidier">कम बटन</string>
@@ -4809,8 +4799,8 @@
     <string name="settings_player_chip_info">%1$s: %2$s</string>
     <string name="root_app">ऐप</string>
     <string name="root_listening">सुनना</string>
-    <string name="root_theme_colors">थीम &amp; रंग</string>
-    <string name="root_text_icons">टेक्स्ट &amp; आइकन</string>
+    <string name="root_theme_colors">Color Desk</string>
+    <string name="root_text_icons">Type Desk</string>
     <string name="root_sound_quality">साउंड &amp; क्वालिटी</string>
     <string name="root_gestures_buttons">जेस्चर &amp; बटन</string>
     <string name="root_downloads_data">डाउनलोड &amp; डेटा</string>
@@ -4959,7 +4949,6 @@
     <string name="saved_copy_plays_its_format">इस फ़ोन में सहेजी गई कॉपी उसी फ़ॉर्मैट में चलती है जिसमें वह सहेजी गई थी: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">Premium की सबसे अच्छी क्वालिटी आपकी मोबाइल डेटा क्वालिटी (%1$s) की वजह से रुकी है; Wi-Fi पर वह चलती है</string>
     <string name="mix_why_last">पिछली बार: %1$s</string>
-    <string name="mix_why_last_blend">पिछले गाने आपस में क्यों नहीं मिले</string>
     <string name="mix_why_nothing_next">कतार में अगला कुछ नहीं था।</string>
     <string name="mix_why_repeat_one">एक रिपीट करें चालू है।</string>
     <string name="mix_why_same_song">अगला गाना वही था।</string>
@@ -5093,9 +5082,6 @@
     <string name="first_steps_looks">सब कुछ आपके अंदाज़ में दिख सकता है।</string>
     <string name="first_steps_closing">शुरुआत बस इतनी है। बाकी सब Handbook में है, जब चाहें देखें।</string>
     <string name="first_steps_open_guide">Handbook खोलें</string>
-    <string name="welcome_line_music">आपका YouTube Music, बिना विज्ञापनों की रुकावट के</string>
-    <string name="welcome_line_lyrics">गाने के साथ चलते बोल</string>
-    <string name="welcome_line_looks">Vibes, साउंड और ऐसा प्लेयर जिसे आप अपना बना सकें</string>
     <string name="whats_new">नया क्या है</string>
     <string name="back_to_whats_new">नया क्या है पर वापस जाएं</string>
     <string name="whats_new_in_the_guide">हर टिप Handbook में भी है: सेटिंग → बैकअप &amp; जानकारी।</string>
@@ -5131,7 +5117,7 @@
     <string name="guide_how_library">आपके पसंद किए गाने यहां रहते हैं।</string>
     <string name="tour_188_also_about">एक छोटा टूर, और कुछ छोटी बातें।</string>
     <string name="tour_188_also_guide">नए लोगों के लिए Quick Start, और Handbook: हर टिप विषय के अनुसार, सेटिंग → बैकअप &amp; जानकारी में</string>
-    <string name="tour_188_also_sing">%1$s (बोल &amp; Open Mic): बोल के नीचे का माइक्रोफ़ोन छिपाएं</string>
+    <string name="tour_188_also_sing">%1$s (Lyrics Desk): बोल के नीचे का माइक्रोफ़ोन छिपाएं</string>
     <string name="tour_188_also_radio">रेडियो शुरू होने पर \"%1$s\" यही बताता है</string>
     <string name="tour_188_also_tv">टीवी पर, सेटिंग → स्टोरेज → %1$s। और आपकी रिपोर्ट से मिले सुधार</string>
     <!-- 1.8.8 tour and fixes -->
@@ -5196,7 +5182,6 @@
     <string name="video_controls_always_shown">हमेशा दिखें</string>
     <string name="supporters_line">वे लोग जो Aurix.Studio को चलाए रखने में मदद करते हैं</string>
     <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
-    <string name="equalizer_info">प्रीसेट या अपने बैंड से आवाज़ को ढालें। यह Aurix.Studio में बजने वाली हर चीज़ पर लागू होता है।</string>
     <plurals name="buttons_and_n_more">
         <item quantity="one">%1$s और %2$d और</item>
         <item quantity="other">%1$s और %2$d और</item>
@@ -5457,4 +5442,28 @@
     <string name="dj_screen_footer">AI DJ मौजूदा कतार पर काम करता है। जो गाने इस फ़ोन में नहीं हैं, वे Wi-Fi का इंतज़ार करते हैं, जब तक आप मोबाइल डेटा की अनुमति न दें।</string>
     <string name="dj_screen_new_set">नया DJ सेट बनाएं</string>
     <string name="welcome_message">Aurix.Studio में आपका स्वागत है।</string>
+    <string name="welcome_go_on">बिना अकाउंट के आगे बढ़ें</string>
+    <string name="dj_ready">शुरू करने के लिए तैयार</string>
+    <string name="dj_start">AI DJ शुरू करें</string>
+    <string name="dj_start_title">AI DJ खुद संगीत चुनता है</string>
+    <string name="dj_start_info">एक टैप: यह आपकी पसंद के गाने चुनता है, उन्हें ऐसे क्रम में लगाता है जो आपस में घुलें, और मिक्स करता है।</string>
+    <string name="dj_finding">गाने ढूंढे जा रहे हैं…</string>
+    <string name="dj_start_failed">शुरू करने के लिए गाने नहीं मिले। अपना कनेक्शन जांचें और फिर कोशिश करें।</string>
+    <string name="tune_to_a_mood">मूड चुनें</string>
+    <string name="ai_eq_waiting">आपके अगले गाने के साथ शुरू होगा</string>
+    <string name="ai_eq_listening">यह गाना सुना जा रहा है…</string>
+    <string name="ai_eq_flat">इस गाने का संतुलन पहले से अच्छा है</string>
+    <string name="ai_eq_tuned">इस गाने के हिसाब से सेट</string>
+    <string name="ai_eq_info">यह हर गाने को बजते समय सुनता है और बेस, आवाज़ और ट्रेबल को उसके हिसाब से सेट करता है। यह सब आपके फ़ोन पर ही होता है।</string>
+    <string name="ai_eq_by_hand">आवाज़ खुद सेट करें</string>
+    <string name="ai_eq_by_hand_info">यह चालू रहने पर आपके अपने बैंड और टोन इस्तेमाल होते हैं, और AI Equalizer रुका रहता है।</string>
+    <string name="vibes_plain">एक टैप में पूरा लुक</string>
+    <string name="plain_colors">थीम &amp; रंग</string>
+    <string name="plain_text">टेक्स्ट &amp; आइकन</string>
+    <string name="plain_player">प्लेयर</string>
+    <string name="plain_lyrics">बोल &amp; Open Mic</string>
+    <string name="plain_home">होम &amp; लाइब्रेरी</string>
+    <string name="plain_bars">टैब &amp; मिनी प्लेयर</string>
+    <string name="style_studio">Style Studio</string>
+    <string name="player_desk">Player Desk</string>
 </resources>

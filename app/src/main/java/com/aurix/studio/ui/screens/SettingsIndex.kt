@@ -75,7 +75,7 @@ object SettingNeeds {
  */
 object SettingsIndex {
     /** A line per page of the map: found by its name, the old pages' names and what those pages were looked for by. */
-    private fun pageEntry(page: SettingsPageId) = SettingEntry(page, "", page.title, page.oldNames + " " + page.words)
+    private fun pageEntry(page: SettingsPageId) = SettingEntry(page, "", page.title, page.oldNames + " " + page.words + " " + page.plain + " " + page.group.title)
 
     val entries: List<SettingEntry> by lazy {
         rootIndex + SettingsPageId.entries.map { pageEntry(it) } + SettingsPageId.entries.flatMap { it.index }
@@ -101,7 +101,7 @@ object SettingsIndex {
     private val prepared: List<Prepared> by lazy {
         entries.map { e ->
             // A page's old names count for everything on it ("playback & sound equalizer" still finds the Equalizer).
-            val pageWords = e.routeTitle ?: e.page?.let { it.title + " " + it.oldNames } ?: tr(R.string.settings)
+            val pageWords = e.routeTitle ?: e.page?.let { it.title + " " + it.oldNames + " " + it.plain } ?: tr(R.string.settings)
             Prepared(e, SearchRank.norm(e.title), SearchRank.norm("${e.title} ${e.group} $pageWords ${e.keywords}"))
         }
     }

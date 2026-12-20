@@ -3,15 +3,9 @@ package com.aurix.studio.ui.screens
 import com.aurix.studio.R
 import com.aurix.studio.tr
 import android.content.Context
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,7 +18,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -40,15 +33,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.data.innertube.InnerTube
@@ -57,7 +41,6 @@ import com.aurix.studio.data.model.ArtistItem
 import com.aurix.studio.data.model.BrowseItem
 import com.aurix.studio.data.model.MoodItem
 import com.aurix.studio.data.model.PlaylistItem
-import com.aurix.studio.data.model.PodcastItem
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.data.model.SongItem
 import com.aurix.studio.data.prefs.SearchSection
@@ -65,16 +48,11 @@ import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Load
 import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.ItemCard
-import com.aurix.studio.ui.components.PrismChip
 import com.aurix.studio.ui.components.PrismTextButton
 import com.aurix.studio.ui.components.SectionHeader
-import com.aurix.studio.ui.theme.BackdropKind
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTokens
-import com.aurix.studio.ui.theme.drawPattern
-import com.aurix.studio.ui.theme.lit
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 
@@ -131,34 +109,30 @@ object SearchMemory {
     }
 }
 
+/** How many recent searches show before "Show all". */
+internal const val RECENT_ROWS = 5
+
 /**
- * Search before you type (1.7.6, plan H8): your own way in rather than YouTube's. What you opened last (by its picture)
- * and your searches, your artists, and the moods and genres as Prism-drawn tiles. The sections can be shown, hidden and
- * put in order (Arrange).
+ * Recent searches (#477): the newest [RECENT_ROWS] first, the rest of the kept ones behind "Show all". A tap searches
+ * again, the arrow puts the words in the box to change them ([onFill]), a long press takes one away, "Clear all" every one.
  */
-/**
- * Recent searches as chips (#477): the newest [RecentSearches.SHOWN] first, the rest of the kept ones behind "Show all";
- * a long press takes one away, "Clear all" every one.
- */
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-internal fun RecentSearchChips(recents: List<String>, onPick: (String) -> Unit, onRemove: (String) -> Unit, onClearAll: () -> Unit) {
+internal fun RecentSearchRows(recents: List<String>, onPick: (String) -> Unit, onFill: (String) -> Unit, onRemove: (String) -> Unit, onClearAll: () -> Unit) {
     var all by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-    androidx.compose.foundation.layout.Column {
-    FlowRow(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        (if (all) recents else recents.take(RecentSearches.SHOWN)).forEach { r ->
-            // The chip takes the long press itself: wrapped in another clickable, its own click ate it.
-            PrismChip(false, { onPick(r) }, r, icon = PrismIcons.History, onLongClick = { onRemove(r) }, onLongClickLabel = tr(R.string.remove))
+    Column {
+        (if (all) recents else recents.take(RECENT_ROWS)).forEach { r -> SuggestionRow(PrismIcons.History, r, onFill, onLongClick = { onRemove(r) }) { onPick(r) } }
+        Row(Modifier.padding(horizontal = 8.dp)) {
+            if (!all && recents.size > RECENT_ROWS) PrismTextButton({ all = true }) { Text(tr(R.string.show_all)) }
+            PrismTextButton(onClearAll) { Text(tr(R.string.clear_all)) }
         }
-    }
-    androidx.compose.foundation.layout.Row(Modifier.padding(horizontal = 8.dp)) {
-        if (!all && recents.size > RecentSearches.SHOWN) com.aurix.studio.ui.components.PrismTextButton({ all = true }) { Text(tr(R.string.show_all)) }
-        com.aurix.studio.ui.components.PrismTextButton(onClearAll) { Text(tr(R.string.clear_all)) }
-    }
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+/**
+ * Search before you type: the four languages' keys and the mood tuner at the top, then your own way back in (what you
+ * opened last and your searches), your artists, and the genres. The sections can be shown, hidden and put in order
+ * (Arrange); the tuner goes with the moods.
+ */
 @Composable
 internal fun SearchLanding(
     recents: List<String>,
@@ -166,6 +140,8 @@ internal fun SearchLanding(
     bottomPadding: Dp,
     opened: List<OpenedItem>,
     onPick: (String) -> Unit,
+    /** Puts a search's words in the box, to be changed. */
+    onFill: (String) -> Unit,
     onRemove: (String) -> Unit,
     onClearAll: () -> Unit,
     onForget: (OpenedItem) -> Unit,
@@ -184,6 +160,12 @@ internal fun SearchLanding(
     com.aurix.studio.ui.components.KeepAtTopUntilScrolled(listState)
 
     LazyColumn(Modifier.fillMaxSize().testTag("searchLanding"), state = listState, contentPadding = PaddingValues(bottom = bottomPadding + 16.dp)) {
+        item(key = "languages") { LanguageKeys({ onPick(it.searches.first()) }, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
+        val groups = (moods.state as? Load.Ok)?.value?.let { moodGroups(it, tr(R.string.for_you)).filter { g -> g.second.isNotEmpty() } }
+        // Switched off while the moods load; gone when there are none (offline).
+        if (SearchSection.MOODS in settings.searchSections && groups?.isEmpty() != true) item(key = "tuner") {
+            Box(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp), contentAlignment = Alignment.TopCenter) { MoodTuner(groups?.first()?.second.orEmpty(), onMood) }
+        }
         settings.searchSections.forEach { section ->
             when (section) {
                 SearchSection.RECENT -> {
@@ -200,7 +182,7 @@ internal fun SearchLanding(
                     }
                     if (recents.isNotEmpty()) {
                         item(key = "recents-h") { SectionHeader(tr(R.string.recent_searches)) }
-                        item(key = "recents") { RecentSearchChips(recents, onPick, onRemove, onClearAll) }
+                        item(key = "recents") { RecentSearchRows(recents, onPick, onFill, onRemove, onClearAll) }
                     }
                 }
                 SearchSection.ARTISTS -> if (artists.isNotEmpty()) {
@@ -211,10 +193,8 @@ internal fun SearchLanding(
                         }
                     }
                 }
-                SearchSection.MOODS -> {
-                    val ranked = (moods.state as? Load.Ok)?.value ?: return@forEach
-                    moodSections(moodGroups(ranked, tr(R.string.for_you)), onMore = { nav.go(Routes.MOODS) }, onMood = onMood)
-                }
+                // The first group is on the tuner, at the top.
+                SearchSection.MOODS -> genreSections(groups.orEmpty().drop(1), onMore = { nav.go(Routes.MOODS) }, onMood = onMood)
                 // One line, so the page people know stays as it is: it can be moved or hidden with the rest (Arrange).
                 SearchSection.EXPLORE -> item(key = "explore") {
                     SectionHeader(tr(R.string.explore), strapline = tr(R.string.explore_strapline), onMore = { nav.go(Routes.EXPLORE) })
@@ -244,21 +224,21 @@ internal fun moodGroups(ranked: com.aurix.studio.data.RankedCategories, forYou: 
 }
 
 /**
- * The mood groups as rows of two tiles under their headings. Keyed by the group's place, not its title (#346: two
- * groups both titled "Per te" crashed Search with "Key was already used").
+ * The genres, two beside each other under their headings. Keyed by the group's place, not its title (#346: two groups
+ * both titled "Per te" crashed Search with "Key was already used").
  */
-internal fun androidx.compose.foundation.lazy.LazyListScope.moodSections(
+internal fun androidx.compose.foundation.lazy.LazyListScope.genreSections(
     groups: List<Pair<String, List<MoodItem>>>,
     onMore: () -> Unit,
     onMood: (MoodItem) -> Unit,
 ) {
     groups.forEachIndexed { g, (title, tiles) ->
         if (tiles.isEmpty()) return@forEachIndexed
-        item(key = "mh:$g") { SectionHeader(if (g == 0) tr(R.string.moods_genres_for_you) else title, onMore = onMore) }
+        item(key = "mh:$g") { SectionHeader(title, onMore = onMore) }
         tiles.chunked(2).forEachIndexed { i, pair ->
             item(key = "m:$g:$i") {
-                Row(Modifier.padding(horizontal = 16.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    pair.forEach { mood -> PrismMoodTile(mood, Modifier.weight(1f)) { onMood(mood) } }
+                Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    pair.forEach { mood -> GenreSpine(mood, Modifier.weight(1f)) { onMood(mood) } }
                     if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
             }

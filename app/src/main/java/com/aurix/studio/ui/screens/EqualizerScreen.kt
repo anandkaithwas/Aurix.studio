@@ -71,16 +71,26 @@ fun EqualizerScreen(bottomPadding: Dp) {
     var eq by remember { mutableStateOf(saved) }
     fun update(new: EqSettings) { eq = new; c.settings.setEq(new) }
 
+    val heard by c.aiEq.state.collectAsState()
+    val song by c.player.currentSong.collectAsState()
     com.aurix.studio.ui.components.SubPage(
-        tr(R.string.equalizer), bottomPadding,
-        subtitle = if (eq.enabled) tr(R.string.on, EqPresets.label(eq.preset)) else tr(R.string.off),
-        horizontalPadding = 16.dp, spacing = 22.dp,
-        actions = { PrismSwitch(eq.enabled, { update(eq.copy(enabled = it)) }) },
+        tr(R.string.equalizer), bottomPadding, horizontalPadding = 16.dp, spacing = 22.dp,
+        actions = { OnAirSwitch(eq.aiOn, enabled = true, name = tr(R.string.equalizer), tag = "aiEqToggle") { on -> update(eq.withAi(on)) } },
     ) {
-            // Correction for the headphones themselves comes first (it's applied first, and it's on its own switch).
+            item {
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    AiEqPanel(eq.aiOn, eq.aiAmount, heard, song, { update(eq.copy(aiAmount = it)) })
+                    Text(
+                        tr(R.string.ai_eq_info), Modifier.fillMaxWidth().padding(horizontal = 8.dp), style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            // Correction for the headphones themselves (it's on its own switch, and works with either equalizer).
             item { HeadphoneCorrection() }
             item {
                 Group(tr(R.string.t_10_band_equalizer, EqPresets.label(eq.preset))) {
+                    com.aurix.studio.ui.screens.settings.SwitchRow(tr(R.string.ai_eq_by_hand), eq.enabled, info = tr(R.string.ai_eq_by_hand_info)) { update(eq.copy(enabled = it)) }
                     EqRefusedLine(eq.enabled)
                     EqGraph(eq, Modifier.fillMaxWidth().height(240.dp).padding(horizontal = 8.dp)) { band, db ->
                         update(eq.copy(enabled = true, preset = tr(R.string.custom), bands = eq.bands.toMutableList().also { it[band] = db }))

@@ -102,7 +102,7 @@
     <string name="save">Mentés</string>
     <string name="cancel">Mégse</string>
     <string name="share_2">%1$s megosztása</string>
-    <string name="scan_it_in_prism_settings_customize">Olvasd be a Aurix.Studioben: Beállítások → Vibe → Vibe beszerzése</string>
+    <string name="scan_it_in_prism_settings_customize">Olvasd be a Aurix.Studioben: Beállítások → Style Studio → Vibe → Vibe beszerzése</string>
     <string name="too_much_for_a_qr_code">Túl sok egy QR-kódhoz: küldd szövegként vagy fájlként</string>
     <string name="codes_leave_out_photos_and_your">A kódok kihagyják a fotókat és a saját betűtípusodat; egy fájl ezeket is viheti.</string>
     <string name="here_s_my_prism_look_share">Itt a Aurix.Studio-Vibe: „%1$s”. Oszd meg ezt az üzenetet a Aurix.Studiomel, hogy megnézd:\n\n%2$s</string>
@@ -421,7 +421,7 @@
     <string name="point_at_your_friend_s_blend">Irányítsd a barátod Duo Mix-kódjára</string>
     <string name="prism_needs_the_camera_to_scan">A Aurix.Studionek kamera kell a kód beolvasásához</string>
     <string name="allow_the_camera">Kamera engedélyezése</string>
-    <string name="customize_home">Kezdőlap testreszabása</string>
+    <string name="customize_home">Home Mixer</string>
     <string name="tv_home_editor_how">Az OK megjeleníti vagy elrejti a sort. Áthelyezéshez válaszd mellette az Áthelyezést (vagy tartsd lenyomva az OK-t), majd Fel vagy Le.</string>
     <string name="tv_home_moving">%1$s áthelyezése: a Fel és a Le viszi, az OK leteszi.</string>
     <string name="tv_home_move">%1$s áthelyezése</string>
@@ -704,7 +704,7 @@
     <string name="top_color">Felső szín</string>
     <string name="bottom_color">Alsó szín</string>
     <string name="change_the_color">%1$s szín módosítása</string>
-    <string name="equalizer">Hangszínszabályzó</string>
+    <string name="equalizer">AI Equalizer</string>
     <string name="on">Be · %1$s</string>
     <string name="t_10_band_equalizer">10 sávos hangszínszabályzó · %1$s</string>
     <string name="custom">Egyéni</string>
@@ -984,7 +984,6 @@
     <string name="the_page_came_back_empty">Az oldal üresen jött vissza</string>
     <string name="your_music_refracted">A zenéd, a te módodon.</string>
     <string name="make_a_prism_account">Aurix.Studio Account létrehozása</string>
-    <string name="kept_on_this_phone_no_email">Ezen a telefonon tárolva. Nincs e-mail, nincs jelszó, nincs szerver.</string>
     <string name="sign_in_with_google">Bejelentkezés Google-fiókkal</string>
     <string name="northern_lights">Északi fény</string>
     <string name="prism_sample">Aurix.Studio-minta</string>
@@ -1084,7 +1083,7 @@
     <string name="in_the_middle">Középen</string>
     <string name="title_size">Cím mérete</string>
     <string name="title_weight">Cím vastagsága</string>
-    <string name="light_is_prism_s_own_and">A Vékony a Aurix.Studio sajátja, és a Szöveg és ikonok → Vastagság beállítást követi. A Félkövér az előadó nevét is vastagabbá teszi.</string>
+    <string name="light_is_prism_s_own_and">A Vékony a Aurix.Studio sajátja, és a Type Desk → Vastagság beállítást követi. A Félkövér az előadó nevét is vastagabbá teszi.</string>
     <string name="scrolling_titles">Gördülő címek</string>
     <string name="a_long_title_scrolls_across_off">A hosszú cím végiggördül (kikapcsolva …-tal végződik)</string>
     <string name="times_under_the_progress_bar">Időtartamok a folyamatjelző alatt</string>
@@ -1228,16 +1227,16 @@
     <string name="glass_backgrounds">Üveg és hátterek</string>
     <string name="blur_backgrounds_motion">elmosás hátterek mozgás blur</string>
     <string name="each_part">Részenként</string>
-    <string name="tabs_mini_player">Lapok és minilejátszó</string>
+    <string name="tabs_mini_player">Bar Desk</string>
     <string name="layout_navigation_tab_bar_bottom_bar">elrendezés navigáció lapsáv alsó sáv minilejátszó oldalak</string>
-    <string name="home_library">Kezdőlap és Könyvtár</string>
+    <string name="home_library">Home Desk</string>
     <string name="home_screen_library_look_views">kezdőlap könyvtár megjelenés nézetek</string>
     <string name="now_playing_look_layout_cover">most szól megjelenés elrendezés borító lejátszó</string>
     <string name="lyrics_look_style_colors">dalszöveg megjelenés stílus színek</string>
     <string name="looks">Vibes</string>
     <string name="theme_preset_save_switch_share_style">téma készlet mentés váltás megosztás stílus arculat look skin</string>
-    <string name="customize_this">Testreszabás</string>
-    <string name="customize_by_tapping">Testreszabás koppintással</string>
+    <string name="customize_this">Touch Up</string>
+    <string name="customize_by_tapping">Touch Up</string>
     <string name="edit_mode_customise_tap_long_press">szerkesztő mód testreszabás koppintás hosszú nyomás minilejátszó lapsáv lejátszó kezdőlap szakasz</string>
     <string name="theme_preset_paper_midnight_neon_soft">téma készlet papír éjfél neon lágy stúdió beépített</string>
     <string name="saved_theme_preset_save_rename_duplicate">mentett téma készlet mentés átnevezés másolat törlés megosztás qr kód</string>
@@ -1718,7 +1717,7 @@
     <string name="shown">Látható</string>
     <string name="customize_prism">A Aurix.Studio testreszabása</string>
     <string name="playback_sound">Lejátszás és hang</string>
-    <string name="lyrics_sing">Dalszöveg és Open Mic</string>
+    <string name="lyrics_sing">Lyrics Desk</string>
     <string name="controls_gestures">Vezérlők és mozdulatok</string>
     <string name="recommendations_replay">Ajánlások és Előzmények</string>
     <string name="downloads_storage_data">Letöltések, tárhely és adatforgalom</string>
@@ -1749,7 +1748,7 @@
     <string name="solid_bars">Tömör sávok</string>
     <string name="reduced_motion">Csökkentett mozgás</string>
     <string name="save_switch_and_share_whole_looks">Teljes Vibes mentése, váltása és megosztása; nappal és éjjel</string>
-    <string name="make_it_yours">Tedd a magadévá</string>
+    <string name="make_it_yours">Style Studio</string>
     <string name="your_music">A zenéd</string>
     <string name="devices">Eszközök</string>
     <string name="search_settings">Keresés a beállításokban</string>
@@ -1851,7 +1850,7 @@
     <string name="more_room_swipe_down_from_the">Több hely; húzd le felülről, hogy lásd</string>
     <string name="the_clock_battery_and_notification_icons">A felül lévő óra, akkumulátor és értesítési ikonok rejtve maradnak, amíg a Aurix.Studio nyitva van. Húzd le a felső széltől, és egy pillanatra megjelennek. A Theatre mode és a teljes képernyős videó a többi sávot is elrejti, mint eddig.</string>
     <string name="never_shows_only_the_icons_words">Mindig: ikonok és nevek. Kiválasztva: a név csak az aktuális fülön. Soha: csak ikonok. Csak szöveg: csak nevek.</string>
-    <string name="see_through_lets_the_page_show">Az Áttetsző átengedi az oldalt a sávon; a Tömör eltakarja. Maga az elmosás az Üvegtől jön (Téma és színek → Üveg).</string>
+    <string name="see_through_lets_the_page_show">Az Áttetsző átengedi az oldalt a sávon; a Tömör eltakarja. Maga az elmosás az Üvegtől jön (Color Desk → Üveg).</string>
     <string name="slims_down_as_you_scroll">Görgetéskor keskenyebb lesz</string>
     <string name="swipe_sideways_on_a_tab_s">Húzd oldalra egy lap oldalán</string>
     <string name="a_sideways_swipe_on_a_tab">Egy lap saját oldalán oldalra húzva a mellette lévő lapra jutsz. Az oldalra görgethető sorok (és a Könyvtár saját oldalai) megtartják a saját húzásukat.</string>
@@ -1861,7 +1860,7 @@
     <string name="swiping_left_skips_too">Balra húzva is továbblép</string>
     <string name="reset_2">Visszaállítod: %1$s?</string>
     <string name="this_page_s_look_goes_back">Az oldal megjelenése visszaáll a Aurix.Studio alapértelmezésére. Minden más megmarad, és a Visszavonás visszahozza.</string>
-    <string name="bring_it_back_from_customize_home">A Kezdőlap testreszabásából hozhatod vissza</string>
+    <string name="bring_it_back_from_customize_home">Innen hozhatod vissza: Home Mixer</string>
     <string name="undo_2">Visszavonás: %1$s</string>
     <string name="all_settings">Minden beállítás: %1$s</string>
     <string name="tick_up_to_tabs_and_hold">Jelölj be legfeljebb %1$s lapot, és tarts lenyomva egyet az áthelyezéshez; koppints egy lap nevére az átnevezéshez. Tartsd meg a Kezdőlapot, a Könyvtárat vagy a Beállításokat, hogy a Beállítások mindig elérhetők legyenek.</string>
@@ -2345,14 +2344,14 @@
     <string name="open_them_from_the_button_under">Nyisd meg a vezérlők alatti gombbal. Sok dal szóról szóra világít.</string>
     <string name="tap_a_line_to_jump_there">Koppints egy sorra, hogy oda ugorj</string>
     <string name="their_source_is_at_the_bottom">A forrásuk alul van: koppints rá egy másik választásához, vagy javítsd az időzítést a ⋯ menüből</string>
-    <string name="translate_them_or_read_other_scripts">Fordítsd le, vagy olvasd más írásrendszerek szövegét latin betűkkel (Beállítások → Dalszöveg és Open Mic)</string>
+    <string name="translate_them_or_read_other_scripts">Fordítsd le, vagy olvasd más írásrendszerek szövegét latin betűkkel (Beállítások → Style Studio → Lyrics Desk)</string>
     <string name="karaoke_with_the_song_s_own">Karaoke a dal saját zenéjével: a Aurix.Studio a telefonodon veszi ki az éneket.</string>
     <string name="with_the_lyrics_open_tap_the">Nyitott dalszövegnél koppints a jobb alsó sarokban lévő mikrofonra</string>
     <string name="hold_it_and_slide_for_how">Tartsd lenyomva, és húzd el aszerint, mennyi ének maradjon benne, vagy semmi</string>
     <string name="move_the_key_up_or_down">Vidd feljebb vagy lejjebb a hangnemet a lejátszó ⋯ → Open Mic menüjében</string>
     <string name="let_prism_mix_your_music_songs">Hagyd, hogy a Aurix.Studio keverje a zenédet: a dalok egymásba olvadnak, hangnemben és ütemre.</string>
-    <string name="in_the_queue_tap_dj_then">A lejátszási sorban koppints a DJ-re, majd válaszd az Egyenletes, a Felépítés vagy a Levezetés lehetőséget</string>
-    <string name="long_press_an_album_or_playlist">Nyomj hosszan egy albumra vagy lejátszási listára → Lejátszás DJ-szettként</string>
+    <string name="in_the_queue_tap_dj_then">Nyisd meg az AI DJ lapot, és koppints az AI DJ indítása gombra</string>
+    <string name="long_press_an_album_or_playlist">Nyomj hosszan egy albumra vagy lejátszási listára → Lejátszás AI DJ-vel</string>
     <string name="crossfade_settings_playback_sound_blends_any">Az Áttűnés (Beállítások → Lejátszás) bármely két dalt összeolvaszt</string>
     <string name="mixes_made_on_your_phone_from">A telefonodon készült mixek abból, amit hallgatsz. A zenehallgatásodról semmi nem hagyja el.</string>
     <string name="daily_mixes_group_the_artists_you">A Daily Waves összeillés szerint csoportosítják az általad hallgatott előadókat</string>
@@ -2378,11 +2377,11 @@
     <string name="control_prism_from_a_browser_on">Vezéreld a Aurix.Studioet a számítógéped böngészőjéből</string>
     <string name="hand_what_s_playing_to_another">Add át, ami szól, egy másik Aurix.Studioet futtató telefonnak vagy táblagépnek</string>
     <string name="prism_takes_its_color_from_what">A Aurix.Studio abból veszi a színét, ami szól. Változtass rajta, amennyit csak szeretnél.</string>
-    <string name="appearance_the_spectrum_s_colors_or">Téma és színek, Szöveg és ikonok: a fény színei (vagy egyszerű fehér), a kiemelőszíned, betűtípusok, ikonok és hátterek</string>
-    <string name="layout_the_tab_bar_your_tabs">Lapok és minilejátszó: a lapsáv, a lapjaid és a minilejátszó</string>
+    <string name="appearance_the_spectrum_s_colors_or">Color Desk, Type Desk: a fény színei (vagy egyszerű fehér), a kiemelőszíned, betűtípusok, ikonok és hátterek</string>
+    <string name="layout_the_tab_bar_your_tabs">Bar Desk: a lapsáv, a lapjaid és a minilejátszó</string>
     <string name="player_its_background_the_cover_and">Lejátszó: a háttere, a borító és ami rajta látszik</string>
     <string name="search_settings_from_the_box_at">Keress a Beállításokban a tetején lévő mezővel</string>
-    <string name="settings_customize_prism_color_every_choice">Beállítások → Téma és színek: minden lehetőség megmutatja, hogyan néz ki, mielőtt választasz.</string>
+    <string name="settings_customize_prism_color_every_choice">Beállítások → Style Studio → Color Desk: minden lehetőség megmutatja, hogyan néz ki, mielőtt választasz.</string>
     <string name="the_light_12_presets_white_black">A fény: 12 készlet, Fehér (világos módban Fekete), vagy saját színek</string>
     <string name="your_accent_any_color_from_a">A kiemelőszíned: bármilyen szín, színkerékről, kódból vagy pipettával</string>
     <string name="the_page_background_plain_tinted_with">Az oldalháttér: egyszerű, a kiemelőszíneddel árnyalt, vagy saját szín</string>
@@ -2390,17 +2389,17 @@
     <string name="smaller_things_that_make_prism_yours">Apróságok, amelyektől a Aurix.Studio a tiéd lesz.</string>
     <string name="hold_prism_s_icon_for_search">Tartsd lenyomva a Aurix.Studio ikonját a Keresésért, a Felismerésért, a Kedvelt dalokért és a Letöltésekért</string>
     <string name="library_pick_its_tiles_or_put">Könyvtár: válaszd ki a csempéit, vagy tedd előre a lejátszási listáidat (a szerkesztés gomb a Könyvtár tetején)</string>
-    <string name="pin_prism_playlists_to_home_customize">Tűzz ki Aurix.Studio-lejátszási listákat a kezdőlapra (Kezdőlap testreszabása → Kitűzött lejátszási listák)</string>
+    <string name="pin_prism_playlists_to_home_customize">Tűzz ki Aurix.Studio-lejátszási listákat a kezdőlapra (Home Mixer → Kitűzött lejátszási listák)</string>
     <string name="song_credits_in_any_song_s">A dal közreműködői bármely dal menüjében</string>
     <string name="see_which_downloads_failed_and_why">Nézd meg, mely letöltések hiúsultak meg, és miért</string>
-    <string name="settings_customize_prism_looks_your_whole">Beállítások → Vibes: a teljes megjelenésed, egy koppintással mentve, váltva és megosztva.</string>
+    <string name="settings_customize_prism_looks_your_whole">Beállítások → Style Studio → Vibes: a teljes megjelenésed, egy koppintással mentve, váltva és megosztva.</string>
     <string name="try_prism_s_own_paper_midnight">Próbáld ki a Aurix.Studio sajátjait: Papír, Éjfél, Neon, Lágy, Stúdió és Bakelit</string>
     <string name="save_yours_update_it_when_you">Mentsd el a tiédet, frissítsd, amikor módosítod, és oszd meg QR-kódként, kódként vagy fájlként</string>
     <string name="browse_looks_people_shared_under_from">Böngészd a mások által megosztott Vibes A közösségtől alatt</string>
     <string name="one_look_by_day_and_another">Egy Vibe nappalra, egy másik éjszakára, napkeltekor és napnyugtakor</string>
     <string name="every_look_page_shows_home_the">Minden megjelenési oldal mutatja a kezdőlapot, a lejátszót és a dalszöveget, ahogy módosítod őket; a Visszavonás visszavon egy módosítást</string>
-    <string name="customize_by_tapping_hold_the_settings">Testreszabás koppintással: tartsd lenyomva a Beállítások lapot, vagy kapcsold be az Vibes, aztán koppints a minilejátszóra, a lapsávra, a lejátszóra vagy egy kezdőlap-szakaszra</string>
-    <string name="settings_customize_prism_player_or_player">Beállítások → Lejátszó, vagy ⋯ → Lejátszó beállításai magán a lejátszón.</string>
+    <string name="customize_by_tapping_hold_the_settings">Touch Up: tartsd lenyomva a Beállítások lapot, vagy kapcsold be az Vibes, aztán koppints a minilejátszóra, a lapsávra, a lejátszóra vagy egy kezdőlap-szakaszra</string>
+    <string name="settings_customize_prism_player_or_player">Beállítások → Style Studio → Player Desk, vagy ⋯ → Lejátszó beállításai magán a lejátszón.</string>
     <string name="layouts_standard_a_big_cover_lyrics">Elrendezések: Normál, nagy Borító, Dalszöveg elöl, Minimál, Bakelit vagy Kazetta (lejátszás közben forognak)</string>
     <string name="a_visualizer_if_you_d_like">Vizualizáció, ha szeretnél: oszlopok, hullám, gyűrű, pulzálás vagy ragyogás (ki van kapcsolva, amíg nem választod)</string>
     <string name="pick_the_buttons_under_the_controls">Válaszd ki a vezérlők alatti gombokat (a sebesség is köztük van), és a kettőt a lejátszás mellett az értesítésben és az autóban</string>
@@ -2411,7 +2410,7 @@
     <string name="prism_tells_android_which_of_its">A Aurix.Studio megmondja az Androidnak, mely részeit készítse elő, és a szalagcímből érkező frissítések előkészítve jönnek, így többé nem lassúak</string>
     <string name="less_work_while_lists_scroll_while">Kevesebb munka listák görgetése, a Keresésbe gépelés és dalok lejátszása közben</string>
     <string name="if_something_still_stutters_settings_backup">Ha valami még mindig akadozik, a Beállítások → Biztonsági mentés és névjegy → Diagnosztika feljegyzi, hol történt, megosztáshoz</string>
-    <string name="settings_customize_prism_lyrics_how_your">Beállítások → Dalszöveg és Open Mic: hogyan néz ki a dalszöveged, minden lehetőséghez példával.</string>
+    <string name="settings_customize_prism_lyrics_how_your">Beállítások → Style Studio → Lyrics Desk: hogyan néz ki a dalszöveged, minden lehetőséghez példával.</string>
     <string name="six_styles_prism_classic_karaoke_bold">Hat stílus: Aurix.Studio, Klasszikus karaoke, Merész kártya, Ragyogás, Írógép és Nyugodt</string>
     <string name="the_sung_line_and_the_others">Az énekelt sor és a többi fehérben, a fényedben, a kiemelőszínben, a borító színében vagy a sajátodban</string>
     <string name="weight_line_spacing_how_dim_the">Vastagság, sortávolság, mennyire halványak a többi sorok, az elmosás erőssége, nagybetűk és árnyék</string>
@@ -2421,11 +2420,11 @@
     <string name="a_few_things_you_asked_for">Néhány dolog, amit kértetek.</string>
     <string name="library_history_what_you_played_by">Könyvtár → Előzmények: amit hallgattál, naponként, ezen a telefonon vagy a fiókodban</string>
     <string name="liked_a_song_and_its_video">Kedvelted a dalt és a videóját is? Egyszer jelennek meg, dalként</string>
-    <string name="prism_s_own_volume_apart_from">A Aurix.Studio saját hangereje, a telefonétól függetlenül (Beállítások → Lejátszó)</string>
-    <string name="hide_the_status_bar_customize_prism">Állapotsor elrejtése (Beállítások → Lapok és minilejátszó)</string>
+    <string name="prism_s_own_volume_apart_from">A Aurix.Studio saját hangereje, a telefonétól függetlenül (Beállítások → Style Studio → Player Desk)</string>
+    <string name="hide_the_status_bar_customize_prism">Állapotsor elrejtése (Beállítások → Style Studio → Bar Desk)</string>
     <string name="settings_pages_are_tidier_tap_beside">A beállítások oldalai rendezettebbek: koppints a beállítás melletti ⓘ jelre a részletekért</string>
     <string name="library_s_tiles_the_edit_button">A Könyvtár csempéi: a szerkesztés gomb a Könyvtár tetején</string>
-    <string name="customize_home_the_button_at_the">A Kezdőlap testreszabása (a gomb a kezdőlap tetején) többet tud.</string>
+    <string name="customize_home_the_button_at_the">A Home Mixer (a gomb a kezdőlap tetején) többet tud.</string>
     <string name="hold_any_album_playlist_artist_or">Tarts lenyomva bármely albumot, lejátszási listát, előadót vagy mixet → Kitűzés a kezdőlapra: saját szakaszt kap</string>
     <string name="sections_from_your_own_listening_liked">Szakaszok a saját zenehallgatásodból: Ebben a hónapban kedvelt, Letöltések, amelyeket még nem hallgattál, Legtöbbet hallgatott egy évben</string>
     <string name="rename_any_section_leave_youtube_music">Nevezz át bármely szakaszt; hagyd ki a YouTube Music videós vagy podcastos szakaszait</string>
@@ -2443,7 +2442,7 @@
     <string name="artists_and_songs_with_their_pictures">Előadók és dalok a képükkel gépelés közben</string>
     <string name="results_already_in_your_library_right">A könyvtáradban már meglévő találatok, közvetlenül a legjobb után</string>
     <string name="settings_are_sorted_by_what_they">A beállítások aszerint vannak rendezve, mit csinálnak.</string>
-    <string name="everything_about_how_prism_looks_is">Minden, ami a Aurix.Studio megjelenéséről szól, a „Tedd a magadévá” alatt van</string>
+    <string name="everything_about_how_prism_looks_is">Minden, ami a Aurix.Studio megjelenéséről szól, a „Style Studio” alatt van</string>
     <string name="gestures_and_buttons_in_controls_gestures">Mozdulatok és gombok a Hallgatás alatt</string>
     <string name="every_mobile_data_choice_on_one">Minden mobiladat-beállítás egy oldalon</string>
     <string name="android_auto_speakers_and_last">Android Auto, hangszórók és Last.fm a Kapcsolatok alatt</string>
@@ -2457,7 +2456,7 @@
     <string name="from_your_requests">A kéréseitekből.</string>
     <string name="rearrange_your_playlists_songs_rearrange_songs">Rendezd át a lejátszási listáid dalait: ⋯ → Dalok átrendezése</string>
     <string name="swipe_a_song_out_of_the">Húzz ki egy dalt a lejátszási sorból, húzd fel a minilejátszót a megnyitásához</string>
-    <string name="the_light_from_the_playing_cover">A fény a szóló borítóból: Téma és színek → A fény → A borítóból</string>
+    <string name="the_light_from_the_playing_cover">A fény a szóló borítóból: Color Desk → A fény → A borítóból</string>
     <string name="ribbons_a_progress_bar_with_strands">Szalagok, egy folyamatjelző, amelyen szálak áramlanak</string>
     <string name="a_bold_title_on_the_player">Félkövér cím a lejátszón, egész albumok lejátszási listába, és YouTube-linkek megosztáshoz</string>
     <string name="settings_playback_sound">Beállítások → Lejátszás, és Beállítások → Hang és minőség.</string>
@@ -2467,7 +2466,7 @@
     <string name="your_own_equalizer_presets_shared_as">Saját hangszínszabályzó-készletek, kódként megosztva, egy az autóhoz és egy a fülhallgatódhoz</string>
     <string name="fades_for_the_sleep_timer_and">Halkítás az elalváskapcsolóhoz, a szünethez és a lejátszáshoz</string>
     <string name="liked_how_prism_1_6_looked">Tetszett, ahogy a Aurix.Studio 1.6 kinézett? Visszatért, választhatóan.</string>
-    <string name="the_classic_look_customize_prism_looks">A Klasszikus Vibe: Beállítások → Vibe</string>
+    <string name="the_classic_look_customize_prism_looks">A Klasszikus Vibe: Beállítások → Style Studio → Vibe</string>
     <string name="or_only_its_icons_its_bold">Vagy csak az ikonjai, a félkövér betűi vagy az egyszerű vezérlői</string>
     <string name="the_player_s_buttons_apart_instead">A lejátszó gombjai külön, kapszula helyett</string>
     <string name="last_fm_scrobbling_devices_connections_and">Last.fm-scrobbling (Fiókok és megosztás)</string>
@@ -2501,7 +2500,7 @@
     <string name="go_to">Ugrás ide: %1$s</string>
     <string name="shuffle">Keverés</string>
     <string name="remove_from_library">Eltávolítás a könyvtárból</string>
-    <string name="play_as_a_dj_set">Lejátszás DJ-szettként</string>
+    <string name="play_as_a_dj_set">Lejátszás AI DJ-vel</string>
     <string name="save_a_copy_as_a_prism">Másolat mentése Aurix.Studio-lejátszási listaként</string>
     <string name="unpin_from_home">Levétel a kezdőlapról</string>
     <string name="pin_to_home">Kitűzés a kezdőlapra</string>
@@ -2547,7 +2546,7 @@
     <string name="unpair">Párosítás bontása: %1$s</string>
     <string name="forget">Elfelejtés: %1$s</string>
     <string name="look_now">Megnézem</string>
-    <string name="customize_home_2">Kezdőlap testreszabása</string>
+    <string name="customize_home_2">Home Mixer</string>
     <string name="dismiss">Elvetés</string>
     <string name="sign_in_to_import_playlists">Jelentkezz be lejátszási listák importálásához</string>
     <string name="imported_playlists_go_to_your_youtube">Az importált lejátszási listák a YouTube Music-fiókodba kerülnek, aztán megjelennek a Aurix.Studioben.</string>
@@ -2635,7 +2634,6 @@
     <string name="repeat">Ismétlés</string>
     <string name="close_lyrics">Dalszöveg bezárása</string>
     <string name="speed_pitch_pitch_moved">Sebesség és hangmagasság, módosított hangmagasság</string>
-    <string name="dj_mode_off">AI DJ kikapcsolva</string>
     <string name="dj_mode">AI DJ</string>
     <string name="other_bluetooth_devices">Más Bluetooth-eszközök</string>
     <string name="ones_that_aren_t_connected_yet">Amelyek még nincsenek csatlakoztatva</string>
@@ -2698,7 +2696,6 @@
     <string name="search_for_it">Keress rá</string>
     <string name="recently_opened">Nemrég megnyitott</string>
     <string name="recent_searches">Legutóbbi keresések</string>
-    <string name="moods_genres_for_you">Hangulatok és műfajok neked</string>
     <string name="prism_playback_diagnostics">Aurix.Studio lejátszási diagnosztika</string>
     <string name="now_playing">Most szól</string>
     <string name="next_in_queue">Következő a lejátszási sorban</string>
@@ -3891,9 +3888,6 @@
     <string name="season_info">Csak ebben a hónapban. Ha véget ér, a Aurix.Studio visszaáll a korábbi Vibe.</string>
     <string name="season_over_back_to">Véget ért: %1$s, vissza ide: %2$s</string>
     <string name="season_over_backgrounds">Véget ért: %1$s, a háttere elrakva</string>
-    <string name="holiday_mode">Ünnepi mód</string>
-    <string name="holiday_mode_harvest">Bekapcsolod az ünnepi módot hálaadásra? A Aurix.Studio őszi színeket kap hulló levelekkel, pulykákkal, pitékkel és tökökkel a zenéd mögött. A saját arculatod december 1-jén tér vissza.</string>
-    <string name="holiday_mode_holiday">Bekapcsolod az ünnepi módot karácsonyra? A Aurix.Studio piros, zöld és arany lesz, hóeséssel, fenyőkkel, díszekkel és ajándékokkal a zenéd mögött. A saját arculatod január 1-jén tér vissza.</string>
     <string name="section_holiday_music">Ünnepi zene</string>
     <string name="section_thanksgiving">Hálaadás</string>
     <string name="holiday_mixes_strapline">Szezonális mixek a Aurix.Studiotől</string>
@@ -4235,10 +4229,7 @@
         <item quantity="other">%1$s új · %2$s dal a korábban áthozottakhoz</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue">DJ-gomb a lejátszási sorban</string>
     <string name="dj_in_the_queue_detail">A lejátszási sor tetején, a Mentés és a Törlés mellett</string>
-    <string name="dj_in_the_queue_info">Kikapcsolva a lejátszási sor teteje több helyet kap. A AI DJ továbbra is lehet a lejátszó egyik gombja (Mi van a lejátszón).</string>
-    <string name="dj_in_the_queue_keywords">dj mód gomb lejátszási sor fejléc felül hely elrejtés</string>
     <string name="menu_lyrics_only_way">Addig marad, amíg ez a lejátszó egyetlen útja a dalszöveghez</string>
     <string name="smart_downloads_offer_title">Letöltöd a dalokat, mielőtt szükséged lenne rájuk?</string>
     <string name="smart_downloads_offer_body">Az Offline Boost offline készenlétben tartják a dalokat, amelyeket valószínűleg meghallgatsz: legfeljebb 1 GB, Wi-Fi-n. Bármikor módosíthatod itt: Beállítások → Letöltések és adatok.</string>
@@ -4437,7 +4428,7 @@
     <string name="tour_182_lock_point_2">Csak a lejátszott tartalmat vezérli: zároláskor semmi más nem nyílik meg</string>
     <string name="tour_182_lock_point_3">Elrejtheti a dal nevét és borítóját</string>
     <string name="tour_182_discover_title">Fedezz fel valami újat</string>
-    <string name="tour_182_discover_body">Három új rész, amit a Kezdőlap testreszabásánál adhatsz hozzá, és rádiók, amelyeket te irányíthatsz.</string>
+    <string name="tour_182_discover_body">Három új rész, amit itt: Home Mixer adhatsz hozzá, és rádiók, amelyeket te irányíthatsz.</string>
     <string name="tour_182_discover_new">First Listen: dalok, amiket még soha nem játszottál le, minden hétfőn újak</string>
     <string name="tour_182_discover_deep">Hidden Gems: albumdalok a kedvenc előadóidtól</string>
     <string name="tour_182_discover_day">Time Machine: amit az elmúlt években ezen a napon hallgattál</string>
@@ -4482,7 +4473,7 @@
     <string name="glass_blur">Elmosás</string>
     <string name="glass_blur_info">Milyen messzire kenődnek szét az üveg mögötti színek. Az apró dolgok, például a szöveg, a Folyékony üveg mögött halvány körvonalat őriznek, akármekkora is ez; a Matt üveg ezeket is elolvasztja. A 100% a Aurix.Studio saját értéke. Felette egy lassabb telefonnak nehezebb dolga van.</string>
     <string name="glass_frost">Mattság</string>
-    <string name="glass_frost_info">Milyen vastag a fátyol az üveg fölött: kevesebb több mindent átenged abból, ami mögötte van, több tejesebbé teszi világos módban és sötétebbé sötétben, és könnyebb olvasni a zsúfolt képek fölött. A 100% a Aurix.Studio saját értéke. A saját háttérrel rendelkező fülsáv (Lapok és minilejátszó → Navigációs sáv) megtartja a hátterét.</string>
+    <string name="glass_frost_info">Milyen vastag a fátyol az üveg fölött: kevesebb több mindent átenged abból, ami mögötte van, több tejesebbé teszi világos módban és sötétebbé sötétben, és könnyebb olvasni a zsúfolt képek fölött. A 100% a Aurix.Studio saját értéke. A saját háttérrel rendelkező fülsáv (Bar Desk → Navigációs sáv) megtartja a hátterét.</string>
     <string name="glass_needs_android_12">Ezekhez az Android 12-vel érkezett elmosás kell. Ezen a telefonon a sávok tömörek, így az elmosás és a mattság beállításának nincs mit módosítania.</string>
     <string name="glass_on_more_of_the_screen">Üveg a képernyő nagyobb részén</string>
     <string name="glass_on_more_of_the_screen_detail">Kártyák, chipek, kerek gombok és a Visszavonás sáv</string>
@@ -4796,7 +4787,6 @@
     <string name="settings_player_while_panels_open">Nyitott dalszövegnél vagy lejátszási sornál</string>
     <string name="settings_player_in_the_queue">A lejátszási sorban</string>
     <string name="settings_player_queue_headings">Címsorok</string>
-    <string name="settings_player_queue_dj">DJ gomb</string>
     <string name="settings_player_queue_lengths">Dalok hossza</string>
     <string name="settings_player_queue_move_played">Lejátszottak áthelyezése</string>
     <string name="settings_player_queue_tidier">Kevesebb gomb</string>
@@ -4809,8 +4799,8 @@
     <string name="settings_player_chip_info">%1$s: %2$s</string>
     <string name="root_app">Alkalmazás</string>
     <string name="root_listening">Hallgatás</string>
-    <string name="root_theme_colors">Téma és színek</string>
-    <string name="root_text_icons">Szöveg és ikonok</string>
+    <string name="root_theme_colors">Color Desk</string>
+    <string name="root_text_icons">Type Desk</string>
     <string name="root_sound_quality">Hang és minőség</string>
     <string name="root_gestures_buttons">Mozdulatok és gombok</string>
     <string name="root_downloads_data">Letöltések és adatok</string>
@@ -4959,7 +4949,6 @@
     <string name="saved_copy_plays_its_format">A telefonra mentett másolat abban a formátumban szól, amelyben mentették: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">A Premium legjobb minőségét a mobiladat-minőséged korlátozza (%1$s); Wi-Fin lejátssza</string>
     <string name="mix_why_last">Legutóbb: %1$s</string>
-    <string name="mix_why_last_blend">Miért nem olvadtak egybe az utolsó dalok</string>
     <string name="mix_why_nothing_next">Nem volt több dal a sorban.</string>
     <string name="mix_why_repeat_one">Be volt kapcsolva az egy dal ismétlése.</string>
     <string name="mix_why_same_song">Ugyanaz a dal következett.</string>
@@ -5093,9 +5082,6 @@
     <string name="first_steps_looks">Minden úgy nézhet ki, ahogy neked tetszik.</string>
     <string name="first_steps_closing">Ez volt az alapok. A többit az Handbook találod, amikor csak szeretnéd.</string>
     <string name="first_steps_open_guide">Handbook megnyitása</string>
-    <string name="welcome_line_music">A YouTube Music, reklámok nélkül</string>
-    <string name="welcome_line_lyrics">Dalszöveg, ami követi a dalt</string>
-    <string name="welcome_line_looks">Vibes, hang és egy lejátszó, amit a magadévá tehetsz</string>
     <string name="whats_new">Újdonságok</string>
     <string name="back_to_whats_new">Vissza az újdonságokhoz</string>
     <string name="whats_new_in_the_guide">Minden tipp megtalálható az Handbook is: Beállítások → Biztonsági mentés és névjegy.</string>
@@ -5131,7 +5117,7 @@
     <string name="guide_how_library">A kedvelt daljaid itt vannak.</string>
     <string name="tour_188_also_about">Rövidebb bemutató és néhány apróbb újdonság.</string>
     <string name="tour_188_also_guide">Quick Start az újaknak, és az Handbook: minden tipp témák szerint, a Beállítások → Biztonsági mentés és névjegy alatt</string>
-    <string name="tour_188_also_sing">%1$s (Dalszöveg és Open Mic): a dalszöveg alatti mikrofon elrejtése</string>
+    <string name="tour_188_also_sing">%1$s (Lyrics Desk): a dalszöveg alatti mikrofon elrejtése</string>
     <string name="tour_188_also_radio">A(z) \"%1$s\" jelzi, amikor elindul egy rádió</string>
     <string name="tour_188_also_tv">TV-n: Beállítások → Tárhely → %1$s. És javítások a visszajelzéseid alapján</string>
     <!-- 1.8.8 tour and fixes -->
@@ -5196,7 +5182,6 @@
     <string name="video_controls_always_shown">Mindig látható</string>
     <string name="supporters_line">Akik segítenek életben tartani a Aurix.Studioet</string>
     <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
-    <string name="equalizer_info">Alakítsd a hangzást előbeállításokkal vagy saját sávokkal. A Aurix.Studio által lejátszott mindenre érvényes.</string>
     <plurals name="buttons_and_n_more">
         <item quantity="one">%1$s és még %2$d</item>
         <item quantity="other">%1$s és még %2$d</item>
@@ -5457,4 +5442,28 @@
     <string name="dj_screen_footer">Az AI DJ az aktuális lejátszási sorral dolgozik. A telefonon nem lévő dalok Wi-Fire várnak, hacsak nem engedélyezed a mobiladatot.</string>
     <string name="dj_screen_new_set">Új DJ-szett készítése</string>
     <string name="welcome_message">Üdvözlünk az Aurix.Studioban.</string>
+    <string name="welcome_go_on">Folytatás fiók nélkül</string>
+    <string name="dj_ready">Indulásra kész</string>
+    <string name="dj_start">AI DJ indítása</string>
+    <string name="dj_start_title">Az AI DJ választja a zenét</string>
+    <string name="dj_start_info">Egy koppintás: kiválasztja a neked tetsző dalokat, összeillő sorrendbe rakja és összekeveri őket.</string>
+    <string name="dj_finding">Dalok keresése…</string>
+    <string name="dj_start_failed">Nem található dal az induláshoz. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="tune_to_a_mood">Hangolódj egy hangulatra</string>
+    <string name="ai_eq_waiting">A következő daloddal indul</string>
+    <string name="ai_eq_listening">Ezt a dalt hallgatja…</string>
+    <string name="ai_eq_flat">Ez a dal már jól kiegyensúlyozott</string>
+    <string name="ai_eq_tuned">Ehhez a dalhoz hangolva</string>
+    <string name="ai_eq_info">Lejátszás közben minden dalt meghallgat, és hozzáigazítja a basszust, az énekhangot és a magasakat. Mindez a telefonodon történik.</string>
+    <string name="ai_eq_by_hand">Hangzás beállítása kézzel</string>
+    <string name="ai_eq_by_hand_info">Amíg be van kapcsolva, a saját sávjaid és hangszíned érvényesek, az AI Equalizer pedig pihen.</string>
+    <string name="vibes_plain">Teljes megjelenés egy koppintással</string>
+    <string name="plain_colors">Téma és színek</string>
+    <string name="plain_text">Szöveg és ikonok</string>
+    <string name="plain_player">Lejátszó</string>
+    <string name="plain_lyrics">Dalszöveg és Open Mic</string>
+    <string name="plain_home">Kezdőlap és Könyvtár</string>
+    <string name="plain_bars">Lapok és minilejátszó</string>
+    <string name="style_studio">Style Studio</string>
+    <string name="player_desk">Player Desk</string>
 </resources>

@@ -10,7 +10,7 @@ import androidx.compose.ui.unit.dp
 import com.aurix.studio.data.RankedCategories
 import com.aurix.studio.data.model.MoodItem
 import com.aurix.studio.ui.screens.moodGroups
-import com.aurix.studio.ui.screens.moodSections
+import com.aurix.studio.ui.screens.genreSections
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -50,7 +50,7 @@ class SearchDuplicateKeysTest {
             "Generi" to listOf(mood("d", "Rock")),
         )
         compose.setContent {
-            LazyColumn(Modifier.size(360.dp, 2000.dp)) { moodSections(groups, onMore = {}, onMood = {}) }
+            LazyColumn(Modifier.size(360.dp, 2000.dp)) { genreSections(groups, onMore = {}, onMood = {}) }
         }
         compose.waitForIdle()
         listOf("Relax", "Energia", "Festa", "Rock").forEach { t ->

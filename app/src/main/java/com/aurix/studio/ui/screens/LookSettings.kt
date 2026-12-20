@@ -314,34 +314,6 @@ internal fun SeasonCard(look: Look, onUse: () -> Unit) {
     }
 }
 
-/**
- * Holiday Mode (1.8.0): asked once a season, the first time Prism opens in its month ([com.aurix.studio.data.looks.SeasonPrompt]).
- * The season's background, small and moving, what changes, and that it ends with the month. [onAnswer]: true to turn it
- * on; false for No thanks or closing it (asked either way).
- */
-@Composable
-fun HolidayModeDialog(season: com.aurix.studio.data.looks.Season, onAnswer: (Boolean) -> Unit) {
-    val s = LocalAppSettings.current
-    val style = com.aurix.studio.ui.theme.Backdrop.entries.first { it.name == season.backdrop }
-    AlertDialog(
-        onDismissRequest = { onAnswer(false) },
-        title = { Text(tr(R.string.holiday_mode)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.fillMaxWidth().height(150.dp).clip(RoundedCornerShape(16.dp))) {
-                    com.aurix.studio.ui.theme.BackdropLayer(style, null, 0f, s.backdropMotion && !s.reduceMotion, Modifier.fillMaxSize())
-                }
-                Text(
-                    tr(if (season == com.aurix.studio.data.looks.Season.HARVEST) R.string.holiday_mode_harvest else R.string.holiday_mode_holiday),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-        },
-        confirmButton = { PrismTextButton({ onAnswer(true) }) { Text(tr(R.string.turn_on)) } },
-        dismissButton = { PrismTextButton({ onAnswer(false) }) { Text(tr(R.string.no_thanks)) } },
-    )
-}
-
 /** A history step's line under its name: how long [ago], and what a tap does (the newest one is an undo). */
 internal fun lookStepLine(ago: String, newest: Boolean): String =
     if (newest) tr(R.string.look_step_tap_to_undo, ago) else tr(R.string.look_step_tap_to_go_back, ago)

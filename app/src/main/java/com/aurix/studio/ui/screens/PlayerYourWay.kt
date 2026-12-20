@@ -407,7 +407,6 @@ fun buttonIcon(b: PlayerButton): ImageVector = when (b) {
     PlayerButton.ADD_TO_PLAYLIST -> PrismIcons.PlaylistAdd
     PlayerButton.SHARE -> PrismIcons.Share
     PlayerButton.SING -> PrismIcons.Mic
-    PlayerButton.DJ -> PrismIcons.Turntable
     PlayerButton.EQUALIZER -> PrismIcons.Equalizer
     PlayerButton.DOWNLOAD -> PrismIcons.Download
     PlayerButton.RADIO -> PrismIcons.Radio

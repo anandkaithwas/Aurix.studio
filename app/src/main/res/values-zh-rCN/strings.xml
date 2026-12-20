@@ -102,7 +102,7 @@
     <string name="save">保存</string>
     <string name="cancel">取消</string>
     <string name="share_2">分享“%1$s”</string>
-    <string name="scan_it_in_prism_settings_customize">在 Aurix.Studio 中扫描：设置 → Vibe → 获取Vibe</string>
+    <string name="scan_it_in_prism_settings_customize">在 Aurix.Studio 中扫描：设置 → Style Studio → Vibe → 获取Vibe</string>
     <string name="too_much_for_a_qr_code">内容太多，无法生成二维码：请以文本或文件形式发送</string>
     <string name="codes_leave_out_photos_and_your">代码不包含照片和你自己的字体；文件可以包含。</string>
     <string name="here_s_my_prism_look_share">这是我的 Aurix.Studio Vibe“%1$s”。把这条消息分享到 Aurix.Studio 即可查看：\n\n%2$s</string>
@@ -421,7 +421,7 @@
     <string name="point_at_your_friend_s_blend">对准朋友的 Duo Mix 二维码</string>
     <string name="prism_needs_the_camera_to_scan">Aurix.Studio 需要使用相机来扫描代码</string>
     <string name="allow_the_camera">允许使用相机</string>
-    <string name="customize_home">自定义首页</string>
+    <string name="customize_home">Home Mixer</string>
     <string name="tv_home_editor_how">按 OK 显示或隐藏一行。要移动，选择旁边的“移动”（或长按 OK），再按上或下。</string>
     <string name="tv_home_moving">正在移动%1$s：按上下移动，按 OK 放下。</string>
     <string name="tv_home_move">移动%1$s</string>
@@ -704,7 +704,7 @@
     <string name="top_color">顶部颜色</string>
     <string name="bottom_color">底部颜色</string>
     <string name="change_the_color">更改%1$s颜色</string>
-    <string name="equalizer">均衡器</string>
+    <string name="equalizer">AI Equalizer</string>
     <string name="on">开启 · %1$s</string>
     <string name="t_10_band_equalizer">10 段均衡器 · %1$s</string>
     <string name="custom">自定义</string>
@@ -984,7 +984,6 @@
     <string name="the_page_came_back_empty">页面返回为空</string>
     <string name="your_music_refracted">你的音乐，随你所想。</string>
     <string name="make_a_prism_account">创建 Aurix.Studio Account</string>
-    <string name="kept_on_this_phone_no_email">保存在这台手机上。没有邮箱，没有密码，没有服务器。</string>
     <string name="sign_in_with_google">使用 Google 登录</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1084,7 +1083,7 @@
     <string name="in_the_middle">居中</string>
     <string name="title_size">标题大小</string>
     <string name="title_weight">标题字重</string>
-    <string name="light_is_prism_s_own_and">“细”为 Aurix.Studio 默认，遵循“文字和图标 → 字重”。“粗”会让艺人名字也变粗。</string>
+    <string name="light_is_prism_s_own_and">“细”为 Aurix.Studio 默认，遵循“Type Desk → 字重”。“粗”会让艺人名字也变粗。</string>
     <string name="scrolling_titles">滚动标题</string>
     <string name="a_long_title_scrolls_across_off">长标题会横向滚动（关闭时以 … 结尾）</string>
     <string name="times_under_the_progress_bar">进度条下方的时间</string>
@@ -1228,16 +1227,16 @@
     <string name="glass_backgrounds">玻璃和背景</string>
     <string name="blur_backgrounds_motion">模糊 背景 动态 毛玻璃</string>
     <string name="each_part">各个部分</string>
-    <string name="tabs_mini_player">标签和迷你播放器</string>
+    <string name="tabs_mini_player">Bar Desk</string>
     <string name="layout_navigation_tab_bar_bottom_bar">布局 导航 标签栏 底栏 迷你播放器 页面</string>
-    <string name="home_library">首页和音乐库</string>
+    <string name="home_library">Home Desk</string>
     <string name="home_screen_library_look_views">首页 音乐库 外观 视图</string>
     <string name="now_playing_look_layout_cover">正在播放 外观 布局 封面 播放器</string>
     <string name="lyrics_look_style_colors">歌词 外观 样式 颜色</string>
     <string name="looks">Vibes</string>
     <string name="theme_preset_save_switch_share_style">主题 预设 保存 切换 分享 风格 皮肤 外观 look</string>
-    <string name="customize_this">自定义此项</string>
-    <string name="customize_by_tapping">点按进行自定义</string>
+    <string name="customize_this">Touch Up</string>
+    <string name="customize_by_tapping">Touch Up</string>
     <string name="edit_mode_customise_tap_long_press">编辑模式 自定义 点按 长按 迷你播放器 标签栏 播放器 首页 版块</string>
     <string name="theme_preset_paper_midnight_neon_soft">主题 预设 纸张 午夜 霓虹 柔和 工作室 内置</string>
     <string name="saved_theme_preset_save_rename_duplicate">已保存 主题 预设 保存 重命名 副本 删除 分享 二维码 qr</string>
@@ -1718,7 +1717,7 @@
     <string name="shown">已显示</string>
     <string name="customize_prism">自定义 Aurix.Studio</string>
     <string name="playback_sound">播放和声音</string>
-    <string name="lyrics_sing">歌词和Open Mic</string>
+    <string name="lyrics_sing">Lyrics Desk</string>
     <string name="controls_gestures">控制和手势</string>
     <string name="recommendations_replay">推荐和历史记录</string>
     <string name="downloads_storage_data">下载、存储和流量</string>
@@ -1749,7 +1748,7 @@
     <string name="solid_bars">实色栏</string>
     <string name="reduced_motion">已减少动态效果</string>
     <string name="save_switch_and_share_whole_looks">保存、切换和分享整套Vibes；白天和夜晚</string>
-    <string name="make_it_yours">打造专属于你</string>
+    <string name="make_it_yours">Style Studio</string>
     <string name="your_music">你的音乐</string>
     <string name="devices">设备</string>
     <string name="search_settings">搜索设置</string>
@@ -1851,7 +1850,7 @@
     <string name="more_room_swipe_down_from_the">更多空间；从顶部向下滑动即可查看</string>
     <string name="the_clock_battery_and_notification_icons">Aurix.Studio 打开时，顶部的时钟、电池和通知图标会保持隐藏。从顶部边缘向下滑动，它们会短暂显示。Theatre mode和全屏视频会像以前一样隐藏其他栏。</string>
     <string name="never_shows_only_the_icons_words">始终：图标和名称。已选择：只在当前所在的标签页显示名称。从不：只显示图标。仅文字：只显示名称。</string>
-    <string name="see_through_lets_the_page_show">“半透明”让页面透过标签栏显示；“实色”则将其遮住。模糊效果本身来自“玻璃”（主题和颜色 → 玻璃）。</string>
+    <string name="see_through_lets_the_page_show">“半透明”让页面透过标签栏显示；“实色”则将其遮住。模糊效果本身来自“玻璃”（Color Desk → 玻璃）。</string>
     <string name="slims_down_as_you_scroll">滚动时变窄</string>
     <string name="swipe_sideways_on_a_tab_s">在标签页面上左右滑动</string>
     <string name="a_sideways_swipe_on_a_tab">在标签自己的页面上左右滑动，会切换到旁边的标签。可横向滚动的行（以及音乐库自己的页面）保留它们的滑动操作。</string>
@@ -1861,7 +1860,7 @@
     <string name="swiping_left_skips_too">向左滑动也会跳到下一首</string>
     <string name="reset_2">要重置“%1$s”吗？</string>
     <string name="this_page_s_look_goes_back">此页面的外观将恢复为 Aurix.Studio 的默认设置。其他一切保持不变，“撤销”可以恢复。</string>
-    <string name="bring_it_back_from_customize_home">可在“自定义首页”中恢复</string>
+    <string name="bring_it_back_from_customize_home">可在“Home Mixer”中恢复</string>
     <string name="undo_2">撤销：%1$s</string>
     <string name="all_settings">所有“%1$s”设置</string>
     <string name="tick_up_to_tabs_and_hold">最多勾选 %1$s 个标签，按住即可移动；点按标签名称可重命名。请保留首页、音乐库或设置，以便随时都能进入设置。</string>
@@ -2345,14 +2344,14 @@
     <string name="open_them_from_the_button_under">从控制按钮下方的按钮打开歌词。很多歌曲的歌词会逐字点亮。</string>
     <string name="tap_a_line_to_jump_there">点按一行即可跳到那里</string>
     <string name="their_source_is_at_the_bottom">歌词来源在底部：点按即可选择其他来源，或在 ⋯ 中调整时间</string>
-    <string name="translate_them_or_read_other_scripts">翻译歌词，或以拉丁字母阅读其他文字（设置 → 歌词和Open Mic）</string>
+    <string name="translate_them_or_read_other_scripts">翻译歌词，或以拉丁字母阅读其他文字（设置 → Style Studio → Lyrics Desk）</string>
     <string name="karaoke_with_the_song_s_own">用歌曲原本的伴奏唱卡拉 OK：Aurix.Studio 在你的手机上去除人声。</string>
     <string name="with_the_lyrics_open_tap_the">打开歌词后，点按右下角的麦克风</string>
     <string name="hold_it_and_slide_for_how">按住并滑动，调整保留多少人声，或完全去除</string>
     <string name="move_the_key_up_or_down">在播放器的 ⋯ → Open Mic中升高或降低调</string>
     <string name="let_prism_mix_your_music_songs">让 Aurix.Studio 为你混音：歌曲在调性和节拍上无缝衔接。</string>
-    <string name="in_the_queue_tap_dj_then">在队列中点按 DJ，然后选择“平稳”“渐强”或“渐缓”</string>
-    <string name="long_press_an_album_or_playlist">长按专辑或播放列表 →“以 DJ 串烧播放”</string>
+    <string name="in_the_queue_tap_dj_then">打开 AI DJ 标签页，点按“启动 AI DJ”</string>
+    <string name="long_press_an_album_or_playlist">长按专辑或播放列表 →“用 AI DJ 播放”</string>
     <string name="crossfade_settings_playback_sound_blends_any">交叉淡入淡出（设置 → 播放）可以衔接任意两首歌</string>
     <string name="mixes_made_on_your_phone_from">根据你的播放记录在手机上生成的合辑。你的收听信息不会离开手机。</string>
     <string name="daily_mixes_group_the_artists_you">Daily Waves会把你常听的艺人按风格搭配分组</string>
@@ -2378,11 +2377,11 @@
     <string name="control_prism_from_a_browser_on">在电脑浏览器上控制 Aurix.Studio</string>
     <string name="hand_what_s_playing_to_another">把正在播放的内容接力到另一台装有 Aurix.Studio 的手机或平板</string>
     <string name="prism_takes_its_color_from_what">Aurix.Studio 的颜色取自正在播放的内容。你想改多少都可以。</string>
-    <string name="appearance_the_spectrum_s_colors_or">主题和颜色、文字和图标：光线的颜色（或纯白）、你的强调色、字体、图标和背景</string>
-    <string name="layout_the_tab_bar_your_tabs">标签和迷你播放器：标签栏、你的标签和迷你播放器</string>
+    <string name="appearance_the_spectrum_s_colors_or">Color Desk、Type Desk：光线的颜色（或纯白）、你的强调色、字体、图标和背景</string>
+    <string name="layout_the_tab_bar_your_tabs">Bar Desk：标签栏、你的Bar Desk</string>
     <string name="player_its_background_the_cover_and">播放器：它的背景、封面以及上面显示的内容</string>
     <string name="search_settings_from_the_box_at">在设置顶部的搜索框中搜索设置</string>
-    <string name="settings_customize_prism_color_every_choice">设置 → 主题和颜色：每个选项都会在你选择前显示效果。</string>
+    <string name="settings_customize_prism_color_every_choice">设置 → Style Studio → Color Desk：每个选项都会在你选择前显示效果。</string>
     <string name="the_light_12_presets_white_black">光线：12 种预设、白色（浅色模式下为黑色），或你自己的颜色</string>
     <string name="your_accent_any_color_from_a">你的强调色：任意颜色，可以用色轮、代码或取色器选择</string>
     <string name="the_page_background_plain_tinted_with">页面背景：纯色、带你的强调色色调，或你自己的颜色</string>
@@ -2390,17 +2389,17 @@
     <string name="smaller_things_that_make_prism_yours">让 Aurix.Studio 更合你心意的小细节。</string>
     <string name="hold_prism_s_icon_for_search">按住 Aurix.Studio 的图标即可快速进入搜索、识别、喜欢的歌曲和下载</string>
     <string name="library_pick_its_tiles_or_put">音乐库：选择磁贴，或把你的播放列表放在前面（音乐库顶部的编辑按钮）</string>
-    <string name="pin_prism_playlists_to_home_customize">将 Aurix.Studio 播放列表固定到首页（自定义首页 → 已固定的播放列表）</string>
+    <string name="pin_prism_playlists_to_home_customize">将 Aurix.Studio 播放列表固定到首页（Home Mixer → 已固定的播放列表）</string>
     <string name="song_credits_in_any_song_s">任意歌曲的菜单中都有歌曲制作人员信息</string>
     <string name="see_which_downloads_failed_and_why">查看哪些下载失败以及原因</string>
-    <string name="settings_customize_prism_looks_your_whole">设置 → Vibes：你的整体外观，一键保存、切换和分享。</string>
+    <string name="settings_customize_prism_looks_your_whole">设置 → Style Studio → Vibes：你的整体外观，一键保存、切换和分享。</string>
     <string name="try_prism_s_own_paper_midnight">试试 Aurix.Studio 自带的：纸张、午夜、霓虹、柔和、工作室和黑胶</string>
     <string name="save_yours_update_it_when_you">保存你自己的风格，修改后随时更新，并以二维码、代码或文件分享</string>
     <string name="browse_looks_people_shared_under_from">在“来自社区”中浏览大家分享的Vibes</string>
     <string name="one_look_by_day_and_another">白天一种Vibe，夜晚另一种，在日出和日落时切换</string>
     <string name="every_look_page_shows_home_the">每个外观页面都会随你的更改展示首页、播放器和歌词；“撤销”可以收回更改</string>
-    <string name="customize_by_tapping_hold_the_settings">点按进行自定义：按住“设置”标签，或在“Vibes”中开启，然后点按迷你播放器、标签栏、播放器或首页版块</string>
-    <string name="settings_customize_prism_player_or_player">设置 → 播放器，或在播放器上点 ⋯ → 播放器设置。</string>
+    <string name="customize_by_tapping_hold_the_settings">Touch Up：按住“设置”标签，或在“Vibes”中开启，然后点按迷你播放器、标签栏、播放器或首页版块</string>
+    <string name="settings_customize_prism_player_or_player">设置 → Style Studio → Player Desk，或在播放器上点 ⋯ → 播放器设置。</string>
     <string name="layouts_standard_a_big_cover_lyrics">布局：标准、大封面、歌词优先、极简、黑胶或磁带（播放时会转动）</string>
     <string name="a_visualizer_if_you_d_like">如果你喜欢，还有可视化效果：柱状、波浪、圆环、脉冲或发光（除非你选择，否则关闭）</string>
     <string name="pick_the_buttons_under_the_controls">选择控制按钮下方的按钮（速度也是其中之一），以及通知和车载中播放按钮旁的两个按钮</string>
@@ -2411,7 +2410,7 @@
     <string name="prism_tells_android_which_of_its">Aurix.Studio 会告诉 Android 提前准备好哪些部分，通过横幅安装的更新也已预先准备好，因此不再运行缓慢</string>
     <string name="less_work_while_lists_scroll_while">列表滚动、在搜索中输入以及歌曲播放时，运算量更少</string>
     <string name="if_something_still_stutters_settings_backup">如果仍有卡顿，可在“设置 → 备份和关于 → 诊断”中记录发生的位置并分享</string>
-    <string name="settings_customize_prism_lyrics_how_your">设置 → 歌词和Open Mic：歌词的外观，每个选项都有示例。</string>
+    <string name="settings_customize_prism_lyrics_how_your">设置 → Style Studio → Lyrics Desk：歌词的外观，每个选项都有示例。</string>
     <string name="six_styles_prism_classic_karaoke_bold">六种样式：Aurix.Studio、经典卡拉 OK、醒目卡片、发光、打字机和平静</string>
     <string name="the_sung_line_and_the_others">演唱行和其他行可用白色、你的光线、强调色、封面颜色或你自己的颜色</string>
     <string name="weight_line_spacing_how_dim_the">字重、行距、其他行的暗度、模糊强度、大写和阴影</string>
@@ -2421,11 +2420,11 @@
     <string name="a_few_things_you_asked_for">你要求的几项功能。</string>
     <string name="library_history_what_you_played_by">音乐库 → 历史记录：按天列出你在这台手机或账号上播放的内容</string>
     <string name="liked_a_song_and_its_video">同时喜欢了一首歌和它的视频？只以歌曲显示一次</string>
-    <string name="prism_s_own_volume_apart_from">Aurix.Studio 独立于手机的音量（设置 → 播放器）</string>
-    <string name="hide_the_status_bar_customize_prism">隐藏状态栏（设置 → 标签和迷你播放器）</string>
+    <string name="prism_s_own_volume_apart_from">Aurix.Studio 独立于手机的音量（设置 → Style Studio → Player Desk）</string>
+    <string name="hide_the_status_bar_customize_prism">隐藏状态栏（设置 → Style Studio → Bar Desk）</string>
     <string name="settings_pages_are_tidier_tap_beside">设置页面更整洁了：点按设置旁的 ⓘ 查看详情</string>
     <string name="library_s_tiles_the_edit_button">音乐库磁贴：音乐库顶部的编辑按钮</string>
-    <string name="customize_home_the_button_at_the">“自定义首页”（首页顶部的按钮）有了更多内容。</string>
+    <string name="customize_home_the_button_at_the">“Home Mixer”（首页顶部的按钮）有了更多内容。</string>
     <string name="hold_any_album_playlist_artist_or">按住任意专辑、播放列表、艺人或合辑 →“固定到首页”：成为单独的版块</string>
     <string name="sections_from_your_own_listening_liked">来自你自己收听记录的版块：本月喜欢的歌曲、你还没播放过的下载内容、某一年播放最多的歌曲</string>
     <string name="rename_any_section_leave_youtube_music">重命名任意版块；不显示 YouTube Music 的视频或播客版块</string>
@@ -2443,7 +2442,7 @@
     <string name="artists_and_songs_with_their_pictures">输入时显示带图片的艺人和歌曲</string>
     <string name="results_already_in_your_library_right">已在你音乐库中的结果，紧跟在最佳结果之后</string>
     <string name="settings_are_sorted_by_what_they">设置按功能分类。</string>
-    <string name="everything_about_how_prism_looks_is">所有关于 Aurix.Studio 外观的设置都在“打造专属于你”中</string>
+    <string name="everything_about_how_prism_looks_is">所有关于 Aurix.Studio 外观的设置都在“Style Studio”中</string>
     <string name="gestures_and_buttons_in_controls_gestures">手势和按钮在“收听”中</string>
     <string name="every_mobile_data_choice_on_one">所有移动数据选项集中在一个页面</string>
     <string name="android_auto_speakers_and_last">Android Auto、音箱和 Last.fm 在“连接”中</string>
@@ -2457,7 +2456,7 @@
     <string name="from_your_requests">来自你们的请求。</string>
     <string name="rearrange_your_playlists_songs_rearrange_songs">重新排列播放列表中的歌曲：⋯ →“重新排列歌曲”</string>
     <string name="swipe_a_song_out_of_the">从队列中滑走歌曲，向上滑动迷你播放器即可打开</string>
-    <string name="the_light_from_the_playing_cover">光线取自正在播放的封面：主题和颜色 → 光线 →“取自封面”</string>
+    <string name="the_light_from_the_playing_cover">光线取自正在播放的封面：Color Desk → 光线 →“取自封面”</string>
     <string name="ribbons_a_progress_bar_with_strands">丝带：丝带沿进度条流动</string>
     <string name="a_bold_title_on_the_player">播放器上的粗体标题、将整张专辑添加到播放列表，以及分享 YouTube 链接</string>
     <string name="settings_playback_sound">设置 → 播放，以及设置 → 声音和音质。</string>
@@ -2467,7 +2466,7 @@
     <string name="your_own_equalizer_presets_shared_as">你自己的均衡器预设，以代码分享，车载一个，耳塞一个</string>
     <string name="fades_for_the_sleep_timer_and">睡眠定时器以及暂停和播放时的淡入淡出</string>
     <string name="liked_how_prism_1_6_looked">喜欢 Aurix.Studio 1.6 的样子？它回来了，作为一个选项。</string>
-    <string name="the_classic_look_customize_prism_looks">经典Vibe：设置 → Vibe</string>
+    <string name="the_classic_look_customize_prism_looks">经典Vibe：设置 → Style Studio → Vibe</string>
     <string name="or_only_its_icons_its_bold">也可以只用它的图标、粗体文字或朴素的控件</string>
     <string name="the_player_s_buttons_apart_instead">播放器按钮分散排列，而不是放在胶囊中</string>
     <string name="last_fm_scrobbling_devices_connections_and">Last.fm 播放记录（账号和分享）</string>
@@ -2501,7 +2500,7 @@
     <string name="go_to">前往 %1$s</string>
     <string name="shuffle">随机播放</string>
     <string name="remove_from_library">从音乐库中移除</string>
-    <string name="play_as_a_dj_set">以 DJ 串烧播放</string>
+    <string name="play_as_a_dj_set">用 AI DJ 播放</string>
     <string name="save_a_copy_as_a_prism">另存为 Aurix.Studio 播放列表</string>
     <string name="unpin_from_home">从首页取消固定</string>
     <string name="pin_to_home">固定到首页</string>
@@ -2547,7 +2546,7 @@
     <string name="unpair">取消与 %1$s 的配对</string>
     <string name="forget">忘记 %1$s</string>
     <string name="look_now">立即查看</string>
-    <string name="customize_home_2">自定义首页</string>
+    <string name="customize_home_2">Home Mixer</string>
     <string name="dismiss">关闭</string>
     <string name="sign_in_to_import_playlists">登录后即可导入播放列表</string>
     <string name="imported_playlists_go_to_your_youtube">导入的播放列表会进入你的 YouTube Music 账号，然后显示在 Aurix.Studio 中。</string>
@@ -2635,7 +2634,6 @@
     <string name="repeat">循环播放</string>
     <string name="close_lyrics">关闭歌词</string>
     <string name="speed_pitch_pitch_moved">速度和音调，音调已调整</string>
-    <string name="dj_mode_off">AI DJ已关闭</string>
     <string name="dj_mode">AI DJ</string>
     <string name="other_bluetooth_devices">其他蓝牙设备</string>
     <string name="ones_that_aren_t_connected_yet">尚未连接的设备</string>
@@ -2698,7 +2696,6 @@
     <string name="search_for_it">搜索它</string>
     <string name="recently_opened">最近打开</string>
     <string name="recent_searches">最近搜索</string>
-    <string name="moods_genres_for_you">为你推荐的心情和流派</string>
     <string name="prism_playback_diagnostics">Aurix.Studio 播放诊断</string>
     <string name="now_playing">正在播放</string>
     <string name="next_in_queue">队列中的下一首</string>
@@ -3854,9 +3851,6 @@
     <string name="season_info">仅限本月。月份结束后，Aurix.Studio 会回到你之前的Vibe。</string>
     <string name="season_over_back_to">%1$s 已结束：回到 %2$s</string>
     <string name="season_over_backgrounds">%1$s 已结束：它的背景已收起</string>
-    <string name="holiday_mode">节日模式</string>
-    <string name="holiday_mode_harvest">为感恩节打开节日模式吗？Aurix.Studio 会换上秋天的颜色，在你的音乐背后飘落树叶，摆上火鸡、派和葫芦。你自己的风格会在 12 月 1 日回来。</string>
-    <string name="holiday_mode_holiday">为圣诞节打开节日模式吗？Aurix.Studio 会换上红、绿、金三色，在你的音乐背后下雪，摆上圣诞树、挂饰和礼物。你自己的风格会在 1 月 1 日回来。</string>
     <string name="section_holiday_music">节日音乐</string>
     <string name="section_thanksgiving">感恩节</string>
     <string name="holiday_mixes_strapline">Aurix.Studio 为这个季节打造的合辑</string>
@@ -4186,10 +4180,7 @@
         <item quantity="other">%1$s 个新的 · %2$s 首歌将添加到之前导入的播放列表</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue">队列中的 DJ 按钮</string>
     <string name="dj_in_the_queue_detail">位于队列顶部，在“保存”和“清除”旁</string>
-    <string name="dj_in_the_queue_info">关闭后，队列顶部会有更多空间。AI DJ仍可作为播放器的按钮之一（在播放器上显示）。</string>
-    <string name="dj_in_the_queue_keywords">dj 模式 按钮 队列 顶部 标题 空间 隐藏</string>
     <string name="menu_lyrics_only_way">只要它是播放器通往歌词的唯一途径，就会保留</string>
     <string name="smart_downloads_offer_title">在需要之前先下载歌曲？</string>
     <string name="smart_downloads_offer_body">Offline Boost会把你可能会播放的歌曲准备好供离线使用：最多 1 GB，通过 Wi-Fi。随时可在“设置 → 下载和数据”中更改。</string>
@@ -4386,7 +4377,7 @@
     <string name="tour_182_lock_point_2">只能控制正在播放的内容：锁定时不会打开其他任何东西</string>
     <string name="tour_182_lock_point_3">可以隐藏歌曲名称和封面</string>
     <string name="tour_182_discover_title">发现新音乐</string>
-    <string name="tour_182_discover_body">在“自定义首页”中可添加三个新版块，还有可以调节的电台。</string>
+    <string name="tour_182_discover_body">在“Home Mixer”中可添加三个新版块，还有可以调节的电台。</string>
     <string name="tour_182_discover_new">First Listen：你从没播放过的歌曲，每周一更新</string>
     <string name="tour_182_discover_deep">Hidden Gems：你喜爱的艺人的专辑曲目</string>
     <string name="tour_182_discover_day">Time Machine：过去几年的今天你听过的歌</string>
@@ -4431,7 +4422,7 @@
     <string name="glass_blur">模糊</string>
     <string name="glass_blur_info">玻璃后面的颜色扩散的范围。无论调到多大，文字等细小的内容在液态玻璃后面仍会保留淡淡的轮廓；磨砂玻璃则会把它们也融掉。100% 为 Aurix.Studio 默认值。超过此值，较慢的手机会更吃力。</string>
     <string name="glass_frost">磨砂</string>
-    <string name="glass_frost_info">玻璃上那层薄雾的厚度：调低可以透出更多后面的内容，调高则在浅色模式下更乳白、在深色模式下更暗，在复杂的图片上也更容易阅读。100% 为 Aurix.Studio 默认值。有自己背景的标签栏（标签和迷你播放器 → 导航栏）会保留它自己的背景。</string>
+    <string name="glass_frost_info">玻璃上那层薄雾的厚度：调低可以透出更多后面的内容，调高则在浅色模式下更乳白、在深色模式下更暗，在复杂的图片上也更容易阅读。100% 为 Aurix.Studio 默认值。有自己背景的标签栏（Bar Desk → 导航栏）会保留它自己的背景。</string>
     <string name="glass_needs_android_12">这些设置需要 Android 12 自带的模糊功能。这部手机上的栏是纯色的，所以模糊或磨砂设置没有可更改的内容。</string>
     <string name="glass_on_more_of_the_screen">更多位置使用玻璃效果</string>
     <string name="glass_on_more_of_the_screen_detail">卡片、标签、圆形按钮和撤销栏</string>
@@ -4737,7 +4728,6 @@
     <string name="settings_player_while_panels_open">歌词或队列打开时</string>
     <string name="settings_player_in_the_queue">队列中</string>
     <string name="settings_player_queue_headings">标题</string>
-    <string name="settings_player_queue_dj">DJ 按钮</string>
     <string name="settings_player_queue_lengths">歌曲时长</string>
     <string name="settings_player_queue_move_played">移走已播放</string>
     <string name="settings_player_queue_tidier">更少按钮</string>
@@ -4750,8 +4740,8 @@
     <string name="settings_player_chip_info">%1$s：%2$s</string>
     <string name="root_app">应用</string>
     <string name="root_listening">收听</string>
-    <string name="root_theme_colors">主题和颜色</string>
-    <string name="root_text_icons">文字和图标</string>
+    <string name="root_theme_colors">Color Desk</string>
+    <string name="root_text_icons">Type Desk</string>
     <string name="root_sound_quality">声音和音质</string>
     <string name="root_gestures_buttons">手势和按钮</string>
     <string name="root_downloads_data">下载和数据</string>
@@ -4899,7 +4889,6 @@
     <string name="saved_copy_plays_its_format">播放保存在这部手机上的副本，保持保存时的格式：%1$s</string>
     <string name="premium_held_back_by_mobile_quality">Premium 的最佳音质受移动数据音质（%1$s）限制；使用 Wi-Fi 时会播放</string>
     <string name="mix_why_last">上次：%1$s</string>
-    <string name="mix_why_last_blend">上几首歌为什么没有衔接</string>
     <string name="mix_why_nothing_next">队列里没有下一首。</string>
     <string name="mix_why_repeat_one">单曲循环已开启。</string>
     <string name="mix_why_same_song">下一首是同一首歌。</string>
@@ -5033,9 +5022,6 @@
     <string name="first_steps_looks">一切都可以按你的喜好来。</string>
     <string name="first_steps_closing">这就是开始。其余内容随时可在Handbook中查看。</string>
     <string name="first_steps_open_guide">打开Handbook</string>
-    <string name="welcome_line_music">你的 YouTube Music，没有广告打扰</string>
-    <string name="welcome_line_lyrics">跟着歌曲走的歌词</string>
-    <string name="welcome_line_looks">Vibes、音效，以及由你定制的播放器</string>
     <string name="whats_new">新功能</string>
     <string name="back_to_whats_new">返回新功能</string>
     <string name="whats_new_in_the_guide">所有提示也在Handbook中，位于“设置 → 备份和关于”。</string>
@@ -5070,7 +5056,7 @@
     <string name="guide_how_library">你喜欢的歌曲保存在这里。</string>
     <string name="tour_188_also_about">更短的导览，以及一些小改动。</string>
     <string name="tour_188_also_guide">面向新用户的“Quick Start”和Handbook：按主题整理的所有提示，位于“设置 → 备份和关于”</string>
-    <string name="tour_188_also_sing">%1$s（歌词和Open Mic）：隐藏歌词下方的麦克风</string>
+    <string name="tour_188_also_sing">%1$s（Lyrics Desk）：隐藏歌词下方的麦克风</string>
     <string name="tour_188_also_radio">电台开始时，“%1$s”会提示你</string>
     <string name="tour_188_also_tv">在电视上：设置 → 存储空间 → %1$s。另有根据你的反馈做出的修复</string>
     <!-- 1.8.8 tour and fixes -->
@@ -5135,7 +5121,6 @@
     <string name="video_controls_always_shown">始终显示</string>
     <string name="supporters_line">帮助 Aurix.Studio 持续前行的人们</string>
     <string name="lyrics_source_ytm">YouTube Music（LyricFind）</string>
-    <string name="equalizer_info">用预设或自己调节的频段来塑造音色。它适用于 Aurix.Studio 播放的所有内容。</string>
     <plurals name="buttons_and_n_more">
         <item quantity="other">%1$s 等 %2$d 个</item>
     </plurals>
@@ -5387,4 +5372,28 @@
     <string name="dj_screen_footer">AI DJ 作用于当前队列。不在此手机上的歌曲会等待 Wi-Fi，除非你允许使用移动数据。</string>
     <string name="dj_screen_new_set">生成新的 DJ 串烧</string>
     <string name="welcome_message">欢迎使用 Aurix.Studio。</string>
+    <string name="welcome_go_on">不使用账号继续</string>
+    <string name="dj_ready">准备就绪</string>
+    <string name="dj_start">启动 AI DJ</string>
+    <string name="dj_start_title">由 AI DJ 挑选音乐</string>
+    <string name="dj_start_info">轻点一下，它会挑选你喜欢的歌曲，排成衔接自然的顺序并混音。</string>
+    <string name="dj_finding">正在查找歌曲…</string>
+    <string name="dj_start_failed">没有找到可以开始的歌曲。请检查网络连接后重试。</string>
+    <string name="tune_to_a_mood">调到一种心情</string>
+    <string name="ai_eq_waiting">从下一首歌曲开始</string>
+    <string name="ai_eq_listening">正在聆听这首歌…</string>
+    <string name="ai_eq_flat">这首歌已经很均衡</string>
+    <string name="ai_eq_tuned">已针对这首歌调校</string>
+    <string name="ai_eq_info">它会聆听正在播放的每首歌，并相应调整低音、人声和高音。全部在你的手机上完成。</string>
+    <string name="ai_eq_by_hand">手动设置声音</string>
+    <string name="ai_eq_by_hand_info">开启后使用你自己的频段和音色，AI Equalizer 会暂停。</string>
+    <string name="vibes_plain">轻点一下更换整套外观</string>
+    <string name="plain_colors">主题和颜色</string>
+    <string name="plain_text">文字和图标</string>
+    <string name="plain_player">播放器</string>
+    <string name="plain_lyrics">歌词和Open Mic</string>
+    <string name="plain_home">首页和音乐库</string>
+    <string name="plain_bars">标签和迷你播放器</string>
+    <string name="style_studio">Style Studio</string>
+    <string name="player_desk">Player Desk</string>
 </resources>

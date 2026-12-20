@@ -25,6 +25,7 @@ import com.aurix.studio.ui.screens.SettingEntry
 import com.aurix.studio.ui.screens.SettingsIndex
 import com.aurix.studio.ui.screens.SettingsSection
 import com.aurix.studio.ui.screens.StoredSettings
+import com.aurix.studio.ui.screens.settings.STYLE_STUDIO
 import com.aurix.studio.ui.screens.settings.SettingsMap
 import com.aurix.studio.ui.screens.settings.SettingsPageContent
 import com.aurix.studio.ui.screens.settings.SettingsPageId
@@ -34,9 +35,11 @@ import com.aurix.studio.ui.screens.settings.SettingsRootGroup
 import com.aurix.studio.ui.screens.settings.SettingsRowValue
 import com.aurix.studio.ui.screens.settings.SettingsTags
 import com.aurix.studio.ui.screens.settings.SettingsTarget
+import com.aurix.studio.ui.screens.settings.StyleStudioContent
 import com.aurix.studio.ui.screens.settings.index
 import com.aurix.studio.ui.screens.settings.lookKeys
 import com.aurix.studio.ui.screens.settings.oldGroups
+import com.aurix.studio.ui.screens.settings.stylePages
 import com.aurix.studio.ui.screens.settings.value
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.PrismTheme
@@ -72,13 +75,15 @@ class SettingsMapTest {
 
     @Test fun theMapIsTheApprovedOne() {
         fun names(g: SettingsRootGroup) = SettingsMap.groups.first { it.first == g }.second.map { it.title }
-        assertEquals(listOf("Make it yours", "Listening", "Your music", "Connections", "App"), SettingsMap.groups.map { it.first.title })
-        assertEquals(listOf("Vibes", "Theme & colors", "Text & icons", "Player", "Lyrics & Open Mic", "Home & Library", "Tabs & mini player"), names(SettingsRootGroup.MAKE_IT_YOURS))
+        assertEquals(listOf("Style Studio", "Listening", "Your music", "Connections", "App"), SettingsMap.groups.map { it.first.title })
+        assertEquals(listOf("Vibes", "Color Desk", "Type Desk", "Player Desk", "Lyrics Desk", "Home Desk", "Bar Desk"), names(SettingsRootGroup.MAKE_IT_YOURS))
         assertEquals(listOf("Playback", "Sound & quality", "Gestures & buttons"), names(SettingsRootGroup.LISTENING))
         assertEquals(listOf("Downloads & data", "Recommendations & history"), names(SettingsRootGroup.YOUR_MUSIC))
         assertEquals(listOf("Car", "Speakers, TVs & browser", "Accounts & sharing"), names(SettingsRootGroup.CONNECTIONS))
         assertEquals(listOf("Language & region", "Backup & about"), names(SettingsRootGroup.APP))
         assertEquals(17, pages.size)
+        // Style Studio's pages say in plain words what's on them; the others' names do already.
+        assertTrue(pages.all { it.plain.isNotBlank() == (it in stylePages) })
         assertEquals("every page is in a group, once", pages.toSet(), SettingsMap.groups.flatMap { it.second }.toSet())
         // Budget (plan §2.1.7): at most 7 rows a group.
         assertTrue(SettingsMap.groups.all { it.second.size <= 7 })
@@ -296,6 +301,9 @@ class SettingsMapTest {
         // And an old page's name still narrows a search to what was on it.
         val eq = SettingsIndex.search("playback sound equalizer")
         assertTrue(eq.any { it.title == tr(R.string.equalizer) && it.page == SettingsPageId.SOUND_QUALITY })
+        // So do the names they had before Style Studio, and its own finds every page in it.
+        assertTrue(SettingsPageId.THEME_COLORS in pagesFor("Theme & colors") && SettingsPageId.TABS_MINI_PLAYER in pagesFor("Tabs & mini player"))
+        assertEquals(stylePages.toSet(), pagesFor("Style Studio"))
         // The new names find their pages first.
         for (p in pages) assertEquals(p.title, p, SettingsIndex.search(p.title).first { it.isPage }.page)
         // Where things went: the equalizer and the quality on Sound & quality, crossfade on Playback, sharing on Accounts.
@@ -323,18 +331,26 @@ class SettingsMapTest {
 
     private fun entry(key: String) = SemanticsMatcher.expectValue(SettingsRootEntry, key)
 
-    @Test fun everyPageOpensFromTheRootInOneTap() {
+    @Test fun everyPageOpensFromTheRootOrStyleStudioInOneTap() {
         val opened = ArrayList<Pair<SettingsPageId, String?>>()
+        var studio by mutableStateOf(false)
         compose.setContent {
             PrismTheme(AppSettings(), artworkColor = null) {
-                SettingsRootContent(
+                if (studio) StyleStudioContent(0.dp, AppSettings(), dark = true, showBack = false) { p -> opened += p to null }
+                else SettingsRootContent(
                     0.dp, AppSettings(), dark = true, showBack = false, selected = null,
-                    account = {}, onPerformance = {}, onOpen = { p, g -> opened += p to g }, onRoute = {},
+                    account = {}, onPerformance = {}, onOpen = { p, g -> opened += p to g }, onRoute = {}, onStudio = { studio = true },
                 )
             }
         }
         compose.waitForIdle()
+        // How the app looks is behind one row, and not mixed in with the rest.
+        for (p in stylePages) compose.onNode(entry(p.key), useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag(SettingsTags.PAGE_LIST).performScrollToNode(androidx.compose.ui.test.hasAnyDescendant(entry(STYLE_STUDIO)) or entry(STYLE_STUDIO))
+        compose.onNode(entry(STYLE_STUDIO), useUnmergedTree = true).performClick()
+        compose.waitForIdle()
         for (p in pages) {
+            if (studio != p in stylePages) { compose.runOnIdle { studio = p in stylePages }; compose.waitForIdle() }
             compose.onNodeWithTag(SettingsTags.PAGE_LIST).performScrollToNode(androidx.compose.ui.test.hasAnyDescendant(entry(p.key)) or entry(p.key))
             val row = compose.onNode(entry(p.key), useUnmergedTree = true)
             val node = row.fetchSemanticsNode()
@@ -365,9 +381,11 @@ class SettingsMapTest {
         val gone = (pages.flatMap { it.oldGroups.keys } + tr(R.string.speakers_tvs)).filter { it !in now }.toSet()
         assertTrue(tr(R.string.speakers_tvs) in gone)
         var s by mutableStateOf(fresh)
+        var studio by mutableStateOf(false)
         compose.setContent {
             PrismTheme(AppSettings(), artworkColor = null) {
-                SettingsRootContent(0.dp, s, dark = true, showBack = false, selected = null, account = {}, onPerformance = {}, onOpen = { _, _ -> }, onRoute = {})
+                if (studio) StyleStudioContent(0.dp, s, dark = true, showBack = false) {}
+                else SettingsRootContent(0.dp, s, dark = true, showBack = false, selected = null, account = {}, onPerformance = {}, onOpen = { _, _ -> }, onRoute = {})
             }
         }
         val cut = ArrayList<String>()
@@ -375,6 +393,7 @@ class SettingsMapTest {
             s = state
             compose.waitForIdle()
             for (p in pages) {
+                if (studio != p in stylePages) { compose.runOnIdle { studio = p in stylePages }; compose.waitForIdle() }
                 val line = p.value(state, true)
                 // A part of the line that is a gone group's name ("Speakers & TVs · Browser remote on"), not a word in it.
                 val parts = line.split(" · ", ", ").map { it.trim() }

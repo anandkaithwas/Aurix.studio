@@ -102,7 +102,7 @@
     <string name="save">Spara</string>
     <string name="cancel">Avbryt</string>
     <string name="share_2">Dela %1$s</string>
-    <string name="scan_it_in_prism_settings_customize">Skanna den i Aurix.Studio: Inställningar → Vibe → Hämta en Vibe</string>
+    <string name="scan_it_in_prism_settings_customize">Skanna den i Aurix.Studio: Inställningar → Style Studio → Vibe → Hämta en Vibe</string>
     <string name="too_much_for_a_qr_code">För mycket för en QR-kod: skicka den som text eller fil</string>
     <string name="codes_leave_out_photos_and_your">Koder tar inte med foton och ditt eget typsnitt; en fil kan ta med dem.</string>
     <string name="here_s_my_prism_look_share">Här är min Aurix.Studio-Vibe, \"%1$s\". Dela det här meddelandet till Aurix.Studio för att se den:\n\n%2$s</string>
@@ -421,7 +421,7 @@
     <string name="point_at_your_friend_s_blend">Rikta mot din väns Duo Mix-kod</string>
     <string name="prism_needs_the_camera_to_scan">Aurix.Studio behöver kameran för att skanna en kod</string>
     <string name="allow_the_camera">Tillåt kameran</string>
-    <string name="customize_home">Anpassa Hem</string>
+    <string name="customize_home">Home Mixer</string>
     <string name="tv_home_editor_how">OK visar eller döljer en rad. För att flytta den väljer du Flytta bredvid (eller håller ned OK), sedan Upp eller Ned.</string>
     <string name="tv_home_moving">Flyttar %1$s: Upp och Ned bär den, OK släpper den.</string>
     <string name="tv_home_move">Flytta %1$s</string>
@@ -704,7 +704,7 @@
     <string name="top_color">Färg överst</string>
     <string name="bottom_color">Färg nederst</string>
     <string name="change_the_color">Ändra färgen %1$s</string>
-    <string name="equalizer">Equalizer</string>
+    <string name="equalizer">AI Equalizer</string>
     <string name="on">På · %1$s</string>
     <string name="t_10_band_equalizer">10-bands equalizer · %1$s</string>
     <string name="custom">Anpassad</string>
@@ -984,7 +984,6 @@
     <string name="the_page_came_back_empty">Sidan kom tillbaka tom</string>
     <string name="your_music_refracted">Din musik, på ditt sätt.</string>
     <string name="make_a_prism_account">Skapa ett Aurix.Studio Account</string>
-    <string name="kept_on_this_phone_no_email">Sparas på den här telefonen. Ingen e-post, inget lösenord, ingen server.</string>
     <string name="sign_in_with_google">Logga in med Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1084,7 +1083,7 @@
     <string name="in_the_middle">I mitten</string>
     <string name="title_size">Titelstorlek</string>
     <string name="title_weight">Titelvikt</string>
-    <string name="light_is_prism_s_own_and">Tunn är Aurix.Studios egen och följer Text &amp; ikoner → Vikt. Fet gör även artistens namn kraftigare.</string>
+    <string name="light_is_prism_s_own_and">Tunn är Aurix.Studios egen och följer Type Desk → Vikt. Fet gör även artistens namn kraftigare.</string>
     <string name="scrolling_titles">Rullande titlar</string>
     <string name="a_long_title_scrolls_across_off">En lång titel rullar förbi (av: den slutar med …)</string>
     <string name="times_under_the_progress_bar">Tider under förloppsfältet</string>
@@ -1228,16 +1227,16 @@
     <string name="glass_backgrounds">Glas &amp; bakgrunder</string>
     <string name="blur_backgrounds_motion">oskärpa bakgrunder rörelse</string>
     <string name="each_part">Varje del</string>
-    <string name="tabs_mini_player">Flikar &amp; minispelare</string>
+    <string name="tabs_mini_player">Bar Desk</string>
     <string name="layout_navigation_tab_bar_bottom_bar">layout navigering flikfält nedre fält minispelare sidor</string>
-    <string name="home_library">Hem &amp; Bibliotek</string>
+    <string name="home_library">Home Desk</string>
     <string name="home_screen_library_look_views">hemskärm bibliotek utseende vyer</string>
     <string name="now_playing_look_layout_cover">spelas nu utseende layout omslag</string>
     <string name="lyrics_look_style_colors">låttext utseende stil färger</string>
     <string name="looks">Vibes</string>
     <string name="theme_preset_save_switch_share_style">tema förinställning spara byt dela stil look utseende skin</string>
-    <string name="customize_this">Anpassa detta</string>
-    <string name="customize_by_tapping">Anpassa genom att trycka</string>
+    <string name="customize_this">Touch Up</string>
+    <string name="customize_by_tapping">Touch Up</string>
     <string name="edit_mode_customise_tap_long_press">redigeringsläge anpassa tryck långt tryck minispelare flikfält spelare hem sektion</string>
     <string name="theme_preset_paper_midnight_neon_soft">tema förinställning papper midnatt neon mjuk studio inbyggd paper midnight soft</string>
     <string name="saved_theme_preset_save_rename_duplicate">sparad tema förinställning spara byt namn duplicera radera dela qr-kod</string>
@@ -1718,7 +1717,7 @@
     <string name="shown">Visas</string>
     <string name="customize_prism">Anpassa Aurix.Studio</string>
     <string name="playback_sound">Uppspelning &amp; ljud</string>
-    <string name="lyrics_sing">Låttexter &amp; Open Mic</string>
+    <string name="lyrics_sing">Lyrics Desk</string>
     <string name="controls_gestures">Kontroller &amp; gester</string>
     <string name="recommendations_replay">Rekommendationer &amp; Historik</string>
     <string name="downloads_storage_data">Nedladdningar, lagring &amp; data</string>
@@ -1749,7 +1748,7 @@
     <string name="solid_bars">Heltäckande fält</string>
     <string name="reduced_motion">Minskad rörelse</string>
     <string name="save_switch_and_share_whole_looks">Spara, byt och dela hela Vibes; dag och natt</string>
-    <string name="make_it_yours">Gör det till ditt</string>
+    <string name="make_it_yours">Style Studio</string>
     <string name="your_music">Din musik</string>
     <string name="devices">Enheter</string>
     <string name="search_settings">Sök i inställningar</string>
@@ -1851,7 +1850,7 @@
     <string name="more_room_swipe_down_from_the">Mer utrymme; svep nedåt från överkanten för att se det</string>
     <string name="the_clock_battery_and_notification_icons">Klockan, batteriet och aviseringsikonerna högst upp förblir dolda medan Aurix.Studio är öppet. Svep nedåt från överkanten så visas de en stund. Theatre mode och video i helskärm döljer de andra fälten också, som förut.</string>
     <string name="never_shows_only_the_icons_words">Alltid: ikoner och namn. Vald: namnet bara på fliken du är på. Aldrig: bara ikoner. Bara ord: bara namn.</string>
-    <string name="see_through_lets_the_page_show">Genomskinligt låter sidan synas genom fältet; Heltäckande döljer den. Själva oskärpan kommer från Glas (Tema &amp; färger → Glas).</string>
+    <string name="see_through_lets_the_page_show">Genomskinligt låter sidan synas genom fältet; Heltäckande döljer den. Själva oskärpan kommer från Glas (Color Desk → Glas).</string>
     <string name="slims_down_as_you_scroll">Blir smalare när du skrollar</string>
     <string name="swipe_sideways_on_a_tab_s">Svep i sidled på en fliks sida</string>
     <string name="a_sideways_swipe_on_a_tab">Ett svep i sidled på en fliks egen sida går till fliken bredvid. Rader som skrollar i sidled (och Bibliotekets egna sidor) behåller sina svep.</string>
@@ -1861,7 +1860,7 @@
     <string name="swiping_left_skips_too">Svep åt vänster hoppar också vidare</string>
     <string name="reset_2">Återställa %1$s?</string>
     <string name="this_page_s_look_goes_back">Sidans utseende återgår till hur Aurix.Studio levereras. Allt annat finns kvar, och Ångra tar tillbaka det.</string>
-    <string name="bring_it_back_from_customize_home">Ta tillbaka den från Anpassa Hem</string>
+    <string name="bring_it_back_from_customize_home">Ta tillbaka den från Home Mixer</string>
     <string name="undo_2">Ångra: %1$s</string>
     <string name="all_settings">Alla inställningar för %1$s</string>
     <string name="tick_up_to_tabs_and_hold">Bocka för upp till %1$s flikar och håll ned en för att flytta den; tryck på en fliks namn för att byta namn på den. Behåll Hem, Bibliotek eller Inställningar, så att Inställningar alltid går att nå.</string>
@@ -2345,14 +2344,14 @@
     <string name="open_them_from_the_button_under">Öppna dem med knappen under kontrollerna. Många låtar tänds ord för ord.</string>
     <string name="tap_a_line_to_jump_there">Tryck på en rad för att hoppa dit</string>
     <string name="their_source_is_at_the_bottom">Källan står längst ned: tryck på den för att välja en annan, eller justera timingen från ⋯</string>
-    <string name="translate_them_or_read_other_scripts">Översätt dem, eller läs andra skriftsystem med latinska bokstäver (Inställningar → Låttexter &amp; Open Mic)</string>
+    <string name="translate_them_or_read_other_scripts">Översätt dem, eller läs andra skriftsystem med latinska bokstäver (Inställningar → Style Studio → Lyrics Desk)</string>
     <string name="karaoke_with_the_song_s_own">Karaoke med låtens egen musik: Aurix.Studio tar bort rösten, på din telefon.</string>
     <string name="with_the_lyrics_open_tap_the">Med låttexten öppen trycker du på mikrofonen nere till höger</string>
     <string name="hold_it_and_slide_for_how">Håll ned den och dra för att välja hur mycket av rösten som ska vara kvar, eller ingen</string>
     <string name="move_the_key_up_or_down">Flytta tonarten upp eller ned i spelarens ⋯ → Open Mic</string>
     <string name="let_prism_mix_your_music_songs">Låt Aurix.Studio mixa din musik: låtar flyter ihop, i rätt tonart och i takt.</string>
-    <string name="in_the_queue_tap_dj_then">Tryck på DJ i kön och välj sedan Jämnt, Bygg upp eller Varva ned</string>
-    <string name="long_press_an_album_or_playlist">Håll ned ett album eller en spellista → Spela som DJ-set</string>
+    <string name="in_the_queue_tap_dj_then">Öppna fliken AI DJ och tryck på Starta AI DJ</string>
+    <string name="long_press_an_album_or_playlist">Håll ned ett album eller en spellista → Spela med AI DJ</string>
     <string name="crossfade_settings_playback_sound_blends_any">Övertoning (Inställningar → Uppspelning) tonar ihop två valfria låtar</string>
     <string name="mixes_made_on_your_phone_from">Mixar skapade på din telefon av det du spelar. Inget om ditt lyssnande lämnar den.</string>
     <string name="daily_mixes_group_the_artists_you">Daily Waves grupperar artisterna du spelar efter vad som passar ihop</string>
@@ -2378,11 +2377,11 @@
     <string name="control_prism_from_a_browser_on">Styr Aurix.Studio från en webbläsare på din dator</string>
     <string name="hand_what_s_playing_to_another">Lämna över det som spelas till en annan telefon eller surfplatta med Aurix.Studio</string>
     <string name="prism_takes_its_color_from_what">Aurix.Studio tar sin färg från det som spelas. Ändra så mycket du vill.</string>
-    <string name="appearance_the_spectrum_s_colors_or">Tema &amp; färger, Text &amp; ikoner: ljusets färger (eller enkel vit), din accent, typsnitt, ikoner och bakgrunder</string>
-    <string name="layout_the_tab_bar_your_tabs">Flikar &amp; minispelare: flikfältet, dina flikar och minispelaren</string>
+    <string name="appearance_the_spectrum_s_colors_or">Color Desk, Type Desk: ljusets färger (eller enkel vit), din accent, typsnitt, ikoner och bakgrunder</string>
+    <string name="layout_the_tab_bar_your_tabs">Bar Desk: flikfältet, dina flikar och minispelaren</string>
     <string name="player_its_background_the_cover_and">Spelare: dess bakgrund, omslaget och det som visas på den</string>
     <string name="search_settings_from_the_box_at">Sök i inställningarna med rutan högst upp i Inställningar</string>
-    <string name="settings_customize_prism_color_every_choice">Inställningar → Tema &amp; färger: varje val visar hur det ser ut innan du väljer det.</string>
+    <string name="settings_customize_prism_color_every_choice">Inställningar → Style Studio → Color Desk: varje val visar hur det ser ut innan du väljer det.</string>
     <string name="the_light_12_presets_white_black">Ljuset: 12 förinställningar, Vit (Svart i ljust läge), eller dina egna färger</string>
     <string name="your_accent_any_color_from_a">Din accent: vilken färg som helst, från ett hjul, en kod eller pipetten</string>
     <string name="the_page_background_plain_tinted_with">Sidbakgrunden: enkel, tonad med din accent, eller en egen färg</string>
@@ -2390,17 +2389,17 @@
     <string name="smaller_things_that_make_prism_yours">Mindre saker som gör Aurix.Studio till ditt.</string>
     <string name="hold_prism_s_icon_for_search">Håll ned Aurix.Studios ikon för Sök, Känn igen, Gillade låtar och Nedladdningar</string>
     <string name="library_pick_its_tiles_or_put">Bibliotek: välj dess rutor, eller lägg dina spellistor först (redigeringsknappen högst upp i Bibliotek)</string>
-    <string name="pin_prism_playlists_to_home_customize">Fäst Aurix.Studio-spellistor på Hem (Anpassa Hem → Fästa spellistor)</string>
+    <string name="pin_prism_playlists_to_home_customize">Fäst Aurix.Studio-spellistor på Hem (Home Mixer → Fästa spellistor)</string>
     <string name="song_credits_in_any_song_s">Medverkande i varje låts meny</string>
     <string name="see_which_downloads_failed_and_why">Se vilka nedladdningar som misslyckades, och varför</string>
-    <string name="settings_customize_prism_looks_your_whole">Inställningar → Vibes: hela ditt utseende, sparat, bytt och delat med ett tryck.</string>
+    <string name="settings_customize_prism_looks_your_whole">Inställningar → Style Studio → Vibes: hela ditt utseende, sparat, bytt och delat med ett tryck.</string>
     <string name="try_prism_s_own_paper_midnight">Prova Aurix.Studios egna: Papper, Midnatt, Neon, Mjuk, Studio och Vinyl</string>
     <string name="save_yours_update_it_when_you">Spara din, uppdatera den när du ändrar den, och dela den som QR-kod, kod eller fil</string>
     <string name="browse_looks_people_shared_under_from">Bläddra bland Vibes som andra har delat, under Från communityn</string>
     <string name="one_look_by_day_and_another">En Vibe på dagen och en annan på natten, vid soluppgång och solnedgång</string>
     <string name="every_look_page_shows_home_the">Varje utseendesida visar Hem, spelaren och låttexten medan du ändrar dem; Ångra tar tillbaka en ändring</string>
-    <string name="customize_by_tapping_hold_the_settings">Anpassa genom att trycka: håll ned fliken Inställningar, eller slå på det i Vibes, och tryck sedan på minispelaren, flikfältet, spelaren eller en Hem-sektion</string>
-    <string name="settings_customize_prism_player_or_player">Inställningar → Spelare, eller ⋯ → Spelarinställningar i själva spelaren.</string>
+    <string name="customize_by_tapping_hold_the_settings">Touch Up: håll ned fliken Inställningar, eller slå på det i Vibes, och tryck sedan på minispelaren, flikfältet, spelaren eller en Hem-sektion</string>
+    <string name="settings_customize_prism_player_or_player">Inställningar → Style Studio → Player Desk, eller ⋯ → Spelarinställningar i själva spelaren.</string>
     <string name="layouts_standard_a_big_cover_lyrics">Layouter: Standard, ett stort Omslag, Låttext först, Minimal, Vinyl eller Kassett (de snurrar medan den spelar)</string>
     <string name="a_visualizer_if_you_d_like">En visualiserare om du vill: staplar, en våg, en ring, en puls eller ett sken (av om du inte väljer den)</string>
     <string name="pick_the_buttons_under_the_controls">Välj knapparna under kontrollerna (hastighet är en), och de två bredvid spela i din avisering och bil</string>
@@ -2411,7 +2410,7 @@
     <string name="prism_tells_android_which_of_its">Aurix.Studio talar om för Android vilka delar som ska förberedas i förväg, och uppdateringar från bannern kommer förberedda, så de går inte längre långsamt</string>
     <string name="less_work_while_lists_scroll_while">Mindre arbete medan listor skrollas, medan du skriver i Sök och medan en låt spelas</string>
     <string name="if_something_still_stutters_settings_backup">Om något fortfarande hackar antecknar Inställningar → Säkerhetskopia &amp; om → Diagnostik var det hände, så att du kan dela det</string>
-    <string name="settings_customize_prism_lyrics_how_your">Inställningar → Låttexter &amp; Open Mic: hur din låttext ser ut, med ett exempel på varje val.</string>
+    <string name="settings_customize_prism_lyrics_how_your">Inställningar → Style Studio → Lyrics Desk: hur din låttext ser ut, med ett exempel på varje val.</string>
     <string name="six_styles_prism_classic_karaoke_bold">Sex stilar: Aurix.Studio, Klassisk karaoke, Fet kort, Glöd, Skrivmaskin och Lugn</string>
     <string name="the_sung_line_and_the_others">Den sjungna raden och de andra i vitt, ditt ljus, accenten, omslagets färg eller din egen</string>
     <string name="weight_line_spacing_how_dim_the">Vikt, radavstånd, hur nedtonade de andra raderna är, oskärpans styrka, versaler och en skugga</string>
@@ -2421,11 +2420,11 @@
     <string name="a_few_things_you_asked_for">Några saker du har bett om.</string>
     <string name="library_history_what_you_played_by">Bibliotek → Historik: det du har spelat, per dag, på den här telefonen eller på ditt konto</string>
     <string name="liked_a_song_and_its_video">Gillat en låt och dess video? De visas en gång, som låten</string>
-    <string name="prism_s_own_volume_apart_from">Aurix.Studios egen volym, skild från telefonens (Inställningar → Spelare)</string>
-    <string name="hide_the_status_bar_customize_prism">Dölj statusfältet (Inställningar → Flikar &amp; minispelare)</string>
+    <string name="prism_s_own_volume_apart_from">Aurix.Studios egen volym, skild från telefonens (Inställningar → Style Studio → Player Desk)</string>
+    <string name="hide_the_status_bar_customize_prism">Dölj statusfältet (Inställningar → Style Studio → Bar Desk)</string>
     <string name="settings_pages_are_tidier_tap_beside">Inställningssidorna är städade: tryck på ⓘ bredvid en inställning för detaljerna</string>
     <string name="library_s_tiles_the_edit_button">Bibliotekets rutor: redigeringsknappen högst upp i Bibliotek</string>
-    <string name="customize_home_the_button_at_the">Anpassa Hem (knappen högst upp på Hem) innehåller mer.</string>
+    <string name="customize_home_the_button_at_the">Home Mixer (knappen högst upp på Hem) innehåller mer.</string>
     <string name="hold_any_album_playlist_artist_or">Håll ned ett album, en spellista, artist eller mix → Fäst på Hem: en egen sektion</string>
     <string name="sections_from_your_own_listening_liked">Sektioner från ditt eget lyssnande: Gillade den här månaden, Nedladdningar du inte har spelat, Mest spelade ett visst år</string>
     <string name="rename_any_section_leave_youtube_music">Byt namn på valfri sektion; uteslut YouTube Musics video- eller poddsektioner</string>
@@ -2443,7 +2442,7 @@
     <string name="artists_and_songs_with_their_pictures">Artister och låtar med sina bilder medan du skriver</string>
     <string name="results_already_in_your_library_right">Resultat som redan finns i ditt bibliotek, direkt efter toppresultatet</string>
     <string name="settings_are_sorted_by_what_they">Inställningarna är sorterade efter vad de gör.</string>
-    <string name="everything_about_how_prism_looks_is">Allt om hur Aurix.Studio ser ut finns under Gör det till ditt</string>
+    <string name="everything_about_how_prism_looks_is">Allt om hur Aurix.Studio ser ut finns under Style Studio</string>
     <string name="gestures_and_buttons_in_controls_gestures">Gester och knappar under Lyssnande</string>
     <string name="every_mobile_data_choice_on_one">Alla val för mobildata på en sida</string>
     <string name="android_auto_speakers_and_last">Android Auto, högtalare och Last.fm under Anslutningar</string>
@@ -2457,7 +2456,7 @@
     <string name="from_your_requests">Från era önskemål.</string>
     <string name="rearrange_your_playlists_songs_rearrange_songs">Ordna om låtarna i dina spellistor: ⋯ → Ordna om låtar</string>
     <string name="swipe_a_song_out_of_the">Svep bort en låt ur kön, svep minispelaren uppåt för att öppna den</string>
-    <string name="the_light_from_the_playing_cover">Ljuset från omslaget som spelas: Tema &amp; färger → Ljuset → Från omslaget</string>
+    <string name="the_light_from_the_playing_cover">Ljuset från omslaget som spelas: Color Desk → Ljuset → Från omslaget</string>
     <string name="ribbons_a_progress_bar_with_strands">Band, ett förloppsfält med trådar som flyter längs det</string>
     <string name="a_bold_title_on_the_player">En fet titel i spelaren, hela album till en spellista och YouTube-länkar att dela</string>
     <string name="settings_playback_sound">Inställningar → Uppspelning, och Inställningar → Ljud &amp; kvalitet.</string>
@@ -2467,7 +2466,7 @@
     <string name="your_own_equalizer_presets_shared_as">Egna förinställningar för equalizern, delade som koder, en för bilen och en för dina hörlurar</string>
     <string name="fades_for_the_sleep_timer_and">Toningar för insomningstimern och för paus och uppspelning</string>
     <string name="liked_how_prism_1_6_looked">Gillade du hur Aurix.Studio 1.6 såg ut? Det är tillbaka, som ett val.</string>
-    <string name="the_classic_look_customize_prism_looks">Vibe Klassisk: Inställningar → Vibe</string>
+    <string name="the_classic_look_customize_prism_looks">Vibe Klassisk: Inställningar → Style Studio → Vibe</string>
     <string name="or_only_its_icons_its_bold">Eller bara dess ikoner, dess feta typografi eller dess enkla kontroller</string>
     <string name="the_player_s_buttons_apart_instead">Spelarens knappar utspridda i stället för i en kapsel</string>
     <string name="last_fm_scrobbling_devices_connections_and">Scrobbling till Last.fm (Konton &amp; delning)</string>
@@ -2501,7 +2500,7 @@
     <string name="go_to">Gå till %1$s</string>
     <string name="shuffle">Blanda</string>
     <string name="remove_from_library">Ta bort från biblioteket</string>
-    <string name="play_as_a_dj_set">Spela som DJ-set</string>
+    <string name="play_as_a_dj_set">Spela med AI DJ</string>
     <string name="save_a_copy_as_a_prism">Spara en kopia som Aurix.Studio-spellista</string>
     <string name="unpin_from_home">Lossa från Hem</string>
     <string name="pin_to_home">Fäst på Hem</string>
@@ -2547,7 +2546,7 @@
     <string name="unpair">Koppla från %1$s</string>
     <string name="forget">Glöm %1$s</string>
     <string name="look_now">Titta nu</string>
-    <string name="customize_home_2">Anpassa hem</string>
+    <string name="customize_home_2">Home Mixer</string>
     <string name="dismiss">Stäng</string>
     <string name="sign_in_to_import_playlists">Logga in för att importera spellistor</string>
     <string name="imported_playlists_go_to_your_youtube">Importerade spellistor hamnar på ditt YouTube Music-konto och visas sedan i Aurix.Studio.</string>
@@ -2635,7 +2634,6 @@
     <string name="repeat">Upprepa</string>
     <string name="close_lyrics">Stäng låttext</string>
     <string name="speed_pitch_pitch_moved">Hastighet &amp; tonhöjd, tonhöjd ändrad</string>
-    <string name="dj_mode_off">AI DJ av</string>
     <string name="dj_mode">AI DJ</string>
     <string name="other_bluetooth_devices">Andra Bluetooth-enheter</string>
     <string name="ones_that_aren_t_connected_yet">De som inte är anslutna än</string>
@@ -2698,7 +2696,6 @@
     <string name="search_for_it">Sök efter den</string>
     <string name="recently_opened">Nyligen öppnade</string>
     <string name="recent_searches">Senaste sökningar</string>
-    <string name="moods_genres_for_you">Stämningar &amp; genrer för dig</string>
     <string name="prism_playback_diagnostics">Aurix.Studio uppspelningsdiagnostik</string>
     <string name="now_playing">Spelas nu</string>
     <string name="next_in_queue">Nästa i kön</string>
@@ -3891,9 +3888,6 @@
     <string name="season_info">Bara den här månaden. När den är slut går Aurix.Studio tillbaka till Vibe du hade innan.</string>
     <string name="season_over_back_to">%1$s är över: tillbaka till %2$s</string>
     <string name="season_over_backgrounds">%1$s är över: dess bakgrund är undanplockad</string>
-    <string name="holiday_mode">Helgläge</string>
-    <string name="holiday_mode_harvest">Slå på helgläge för Thanksgiving? Aurix.Studio får höstfärger med fallande löv, kalkoner, pajer och kurbitsar bakom din musik. Din egen look kommer tillbaka den 1 december.</string>
-    <string name="holiday_mode_holiday">Slå på helgläge för jul? Aurix.Studio blir rött, grönt och guld, med snöfall, granar, julgranskulor och presenter bakom din musik. Din egen look kommer tillbaka den 1 januari.</string>
     <string name="section_holiday_music">Julmusik</string>
     <string name="section_thanksgiving">Thanksgiving</string>
     <string name="holiday_mixes_strapline">Mixar för säsongen, gjorda av Aurix.Studio</string>
@@ -4235,10 +4229,7 @@
         <item quantity="other">%1$s nya · %2$s låtar att lägga till i dem som tagits med tidigare</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue">DJ-knapp i kön</string>
     <string name="dj_in_the_queue_detail">Överst i kön, bredvid Spara och Rensa</string>
-    <string name="dj_in_the_queue_info">Av ger kön mer plats överst. AI DJ kan fortfarande vara en av spelarens knappar (Visa i spelaren).</string>
-    <string name="dj_in_the_queue_keywords">dj läge knapp kö rubrik topp plats dölj</string>
     <string name="menu_lyrics_only_way">Finns kvar så länge det är spelarens enda väg till låttexten</string>
     <string name="smart_downloads_offer_title">Ladda ner låtar innan du behöver dem?</string>
     <string name="smart_downloads_offer_body">Offline Boost håller de låtar du troligen spelar redo offline: upp till 1 GB, på Wi-Fi. Ändra när du vill under Inställningar → Nedladdningar &amp; data.</string>
@@ -4437,7 +4428,7 @@
     <string name="tour_182_lock_point_2">Styr bara det som spelas: inget annat öppnas när telefonen är låst</string>
     <string name="tour_182_lock_point_3">Kan dölja låtens namn och omslag</string>
     <string name="tour_182_discover_title">Hitta något nytt</string>
-    <string name="tour_182_discover_body">Tre nya sektioner att lägga till i Anpassa Hem, och radioflöden du kan styra.</string>
+    <string name="tour_182_discover_body">Tre nya sektioner att lägga till i Home Mixer, och radioflöden du kan styra.</string>
     <string name="tour_182_discover_new">First Listen: låtar du aldrig har spelat, nya varje måndag</string>
     <string name="tour_182_discover_deep">Hidden Gems: albumspår av artister du älskar</string>
     <string name="tour_182_discover_day">Time Machine: vad du spelade den här dagen tidigare år</string>
@@ -4482,7 +4473,7 @@
     <string name="glass_blur">Oskärpa</string>
     <string name="glass_blur_info">Hur långt färgerna bakom glaset sprids. Små saker som text behåller en svag kontur bakom Flytande glas hur högt du än sätter detta; Frostat glas smälter ihop dem också. 100% är Aurix.Studios eget värde. Över det blir det tyngre för en långsammare telefon.</string>
     <string name="glass_frost">Frost</string>
-    <string name="glass_frost_info">Hur tjock slöjan över glaset är: mindre släpper igenom mer av det som finns bakom, mer gör den mjölkigare i ljust läge och mörkare i mörkt läge, och lättare att läsa över röriga bilder. 100% är Aurix.Studios eget värde. Ett flikfält med egen bakgrund (Flikar &amp; minispelare → Navigeringsfält) behåller i stället den bakgrunden.</string>
+    <string name="glass_frost_info">Hur tjock slöjan över glaset är: mindre släpper igenom mer av det som finns bakom, mer gör den mjölkigare i ljust läge och mörkare i mörkt läge, och lättare att läsa över röriga bilder. 100% är Aurix.Studios eget värde. Ett flikfält med egen bakgrund (Bar Desk → Navigeringsfält) behåller i stället den bakgrunden.</string>
     <string name="glass_needs_android_12">Det här kräver den oskärpa som kom med Android 12. På den här telefonen är fälten solida, så det finns inget som en oskärpe- eller frostinställning kan ändra.</string>
     <string name="glass_on_more_of_the_screen">Glas på mer av skärmen</string>
     <string name="glass_on_more_of_the_screen_detail">Kort, chips, runda knappar och Ångra-fältet</string>
@@ -4796,7 +4787,6 @@
     <string name="settings_player_while_panels_open">När låttext eller kö är öppen</string>
     <string name="settings_player_in_the_queue">I kön</string>
     <string name="settings_player_queue_headings">Rubriker</string>
-    <string name="settings_player_queue_dj">DJ-knapp</string>
     <string name="settings_player_queue_lengths">Låtlängder</string>
     <string name="settings_player_queue_move_played">Flytta spelade låtar</string>
     <string name="settings_player_queue_tidier">Färre knappar</string>
@@ -4809,8 +4799,8 @@
     <string name="settings_player_chip_info">%1$s: %2$s</string>
     <string name="root_app">App</string>
     <string name="root_listening">Lyssnande</string>
-    <string name="root_theme_colors">Tema &amp; färger</string>
-    <string name="root_text_icons">Text &amp; ikoner</string>
+    <string name="root_theme_colors">Color Desk</string>
+    <string name="root_text_icons">Type Desk</string>
     <string name="root_sound_quality">Ljud &amp; kvalitet</string>
     <string name="root_gestures_buttons">Gester &amp; knappar</string>
     <string name="root_downloads_data">Nedladdningar &amp; data</string>
@@ -4959,7 +4949,6 @@
     <string name="saved_copy_plays_its_format">Kopian som sparats på den här telefonen spelas i det format den sparades i: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">Premiums bästa kvalitet hålls tillbaka av din kvalitet på mobildata (%1$s); på Wi-Fi spelas den</string>
     <string name="mix_why_last">Senast: %1$s</string>
-    <string name="mix_why_last_blend">Varför de senaste låtarna inte tonades över</string>
     <string name="mix_why_nothing_next">Ingenting låg näst på tur i kön.</string>
     <string name="mix_why_repeat_one">Upprepa en är på.</string>
     <string name="mix_why_same_song">Samma låt låg näst på tur.</string>
@@ -5093,9 +5082,6 @@
     <string name="first_steps_looks">Allt kan se ut som du vill.</string>
     <string name="first_steps_closing">Det var början. Handbook har resten, när du vill.</string>
     <string name="first_steps_open_guide">Öppna Handbook</string>
-    <string name="welcome_line_music">Din YouTube Music, utan reklam i vägen</string>
-    <string name="welcome_line_lyrics">Låttexter som följer låten</string>
-    <string name="welcome_line_looks">Vibes, ljud och en spelare du kan göra till din</string>
     <string name="whats_new">Nytt</string>
     <string name="back_to_whats_new">Tillbaka till nyheterna</string>
     <string name="whats_new_in_the_guide">Varje tips finns också i Handbook, under Inställningar → Säkerhetskopia &amp; om.</string>
@@ -5131,7 +5117,7 @@
     <string name="guide_how_library">Dina gillade låtar sparas här.</string>
     <string name="tour_188_also_about">En kortare tur och några mindre saker.</string>
     <string name="tour_188_also_guide">Quick Start för nya användare och Handbook: varje tips per ämne, under Inställningar → Säkerhetskopia &amp; om</string>
-    <string name="tour_188_also_sing">%1$s (Låttexter &amp; Open Mic): dölj mikrofonen under låttexten</string>
+    <string name="tour_188_also_sing">%1$s (Lyrics Desk): dölj mikrofonen under låttexten</string>
     <string name="tour_188_also_radio">\"%1$s\" säger till när en radio startar</string>
     <string name="tour_188_also_tv">På tv:n: Inställningar → Lagring → %1$s. Och rättningar från era rapporter</string>
     <!-- 1.8.8 tour and fixes -->
@@ -5196,7 +5182,6 @@
     <string name="video_controls_always_shown">Alltid synliga</string>
     <string name="supporters_line">Människorna som hjälper Aurix.Studio att leva vidare</string>
     <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
-    <string name="equalizer_info">Forma ljudet med förinställningar eller egna band. Det gäller allt som Aurix.Studio spelar.</string>
     <plurals name="buttons_and_n_more">
         <item quantity="one">%1$s och %2$d till</item>
         <item quantity="other">%1$s och %2$d till</item>
@@ -5457,4 +5442,28 @@
     <string name="dj_screen_footer">AI DJ arbetar med den aktuella kön. Låtar som inte finns på den här telefonen väntar på wifi om du inte tillåter mobildata.</string>
     <string name="dj_screen_new_set">Skapa ett nytt DJ-set</string>
     <string name="welcome_message">Välkommen till Aurix.Studio.</string>
+    <string name="welcome_go_on">Fortsätt utan konto</string>
+    <string name="dj_ready">Redo att starta</string>
+    <string name="dj_start">Starta AI DJ</string>
+    <string name="dj_start_title">AI DJ väljer musiken</string>
+    <string name="dj_start_info">Ett tryck: den väljer låtar du gillar, ordnar dem så att de passar ihop och mixar dem.</string>
+    <string name="dj_finding">Letar efter låtar…</string>
+    <string name="dj_start_failed">Hittade inga låtar att börja med. Kontrollera anslutningen och försök igen.</string>
+    <string name="tune_to_a_mood">Ställ in en stämning</string>
+    <string name="ai_eq_waiting">Börjar med nästa låt</string>
+    <string name="ai_eq_listening">Lyssnar på låten…</string>
+    <string name="ai_eq_flat">Låten är redan välbalanserad</string>
+    <string name="ai_eq_tuned">Anpassad till låten</string>
+    <string name="ai_eq_info">Den lyssnar på varje låt medan den spelas och anpassar bas, röster och diskant. Allt sker i telefonen.</string>
+    <string name="ai_eq_by_hand">Ställ in ljudet själv</string>
+    <string name="ai_eq_by_hand_info">När detta är på används dina egna band och din ton, och AI Equalizer vilar.</string>
+    <string name="vibes_plain">En hel stil med ett tryck</string>
+    <string name="plain_colors">Tema &amp; färger</string>
+    <string name="plain_text">Text &amp; ikoner</string>
+    <string name="plain_player">Spelare</string>
+    <string name="plain_lyrics">Låttexter &amp; Open Mic</string>
+    <string name="plain_home">Hem &amp; Bibliotek</string>
+    <string name="plain_bars">Flikar &amp; minispelare</string>
+    <string name="style_studio">Style Studio</string>
+    <string name="player_desk">Player Desk</string>
 </resources>

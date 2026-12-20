@@ -2,7 +2,6 @@ package com.aurix.studio.ui.screens
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.ui.components.PrismButton
 import com.aurix.studio.ui.components.PrismTextButton
 import com.aurix.studio.ui.theme.PrismIcons
 import android.annotation.SuppressLint
@@ -10,36 +9,20 @@ import android.graphics.Bitmap
 import android.webkit.CookieManager
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -50,11 +33,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.aurix.studio.ui.theme.LocalContainer
@@ -64,11 +42,6 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.ui.platform.testTag
-import kotlin.math.cos
-import kotlin.math.sin
 
 /**
  * Signs in through Google's own web sign-in page. Prism never sees your
@@ -243,69 +216,5 @@ fun LoginScreen(onDone: () -> Unit, onBack: () -> Unit, addAccount: Boolean = fa
             },
             dismissButton = { PrismTextButton(onClick = { pasteDialog = false }) { Text(tr(R.string.cancel)) } },
         )
-    }
-}
-
-@Composable
-fun WelcomeScreen(onSignIn: () -> Unit, onAccount: () -> Unit, onSkip: () -> Unit) {
-    val t = rememberInfiniteTransition(label = "welcome")
-    val a by t.animateFloat(0f, (Math.PI * 2).toFloat(), infiniteRepeatable(tween(16_000, easing = LinearEasing)), label = "a")
-    Box(Modifier.fillMaxSize().background(Color(0xFF07060C))) {
-        Canvas(Modifier.fillMaxSize()) {
-            val cols = listOf(Color(0xFF7C5CFF), Color(0xFFFF3B5C), Color(0xFF00B4D8), Color(0xFFFFB627))
-            cols.forEachIndexed { i, col ->
-                val ph = a + i * 1.6f
-                val p = Offset(size.width * (0.5f + 0.35f * cos(ph)), size.height * (0.35f + 0.22f * sin(ph * 1.3f)))
-                drawCircle(Brush.radialGradient(listOf(col.copy(alpha = 0.55f), Color.Transparent), p, size.width * 0.7f), size.width * 0.7f, p)
-            }
-            drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color(0xFF07060C)), startY = size.height * 0.35f))
-        }
-        // A phone's width in the middle on a tablet, rather than buttons stretched across the screen. It scrolls: with
-        // large text or display size the list pushed the buttons off the bottom and new listeners couldn't go on (1.7.9.3,
-        // owner's report). When it doesn't fit, it opens scrolled to the buttons; the rest is a swipe up.
-        val scroll = androidx.compose.foundation.rememberScrollState()
-        LaunchedEffect(scroll.maxValue) { if (scroll.maxValue > 0 && scroll.value == 0) scroll.scrollTo(scroll.maxValue) }
-        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.align(Alignment.TopCenter).widthIn(max = 480.dp).fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
-        Column(
-            Modifier.fillMaxWidth().verticalScroll(scroll).heightIn(min = maxHeight).padding(28.dp).testTag("welcome"),
-            verticalArrangement = Arrangement.Bottom,
-        ) {
-            Text(tr(R.string.app_name), color = Color.White, style = MaterialTheme.typography.displayLarge)
-            Text(tr(R.string.your_music_refracted), color = Color.White.copy(alpha = 0.8f), style = MaterialTheme.typography.titleLarge)
-            Spacer(Modifier.height(28.dp))
-            // 1.8.8 (plan-tour.md D4): three lines, not six. The old six stay in strings.xml, unused, until a clean-up.
-            Feature(PrismIcons.Play, tr(R.string.welcome_line_music))
-            Feature(PrismIcons.Lyrics, tr(R.string.welcome_line_lyrics))
-            Feature(PrismIcons.Palette, tr(R.string.welcome_line_looks))
-            Spacer(Modifier.height(32.dp))
-            // A Prism Account first: it's all on this phone, no sign-in anywhere. Google's for the YouTube Music library.
-            PrismButton(onClick = onAccount, Modifier.fillMaxWidth().heightIn(min = 56.dp), shape = RoundedCornerShape(18.dp)) {
-                Text(tr(R.string.make_a_prism_account), style = MaterialTheme.typography.titleMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-            }
-            Text(
-                tr(R.string.kept_on_this_phone_no_email),
-                color = Color.White.copy(alpha = 0.62f), style = MaterialTheme.typography.bodySmall,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
-            )
-            com.aurix.studio.ui.components.PrismOutlinedButton(onClick = onSignIn, Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 52.dp), shape = RoundedCornerShape(18.dp)) {
-                Text(tr(R.string.sign_in_with_google), color = Color.White, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-            }
-            PrismTextButton(onClick = onSkip, Modifier.fillMaxWidth().padding(top = 4.dp)) {
-                Text(tr(R.string.skip_for_now), color = Color.White.copy(alpha = 0.8f))
-            }
-            WelcomeRestoreButton()
-        }
-        }
-    }
-}
-
-@Composable
-private fun Feature(icon: ImageVector, text: String) {
-    Row(Modifier.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(34.dp).background(Color.White.copy(alpha = 0.12f), RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
-            Icon(icon, null, tint = Color.White, modifier = Modifier.size(18.dp))
-        }
-        Spacer(Modifier.width(14.dp))
-        Text(text, color = Color.White, style = MaterialTheme.typography.bodyLarge)
     }
 }

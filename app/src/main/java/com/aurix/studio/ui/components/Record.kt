@@ -31,12 +31,12 @@ const val RECORD_LABEL = 0.46f
 private const val DEGREES_A_SECOND = 120f
 
 /**
- * A record with [cover] for its label (a bare platter's dark one while null). While [turning] it spins, easing up to speed
+ * A record with [cover] for its label (a bare platter's dark one while null, or [label] drawn on it). While [turning] it spins, easing up to speed
  * and running down as a platter does; still with Reduce motion. Only its label's layer turns and the light on the grooves
  * stays where the lamp is, so a frame costs a transform, not a redraw.
  */
 @Composable
-fun Record(cover: String?, turning: Boolean, modifier: Modifier = Modifier) {
+fun Record(cover: String?, turning: Boolean, modifier: Modifier = Modifier, label: (@Composable () -> Unit)? = null) {
     val still = LocalUi.current.reduceMotion
     val angle = remember { mutableFloatStateOf(0f) }
     val speed = remember { FloatArray(1) }
@@ -70,6 +70,7 @@ fun Record(cover: String?, turning: Boolean, modifier: Modifier = Modifier) {
         contentAlignment = Alignment.Center,
     ) {
         Box(Modifier.fillMaxSize(RECORD_LABEL).graphicsLayer { rotationZ = angle.floatValue }.clip(CircleShape).background(Studio.KEY_LIT)) {
+            label?.invoke()
             if (cover != null) Artwork(cover, Modifier.fillMaxSize(), CircleShape, size = 400)
         }
         Box(Modifier.size(7.dp).background(Studio.INK, CircleShape))

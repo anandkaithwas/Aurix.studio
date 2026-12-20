@@ -46,7 +46,7 @@ import com.aurix.studio.ui.theme.PrismIcons
  * First steps (1.8.8, plan-tour.md §3 B): a new install's tour, five things done for real on the coach ([Coach]), about a
  * minute: play a song, open the player, its lyrics, like it, Looks. Then one closing card, "That's the start…", with Open
  * the Guide and Done. Shown once, after the first Home, to a new install only (D9); done whether finished or skipped.
- * While it's pending the Home offer cards and the Holiday Mode question wait (D11, [offersWait], [holidayWaits]).
+ * While it's pending the Home offer cards wait (D11, [offersWait]).
  */
 object FirstSteps {
     const val COUNT = 5
@@ -102,13 +102,6 @@ object FirstSteps {
 
     /** The two Home offer cards (Performance mode, Smart Downloads) wait while First steps is to come. */
     fun offersWait(pending: Boolean = this.pending): Boolean = pending
-
-    /**
-     * The Holiday Mode question waits while First steps is to come or its closing card is up, and through the whole of
-     * a new install's first session ([newInstallSession]): it comes the next day it applies.
-     */
-    fun holidayWaits(pending: Boolean = this.pending, closing: Boolean = this.closing, newInstallSession: Boolean): Boolean =
-        pending || closing || newInstallSession
 
     /**
      * Starts First steps on the coach. [loadPick] puts the first Quick pick in the mini player, paused (D12). Ends marked

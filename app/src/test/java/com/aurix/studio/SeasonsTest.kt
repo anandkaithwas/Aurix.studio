@@ -2,7 +2,6 @@ package com.aurix.studio
 
 import com.aurix.studio.data.looks.BuiltInLooks
 import com.aurix.studio.data.looks.Season
-import com.aurix.studio.data.looks.SeasonPrompt
 import com.aurix.studio.data.looks.Seasons
 import com.aurix.studio.ui.theme.Backdrop
 import com.aurix.studio.ui.theme.SpectrumPresets
@@ -84,33 +83,5 @@ class SeasonsTest {
             assertEquals(s, Backdrop.entries.first { it.name == s.backdrop }.season)
             assertEquals(s, SpectrumPresets.preset(s.light)!!.season)
         }
-    }
-
-    @Test fun holidayModeIsAskedOncePerSeasonPerYear() {
-        val nov = d(2026, 11, 3)
-        // First open in November: asked. Once answered (either way), not again that year.
-        assertEquals(Season.HARVEST, SeasonPrompt.due(nov, emptySet(), onboarded = true, currentLook = null))
-        val asked = setOf(SeasonPrompt.key(Season.HARVEST, nov))
-        assertNull(SeasonPrompt.due(d(2026, 11, 20), asked, true, null))
-        // December is its own question.
-        assertEquals(Season.HOLIDAY, SeasonPrompt.due(d(2026, 12, 2), asked, true, null))
-        // Next November asks once more.
-        assertEquals(Season.HARVEST, SeasonPrompt.due(d(2027, 11, 1), asked, true, null))
-        // Not before Prism is set up, not out of season, not when already on the season's Look.
-        assertNull(SeasonPrompt.due(nov, emptySet(), onboarded = false, currentLook = null))
-        assertNull(SeasonPrompt.due(d(2026, 10, 31), emptySet(), true, null))
-        assertNull(SeasonPrompt.due(nov, emptySet(), true, currentLook = "harvest"))
-        assertEquals(Season.HARVEST, SeasonPrompt.due(nov, emptySet(), true, currentLook = "paper"))
-    }
-
-    @Test fun theAnswerIsKept() {
-        val app = org.robolectric.RuntimeEnvironment.getApplication()
-        val nov = d(2026, 11, 3)
-        assertEquals(Season.HARVEST, SeasonPrompt.due(nov, SeasonPrompt.asked(app), true, null))
-        SeasonPrompt.markAsked(app, Season.HARVEST, nov)
-        assertNull(SeasonPrompt.due(nov, SeasonPrompt.asked(app), true, null))
-        assertEquals(Season.HOLIDAY, SeasonPrompt.due(d(2026, 12, 1), SeasonPrompt.asked(app), true, null))
-        SeasonPrompt.markAsked(app, Season.HOLIDAY, d(2026, 12, 1))
-        assertEquals(setOf("HARVEST:2026", "HOLIDAY:2026"), SeasonPrompt.asked(app))
     }
 }

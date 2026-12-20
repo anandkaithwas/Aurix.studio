@@ -216,7 +216,7 @@ class PlayerPageTest {
         "player_hidden_parts", "player_handle", "show_playing_from", "lyrics_on_player", "show_quality", "best_part_button", "player_shuffle_repeat", "hide_volume_bar",
         "show_output_device", "player_nav_band", "crossfade_mark", "blend_covers", "player_deck", "player_buttons", "show_video_switch", "volume_control",
         "player_menu_hidden", "player_menu_tiles", "panel_player", "scroll_shows_controls", "player_remembers_page", "lyrics_steady",
-        "queue_headings", "queue_dj_chip", "queue_lengths", "queue_played_moves", "queue_tidy",
+        "queue_headings", "queue_lengths", "queue_played_moves", "queue_tidy",
         "visualizer", "visualizer_color", "immersive_player", "immersive_art", "immersive_lyrics", "immersive_controls", "immersive_video", "immersive_background",
         "lock_screen_player", "lock_screen_layout", "lock_screen_volume", "lock_screen_like", "lock_screen_output", "lock_screen_repeat", "lock_screen_up_next",
         "lock_screen_paused", "lock_screen_hide_song", "desk_mode",
@@ -345,7 +345,7 @@ class PlayerPageTest {
 
         // In the queue: a chip is one stored switch.
         chip("In the queue", "Song lengths")
-        until("queue lengths") { it.view.queueLengths && it.view.queueHeadings && it.view.queueDjChip && !it.view.queueTidy }
+        until("queue lengths") { it.view.queueLengths && it.view.queueHeadings && !it.view.queueTidy }
         chip("Lyrics and the queue", "Reopen on the last page")
         until("reopen") { it.behavior.playerRemembersPage && !it.behavior.lyricsSteady }
         assertTrue(rows().getValue("In the queue").config[SettingsRowChanged])

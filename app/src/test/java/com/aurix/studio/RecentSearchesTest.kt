@@ -2,11 +2,14 @@ package com.aurix.studio
 
 import android.app.Application
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import com.aurix.studio.data.prefs.AppSettings
-import com.aurix.studio.ui.screens.RecentSearchChips
+import com.aurix.studio.ui.screens.RecentSearchRows
 import com.aurix.studio.ui.screens.RecentSearches
 import com.aurix.studio.ui.theme.PrismTheme
 import org.junit.Assert.assertEquals
@@ -17,7 +20,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** #477: Search keeps the last 30 searches, shows 12 at first and the rest behind "Show all", and can clear them all. */
+/** #477: Search keeps the last 30 searches, shows 5 at first (the TV 12) and the rest behind "Show all", and can clear them all. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w400dp-h2000dp", application = Application::class)
 class RecentSearchesTest {
@@ -53,30 +56,35 @@ class RecentSearchesTest {
         assertEquals(1, com.aurix.studio.ui.tv.TvSearchHistory.read(context).count { it == "phone 5" })
     }
 
-    @Test fun twelveShownThenShowAllThenClearAll() {
+    @Test fun fiveShownThenShowAllThenClearAll() {
         val recents = (1..30).map { "search $it" }
         var cleared = false
         var removed: String? = null
+        var filled: String? = null
         compose.setContent {
             PrismTheme(AppSettings(), artworkColor = null) {
-                RecentSearchChips(recents, onPick = {}, onRemove = { removed = it }, onClearAll = { cleared = true })
+                RecentSearchRows(recents, onPick = {}, onFill = { filled = it }, onRemove = { removed = it }, onClearAll = { cleared = true })
             }
         }
-        assertEquals(1, compose.onAllNodesWithText("search 12").fetchSemanticsNodes().size)
-        assertTrue("the 13th waits behind Show all", compose.onAllNodesWithText("search 13").fetchSemanticsNodes().isEmpty())
+        assertEquals(1, compose.onAllNodesWithText("search 5").fetchSemanticsNodes().size)
+        assertTrue("the 6th waits behind Show all", compose.onAllNodesWithText("search 6").fetchSemanticsNodes().isEmpty())
+        // The arrow puts the words in the box; a long press takes the search away.
+        compose.onAllNodesWithContentDescription(tr(R.string.fill))[0].performClick()
+        assertEquals("search 1", filled)
+        compose.onNodeWithText("search 2").performTouchInput { longClick() }
+        assertEquals("search 2", removed)
         compose.onNodeWithText("Show all").performClick()
         compose.waitForIdle()
         assertEquals(1, compose.onAllNodesWithText("search 30").fetchSemanticsNodes().size)
         assertTrue(compose.onAllNodesWithText("Show all").fetchSemanticsNodes().isEmpty())
         compose.onNodeWithText("Clear all").performClick()
         assertTrue(cleared)
-        assertEquals(null, removed)
     }
 
     @Test fun aFewHaveNoShowAll() {
         compose.setContent {
             PrismTheme(AppSettings(), artworkColor = null) {
-                RecentSearchChips((1..5).map { "s$it" }, onPick = {}, onRemove = {}, onClearAll = {})
+                RecentSearchRows((1..5).map { "s$it" }, onPick = {}, onFill = {}, onRemove = {}, onClearAll = {})
             }
         }
         assertTrue(compose.onAllNodesWithText("Show all").fetchSemanticsNodes().isEmpty())

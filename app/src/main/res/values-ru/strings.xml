@@ -102,7 +102,7 @@
     <string name="save">Сохранить</string>
     <string name="cancel">Отмена</string>
     <string name="share_2">Поделиться: %1$s</string>
-    <string name="scan_it_in_prism_settings_customize">Отсканируй в Aurix.Studio: Настройки → Vibe → Получить Vibe</string>
+    <string name="scan_it_in_prism_settings_customize">Отсканируй в Aurix.Studio: Настройки → Style Studio → Vibe → Получить Vibe</string>
     <string name="too_much_for_a_qr_code">Слишком много для QR-кода: отправь как текст или файл</string>
     <string name="codes_leave_out_photos_and_your">В код не входят фото и твой собственный шрифт; в файле они есть.</string>
     <string name="here_s_my_prism_look_share">Вот мой Vibe Aurix.Studio — «%1$s». Поделись этим сообщением с Aurix.Studio, чтобы посмотреть его:\n\n%2$s</string>
@@ -421,7 +421,7 @@
     <string name="point_at_your_friend_s_blend">Наведи камеру на код Duo Mix друга</string>
     <string name="prism_needs_the_camera_to_scan">Aurix.Studio нужна камера, чтобы сканировать код</string>
     <string name="allow_the_camera">Разрешить камеру</string>
-    <string name="customize_home">Настроить главную</string>
+    <string name="customize_home">Home Mixer</string>
     <string name="tv_home_editor_how">OK показывает или скрывает ряд. Чтобы переместить его, выберите «Переместить» рядом (или удерживайте OK), затем вверх или вниз.</string>
     <string name="tv_home_moving">Перемещение: %1$s. Вверх и вниз двигают, OK ставит на место.</string>
     <string name="tv_home_move">Переместить %1$s</string>
@@ -704,7 +704,7 @@
     <string name="top_color">Верхний цвет</string>
     <string name="bottom_color">Нижний цвет</string>
     <string name="change_the_color">Изменить цвет: %1$s</string>
-    <string name="equalizer">Эквалайзер</string>
+    <string name="equalizer">AI Equalizer</string>
     <string name="on">Вкл. · %1$s</string>
     <string name="t_10_band_equalizer">10-полосный эквалайзер · %1$s</string>
     <string name="custom">Свой</string>
@@ -984,7 +984,6 @@
     <string name="the_page_came_back_empty">Страница пришла пустой</string>
     <string name="your_music_refracted">Твоя музыка — по-твоему.</string>
     <string name="make_a_prism_account">Создать Aurix.Studio Account</string>
-    <string name="kept_on_this_phone_no_email">Хранится на этом телефоне. Без почты, без пароля, без сервера.</string>
     <string name="sign_in_with_google">Войти через Google</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1084,7 +1083,7 @@
     <string name="in_the_middle">По центру</string>
     <string name="title_size">Размер названия</string>
     <string name="title_weight">Насыщенность названия</string>
-    <string name="light_is_prism_s_own_and">«Тонкий» — собственный вариант Aurix.Studio, он следует настройке Текст и значки → Насыщенность. «Жирный» делает и имя исполнителя жирнее.</string>
+    <string name="light_is_prism_s_own_and">«Тонкий» — собственный вариант Aurix.Studio, он следует настройке Type Desk → Насыщенность. «Жирный» делает и имя исполнителя жирнее.</string>
     <string name="scrolling_titles">Прокрутка названий</string>
     <string name="a_long_title_scrolls_across_off">Длинное название прокручивается (если выключено — обрезается с …)</string>
     <string name="times_under_the_progress_bar">Время под полосой прогресса</string>
@@ -1228,16 +1227,16 @@
     <string name="glass_backgrounds">Стекло и фоны</string>
     <string name="blur_backgrounds_motion">размытие фоны движение</string>
     <string name="each_part">Каждая часть</string>
-    <string name="tabs_mini_player">Вкладки и мини-плеер</string>
+    <string name="tabs_mini_player">Bar Desk</string>
     <string name="layout_navigation_tab_bar_bottom_bar">макет навигация панель вкладок нижняя панель мини-плеер страницы</string>
-    <string name="home_library">Главная и библиотека</string>
+    <string name="home_library">Home Desk</string>
     <string name="home_screen_library_look_views">главная экран библиотека вид отображение</string>
     <string name="now_playing_look_layout_cover">сейчас играет вид макет обложка плеер</string>
     <string name="lyrics_look_style_colors">текст песни вид стиль цвета</string>
     <string name="looks">Vibes</string>
     <string name="theme_preset_save_switch_share_style">тема пресет сохранить переключить поделиться стиль оформление скин look</string>
-    <string name="customize_this">Настроить</string>
-    <string name="customize_by_tapping">Настройка нажатием</string>
+    <string name="customize_this">Touch Up</string>
+    <string name="customize_by_tapping">Touch Up</string>
     <string name="edit_mode_customise_tap_long_press">режим редактирования настроить нажатие долгое нажатие мини-плеер панель вкладок плеер раздел главной</string>
     <string name="theme_preset_paper_midnight_neon_soft">тема пресет бумага полночь неон мягкий студия встроенные</string>
     <string name="saved_theme_preset_save_rename_duplicate">сохранённые тема пресет сохранить переименовать дублировать удалить поделиться qr-код</string>
@@ -1718,7 +1717,7 @@
     <string name="shown">Показано</string>
     <string name="customize_prism">Настроить Aurix.Studio</string>
     <string name="playback_sound">Воспроизведение и звук</string>
-    <string name="lyrics_sing">Тексты и «Open Mic»</string>
+    <string name="lyrics_sing">Lyrics Desk</string>
     <string name="controls_gestures">Управление и жесты</string>
     <string name="recommendations_replay">Рекомендации и История</string>
     <string name="downloads_storage_data">Скачанное, хранилище и трафик</string>
@@ -1749,7 +1748,7 @@
     <string name="solid_bars">Сплошные панели</string>
     <string name="reduced_motion">Меньше движения</string>
     <string name="save_switch_and_share_whole_looks">Сохраняй, переключай и делись целыми Vibes; день и ночь</string>
-    <string name="make_it_yours">Сделай под себя</string>
+    <string name="make_it_yours">Style Studio</string>
     <string name="your_music">Твоя музыка</string>
     <string name="devices">Устройства</string>
     <string name="search_settings">Поиск по настройкам</string>
@@ -1851,7 +1850,7 @@
     <string name="more_room_swipe_down_from_the">Больше места; проведи сверху вниз, чтобы увидеть её</string>
     <string name="the_clock_battery_and_notification_icons">Часы, заряд и значки уведомлений вверху скрыты, пока Aurix.Studio открыт. Проведи вниз от верхнего края — и они ненадолго появятся. Theatre mode и полноэкранное видео, как и раньше, скрывают и другие панели.</string>
     <string name="never_shows_only_the_icons_words">Всегда: значки и названия. Выбрано: название только у текущей вкладки. Никогда: только значки. Только названия: только названия.</string>
-    <string name="see_through_lets_the_page_show">«Полупрозрачная» показывает страницу сквозь панель; «Сплошная» её скрывает. Само размытие задаётся в разделе «Стекло» (Тема и цвета → Стекло).</string>
+    <string name="see_through_lets_the_page_show">«Полупрозрачная» показывает страницу сквозь панель; «Сплошная» её скрывает. Само размытие задаётся в разделе «Стекло» (Color Desk → Стекло).</string>
     <string name="slims_down_as_you_scroll">Становится тоньше при прокрутке</string>
     <string name="swipe_sideways_on_a_tab_s">Свайп в сторону на странице вкладки</string>
     <string name="a_sideways_swipe_on_a_tab">Свайп в сторону на собственной странице вкладки переходит к соседней вкладке. Ряды, которые прокручиваются вбок (и собственные страницы библиотеки), сохраняют свои свайпы.</string>
@@ -1861,7 +1860,7 @@
     <string name="swiping_left_skips_too">Свайп влево тоже переключает дальше</string>
     <string name="reset_2">Сбросить «%1$s»?</string>
     <string name="this_page_s_look_goes_back">Вид этой страницы вернётся к исходному виду Aurix.Studio. Всё остальное останется, а «Отменить» вернёт как было.</string>
-    <string name="bring_it_back_from_customize_home">Вернуть его можно в разделе «Настроить главную»</string>
+    <string name="bring_it_back_from_customize_home">Вернуть его можно в разделе «Home Mixer»</string>
     <string name="undo_2">Отменить: %1$s</string>
     <string name="all_settings">Все настройки: %1$s</string>
     <string name="tick_up_to_tabs_and_hold">Отметь до %1$s вкладок и удерживай вкладку, чтобы переместить; нажми на название, чтобы переименовать. Оставь «Главную», «Библиотеку» или «Настройки», чтобы до настроек всегда можно было добраться.</string>
@@ -2345,14 +2344,14 @@
     <string name="open_them_from_the_button_under">Открывай их кнопкой под элементами управления. Многие песни подсвечиваются по словам.</string>
     <string name="tap_a_line_to_jump_there">Нажми на строку, чтобы перейти к ней</string>
     <string name="their_source_is_at_the_bottom">Источник указан внизу: нажми, чтобы выбрать другой, или поправь синхронизацию в ⋯</string>
-    <string name="translate_them_or_read_other_scripts">Переводи тексты или читай другие письменности латиницей (Настройки → Тексты и «Open Mic»)</string>
+    <string name="translate_them_or_read_other_scripts">Переводи тексты или читай другие письменности латиницей (Настройки → Style Studio → Lyrics Desk)</string>
     <string name="karaoke_with_the_song_s_own">Караоке под музыку самой песни: Aurix.Studio убирает голос прямо на телефоне.</string>
     <string name="with_the_lyrics_open_tap_the">Открыв текст, нажми на микрофон справа внизу</string>
     <string name="hold_it_and_slide_for_how">Удерживай и веди, чтобы выбрать, сколько голоса оставить, или убрать его совсем</string>
     <string name="move_the_key_up_or_down">Меняй тональность в меню ⋯ плеера → «Open Mic»</string>
     <string name="let_prism_mix_your_music_songs">Пусть Aurix.Studio сводит твою музыку: песни перетекают друг в друга, в тональности и в такт.</string>
-    <string name="in_the_queue_tap_dj_then">В очереди нажми DJ и выбери «Ровно», «Нарастание» или «Спад»</string>
-    <string name="long_press_an_album_or_playlist">Долго нажми на альбом или плейлист → «Включить как DJ-сет»</string>
+    <string name="in_the_queue_tap_dj_then">Откройте вкладку AI DJ и нажмите «Запустить AI DJ»</string>
+    <string name="long_press_an_album_or_playlist">Долго нажми на альбом или плейлист → «Слушать с AI DJ»</string>
     <string name="crossfade_settings_playback_sound_blends_any">Плавный переход (Настройки → Воспроизведение) соединяет любые две песни</string>
     <string name="mixes_made_on_your_phone_from">Миксы, составленные на твоём телефоне по тому, что ты слушаешь. Ничего о твоих прослушиваниях с него не уходит.</string>
     <string name="daily_mixes_group_the_artists_you">Daily Waves объединяют исполнителей, которых ты слушаешь, по тому, что сочетается</string>
@@ -2378,11 +2377,11 @@
     <string name="control_prism_from_a_browser_on">Управляй Aurix.Studio из браузера на компьютере</string>
     <string name="hand_what_s_playing_to_another">Передавай то, что играет, на другой телефон или планшет с Aurix.Studio</string>
     <string name="prism_takes_its_color_from_what">Aurix.Studio берёт цвет из того, что играет. Меняй его сколько хочешь.</string>
-    <string name="appearance_the_spectrum_s_colors_or">Тема и цвета, Текст и значки: цвета света (или просто белый), твой акцент, шрифты, значки и фоны</string>
-    <string name="layout_the_tab_bar_your_tabs">Вкладки и мини-плеер: панель вкладок, твои вкладки и мини-плеер</string>
+    <string name="appearance_the_spectrum_s_colors_or">Color Desk, Type Desk: цвета света (или просто белый), твой акцент, шрифты, значки и фоны</string>
+    <string name="layout_the_tab_bar_your_tabs">Bar Desk: панель вкладок, твои Bar Desk</string>
     <string name="player_its_background_the_cover_and">Плеер: его фон, обложка и то, что на ней показывается</string>
     <string name="search_settings_from_the_box_at">Ищи настройки в поле вверху настроек</string>
-    <string name="settings_customize_prism_color_every_choice">Настройки → Тема и цвета: каждый вариант показывает, как он выглядит, ещё до выбора.</string>
+    <string name="settings_customize_prism_color_every_choice">Настройки → Style Studio → Color Desk: каждый вариант показывает, как он выглядит, ещё до выбора.</string>
     <string name="the_light_12_presets_white_black">Свет: 12 пресетов, белый (чёрный в светлой теме) или свои цвета</string>
     <string name="your_accent_any_color_from_a">Твой акцент: любой цвет — с цветового круга, по коду или пипеткой</string>
     <string name="the_page_background_plain_tinted_with">Фон страниц: простой, с оттенком твоего акцента или свой цвет</string>
@@ -2390,17 +2389,17 @@
     <string name="smaller_things_that_make_prism_yours">Мелочи, которые делают Aurix.Studio твоим.</string>
     <string name="hold_prism_s_icon_for_search">Удерживай значок Aurix.Studio, чтобы открыть поиск, распознавание, понравившиеся и скачанное</string>
     <string name="library_pick_its_tiles_or_put">Библиотека: выбери плитки или поставь свои плейлисты первыми (кнопка изменения вверху библиотеки)</string>
-    <string name="pin_prism_playlists_to_home_customize">Закрепляй плейлисты Aurix.Studio на главной (Настроить главную → Закреплённые плейлисты)</string>
+    <string name="pin_prism_playlists_to_home_customize">Закрепляй плейлисты Aurix.Studio на главной (Home Mixer → Закреплённые плейлисты)</string>
     <string name="song_credits_in_any_song_s">Авторы песни — в меню любой песни</string>
     <string name="see_which_downloads_failed_and_why">Смотри, какие загрузки не удались и почему</string>
-    <string name="settings_customize_prism_looks_your_whole">Настройки → Vibes: весь твой вид — сохраняй, переключай и делись одним нажатием.</string>
+    <string name="settings_customize_prism_looks_your_whole">Настройки → Style Studio → Vibes: весь твой вид — сохраняй, переключай и делись одним нажатием.</string>
     <string name="try_prism_s_own_paper_midnight">Попробуй стили Aurix.Studio: «Бумага», «Полночь», «Неон», «Мягкий», «Студия» и «Винил»</string>
     <string name="save_yours_update_it_when_you">Сохрани свой, обновляй его, когда меняешь, и делись им как QR-кодом, кодом или файлом</string>
     <string name="browse_looks_people_shared_under_from">Смотри Vibes, которыми поделились другие, в разделе «От сообщества»</string>
     <string name="one_look_by_day_and_another">Один Vibe днём, другой ночью — на восходе и закате</string>
     <string name="every_look_page_shows_home_the">Каждая страница оформления показывает главную, плеер и текст по мере изменений; «Отменить» возвращает изменение</string>
-    <string name="customize_by_tapping_hold_the_settings">Настройка нажатием: удерживай вкладку «Настройки» или включи её в разделе «Vibes», а затем нажимай на мини-плеер, панель вкладок, плеер или раздел главной</string>
-    <string name="settings_customize_prism_player_or_player">Настройки → Плеер или ⋯ → Настройки плеера прямо в плеере.</string>
+    <string name="customize_by_tapping_hold_the_settings">Touch Up: удерживай вкладку «Настройки» или включи её в разделе «Vibes», а затем нажимай на мини-плеер, панель вкладок, плеер или раздел главной</string>
+    <string name="settings_customize_prism_player_or_player">Настройки → Style Studio → Player Desk или ⋯ → Настройки плеера прямо в плеере.</string>
     <string name="layouts_standard_a_big_cover_lyrics">Макеты: «Стандартный», крупная «Обложка», «Сначала текст», «Минимальный», «Винил» или «Кассета» (они крутятся, пока играет музыка)</string>
     <string name="a_visualizer_if_you_d_like">Визуализатор, если хочешь: столбики, волна, кольцо, пульс или свечение (выключен, пока ты его не выберешь)</string>
     <string name="pick_the_buttons_under_the_controls">Выбирай кнопки под элементами управления (скорость — одна из них) и две рядом с кнопкой воспроизведения в уведомлении и машине</string>
@@ -2411,7 +2410,7 @@
     <string name="prism_tells_android_which_of_its">Aurix.Studio подсказывает Android, какие свои части подготовить заранее, а обновления из баннера приходят уже готовыми, поэтому больше не тормозят</string>
     <string name="less_work_while_lists_scroll_while">Меньше работы, пока прокручиваются списки, пока ты печатаешь в поиске и пока играет песня</string>
     <string name="if_something_still_stutters_settings_backup">Если что-то всё ещё подтормаживает, Настройки → Резервная копия и о приложении → Диагностика отметит, где это случилось, чтобы ты мог поделиться</string>
-    <string name="settings_customize_prism_lyrics_how_your">Настройки → Тексты и «Open Mic»: как выглядит текст песен, с примером для каждого варианта.</string>
+    <string name="settings_customize_prism_lyrics_how_your">Настройки → Style Studio → Lyrics Desk: как выглядит текст песен, с примером для каждого варианта.</string>
     <string name="six_styles_prism_classic_karaoke_bold">Шесть стилей: Aurix.Studio, «Классическое караоке», «Яркая карточка», «Свечение», «Печатная машинка» и «Спокойный»</string>
     <string name="the_sung_line_and_the_others">Звучащая строка и остальные — белым, твоим светом, акцентом, цветом обложки или своим цветом</string>
     <string name="weight_line_spacing_how_dim_the">Насыщенность, межстрочный интервал, насколько приглушены другие строки, сила размытия, заглавные и тень</string>
@@ -2421,11 +2420,11 @@
     <string name="a_few_things_you_asked_for">Кое-что из того, о чём вы просили.</string>
     <string name="library_history_what_you_played_by">Библиотека → История: что ты слушал, по дням, на этом телефоне или в аккаунте</string>
     <string name="liked_a_song_and_its_video">Лайкнул песню и её клип? Они показываются один раз, как песня</string>
-    <string name="prism_s_own_volume_apart_from">Собственная громкость Aurix.Studio, отдельно от громкости телефона (Настройки → Плеер)</string>
-    <string name="hide_the_status_bar_customize_prism">Скрытие строки состояния (Настройки → Вкладки и мини-плеер)</string>
+    <string name="prism_s_own_volume_apart_from">Собственная громкость Aurix.Studio, отдельно от громкости телефона (Настройки → Style Studio → Player Desk)</string>
+    <string name="hide_the_status_bar_customize_prism">Скрытие строки состояния (Настройки → Style Studio → Bar Desk)</string>
     <string name="settings_pages_are_tidier_tap_beside">Страницы настроек стали аккуратнее: нажми ⓘ рядом с настройкой, чтобы узнать подробности</string>
     <string name="library_s_tiles_the_edit_button">Плитки библиотеки: кнопка изменения вверху библиотеки</string>
-    <string name="customize_home_the_button_at_the">В «Настроить главную» (кнопка вверху главной) стало больше возможностей.</string>
+    <string name="customize_home_the_button_at_the">В «Home Mixer» (кнопка вверху главной) стало больше возможностей.</string>
     <string name="hold_any_album_playlist_artist_or">Удерживай любой альбом, плейлист, исполнителя или микс → «Закрепить на главной»: получится отдельный раздел</string>
     <string name="sections_from_your_own_listening_liked">Разделы по твоим прослушиваниям: «Понравилось в этом месяце», «Скачанное, которое ты не слушал», «Самое прослушиваемое за год»</string>
     <string name="rename_any_section_leave_youtube_music">Переименовывай любой раздел; убирай разделы YouTube Music с видео или подкастами</string>
@@ -2443,7 +2442,7 @@
     <string name="artists_and_songs_with_their_pictures">Исполнители и песни с картинками прямо во время ввода</string>
     <string name="results_already_in_your_library_right">Результаты, которые уже есть в библиотеке, — сразу после лучшего</string>
     <string name="settings_are_sorted_by_what_they">Настройки разложены по тому, что они делают.</string>
-    <string name="everything_about_how_prism_looks_is">Всё о внешнем виде Aurix.Studio — в разделе «Сделай под себя»</string>
+    <string name="everything_about_how_prism_looks_is">Всё о внешнем виде Aurix.Studio — в разделе «Style Studio»</string>
     <string name="gestures_and_buttons_in_controls_gestures">Жесты и кнопки — в разделе «Прослушивание»</string>
     <string name="every_mobile_data_choice_on_one">Все настройки мобильного интернета на одной странице</string>
     <string name="android_auto_speakers_and_last">Android Auto, колонки и Last.fm — в разделе «Подключения»</string>
@@ -2457,7 +2456,7 @@
     <string name="from_your_requests">По вашим просьбам.</string>
     <string name="rearrange_your_playlists_songs_rearrange_songs">Меняй порядок песен в своих плейлистах: ⋯ → «Изменить порядок песен»</string>
     <string name="swipe_a_song_out_of_the">Смахни песню из очереди, проведи мини-плеер вверх, чтобы открыть его</string>
-    <string name="the_light_from_the_playing_cover">Свет из играющей обложки: Тема и цвета → Свет → Из обложки</string>
+    <string name="the_light_from_the_playing_cover">Свет из играющей обложки: Color Desk → Свет → Из обложки</string>
     <string name="ribbons_a_progress_bar_with_strands">«Ленты» — полоса прогресса, по которой струятся нити</string>
     <string name="a_bold_title_on_the_player">Жирное название в плеере, целые альбомы в плейлист и ссылки YouTube, чтобы делиться</string>
     <string name="settings_playback_sound">Настройки → Воспроизведение и Настройки → Звук и качество.</string>
@@ -2467,7 +2466,7 @@
     <string name="your_own_equalizer_presets_shared_as">Свои пресеты эквалайзера, которыми можно делиться кодами, — один для машины, другой для наушников</string>
     <string name="fades_for_the_sleep_timer_and">Затухание для таймера сна, паузы и воспроизведения</string>
     <string name="liked_how_prism_1_6_looked">Нравился вид Aurix.Studio 1.6? Он вернулся — как вариант на выбор.</string>
-    <string name="the_classic_look_customize_prism_looks">Классический Vibe: Настройки → Vibe</string>
+    <string name="the_classic_look_customize_prism_looks">Классический Vibe: Настройки → Style Studio → Vibe</string>
     <string name="or_only_its_icons_its_bold">Или только его значки, жирный шрифт или простые элементы управления</string>
     <string name="the_player_s_buttons_apart_instead">Кнопки плеера по отдельности, а не в капсуле</string>
     <string name="last_fm_scrobbling_devices_connections_and">Скробблинг в Last.fm (Аккаунты и обмен)</string>
@@ -2501,7 +2500,7 @@
     <string name="go_to">Перейти: %1$s</string>
     <string name="shuffle">Перемешать</string>
     <string name="remove_from_library">Удалить из библиотеки</string>
-    <string name="play_as_a_dj_set">Включить как DJ-сет</string>
+    <string name="play_as_a_dj_set">Слушать с AI DJ</string>
     <string name="save_a_copy_as_a_prism">Сохранить копию как плейлист Aurix.Studio</string>
     <string name="unpin_from_home">Открепить от главной</string>
     <string name="pin_to_home">Закрепить на главной</string>
@@ -2547,7 +2546,7 @@
     <string name="unpair">Отвязать %1$s</string>
     <string name="forget">Забыть %1$s</string>
     <string name="look_now">Посмотреть</string>
-    <string name="customize_home_2">Настроить главную</string>
+    <string name="customize_home_2">Home Mixer</string>
     <string name="dismiss">Закрыть</string>
     <string name="sign_in_to_import_playlists">Войди, чтобы импортировать плейлисты</string>
     <string name="imported_playlists_go_to_your_youtube">Импортированные плейлисты попадают в твой аккаунт YouTube Music, а затем появляются в Aurix.Studio.</string>
@@ -2635,7 +2634,6 @@
     <string name="repeat">Повтор</string>
     <string name="close_lyrics">Закрыть текст</string>
     <string name="speed_pitch_pitch_moved">Скорость и тональность, тональность изменена</string>
-    <string name="dj_mode_off">AI DJ выключен</string>
     <string name="dj_mode">AI DJ</string>
     <string name="other_bluetooth_devices">Другие Bluetooth-устройства</string>
     <string name="ones_that_aren_t_connected_yet">Те, что ещё не подключены</string>
@@ -2698,7 +2696,6 @@
     <string name="search_for_it">Найти</string>
     <string name="recently_opened">Недавно открытые</string>
     <string name="recent_searches">Недавние запросы</string>
-    <string name="moods_genres_for_you">Настроения и жанры для тебя</string>
     <string name="prism_playback_diagnostics">Диагностика воспроизведения Aurix.Studio</string>
     <string name="now_playing">Сейчас играет</string>
     <string name="next_in_queue">Далее в очереди</string>
@@ -3965,9 +3962,6 @@
     <string name="season_info">Только в этом месяце. Когда он закончится, Aurix.Studio вернёт прежний Vibe.</string>
     <string name="season_over_back_to">%1$s закончился: возвращаем %2$s</string>
     <string name="season_over_backgrounds">%1$s закончился: его фон убран</string>
-    <string name="holiday_mode">Праздничный режим</string>
-    <string name="holiday_mode_harvest">Включить праздничный режим ко Дню благодарения? Aurix.Studio окрасится в осенние цвета: падающие листья, индейки, пироги и тыквы за твоей музыкой. Твой стиль вернётся 1 декабря.</string>
-    <string name="holiday_mode_holiday">Включить праздничный режим к Рождеству? Aurix.Studio станет красным, зелёным и золотым: снегопад, ёлки, игрушки и подарки за твоей музыкой. Твой стиль вернётся 1 января.</string>
     <string name="section_holiday_music">Праздничная музыка</string>
     <string name="section_thanksgiving">День благодарения</string>
     <string name="holiday_mixes_strapline">Миксы к сезону от Aurix.Studio</string>
@@ -4333,10 +4327,7 @@
         <item quantity="other">Новых: %1$s · песен к добавлению в перенесённые раньше: %2$s</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue">Кнопка DJ в очереди</string>
     <string name="dj_in_the_queue_detail">Вверху очереди, рядом с «Сохранить» и «Очистить»</string>
-    <string name="dj_in_the_queue_info">Если выключить, у верха очереди будет больше места. AI DJ по-прежнему может быть одной из кнопок плеера (Показывать в плеере).</string>
-    <string name="dj_in_the_queue_keywords">dj режим кнопка очередь заголовок верх место скрыть</string>
     <string name="menu_lyrics_only_way">Остаётся, пока это единственный путь из плеера к тексту</string>
     <string name="smart_downloads_offer_title">Скачать песни заранее?</string>
     <string name="smart_downloads_offer_body">«Offline Boost» держат готовыми офлайн песни, которые ты, скорее всего, включишь: до 1 GB, по Wi-Fi. Измени это в любой момент в Настройки → Скачанное и трафик.</string>
@@ -4539,7 +4530,7 @@
     <string name="tour_182_lock_point_2">Управляет только воспроизведением: ничего другого на заблокированном экране не открывается</string>
     <string name="tour_182_lock_point_3">Может скрывать название песни и обложку</string>
     <string name="tour_182_discover_title">Найди что-то новое</string>
-    <string name="tour_182_discover_body">Три новых раздела, которые можно добавить в «Настроить главную», и радио, которым можно управлять.</string>
+    <string name="tour_182_discover_body">Три новых раздела, которые можно добавить в «Home Mixer», и радио, которым можно управлять.</string>
     <string name="tour_182_discover_new">First Listen: песни, которые ты ещё не слушал, каждый понедельник новые</string>
     <string name="tour_182_discover_deep">Hidden Gems: песни с альбомов любимых исполнителей</string>
     <string name="tour_182_discover_day">Time Machine: что ты слушал в эту дату в прошлые годы</string>
@@ -4584,7 +4575,7 @@
     <string name="glass_blur">Размытие</string>
     <string name="glass_blur_info">Насколько далеко расплываются цвета за стеклом. Мелкие детали вроде текста сохраняют слабый контур за Жидким стеклом при любом значении; Матовое стекло растворяет и их. 100% — штатное значение Aurix.Studio. Выше него телефону помедленнее работать тяжелее.</string>
     <string name="glass_frost">Матовость</string>
-    <string name="glass_frost_info">Насколько плотна вуаль над стеклом: меньше — больше видно того, что за ним; больше — светлее и молочнее в светлой теме, темнее в тёмной, а текст легче читать поверх пёстрых картинок. 100% — штатное значение Aurix.Studio. У панели вкладок с собственным фоном (Вкладки и мини-плеер → Панель навигации) остаётся этот фон.</string>
+    <string name="glass_frost_info">Насколько плотна вуаль над стеклом: меньше — больше видно того, что за ним; больше — светлее и молочнее в светлой теме, темнее в тёмной, а текст легче читать поверх пёстрых картинок. 100% — штатное значение Aurix.Studio. У панели вкладок с собственным фоном (Bar Desk → Панель навигации) остаётся этот фон.</string>
     <string name="glass_needs_android_12">Для этого нужно размытие, появившееся в Android 12. На этом телефоне панели сплошные, поэтому настройкам размытия и матовости нечего менять.</string>
     <string name="glass_on_more_of_the_screen">Стекло на большей части экрана</string>
     <string name="glass_on_more_of_the_screen_detail">Карточки, чипы, круглые кнопки и панель «Отменить»</string>
@@ -4914,7 +4905,6 @@
     <string name="settings_player_while_panels_open">Когда открыт текст или очередь</string>
     <string name="settings_player_in_the_queue">В очереди</string>
     <string name="settings_player_queue_headings">Заголовки</string>
-    <string name="settings_player_queue_dj">Кнопка DJ</string>
     <string name="settings_player_queue_lengths">Длительность</string>
     <string name="settings_player_queue_move_played">Сдвигать прослушанные</string>
     <string name="settings_player_queue_tidier">Меньше кнопок</string>
@@ -4927,8 +4917,8 @@
     <string name="settings_player_chip_info">%1$s: %2$s</string>
     <string name="root_app">Приложение</string>
     <string name="root_listening">Прослушивание</string>
-    <string name="root_theme_colors">Тема и цвета</string>
-    <string name="root_text_icons">Текст и значки</string>
+    <string name="root_theme_colors">Color Desk</string>
+    <string name="root_text_icons">Type Desk</string>
     <string name="root_sound_quality">Звук и качество</string>
     <string name="root_gestures_buttons">Жесты и кнопки</string>
     <string name="root_downloads_data">Скачанное и трафик</string>
@@ -5079,7 +5069,6 @@
     <string name="saved_copy_plays_its_format">Играет копия, сохранённая на телефоне, в том формате, в котором она сохранена: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">Лучшее качество Premium ограничено качеством мобильного интернета (%1$s); по Wi-Fi оно играет</string>
     <string name="mix_why_last">В прошлый раз: %1$s</string>
-    <string name="mix_why_last_blend">Почему прошлые песни не слились</string>
     <string name="mix_why_nothing_next">Дальше в очереди ничего не было.</string>
     <string name="mix_why_repeat_one">Включён повтор одной песни.</string>
     <string name="mix_why_same_song">Следующей шла та же песня.</string>
@@ -5213,9 +5202,6 @@
     <string name="first_steps_looks">Всё можно настроить под себя.</string>
     <string name="first_steps_closing">Это начало. Остальное в Handbook, когда захотите.</string>
     <string name="first_steps_open_guide">Открыть Handbook</string>
-    <string name="welcome_line_music">Ваш YouTube Music без рекламы на пути</string>
-    <string name="welcome_line_lyrics">Текст, который идёт вместе с песней</string>
-    <string name="welcome_line_looks">Vibes, звук и плеер, который можно сделать своим</string>
     <string name="whats_new">Что нового</string>
     <string name="back_to_whats_new">Назад к новинкам</string>
     <string name="whats_new_in_the_guide">Все советы есть и в Handbook: Настройки → Резервная копия и о приложении.</string>
@@ -5253,7 +5239,7 @@
     <string name="guide_how_library">Здесь хранятся ваши любимые песни.</string>
     <string name="tour_188_also_about">Тур покороче и несколько мелочей.</string>
     <string name="tour_188_also_guide">Quick Start для новичков и Handbook: все советы по темам, в Настройки → Резервная копия и о приложении</string>
-    <string name="tour_188_also_sing">%1$s (Тексты и «Open Mic»): скрыть микрофон под текстом</string>
+    <string name="tour_188_also_sing">%1$s (Lyrics Desk): скрыть микрофон под текстом</string>
     <string name="tour_188_also_radio">«%1$s» сообщает, когда запускается радио</string>
     <string name="tour_188_also_tv">На телевизоре: Настройки → Хранилище → %1$s. И исправления по вашим сообщениям</string>
     <!-- 1.8.8 tour and fixes -->
@@ -5318,7 +5304,6 @@
     <string name="video_controls_always_shown">Всегда показаны</string>
     <string name="supporters_line">Те, кто помогает Aurix.Studio жить</string>
     <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
-    <string name="equalizer_info">Настраивай звук пресетами или своими полосами. Действует на всё, что играет в Aurix.Studio.</string>
     <plurals name="buttons_and_n_more">
         <item quantity="one">%1$s и ещё %2$d</item>
         <item quantity="few">%1$s и ещё %2$d</item>
@@ -5597,4 +5582,28 @@
     <string name="dj_screen_footer">AI DJ работает с текущей очередью. Песни, которых нет на этом телефоне, ждут Wi-Fi, если не разрешить мобильный интернет.</string>
     <string name="dj_screen_new_set">Собрать новый DJ-сет</string>
     <string name="welcome_message">Добро пожаловать в Aurix.Studio.</string>
+    <string name="welcome_go_on">Продолжить без аккаунта</string>
+    <string name="dj_ready">Всё готово</string>
+    <string name="dj_start">Запустить AI DJ</string>
+    <string name="dj_start_title">AI DJ сам выбирает музыку</string>
+    <string name="dj_start_info">Одно нажатие: он подбирает песни, которые вам нравятся, ставит их в удачном порядке и сводит.</string>
+    <string name="dj_finding">Ищем песни…</string>
+    <string name="dj_start_failed">Не нашлось песен для начала. Проверьте подключение и повторите попытку.</string>
+    <string name="tune_to_a_mood">Настройтесь на настроение</string>
+    <string name="ai_eq_waiting">Начнёт со следующей песни</string>
+    <string name="ai_eq_listening">Слушает эту песню…</string>
+    <string name="ai_eq_flat">Эта песня уже хорошо сбалансирована</string>
+    <string name="ai_eq_tuned">Настроено под эту песню</string>
+    <string name="ai_eq_info">Он слушает каждую песню во время воспроизведения и подстраивает басы, голоса и высокие. Всё происходит на вашем телефоне.</string>
+    <string name="ai_eq_by_hand">Настроить звук вручную</string>
+    <string name="ai_eq_by_hand_info">Пока это включено, работают ваши полосы и тон, а AI Equalizer отдыхает.</string>
+    <string name="vibes_plain">Весь облик одним нажатием</string>
+    <string name="plain_colors">Тема и цвета</string>
+    <string name="plain_text">Текст и значки</string>
+    <string name="plain_player">Плеер</string>
+    <string name="plain_lyrics">Тексты и «Open Mic»</string>
+    <string name="plain_home">Главная и библиотека</string>
+    <string name="plain_bars">Вкладки и мини-плеер</string>
+    <string name="style_studio">Style Studio</string>
+    <string name="player_desk">Player Desk</string>
 </resources>

@@ -31,6 +31,8 @@ import androidx.compose.ui.test.swipe
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import com.aurix.studio.data.foryou.Mix
+import com.aurix.studio.data.lang.inTurn
 import com.aurix.studio.data.model.ArtistRef
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.data.prefs.AppSettings
@@ -46,6 +48,8 @@ import com.aurix.studio.ui.screens.DjScreen
 import com.aurix.studio.ui.screens.DjScreenActions
 import com.aurix.studio.ui.screens.DjScreenContent
 import com.aurix.studio.ui.screens.DjScreenState
+import com.aurix.studio.ui.screens.DjStart
+import com.aurix.studio.ui.screens.firstSet
 import com.aurix.studio.ui.screens.otherDeck
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.PrismTheme
@@ -117,20 +121,60 @@ class DjScreenTest {
         File(dir, "$name.png").outputStream().use { compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    @Test fun withNothingPlayingItOpensAndCannotBeTurnedOn() {
+    /** A new install: nothing played, nothing liked. There's still one clear key to start with, and the switch works. */
+    @Test fun withNothingPlayingItOffersToStart() {
         show { DjScreen(0.dp) }
-        compose.onNodeWithTag("aiDjToggle").assertIsOff().assertIsNotEnabled()
-        compose.onNodeWithText(tr(R.string.a_dj_set_needs_more_than)).assertExists()
-        compose.onNodeWithText(tr(R.string.widget_nothing)).assertExists()
+        compose.onNodeWithTag("aiDjToggle").assertIsOff().assertIsEnabled()
+        compose.onNodeWithText(tr(R.string.dj_ready)).assertExists()
+        compose.onNodeWithTag("aiDjStart").assertIsEnabled()
+        // No transport and no empty list while there's nothing to play.
+        compose.onNodeWithContentDescription(tr(R.string.widget_next)).assertDoesNotExist()
+        compose.onNodeWithText(tr(R.string.dj_screen_no_up_next)).assertDoesNotExist()
         shot("empty-dark")
     }
 
-    @Test fun withNothingQueuedASetCanStartFromYourOwnSongs() {
+    @Test fun theStartKeySaysWhatItStartsWith() {
         var started = 0
-        show { DjScreenContent(DjScreenState(starters = set.map { it.song }), DjScreenActions(start = { started++ }), 0.dp) }
+        show(dark = false) { DjScreenContent(DjScreenState(starters = set.map { it.song }, startersFrom = "Liked songs"), DjScreenActions(start = { started++ }), 0.dp) }
+        compose.onNodeWithText("6 songs · Liked songs").assertExists()
         compose.onNodeWithTag("aiDjStart").performClick()
         assertEquals(1, started)
-        shot("start-dark")
+        shot("start-light")
+    }
+
+    @Test fun whileItLooksForSongsItSaysSoAndCannotBePressedTwice() {
+        show { DjScreenContent(DjScreenState(start = DjStart.FINDING), DjScreenActions(), 0.dp) }
+        compose.onNodeWithTag("aiDjStart").assertIsNotEnabled()
+        compose.onNodeWithTag("aiDjToggle").assertIsNotEnabled()
+        compose.onNodeWithText(tr(R.string.dj_finding)).assertExists()
+    }
+
+    @Test fun whenNoSongsCouldBeLoadedItSaysWhyAndCanBeTriedAgain() {
+        var again = 0
+        show { DjScreenContent(DjScreenState(start = DjStart.FAILED), DjScreenActions(start = { again++ }), 0.dp) }
+        compose.onNodeWithTag("aiDjFailed").assertExists()
+        compose.onNodeWithTag("aiDjStart").performClick()
+        assertEquals(1, again)
+        shot("failed-dark")
+    }
+
+    @Test fun somethingPlayingWithoutItHasAStartKeyToo() {
+        var started = 0
+        show { DjScreenContent(mixing.copy(on = false, progress = null), DjScreenActions(start = { started++ }), 0.dp) }
+        compose.onNodeWithTag("aiDjStart").performClick()
+        assertEquals(1, started)
+        // The transport stays: the song goes on.
+        compose.onNodeWithContentDescription(tr(R.string.widget_pause)).assertExists()
+    }
+
+    @Test fun aFirstSetIsYourMixThenWhatYouLikedThenWhatYouPlayed() {
+        val songs = set.map { it.song }
+        val mix = Mix("m", "Aurix Mix 1", "", emptyList(), 0, 0L, songs.take(3))
+        assertEquals("Aurix Mix 1", firstSet(listOf(mix), songs, songs)!!.title)
+        assertEquals(tr(R.string.liked_songs), firstSet(emptyList(), songs.take(2), songs)!!.title)
+        assertEquals(tr(R.string.recently_played), firstSet(emptyList(), songs.take(1), songs)!!.title)
+        assertEquals("nothing on the phone yet: the songs are looked up", null, firstSet(emptyList(), emptyList(), songs.take(1)))
+        assertEquals("the languages take turns", listOf(1, 4, 2, 3), inTurn(listOf(listOf(1, 2, 3), listOf(4))))
     }
 
     /** Among the tabs there is nowhere to go back to; opened from a tile there is. */
@@ -145,6 +189,7 @@ class DjScreenTest {
         compose.onNodeWithTag("aiDjToggle").assertIsOff().assertIsEnabled().performClick()
         assertEquals(true, on)
         assertTrue(compose.onAllNodesWithText(tr(R.string.dj_screen_new_set)).fetchSemanticsNodes().isEmpty())
+        shot("off-with-a-queue")
     }
 
     @Test fun onItShowsTheWholeSetAndEveryControlWorks() {

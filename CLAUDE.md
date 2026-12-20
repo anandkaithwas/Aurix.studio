@@ -35,6 +35,7 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 |---|---|
 | Wiring of all classes, by hand (no Hilt or Dagger) | `AppContainer.kt` |
 | Playback, AI DJ, Open Mic, Android Auto | `playback/` |
+| AI Equalizer: listening and tuning; its panel | `playback/AiEq.kt`; `ui/screens/AiEqPanel.kt` |
 | YouTube Music requests and parsing | `data/innertube/`, `data/stream/` |
 | Lyrics | `data/lyrics/` |
 | Suggestions and their language rule | `data/foryou/`, `data/lang/` |
@@ -50,6 +51,10 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 - Visible text says Aurix.Studio, never Prism. Internal class names such as `PrismTheme` and `PrismDatabase` stay.
 - Replay is gone on purpose (Rewind, recaps, milestones, its widgets and notices). Play history stays: the mixes and the AI DJ
   use it. The AI DJ has Replay's tab. There is no artist picker.
+- No holiday or season message ever comes up by itself. The season's Vibes stay, for who picks them.
+- DJ mode has no button in the player, its menu or the queue: the AI DJ's own page is where it starts and is steered.
+  One tap on its Start key must always lead to music, also on a new install (`firstSet` in `DjScreen.kt`).
+- How the app looks is in Style Studio (`ui/screens/settings/StyleStudio.kt`), one entry on the Settings root.
 - Features have their own names, the same in all languages (table below). Never show Prism's names for them.
 - Keep the credit to Prism and the GPL text on the licences page and in the README: the licence requires it.
 
@@ -75,6 +80,11 @@ The code keeps the old names (`sing/`, `LookStore`, `Canvas`); only the text on 
 | Saved while playing | Play Cache | Guide | Handbook |
 | First steps | Quick Start | Split light | Aurix Colors |
 | Your light | Halo | Spectrum / White light | Vivid / Pearl |
+| Make it yours | Style Studio | Theme & colors | Color Desk |
+| Text & icons | Type Desk | Player (settings) | Player Desk |
+| Lyrics & Sing | Lyrics Desk | Home & Library | Home Desk |
+| Tabs & mini player | Bar Desk | Customize Home | Home Mixer |
+| Customize this / by tapping | Touch Up | Equalizer | AI Equalizer |
 
 ## The look (redesigned 20 December 2026)
 
@@ -87,6 +97,10 @@ floating glass pills or pastel tiles.
 - Type: Manrope, with heavy Urbanist titles (`AppFonts.titles`). Corners: `LocalUi.current` `card`, `tile`, `key`.
 - The console is `ui/screens/DjConsole.kt`. Its meters, tempos, keys and fader show real readings or nothing: never
   animate made-up ones. Moving values are read inside draw blocks.
+
+- The AI Equalizer's panel shows what its filters really do (`AiEqState.curve`), and says it's listening while it is.
+- Text on a studio panel or the first screen names its own ink (`Studio.INK`, `Studio.inkOn`): page buttons follow the
+  theme, and white words on one of them can't be read in the light theme.
 
 ## Rules that must not break
 

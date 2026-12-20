@@ -102,7 +102,7 @@
     <string name="save">Kaydet</string>
     <string name="cancel">İptal</string>
     <string name="share_2">Paylaş: %1$s</string>
-    <string name="scan_it_in_prism_settings_customize">Aurix.Studio\'de tara: Ayarlar → Vibe → Vibe al</string>
+    <string name="scan_it_in_prism_settings_customize">Aurix.Studio\'de tara: Ayarlar → Style Studio → Vibe → Vibe al</string>
     <string name="too_much_for_a_qr_code">QR kod için fazla büyük: metin ya da dosya olarak gönder</string>
     <string name="codes_leave_out_photos_and_your">Kodlar fotoğrafları ve kendi yazı tipini içermez; dosya bunları taşıyabilir.</string>
     <string name="here_s_my_prism_look_share">İşte Aurix.Studio Vibe: \"%1$s\". Görmek için bu mesajı Aurix.Studio ile paylaş:\n\n%2$s</string>
@@ -421,7 +421,7 @@
     <string name="point_at_your_friend_s_blend">Arkadaşının Duo Mix koduna doğrult</string>
     <string name="prism_needs_the_camera_to_scan">Aurix.Studio\'in kod taraması için kameraya ihtiyacı var</string>
     <string name="allow_the_camera">Kameraya izin ver</string>
-    <string name="customize_home">Ana sayfayı özelleştir</string>
+    <string name="customize_home">Home Mixer</string>
     <string name="tv_home_editor_how">OK bir satırı gösterir veya gizler. Taşımak için yanındaki Taşı düğmesini seçin (veya OK basılı tutun), sonra Yukarı ya da Aşağı.</string>
     <string name="tv_home_moving">%1$s taşınıyor: Yukarı ve Aşağı ile götürün, OK ile bırakın.</string>
     <string name="tv_home_move">Taşı: %1$s</string>
@@ -704,7 +704,7 @@
     <string name="top_color">Üst renk</string>
     <string name="bottom_color">Alt renk</string>
     <string name="change_the_color">Rengi değiştir: %1$s</string>
-    <string name="equalizer">Ekolayzır</string>
+    <string name="equalizer">AI Equalizer</string>
     <string name="on">Açık · %1$s</string>
     <string name="t_10_band_equalizer">10 bantlı ekolayzır · %1$s</string>
     <string name="custom">Özel</string>
@@ -984,7 +984,6 @@
     <string name="the_page_came_back_empty">Sayfa boş geldi</string>
     <string name="your_music_refracted">Müziğin, senin tarzınla.</string>
     <string name="make_a_prism_account">Aurix.Studio Hesabı oluştur</string>
-    <string name="kept_on_this_phone_no_email">Bu telefonda saklanır. E-posta yok, şifre yok, sunucu yok.</string>
     <string name="sign_in_with_google">Google ile oturum aç</string>
     <string name="northern_lights">Northern Lights</string>
     <string name="prism_sample">Aurix.Studio Sample</string>
@@ -1084,7 +1083,7 @@
     <string name="in_the_middle">Ortada</string>
     <string name="title_size">Başlık boyutu</string>
     <string name="title_weight">Başlık kalınlığı</string>
-    <string name="light_is_prism_s_own_and">İnce, Aurix.Studio\'in kendi kalınlığıdır ve Metin ve simgeler → Kalınlık ayarını izler. Kalın, sanatçının adını da kalınlaştırır.</string>
+    <string name="light_is_prism_s_own_and">İnce, Aurix.Studio\'in kendi kalınlığıdır ve Type Desk → Kalınlık ayarını izler. Kalın, sanatçının adını da kalınlaştırır.</string>
     <string name="scrolling_titles">Kayan başlıklar</string>
     <string name="a_long_title_scrolls_across_off">Uzun bir başlık kayarak geçer (kapalıyken … ile biter)</string>
     <string name="times_under_the_progress_bar">İlerleme çubuğunun altında süreler</string>
@@ -1228,16 +1227,16 @@
     <string name="glass_backgrounds">Cam ve arka planlar</string>
     <string name="blur_backgrounds_motion">bulanıklık arka planlar hareket</string>
     <string name="each_part">Her bölüm</string>
-    <string name="tabs_mini_player">Sekmeler ve mini oynatıcı</string>
+    <string name="tabs_mini_player">Bar Desk</string>
     <string name="layout_navigation_tab_bar_bottom_bar">düzen gezinme sekme çubuğu alt çubuk mini oynatıcı sayfalar</string>
-    <string name="home_library">Ana sayfa ve Kitaplık</string>
+    <string name="home_library">Home Desk</string>
     <string name="home_screen_library_look_views">ana sayfa kitaplık görünüm görünümler</string>
     <string name="now_playing_look_layout_cover">şu an çalıyor görünüm düzen kapak oynatıcı</string>
     <string name="lyrics_look_style_colors">şarkı sözleri görünüm stil renkler</string>
     <string name="looks">Vibes</string>
     <string name="theme_preset_save_switch_share_style">tema ön ayar kaydet değiştir paylaş stil kılık görünüm</string>
-    <string name="customize_this">Bunu özelleştir</string>
-    <string name="customize_by_tapping">Dokunarak özelleştir</string>
+    <string name="customize_this">Touch Up</string>
+    <string name="customize_by_tapping">Touch Up</string>
     <string name="edit_mode_customise_tap_long_press">düzenleme modu özelleştir dokun uzun bas mini oynatıcı sekme çubuğu oynatıcı ana sayfa bölümü</string>
     <string name="theme_preset_paper_midnight_neon_soft">tema ön ayar kâğıt gece yarısı neon yumuşak stüdyo yerleşik hazır</string>
     <string name="saved_theme_preset_save_rename_duplicate">kaydedilmiş tema ön ayar kaydet yeniden adlandır çoğalt sil paylaş qr kod</string>
@@ -1718,7 +1717,7 @@
     <string name="shown">Gösteriliyor</string>
     <string name="customize_prism">Aurix.Studio\'i özelleştir</string>
     <string name="playback_sound">Oynatma ve ses</string>
-    <string name="lyrics_sing">Sözler ve Open Mic</string>
+    <string name="lyrics_sing">Lyrics Desk</string>
     <string name="controls_gestures">Kontroller ve hareketler</string>
     <string name="recommendations_replay">Öneriler ve Geçmiş</string>
     <string name="downloads_storage_data">İndirmeler, depolama ve veri</string>
@@ -1749,7 +1748,7 @@
     <string name="solid_bars">Düz çubuklar</string>
     <string name="reduced_motion">Azaltılmış hareket</string>
     <string name="save_switch_and_share_whole_looks">Tüm Vibes kaydet, değiştir ve paylaş; gündüz ve gece</string>
-    <string name="make_it_yours">Kendine göre yap</string>
+    <string name="make_it_yours">Style Studio</string>
     <string name="your_music">Müziğin</string>
     <string name="devices">Cihazlar</string>
     <string name="search_settings">Ayarlarda ara</string>
@@ -1851,7 +1850,7 @@
     <string name="more_room_swipe_down_from_the">Daha fazla yer; görmek için üstten aşağı kaydır</string>
     <string name="the_clock_battery_and_notification_icons">Üstteki saat, pil ve bildirim simgeleri Aurix.Studio açıkken gizli kalır. Üst kenardan aşağı kaydırınca bir anlığına görünürler. Theatre mode ve tam ekran video, önceden olduğu gibi diğer çubukları da gizler.</string>
     <string name="never_shows_only_the_icons_words">Her zaman: simgeler ve adlar. Seçili: ad yalnızca bulunduğun sekmede. Hiçbir zaman: yalnızca simgeler. Yalnızca kelimeler: yalnızca adlar.</string>
-    <string name="see_through_lets_the_page_show">Saydam, sayfanın çubuğun arkasından görünmesini sağlar; Düz gizler. Bulanıklığın kendisi Cam\'dan gelir (Tema ve renkler → Cam).</string>
+    <string name="see_through_lets_the_page_show">Saydam, sayfanın çubuğun arkasından görünmesini sağlar; Düz gizler. Bulanıklığın kendisi Cam\'dan gelir (Color Desk → Cam).</string>
     <string name="slims_down_as_you_scroll">Kaydırdıkça incelir</string>
     <string name="swipe_sideways_on_a_tab_s">Bir sekmenin sayfasında yana kaydır</string>
     <string name="a_sideways_swipe_on_a_tab">Bir sekmenin kendi sayfasında yana kaydırmak yanındaki sekmeye geçer. Yana kayan satırlar (ve Kitaplığın kendi sayfaları) kendi kaydırmalarını korur.</string>
@@ -1861,7 +1860,7 @@
     <string name="swiping_left_skips_too">Sola kaydırmak da atlar</string>
     <string name="reset_2">%1$s sıfırlansın mı?</string>
     <string name="this_page_s_look_goes_back">Bu sayfanın görünümü Aurix.Studio\'in varsayılan hâline döner. Geri kalan her şey kalır ve Geri al onu geri getirir.</string>
-    <string name="bring_it_back_from_customize_home">Ana sayfayı özelleştir\'den geri getir</string>
+    <string name="bring_it_back_from_customize_home">Home Mixer\'den geri getir</string>
     <string name="undo_2">Geri al: %1$s</string>
     <string name="all_settings">Tüm %1$s ayarları</string>
     <string name="tick_up_to_tabs_and_hold">En fazla %1$s sekme işaretle, taşımak için birini basılı tut; yeniden adlandırmak için bir sekmenin adına dokun. Ayarlar\'a her zaman ulaşılabilsin diye Ana sayfa, Kitaplık ya da Ayarlar\'ı tut.</string>
@@ -2345,14 +2344,14 @@
     <string name="open_them_from_the_button_under">Kontrollerin altındaki düğmeden aç. Birçok şarkı kelime kelime yanar.</string>
     <string name="tap_a_line_to_jump_there">Oraya atlamak için bir satıra dokun</string>
     <string name="their_source_is_at_the_bottom">Kaynakları en altta: başka birini seçmek için dokun ya da zamanlamayı ⋯ üzerinden düzelt</string>
-    <string name="translate_them_or_read_other_scripts">Çevir ya da diğer alfabeleri Latin harfleriyle oku (Ayarlar → Sözler ve Open Mic)</string>
+    <string name="translate_them_or_read_other_scripts">Çevir ya da diğer alfabeleri Latin harfleriyle oku (Ayarlar → Style Studio → Lyrics Desk)</string>
     <string name="karaoke_with_the_song_s_own">Şarkının kendi müziğiyle karaoke: Aurix.Studio vokali telefonunda çıkarır.</string>
     <string name="with_the_lyrics_open_tap_the">Sözler açıkken sağ alttaki mikrofona dokun</string>
     <string name="hold_it_and_slide_for_how">Vokalin ne kadarının kalacağı (ya da hiç kalmaması) için basılı tutup kaydır</string>
     <string name="move_the_key_up_or_down">Tonu oynatıcının ⋯ → Open Mic menüsünden yukarı ya da aşağı taşı</string>
     <string name="let_prism_mix_your_music_songs">Müziğini Aurix.Studio mikslesin: şarkılar tonda ve ritimde birbirine karışır.</string>
-    <string name="in_the_queue_tap_dj_then">Sırada DJ\'e dokun, sonra Sabit, Yükselen ya da Sakinleşen\'i seç</string>
-    <string name="long_press_an_album_or_playlist">Bir albüme ya da çalma listesine uzun bas → DJ seti olarak çal</string>
+    <string name="in_the_queue_tap_dj_then">AI DJ sekmesini aç ve “AI DJ’i başlat”a dokun</string>
+    <string name="long_press_an_album_or_playlist">Bir albüme ya da çalma listesine uzun bas → AI DJ ile çal</string>
     <string name="crossfade_settings_playback_sound_blends_any">Çapraz geçiş (Ayarlar → Oynatma) herhangi iki şarkıyı birbirine karıştırır</string>
     <string name="mixes_made_on_your_phone_from">Dinlediklerinden telefonunda hazırlanan mix\'ler. Dinlediklerine dair hiçbir şey telefondan çıkmaz.</string>
     <string name="daily_mixes_group_the_artists_you">Daily Waves\'ler, dinlediğin sanatçıları birbirine uyanlara göre gruplar</string>
@@ -2378,11 +2377,11 @@
     <string name="control_prism_from_a_browser_on">Aurix.Studio\'i bilgisayarındaki bir tarayıcıdan kontrol et</string>
     <string name="hand_what_s_playing_to_another">Çalanı Aurix.Studio olan başka bir telefona ya da tablete aktar</string>
     <string name="prism_takes_its_color_from_what">Aurix.Studio rengini çalan şarkıdan alır. Ne kadarını istersen değiştir.</string>
-    <string name="appearance_the_spectrum_s_colors_or">Tema ve renkler, Metin ve simgeler: ışığın renkleri (ya da düz beyaz), vurgun, yazı tipleri, simgeler ve arka planlar</string>
-    <string name="layout_the_tab_bar_your_tabs">Sekmeler ve mini oynatıcı: sekme çubuğu, sekmelerin ve mini oynatıcı</string>
+    <string name="appearance_the_spectrum_s_colors_or">Color Desk, Type Desk: ışığın renkleri (ya da düz beyaz), vurgun, yazı tipleri, simgeler ve arka planlar</string>
+    <string name="layout_the_tab_bar_your_tabs">Bar Desk: sekme çubuğu, sekmelerin ve mini oynatıcı</string>
     <string name="player_its_background_the_cover_and">Oynatıcı: arka planı, kapak ve üzerinde görünenler</string>
     <string name="search_settings_from_the_box_at">Ayarlar\'ın en üstündeki kutudan ayarlarda ara</string>
-    <string name="settings_customize_prism_color_every_choice">Ayarlar → Tema ve renkler: her seçenek, seçmeden önce nasıl göründüğünü gösterir.</string>
+    <string name="settings_customize_prism_color_every_choice">Ayarlar → Style Studio → Color Desk: her seçenek, seçmeden önce nasıl göründüğünü gösterir.</string>
     <string name="the_light_12_presets_white_black">Işık: 12 ön ayar, Beyaz (açık modda Siyah) ya da kendi renklerin</string>
     <string name="your_accent_any_color_from_a">Vurgun: bir çarktan, bir koddan ya da damlalıkla herhangi bir renk</string>
     <string name="the_page_background_plain_tinted_with">Sayfa arka planı: düz, vurgunla tonlanmış ya da kendi seçtiğin bir renk</string>
@@ -2390,17 +2389,17 @@
     <string name="smaller_things_that_make_prism_yours">Aurix.Studio\'i senin yapan küçük şeyler.</string>
     <string name="hold_prism_s_icon_for_search">Ara, Tanı, Beğenilen şarkılar ve İndirilenler için Aurix.Studio\'in simgesini basılı tut</string>
     <string name="library_pick_its_tiles_or_put">Kitaplık: kutucuklarını seç ya da çalma listelerini öne al (Kitaplığın üstündeki düzenle düğmesi)</string>
-    <string name="pin_prism_playlists_to_home_customize">Aurix.Studio çalma listelerini Ana sayfaya sabitle (Ana sayfayı özelleştir → Sabitlenmiş çalma listeleri)</string>
+    <string name="pin_prism_playlists_to_home_customize">Aurix.Studio çalma listelerini Ana sayfaya sabitle (Home Mixer → Sabitlenmiş çalma listeleri)</string>
     <string name="song_credits_in_any_song_s">Her şarkının menüsünde şarkı künyesi</string>
     <string name="see_which_downloads_failed_and_why">Hangi indirmelerin neden başarısız olduğunu gör</string>
-    <string name="settings_customize_prism_looks_your_whole">Ayarlar → Vibes: tüm görünümün tek dokunuşla kaydedilir, değiştirilir ve paylaşılır.</string>
+    <string name="settings_customize_prism_looks_your_whole">Ayarlar → Style Studio → Vibes: tüm görünümün tek dokunuşla kaydedilir, değiştirilir ve paylaşılır.</string>
     <string name="try_prism_s_own_paper_midnight">Aurix.Studio\'in kendilerini dene: Kâğıt, Gece Yarısı, Neon, Yumuşak, Stüdyo ve Plak</string>
     <string name="save_yours_update_it_when_you">Kendininkini kaydet, değiştirdiğinde güncelle ve QR kod, kod ya da dosya olarak paylaş</string>
     <string name="browse_looks_people_shared_under_from">İnsanların paylaştığı Vibes Topluluktan altında göz at</string>
     <string name="one_look_by_day_and_another">Gün doğumunda ve gün batımında: gündüz bir Vibe, gece başka bir Görünüm</string>
     <string name="every_look_page_shows_home_the">Her görünüm sayfası sen değiştirdikçe Ana sayfayı, oynatıcıyı ve sözleri gösterir; Geri al bir değişikliği geri alır</string>
-    <string name="customize_by_tapping_hold_the_settings">Dokunarak özelleştir: Ayarlar sekmesini basılı tut ya da Vibes\'de aç, sonra mini oynatıcıya, sekme çubuğuna, oynatıcıya ya da bir Ana sayfa bölümüne dokun</string>
-    <string name="settings_customize_prism_player_or_player">Ayarlar → Oynatıcı ya da oynatıcının kendisinde ⋯ → Oynatıcı ayarları.</string>
+    <string name="customize_by_tapping_hold_the_settings">Touch Up: Ayarlar sekmesini basılı tut ya da Vibes\'de aç, sonra mini oynatıcıya, sekme çubuğuna, oynatıcıya ya da bir Ana sayfa bölümüne dokun</string>
+    <string name="settings_customize_prism_player_or_player">Ayarlar → Style Studio → Player Desk ya da oynatıcının kendisinde ⋯ → Oynatıcı ayarları.</string>
     <string name="layouts_standard_a_big_cover_lyrics">Düzenler: Standart, büyük Kapak, Önce sözler, Minimal, Plak ya da Kaset (çaldıkça dönerler)</string>
     <string name="a_visualizer_if_you_d_like">İstersen bir görselleştirici: çubuklar, dalga, halka, nabız ya da parıltı (seçmedikçe kapalı)</string>
     <string name="pick_the_buttons_under_the_controls">Kontrollerin altındaki düğmeleri (hız da biri) ve bildiriminde ve arabanda oynatın yanındaki iki düğmeyi seç</string>
@@ -2411,7 +2410,7 @@
     <string name="prism_tells_android_which_of_its">Aurix.Studio, Android\'e hangi bölümlerini önceden hazırlayacağını söyler; banttan gelen güncellemeler hazır gelir, böylece artık yavaş çalışmazlar</string>
     <string name="less_work_while_lists_scroll_while">Listeler kayarken, Ara\'da yazarken ve bir şarkı çalarken daha az iş</string>
     <string name="if_something_still_stutters_settings_backup">Bir şey hâlâ takılıyorsa Ayarlar → Yedek ve hakkında → Tanılama, paylaşmak için nerede olduğunu not eder</string>
-    <string name="settings_customize_prism_lyrics_how_your">Ayarlar → Sözler ve Open Mic: sözlerinin nasıl göründüğü, her seçeneğin bir örneğiyle.</string>
+    <string name="settings_customize_prism_lyrics_how_your">Ayarlar → Style Studio → Lyrics Desk: sözlerinin nasıl göründüğü, her seçeneğin bir örneğiyle.</string>
     <string name="six_styles_prism_classic_karaoke_bold">Altı stil: Aurix.Studio, Klasik karaoke, Belirgin kart, Parıltı, Daktilo ve Sakin</string>
     <string name="the_sung_line_and_the_others">Söylenen satır ve diğerleri beyaz, senin ışığın, vurgu, kapağın rengi ya da kendi rengin</string>
     <string name="weight_line_spacing_how_dim_the">Kalınlık, satır aralığı, diğer satırların ne kadar soluk olduğu, bulanıklık gücü, büyük harf ve gölge</string>
@@ -2421,11 +2420,11 @@
     <string name="a_few_things_you_asked_for">İstediğin birkaç şey.</string>
     <string name="library_history_what_you_played_by">Kitaplık → Geçmiş: bu telefonda ya da hesabında, güne göre çaldıkların</string>
     <string name="liked_a_song_and_its_video">Bir şarkıyı ve videosunu mu beğendin? Bir kez, şarkı olarak görünürler</string>
-    <string name="prism_s_own_volume_apart_from">Telefonunkinden ayrı, Aurix.Studio\'in kendi ses düzeyi (Ayarlar → Oynatıcı)</string>
-    <string name="hide_the_status_bar_customize_prism">Durum çubuğunu gizle (Ayarlar → Sekmeler ve mini oynatıcı)</string>
+    <string name="prism_s_own_volume_apart_from">Telefonunkinden ayrı, Aurix.Studio\'in kendi ses düzeyi (Ayarlar → Style Studio → Player Desk)</string>
+    <string name="hide_the_status_bar_customize_prism">Durum çubuğunu gizle (Ayarlar → Style Studio → Bar Desk)</string>
     <string name="settings_pages_are_tidier_tap_beside">Ayar sayfaları daha düzenli: ayrıntılar için bir ayarın yanındaki ⓘ simgesine dokun</string>
     <string name="library_s_tiles_the_edit_button">Kitaplığın kutucukları: Kitaplığın üstündeki düzenle düğmesi</string>
-    <string name="customize_home_the_button_at_the">Ana sayfayı özelleştir\'de (Ana sayfanın üstündeki düğme) daha fazlası var.</string>
+    <string name="customize_home_the_button_at_the">Home Mixer\'de (Ana sayfanın üstündeki düğme) daha fazlası var.</string>
     <string name="hold_any_album_playlist_artist_or">Herhangi bir albümü, çalma listesini, sanatçıyı ya da mix\'i basılı tut → Ana sayfaya sabitle: kendine ait bir bölüm</string>
     <string name="sections_from_your_own_listening_liked">Kendi dinlediklerinden bölümler: Bu ay beğenilenler, Henüz çalmadığın indirmeler, Bir yılda en çok dinlenenler</string>
     <string name="rename_any_section_leave_youtube_music">Herhangi bir bölümü yeniden adlandır; YouTube Music\'in video ya da podcast bölümlerini gösterme</string>
@@ -2443,7 +2442,7 @@
     <string name="artists_and_songs_with_their_pictures">Sen yazarken resimleriyle sanatçılar ve şarkılar</string>
     <string name="results_already_in_your_library_right">Kitaplığında zaten olan sonuçlar, en iyi sonucun hemen ardından</string>
     <string name="settings_are_sorted_by_what_they">Ayarlar ne yaptıklarına göre sıralandı.</string>
-    <string name="everything_about_how_prism_looks_is">Aurix.Studio\'in görünüşüyle ilgili her şey Kendine göre yap altında</string>
+    <string name="everything_about_how_prism_looks_is">Aurix.Studio\'in görünüşüyle ilgili her şey Style Studio altında</string>
     <string name="gestures_and_buttons_in_controls_gestures">Hareketler ve düğmeler Dinleme altında</string>
     <string name="every_mobile_data_choice_on_one">Tüm mobil veri seçenekleri tek sayfada</string>
     <string name="android_auto_speakers_and_last">Android Auto, hoparlörler ve Last.fm Bağlantılar altında</string>
@@ -2457,7 +2456,7 @@
     <string name="from_your_requests">İsteklerinden.</string>
     <string name="rearrange_your_playlists_songs_rearrange_songs">Çalma listelerindeki şarkıları yeniden düzenle: ⋯ → Şarkıları yeniden düzenle</string>
     <string name="swipe_a_song_out_of_the">Bir şarkıyı kaydırarak sıradan çıkar, açmak için mini oynatıcıyı yukarı kaydır</string>
-    <string name="the_light_from_the_playing_cover">Çalan kapaktan ışık: Tema ve renkler → Işık → Kapaktan</string>
+    <string name="the_light_from_the_playing_cover">Çalan kapaktan ışık: Color Desk → Işık → Kapaktan</string>
     <string name="ribbons_a_progress_bar_with_strands">Kurdeleler, boyunca teller akan bir ilerleme çubuğu</string>
     <string name="a_bold_title_on_the_player">Oynatıcıda kalın başlık, bütün albümler bir çalma listesine ve paylaşmak için YouTube bağlantıları</string>
     <string name="settings_playback_sound">Ayarlar → Oynatma ve Ayarlar → Ses ve kalite.</string>
@@ -2467,7 +2466,7 @@
     <string name="your_own_equalizer_presets_shared_as">Kendi ekolayzır ön ayarların, kod olarak paylaşılır; biri araba, biri kulaklıkların için</string>
     <string name="fades_for_the_sleep_timer_and">Uyku zamanlayıcısı ile duraklatma ve oynatma için yumuşak geçişler</string>
     <string name="liked_how_prism_1_6_looked">Aurix.Studio 1.6\'nın görünüşünü sevmiş miydin? Bir seçenek olarak geri döndü.</string>
-    <string name="the_classic_look_customize_prism_looks">Klasik Vibe: Ayarlar → Vibe</string>
+    <string name="the_classic_look_customize_prism_looks">Klasik Vibe: Ayarlar → Style Studio → Vibe</string>
     <string name="or_only_its_icons_its_bold">Ya da yalnızca simgeleri, kalın yazısı ya da sade kontrolleri</string>
     <string name="the_player_s_buttons_apart_instead">Oynatıcının düğmeleri kapsül yerine ayrı ayrı</string>
     <string name="last_fm_scrobbling_devices_connections_and">Last.fm scrobbling (Hesaplar ve paylaşım)</string>
@@ -2501,7 +2500,7 @@
     <string name="go_to">Git: %1$s</string>
     <string name="shuffle">Karıştır</string>
     <string name="remove_from_library">Kitaplıktan kaldır</string>
-    <string name="play_as_a_dj_set">DJ seti olarak çal</string>
+    <string name="play_as_a_dj_set">AI DJ ile çal</string>
     <string name="save_a_copy_as_a_prism">Kopyasını Aurix.Studio çalma listesi olarak kaydet</string>
     <string name="unpin_from_home">Ana sayfadan sabitlemeyi kaldır</string>
     <string name="pin_to_home">Ana sayfaya sabitle</string>
@@ -2547,7 +2546,7 @@
     <string name="unpair">Eşlemeyi kaldır: %1$s</string>
     <string name="forget">Unut: %1$s</string>
     <string name="look_now">Şimdi bak</string>
-    <string name="customize_home_2">Ana sayfayı özelleştir</string>
+    <string name="customize_home_2">Home Mixer</string>
     <string name="dismiss">Kapat</string>
     <string name="sign_in_to_import_playlists">Çalma listelerini içe aktarmak için oturum aç</string>
     <string name="imported_playlists_go_to_your_youtube">İçe aktarılan çalma listeleri YouTube Music hesabına gider, sonra Aurix.Studio\'de görünür.</string>
@@ -2635,7 +2634,6 @@
     <string name="repeat">Tekrarla</string>
     <string name="close_lyrics">Sözleri kapat</string>
     <string name="speed_pitch_pitch_moved">Hız ve perde, perde değiştirildi</string>
-    <string name="dj_mode_off">AI DJ kapalı</string>
     <string name="dj_mode">AI DJ</string>
     <string name="other_bluetooth_devices">Diğer Bluetooth cihazları</string>
     <string name="ones_that_aren_t_connected_yet">Henüz bağlanmamış olanlar</string>
@@ -2698,7 +2696,6 @@
     <string name="search_for_it">Onu ara</string>
     <string name="recently_opened">Son açılanlar</string>
     <string name="recent_searches">Son aramalar</string>
-    <string name="moods_genres_for_you">Senin için ruh hâlleri ve türler</string>
     <string name="prism_playback_diagnostics">Aurix.Studio oynatma tanılaması</string>
     <string name="now_playing">Şu an çalıyor</string>
     <string name="next_in_queue">Sırada sonraki</string>
@@ -3891,9 +3888,6 @@
     <string name="season_info">Yalnızca bu ay. Ay bitince Aurix.Studio önceki Vibe döner.</string>
     <string name="season_over_back_to">%1$s bitti: %2$s Görünümüne dönüldü</string>
     <string name="season_over_backgrounds">%1$s bitti: arka planı kaldırıldı</string>
-    <string name="holiday_mode">Bayram Modu</string>
-    <string name="holiday_mode_harvest">Şükran Günü için Bayram Modu açılsın mı? Müziğinin arkasında düşen yapraklar, hindiler, turtalar ve su kabaklarıyla Aurix.Studio sonbahar renklerine bürünür. Kendi Görünümün 1 Aralık\'ta geri gelir.</string>
-    <string name="holiday_mode_holiday">Yılbaşı için Bayram Modu açılsın mı? Müziğinin arkasında kar, ağaçlar, süsler ve hediyelerle Aurix.Studio kırmızı, yeşil ve altın rengine bürünür. Kendi Görünümün 1 Ocak\'ta geri gelir.</string>
     <string name="section_holiday_music">Yılbaşı müzikleri</string>
     <string name="section_thanksgiving">Şükran Günü</string>
     <string name="holiday_mixes_strapline">Mevsime özel mixler, Aurix.Studio\'den</string>
@@ -4235,10 +4229,7 @@
         <item quantity="other">%1$s yeni · daha önce getirilenlere eklenecek %2$s şarkı</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue">Sırada DJ düğmesi</string>
     <string name="dj_in_the_queue_detail">Sıranın en üstünde, Kaydet ve Temizle\'nin yanında</string>
-    <string name="dj_in_the_queue_info">Kapalıyken sıranın üstünde daha fazla yer olur. AI DJ yine de oynatıcının düğmelerinden biri olabilir (Oynatıcıda göster).</string>
-    <string name="dj_in_the_queue_keywords">dj modu düğme sıra başlık üst yer gizle</string>
     <string name="menu_lyrics_only_way">Oynatıcının şarkı sözlerine tek yolu olduğu sürece kalır</string>
     <string name="smart_downloads_offer_title">Şarkıları ihtiyacın olmadan önce indirelim mi?</string>
     <string name="smart_downloads_offer_body">Offline Boost, çalma ihtimalin yüksek şarkıları çevrimdışı hazır tutar: 1 GB\'a kadar, Wi-Fi\'da. İstediğin zaman Ayarlar → İndirilenler ve veri bölümünden değiştir.</string>
@@ -4437,7 +4428,7 @@
     <string name="tour_182_lock_point_2">Yalnızca çalanı denetler: kilitliyken başka hiçbir şey açılmaz</string>
     <string name="tour_182_lock_point_3">Şarkının adını ve kapağını gizleyebilir</string>
     <string name="tour_182_discover_title">Yeni bir şey bul</string>
-    <string name="tour_182_discover_body">Ana sayfayı özelleştir\'e ekleyebileceğin üç yeni bölüm ve yönlendirebileceğin radyolar.</string>
+    <string name="tour_182_discover_body">Home Mixer\'e ekleyebileceğin üç yeni bölüm ve yönlendirebileceğin radyolar.</string>
     <string name="tour_182_discover_new">First Listen: hiç dinlemediğin şarkılar, her pazartesi yenilenir</string>
     <string name="tour_182_discover_deep">Hidden Gems: sevdiğin sanatçıların albüm şarkıları</string>
     <string name="tour_182_discover_day">Time Machine: geçmiş yıllarda bu tarihte dinlediklerin</string>
@@ -4482,7 +4473,7 @@
     <string name="glass_blur">Bulanıklık</string>
     <string name="glass_blur_info">Camın arkasındaki renklerin ne kadar yayılacağı. Metin gibi küçük şeyler, bu değer ne olursa olsun Sıvı Cam arkasında soluk bir çerçeve korur; Buzlu Cam onları da eritir. %100 Aurix.Studio\'in kendi değeridir. Bunun üstünde yavaş bir telefon için iş daha zordur.</string>
     <string name="glass_frost">Buzlanma</string>
-    <string name="glass_frost_info">Camın üstündeki perdenin ne kadar kalın olduğu: azı arkasındakinin daha çoğunu geçirir, çoğu açık temada daha sütlü, koyu temada daha koyu yapar ve yoğun resimlerin üzerinde okumayı kolaylaştırır. %100 Aurix.Studio\'in kendi değeridir. Kendi arka planı olan bir sekme çubuğu (Sekmeler ve mini oynatıcı → Gezinme çubuğu) o arka planı korur.</string>
+    <string name="glass_frost_info">Camın üstündeki perdenin ne kadar kalın olduğu: azı arkasındakinin daha çoğunu geçirir, çoğu açık temada daha sütlü, koyu temada daha koyu yapar ve yoğun resimlerin üzerinde okumayı kolaylaştırır. %100 Aurix.Studio\'in kendi değeridir. Kendi arka planı olan bir sekme çubuğu (Bar Desk → Gezinme çubuğu) o arka planı korur.</string>
     <string name="glass_needs_android_12">Bunlar için Android 12 ile gelen bulanıklık gerekir. Bu telefonda çubuklar düz olduğundan bulanıklık ve buzlanma ayarlarının değiştirecek bir şeyi yok.</string>
     <string name="glass_on_more_of_the_screen">Ekranın daha fazlasında cam</string>
     <string name="glass_on_more_of_the_screen_detail">Kartlar, çipler, yuvarlak düğmeler ve Geri al çubuğu</string>
@@ -4796,7 +4787,6 @@
     <string name="settings_player_while_panels_open">Sözler veya sıra açıkken</string>
     <string name="settings_player_in_the_queue">Sırada</string>
     <string name="settings_player_queue_headings">Başlıklar</string>
-    <string name="settings_player_queue_dj">DJ düğmesi</string>
     <string name="settings_player_queue_lengths">Şarkı süreleri</string>
     <string name="settings_player_queue_move_played">Çalınanları taşı</string>
     <string name="settings_player_queue_tidier">Daha az düğme</string>
@@ -4809,8 +4799,8 @@
     <string name="settings_player_chip_info">%1$s: %2$s</string>
     <string name="root_app">Uygulama</string>
     <string name="root_listening">Dinleme</string>
-    <string name="root_theme_colors">Tema ve renkler</string>
-    <string name="root_text_icons">Metin ve simgeler</string>
+    <string name="root_theme_colors">Color Desk</string>
+    <string name="root_text_icons">Type Desk</string>
     <string name="root_sound_quality">Ses ve kalite</string>
     <string name="root_gestures_buttons">Hareketler ve düğmeler</string>
     <string name="root_downloads_data">İndirilenler ve veri</string>
@@ -4959,7 +4949,6 @@
     <string name="saved_copy_plays_its_format">Telefonda kayıtlı kopya, kaydedildiği biçimde çalıyor: %1$s</string>
     <string name="premium_held_back_by_mobile_quality">Premium\'un en iyi kalitesi mobil veri kaliteniz (%1$s) yüzünden sınırlı; Wi-Fi\'da çalıyor</string>
     <string name="mix_why_last">Son seferde: %1$s</string>
-    <string name="mix_why_last_blend">Son şarkılar neden birbirine karışmadı</string>
     <string name="mix_why_nothing_next">Sırada başka bir şey yoktu.</string>
     <string name="mix_why_repeat_one">Tek şarkıyı tekrarlama açık.</string>
     <string name="mix_why_same_song">Sıradaki aynı şarkıydı.</string>
@@ -5093,9 +5082,6 @@
     <string name="first_steps_looks">Her şey senin tarzına olabilir.</string>
     <string name="first_steps_closing">Başlangıç bu kadar. Gerisi Handbook\'de, ne zaman istersen.</string>
     <string name="first_steps_open_guide">Handbook\'i aç</string>
-    <string name="welcome_line_music">YouTube Music\'in, araya reklam girmeden</string>
-    <string name="welcome_line_lyrics">Şarkıyı izleyen sözler</string>
-    <string name="welcome_line_looks">Vibes, ses ve kendine ait yapabileceğin bir oynatıcı</string>
     <string name="whats_new">Yenilikler</string>
     <string name="back_to_whats_new">Yeniliklere dön</string>
     <string name="whats_new_in_the_guide">Her ipucu Handbook\'de de var: Ayarlar → Yedek ve hakkında.</string>
@@ -5131,7 +5117,7 @@
     <string name="guide_how_library">Beğendiğin şarkılar burada tutulur.</string>
     <string name="tour_188_also_about">Daha kısa bir tur ve birkaç küçük şey.</string>
     <string name="tour_188_also_guide">Yeni gelenler için Quick Start ve Handbook: konuya göre her ipucu, Ayarlar → Yedek ve hakkında</string>
-    <string name="tour_188_also_sing">%1$s (Sözler ve Open Mic): sözlerin altındaki mikrofonu gizle</string>
+    <string name="tour_188_also_sing">%1$s (Lyrics Desk): sözlerin altındaki mikrofonu gizle</string>
     <string name="tour_188_also_radio">Bir radyo başlayınca \"%1$s\" bunu söyler</string>
     <string name="tour_188_also_tv">TV\'de Ayarlar → Depolama → %1$s. Ve raporlarından gelen düzeltmeler</string>
     <!-- 1.8.8 tour and fixes -->
@@ -5196,7 +5182,6 @@
     <string name="video_controls_always_shown">Her zaman görünür</string>
     <string name="supporters_line">Aurix.Studio\'in yaşamasına yardım edenler</string>
     <string name="lyrics_source_ytm">YouTube Music (LyricFind)</string>
-    <string name="equalizer_info">Sesi hazır ayarlarla veya kendi bantlarınla şekillendir. Aurix.Studio\'in çaldığı her şeye uygulanır.</string>
     <plurals name="buttons_and_n_more">
         <item quantity="one">%1$s ve %2$d tane daha</item>
         <item quantity="other">%1$s ve %2$d tane daha</item>
@@ -5457,4 +5442,28 @@
     <string name="dj_screen_footer">AI DJ geçerli sırayla çalışır. Bu telefonda olmayan şarkılar, mobil veriye izin vermezsen Wi-Fi bekler.</string>
     <string name="dj_screen_new_set">Yeni DJ seti oluştur</string>
     <string name="welcome_message">Aurix.Studio\'ya hoş geldin.</string>
+    <string name="welcome_go_on">Hesap olmadan devam et</string>
+    <string name="dj_ready">Başlamaya hazır</string>
+    <string name="dj_start">AI DJ’i başlat</string>
+    <string name="dj_start_title">Müziği AI DJ seçer</string>
+    <string name="dj_start_info">Tek dokunuşla sevdiğin şarkıları seçer, uyumlu bir sıraya koyar ve miksler.</string>
+    <string name="dj_finding">Şarkılar aranıyor…</string>
+    <string name="dj_start_failed">Başlamak için şarkı bulunamadı. Bağlantını kontrol edip yeniden dene.</string>
+    <string name="tune_to_a_mood">Bir ruh hâline ayarla</string>
+    <string name="ai_eq_waiting">Sonraki şarkınla başlar</string>
+    <string name="ai_eq_listening">Bu şarkı dinleniyor…</string>
+    <string name="ai_eq_flat">Bu şarkı zaten dengeli</string>
+    <string name="ai_eq_tuned">Bu şarkıya göre ayarlandı</string>
+    <string name="ai_eq_info">Çalan her şarkıyı dinler; bası, sesleri ve tizleri şarkıya göre ayarlar. Bunların hepsi telefonunda olur.</string>
+    <string name="ai_eq_by_hand">Sesi elle ayarla</string>
+    <string name="ai_eq_by_hand_info">Bu açıkken kendi bantların ve tonun kullanılır, AI Equalizer dinlenir.</string>
+    <string name="vibes_plain">Tek dokunuşla bütün görünüm</string>
+    <string name="plain_colors">Tema ve renkler</string>
+    <string name="plain_text">Metin ve simgeler</string>
+    <string name="plain_player">Oynatıcı</string>
+    <string name="plain_lyrics">Sözler ve Open Mic</string>
+    <string name="plain_home">Ana sayfa ve Kitaplık</string>
+    <string name="plain_bars">Sekmeler ve mini oynatıcı</string>
+    <string name="style_studio">Style Studio</string>
+    <string name="player_desk">Player Desk</string>
 </resources>

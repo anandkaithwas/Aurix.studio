@@ -576,7 +576,7 @@ data class HomePrefs(
     val headerPicture: String = "AURORA",
     /** Kinds of YouTube Music's sections left off Home ([HomeSections.KIND_VIDEOS], [HomeSections.KIND_PODCASTS]; 1.7.6). */
     val hideKinds: Set<String> = emptySet(),
-    val shortcuts: List<HomeShortcut> = listOf(HomeShortcut.LIKED, HomeShortcut.DOWNLOADS, HomeShortcut.DJ),
+    val shortcuts: List<HomeShortcut> = listOf(HomeShortcut.LIKED, HomeShortcut.DOWNLOADS, HomeShortcut.DJ, HomeShortcut.EQUALIZER),
     /** Recently played albums added after the shortcuts. */
     val recentTiles: Int = 3,
     /** Playlists shown as tiles after the shortcuts. */
@@ -856,8 +856,6 @@ data class ViewLook(
     val panelPlayer: PanelPlayer = PanelPlayer.AUTO_HIDE,
     /** The queue's "Played" and "Up next" headings (#197). */
     val queueHeadings: Boolean = true,
-    /** #275 (1.8.1.1): the DJ button in the queue's header (off: more room there; DJ can be one of the player's buttons). */
-    val queueDjChip: Boolean = true,
     /** The cast mark after the output's name under the player (#149, R13). */
     val castMark: Boolean = true,
     /** Immersive mode shows the playing video behind the lyrics instead of the cover (#170). */
@@ -995,7 +993,7 @@ enum class MenuAction(val group: MenuGroup, val fromPlayer: Boolean = false, val
     ROMANIZE(MenuGroup.LYRICS), LYRICS_AGAIN(MenuGroup.LYRICS), LYRICS_INTO_FILE(MenuGroup.LYRICS),
     /** #345: "Show lyrics" can be folded away while the current lyric (or a cover gesture) opens them too. */
     OPEN_LYRICS(MenuGroup.PLAYING, true, foldable = true), OPEN_QUEUE(MenuGroup.PLAYING, true), VIDEO_SWITCH(MenuGroup.PLAYING, true),
-    PREVIOUS(MenuGroup.PLAYING, true), NEXT(MenuGroup.PLAYING, true), DJ(MenuGroup.PLAYING, true), EQUALIZER(MenuGroup.PLAYING, true),
+    PREVIOUS(MenuGroup.PLAYING, true), NEXT(MenuGroup.PLAYING, true), EQUALIZER(MenuGroup.PLAYING, true),
     SLEEP(MenuGroup.PLAYING), SPEED_PITCH(MenuGroup.PLAYING), OUTPUT(MenuGroup.PLAYING), IMMERSIVE(MenuGroup.PLAYING),
     VIDEO_DOWNLOAD(MenuGroup.PLAYING), LISTEN_TOGETHER(MenuGroup.PLAYING), BEST_PART(MenuGroup.PLAYING),
     /** "Animated cover" for this song, on or off (names are stored). */
@@ -1086,7 +1084,6 @@ fun AppSettings.menuFromPlayer(): List<MenuAction> {
         MenuAction.VIDEO_SWITCH.takeIf { PlayerButton.VIDEO !in row && showVideoSwitch },
         MenuAction.PREVIOUS.takeIf { !shows(PlayerPart.PREV_NEXT) },
         MenuAction.NEXT.takeIf { !shows(PlayerPart.PREV_NEXT) },
-        MenuAction.DJ.takeIf { PlayerButton.DJ in player.buttons && PlayerButton.DJ !in row },
         MenuAction.EQUALIZER.takeIf { PlayerButton.EQUALIZER in player.buttons && PlayerButton.EQUALIZER !in row },
     )
 }
@@ -1311,7 +1308,7 @@ enum class DeckPart(val label: String) { STRIP(tr(R.string.current_lyric)), SCRU
 /** What a button in the player's bottom row does: the listener picks three to six, in order. */
 enum class PlayerButton(val label: String) {
     LYRICS(tr(R.string.lyrics)), VIDEO(tr(R.string.video)), QUEUE(tr(R.string.up_next)), OUTPUT(tr(R.string.play_on)), SLEEP(tr(R.string.sleep_timer)), LIKE(tr(R.string.widget_like)),
-    DISLIKE(tr(R.string.not_for_me)), ADD_TO_PLAYLIST(tr(R.string.add_to_playlist)), SHARE(tr(R.string.share)), SING(tr(R.string.sing)), DJ(tr(R.string.dj_mode)),
+    DISLIKE(tr(R.string.not_for_me)), ADD_TO_PLAYLIST(tr(R.string.add_to_playlist)), SHARE(tr(R.string.share)), SING(tr(R.string.sing)),
     EQUALIZER(tr(R.string.equalizer)), DOWNLOAD(tr(R.string.download)), RADIO(tr(R.string.start_radio)), SPEED(tr(R.string.speed));
 
     companion object {
@@ -1504,7 +1501,22 @@ data class EqSettings(
     val virtualizer: Int = 0,    // 0..1000
     val loudnessGainMb: Int = 0, // millibels
     val preampDb: Float = 0f,
-)
+    /** The AI Equalizer, on as the app comes. It and the bands set by hand take turns: while [enabled], those play. */
+    val ai: Boolean = true,
+    val aiAmount: AiEqAmount = AiEqAmount.BALANCED,
+) {
+    val aiOn: Boolean get() = ai && !enabled
+
+    /** The AI Equalizer switched on (the bands set by hand rest, as they are) or off. */
+    fun withAi(on: Boolean) = if (on) copy(ai = true, enabled = false) else copy(ai = false)
+}
+
+/** How far the AI Equalizer goes: the [share] of the way to a balanced sound, and never more than [maxDb] on a band. */
+enum class AiEqAmount(val share: Double, val maxDb: Double) {
+    LIGHT(0.3, 2.5), BALANCED(0.5, 4.0), STRONG(0.75, 6.0);
+
+    val label: String get() = when (this) { LIGHT -> tr(R.string.light); BALANCED -> tr(R.string.balanced); STRONG -> tr(R.string.strong) }
+}
 
 /**
  * Replay is gone and the AI DJ has its place: a tab, tile or shortcut stored (or shared in a Look) under the old name
@@ -2420,7 +2432,6 @@ class SettingsRepository(
         // 1.7.8: the player's look ([ViewLook]) and Prism's behaviour ([BehaviorPrefs]).
         val panelPlayer = stringPreferencesKey("panel_player")
         val queueHeadings = booleanPreferencesKey("queue_headings")
-        val queueDjChip = booleanPreferencesKey("queue_dj_chip")
         val castMark = booleanPreferencesKey("cast_mark")
         val immersiveVideo = booleanPreferencesKey("immersive_video")
         val bleedFit = stringPreferencesKey("bleed_fit")
@@ -2579,7 +2590,7 @@ class SettingsRepository(
                 homeHeader, homeHeaderHeight,
                 cornerScale, songShape, albumShape, artistShape, playerShape, buttonShape, playOutlined,
                 typeWeight, typeSpacing, titleFont, tabTint, tabLineHidden, playerTitleWeight, typeClassic, controlsClassic,
-                panelPlayer, queueHeadings, queueDjChip, castMark, immersiveVideo, bleedFit, coverFlight, videoControlsHide,
+                panelPlayer, queueHeadings, castMark, immersiveVideo, bleedFit, coverFlight, videoControlsHide,
                 coverFlightBack, videoButtonsHide, bleedRoomy, queueLengths, queuePlayedMoves, queueTidy,
                 crossfadeMark, blendCovers, buttonsPill, playerHiddenParts, crossfadeShape,
                 downloadsAlbums, artistLinks, backdropFade,
@@ -2618,7 +2629,7 @@ class SettingsRepository(
                 homeHeader to 's', homeHeaderHeight to 's', hideStatusBar to 'b',
                 cornerScale to 'f', songShape to 's', albumShape to 's', artistShape to 's', playerShape to 's', buttonShape to 's', playOutlined to 'b',
                 typeWeight to 's', typeSpacing to 's', titleFont to 's', tabTint to 's', tabLineHidden to 'b', playerTitleWeight to 's', typeClassic to 'b', controlsClassic to 'b',
-                panelPlayer to 's', queueHeadings to 'b', queueDjChip to 'b', castMark to 'b', immersiveVideo to 'b', bleedFit to 's', coverFlight to 'b',
+                panelPlayer to 's', queueHeadings to 'b', castMark to 'b', immersiveVideo to 'b', bleedFit to 's', coverFlight to 'b',
                 videoControlsHide to 'b', crossfadeMark to 'b', blendCovers to 'b', buttonsPill to 'b', playerHiddenParts to 's',
                 crossfadeShape to 'b',
                 coverFlightBack to 'b', videoButtonsHide to 'b', bleedRoomy to 'b', queueLengths to 'b', queuePlayedMoves to 'b', queueTidy to 'b',
@@ -2917,7 +2928,6 @@ class SettingsRepository(
             view = ViewLook(
                 panelPlayer = p.enum(K.panelPlayer, d.view.panelPlayer),
                 queueHeadings = p[K.queueHeadings] ?: d.view.queueHeadings,
-                queueDjChip = p[K.queueDjChip] ?: d.view.queueDjChip,
                 castMark = p[K.castMark] ?: d.view.castMark,
                 immersiveVideo = p[K.immersiveVideo] ?: d.view.immersiveVideo,
                 bleedFit = p.enum(K.bleedFit, d.view.bleedFit),
@@ -3828,7 +3838,6 @@ class SettingsRepository(
     // 1.7.8
     fun setPanelPlayer(v: PanelPlayer) = edit { it[K.panelPlayer] = v.name }
     fun setQueueHeadings(v: Boolean) = edit { it[K.queueHeadings] = v }
-    fun setQueueDjChip(v: Boolean) = edit { it[K.queueDjChip] = v }
     fun setCastMark(v: Boolean) = edit { it[K.castMark] = v }
     fun setImmersiveVideo(v: Boolean) = edit { it[K.immersiveVideo] = v }
     fun setBleedFit(v: BleedFit) = edit { it[K.bleedFit] = v.name }
