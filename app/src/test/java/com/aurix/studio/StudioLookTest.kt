@@ -77,6 +77,16 @@ class StudioLookTest {
         assertNull("an episode isn't a record", continueWith(recent.take(1), current = null))
     }
 
+    /** The tabs' own pages are plain as the app comes; album and artist pages keep their cover's colors. */
+    @Test fun theGreyFrostIsOnlyBehindGlass() {
+        val d = AppSettings()
+        assertTrue(d.frostedPages)
+        for (dark in listOf(true, false)) {
+            assertFalse(com.aurix.studio.ui.theme.ambientFrostShown(d, dark))
+            assertTrue(com.aurix.studio.ui.theme.ambientFrostShown(d.copy(frostedGlass = true), dark))
+        }
+    }
+
     @Test fun theMiniPlayerAndTabsAreOneDeckAsItComes() {
         val d = AppSettings()
         assertTrue(miniDeck(d))

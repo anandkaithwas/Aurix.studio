@@ -98,7 +98,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         assertEquals("Your accent", valueOf("Page colors"))
         assertEquals("Designs or your own photo", valueOf("Screen backgrounds"))
         assertEquals("Off", valueOf("Glass"))
-        assertEquals("None", valueOf("Glass also on"))
+        assertEquals("Artist and album pages", valueOf("Glass also on"))
         // Nothing differs from how Prism comes: no dot anywhere, and nothing for Reset this page to do.
         assertTrue(rows().none { it.config[SettingsRowChanged] })
         assertEquals(emptyList<String>(), themeColorsChanges(stored, dark = true))
@@ -312,10 +312,9 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
 
         chip("Glass also on", "More of the screen")
         await { stored.view.glass.more }
-        assertEquals("More of the screen", valueOf("Glass also on"))
-        chip("Glass also on", "Artist and album pages")
-        await { stored.frostedPages }
         assertEquals("More of the screen · Artist and album pages", valueOf("Glass also on"))
+        chip("Glass also on", "Artist and album pages")
+        await { !stored.frostedPages }
         assertTrue("the other chip stays as it was", stored.view.glass.more)
 
         tap("Glass")
@@ -364,7 +363,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         assertEquals(
             listOf(
                 "Theme: Black → System", "Changing screens: Slide → Fade", "Text contrast: High → Standard",
-                "Glass also on: More of the screen → None",
+                "Glass also on: More of the screen · Artist and album pages → Artist and album pages",
             ),
             listed,
         )
@@ -418,8 +417,8 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         }
         assertEquals(listOf("Glass"), titles(d.copy(liquidGlass = true)))
         assertEquals(listOf("Blur", "Frost"), titles(d.copy(view = d.view.copy(glass = d.view.glass.copy(blur = 1.5f, frost = 0.5f)))))
-        assertEquals(listOf("Glass also on"), titles(d.copy(frostedPages = true)))
-        assertEquals("Glass also on: Artist and album pages → None", themeColorsChanges(d.copy(frostedPages = true), true).single())
+        assertEquals(listOf("Glass also on"), titles(d.copy(frostedPages = false)))
+        assertEquals("Glass also on: None → Artist and album pages", themeColorsChanges(d.copy(frostedPages = false), true).single())
     }
 
     @Test fun theRootsLineNamesTheGlassAndTheTheme() {

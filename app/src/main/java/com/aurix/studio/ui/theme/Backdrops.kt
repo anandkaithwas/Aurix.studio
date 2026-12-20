@@ -344,7 +344,8 @@ fun ScreenBackdrop(screen: BackdropScreen, content: @Composable BoxScope.() -> U
  * Whether the Default background is the frost from what's playing. Pure black in dark mode means black pages (Reddit,
  * Pixel 9 Pro: "AMOLED mode stays grey"), so the frost steps aside for it.
  */
-fun ambientFrostShown(s: com.aurix.studio.data.prefs.AppSettings, dark: Boolean): Boolean = s.frostedPages && !(dark && s.pureBlack)
+fun ambientFrostShown(s: com.aurix.studio.data.prefs.AppSettings, dark: Boolean): Boolean =
+    s.frostedPages && (s.frostedGlass || s.liquidGlass) && !(dark && s.pureBlack)
 
 /** One background, at any size (the settings previews use it too). */
 @Composable

@@ -1986,7 +1986,7 @@ data class AppSettings(
     val playlistHeroCover: Boolean = true,
     /** Artist, album and playlist pages sit on frosted glass made from their picture (Apple Music's look). */
     // Aura × Spectrum (1.7): ambient color from what's playing behind every page.
-    val frostedPages: Boolean = false,
+    val frostedPages: Boolean = true,
     /**
      * Performance mode (1.7.6): Prism drawn as lightly as 1.6 was, for slower phones ([effective]). Every feature stays;
      * only the effects that cost the phone the most each frame are paused, and the listener's own choices come back

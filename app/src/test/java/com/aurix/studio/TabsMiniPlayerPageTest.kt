@@ -55,7 +55,7 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
     /** The ledger's rows for the page, as the page names them (with a fresh install's settings, on a phone). */
     private val expected = listOf(
         "Navigation bar › Style", "Navigation bar › Labels", "Navigation bar › Height", "Navigation bar › Background",
-        "Navigation bar › The tab you're on", "Navigation bar › Hide the tab's line", "Navigation bar › Shrink while scrolling",
+        "Navigation bar › The tab you're on", "Navigation bar › Don't light the tab", "Navigation bar › Shrink while scrolling",
         // The tabs' list starts with its first tab.
         "Tabs › Home", "Tabs › Open Aurix.Studio on",
         // "Larger cover" and "Joined to the tab bar" are for the floating bar ([miniPlayerRowsChangeWhatIsStored]).
@@ -68,7 +68,7 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         show()
         assertEquals(expected, rowNames())
         assertBudgets()
-        // The ledger's counts: Navigation bar 7 (1.8.8.5: Hide the tab's line) · Tabs 2 · Mini player 5 · Pages 4.
+        // The ledger's counts: Navigation bar 7 (1.8.8.5: Don't light the tab) · Tabs 2 · Mini player 5 · Pages 4.
         assertEquals(listOf(7, 2, 5, 4),groups().map { it.rows.size })
         assertEquals(1, compose.onAllNodes(hasTestTag(SettingsTags.JUMP_CHIPS)).fetchSemanticsNodes().size)
         // The old page has no bar-and-mini-player sample to reuse: no pinned preview.
@@ -91,7 +91,7 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         assertEquals(SettingsTags.ROW_PICK, type(bar, "Labels"))
         assertEquals("Always", valueOf(rowNode(bar, "Labels")))
         assertEquals(SettingsTags.ROW_SWITCH, type(bar, "Shrink while scrolling"))
-        assertEquals(SettingsTags.ROW_SWITCH, type(bar, "Hide the tab's line"))
+        assertEquals(SettingsTags.ROW_SWITCH, type(bar, "Don't light the tab"))
         assertEquals(SettingsTags.ROW_SWITCH, type(mini, "Tint with the cover's color"))
         assertEquals(listTag, type(tabs, "Home"))
         assertEquals("Docked", valueOf(rowNode(bar, "Style")))
@@ -107,7 +107,7 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
     @Test fun navigationBarRowsChangeWhatIsStored() {
         show()
         // Before Labels: with no names under the tabs there's no line to hide, and the row goes.
-        tap(bar, "Hide the tab's line")
+        tap(bar, "Don't light the tab")
         await("tab_line_hidden") { stored.shapes.tabLineHidden }
         pick(bar, "Labels", "Never")
         await("nav_labels") { stored.navLabels == NavLabels.NEVER }
@@ -129,7 +129,7 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
 
     /**
      * tab_bar_position only means something on a tablet or a wide window: the row is there then. Down the side the
-     * tabs draw no line, so "Hide the tab's line" goes: still seven.
+     * tabs draw no line, so "Don't light the tab" goes: still seven.
      */
     @Test fun onATabletTheTabsCanSitDownTheSide() {
         show(wide = true)

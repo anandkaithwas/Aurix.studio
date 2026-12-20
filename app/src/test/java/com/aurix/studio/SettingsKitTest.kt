@@ -457,8 +457,8 @@ class SettingsKitTest {
             assertTrue("the chip grew past one line's 36 dp", with(compose.density) { chip.size.height.toDp() } > 36.dp)
             assertTrue("and stays inside the card", chip.boundsInRoot.right <= with(compose.density) { (360.dp - 32.dp).toPx() })
         }
-        // A short chip is as it was.
-        compose.onNodeWithText("Covers").assertHeightIsEqualTo(36.dp)
+        // A short chip is one line high (the typeface's own line and the chip's padding).
+        compose.onNodeWithText("Covers").assertHeightIsEqualTo(38.dp)
     }
 
     /** The options of a Choice row (each carries Selected), left to right, top to bottom. */
