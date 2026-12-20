@@ -98,6 +98,8 @@ class MashupAppTest {
 
     @Test fun twoSongsBecomeOneAndThenAVideo() {
         assumeTrue("live test: run with record=true", InstrumentationRegistry.getArguments().getString("record") == "true")
+        // With the app on screen, as the page asks: out of sight, heavy work waits (BackgroundBudget).
+        app.startActivity(android.content.Intent(app, MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
         val t0 = System.currentTimeMillis()
         val m = mashup(song("One", 92.0, 220.0, 1), song("Two", 96.0, 246.9, 2), MashupLength.REEL)
         Log.i(TAG, "made in ${System.currentTimeMillis() - t0} ms: ${m.seconds} s, turns ${m.turns}, rough ${m.rough}, parts ${m.parts}")
