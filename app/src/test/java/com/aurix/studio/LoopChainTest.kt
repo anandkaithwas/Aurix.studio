@@ -73,12 +73,15 @@ class LoopChainTest {
         }
     }
 
+    /** While it goes round: at the loop's end, or a block of sound (2,048 frames) before it, as one is always made ahead. */
+    private fun assertWaits(end: Double, place: Double) = assertTrue("$place, waiting at $end", place in end - 2_048.0 / rate - 0.02..end + 0.02)
+
     @Test fun theSongsPlaceWaitsAtTheLoopsEndAndIsRightAfter() {
         for (skip in listOf(false, true)) {
             val rig = Rig(skip).start()
             rig.loop.set(4_000.0, 6_000.0, "p0")
             rig.run(6.0 + 2.0 * 7 + 0.5)
-            assertEquals(6.0, rig.place(), 0.02)
+            assertWaits(6.0, rig.place())
             assertEquals("heard half a second in", 4_500.0, rig.loop.heardMs!!.toDouble(), 2.0)
             assertTrue("it goes round", rig.out.subList(6 * rate, 6 * rate + 1_000) == rig.out.subList(4 * rate, 4 * rate + 1_000))
             rig.loop.clear()
@@ -106,9 +109,9 @@ class LoopChainTest {
         val rig = Rig().start().run(45.0)
         rig.loop.set(8_000.0, 9_000.0, "p1")
         rig.run(8.0)
-        assertTrue("$rig.lost", rig.lost.isEmpty())
+        assertTrue("${rig.lost}", rig.lost.isEmpty())
         // 40 s of the first, 9 of the second, then round: 4 s more.
-        assertEquals(49.0, rig.place(), 0.05)
+        assertWaits(49.0, rig.place())
         assertNotNull(rig.loop.heardMs)
         rig.loop.clear(); rig.run(2.0)
         rig.loop.set(30_000.0, 31_000.0, "p0"); rig.run(1.0)
@@ -122,7 +125,7 @@ class LoopChainTest {
         rig.start(3_800_000)
         rig.run(0.2 + 2.0 * 3)
         assertTrue(rig.lost.isEmpty())
-        assertEquals(6.0, rig.place(), 0.02)
+        assertWaits(6.0, rig.place())
         // Into the middle of it: what came before isn't kept, and it's said so.
         rig.start(5_000_000)
         rig.run(1.0)

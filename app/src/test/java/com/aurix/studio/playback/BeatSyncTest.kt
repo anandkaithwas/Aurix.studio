@@ -174,6 +174,20 @@ class BeatSyncTest {
         }
     }
 
+    /**
+     * Seen on a device: a change of speed was heard 1.1 s after it was asked for, not 0.3 as was taken for granted, so a song
+     * 100 ms ahead was pushed to 70 ms behind and back. However long it takes, it must not be pushed past the beat.
+     */
+    @Test fun `however late the player answers the song is not pushed past the beat`() {
+        for (delay in listOf(150, 400, 700, 1_000, 1_200)) for (late in listOf(100.0, -100.0)) {
+            val x = Blend(clock { 100.0 }, clock { 98.0 }, 60_500.0, 70_100.0, lateMs = late, delayMs = delay).run(10.0, earlyFor = 3.5)
+            val past = x.errors.maxOf { it * Math.signum(late) }
+            assertTrue("answering after $delay ms, $late ms late: pushed $past ms past", past < 26)
+            assertTrue("$delay, $late: ${x.worstAfter(3.5)} after 3.5 s", x.worstAfter(3.5) < 32)
+            assertTrue("$delay, $late: ${x.worstAfter(6.0)} after 6 s", x.worstAfter(6.0) < 16)
+        }
+    }
+
     @Test fun `songs that wander are followed, both of them, in opposite directions`() {
         val x = Blend(clock { 88 * (1 + 0.02 * sin(it / 7)) }, clock { 91 * (1 - 0.02 * sin(it / 6)) }, 60_000.0, 70_000.0).run(12.0)
         assertTrue("${x.worstAfter(1.0)}", x.worstAfter(1.0) < 25)

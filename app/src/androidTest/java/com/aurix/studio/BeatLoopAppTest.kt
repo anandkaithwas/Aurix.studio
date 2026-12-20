@@ -63,20 +63,20 @@ class BeatLoopAppTest {
         }
         Log.i(TAG, "rounds $rounds, places ${seen.drop(100).min()} to ${seen.max()}")
         assertTrue("it went round: $rounds", rounds >= 15)
-        assertTrue(seen.drop(100).all { it >= loop.fromMs - 50 && it <= loop.toMs!! + 50 })
+        assertTrue(seen.drop(100).all { it >= loop.fromMs - 50 && it <= loop.toMs + 50 })
 
         // Made slower, it goes on.
         onMain { c.player.setMusicSpeed(0.8f) }
         Thread.sleep(6_000)
         assertEquals(0.8f, onMain { c.player.player!!.playbackParameters.speed })
         assertNotNull(c.player.loop.value)
-        assertTrue("${place}", place in (loop.fromMs - 400).toLong()..(loop.toMs!! + 100).toLong())
+        assertTrue("${place}", place in (loop.fromMs - 400).toLong()..(loop.toMs + 100).toLong())
         onMain { c.player.setMusicSpeed(1f) }
         Thread.sleep(3_000)
 
         // Let go of: the song goes on from the loop's end, at its own pace.
         onMain { c.player.endLoop() }
-        wait("the song going on") { c.player.position > loop.toMs!! + 1_000 }
+        wait("the song going on") { c.player.position > loop.toMs + 1_000 }
         val a = place; val t = SystemClock.elapsedRealtime(); Thread.sleep(8_000)
         val ran = place - a; val took = SystemClock.elapsedRealtime() - t
         Log.i(TAG, "after it: $ran ms of song in $took ms")
