@@ -101,7 +101,8 @@ object SettingsIndex {
     private val prepared: List<Prepared> by lazy {
         entries.map { e ->
             // A page's old names count for everything on it ("playback & sound equalizer" still finds the Equalizer).
-            val pageWords = e.routeTitle ?: e.page?.let { it.title + " " + it.oldNames + " " + it.plain } ?: tr(R.string.settings)
+            // (A screen behind a page, the Home Mixer, by what it's for too: "customize home".)
+            val pageWords = e.routeTitle?.let { it + " " + tr(R.string.customize_this_home) } ?: e.page?.let { it.title + " " + it.oldNames + " " + it.plain } ?: tr(R.string.settings)
             Prepared(e, SearchRank.norm(e.title), SearchRank.norm("${e.title} ${e.group} $pageWords ${e.keywords}"))
         }
     }

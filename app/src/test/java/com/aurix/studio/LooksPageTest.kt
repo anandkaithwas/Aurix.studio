@@ -63,7 +63,7 @@ class LooksPageTest : ThemeLooksPageHarness() {
                 listOf("Browse community Vibes", "Add your Vibe"),
                 listOf("Scan a Vibe's QR code", "Paste a Vibe code", "Open a Vibe file"),
                 listOf("Change Vibe by time of day"),
-                listOf("Customize by tapping"),
+                listOf("Touch Up"),
             ),
             groups.map { g -> g.second.map { titleOf(it) } },
         )
@@ -162,11 +162,11 @@ class LooksPageTest : ThemeLooksPageHarness() {
 
     @Test fun customizeByTappingIsWithHistory() {
         page()
-        assertEquals(history, groups().first { g -> g.second.any { titleOf(it) == "Customize by tapping" } }.first)
+        assertEquals(history, groups().first { g -> g.second.any { titleOf(it) == "Touch Up" } }.first)
         assertFalse(container.customizing.value)
-        tap("Customize by tapping")
-        await("Customize by tapping") { container.customizing.value }
-        tap("Customize by tapping")
+        tap("Touch Up")
+        await("Touch Up") { container.customizing.value }
+        tap("Touch Up")
         await { !container.customizing.value }
     }
 
@@ -176,7 +176,7 @@ class LooksPageTest : ThemeLooksPageHarness() {
         page()
         val step = container.looks.steps.value.first()
         val rows = groups()[5].second
-        assertEquals(listOf(step.label, "Clear history", "Customize by tapping"), rows.map { titleOf(it) }.let { listOf(it.first()) + it.takeLast(2) })
+        assertEquals(listOf(step.label, "Clear history", "Touch Up"), rows.map { titleOf(it) }.let { listOf(it.first()) + it.takeLast(2) })
         assertEquals(SettingsTags.ROW_LINK, tagOf(rows.first()))
         tap("Clear history")
         compose.onNodeWithText(tr(R.string.clear_the_look_s_history)).assertExists()
@@ -223,10 +223,10 @@ class LooksPageTest : ThemeLooksPageHarness() {
         assertEquals(SettingsTarget(p, "Day and night"), SettingsMap.resolve("looks", tr(R.string.day_and_night)))
         val lines = SettingsIndex.entries.filter { it.page == p && !it.isPage }
         for (e in lines) assertTrue("${e.title} › ${e.group}", e.group in groupNames)
-        val tapping = lines.single { it.title == "Customize by tapping" }
+        val tapping = lines.single { it.title == "Touch Up" }
         assertEquals(history, tapping.group)
         assertEquals(Routes.settings("looks", history), tapping.opens)
-        assertTrue(SettingsIndex.search("customize by tapping").first().page == p)
+        assertTrue(SettingsIndex.search("customize tap").first().page == p)
         assertTrue(SettingsIndex.search("undo").any { it.page == p && it.title == "History" })
     }
 

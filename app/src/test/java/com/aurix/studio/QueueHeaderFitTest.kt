@@ -68,7 +68,7 @@ class QueueHeaderFitTest {
         val nodes = all(root)
         val texts = nodes.filter { textOf(it) != null }
         val lock = nodes.single { it.config.getOrNull(SemanticsProperties.ContentDescription) != null }
-        assertEquals("the title, DJ, Save and Clear", 4, texts.size)
+        assertEquals("the title, Save and Clear", 3, texts.size)
         for (t in texts) {
             val name = textOf(t)
             val layout = layoutOf(t)

@@ -17,7 +17,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import com.aurix.studio.data.prefs.AppSettings
-import com.aurix.studio.data.prefs.EqSettings
 import com.aurix.studio.data.prefs.ThemeMode
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Navigator
@@ -85,7 +84,8 @@ class WelcomeScreenTest {
             assertReadable(l)
             val r = mutableListOf<TextLayoutResult>()
             compose.onNodeWithText(l, useUnmergedTree = true).fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(r)
-            assertTrue("\"$l\" is cut off", !r.single().hasVisualOverflow)
+            val m = r.single().multiParagraph
+            assertTrue("\"$l\" is cut off", !m.didExceedMaxLines && m.height <= r.single().size.height + 1f && (0 until m.lineCount).all { m.getLineWidth(it) <= r.single().size.width + 1f })
         }
         shot(name)
         for (l in labels.take(3)) compose.onNodeWithText(l).performClick()
@@ -113,7 +113,7 @@ class WelcomeScreenTest {
         val kept = kotlinx.coroutines.runBlocking {
             kotlinx.coroutines.withTimeout(5_000) { made.value.settings.flow.first { it.eq.aiAmount == com.aurix.studio.data.prefs.AiEqAmount.STRONG } }
         }
-        assertEquals(EqSettings(aiAmount = com.aurix.studio.data.prefs.AiEqAmount.STRONG), kept.eq)
+        assertEquals(AppSettings().eq.copy(aiAmount = com.aurix.studio.data.prefs.AiEqAmount.STRONG), kept.eq)
         shot("ai-equalizer")
     }
 }

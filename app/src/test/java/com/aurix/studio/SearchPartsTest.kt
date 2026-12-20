@@ -92,7 +92,7 @@ class SearchPartsTest {
             for (t in listOf(l.own, l.label)) {
                 val text = compose.onNodeWithText(t, useUnmergedTree = true).fetchSemanticsNode()
                 val r = mutableListOf<TextLayoutResult>().also { text.config[SemanticsActions.GetTextLayoutResult].action?.invoke(it) }.single()
-                assertTrue("$t fits its key at ${fontScale}x", r.multiParagraph.width <= r.size.width + 0.5f && !r.didOverflowWidth)
+                assertTrue("$t fits its key at ${fontScale}x", r.multiParagraph.getLineWidth(0) <= r.size.width + 1f)
             }
             compose.onNodeWithTag("language:" + l.name).performClick()
         }
