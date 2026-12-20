@@ -75,7 +75,7 @@ class ShuffleRules184Test {
     @Test fun whatANewQueueIs() {
         val list = (0 until 5).map { Song("s$it", "Song $it") }
         fun kind(source: QueueSource, songs: List<Song> = list, start: Int = 0, video: Boolean = false, dj: Boolean = false) = startKind(source, songs, start, video, dj)
-        for (k in listOf(QueueKind.PLAYLIST, QueueKind.ALBUM, QueueKind.LIBRARY, QueueKind.REPLAY, QueueKind.OTHER)) {
+        for (k in listOf(QueueKind.PLAYLIST, QueueKind.ALBUM, QueueKind.LIBRARY, QueueKind.OTHER)) {
             assertEquals("$k", StartKind.LIST, kind(QueueSource(k, "x"), start = 3))
         }
         assertEquals(StartKind.RADIO, kind(QueueSource(QueueKind.RADIO, "x")))

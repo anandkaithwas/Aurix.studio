@@ -112,7 +112,7 @@ class CanvasPrefsTest {
 
     /** The nine, in [NewInstall]'s order ([NewInstall.on], then [NewInstall.motion]). */
     private fun on(s: AppSettings) = listOf(
-        s.behavior.canvas.fillsBackground, s.sound.pauseFade, s.behavior.artistYou, s.behavior.finishLyric, s.view.albumHeroCover, s.behavior.canvas.lyrics,
+        s.behavior.canvas.fillsBackground, s.sound.pauseFade, s.behavior.artistYou, s.view.albumHeroCover, s.behavior.canvas.lyrics,
         s.view.coverFlight, s.view.coverFlightBack, s.view.backdropFade,
     )
 

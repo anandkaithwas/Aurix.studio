@@ -14,12 +14,9 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.data.prefs.AppSettings
-import com.aurix.studio.ui.screens.ReplayCardStyle
 import com.aurix.studio.ui.components.RoundAction
 import com.aurix.studio.ui.components.ScreenHeader
 import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.screens.ReplayCard
-import com.aurix.studio.ui.screens.ReplayCardData
 import com.aurix.studio.ui.screens.settings.SettingsPageId
 import com.aurix.studio.ui.theme.PrismTheme
 import org.junit.Assert.assertEquals
@@ -39,7 +36,7 @@ private fun androidx.compose.ui.test.junit4.ComposeContentTestRule.layoutOf(text
 }
 
 /**
- * I90 (1.8.9): Japanese words on a 360 dp phone: Library's title and the Replay card's line. The words are written
+ * I90 (1.8.9): Japanese words on a 360 dp phone: Library's title. The words are written
  * here, not read from Japanese resources, which would stay with the tests after this one.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -63,25 +60,6 @@ class Fit189Test {
         assertFalse("the title is cut", r.isLineEllipsized(0) || r.didOverflowWidth)
     }
 
-    /** Whatever of the line doesn't fit ends in "…", never in half a word with nothing after it. */
-    @Test fun replayCardLineEndsWithAnEllipsisWhenCut() {
-        val data = ReplayCardData(
-            year = 2026, total = "82 時間 32 分", includes = "トップソング、アーティスト、ジャンル", bars = List(11) { 60_000L * (it + 1) }, topSong = "A", topSongArtist = "B", topArtist = "B",
-            yearDone = 0.9f, songCount = 100,
-        )
-        var style = androidx.compose.runtime.mutableStateOf(ReplayCardStyle.WASH)
-        compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) { ReplayCard(style.value, data, null, Modifier.width(360.dp)) {} }
-        }
-        for (s in listOf(ReplayCardStyle.WASH, ReplayCardStyle.FRAME, ReplayCardStyle.QUIET, ReplayCardStyle.STRIPE)) {
-            style.value = s
-            compose.waitForIdle()
-            val r = compose.layoutOf(data.subtitle)
-            val last = r.lineCount - 1
-            val whole = r.getLineEnd(last, visibleEnd = true) >= data.subtitle.length
-            assertTrue("$s cuts the line with no ellipsis: lines ${r.lineCount}, end ${r.getLineEnd(last, true)}/${data.subtitle.length}, over ${r.didOverflowWidth}/${r.didOverflowHeight}, ${r.size}", whole || r.isLineEllipsized(last))
-        }
-    }
 }
 
 /** I80 (1.8.9): the Mini player buttons' and Status bar's ⓘ. */

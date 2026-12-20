@@ -173,10 +173,7 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
         // slow phone start-up shouldn't wait for it (GitHub #103: a budget phone's Prism kept restarting).
         container.scope.launch(kotlinx.coroutines.Dispatchers.IO) {
             runCatching { com.aurix.studio.data.foryou.ReleaseRadar.schedule(this@PrismApp) }
-            // Rewind: the 1 December notification, and last year kept once it's over (after start-up has settled).
-            runCatching { com.aurix.studio.data.Rewinds.schedule(this@PrismApp) }
-            // The monthly recap's notice (1.8.5), posted only if its switch is on when the 1st comes.
-            runCatching { com.aurix.studio.data.Recaps.schedule(this@PrismApp) }
+            runCatching { com.aurix.studio.data.RetiredReplay.clear(this@PrismApp) }
             // DJ mode: the songs played most and liked get their key read once a day, on Wi-Fi while charging.
             runCatching { com.aurix.studio.playback.DjPrescanWorker.schedule(this@PrismApp) }
             // Bring your history: the daily look at whether a fresh Takeout download is due (only once one
@@ -199,7 +196,6 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
         container.scope.launch(kotlinx.coroutines.Dispatchers.IO) {
             kotlinx.coroutines.delay(45_000)
             container.quietNetwork()
-            runCatching { container.rewind.freezeLastYear() }
         }
         // Scrobbles made offline go to Last.fm once the phone is back online (#133).
         container.scope.launch(kotlinx.coroutines.Dispatchers.IO) {
@@ -758,16 +754,8 @@ class AppContainer(val app: Application) {
     val webRemote by webRemoteMade
     /** Prism on a TV: this phone's own copy handed to a TV on the Wi-Fi while its settings group is switched on. */
     val tvInstall by lazy { com.aurix.studio.connect.TvInstall { com.aurix.studio.connect.TvInstall.installedApk(app.applicationInfo) } }
-    /** Rewind: each year in music (Replay → a year). */
-    val rewind by lazy { com.aurix.studio.data.Rewinds(this) }
-    /** A year's Rewind to open (Home's Rewind card, the 1 December notification): Replay shows it and clears this. */
-    val rewindRequest = MutableStateFlow<Int?>(null)
-    /** A month's recap to open on Replay (1.8.5: Home's card, the notice's link). */
-    val recapRequest = MutableStateFlow<java.time.YearMonth?>(null)
-    val recaps by lazy { com.aurix.studio.data.Recaps(this) }
-    val milestones by lazy { com.aurix.studio.data.MilestoneWatch(this) }
     /**
-     * Bring your history (1.8.1): plays and libraries from Google Takeout and Last.fm. Replay counts its
+     * Bring your history (1.8.1): plays and libraries from Google Takeout and Last.fm. Listening counts read its
      * plays through [com.aurix.studio.data.imports.HistoryImports.replay], the mixes through its `taste`.
      */
     val imports by lazy { com.aurix.studio.data.imports.HistoryImports(this) }

@@ -196,9 +196,9 @@ class TextIconsPageTest : TextTabsPageHarness(SettingsPageId.TEXT_ICONS) {
         assertEquals(IconWeight.THIN to true, IconStyle.saved(app))
         tap(icons, "Likes as stars")
         assertTrue(IconStyle.savedLikeStar(app))
-        pick(icons, "App icon", "Spectrum")
+        pick(icons, "App icon", "Vivid")
         assertEquals(AppIcon.SPECTRUM, AppIcons.current(app))
-        assertEquals("Spectrum", valueOf(rowNode(icons, "App icon")))
+        assertEquals("Vivid", valueOf(rowNode(icons, "App icon")))
         // Icons are built as Prism starts: the page says so once something changed.
         assertEquals(SettingsTags.ROW_LINK, typeOf(rowNode(icons, "Restart Aurix.Studio to see them")))
         assertBudgets()

@@ -56,7 +56,7 @@ fun DesignGalleryContent(modifier: Modifier = Modifier) {
                 Text("3 h 52 m", style = ty.displayLarge)
                 Text("Good evening", style = ty.headlineLarge)
                 Text("After Hours", style = ty.headlineMedium)
-                Text("Made for you", style = ty.titleLarge)
+                Text("Aurix Mixes", style = ty.titleLarge)
                 Text("Blinding Lights", style = ty.titleMedium)
                 Text("Waterfalls Coming Out Your Mouth", style = ty.bodyLarge)
                 Text("The Weeknd · After Hours", style = ty.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -29,7 +29,7 @@ class LookStoreTest {
         val neon = BuiltInLooks.of("neon")!!
 
         looks.apply(neon)
-        withTimeout(5_000) { looks.steps.first { it.firstOrNull()?.label == "Look → Neon" } }
+        withTimeout(5_000) { looks.steps.first { it.firstOrNull()?.label == "Vibe → Neon" } }
 
         // Picked again: nothing changes, so the next real change mustn't be taken for the switch.
         looks.apply(neon)
@@ -41,7 +41,7 @@ class LookStoreTest {
         // Undo puts Neon's corners back, and leaves no step for itself.
         looks.undo()
         withTimeout(5_000) { settings.lookValues.first { it["corners"] == "s:SHARP" } }
-        assertEquals("Look → Neon", looks.steps.value.first().label)
+        assertEquals("Vibe → Neon", looks.steps.value.first().label)
 
         // Your own mix (Neon with round corners isn't any Look) is kept as "Before Paper" when Paper goes on.
         settings.setCorners(Corners.EXTRA)

@@ -72,7 +72,7 @@ enum class LyricsSource(val label: String, val detail: String) {
 
 /** Tiles in Home's greeting section. */
 enum class HomeShortcut(val label: String) {
-    LIKED(tr(R.string.liked_songs)), DOWNLOADS(tr(R.string.downloads)), REPLAY(tr(R.string.replay_2)), LIBRARY(tr(R.string.library)),
+    LIKED(tr(R.string.liked_songs)), DOWNLOADS(tr(R.string.downloads)), DJ(tr(R.string.dj_screen_title)), LIBRARY(tr(R.string.library)),
     MOODS(tr(R.string.moods_genres)), SEARCH(tr(R.string.search)), EQUALIZER(tr(R.string.equalizer)), TOGETHER(tr(R.string.listen_together)),
 }
 
@@ -437,12 +437,6 @@ data class BehaviorPrefs(
     val sidewaysVideoFull: Boolean = true,
     /** D54 (1.8.4): a button above the mini player that scrolls a list to the playing song while it's off screen. */
     val locatePlaying: Boolean = false,
-    /** 1.8.5: a notice on the 1st that last month's recap is ready (the Home card shows either way). */
-    val recapNotify: Boolean = false,
-    /** 1.8.5: a notice when a milestone is reached (the Milestones list shows them either way). */
-    val milestoneNotify: Boolean = false,
-    /** 1.8.5: "Finish the lyric", a small game from your top songs' saved lyrics, on Replay. */
-    val finishLyric: Boolean = false,
     /** 1.8.5: laying the phone screen-down pauses; picking it up within a few minutes plays on. */
     val faceDownPause: Boolean = false,
     /** #464 (1.8.5): with the lyrics open, a tap on the small cover plays or pauses and a long press closes them; off, a tap closes them. */
@@ -582,7 +576,7 @@ data class HomePrefs(
     val headerPicture: String = "AURORA",
     /** Kinds of YouTube Music's sections left off Home ([HomeSections.KIND_VIDEOS], [HomeSections.KIND_PODCASTS]; 1.7.6). */
     val hideKinds: Set<String> = emptySet(),
-    val shortcuts: List<HomeShortcut> = listOf(HomeShortcut.LIKED, HomeShortcut.DOWNLOADS, HomeShortcut.REPLAY),
+    val shortcuts: List<HomeShortcut> = listOf(HomeShortcut.LIKED, HomeShortcut.DOWNLOADS, HomeShortcut.DJ),
     /** Recently played albums added after the shortcuts. */
     val recentTiles: Int = 3,
     /** Playlists shown as tiles after the shortcuts. */
@@ -691,8 +685,8 @@ enum class TonearmStyle(val label: String) { CLASSIC(tr(R.string.tonearm_classic
  * and the data classes' defaults stay as they are.
  */
 object NewInstall {
-    /** Canvas full screen, fade on pause and play, "You and this artist", Replay's "Finish the lyric", the album pages' full-width picture, and (1.8.7, owner 2026-11-14) Canvas's "Keep lyrics showing". */
-    val on: List<String> = listOf("canvas_fills_background", "pause_fade", "artist_you", "finish_lyric", "album_hero_cover", "canvas_lyrics")
+    /** Canvas full screen, fade on pause and play, "You and this artist", the album pages' full-width picture, and (1.8.7, owner 2026-11-14) Canvas's "Keep lyrics showing". */
+    val on: List<String> = listOf("canvas_fills_background", "pause_fade", "artist_you", "album_hero_cover", "canvas_lyrics")
 
     /**
      * Motion kept apart: the mini player's cover flying into the player and back, and the player's background fading into
@@ -907,10 +901,6 @@ data class ViewLook(
     val artistLinks: Boolean = false,
     /** #283 (1.8.1): the "Now playing" background fades into the next song's cover (at "Between songs"' pace) instead of cutting. */
     val backdropFade: Boolean = false,
-    /** #286 (1.8.1): what the Replay card's bars show: this year's months (as before), the last weeks or the last days. */
-    val replayGraph: ReplayGraph = ReplayGraph.MONTHS,
-    /** #287 (1.8.1): Replay and Rewind stories in your app font, instead of Prism's poster type. */
-    val replayStoryFont: Boolean = false,
     /** #223 (1.8.2): with [coverFlight], closing the player the cover flies back into the mini player. */
     val coverFlightBack: Boolean = false,
     /** #293 (1.8.2): the buttons on a music video (fit, full-bleed, picture-in-picture, full screen) wait for a tap on it. */
@@ -954,11 +944,6 @@ data class GlassLook(
         val BLUR_RANGE = 0.3f..2f
         val FROST_RANGE = 0f..2f
     }
-}
-
-/** The Replay card's bars (#286): one for each month of this year so far, each of the last 12 weeks, or the last 14 days. */
-enum class ReplayGraph(val label: String, val count: Int) {
-    MONTHS(tr(R.string.replay_graph_months), 12), WEEKS(tr(R.string.replay_graph_weeks), 12), DAYS(tr(R.string.replay_graph_days), 14),
 }
 
 // 1.8.0 player editor
@@ -1216,7 +1201,7 @@ enum class BleedFit(val label: String) { FILL(tr(R.string.fill_the_screen)), FIT
 /** How much room rows and sections get. */
 enum class UiDensity(val label: String, val scale: Float) { COMPACT(tr(R.string.compact), 0.7f), COMFORTABLE(tr(R.string.comfortable), 1f), ROOMY(tr(R.string.roomy), 1.3f) }
 
-/** The big page titles (Library, Replay, Settings…). */
+/** The big page titles (Library, Settings…). */
 enum class TitleSize(val label: String) { LARGE(tr(R.string.large)), MEDIUM(tr(R.string.medium)), SMALL(tr(R.string.small)) }
 
 /** Width of album / playlist cards in carousels. */
@@ -1230,7 +1215,7 @@ fun cleanTabName(name: String) = name.replace(Regex("[|=\\n\\r]"), " ").trim().t
 
 /** "HOME=Start|LIBRARY=Mine": tabs given their own names (a shared Look's are cleaned the same way). */
 fun parseTabNames(v: String): Map<NavTab, String> = v.split('|').mapNotNull { part ->
-    val tab = NavTab.entries.firstOrNull { it.name == part.substringBefore('=') } ?: return@mapNotNull null
+    val tab = NavTab.entries.firstOrNull { it.name == storedName(part.substringBefore('=')) } ?: return@mapNotNull null
     cleanTabName(part.substringAfter('=', "")).takeIf { it.isNotEmpty() }?.let { tab to it }
 }.toMap()
 /** The tab bar's height (1.7.6): its floating, docked and minimal heights. */
@@ -1248,7 +1233,7 @@ enum class LocalSection(val label: String) {
 }
 
 enum class NavTab(val label: String) {
-    HOME(tr(R.string.home)), SEARCH(tr(R.string.search)), LIBRARY(tr(R.string.library)), REPLAY(tr(R.string.replay_2)), SETTINGS(tr(R.string.settings)), LOCAL(tr(R.string.local_files)),
+    HOME(tr(R.string.home)), SEARCH(tr(R.string.search)), LIBRARY(tr(R.string.library)), DJ(tr(R.string.dj_screen_title)), SETTINGS(tr(R.string.settings)), LOCAL(tr(R.string.local_files)),
     // 1.7.6: any of these pages as a tab too.
     DOWNLOADS(tr(R.string.downloads)), LIKED(tr(R.string.liked_songs)), PODCASTS(tr(R.string.podcasts));
 
@@ -1465,7 +1450,7 @@ fun parseLibraryViews(v: String): Map<String, LibraryView> = v.split('|').mapNot
 }.toMap()
 /** The tiles at the top of Library's Playlists tab (Reddit 1.7: "let me reorder or hide them"); shown in the order kept. */
 enum class LibraryTile(val label: String) {
-    LIKED(tr(R.string.liked_songs)), DOWNLOADS(tr(R.string.downloads)), LOCAL(tr(R.string.local_files)), REPLAY(tr(R.string.replay_2)),
+    LIKED(tr(R.string.liked_songs)), DOWNLOADS(tr(R.string.downloads)), LOCAL(tr(R.string.local_files)), DJ(tr(R.string.dj_screen_title)),
     /** Library's own History tab as a tile (#136, 1.7.7); not shown until ticked. */
     HISTORY(tr(R.string.history)), PODCASTS(tr(R.string.podcasts)),
     TOGETHER(tr(R.string.listen_together)), BLEND(tr(R.string.blend)), RECOGNIZED(tr(R.string.recognized)), NEW_PLAYLIST(tr(R.string.new_playlist)), IMPORT(tr(R.string.import_playlists)),
@@ -1521,13 +1506,21 @@ data class EqSettings(
     val preampDb: Float = 0f,
 )
 
+/**
+ * Replay is gone and the AI DJ has its place: a tab, tile or shortcut stored (or shared in a Look) under the old name
+ * reads as the AI DJ's. With both there, it counts once.
+ */
+internal const val OLD_REPLAY = "REPLAY"
+internal fun storedName(name: String): String = if (name == OLD_REPLAY) "DJ" else name
+
 object HomeSections {
+    /** The Replay card's section in layouts saved before it was taken out: left out as they're read. */
+    internal const val OLD_REPLAY = "local:replay"
     const val GREETING = "local:greeting"
     const val QUICK_PICKS = "local:quick_picks"
     const val RECENT = "local:recent"
     const val LIKED = "local:liked"
     const val DOWNLOADS = "local:downloads"
-    const val REPLAY = "local:replay"
     const val GENRES = "local:genres"
     /** YouTube Music's Speed dial (#53): your go-to songs, albums, playlists and artists as big tiles, nine to a page. */
     const val SPEED_DIAL = "local:speed_dial"
@@ -1570,7 +1563,6 @@ object HomeSections {
      */
     fun inYourLanguage(s: HomeSectionConfig): HomeSectionConfig {
         val id = when (s.key) {
-            REPLAY -> com.aurix.studio.R.string.section_replay_teaser
             GREETING -> com.aurix.studio.R.string.section_shortcut_tiles
             QUICK_PICKS -> com.aurix.studio.R.string.quick_picks
             MADE_FOR_YOU -> com.aurix.studio.R.string.made_for_you
@@ -1608,7 +1600,6 @@ object HomeSections {
     const val KIND_PODCASTS = "PODCASTS"
 
     val defaults = listOf(
-        HomeSectionConfig(REPLAY, "Replay teaser", style = SectionStyle.HERO),
         HomeSectionConfig(GREETING, TILES_TITLE, style = SectionStyle.HERO),
         HomeSectionConfig(QUICK_PICKS, "Quick picks", style = SectionStyle.LIST),
         HomeSectionConfig(MADE_FOR_YOU, "Made for you"),
@@ -1630,7 +1621,6 @@ object HomeSections {
 
     /** What a fresh install's Home shows (and what Reset goes back to). */
     val initial = listOf(
-        HomeSectionConfig(REPLAY, "Replay teaser", style = SectionStyle.HERO),
         HomeSectionConfig(GREETING, TILES_TITLE, style = SectionStyle.HERO),
         HomeSectionConfig(QUICK_PICKS, "Quick picks", style = SectionStyle.LIST),
         HomeSectionConfig(SEASONAL, "Holiday music"),
@@ -1680,14 +1670,6 @@ object HomeSections {
         }
     }
 
-    /**
-     * The Replay card heads Home (1.7), as on a fresh install: an older layout's Replay teaser moves to the top as the
-     * card (Spotlight), shown or hidden as it was; a layout without one gets it.
-     */
-    fun replayOnTop(layout: List<HomeSectionConfig>): List<HomeSectionConfig> {
-        val replay = layout.firstOrNull { it.key == REPLAY } ?: HomeSectionConfig(REPLAY, "Replay teaser")
-        return listOf(replay.copy(style = SectionStyle.HERO)) + layout.filterNot { it.key == REPLAY }
-    }
 }
 
 /** The order lyric sources are tried in on a fresh install. */
@@ -1787,8 +1769,6 @@ data class AppSettings(
     val djFlow: com.aurix.studio.playback.DjFlow = com.aurix.studio.playback.DjFlow.STEADY,
     /** A notification when an artist the listener starred puts something out (Release Radar). */
     val releaseNotifications: Boolean = true,
-    /** A notification on 1 December when the year's Rewind is ready. */
-    val rewindNotification: Boolean = true,
     /** Prism Connect: control Prism from a browser on the same Wi-Fi (off until switched on; paired browsers only). */
     val webRemote: Boolean = false,
     /** Prism Connect: other Prism devices on the Wi-Fi can find this one and move what they're playing here. */
@@ -1826,8 +1806,6 @@ data class AppSettings(
     val autoplay: Boolean = true,
     /** Where Autoplay's songs come from: your own music, YouTube Music's radio, or both (offline it's always yours). */
     val autoplaySource: AutoplaySource = AutoplaySource.MIXED,
-    /** Home's Replay card look ([com.aurix.studio.ui.screens.ReplayCardStyle] name). */
-    val replayCard: String = "WASH",
     /** Autoplay and radios play songs: music videos swap for their song, and videos with no song version are left out (#39). */
     val radioSongsOnly: Boolean = true,
     /**
@@ -1893,8 +1871,6 @@ data class AppSettings(
     val searchSections: List<SearchSection> = SearchSection.entries.toList(),
     /** Search's chips in the listener's order (#224, 1.7.9.2): SearchFilter names and "PHONE"; the first is where Search opens. Empty: Prism's order. */
     val searchChips: List<String> = emptyList(),
-    /** Replay shows listening time as hours and minutes (20h 4m) instead of minutes (1,204 min). */
-    val replayHours: Boolean = true,
     /** Home's headline; blank means good morning / afternoon / evening. */
     val greetingText: String = "",
     val greetingShowName: Boolean = true,
@@ -1943,7 +1919,7 @@ data class AppSettings(
     val navStyle: NavBarStyle = NavBarStyle.FLOATING,
     val navLabels: NavLabels = NavLabels.ALWAYS,
     val navHideOnScroll: Boolean = true,
-    val navTabs: List<NavTab> = listOf(NavTab.HOME, NavTab.LIBRARY, NavTab.SEARCH, NavTab.REPLAY),
+    val navTabs: List<NavTab> = listOf(NavTab.HOME, NavTab.LIBRARY, NavTab.SEARCH, NavTab.DJ),
     /** Tabs given their own names (1.7.6); the rest keep theirs. */
     val tabNames: Map<NavTab, String> = emptyMap(),
     val navBarSize: NavBarSize = NavBarSize.STANDARD,
@@ -2005,13 +1981,12 @@ data class AppSettings(
     val visualizer: VisualizerStyle = VisualizerStyle.OFF,
     val visualizerColor: ScrubberColor = ScrubberColor.SPECTRUM,
     // Gestures on the player's cover and on the mini player.
-    // Library & Replay
+    // Library
     /** Playlist pages open with their picture edge to edge, like an artist page. */
     val playlistHeroCover: Boolean = true,
     /** Artist, album and playlist pages sit on frosted glass made from their picture (Apple Music's look). */
     // Aura × Spectrum (1.7): ambient color from what's playing behind every page.
     val frostedPages: Boolean = true,
-    val replayThemeColors: Boolean = false,
     /**
      * Performance mode (1.7.6): Prism drawn as lightly as 1.6 was, for slower phones ([effective]). Every feature stays;
      * only the effects that cost the phone the most each frame are paused, and the listener's own choices come back
@@ -2219,7 +2194,6 @@ class SettingsRepository(
         val singCacheMb = intPreferencesKey("sing_cache_mb")
         val djFlow = stringPreferencesKey("dj_flow")
         val releaseNotifications = booleanPreferencesKey("release_notifications")
-        val rewindNotification = booleanPreferencesKey("rewind_notification")
         val webRemote = booleanPreferencesKey("web_remote")
         val handoffAvailable = booleanPreferencesKey("handoff_available")
         val lyricsScale = floatPreferencesKey("lyrics_scale")
@@ -2243,7 +2217,6 @@ class SettingsRepository(
         val premiumStream = booleanPreferencesKey("premium_stream")
         val autoplay = booleanPreferencesKey("autoplay")
         val autoplaySource = stringPreferencesKey("autoplay_source")
-        val replayCard = stringPreferencesKey("replay_card")
         val radioSongsOnly = booleanPreferencesKey("radio_songs_only")
         val songsEverywhere = booleanPreferencesKey("songs_everywhere")
         val showTrackLength = booleanPreferencesKey("show_track_length")
@@ -2283,7 +2256,6 @@ class SettingsRepository(
         val homeHeader = stringPreferencesKey("home_header")
         val homeHeaderHeight = stringPreferencesKey("home_header_height")
         val homeHeaderPicture = stringPreferencesKey("home_header_picture")
-        val replayHours = booleanPreferencesKey("replay_hours")
         val greetingText = stringPreferencesKey("greeting_text")
         val greetingShowName = booleanPreferencesKey("greeting_show_name")
         val homeShortcuts = stringPreferencesKey("home_shortcuts")
@@ -2445,7 +2417,6 @@ class SettingsRepository(
         val libraryPlaylistsFirst = booleanPreferencesKey("library_playlists_first")
         val playlistHeroCover = booleanPreferencesKey("playlist_hero_cover")
         val frostedPages = booleanPreferencesKey("frosted_pages")
-        val replayThemeColors = booleanPreferencesKey("replay_theme_colors")
         // 1.7.8: the player's look ([ViewLook]) and Prism's behaviour ([BehaviorPrefs]).
         val panelPlayer = stringPreferencesKey("panel_player")
         val queueHeadings = booleanPreferencesKey("queue_headings")
@@ -2516,9 +2487,6 @@ class SettingsRepository(
         val backdropFade = booleanPreferencesKey("backdrop_fade")
         /** 1.8.1 (#216, [BehaviorPrefs.explicitContent]). */
         val explicitContent = stringPreferencesKey("explicit_content")
-        // 1.8.1 ([ViewLook.replayGraph], [ViewLook.replayStoryFont]; [BehaviorPrefs]' history choices).
-        val replayGraph = stringPreferencesKey("replay_card_graph")
-        val replayStoryFont = booleanPreferencesKey("replay_story_font")
         // 1.8.2 ([ViewLook.glass], [ViewLook.gradientDepth]).
         val glassBlur = floatPreferencesKey("glass_blur")
         val glassFrost = floatPreferencesKey("glass_frost")
@@ -2554,10 +2522,6 @@ class SettingsRepository(
         // 1.8.8.5 (#422, [BehaviorPrefs.sidewaysVideoFull]).
         val sidewaysVideoFull = booleanPreferencesKey("sideways_video_full")
         val locatePlaying = booleanPreferencesKey("locate_playing")
-        // 1.8.5 ([BehaviorPrefs.recapNotify] and on).
-        val recapNotify = booleanPreferencesKey("recap_notify")
-        val milestoneNotify = booleanPreferencesKey("milestone_notify")
-        val finishLyric = booleanPreferencesKey("finish_lyric")
         val faceDownPause = booleanPreferencesKey("face_down_pause")
         val lyricsCoverPlays = booleanPreferencesKey("lyrics_cover_plays")
         val smoothScrolling = booleanPreferencesKey("smooth_scrolling")
@@ -2605,7 +2569,7 @@ class SettingsRepository(
             listOf(
                 fontChoice, textScale, corners, uiDensity, titleSize, cardSize, reduceMotion, navStyle, navLabels, navHideOnScroll,
                 navTabs, startTab, miniPlayerStyle, miniSkipButtons, miniPrevButton, miniPlayButton, miniProgress, miniProgressColor, miniFillStrength, miniCoverColor, miniLargeCover, playRing, playingInPageColor, playerBackground, playerBackdropShow, playerArtCorners, transportStyle,
-                coverSize, scrubberStyle, artShrinkOnPause, showOutputDevice, lyricsAlign, libraryView, playlistHeroCover, frostedPages, replayThemeColors,
+                coverSize, scrubberStyle, artShrinkOnPause, showOutputDevice, lyricsAlign, libraryView, playlistHeroCover, frostedPages,
                 immersiveArt, immersiveLyrics, immersiveControls, playerShuffleRepeat, lightStyle,
                 playerLayout, vinylTonearm, vinylTonearmStyle, playerDeck, playerButtons, scrubberColor, playerTitleAlign, playerTitleSize, playerTitleScroll,
                 playerTimes, meshSpeed, meshIntensity, playerBlur, canvasFillsBackground,
@@ -2619,7 +2583,7 @@ class SettingsRepository(
                 coverFlightBack, videoButtonsHide, bleedRoomy, queueLengths, queuePlayedMoves, queueTidy,
                 crossfadeMark, blendCovers, buttonsPill, playerHiddenParts, crossfadeShape,
                 downloadsAlbums, artistLinks, backdropFade,
-                crossfadeMark, blendCovers, buttonsPill, playerHiddenParts, crossfadeShape, replayGraph, replayStoryFont,
+                crossfadeMark, blendCovers, buttonsPill, playerHiddenParts, crossfadeShape,
                 glassBlur, glassFrost, glassMore, gradientDepth,
                 lockScreenPlayerLook, albumHeroCover, listRows,
             ) + lyricsLook.map { it.first }
@@ -2651,7 +2615,7 @@ class SettingsRepository(
                 volumeMatchesProgress to 'b', playerHandle to 'b', hideStatusBarPlayer to 'b', playerNavBand to 'b',
                 lyricsAlign to 's', lyricsBlur to 'b', lyricsProgressLine to 'b', lyricsSourceButton to 'b', lyricsScale to 'f',
                 libraryView to 's', libraryViews to 's', libraryColumns to 's', librarySubtitles to 'b', playlistHeroCover to 'b',
-                homeHeader to 's', homeHeaderHeight to 's', replayThemeColors to 'b', replayCard to 's', hideStatusBar to 'b',
+                homeHeader to 's', homeHeaderHeight to 's', hideStatusBar to 'b',
                 cornerScale to 'f', songShape to 's', albumShape to 's', artistShape to 's', playerShape to 's', buttonShape to 's', playOutlined to 'b',
                 typeWeight to 's', typeSpacing to 's', titleFont to 's', tabTint to 's', tabLineHidden to 'b', playerTitleWeight to 's', typeClassic to 'b', controlsClassic to 'b',
                 panelPlayer to 's', queueHeadings to 'b', queueDjChip to 'b', castMark to 'b', immersiveVideo to 'b', bleedFit to 's', coverFlight to 'b',
@@ -2659,7 +2623,7 @@ class SettingsRepository(
                 crossfadeShape to 'b',
                 coverFlightBack to 'b', videoButtonsHide to 'b', bleedRoomy to 'b', queueLengths to 'b', queuePlayedMoves to 'b', queueTidy to 'b',
                 downloadsAlbums to 'b', artistLinks to 'b', backdropFade to 'b',
-                crossfadeShape to 'b', replayGraph to 's', replayStoryFont to 'b',
+                crossfadeShape to 'b',
                 glassBlur to 'f', glassFrost to 'f', glassMore to 'b', gradientDepth to 'f',
                 // 1.8.4 (D53, D55).
                 lockScreenPlayerLook to 'b', albumHeroCover to 'b',
@@ -2679,7 +2643,7 @@ class SettingsRepository(
                 "account_avatar", "haptics", "immersive_player", "preload", "preload_cellular", "canvas_enabled", "canvas_on_cellular",
                 "soft_spatial", "soft_spatial_amount", "lyrics_on_player", "lyrics_order", "lyrics_off", "prefer_synced", "skip_censored",
                 "lyrics_translate", "lyrics_translate_to", "lyrics_translate_only", "romanize_lyrics", "romanize_all", "sing_cellular", "sing_always_ready",
-                "sing_cache_mb", "dj_flow", "release_notifications", "rewind_notification", "web_remote", "handoff_available",
+                "sing_cache_mb", "dj_flow", "release_notifications", "web_remote", "handoff_available",
                 "car_lyrics", "car_lyrics_style", "car_lyrics_on_phone", "car_lyrics_keep_title", "auto_grid", "nerd_stats",
                 "show_quality", "square_video_covers", "lyrics_on_mobile_data", "best_part_button", "show_video_switch",
                 "hold_seek_seconds", "canvas_with_downloads", "canvas_with_downloads_cellular", "audio_quality", "cellular_quality",
@@ -2688,7 +2652,7 @@ class SettingsRepository(
                 "video_continues", "lossless", "lossless_local", "normalize", "skip_silence", "mix", "mix_seconds", "mix_auto",
                 "mix_beat_match", "mix_tempo_cellular", "content_country", "video_max_height", "cache_size_mb", "download_wifi_only",
                 "download_likes", "smart_downloads", "smart_download_gb", "offline_gb", "smart_downloads_cellular", "eq",
-                "home_layout", "auto_add_sections", "home_hide_kinds", "home_header_picture", "search_sections", "search_chips", "replay_hours", "greeting_text", "greeting_show_name", "home_shortcuts",
+                "home_layout", "auto_add_sections", "home_hide_kinds", "home_header_picture", "search_sections", "search_chips", "greeting_text", "greeting_show_name", "home_shortcuts",
                 "home_recent_tiles", "home_playlists", "home_customize_button", "home_continue", "quick_picks_radio",
                 "home_customize_top_button", "home_podcasts_button", "font_stamp", "lyrics_font_name", "local_sections", "local_sort",
                 "library_start_tab", "library_tiles", "library_playlists_first",
@@ -2732,8 +2696,8 @@ class SettingsRepository(
                 "history_paused_until", "play_count_seconds", "play_count_account",
                 // 1.8.4 (#406, #404, #416, D57, PR #400, D54): how Prism behaves, not how it looks.
                 "row_swipes", "lyrics_offset_ms", "keep_shuffle", "shuffle_button", "car_lyrics_lines", "locate_playing",
-                // 1.8.5: Replay's notices and game, pausing face down, and the small cover's tap over the lyrics (#464).
-                "recap_notify", "milestone_notify", "finish_lyric", "face_down_pause", "lyrics_cover_plays",
+                // 1.8.5: pausing face down, and the small cover's tap over the lyrics (#464).
+                "face_down_pause", "lyrics_cover_plays",
                 // 1.8.6 ([CanvasPrefs]): where a canvas comes from, its controls, its quality and its data: behaviour, not a look.
                 "canvas_use_videos", "canvas_video_first", "canvas_keep_controls", "canvas_lighter", "canvas_videos_cellular",
                 "canvas_covers", "canvas_lyrics",
@@ -2873,7 +2837,6 @@ class SettingsRepository(
             singCacheMb = p[K.singCacheMb] ?: d.singCacheMb,
             djFlow = p.enum(K.djFlow, d.djFlow),
             releaseNotifications = p[K.releaseNotifications] ?: d.releaseNotifications,
-            rewindNotification = p[K.rewindNotification] ?: d.rewindNotification,
             webRemote = p[K.webRemote] ?: d.webRemote,
             handoffAvailable = p[K.handoffAvailable] ?: d.handoffAvailable,
             carLyrics = p[K.carLyrics] ?: d.carLyrics,
@@ -2893,7 +2856,6 @@ class SettingsRepository(
             premiumStream = p[K.premiumStream] ?: d.premiumStream,
             autoplay = p[K.autoplay] ?: d.autoplay,
             autoplaySource = p[K.autoplaySource]?.let { n -> AutoplaySource.entries.firstOrNull { it.name == n } } ?: d.autoplaySource,
-            replayCard = p[K.replayCard] ?: d.replayCard,
             radioSongsOnly = p[K.radioSongsOnly] ?: d.radioSongsOnly,
             songsEverywhere = p[K.songsEverywhere] ?: d.songsEverywhere,
             showTrackLength = p[K.showTrackLength] ?: d.showTrackLength,
@@ -2924,7 +2886,6 @@ class SettingsRepository(
             autoAddSections = p[K.autoAddSections] ?: d.autoAddSections,
             searchSections = p[K.searchSections]?.let { SearchSection.parse(it) } ?: d.searchSections,
             searchChips = p[K.searchChips]?.split(',')?.filter { it.isNotBlank() } ?: d.searchChips,
-            replayHours = p[K.replayHours] ?: d.replayHours,
             greetingText = p[K.greetingText] ?: d.greetingText,
             greetingShowName = p[K.greetingShowName] ?: d.greetingShowName,
             quickPicksRadio = p[K.quickPicksRadio] ?: d.quickPicksRadio,
@@ -2983,8 +2944,6 @@ class SettingsRepository(
                 downloadsAlbums = p[K.downloadsAlbums] ?: d.view.downloadsAlbums,
                 artistLinks = p[K.artistLinks] ?: d.view.artistLinks,
                 backdropFade = p[K.backdropFade] ?: d.view.backdropFade,
-                replayGraph = p.enum(K.replayGraph, d.view.replayGraph),
-                replayStoryFont = p[K.replayStoryFont] ?: d.view.replayStoryFont,
                 glass = GlassLook(
                     // A Look shared by someone else can hold any number.
                     blur = (p[K.glassBlur] ?: d.view.glass.blur).coerceIn(GlassLook.BLUR_RANGE),
@@ -3070,9 +3029,6 @@ class SettingsRepository(
                 playerScreenOn = p[K.playerScreenOn] ?: d.behavior.playerScreenOn,
                 sidewaysVideoFull = p[K.sidewaysVideoFull] ?: d.behavior.sidewaysVideoFull,
                 locatePlaying = p[K.locatePlaying] ?: d.behavior.locatePlaying,
-                recapNotify = p[K.recapNotify] ?: d.behavior.recapNotify,
-                milestoneNotify = p[K.milestoneNotify] ?: d.behavior.milestoneNotify,
-                finishLyric = p[K.finishLyric] ?: d.behavior.finishLyric,
                 faceDownPause = p[K.faceDownPause] ?: d.behavior.faceDownPause,
                 lyricsCoverPlays = p[K.lyricsCoverPlays] ?: d.behavior.lyricsCoverPlays,
                 smoothScrolling = p[K.smoothScrolling] ?: d.behavior.smoothScrolling,
@@ -3120,6 +3076,7 @@ class SettingsRepository(
             home = HomePrefs(
                 layout = p[K.homeLayout]?.let {
                     runCatching { json.decodeFromString<List<HomeSectionConfig>>(it) }.getOrNull()
+                        ?.filterNot { s -> s.key == HomeSections.OLD_REPLAY }
                         // The tiles section was once called "Greeting & shortcuts"; the greeting is the top bar's.
                         ?.map { s -> if (s.key == HomeSections.GREETING) s.copy(title = HomeSections.TILES_TITLE) else s }
                         // Release Radar's section was "New releases", the same name as YouTube's own shelf beside it.
@@ -3130,7 +3087,7 @@ class SettingsRepository(
                 headerPicture = p[K.homeHeaderPicture] ?: d.home.headerPicture,
                 hideKinds = p[K.homeHideKinds]?.split(',')?.filter { it.isNotBlank() }?.toSet() ?: d.home.hideKinds,
                 shortcuts = p[K.homeShortcuts]?.let { v ->
-                    v.split(",").mapNotNull { n -> HomeShortcut.entries.firstOrNull { it.name == n } }
+                    v.split(",").mapNotNull { n -> HomeShortcut.entries.firstOrNull { it.name == storedName(n) } }.distinct()
                 } ?: d.home.shortcuts,
                 recentTiles = p[K.homeRecentTiles] ?: d.home.recentTiles,
                 playlists = p[K.homePlaylists]?.let { runCatching { json.decodeFromString<List<PinnedPlaylist>>(it) }.getOrNull() } ?: d.home.playlists,
@@ -3145,7 +3102,7 @@ class SettingsRepository(
                 columns = p.enum(K.libraryColumns, d.library.columns),
                 subtitles = p[K.librarySubtitles] ?: d.library.subtitles,
                 startTab = p[K.libraryStartTab] ?: d.library.startTab,
-                tiles = p[K.libraryTiles]?.let { v -> if (v.isEmpty()) emptyList() else v.split(',').mapNotNull { n -> LibraryTile.entries.firstOrNull { it.name == n } } } ?: d.library.tiles,
+                tiles = p[K.libraryTiles]?.let { v -> if (v.isEmpty()) emptyList() else v.split(',').mapNotNull { n -> LibraryTile.entries.firstOrNull { it.name == storedName(n) } }.distinct() } ?: d.library.tiles,
                 playlistsFirst = p[K.libraryPlaylistsFirst] ?: d.library.playlistsFirst,
             ),
             lyrics = LyricsPrefs(
@@ -3199,7 +3156,7 @@ class SettingsRepository(
                 deskMode = p[K.deskMode] ?: d.tv.deskMode,
                 lyricsScale = (p[K.tvLyricsScale] ?: d.tv.lyricsScale).coerceIn(0.75f, 1.5f),
             welcomed = p[K.tvWelcomed] ?: d.tv.welcomed,
-                homeLayout = p[K.tvHomeLayout]?.let { runCatching { json.decodeFromString<List<HomeSectionConfig>>(it) }.getOrNull() } ?: d.tv.homeLayout,
+                homeLayout = p[K.tvHomeLayout]?.let { runCatching { json.decodeFromString<List<HomeSectionConfig>>(it) }.getOrNull()?.filterNot { s -> s.key == HomeSections.OLD_REPLAY } } ?: d.tv.homeLayout,
                 backdropDim = (p[K.tvBackdropDim] ?: d.tv.backdropDim).coerceIn(TvPrefs.DIM_LIGHTER, TvPrefs.DIM_DARKEST),
                 ambientBlack = p[K.tvAmbientBlack] ?: d.tv.ambientBlack,
             ),
@@ -3210,7 +3167,7 @@ class SettingsRepository(
             navStyle = p.enum(K.navStyle, d.navStyle),
             navLabels = p.enum(K.navLabels, d.navLabels),
             navHideOnScroll = p[K.navHideOnScroll] ?: d.navHideOnScroll,
-            navTabs = p[K.navTabs]?.split(",")?.mapNotNull { n -> NavTab.entries.firstOrNull { it.name == n } }?.takeIf { it.isNotEmpty() } ?: d.navTabs,
+            navTabs = p[K.navTabs]?.split(",")?.mapNotNull { n -> NavTab.entries.firstOrNull { it.name == storedName(n) } }?.distinct()?.takeIf { it.isNotEmpty() } ?: d.navTabs,
             tabNames = p[K.tabNames]?.let(::parseTabNames) ?: d.tabNames,
             navBarSize = p.enum(K.navBarSize, d.navBarSize),
             navBarFill = p.enum(K.navBarFill, d.navBarFill),
@@ -3218,7 +3175,7 @@ class SettingsRepository(
             miniPlayerJoined = p[K.miniPlayerJoined] ?: d.miniPlayerJoined,
             localSections = p[K.localSections]?.split(",")?.mapNotNull { n -> LocalSection.entries.firstOrNull { it.name == n } }?.takeIf { it.isNotEmpty() } ?: d.localSections,
             localSort = p[K.localSort] ?: d.localSort,
-            startTab = p.enum(K.startTab, d.startTab),
+            startTab = p[K.startTab]?.let { n -> NavTab.entries.firstOrNull { it.name == storedName(n) } } ?: d.startTab,
             miniPlayerStyle = p.enum(K.miniPlayerStyle, d.miniPlayerStyle),
             miniSkipButtons = p[K.miniSkipButtons] ?: d.miniSkipButtons,
             miniPrevButton = p[K.miniPrevButton] ?: d.miniPrevButton,
@@ -3279,7 +3236,6 @@ class SettingsRepository(
             appVolume = (p[K.appVolume] ?: d.appVolume).coerceIn(0f, 1f),
             playlistHeroCover = p[K.playlistHeroCover] ?: d.playlistHeroCover,
             frostedPages = p[K.frostedPages] ?: d.frostedPages,
-            replayThemeColors = p[K.replayThemeColors] ?: d.replayThemeColors,
             performanceMode = p[K.performanceMode] ?: d.performanceMode,
             performanceOffered = p[K.performanceOffered] ?: d.performanceOffered,
         )
@@ -3517,8 +3473,6 @@ class SettingsRepository(
         }
         // Mixes from your music joined Made for you (1.7): one section.
         once("home_mixes_merged") { HomeSections.mergeYourMixes(it) }
-        // The Replay card heads Home (1.7).
-        once("home_replay_top") { HomeSections.replayOnTop(it) }
         // The holiday mixes' section (1.8.0), after Quick picks: it only shows in November and December.
         once("home_holiday_1_8") { HomeSections.withNewSections(it, listOf(HomeSectionConfig(HomeSections.SEASONAL, "Holiday music"))) }
         keepSmartDownloads(p)
@@ -3671,7 +3625,6 @@ class SettingsRepository(
     fun setSingCacheMb(v: Int) = edit { it[K.singCacheMb] = v }
     fun setDjFlow(v: com.aurix.studio.playback.DjFlow) = edit { it[K.djFlow] = v.name }
     fun setReleaseNotifications(v: Boolean) = edit { it[K.releaseNotifications] = v }
-    fun setRewindNotification(v: Boolean) = edit { it[K.rewindNotification] = v }
     fun setWebRemote(v: Boolean) = edit { it[K.webRemote] = v }
     fun setHandoffAvailable(v: Boolean) = edit { it[K.handoffAvailable] = v }
     fun setLyricsScale(v: Float) = edit { it[K.lyricsScale] = v }
@@ -3695,7 +3648,6 @@ class SettingsRepository(
     fun setPremiumStream(v: Boolean) = edit { it[K.premiumStream] = v }
     fun setAutoplay(v: Boolean) = edit { it[K.autoplay] = v }
     fun setAutoplaySource(v: AutoplaySource) = edit { it[K.autoplaySource] = v.name }
-    fun setReplayCard(name: String) = edit { it[K.replayCard] = name }
     fun setRadioSongsOnly(v: Boolean) = edit { it[K.radioSongsOnly] = v }
     fun setSongsEverywhere(v: Boolean) = edit { it[K.songsEverywhere] = v }
     fun setShowTrackLength(v: Boolean) = edit { it[K.showTrackLength] = v }
@@ -3739,7 +3691,6 @@ class SettingsRepository(
         val now = (it[K.homeHideKinds]?.split(',')?.filter { k -> k.isNotBlank() }?.toSet() ?: emptySet()).let { s -> if (hide) s + kind else s - kind }
         it[K.homeHideKinds] = now.joinToString(",")
     }
-    fun setReplayHours(v: Boolean) = edit { it[K.replayHours] = v }
     fun setGreetingText(v: String) = edit { it[K.greetingText] = v }
     fun setGreetingShowName(v: Boolean) = edit { it[K.greetingShowName] = v }
     fun setHomeShortcuts(v: List<HomeShortcut>) = edit { it[K.homeShortcuts] = v.joinToString(",") { s -> s.name } }
@@ -3946,8 +3897,6 @@ class SettingsRepository(
     fun setArtistLinks(v: Boolean) = edit { it[K.artistLinks] = v }
     fun setBackdropFade(v: Boolean) = edit { it[K.backdropFade] = v }
     fun setExplicitContent(v: ExplicitContent) = edit { it[K.explicitContent] = v.name }
-    fun setReplayGraph(v: ReplayGraph) = edit { it[K.replayGraph] = v.name }
-    fun setReplayStoryFont(v: Boolean) = edit { it[K.replayStoryFont] = v }
     fun setGlassBlur(v: Float) = edit { it[K.glassBlur] = v }
     fun setGlassFrost(v: Float) = edit { it[K.glassFrost] = v }
     fun setGlassMore(v: Boolean) = edit { it[K.glassMore] = v }
@@ -3969,9 +3918,6 @@ class SettingsRepository(
     fun setRowSwipes(v: Boolean) = edit { it[K.rowSwipes] = v }
     fun setLyricsOffsetMs(v: Int) = edit { it[K.lyricsOffsetMs] = v.coerceIn(BehaviorPrefs.LYRICS_OFFSET_MS) }
     fun setKeepShuffle(v: Boolean) = edit { it[K.keepShuffle] = v }
-    fun setRecapNotify(v: Boolean) = edit { it[K.recapNotify] = v }
-    fun setMilestoneNotify(v: Boolean) = edit { it[K.milestoneNotify] = v }
-    fun setFinishLyric(v: Boolean) = edit { it[K.finishLyric] = v }
     fun setFaceDownPause(v: Boolean) = edit { it[K.faceDownPause] = v }
     fun setLyricsCoverPlays(v: Boolean) = edit { it[K.lyricsCoverPlays] = v }
     fun setSmoothScrolling(v: Boolean) = edit { it[K.smoothScrolling] = v }
@@ -4124,7 +4070,6 @@ class SettingsRepository(
     fun setLibraryPlaylistsFirst(v: Boolean) = edit { it[K.libraryPlaylistsFirst] = v }
     fun setPlaylistHeroCover(v: Boolean) = edit { it[K.playlistHeroCover] = v }
     fun setFrostedPages(v: Boolean) = edit { it[K.frostedPages] = v }
-    fun setReplayThemeColors(v: Boolean) = edit { it[K.replayThemeColors] = v }
     fun setPerformanceMode(v: Boolean) = edit { it[K.performanceMode] = v; it[K.performanceOffered] = true }
     fun setPerformanceOffered() = edit { it[K.performanceOffered] = true }
 

@@ -28,7 +28,6 @@ import com.aurix.studio.data.prefs.LibraryColumns
 import com.aurix.studio.data.prefs.LibraryTile
 import com.aurix.studio.data.prefs.LibraryView
 import com.aurix.studio.data.prefs.RecentShows
-import com.aurix.studio.data.prefs.ReplayGraph
 import com.aurix.studio.data.prefs.SearchSection
 import com.aurix.studio.tr
 import com.aurix.studio.ui.LocalNavigator
@@ -37,8 +36,6 @@ import com.aurix.studio.ui.screens.ArrangeSearchSheet
 import com.aurix.studio.ui.screens.HomeChoices
 import com.aurix.studio.ui.screens.LibraryTilesSheet
 import com.aurix.studio.ui.screens.Needs
-import com.aurix.studio.ui.screens.ReplayCardPreview
-import com.aurix.studio.ui.screens.ReplayCardStyle
 import com.aurix.studio.ui.screens.SettingEntry
 import com.aurix.studio.ui.screens.ShowOption
 import com.aurix.studio.ui.screens.TopButtons
@@ -48,11 +45,10 @@ import com.aurix.studio.ui.theme.PrismIcons
 
 private val page = SettingsPageId.HOME_LIBRARY
 
-/** The page's six groups, by the names they're drawn and found under. */
+/** The page's five groups, by the names they're drawn and found under. */
 internal object HlGroups {
     val home get() = tr(R.string.home)
     val search get() = tr(R.string.search)
-    val replayCard get() = tr(R.string.replay_card)
     val library get() = tr(R.string.library)
     val lists get() = tr(R.string.hl_lists)
     val artistPages get() = tr(R.string.artist_pages)
@@ -67,7 +63,7 @@ private val libraryTabs: List<Pair<String, String>>
 
 /**
  * Settings → Home & Library (1.8.4's map, plan §2.3), built with the kit: Home's own rows under a link to Customize
- * Home (a screen of its own, plan §2.6), Search, the Replay card, Library, the song lists, and what artist pages show.
+ * Home (a screen of its own, plan §2.6), Search, Library, the song lists, and what artist pages show.
  * This file is the only place for the page: its composable, its lines in Settings' search ([homeLibraryIndex], which
  * also holds Customize Home's), its "Reset this page" keys ([homeLibraryLookKeys]), its line on the root
  * ([homeLibraryValue]) and the old group names it answers to ([homeLibraryOldGroups]).
@@ -97,9 +93,6 @@ fun HomeLibraryPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
     val arrangeChanged = reset.add(tr(R.string.arrange_search), s.searchSections to s.searchChips, arrangeDefault, asPrismComes(arrangeDefault)) { (sections, chips) ->
         prefs.setSearchSections(sections); prefs.setSearchChips(chips)
     }
-    val look = replayCardStyle(s)
-    val lookChanged = reset.add(tr(R.string.hl_card_style), look, replayCardStyle(d), { it.label }) { prefs.setReplayCard(it.name) }
-    val graphChanged = reset.add(tr(R.string.replay_card_graph), s.view.replayGraph, d.view.replayGraph, { it.label }) { prefs.setReplayGraph(it) }
     val tilesDefault = d.library.tiles to d.library.playlistsFirst
     val tilesChanged = reset.add(tr(R.string.library_tiles), s.library.tiles to s.library.playlistsFirst, tilesDefault, asPrismComes(tilesDefault)) { (tiles, first) ->
         prefs.setLibraryTiles(tiles); prefs.setLibraryPlaylistsFirst(first)
@@ -157,19 +150,6 @@ fun HomeLibraryPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
             LinkRow(
                 tr(R.string.arrange_search), value = tr(R.string.hl_shown_of, s.searchSections.size, SearchSection.entries.size), changed = arrangeChanged,
             ) { arranging = true }
-        }
-        // Not "Replay card" for the row too: a group and a row never share a name.
-        group(HlGroups.replayCard) {
-            PickCardsRow(
-                tr(R.string.hl_card_style), ReplayCardStyle.entries, look, { it.label },
-                info = tr(R.string.how_replay_looks_on_home_from, look.label, look.note), changed = lookChanged,
-                onPick = { prefs.setReplayCard(it.name) },
-            ) { ReplayCardPreview(it) }
-            // #286: what the bars are, on the looks that draw them.
-            ChoiceRow(
-                tr(R.string.replay_card_graph), ReplayGraph.entries, s.view.replayGraph, { it.label },
-                info = tr(R.string.replay_card_graph_info), changed = graphChanged,
-            ) { prefs.setReplayGraph(it) }
         }
         group(HlGroups.library) {
             // The sheet Library's own Edit button opens: which tiles show, their order, and where the playlists go.
@@ -284,7 +264,6 @@ private fun shownWords(labels: List<String>): String = labels.joinToString(" · 
 /** A reset line's words for a list kept in a sheet: "Changed", and "As Prism comes" for [default]. */
 internal fun <T> asPrismComes(default: T): (T) -> String = { if (it == default) tr(R.string.hl_as_prism_comes) else tr(R.string.changed) }
 
-private fun replayCardStyle(s: AppSettings): ReplayCardStyle = ReplayCardStyle.entries.firstOrNull { it.name == s.replayCard } ?: ReplayCardStyle.WASH
 
 // ---------------------------------------------------------------------------- One control instead of several (plan §2.5)
 // Each keeps its stored values as they are: `…ToMerged` reads them into the control, `…ToStored` is what it writes.
@@ -360,7 +339,7 @@ fun homeLibraryValue(s: AppSettings, dark: Boolean): String {
  * aren't part of a Look); these are the ones among them that a Look holds.
  */
 val homeLibraryLookKeys: List<String> = listOf(
-    "replay_card", "replay_card_graph", "library_view", "library_views", "library_columns", "library_subtitles",
+    "library_view", "library_views", "library_columns", "library_subtitles",
     "playlist_hero_cover", "album_hero_cover", "downloads_albums", "list_rows",
 )
 
@@ -398,9 +377,6 @@ val homeLibraryIndex: List<SettingEntry> by lazy {
         SettingEntry(page, g.search, tr(R.string.search)),
         SettingEntry(page, g.search, tr(R.string.open_the_keyboard), tr(R.string.search_typing)),
         SettingEntry(page, g.search, tr(R.string.arrange_search), words(R.string.hl_arrange_search_keywords, R.string.search_chips)),
-        // Replay card
-        SettingEntry(page, g.replayCard, tr(R.string.hl_card_style),tr(R.string.replay_teaser_look_style_design_quiet), shown = g.replayCard),
-        SettingEntry(page, g.replayCard, tr(R.string.replay_card_graph), tr(R.string.replay_card_graph_keywords)),
         // Library
         SettingEntry(page, g.library, tr(R.string.library_tiles), words(R.string.liked_downloads_local_files_replay_podcasts, R.string.where_your_playlists_go, R.string.playlists_first, R.string.tiles_first)),
         SettingEntry(page, g.library, tr(R.string.hl_view), words(R.string.playlists_as, R.string.albums_as, R.string.artists_as, R.string.grid_list_view, R.string.hl_view_keywords)),

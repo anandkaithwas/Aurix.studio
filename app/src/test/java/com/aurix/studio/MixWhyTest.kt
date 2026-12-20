@@ -135,8 +135,8 @@ class MixWhyTest {
         // With no player to say, it can't tell.
         assertEquals(MixWhy.GLITCH, mixWhyNot(a, other))
         // Each says which, in its own words.
-        assertEquals("Sing is on, so each song plays whole.", tr(MixWhy.SING.text))
-        assertEquals("Listen together is on, so songs follow the host.", tr(MixWhy.TOGETHER.text))
+        assertEquals("Open Mic is on, so each song plays whole.", tr(MixWhy.SING.text))
+        assertEquals("Sync Party is on, so songs follow the host.", tr(MixWhy.TOGETHER.text))
     }
 
     @Test fun theServiceTellsTheEngineWhichOfSingOrTogetherItWas() {

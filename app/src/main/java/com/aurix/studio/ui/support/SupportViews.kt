@@ -92,23 +92,6 @@ fun SupportHomeCard(otherOffer: Boolean) {
 }
 
 /**
- * The quiet line under the last slide of a Replay ([rewind] false) or the year's Rewind (plan §4.1 S5, D4): once for
- * each, marked as shown when the slide is reached (this is drawn only then).
- */
-@Composable
-fun SupportStoryLine(rewind: Boolean, modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    val uri = LocalUriHandler.current
-    val settings = LocalAppSettings.current
-    val marks = remember { SupportMarks(context) }
-    val ask = if (rewind) SupportAsks.REWIND else SupportAsks.REPLAY
-    val due = remember { SupportAsks.due(ask, marks.state(settings.onboarded, settings.behavior.supported)) }
-    if (!due) return
-    LaunchedEffect(Unit) { marks.end(ask) }
-    QuietLine(tr(R.string.support_made_by_one_person), Color.White.copy(alpha = 0.7f), modifier.testTag(SupportTags.STORY_LINE)) { SupportAsks.openKofi(uri) }
-}
-
-/**
  * The line on the last What's new card of a release (plan §4.1 S6, D5): once per release ([version]), hidden with the
  * switch on, marked as shown when its card is the one on screen ([current]).
  */

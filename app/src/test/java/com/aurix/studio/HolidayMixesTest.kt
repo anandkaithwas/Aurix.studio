@@ -228,9 +228,9 @@ class HolidayMixesTest {
         assertEquals(fresh.indexOf(HomeSections.QUICK_PICKS) + 1, fresh.indexOf(HomeSections.SEASONAL))
         assertTrue(HomeSections.defaults.any { it.key == HomeSections.SEASONAL })
         // A layout from before 1.8.0 gets it once, after Quick picks.
-        val old = listOf(HomeSectionConfig(HomeSections.REPLAY, "Replay"), HomeSectionConfig(HomeSections.QUICK_PICKS, "Quick picks"), HomeSectionConfig("x", "X"))
+        val old = listOf(HomeSectionConfig(HomeSections.GREETING, "Shortcut tiles"), HomeSectionConfig(HomeSections.QUICK_PICKS, "Quick picks"), HomeSectionConfig("x", "X"))
         val added = HomeSections.withNewSections(old, listOf(HomeSectionConfig(HomeSections.SEASONAL, "Holiday music")))
-        assertEquals(listOf(HomeSections.REPLAY, HomeSections.QUICK_PICKS, HomeSections.SEASONAL, "x"), added.map { it.key })
+        assertEquals(listOf(HomeSections.GREETING, HomeSections.QUICK_PICKS, HomeSections.SEASONAL, "x"), added.map { it.key })
         assertEquals("Holiday music", HomeSections.inYourLanguage(HomeSectionConfig(HomeSections.SEASONAL, "x")).title)
     }
 }

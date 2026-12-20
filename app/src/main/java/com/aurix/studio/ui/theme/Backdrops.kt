@@ -52,7 +52,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** The screens whose background can be changed. */
-enum class BackdropScreen(val label: String) { HOME(tr(R.string.home)), SEARCH(tr(R.string.search)), LIBRARY(tr(R.string.library)), REPLAY(tr(R.string.replay_2)), SETTINGS(tr(R.string.settings)) }
+enum class BackdropScreen(val label: String) { HOME(tr(R.string.home)), SEARCH(tr(R.string.search)), LIBRARY(tr(R.string.library)), SETTINGS(tr(R.string.settings)) }
 
 /**
  * The player's own background (1.7.4), kept in the same map as the screens' (so Looks keep its photo too), but not a

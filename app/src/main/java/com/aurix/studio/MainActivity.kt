@@ -132,7 +132,6 @@ import com.aurix.studio.ui.screens.DjScreen
 import com.aurix.studio.ui.screens.HomeScreen
 import com.aurix.studio.ui.screens.LibraryScreen
 import com.aurix.studio.ui.screens.LoginScreen
-import com.aurix.studio.ui.screens.ReplayScreen
 import com.aurix.studio.ui.screens.SearchScreen
 import com.aurix.studio.ui.screens.SettingsScreen
 import com.aurix.studio.ui.screens.WelcomeScreen
@@ -217,7 +216,12 @@ open class MainActivity : ComponentActivity() {
                 com.aurix.studio.ui.player.LocalPip provides inPip.value,
                 com.aurix.studio.ui.theme.LocalWindowLayout provides com.aurix.studio.ui.theme.rememberWindowLayout(),
             ) {
-                PrismRoot(deepLink)
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
+                    PrismRoot(deepLink)
+                    // Opened by hand, not by a link or after a turn of the phone: hello first, while Home loads behind it.
+                    var welcoming by rememberSaveable { mutableStateOf(savedInstanceState == null && deepLink.value == null) }
+                    if (welcoming) com.aurix.studio.ui.WelcomeMoment(c.settings.current) { welcoming = false }
+                }
             }
         }
         quietGraphicsLayers()
@@ -383,7 +387,7 @@ private fun NavTab.tab(name: String? = null): Tab {
         NavTab.HOME -> Tab(Routes.HOME, label, PrismIcons.Home, PrismIcons.HomeFilled)
         NavTab.SEARCH -> Tab(Routes.SEARCH, label, PrismIcons.Search, PrismIcons.SearchBold)
         NavTab.LIBRARY -> Tab(Routes.LIBRARY, label, PrismIcons.Library, PrismIcons.LibraryFilled)
-        NavTab.REPLAY -> Tab(Routes.REPLAY, label, PrismIcons.Replay, PrismIcons.ReplayFilled)
+        NavTab.DJ -> Tab(Routes.DJ, label, PrismIcons.Turntable, PrismIcons.Turntable)
         NavTab.SETTINGS -> Tab(Routes.SETTINGS, label, PrismIcons.Settings, PrismIcons.SettingsFilled)
         NavTab.LOCAL -> Tab(Routes.LOCAL, label, PrismIcons.Phone, PrismIcons.Phone)
         NavTab.DOWNLOADS -> Tab(Routes.DOWNLOADS, label, PrismIcons.Download, PrismIcons.DownloadDone)
@@ -531,12 +535,11 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
         val haze = rememberHazeState()
         val backStack by navController.currentBackStackEntryAsState()
         val route = backStack?.destination?.route
-        // The artist picker right after the welcome screen is part of setting up too: no tab bar or rail over it (its
-        // Done button sat under the tab bar on phones, which it measures itself against when it's opened from Settings).
-        val onboardingPicker = (route?.startsWith(Routes.PICK_ARTISTS) == true || route?.startsWith(Routes.ACCOUNT) == true) &&
+        // Making an account right after the welcome screen is part of setting up too: no tab bar or rail over it.
+        val settingUp = route?.startsWith(Routes.ACCOUNT) == true &&
             backStack?.arguments?.getBoolean("onboarding") == true
         val showChrome = route != Routes.LOGIN && route != Routes.LOGIN_ADD &&
-            route != Routes.WELCOME && !onboardingPicker
+            route != Routes.WELCOME && !settingUp
         val tabs = settings.navTabs.map { it.tab(settings.tabNames[it]) }
 
         val together by c.together.state.collectAsState()
@@ -690,10 +693,9 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                         composable(Routes.WELCOME) {
                             WelcomeScreen(
                                 onSignIn = { navController.navigate(Routes.LOGIN) },
-                                // A Prism Account (on this phone), then a few artists, so the mixes and Release Radar have
-                                // something to start from.
+                                // A Prism Account (on this phone), then straight to Home.
                                 onAccount = { navController.navigate(Routes.ACCOUNT + "?onboarding=true") },
-                                onSkip = { navController.navigate(Routes.PICK_ARTISTS + "?onboarding=true") },
+                                onSkip = { c.settings.setOnboarded(true); goRoot() },
                             )
                         }
                         composable(
@@ -703,17 +705,6 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                             val onboarding = it.arguments?.getBoolean("onboarding") == true
                             ScreenBackdrop(BackdropScreen.SETTINGS) {
                                 com.aurix.studio.ui.screens.PrismAccountScreen(onboarding, if (onboarding) 0.dp else bottomPadding) {
-                                    if (onboarding) navController.navigate(Routes.PICK_ARTISTS + "?onboarding=true") else navController.popBackStack()
-                                }
-                            }
-                        }
-                        composable(
-                            Routes.PICK_ARTISTS + "?onboarding={onboarding}",
-                            listOf(navArgument("onboarding") { type = NavType.BoolType; defaultValue = false }),
-                        ) {
-                            val onboarding = it.arguments?.getBoolean("onboarding") == true
-                            ScreenBackdrop(BackdropScreen.HOME) {
-                                com.aurix.studio.ui.screens.PickArtistsScreen(onboarding, if (onboarding) 0.dp else bottomPadding) {
                                     if (onboarding) { c.settings.setOnboarded(true); goRoot() } else navController.popBackStack()
                                 }
                             }
@@ -753,7 +744,6 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>) {
                         composable(Routes.HOME) { ScreenBackdrop(BackdropScreen.HOME) { HomeScreen(bottomPadding) } }
                         composable(Routes.SEARCH) { ScreenBackdrop(BackdropScreen.SEARCH) { SearchScreen(bottomPadding) } }
                         composable(Routes.LIBRARY) { ScreenBackdrop(BackdropScreen.LIBRARY) { LibraryScreen(bottomPadding) } }
-                        composable(Routes.REPLAY) { ScreenBackdrop(BackdropScreen.REPLAY) { ReplayScreen(bottomPadding) } }
                         composable(Routes.SETTINGS) { ScreenBackdrop(BackdropScreen.SETTINGS) { SettingsScreen(bottomPadding) } }
                         composable(
                             Routes.BACKGROUNDS + "?player={player}",
@@ -1125,7 +1115,7 @@ private fun isSelected(tab: Tab, route: String?): Boolean =
         // A page with optional arguments ("liked?genre={genre}") is its tab's own route.
         (route != null && '?' in route && route.substringBefore('?') == tab.route)
 
-/** The tabs' own row (bar or rail), for in-app tests: a page's chip can carry a tab's name too ("Replay", 1.8.5). */
+/** The tabs' own row (bar or rail), for in-app tests: a page's chip can carry a tab's name too. */
 const val NAV_TABS_TAG = "nav:tabs"
 
 /** @param compact 0 = full bar, 1 = slim bar (while scrolling down). */
@@ -1395,17 +1385,7 @@ private fun handleDeepLink(uri: Uri, nav: Navigator, c: AppContainer) {
         uri.scheme == "prism" && uri.host == AppShortcuts.PLAY_HOST -> AppShortcuts.startFrom(uri) { target, title ->
             com.aurix.studio.ui.components.playPlayable(c, c.app, target, title, shuffle = false)
         }
-        // The 1 December notification: that year's Rewind.
-        uri.scheme == "prism" && uri.host == "rewind" -> {
-            path.firstOrNull()?.toIntOrNull()?.let { c.rewindRequest.value = it }
-            nav.go(Routes.REPLAY)
-        }
-        // The monthly recap's notification and Home's card (1.8.5): that month's story; a milestone's notice: Replay.
-        uri.scheme == "prism" && uri.host == "recap" -> {
-            path.firstOrNull()?.let { runCatching { java.time.YearMonth.parse(it) }.getOrNull() }?.let { c.recapRequest.value = it }
-            nav.go(Routes.REPLAY)
-        }
-        uri.scheme == "prism" && uri.host == "replay" -> nav.go(Routes.REPLAY)
+        uri.scheme == "prism" && uri.host == "dj" -> nav.go(Routes.DJ)
         // A handoff pairing code's notification: Prism Connect's settings, where the code shows.
         uri.scheme == "prism" && uri.host == "connect" -> nav.go(Routes.settings(com.aurix.studio.ui.screens.SettingsSection.CONNECT.key))
         uri.scheme == "prism" && uri.host == "mix" && path.isNotEmpty() -> nav.go(Routes.mix(path[0]))

@@ -42,7 +42,7 @@ class TvHomeLayoutTest {
         assertEquals(today, a.rows)
         assertEquals(0, a.heroAt)
         assertEquals(listOf(HERO), TvHomeLayout.FIXED.take(1))
-        assertTrue(listOf(KEY_PICKS, KEY_DIAL, KEY_RECENT, HomeSections.MADE_FOR_YOU, HomeSections.ON_REPEAT, HomeSections.REPLAY, HomeSections.MOODS).all { it in TvHomeLayout.CATALOG })
+        assertTrue(listOf(KEY_PICKS, KEY_DIAL, KEY_RECENT, HomeSections.MADE_FOR_YOU, HomeSections.ON_REPEAT, HomeSections.GREETING, HomeSections.MOODS).all { it in TvHomeLayout.CATALOG })
         assertTrue(AppSettings().tv.homeLayout.isEmpty())
     }
 
@@ -119,7 +119,7 @@ class TvHomeLayoutTest {
         assertEquals(KEY_PICKS.uppercase(), available.single { it.key == KEY_PICKS }.title)
         // No TV layout: the phone's order first (Speed dial, Downloads, the pin), then the rest; shown as Home has them.
         val fresh = TvHomeLayout.editable(emptyList(), available, phone)
-        assertEquals(listOf(HERO, KEY_DIAL, HomeSections.DOWNLOADS, HomeSections.pinKey("album", "MPREb_1"), HomeSections.REPLAY), fresh.take(5).map { it.key })
+        assertEquals(listOf(HERO, KEY_DIAL, HomeSections.DOWNLOADS, HomeSections.pinKey("album", "MPREb_1"), HomeSections.GREETING), fresh.take(5).map { it.key })
         val shown = fresh.associate { it.key to it.visible }
         assertEquals(false, shown[KEY_DIAL])
         assertEquals(false, shown[HomeSections.DOWNLOADS])
@@ -147,7 +147,7 @@ class TvHomeLayoutTest {
         // The TV suite's case: the holiday key in the layout, visible but out of season (not on Home), empty rows (no
         // plays yet), A hidden; Home shows only B and C. C up once passes B; up again it passes A and everything not on
         // Home, to the top. Each press moves it on Home.
-        val list = listOf(HERO, HomeSections.REPLAY, KEY_PICKS, HomeSections.SEASONAL, HomeSections.ON_REPEAT, yt("A"), yt("B"), yt("C"))
+        val list = listOf(HERO, HomeSections.GREETING, KEY_PICKS, HomeSections.SEASONAL, HomeSections.ON_REPEAT, yt("A"), yt("B"), yt("C"))
             .map { cfg(it, visible = it != yt("A")) }
         val onHome = setOf(yt("B"), yt("C"))
         fun shown(k: String) = k in onHome
@@ -158,7 +158,7 @@ class TvHomeLayoutTest {
         assertTrue(twice.indexOfFirst { it.key == yt("C") } < twice.indexOfFirst { it.key == yt("A") })
         // Nothing else moved, and nothing was lost.
         assertEquals(list.map { it.key }.toSet(), twice.map { it.key }.toSet())
-        assertEquals(listOf(HERO, HomeSections.REPLAY, KEY_PICKS, HomeSections.SEASONAL, HomeSections.ON_REPEAT, yt("A"), yt("B")), twice.drop(1).map { it.key })
+        assertEquals(listOf(HERO, HomeSections.GREETING, KEY_PICKS, HomeSections.SEASONAL, HomeSections.ON_REPEAT, yt("A"), yt("B")), twice.drop(1).map { it.key })
         // Down passes the rows not on Home too: from the top, one press lands right after B (the first row on Home).
         val down = TvHomeLayout.movedPast(twice, yt("C"), 1, ::shown)
         assertEquals(listOf(yt("A"), yt("B"), yt("C")), down.map { it.key }.takeLast(3))
@@ -166,7 +166,7 @@ class TvHomeLayoutTest {
         assertEquals(down, TvHomeLayout.movedPast(down, yt("C"), 1, ::shown))
         // With the holiday in season (on Home), C stops right before it.
         val inSeason = TvHomeLayout.movedPast(list, yt("C"), -2) { it in onHome + HomeSections.SEASONAL }
-        assertEquals(listOf(HERO, HomeSections.REPLAY, KEY_PICKS, yt("C"), HomeSections.SEASONAL), inSeason.map { it.key }.take(5))
+        assertEquals(listOf(HERO, HomeSections.GREETING, KEY_PICKS, yt("C"), HomeSections.SEASONAL), inSeason.map { it.key }.take(5))
     }
 
     @Test fun movingStopsAtEitherEnd() {

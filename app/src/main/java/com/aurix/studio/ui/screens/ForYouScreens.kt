@@ -2,11 +2,7 @@ package com.aurix.studio.ui.screens
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.trp
-import com.aurix.studio.ui.components.pane
-import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
-import com.aurix.studio.ui.components.PrismButton
 import com.aurix.studio.ui.components.PrismTextButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -15,8 +11,6 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,30 +18,18 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -59,29 +41,20 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.aurix.studio.data.FavoriteArtist
 import com.aurix.studio.data.db.ReleaseEntity
 import com.aurix.studio.data.foryou.Excluded
 import com.aurix.studio.data.foryou.Mix
 import com.aurix.studio.data.foryou.ReleaseRadar
-import com.aurix.studio.data.innertube.SearchFilter
 import com.aurix.studio.data.model.AlbumItem
-import com.aurix.studio.data.model.ArtistItem
-import com.aurix.studio.data.model.MoodItem
-import com.aurix.studio.data.model.PlaylistItem
-import com.aurix.studio.data.model.SongItem
 import com.aurix.studio.data.model.hiRes
 import com.aurix.studio.data.prefs.HomeSectionConfig
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.Artwork
-import com.aurix.studio.ui.components.ItemCarousel
 import com.aurix.studio.ui.components.PrismChip
 import com.aurix.studio.ui.components.RoundAction
 import com.aurix.studio.ui.components.SectionHeader
@@ -89,13 +62,8 @@ import com.aurix.studio.ui.components.SubPage
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
 import com.aurix.studio.ui.theme.PrismIcons
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
@@ -135,8 +103,6 @@ fun MadeForYouSection(cfg: HomeSectionConfig, offline: Boolean = false, yours: L
     val c = LocalContainer.current
     val nav = LocalNavigator.current
     val mixes by c.forYou.mixes.collectAsState()
-    val favorites by c.artistPrefs.favorites.collectAsState()
-    val recent by c.library.recent.collectAsState()
     // Made when due (once a day; the time-of-day one as the day moves on), in the app's scope so leaving Home
     // doesn't cut it short; Release Radar looks round when it's been a few days.
     LaunchedEffect(Unit) {
@@ -152,25 +118,7 @@ fun MadeForYouSection(cfg: HomeSectionConfig, offline: Boolean = false, yours: L
         (made + yours).distinctBy { it.id }
     }
     // Blends live in Library → Blend (and their own pages), not here: Made for you is Prism's own mixes.
-    if (shown.isEmpty()) {
-        // Nothing to make them from yet: a way to start.
-        if (favorites.isEmpty() && recent.isEmpty()) {
-            SectionHeader(cfg.title)
-            Row(
-                Modifier.padding(horizontal = 16.dp).fillMaxWidth().pane(LocalUi.current.card)
-                    .border(1.5.dp, com.aurix.studio.ui.theme.PrismTokens.spectrum, LocalUi.current.card).clickable { nav.go(Routes.PICK_ARTISTS) }.padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(PrismIcons.StarFilled, null, tint = MaterialTheme.colorScheme.onSurface)
-                Spacer(Modifier.width(14.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(tr(R.string.pick_a_few_artists_you_like), style = MaterialTheme.typography.titleMedium)
-                    Text(tr(R.string.your_mixes_and_new_releases_start), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-        }
-        return
-    }
+    if (shown.isEmpty()) return
     SectionHeader(cfg.title, strapline = tr(R.string.made_on_your_phone_from_what))
     // Carousel (the default) is the row of covers below; the other styles show the same mixes their way.
     if (cfg.style != com.aurix.studio.data.prefs.SectionStyle.CAROUSEL) {
@@ -402,232 +350,9 @@ private fun ReleaseRow(r: ReleaseEntity, today: LocalDate, onClick: () -> Unit) 
     }
 }
 
-// ---------------------------------------------------------------------------- Your artists
-
-/** An artist on the picker: YouTube id, name, and a picture once one's found. */
-private data class Pickable(val id: String, val name: String, val thumbnail: String?)
-
-/**
- * Artist photos for the picker (a genre page only names its artists), found by an artist search and kept for the
- * session. A few searches at a time: a grid of 36 asked all at once, and the ones YouTube turned away were kept as
- * "no photo" (Drake and YoungBoy Never Broke Again showed blank). A failed search isn't remembered, only a real miss.
- */
-private object ArtistPhotos {
-    private val cache = java.util.concurrent.ConcurrentHashMap<String, String>()
-    private val gate = kotlinx.coroutines.sync.Semaphore(4)
-    suspend fun of(c: com.aurix.studio.AppContainer, a: Pickable): String? {
-        a.thumbnail?.let { return it }
-        cache[a.id]?.let { return it.ifEmpty { null } }
-        c.library.artistThumbs.value[a.id]?.let { return it }
-        val list = gate.withPermit {
-            runCatching { withContext(Dispatchers.IO) { c.ytm.search(a.name, SearchFilter.ARTISTS).items.filterIsInstance<ArtistItem>() } }
-        }.getOrElse { return null }
-        val want = com.aurix.studio.data.innertube.SearchRank.norm(a.name)
-        val found = (list.firstOrNull { it.id == a.id } ?: list.firstOrNull { com.aurix.studio.data.innertube.SearchRank.norm(it.title) == want })?.thumbnail
-        cache[a.id] = found ?: ""
-        return found
-    }
-
-    /** An artist named on a genre page without a link: their page and photo, by an exact name match. */
-    suspend fun byName(c: com.aurix.studio.AppContainer, name: String): Pickable? {
-        val want = com.aurix.studio.data.innertube.SearchRank.norm(name)
-        if (want.isBlank()) return null
-        val list = gate.withPermit {
-            runCatching { withContext(Dispatchers.IO) { c.ytm.search(name, SearchFilter.ARTISTS).items.filterIsInstance<ArtistItem>() } }
-        }.getOrNull() ?: return null
-        val a = list.firstOrNull { com.aurix.studio.data.innertube.SearchRank.norm(it.title) == want } ?: return null
-        a.thumbnail?.let { cache[a.id] = it }
-        return Pickable(a.id, a.title, a.thumbnail)
-    }
-}
-
-/**
- * "Pick artists you like": genres from YouTube Music's own Genres (each genre page's songs and albums give its artists),
- * or a search. Picked artists are starred (on this phone only: nothing is followed on YouTube), and shape the mixes and
- * Release Radar from the first day. [onboarding]: shown after the welcome screen, with a Skip.
- */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-fun PickArtistsScreen(onboarding: Boolean, bottomPadding: Dp, onDone: () -> Unit) {
-    val c = LocalContainer.current
-    val nav = LocalNavigator.current
-    val favorites by c.artistPrefs.favorites.collectAsState()
-    val startedWith = remember { favorites.map { it.id }.toSet() }
-    val genres by produceState<List<MoodItem>?>(null) {
-        value = runCatching { withContext(Dispatchers.IO) { c.ytm.moodsAndGenres() } }.getOrNull()
-            // The genres shelf (the other is moods & moments): the longer one.
-            ?.maxByOrNull { s -> s.items.count { it is MoodItem } }?.items?.filterIsInstance<MoodItem>()
-            ?: emptyList()
-    }
-    val picked = remember { mutableStateListOf<MoodItem>() }
-    var query by remember { mutableStateOf("") }
-    var searched by remember { mutableStateOf<String?>(null) }
-    val forGenres = remember { HashMap<String, List<Pickable>>() }
-    val artists by produceState<List<Pickable>?>(null, picked.toList(), searched, genres) {
-        val q = searched
-        value = null
-        value = if (!q.isNullOrBlank()) {
-            runCatching { withContext(Dispatchers.IO) { c.ytm.search(q, SearchFilter.ARTISTS) } }.getOrNull()?.items
-                ?.filterIsInstance<ArtistItem>()?.map { Pickable(it.id, it.title, it.thumbnail) } ?: emptyList()
-        } else {
-            val g = genres ?: return@produceState
-            // Before a genre is picked: the most popular ones to start from.
-            val chosen = picked.toList().ifEmpty { g.filter { it.title.lowercase() in DEFAULT_GENRES } }
-            // Keyed by id and params: every YouTube genre has the same browse id (they differ only in params), so keying by
-            // the id alone gave every chip the first genre's artists.
-            val lists = chosen.map { genre ->
-                val key = genre.id + "|" + genre.params
-                forGenres[key] ?: runCatching { withContext(Dispatchers.IO) { genreArtists(c, genre) } }.getOrDefault(emptyList())
-                    .also { if (it.isNotEmpty()) forGenres[key] = it }
-            }
-            // Taken in turn from each genre, so one doesn't crowd out the rest.
-            val out = LinkedHashMap<String, Pickable>()
-            for (i in 0 until (lists.maxOfOrNull { it.size } ?: 0)) for (l in lists) l.getOrNull(i)?.let { out.putIfAbsent(it.id, it) }
-            out.values.toList()
-        }
-    }
-    fun finish() {
-        if (favorites.map { it.id }.toSet() != startedWith) {
-            ReleaseRadar.runSoon(c.app)
-            c.scope.launch { runCatching { c.forYou.refresh(force = true) } }
-        }
-        onDone()
-    }
-
-    // Clear of the mini player and tab bar (none during onboarding, then just the gesture bar).
-    Column(Modifier.fillMaxSize().statusBarsPadding().then(if (bottomPadding > 0.dp) Modifier.padding(bottom = bottomPadding) else Modifier.navigationBarsPadding())) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (!onboarding) RoundAction(PrismIcons.ArrowBack, tr(R.string.back), glass = true) { nav.back() }
-            Spacer(Modifier.weight(1f))
-            if (onboarding) PrismTextButton({ finish() }) { Text(tr(R.string.skip)) }
-        }
-        Column(Modifier.padding(horizontal = 20.dp)) {
-            Text(tr(R.string.pick_artists_you_like), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Medium)
-            Text(
-                tr(R.string.they_shape_your_daily_mixes_and),
-                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(12.dp))
-            com.aurix.studio.ui.components.PrismTextField(
-                query, { query = it; if (it.isBlank()) searched = null }, Modifier.fillMaxWidth(), singleLine = true,
-                placeholder = { Text(tr(R.string.search_for_an_artist)) }, leadingIcon = { Icon(PrismIcons.Search, null) },
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { searched = query.trim() }),
-            )
-        }
-        LazyVerticalGrid(
-            GridCells.Adaptive(104.dp), Modifier.weight(1f).fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            if (searched.isNullOrBlank() && favorites.isNotEmpty()) item(key = "your_artists", span = { GridItemSpan(maxLineSpan) }) {
-                Column(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        trp(R.plurals.your_n_artists, favorites.size),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 6.dp),
-                    )
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(horizontal = 4.dp)) {
-                        items(favorites, key = { it.id }) { a ->
-                            Column(
-                                Modifier.width(80.dp).clip(LocalUi.current.tile).clickable {
-                                    c.artistPrefs.setFavorite(a, false)
-                                }.padding(4.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                            ) {
-                                Box {
-                                    Artwork(a.thumbnail, Modifier.size(64.dp), CircleShape, placeholderIcon = PrismIcons.Person)
-                                    Box(
-                                        Modifier.size(64.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)).border(2.5.dp, com.aurix.studio.ui.theme.PrismTokens.spectrumRing(), CircleShape),
-                                        contentAlignment = Alignment.Center,
-                                    ) { Icon(PrismIcons.Check, tr(R.string.picked), tint = Color.White, modifier = Modifier.size(26.dp)) }
-                                }
-                                Spacer(Modifier.height(4.dp))
-                                Text(a.name, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                            }
-                        }
-                    }
-                }
-            }
-            if (searched.isNullOrBlank()) item(span = { GridItemSpan(maxLineSpan) }) {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    genres.orEmpty().forEach { g ->
-                        PrismChip(g in picked, { if (g in picked) picked.remove(g) else picked.add(g) }, g.title)
-                    }
-                }
-            }
-            val list = artists
-            if (list == null) item(span = { GridItemSpan(maxLineSpan) }) {
-                Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) { com.aurix.studio.ui.components.PrismSpinner(Modifier.size(30.dp)) }
-            } else {
-              // A search for an artist can list one twice: each tile a key of its own (#330's kind).
-              val keys = com.aurix.studio.ui.components.rowKeys(list) { it.id }
-              items(list.size, key = { keys[it] }) { i ->
-                val a = list[i]
-                val on = favorites.any { it.id == a.id }
-                val photo by produceState(a.thumbnail, a.id) { value = ArtistPhotos.of(c, a) }
-                Column(
-                    Modifier.clip(LocalUi.current.tile).clickable {
-                        c.artistPrefs.setFavorite(FavoriteArtist(a.id, a.name, photo), !on)
-                    }.padding(4.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Box {
-                        Artwork(photo, Modifier.size(92.dp), CircleShape, placeholderIcon = PrismIcons.Person)
-                        if (on) Box(
-                            Modifier.size(92.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)).border(3.dp, com.aurix.studio.ui.theme.PrismTokens.spectrumRing(), CircleShape),
-                            contentAlignment = Alignment.Center,
-                        ) { Icon(PrismIcons.Check, tr(R.string.picked), tint = Color.White, modifier = Modifier.size(36.dp)) }
-                    }
-                    Spacer(Modifier.height(6.dp))
-                    Text(a.name, style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                }
-              }
-            }
-        }
-        val count = favorites.size
-        PrismButton({ finish() }, Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp)) {
-            Text(if (count == 0) tr(R.string.done) else trp(R.plurals.done_n_artists, count))
-        }
-    }
-}
-
-/**
- * A genre's artists, from its YouTube Music page: the songs' main artists, most frequent first. Many genre pages (rock,
- * pop) list only albums and playlists, which name their artists without a link ("Album • Led Zeppelin", "Led Zeppelin,
- * AC/DC, Queen…"): those are looked up by name, so those genres aren't empty.
- */
-private suspend fun genreArtists(c: com.aurix.studio.AppContainer, genre: MoodItem): List<Pickable> {
-    val shelves = c.languages.moodPage(genre.title, c.ytm.browseShelves(genre.id, genre.params))
-    val counts = LinkedHashMap<String, Pair<String, Int>>()
-    val named = LinkedHashMap<String, Int>()
-    for (s in shelves) for (item in s.items) when (item) {
-        is SongItem -> item.song.artists.firstOrNull()?.let { ref ->
-            val id = ref.id
-            if (id != null) counts[id] = ref.name to ((counts[id]?.second ?: 0) + 1) else named.merge(ref.name, 1, Int::plus)
-        }
-        // "Album • Artist" / "Single • Artist" / "EP • Artist, Other".
-        is AlbumItem -> item.subtitle.split(" • ").getOrNull(1)?.split(", ", " & ")?.firstOrNull()?.trim()
-            ?.takeIf { it.isNotBlank() && !it.first().isDigit() }?.let { named.merge(it, 1, Int::plus) }
-        // "Led Zeppelin, Creedence Clearwater Revival, Fleetwood Mac…": the first few.
-        is PlaylistItem -> item.subtitle.split(" • ").first().split(", ").take(3).map { it.trim().removeSuffix("…").trim() }
-            .filter { it.isNotBlank() && it.length < 40 && !it.contains("views", true) }.forEach { named.merge(it, 1, Int::plus) }
-        else -> {}
-    }
-    val linked = counts.entries.sortedByDescending { it.value.second }.take(36).map { Pickable(it.key, it.value.first, null) }
-    if (linked.size >= 24) return linked
-    val known = linked.map { com.aurix.studio.data.innertube.SearchRank.norm(it.name) }.toSet()
-    val more = named.entries.sortedByDescending { it.value }.map { it.key }
-        .filter { com.aurix.studio.data.innertube.SearchRank.norm(it) !in known }.take(36 - linked.size)
-    val found = kotlinx.coroutines.coroutineScope { more.map { n -> async { ArtistPhotos.byName(c, n) } }.awaitAll() }.filterNotNull()
-    return (linked + found).distinctBy { it.id }
-}
-
-private val DEFAULT_GENRES = setOf("pop", "hip-hop", "rock")
-
 // ---------------------------------------------------------------------------- Exclusions
 
-/** Settings → Library & Replay → Exclusions: what's left out, each with a way to bring it back. */
+/** Settings → Recommendations & history → Exclusions: what's left out, each with a way to bring it back. */
 @Composable
 fun ExclusionsScreen(bottomPadding: Dp) {
     val c = LocalContainer.current

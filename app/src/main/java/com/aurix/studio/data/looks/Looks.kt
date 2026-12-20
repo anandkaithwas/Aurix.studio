@@ -173,7 +173,7 @@ object LookCode {
 /** Prism's own Looks, each showing off what can be changed. The Prism Look is how Prism ships. */
 object BuiltInLooks {
     private fun color(argb: Long) = "i:${argb.toInt()}"
-    private fun everywhere(style: String) = Backgrounds.tag(listOf("HOME", "SEARCH", "LIBRARY", "REPLAY", "SETTINGS").associateWith { style })
+    private fun everywhere(style: String) = Backgrounds.tag(listOf("HOME", "SEARCH", "LIBRARY", "SETTINGS").associateWith { style })
 
     val all: List<Look> = listOf(
         Look("prism", tr(R.string.app_name), builtIn = true, note = tr(R.string.how_prism_comes_outfit_the_split)),
@@ -241,7 +241,7 @@ object BuiltInLooks {
                 "light_style" to "s:WHITE", "liquid_glass" to "b:0", "frosted_glass" to "b:0", "frosted_pages" to "b:0",
                 "nav_style" to "s:DOCKED", "nav_labels" to "s:ALWAYS", "mini_player_style" to "s:CARD", "mini_progress" to "s:LINE",
                 "transport_style" to "s:BUTTON", "scrubber_style" to "s:HAIRLINE", "scrubber_color" to "s:ACCENT", "player_art_corners" to "i:8",
-                "player_buttons_pill" to "b:0", "replay_card" to "s:QUIET",
+                "player_buttons_pill" to "b:0",
             ),
             icons = LookIcons(pack = "CLASSIC"),
         ),
@@ -296,9 +296,7 @@ object LookLabels {
         "lyrics_source_button" to tr(R.string.lyrics_source_button), "lyrics_scale" to tr(R.string.lyrics_size),
         "library_view" to tr(R.string.library_view), "library_views" to tr(R.string.library_tabs_views), "library_columns" to tr(R.string.library_columns),
         "library_subtitles" to tr(R.string.library_details), "home_header" to tr(R.string.top_of_home), "home_header_height" to tr(R.string.top_of_home_s_height),
-        "playlist_hero_cover" to tr(R.string.playlist_picture), "replay_theme_colors" to tr(R.string.replay_in_your_colors),
-        "replay_card" to tr(R.string.replay_card),
-        "replay_card_graph" to tr(R.string.replay_card_graph), "replay_story_font" to tr(R.string.replay_story_font),
+        "playlist_hero_cover" to tr(R.string.playlist_picture),
         "player_layout" to tr(R.string.player_layout), "vinyl_tonearm" to tr(R.string.tonearm), "vinyl_tonearm_style" to tr(R.string.tonearm_shape), "player_deck" to tr(R.string.player_s_order), "player_buttons" to tr(R.string.player_buttons),
         "scrubber_color" to tr(R.string.progress_bar_color), "player_title_align" to tr(R.string.title_alignment), "player_title_size" to tr(R.string.title_size),
         "player_title_scroll" to tr(R.string.scrolling_titles), "player_times" to tr(R.string.times), "mesh_speed" to tr(R.string.mesh_motion), "mesh_intensity" to tr(R.string.mesh_colors),
@@ -394,7 +392,6 @@ object LookLabels {
             "library_columns" to e(com.aurix.studio.data.prefs.LibraryColumns.entries) { it.label },
             "home_header" to e(com.aurix.studio.data.prefs.HomeHeader.entries) { it.label },
             "home_header_height" to e(com.aurix.studio.data.prefs.HomeHeaderHeight.entries) { it.label },
-            "replay_card_graph" to e(com.aurix.studio.data.prefs.ReplayGraph.entries) { it.label },
             "list_rows" to e(com.aurix.studio.data.prefs.ListRows.entries) { it.label },
             "player_layout" to e(com.aurix.studio.data.prefs.PlayerLayout.entries) { it.label },
             "scrubber_color" to e(com.aurix.studio.data.prefs.ScrubberColor.entries) { it.label },
@@ -458,7 +455,7 @@ object LookLabels {
                 "player_hidden_parts" -> v.split(',').mapNotNull { t -> com.aurix.studio.data.prefs.PlayerPart.entries.firstOrNull { it.name == t }?.label }
                     .joinToString(", ").ifEmpty { tr(R.string.none) }
                 "spectrum_stops" -> tr(R.string.colors_2, v.split(',').size)
-                "replay_card", "app_font_name" -> v.lowercase().replaceFirstChar { it.uppercase() }
+                "app_font_name" -> v.lowercase().replaceFirstChar { it.uppercase() }
                 else -> choices[name]?.get(v) ?: v
             }
         }
@@ -475,8 +472,7 @@ object LookLabels {
         "backgrounds" to setOf("liquid_glass", "glass_kind", "frosted_glass", "frosted_pages", "backdrops", "backdrop_dim", "backdrop_motion", "reduce_motion", "backdrop_fade", "glass_blur", "glass_frost", "glass_more"),
         "layout" to setOf(
             "corners", "ui_density", "title_size", "card_size", "nav_style", "nav_labels", "nav_hide_on_scroll", "nav_tabs", "start_tab",
-            "mini_player_style", "mini_skip_buttons", "mini_prev_button", "mini_play_button", "mini_progress", "mini_progress_color", "mini_fill_strength", "library_view", "library_views", "library_columns", "library_subtitles", "home_header", "home_header_height", "playlist_hero_cover", "replay_theme_colors", "replay_card",
-            "replay_card_graph", "replay_story_font",
+            "mini_player_style", "mini_skip_buttons", "mini_prev_button", "mini_play_button", "mini_progress", "mini_progress_color", "mini_fill_strength", "library_view", "library_views", "library_columns", "library_subtitles", "home_header", "home_header_height", "playlist_hero_cover",
             "hide_status_bar", "hide_status_bar_player", "tab_names", "nav_bar_size", "nav_bar_fill", "mini_player_joined", "controls_classic", "tab_line_hidden", "mini_cover_color", "mini_large_cover",
             "downloads_albums", "album_hero_cover",
         ),

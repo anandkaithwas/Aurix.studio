@@ -28,7 +28,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.data.model.Song
@@ -55,15 +54,6 @@ fun MiniHome(c: ThemeColors, song: Song?) {
         PageGround(c, Modifier.fillMaxSize())
         Column(Modifier.fillMaxSize().padding(start = 18.dp, end = 18.dp, top = 44.dp), verticalArrangement = Arrangement.spacedBy(ui.gap(14.dp))) {
             Text(tr(R.string.good_evening), style = pageTitleStyle(), color = scheme.onBackground, maxLines = 1)
-            // Replay's card, quietly.
-            Box(Modifier.fillMaxWidth().height(96.dp).clip(ui.card).background(frostFill(1.4f)).border(1.dp, c.line, ui.card).padding(16.dp)) {
-                Column {
-                    Box(Modifier.width(28.dp).height(3.dp).clip(CircleShape).background(light))
-                    Spacer(Modifier.height(10.dp))
-                    Text("42h 10m", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraLight, color = scheme.onBackground)
-                    Text(tr(R.string.your_year_so_far), style = MaterialTheme.typography.bodySmall, color = c.ink2)
-                }
-            }
             Text(tr(R.string.quick_picks), style = MaterialTheme.typography.titleMedium, color = scheme.onBackground)
             Column(verticalArrangement = Arrangement.spacedBy(ui.gap(10.dp))) {
                 listOf(tr(R.string.northern_lights), tr(R.string.paper_planes), tr(R.string.slow_tide)).forEachIndexed { i, title ->
@@ -129,7 +119,7 @@ private fun NavTab.icon(): ImageVector = when (this) {
     NavTab.HOME -> PrismIcons.Home
     NavTab.SEARCH -> PrismIcons.Search
     NavTab.LIBRARY -> PrismIcons.Library
-    NavTab.REPLAY -> PrismIcons.Replay
+    NavTab.DJ -> PrismIcons.Turntable
     NavTab.SETTINGS -> PrismIcons.Settings
     NavTab.LOCAL -> PrismIcons.Phone
     NavTab.DOWNLOADS -> PrismIcons.Download

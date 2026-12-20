@@ -94,9 +94,9 @@ class LocalRadioTest {
         assertEquals(out, HomeSections.withNewSections(out, add, after = HomeSections.MADE_FOR_YOU))
     }
 
-    /** Replay counts a song once, however many uploads of it were played. */
+    /** Plays count a song once, however many uploads of it were played. */
     @Test
-    fun replayMergesUploadsOfOneSong() {
+    fun playsMergeUploadsOfOneSong() {
         fun sp(id: String, title: String, artist: String, plays: Int, min: Long) =
             com.aurix.studio.data.db.SongPlays(id, plays, min * 60_000, title, artist, null, null, 200, null, artist)
         val merged = listOf(
@@ -121,20 +121,4 @@ class LocalRadioTest {
         assertTrue(HomeSections.initial.none { it.key == HomeSections.YOUR_MIXES } && HomeSections.defaults.none { it.key == HomeSections.YOUR_MIXES })
     }
 
-    /** The Replay card heads Home: moved up as the card, hidden stays hidden, missing gets added. */
-    @Test
-    fun replayCardGoesToTheTop() {
-        val old = listOf(
-            HomeSectionConfig(HomeSections.GREETING, "Shortcut tiles"), HomeSectionConfig("x", "X"),
-            HomeSectionConfig(HomeSections.REPLAY, "Replay teaser", style = com.aurix.studio.data.prefs.SectionStyle.LIST),
-        )
-        val moved = HomeSections.replayOnTop(old)
-        assertEquals(listOf(HomeSections.REPLAY, HomeSections.GREETING, "x"), moved.map { it.key })
-        assertEquals(com.aurix.studio.data.prefs.SectionStyle.HERO, moved[0].style)
-        val hidden = HomeSections.replayOnTop(listOf(HomeSectionConfig("x", "X"), HomeSectionConfig(HomeSections.REPLAY, "Replay teaser", visible = false)))
-        assertEquals(false, hidden[0].visible)
-        assertEquals(listOf(HomeSections.REPLAY, "x"), HomeSections.replayOnTop(listOf(HomeSectionConfig("x", "X"))).map { it.key })
-        assertEquals(HomeSections.REPLAY, HomeSections.initial.first().key)
-        assertEquals(HomeSections.REPLAY, HomeSections.defaults.first().key)
-    }
 }

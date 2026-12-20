@@ -118,6 +118,20 @@ class DjScreenTest {
         shot("empty-dark")
     }
 
+    @Test fun withNothingQueuedASetCanStartFromYourOwnSongs() {
+        var started = 0
+        show { DjScreenContent(DjScreenState(starters = set.map { it.song }), DjScreenActions(start = { started++ }), 0.dp) }
+        compose.onNodeWithTag("aiDjStart").performClick()
+        assertEquals(1, started)
+        shot("start-dark")
+    }
+
+    /** Among the tabs there is nowhere to go back to; opened from a tile there is. */
+    @Test fun asATabItHasNoBackButton() {
+        show { DjScreenContent(mixing, DjScreenActions(), 0.dp, showBack = false) }
+        compose.onNodeWithContentDescription(tr(R.string.back)).assertDoesNotExist()
+    }
+
     @Test fun offWithAQueueItCanBeTurnedOn() {
         var on: Boolean? = null
         show { DjScreenContent(mixing.copy(on = false, progress = null), DjScreenActions(setOn = { on = it }), 0.dp) }

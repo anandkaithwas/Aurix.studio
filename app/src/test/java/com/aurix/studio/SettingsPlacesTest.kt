@@ -44,7 +44,7 @@ class SettingsPlacesTest {
     companion object {
         /** The pages of before 1.8.4, as their names were written. */
         val OLD_PAGES = listOf(
-            "Customize Aurix.Studio", "Playback & sound", "Controls & gestures", "Recommendations & Replay",
+            "Customize Aurix.Studio", "Playback & sound", "Controls & gestures", "Recommendations & Replay", "History & Replay",
             "Downloads, storage & data", "Devices & connections", "Glass & backgrounds", "Icons & shapes",
         )
 

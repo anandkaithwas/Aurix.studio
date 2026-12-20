@@ -361,8 +361,6 @@ class Backup(private val c: AppContainer) {
             // 1.8.7 (#498): this phone's own state, not settings. What its account was seen to have (Premium's formats
             // by sign-in, uploads), the last song a widget showed, Home's sections as last read, crash and update marks.
             listOf("premium_quality", "uploads", "widget_state", "home_shelf_ids", "crashlog", "updates", "playback_service").forEach { put(it, null) }
-            // Replay's own notes (which recap and milestones were told, Rewind's state) go with the listening.
-            listOf("recap", "milestones", "rewind").forEach { put(it, BackupPart.HISTORY) }
             // Which install this is (RestoredInstall): restoring one's own backup elsewhere mustn't look like Android's.
             put(RestoredInstall.PREFS, null)
             // 1.8.7.6: which asks to support Prism were shown go with the settings (as the switch does), so a restored
@@ -374,7 +372,7 @@ class Backup(private val c: AppContainer) {
         private val FILE_PARTS: Map<String, BackupPart?> = buildMap {
             listOf("library", "blends", "covers", "offline", "artwork").forEach { put(it, BackupPart.LIBRARY) }
             // 1.8.1: imports/ holds the library a data download is still bringing over (its plays are in the database).
-            listOf("rewind", "waves", "queue.json", "imports", com.aurix.studio.data.lyrics.UserLyricsStore.DIR).forEach { put(it, BackupPart.HISTORY) }
+            listOf("waves", "queue.json", "imports", com.aurix.studio.data.lyrics.UserLyricsStore.DIR).forEach { put(it, BackupPart.HISTORY) }
             put("account", BackupPart.ACCOUNTS)
             listOf("downloads", "canvas_saved").forEach { put(it, BackupPart.DOWNLOADS) }
             // Downloaded data files (models/) can always be downloaded again; stems are made again; staging is a restore's.

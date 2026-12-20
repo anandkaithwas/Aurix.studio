@@ -377,13 +377,13 @@ class TourTest {
     }
 
     /**
-     * 1.8.6 (build 64): an update from 1.8.5 (63) shows Canvas, then the hours on Replay's chart, and nothing older.
+     * 1.8.6 (build 64): an update from 1.8.5 (63) shows its moving covers and nothing older.
      * Canvas's page names the switch and the menu's rows as they are written, and opens the Player page at Cover.
      */
     @Test
     fun anUpdateFrom185ShowsCanvas() {
         val pages = Tour.stepsAfter(63).filter { it.since == 64 }
-        assertEquals(listOf(R.string.tour_186_canvas_title, R.string.also_new).map { tr(it) }, pages.map { it.title })
+        assertEquals(listOf(R.string.tour_186_canvas_title).map { tr(it) }, pages.map { it.title })
         assertTrue(pages.all { it.since == 64 && it.kind == TourStep.Kind.PLAIN })
         assertTrue(pages.flatMap { it.points + it.body }.none { "%" in it })
         val canvas = pages.first()
@@ -394,38 +394,22 @@ class TourTest {
         val (key, find) = parse(canvas.showMe!!)
         assertEquals(com.aurix.studio.ui.screens.settings.SettingsPageId.PLAYER.key, key)
         assertEquals(tr(R.string.cover), find)
-        assertTrue(pages.last().points.single().contains(tr(R.string.hours_by_month)))
-        assertEquals(com.aurix.studio.ui.Routes.REPLAY, pages.last().showMe)
     }
 
     /**
-     * 1.8.5 (build 63): an update from 1.8.4.1 (62) shows Replay's new sections, Rewind 2026, the widgets and notices,
-     * and the rest, in that order, and nothing older.
+     * 1.8.5 (build 63): an update from 1.8.4.1 (62) shows its page and nothing older.
      */
     @Test
-    fun anUpdateFrom1841ShowsThe185Pages() {
+    fun anUpdateFrom1841ShowsThe185Page() {
         val pages = Tour.stepsAfter(62).filter { it.since == 63 }
         assertTrue(pages.all { it.kind == TourStep.Kind.PLAIN })
-        assertEquals(
-            listOf(R.string.tour_185_replay_title, R.string.tour_185_rewind_title, R.string.tour_185_more_title, R.string.also_new).map { tr(it) },
-            pages.map { it.title },
-        )
-        assertTrue(pages.all { it.points.size in 3..5 && it.points.all { p -> p.isNotBlank() } })
+        assertEquals(listOf(tr(R.string.also_new)), pages.map { it.title })
+        assertTrue(pages.all { it.points.size in 2..5 && it.points.all { p -> p.isNotBlank() } })
         assertTrue(pages.flatMap { it.points }.none { "%" in it })
-        assertEquals(com.aurix.studio.ui.Routes.REPLAY, pages.first().showMe)
         assertNull(pages.last().showMe)
-        // The notices and Finish the lyric are named as their rows are, and the step opens the group that draws them.
-        val more = pages[2]
-        assertTrue(more.points[1].contains(tr(R.string.replay_notices)))
-        assertTrue(more.points[2].contains(tr(R.string.finish_lyric_title)))
-        val (key, find) = parse(more.showMe!!)
-        val page = SettingsPageId.RECOMMENDATIONS_HISTORY
-        assertEquals(SettingsTarget(page, tr(R.string.replay_2)), SettingsMap.resolve(key, find))
-        for (row in listOf(R.string.replay_notices, R.string.finish_lyric_title)) {
-            assertTrue(page.index.any { it.group == tr(R.string.replay_2) && it.title == tr(row) })
-        }
-        assertTrue(pages[3].points[2].contains(tr(R.string.playback_face_down_pause)))
+        assertTrue(pages.last().points.any { tr(R.string.playback_face_down_pause) in it })
     }
+
     /** `settings/<key>?find=<group>` → its key and group, as the app's route reads it. */
     private fun parse(route: String): Pair<String, String?> {
         val key = route.removePrefix("settings/").substringBefore('?')
@@ -442,8 +426,7 @@ class TourTest {
         val routes = setOf(
             com.aurix.studio.ui.Routes.SETTINGS, com.aurix.studio.ui.Routes.SEARCH, com.aurix.studio.ui.Routes.CATALOGUE,
             com.aurix.studio.ui.Routes.BRING_HISTORY, com.aurix.studio.ui.Routes.LIBRARY, com.aurix.studio.ui.Routes.librarySearch(),
-            com.aurix.studio.ui.Routes.REPLAY,
-            // 1.8.9's headline: Home, then the coach opens the player on its Lyrics button.
+                // 1.8.9's headline: Home, then the coach opens the player on its Lyrics button.
             com.aurix.studio.ui.Routes.HOME,
         )
         for (route in Tour.steps.mapNotNull { it.showMe }) {

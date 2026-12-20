@@ -32,5 +32,5 @@ class ShuffleStateTest {
 
     @Test fun on() = assertEquals("On" to true, state(shuffle = true, smart = false))
 
-    @Test fun smartShuffle() = assertEquals("Smart Shuffle" to true, state(shuffle = true, smart = true))
+    @Test fun smartShuffle() = assertEquals("Flow Shuffle" to true, state(shuffle = true, smart = true))
 }

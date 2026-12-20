@@ -166,7 +166,7 @@ class ReleaseCheckSeed {
     @Test
     fun writeHeavyLook() {
         val out = System.getenv("PRISM_SEED_SQL") ?: return
-        val everywhere = Backgrounds.tag(listOf("HOME", "SEARCH", "LIBRARY", "REPLAY", "SETTINGS").associateWith { "CONTOURS" } + ("PLAYER" to "SILK"))
+        val everywhere = Backgrounds.tag(listOf("HOME", "SEARCH", "LIBRARY", "SETTINGS").associateWith { "CONTOURS" } + ("PLAYER" to "SILK"))
         val look = Look(
             "heavy", "Release check heavy",
             values = mapOf(

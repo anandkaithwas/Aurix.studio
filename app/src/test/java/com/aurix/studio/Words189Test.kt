@@ -1,11 +1,7 @@
 package com.aurix.studio
 
-import com.aurix.studio.data.Milestone
-import com.aurix.studio.data.MilestoneKind
-import com.aurix.studio.data.MilestoneWatch
 import com.aurix.studio.ui.screens.SettingsIndex
 import org.junit.After
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -14,7 +10,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** 1.8.9 I80, I90 and the Rewind points A4, A5: the small wording fixes that are more than a string's text. */
+/** 1.8.9 I80, I90: the small wording fixes that are more than a string's text. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = android.app.Application::class)
 class Words189Test {
@@ -37,17 +33,4 @@ class Words189Test {
         assertNotEquals(tr(R.string.widget_next), tr(R.string.up_next))
     }
 
-    @Test @Config(qualifiers = "ar-rEG") fun arabicHoursHaveTheirPlurals() {
-        fun line(hours: Int) = MilestoneWatch.line(Milestone(MilestoneKind.HOURS, hours, 0), null)
-        assertTrue(line(10), line(10).contains("ساعات"))
-        assertTrue(line(100), line(100).contains("ساعة") && !line(100).contains("ساعات"))
-    }
-
-    @Test fun englishHoursStayAsTheyWere() {
-        assertEquals("500 hours of music", MilestoneWatch.line(Milestone(MilestoneKind.HOURS, 500, 0), null))
-    }
-
-    @Test @Config(qualifiers = "de") fun germanSaysThisMonth() {
-        assertEquals("2 Std. in diesem Monat.", tr(R.string.that_month, "2 Std."))
-    }
 }

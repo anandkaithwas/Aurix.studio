@@ -57,7 +57,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
     private fun page() = show { ThemeColorsPage(0.dp, onSearch = {}) }
 
     private val motion = "Theme and motion"
-    private val defaultGroups = listOf(motion, "Your light", "Accent", "Pages", "Glass")
+    private val defaultGroups = listOf(motion, "Halo", "Accent", "Pages", "Glass")
 
     // ------------------------------------------------------------------ Drawn
 
@@ -152,11 +152,11 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         // The settings shown are the stored ones, not what Performance mode draws.
         assertEquals("Frosted glass", valueOf("Glass"))
         assertEquals(listOf("") + defaultGroups, groups().map { it.first })
-        assertEquals("Some of these effects are paused for now", valueOf("Performance mode is on"))
+        assertEquals("Some of these effects are paused for now", valueOf("Lite mode is on"))
         assertEquals(19, rows().size)
-        tap("Performance mode is on")
+        tap("Lite mode is on")
         await { !stored.performanceMode }
-        assertFalse(hasRow("Performance mode is on"))
+        assertFalse(hasRow("Lite mode is on"))
     }
 
     @Test fun atLargeTextNothingIsCutOff() {
@@ -429,7 +429,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         assertEquals(SettingsTarget(p), to("appearance"))
         assertEquals(SettingsTarget(p, motion), to("appearance", tr(R.string.theme)))
         assertEquals(SettingsTarget(p, motion), to("appearance", tr(R.string.motion)))
-        assertEquals(SettingsTarget(p, "Your light"), to("color"))
+        assertEquals(SettingsTarget(p, "Halo"), to("color"))
         assertEquals(SettingsTarget(p, "Accent"), to("color", tr(R.string.accent_color)))
         for (old in listOf(R.string.page_background, R.string.text_contrast, R.string.artist_album_pages)) assertEquals(SettingsTarget(p, "Pages"), to("color", tr(old)))
         assertEquals(SettingsTarget(p, "Pages"), to("glass"))

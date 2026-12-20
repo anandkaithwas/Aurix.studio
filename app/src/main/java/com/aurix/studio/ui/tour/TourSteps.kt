@@ -20,7 +20,6 @@ enum class TourTopic(val icon: ImageVector) {
     FINDING(PrismIcons.Search),
     SOUND(PrismIcons.Equalizer),
     LOOKS(PrismIcons.Palette),
-    REPLAY(PrismIcons.Stats),
     DEVICES(PrismIcons.Cast),
     ;
 
@@ -32,7 +31,6 @@ enum class TourTopic(val icon: ImageVector) {
             FINDING -> R.string.guide_topic_finding
             SOUND -> R.string.guide_topic_sound
             LOOKS -> R.string.guide_topic_looks
-            REPLAY -> R.string.guide_topic_replay
             DEVICES -> R.string.guide_topic_devices
         },
     )
@@ -46,7 +44,6 @@ enum class TourTopic(val icon: ImageVector) {
             FINDING -> R.string.guide_topic_finding_line
             SOUND -> R.string.guide_topic_sound_line
             LOOKS -> R.string.guide_topic_looks_line
-            REPLAY -> R.string.guide_topic_replay_line
             DEVICES -> R.string.guide_topic_devices_line
         },
     )
@@ -167,7 +164,6 @@ const val V1_8_9 = 71
             V1_7, PrismIcons.Home, tr(R.string.home),
             tr(R.string.your_starting_point_made_from_what),
             listOf(
-                tr(R.string.the_replay_card_at_the_top),
                 tr(R.string.quick_picks_songs_around_the_artists),
                 tr(R.string.made_for_you_daily_mixes_your),
                 tr(R.string.the_grid_button_at_the_top),
@@ -260,17 +256,6 @@ const val V1_8_9 = 71
             ),
             listOf(PrismIcons.Blend, PrismIcons.Groups),
             topic = TourTopic.LIBRARY,
-        ),
-        TourStep(
-            V1_7, PrismIcons.Stats, tr(R.string.replay_and_rewind),
-            tr(R.string.your_listening_recapped_on_your_phone),
-            listOf(
-                tr(R.string.replay_your_top_songs_artists_and),
-                tr(R.string.rewind_your_year_in_music_as),
-                tr(R.string.share_any_slide_as_a_picture),
-            ),
-            listOf(PrismIcons.History),
-            topic = TourTopic.REPLAY,
         ),
         TourStep(
             V1_7, PrismIcons.Cast, tr(R.string.prism_connect),
@@ -604,24 +589,22 @@ const val V1_8_9 = 71
             tr(R.string.tour_181_history_body),
             listOf(
                 tr(R.string.tour_181_history_others),
-                tr(R.string.tour_181_history_replay),
             ),
             listOf(PrismIcons.Download, PrismIcons.Stats),
             showMe = Routes.BRING_HISTORY,
-            topic = TourTopic.REPLAY,
+            topic = TourTopic.LIBRARY,
         ),
         TourStep(
-            // Opens Recommendations & Replay at its History group (pause, what counts as a play).
+            // Opens Recommendations & history at its History group (pause, what counts as a play).
             V1_8_1, PrismIcons.Stats, tr(R.string.tour_181_replay),
             tr(R.string.tour_181_replay_body),
             listOf(
                 tr(R.string.tour_181_replay_pause),
                 tr(R.string.tour_181_replay_counts),
-                tr(R.string.tour_181_replay_graphs),
             ),
             listOf(PrismIcons.Pause, PrismIcons.History),
             showMe = Routes.settings("library", find = tr(R.string.hist_title)),
-            topic = TourTopic.REPLAY,
+            topic = TourTopic.LIBRARY,
         ),
         TourStep(
             V1_8_1, PrismIcons.Palette, tr(R.string.tour_181_yours),
@@ -776,46 +759,12 @@ const val V1_8_9 = 71
             tr(R.string.from_your_requests),
             listOf(
                 tr(R.string.tour_184_also_shuffle),
-                tr(R.string.tour_184_also_replay),
                 tr(R.string.tour_184_also_color),
                 tr(R.string.tour_184_also_crossfade),
                 tr(R.string.tour_184_also_glass),
             ),
             listOf(PrismIcons.Shuffle, PrismIcons.Stats),
             topic = TourTopic.PLAYING,
-        ),
-        TourStep(
-            // The listening clock, the calendar, milestones and the monthly recap. Opens Replay.
-            V1_8_5, PrismIcons.Stats, tr(R.string.tour_185_replay_title),
-            tr(R.string.tour_185_replay_body),
-            listOf(
-                tr(R.string.tour_185_replay_point_1),
-                tr(R.string.tour_185_replay_point_2),
-                tr(R.string.tour_185_replay_point_3),
-                tr(R.string.tour_185_replay_point_4),
-            ),
-            listOf(PrismIcons.Timer, PrismIcons.StarFilled),
-            showMe = Routes.REPLAY,
-            topic = TourTopic.REPLAY,
-        ),
-        TourStep(
-            V1_8_5, PrismIcons.ReplayFilled, tr(R.string.tour_185_rewind_title),
-            tr(R.string.tour_185_rewind_body),
-            listOf(tr(R.string.tour_185_rewind_point_1), tr(R.string.tour_185_rewind_point_2), tr(R.string.tour_185_rewind_point_3)),
-            topic = TourTopic.REPLAY,
-        ),
-        TourStep(
-            // The widgets, the two notices and Finish the lyric. Opens Recommendations & history at Replay, where the switches are.
-            V1_8_5, PrismIcons.Update, tr(R.string.tour_185_more_title),
-            tr(R.string.tour_185_more_body),
-            listOf(
-                tr(R.string.tour_185_more_point_1),
-                tr(R.string.tour_185_more_point_2, tr(R.string.replay_notices)),
-                tr(R.string.tour_185_more_point_3, tr(R.string.finish_lyric_title)),
-            ),
-            listOf(PrismIcons.Lyrics, PrismIcons.Home),
-            showMe = Routes.settings(SettingsPageId.RECOMMENDATIONS_HISTORY.key, find = tr(R.string.replay_2)),
-            topic = TourTopic.REPLAY,
         ),
         TourStep(
             // #469, #477, face-down pause, #374, #481 and Open with Prism.
@@ -845,14 +794,6 @@ const val V1_8_9 = 71
             listOf(PrismIcons.Video, PrismIcons.Fullscreen),
             showMe = Routes.settings(SettingsPageId.PLAYER.key, find = tr(R.string.cover)),
             topic = TourTopic.LOOKS,
-        ),
-        TourStep(
-            // The hours on Replay's "Hours by month" bars (the owner's ask, 2026-11-13).
-            V1_8_6, PrismIcons.Stats, tr(R.string.also_new),
-            tr(R.string.from_your_requests),
-            listOf(tr(R.string.tour_186_also_hours, tr(R.string.hours_by_month))),
-            showMe = Routes.REPLAY,
-            topic = TourTopic.REPLAY,
         ),
         TourStep(
             // 1.8.7 It just plays. Opens Backup & about at Diagnostics, where "Is playback working?" is.
@@ -1000,7 +941,6 @@ const val V1_8_9 = 71
             listOf(
                 tr(R.string.download_progress),
                 tr(R.string.new_releases_from_artists_you_star),
-                tr(R.string.your_rewind_ready_on_december_1),
             ),
             kind = TourStep.Kind.NOTIFICATIONS,
             topic = TourTopic.FINDING,

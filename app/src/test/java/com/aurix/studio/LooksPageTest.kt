@@ -47,22 +47,22 @@ class LooksPageTest : ThemeLooksPageHarness() {
     private fun page() = show { LooksPage(0.dp, onSearch = {}) }
 
     private val history = "History and editing"
-    private val groupNames = listOf("Aurix.Studio's Looks", "Your Looks", "Community", "Get a Look", "Day and night", history)
+    private val groupNames = listOf("Aurix.Studio's Vibes", "Your Vibes", "Community", "Get a Vibe", "Day and night", history)
 
     private fun listed() = textsOf(compose.onNodeWithTag(SettingsTags.PAGE_LIST, useUnmergedTree = true).fetchSemanticsNode())
 
     @Test fun withDefaultsItIsSixGroups() {
         page()
-        assertEquals("Looks", compose.onNodeWithTag(SettingsTags.PAGE_TITLE).fetchSemanticsNode().config[SemanticsProperties.Text].first().text)
+        assertEquals("Vibes", compose.onNodeWithTag(SettingsTags.PAGE_TITLE).fetchSemanticsNode().config[SemanticsProperties.Text].first().text)
         val groups = groups()
         assertEquals(groupNames, groups.map { it.first })
         // The Looks are cards (the page's content); every setting and action is a kit row.
         assertEquals(
             listOf(
                 emptyList(), emptyList(),
-                listOf("Browse community Looks", "Add your Look"),
-                listOf("Scan a Look's QR code", "Paste a Look code", "Open a Look file"),
-                listOf("Change Look by time of day"),
+                listOf("Browse community Vibes", "Add your Vibe"),
+                listOf("Scan a Vibe's QR code", "Paste a Vibe code", "Open a Vibe file"),
+                listOf("Change Vibe by time of day"),
                 listOf("Customize by tapping"),
             ),
             groups.map { g -> g.second.map { titleOf(it) } },
@@ -115,7 +115,7 @@ class LooksPageTest : ThemeLooksPageHarness() {
         container.settings.setPerformanceMode(true)
         await { stored.performanceMode }
         assertEquals(listOf("") + groupNames, groups().map { it.first })
-        tap("Performance mode is on")
+        tap("Lite mode is on")
         await { !stored.performanceMode }
         assertEquals(groupNames, groups().map { it.first })
     }
@@ -130,12 +130,12 @@ class LooksPageTest : ThemeLooksPageHarness() {
     @Test fun dayAndNightPicksItsLooksInASheet() {
         page()
         assertFalse(hasRow("By day") || hasRow("By night") || hasRow("Switch"))
-        tap("Change Look by time of day")
+        tap("Change Vibe by time of day")
         await("the schedule") { container.looks.schedule.value.on }
         val group = { groups()[4].second.map { titleOf(it) } }
-        assertEquals(listOf("Change Look by time of day", "By day", "By night", "Switch"), group())
+        assertEquals(listOf("Change Vibe by time of day", "By day", "By night", "Switch"), group())
         // On, the switch's row says what comes next.
-        assertTrue(valueOf("Change Look by time of day"), valueOf("Change Look by time of day").startsWith("Next: "))
+        assertTrue(valueOf("Change Vibe by time of day"), valueOf("Change Vibe by time of day").startsWith("Next: "))
         assertEquals(SettingsTags.ROW_PICK, tagOf(row("By day").fetchSemanticsNode()))
 
         val other = BuiltInLooks.all.first { it.id != container.looks.schedule.value.night && it.id != container.looks.schedule.value.day }
@@ -152,12 +152,12 @@ class LooksPageTest : ThemeLooksPageHarness() {
 
         chip("Switch", tr(R.string.set_times))
         await { !container.looks.schedule.value.sun }
-        assertEquals(listOf("Change Look by time of day", "By day", "By night", "Switch", "Day starts at", "Night starts at"), group())
+        assertEquals(listOf("Change Vibe by time of day", "By day", "By night", "Switch", "Day starts at", "Night starts at"), group())
         assertTrue(valueOf("Day starts at").isNotBlank() && valueOf("Night starts at").isNotBlank())
         assertBudgets()
-        tap("Change Look by time of day")
+        tap("Change Vibe by time of day")
         await { !container.looks.schedule.value.on }
-        assertEquals(listOf("Change Look by time of day"), group())
+        assertEquals(listOf("Change Vibe by time of day"), group())
     }
 
     @Test fun customizeByTappingIsWithHistory() {
@@ -212,7 +212,7 @@ class LooksPageTest : ThemeLooksPageHarness() {
 
     @Test fun getALookOpensTheScanner() {
         show(routes = true) { LooksPage(0.dp, onSearch = {}) }
-        tap("Scan a Look's QR code")
+        tap("Scan a Vibe's QR code")
         await("the scanner") { nav?.currentDestination?.route == Routes.LOOK_SCAN }
     }
 

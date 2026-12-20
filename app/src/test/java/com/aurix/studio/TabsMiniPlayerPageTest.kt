@@ -99,7 +99,7 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         assertEquals("Plain", valueOf(rowNode(bar, "The tab you're on")))
         assertEquals("Home", valueOf(rowNode(tabs, "Open Aurix.Studio on")))
         assertEquals("Play/pause · Next", valueOf(rowNode(mini, "Mini player buttons")))
-        assertEquals("Your light", valueOf(rowNode(mini, "Mini player progress color")))
+        assertEquals("Halo", valueOf(rowNode(mini, "Mini player progress color")))
         assertEquals("Shown", valueOf(rowNode(pages, "Status bar")))
     }
 
@@ -158,7 +158,7 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
     /** nav_tabs, tab_names, start_tab: the tabs' list works as it did (tick, move, rename), with "Open Prism on" under it. */
     @Test fun theTabsListStillTicksMovesAndRenames() {
         show()
-        assertEquals(listOf(NavTab.HOME, NavTab.LIBRARY, NavTab.SEARCH, NavTab.REPLAY), stored.navTabs)
+        assertEquals(listOf(NavTab.HOME, NavTab.LIBRARY, NavTab.SEARCH, NavTab.DJ), stored.navTabs)
         // Tick one more tab (the checkbox is named after its tab).
         compose.onNode(hasContentDescription("Downloads") and androidx.compose.ui.test.isToggleable()).performClick()
         await("nav_tabs: one more") { stored.navTabs.last() == NavTab.DOWNLOADS && stored.navTabs.size == 5 }

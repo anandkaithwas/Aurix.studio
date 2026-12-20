@@ -24,7 +24,6 @@ import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.screens.Needs
 import com.aurix.studio.ui.screens.SettingEntry
 import com.aurix.studio.ui.screens.SettingsSection
-import com.aurix.studio.ui.screens.StoryTypeSample
 import com.aurix.studio.ui.screens.pausedUntilText
 import com.aurix.studio.ui.screens.worded
 import com.aurix.studio.ui.theme.LocalAppSettings
@@ -47,18 +46,18 @@ private fun tuneSnap(v: Float) = if (abs(v) < 0.05f) 0f else v
 /** "Off", or "Paused until 3:05 PM": what the Pause history row says. */
 private fun pauseText(until: Long): String = if (HistoryPause.isPaused(until)) tr(R.string.hist_paused_line, pausedUntilText(until)) else tr(R.string.off)
 
-/** What Replay counts, in words: Prism's own plays always, then each imported history that is switched on. */
+/** What the listening counts go by, in words: Prism's own plays always, then each imported history that is switched on. */
 private fun countedText(sources: Set<ImportSource>): String =
     (listOf(tr(R.string.imp_prism_plays)) + ImportSource.entries.filter { it in sources }.map { it.label }).joinToString(" · ")
 
 /**
  * Settings → Recommendations & history (1.8.4's map, plan §2.3), built with the kit: what shapes your mixes, the three
- * radio sliders, history with its pause and what counts as a play, bringing a history in, and Replay. This file is the
+ * radio sliders, history with its pause and what counts as a play and bringing a history in. This file is the
  * only place for the page: its composable, its lines in Settings' search ([recommendationsHistoryIndex]), its "Reset
  * this page" keys ([recommendationsHistoryLookKeys]), its line on the root ([recommendationsHistoryValue]) and the old
  * group names it answers to ([recommendationsHistoryOldGroups]).
  *
- * Your artists, Exclusions and Bring your history are their own screens, opened from Link rows. "A song and its video
+ * Exclusions and Bring your history are their own screens, opened from Link rows. "A song and its video
  * as one" is Home & Library's since 1.8.4. Nothing here is part of a Look, so "Reset this page" puts each row back
  * through its own setter ([ListeningResets]).
  */
@@ -75,7 +74,6 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
     val b = s.behavior
     val tune = b.radioTune
     val tuneAsItComes = d.behavior.radioTune
-    val storyType: (Boolean) -> String = { if (it) tr(R.string.replay_story_font_own) else tr(R.string.replay_story_font_poster) }
     val countAfter = b.playCountSeconds.takeIf { it in PlayCount.CHOICES } ?: PlayCount.DEFAULT_SEC
     val pausedUntil = b.historyPausedUntil.takeIf { HistoryPause.isPaused(it) } ?: 0L
 
@@ -102,20 +100,11 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
     val pauseChanged = reset.add(tr(R.string.hist_pause), pausedUntil, 0L, ::pauseText) { prefs.setHistoryPausedUntil(it) }
     val countAfterChanged = reset.add(tr(R.string.hist_count_after), countAfter, d.behavior.playCountSeconds, PlayCount::label) { prefs.setPlayCountSeconds(it) }
     val accountChanged = reset.add(tr(R.string.hist_count_account), b.playCountOnAccount, d.behavior.playCountOnAccount, onOff) { prefs.setPlayCountOnAccount(it) }
-    val hoursChanged = reset.add(tr(R.string.show_time_in_hours), s.replayHours, d.replayHours, onOff) { prefs.setReplayHours(it) }
-    val themeColorsChanged = reset.add(tr(R.string.use_theme_colors), s.replayThemeColors, d.replayThemeColors, onOff) { prefs.setReplayThemeColors(it) }
-    val storyTypeChanged = reset.add(tr(R.string.replay_story_font), s.view.replayStoryFont, d.view.replayStoryFont, storyType) { prefs.setReplayStoryFont(it) }
-    val rewindChanged = reset.add(tr(R.string.rewind_notification), s.rewindNotification, d.rewindNotification, onOff) { prefs.setRewindNotification(it) }
-    // 1.8.5: the monthly recap's notice, the milestone notice and "Finish the lyric", all off as Prism comes.
-    val recapChanged = reset.add(tr(R.string.recap_notification), b.recapNotify, d.behavior.recapNotify, onOff) { prefs.setRecapNotify(it) }
-    val milestoneChanged = reset.add(tr(R.string.milestone_notification), b.milestoneNotify, d.behavior.milestoneNotify, onOff) { prefs.setMilestoneNotify(it) }
-    val finishLyricChanged = reset.add(tr(R.string.finish_lyric_title), b.finishLyric, d.behavior.finishLyric, onOff) { prefs.setFinishLyric(it) }
-    // Replay as it comes counts Prism's own plays only.
+    // As it comes, this counts Prism's own plays only.
     val countedChanged = reset.add(tr(R.string.imp_count_history_from), countedNow, emptySet(), ::countedText) { countedNow.forEach { source -> c.imports.setCounted(source, false) } }
 
     SettingsPageScaffold(page.title, bottomPadding, showBack = showBack, onSearch = onSearch, find = find, reset = reset.pageReset()) {
         group(tr(R.string.made_for_you)) {
-            LinkRow(tr(R.string.your_artists), info = tr(R.string.they_shape_your_mixes_and_release)) { nav.go(Routes.PICK_ARTISTS) }
             SwitchRow(
                 tr(R.string.new_release_notifications), s.releaseNotifications,
                 info = tr(R.string.when_a_starred_artist_puts_out), changed = releasesChanged,
@@ -170,29 +159,14 @@ fun RecommendationsHistoryPage(bottomPadding: Dp, find: String? = null, showBack
                 info = tr(R.string.hist_count_account_info), changed = accountChanged,
             ) { prefs.setPlayCountOnAccount(it) }
             if (imported.isNotEmpty()) SwitchRow(tr(R.string.imp_shape_mixes), teach, info = tr(R.string.imp_shape_mixes_info)) { c.imports.setTeach(it) }
-            // 1.8.7.5: what Replay counts is a history choice, so it sits with the histories.
+            // 1.8.7.5: what is counted is a history choice, so it sits with the histories.
             RhCountHistoryFrom(sources, countedText(countedNow), countedChanged)
-        }
-        group(tr(R.string.replay_2)) {
-            SwitchRow(
-                tr(R.string.show_time_in_hours), s.replayHours,
-                value = if (s.replayHours) tr(R.string.like_20h_4m) else tr(R.string.like_1_204_min), changed = hoursChanged,
-            ) { prefs.setReplayHours(it) }
-            SwitchRow(tr(R.string.use_theme_colors), s.replayThemeColors, info = tr(R.string.your_accent_instead_of_prism_s), changed = themeColorsChanged) { prefs.setReplayThemeColors(it) }
-            // #287: the stories' type, each shown as a slide would set it.
-            PickCardsRow(
-                tr(R.string.replay_story_font), listOf(false, true), s.view.replayStoryFont, storyType,
-                info = tr(R.string.replay_story_font_info), changed = storyTypeChanged, onPick = { prefs.setReplayStoryFont(it) },
-            ) { StoryTypeSample(it) }
-            // 1.8.5: Replay's three notices are one row (the group stays within its seven); each has its switch in the sheet.
-            RhReplayNotices(rewindChanged, recapChanged, milestoneChanged)
-            SwitchRow(tr(R.string.finish_lyric_title), b.finishLyric, info = tr(R.string.finish_lyric_info), changed = finishLyricChanged) { prefs.setFinishLyric(it) }
         }
     }
 }
 
 /**
- * "Count history from" (1.8.1) as one row: it says what Replay counts (Prism's plays always, then each history that is
+ * "Count history from" (1.8.1) as one row: it says what is counted (Prism's plays always, then each history that is
  * switched on), and a tap opens every source in a sheet. One with plays here has its switch; the others lead to where
  * they are brought in (Bring your history), and never count.
  * The sheet is the kit's [RowsSheet].
@@ -246,34 +220,6 @@ internal fun youTubeLiveRowValue(plays: Int, on: Boolean, guard: LiveGuard.State
     }
 }
 
-/**
- * "Notifications" (1.8.5) as one row: Rewind's (1 December), the monthly recap's and the milestones', each a switch in
- * the row's sheet. The row names the ones on (1.8.7.6; it said "1 of 3 on" before).
- */
-@Composable
-private fun RhReplayNotices(rewindChanged: Boolean, recapChanged: Boolean, milestoneChanged: Boolean) {
-    val c = LocalContainer.current
-    val prefs = c.settings
-    val s = LocalAppSettings.current
-    val b = s.behavior
-    val title = tr(R.string.replay_notices)
-    // The ones on, by name ("Rewind · Monthly recap"), or Off.
-    val on = listOfNotNull(
-        if (s.rewindNotification) tr(R.string.rewind_on_december_1) else null,
-        if (b.recapNotify) tr(R.string.replay_notice_recap_short) else null,
-        if (b.milestoneNotify) tr(R.string.milestones) else null,
-    )
-    var open by rememberSaveable(title, "replay-notices") { mutableStateOf(false) }
-    // A notice turned on asks for notifications (Android 13+) if Prism may not post them yet: else nothing would come.
-    fun asked(turnedOn: Boolean) { if (turnedOn) c.askNotifications() }
-    PickRow(title, if (on.isEmpty()) tr(R.string.off) else on.joinToString(" · "), changed = rewindChanged || recapChanged || milestoneChanged) { open = true }
-    if (open) RowsSheet(title, { open = false }) {
-        SwitchRow(tr(R.string.rewind_notification), s.rewindNotification, info = tr(R.string.on_december_1_when_your_year), changed = rewindChanged) { prefs.setRewindNotification(it); asked(it) }
-        SwitchRow(tr(R.string.recap_notification), b.recapNotify, info = tr(R.string.recap_notification_info), changed = recapChanged) { prefs.setRecapNotify(it); asked(it) }
-        SwitchRow(tr(R.string.milestone_notification), b.milestoneNotify, info = tr(R.string.milestone_notification_info), changed = milestoneChanged) { prefs.setMilestoneNotify(it); asked(it) }
-    }
-}
-
 /** The root's line for Recommendations & history: only what's on the page itself, and "History paused" while it is. */
 fun recommendationsHistoryValue(s: AppSettings, dark: Boolean): String = SettingsSection.LIBRARY.summary(s, dark)
 
@@ -281,7 +227,7 @@ fun recommendationsHistoryValue(s: AppSettings, dark: Boolean): String = Setting
 val recommendationsHistoryLookKeys: List<String> = emptyList()
 
 /**
- * Old group titles → this page's groups: none ("Made for you", "Tune your radios", "History" and "Replay" are still
+ * Old group titles → this page's groups: none ("Made for you", "Tune your radios" and "History" are still
  * called that). (The old "Liked songs" group is Home & Library's; "Bring your history" is Accounts & sharing's row since
  * 1.8.7.6, see [SettingsMap.movedGroups].)
  */
@@ -292,12 +238,10 @@ val recommendationsHistoryIndex: List<SettingEntry> by lazy {
     val made = tr(R.string.made_for_you)
     val radios = tr(R.string.tune_radios)
     val history = tr(R.string.hist_title)
-    val replay = tr(R.string.replay_2)
     val radioWords = radios + " " + tr(R.string.autoplay)
     val signedIn = Needs(tr(R.string.hist_needs_account)) { it.isLoggedIn }
     listOf(
         // GitHub requests in 1.7.5 (#111 #115 #116).
-        SettingEntry(page, made, tr(R.string.your_artists), tr(R.string.onboarding_pick_artists_favourites_starred_recom)),
         SettingEntry(page, made, tr(R.string.new_release_notifications), tr(R.string.release_radar_new_music_alerts)),
         SettingEntry(page, made, tr(R.string.make_my_mixes_again), tr(R.string.daily_mix_refresh_recommendations)),
         SettingEntry(page, made, tr(R.string.exclusions), tr(R.string.taste_profile_exclude_artist_playlist_don)),
@@ -316,18 +260,5 @@ val recommendationsHistoryIndex: List<SettingEntry> by lazy {
         SettingEntry(page, history, tr(R.string.imp_remind), tr(R.string.imp_remind_keywords)),
         // And YouTube Music (live): the account's History page every few hours (signed in).
         SettingEntry(page, history, tr(R.string.ytlive_title), tr(R.string.ytlive_keywords), needs = Needs(tr(R.string.ytlive_sign_in)) { it.isLoggedIn }),
-        SettingEntry(page, replay, tr(R.string.show_time_in_hours), tr(R.string.stats_minutes)),
-        SettingEntry(page, replay, tr(R.string.use_theme_colors), tr(R.string.colors_stats)),
-        SettingEntry(page, replay, tr(R.string.replay_story_font), tr(R.string.replay_story_font_keywords)),
-        // One row, three notices in its sheet: each name finds it.
-        SettingEntry(
-            page, replay, tr(R.string.replay_notices),
-            listOf(R.string.rewind_notification, R.string.rewind_wrapped_year_in_review_december, R.string.recap_notification, R.string.milestone_notification, R.string.milestones).joinToString(" ") { tr(it) },
-        ),
-        // Each of the three, by its own name (drawn in that row's sheet).
-        SettingEntry(page, replay, tr(R.string.rewind_notification), tr(R.string.rewind_wrapped_year_in_review_december)),
-        SettingEntry(page, replay, tr(R.string.recap_notification), tr(R.string.recap_ready_text)),
-        SettingEntry(page, replay, tr(R.string.milestone_notification), tr(R.string.milestones)),
-        SettingEntry(page, replay, tr(R.string.finish_lyric_title), tr(R.string.finish_lyric_info)),
     )
 }

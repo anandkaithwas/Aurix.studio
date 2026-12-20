@@ -137,7 +137,7 @@ enum class SettingsSection(val key: String, val title: String, val icon: ImageVe
         CONNECT -> com.aurix.studio.ui.screens.settings.speakersTvsBrowserValue(s, dark)
         HOME -> tr(R.string.home_s_sections_and_top_library)
         // Only what's on the page itself (1.8.4: it showed the content country, which is on Language).
-        LIBRARY -> listOfNotNull(tr(R.string.your_artists_new_releases), if (com.aurix.studio.data.HistoryPause.paused(s.behavior)) tr(R.string.hist_paused_title) else null, tr(R.string.replay_2)).joinToString(" · ")
+        LIBRARY -> listOfNotNull(tr(R.string.your_artists_new_releases), if (com.aurix.studio.data.HistoryPause.paused(s.behavior)) tr(R.string.hist_paused_title) else null).joinToString(" · ")
         LASTFM -> tr(R.string.scrobble_what_you_play_to_your)
         LANGUAGE -> java.util.Locale.getDefault().let { it.getDisplayName(it) }.replaceFirstChar { it.titlecase() }
         ABOUT -> com.aurix.studio.ui.screens.settings.backupAboutValue(s, dark)

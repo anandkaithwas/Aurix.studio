@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import java.util.concurrent.ConcurrentHashMap
 
-enum class QueueKind { SINGLE, ALBUM, PLAYLIST, RADIO, LIBRARY, REPLAY, OTHER }
+enum class QueueKind { SINGLE, ALBUM, PLAYLIST, RADIO, LIBRARY, OTHER }
 
 data class QueueSource(
     val kind: QueueKind,

@@ -2,7 +2,6 @@ package com.aurix.studio.ui.screens
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.data.db.mergeUploads
 import com.aurix.studio.ui.theme.lit
 import androidx.compose.foundation.border
 import com.aurix.studio.data.model.quickPicks
@@ -69,8 +68,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.times
@@ -327,9 +324,6 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
             // The holiday mixes are English ones.
             .filter { it.visible && !(c.languages.on && it.key == HomeSections.SEASONAL) } + extra
     }
-    // Last month's recap (1.8.5), part of the Replay section: looked for once while Home is open.
-    val recap = rememberRecapCard(wanted = layout.any { it.key == HomeSections.REPLAY })
-
     // Worked out here rather than inside their rows: a LazyColumn row forgets its state when scrolled off, so these were
     // fetched again on the way back and the sections popped out and in, pushing everything under them.
     // Kept across tab switches, so the session's Quick picks aren't made again on the way back to Home.
@@ -524,7 +518,6 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
                         HomeSections.SEASONAL -> if (online) HolidaySection(cfg)
                         HomeSections.NEW_TO_YOU, HomeSections.DEEP_CUTS -> DiscoverMixSection(cfg, online)
                         HomeSections.ON_THIS_DAY -> OnThisDaySection(cfg, online)
-                        HomeSections.REPLAY -> ReplaySection(cfg, recap)
                         HomeSections.GENRES -> TopGenresSection(cfg)
                         HomeSections.MOODS -> if (online) {
                             val m = (moods.state as? Load.Ok)?.value?.picks?.take(12)
@@ -776,9 +769,11 @@ private fun HomeTopRow(greeting: String, today: String, showGreeting: Boolean) {
             // Settings, Home screen, Continue line hides it.
             if (settings.home.continueLine) ContextLine()
         } else Spacer(Modifier.weight(1f))
-        // The AI DJ, without opening the player's queue first.
-        com.aurix.studio.ui.components.RoundAction(PrismIcons.Turntable, tr(R.string.dj_screen_title)) { nav.go(Routes.DJ) }
-        if (settings.home.podcastsButton || settings.home.customizeTopButton) Spacer(Modifier.width(8.dp))
+        // The AI DJ is a tab; with that tab turned off it's a tap away up here.
+        if (com.aurix.studio.data.prefs.NavTab.DJ !in settings.navTabs) {
+            com.aurix.studio.ui.components.RoundAction(PrismIcons.Turntable, tr(R.string.dj_screen_title)) { nav.go(Routes.DJ) }
+            if (settings.home.podcastsButton || settings.home.customizeTopButton) Spacer(Modifier.width(8.dp))
+        }
         // Podcasts live a tap away from Home, in the same quiet round button as Customize.
         // With the top Customize button off, Podcasts moves over into its place, beside the account.
         // Settings → Home screen → "Podcasts button" off (#28): Podcasts opens from Library instead.
@@ -797,19 +792,16 @@ private fun HomeTopRow(greeting: String, today: String, showGreeting: Boolean) {
 }
 
 /**
- * The line under the greeting: what to pick up, in a pill of glass after a short line of split light. Rewind through
- * December once it's open, otherwise the album of the song played last ("Continue After Hours"), which it opens.
+ * The line under the greeting: what to pick up, in a pill of glass after a short line of split light: the album
+ * of the song played last ("Continue After Hours"), which it opens.
  */
 @Composable
 private fun ContextLine() {
     val c = LocalContainer.current
     val nav = LocalNavigator.current
     val recent by c.library.recent.collectAsState()
-    val year = remember { Calendar.getInstance().get(Calendar.YEAR) }
-    val rewind = remember { Calendar.getInstance().get(Calendar.MONTH) == Calendar.DECEMBER && c.rewind.isOpen(year) }
     val album = recent.firstNotNullOfOrNull { s -> s.album?.takeIf { it.id != null && it.title.isNotBlank() } }
     val (label, open) = when {
-        rewind -> tr(R.string.your_rewind_is_ready, year) to { c.rewindRequest.value = year; nav.go(Routes.REPLAY) }
         album != null -> tr(R.string.continue_text, album.title) to { nav.go(Routes.album(album.id!!)) }
         else -> return
     }
@@ -901,7 +893,7 @@ private fun GreetingSection(cfg: HomeSectionConfig, recent: List<Song>) {
     val nav = LocalNavigator.current
     val c = LocalContainer.current
     val settings = LocalAppSettings.current
-    /** [playable]: what holding the tile offers to play (null for pages like Replay or Search). */
+    /** [playable]: what holding the tile offers to play (null for pages like AI DJ or Search). */
     data class Tile(val title: String, val icon: ImageVector?, val image: String?, val playable: Playable?, val onClick: () -> Unit)
     val prismLists by c.prismLibrary.lists.collectAsState()
     val tiles = buildList {
@@ -909,7 +901,7 @@ private fun GreetingSection(cfg: HomeSectionConfig, recent: List<Song>) {
             val (icon, route) = when (sc) {
                 HomeShortcut.LIKED -> PrismIcons.HeartFilled to Routes.liked()
                 HomeShortcut.DOWNLOADS -> PrismIcons.DownloadDone to Routes.DOWNLOADS
-                HomeShortcut.REPLAY -> PrismIcons.History to Routes.REPLAY
+                HomeShortcut.DJ -> PrismIcons.Turntable to Routes.DJ
                 HomeShortcut.LIBRARY -> PrismIcons.LibraryFilled to Routes.LIBRARY
                 HomeShortcut.MOODS -> PrismIcons.Mood to Routes.MOODS
                 HomeShortcut.SEARCH -> PrismIcons.Search to Routes.SEARCH
@@ -1254,186 +1246,6 @@ internal fun HeroRow(items: List<BrowseItem>, open: (BrowseItem) -> Unit) {
                 }
             }
         }
-    }
-}
-
-/**
- * The Replay card's year so far, kept for the session: the card is a list item, so it read the year from the database
- * again (and popped back in empty, moving the list) every time it scrolled back into view (1.7.4). Read again after
- * five minutes.
- */
-private class YearSoFar(
-    val at: Long, val ms: Long, val months: List<Long>,
-    val topSong: com.aurix.studio.data.db.SongPlays?, val topArtist: com.aurix.studio.data.db.ArtistPlays?,
-    /** What the bars are (#286) and the imported sources counted (1.8.1): read again when either changes. */
-    val graph: com.aurix.studio.data.prefs.ReplayGraph = com.aurix.studio.data.prefs.ReplayGraph.MONTHS,
-    val counted: Set<com.aurix.studio.data.imports.ImportSource> = emptySet(),
-)
-private val yearSoFar = MutableStateFlow<YearSoFar?>(null)
-
-/** Plays taken out of the history (#469): the card reads the year again rather than keep its count for minutes. */
-internal fun forgetYearSoFar() { yearSoFar.value = null }
-
-private suspend fun loadYearSoFar(
-    c: com.aurix.studio.AppContainer, graph: com.aurix.studio.data.prefs.ReplayGraph, counted: Set<com.aurix.studio.data.imports.ImportSource>,
-    now: Long = System.currentTimeMillis(),
-): YearSoFar = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-    val start = Calendar.getInstance().apply { timeInMillis = now; set(Calendar.DAY_OF_YEAR, 1); set(Calendar.HOUR_OF_DAY, 0) }.timeInMillis
-    // 1.8.1: the sources Replay counts (Prism's own plays unless the listener counts an imported history too).
-    val plays = c.imports.stats(counted)
-    // This year's months, or (#286) the last weeks or days.
-    val bars = replayCardBars(plays, graph, now)
-    val top = runCatching { plays.topSongs(start, now, 20).mergeUploads().firstOrNull() to plays.topArtists(start, now, 1).firstOrNull() }
-        .getOrDefault(null to null)
-    YearSoFar(now, plays.totalMs(start, now), bars, top.first, top.second, graph, counted)
-}
-
-/** Test seam: overrides the clock used by [ReplaySection] when non-null (e.g. to test December Rewind vs Replay). */
-internal var homeReplayNow: (() -> Long)? = null
-
-/**
- * Home's Replay section: the Replay card (in December, once it's open, the Rewind's), then for a month's first week last
- * month's recap card under it (1.8.5). The recap stands on its own: in early January the year so far may be too short
- * for the Replay card, but December's recap still shows. [now] is the clock (tests set it).
- */
-@Composable
-internal fun ReplaySection(cfg: HomeSectionConfig, recap: RecapCardState, now: Long = homeReplayNow?.invoke() ?: System.currentTimeMillis()) {
-    val c = LocalContainer.current
-    val nav = LocalNavigator.current
-    Column {
-        ReplayTeaser(cfg, now)
-        recap.card?.let { r ->
-            RecapHomeCard(r, onOpen = { c.recapRequest.value = r.month; nav.go(Routes.REPLAY) }, onDismiss = recap::dismiss)
-        }
-    }
-}
-
-@Composable
-private fun ReplayTeaser(cfg: HomeSectionConfig, now: Long) {
-    val c = LocalContainer.current
-    val nav = LocalNavigator.current
-    val graph = LocalAppSettings.current.view.replayGraph
-    val counted by c.imports.counted.collectAsState()
-    val kept by produceState(yearSoFar.value?.takeIf { it.graph == graph && it.counted == counted }, graph, counted) {
-        val have = yearSoFar.value?.takeIf { it.graph == graph && it.counted == counted }
-        if (have != null && now - have.at in 0 until 5 * 60_000L) { value = have; return@produceState }
-        value = runCatching { loadYearSoFar(c, graph, counted, now) }.getOrNull()?.also { yearSoFar.value = it } ?: have
-    }
-    val soFar = kept ?: return
-    val ms = soFar.ms
-    if (ms < 60_000) return
-    val total = listenTotal(ms)
-    val year = remember(now) { Calendar.getInstance().apply { timeInMillis = now }.get(Calendar.YEAR) }
-    // Through December (once this year's Rewind has opened), the teaser is the Rewind's own card and opens its story.
-    val rewind = remember(now, year) { Calendar.getInstance().apply { timeInMillis = now }.get(Calendar.MONTH) == Calendar.DECEMBER && c.rewind.isOpen(year, now) }
-    val ui = com.aurix.studio.ui.theme.LocalUi.current
-    // Spotlight (the default) is the big card below; the other styles show the year so far as a few cards or rows:
-    // the time listened, the top song and the top artist, each opening Replay.
-    val top = soFar.topSong to soFar.topArtist
-    // The card counts imported histories too when they're switched on, but doesn't say "Includes Last.fm" (owner,
-    // 1.8.1): Replay itself and its story still do.
-    if (cfg.style != SectionStyle.HERO) {
-        val open: () -> Unit = { if (rewind) c.rewindRequest.value = year; nav.go(Routes.REPLAY) }
-        val dark = com.aurix.studio.ui.theme.LocalIsDark.current
-        SectionHeader(if (rewind) tr(R.string.rewind, year) else tr(R.string.replay, year), strapline = tr(R.string.your_year_so_far), onMore = open)
-        StyledEntries(cfg.style, listOfNotNull(
-            HomeEntry("replay:time", total.full, listOfNotNull(if (rewind) tr(R.string.your_year_in_music) else tr(R.string.listened_this_year)).joinToString(" · "), icon = PrismIcons.ReplayFilled,
-                fill = com.aurix.studio.ui.theme.PrismTokens.spectrum(dark), onFill = true, onClick = open),
-            top.first?.let { s -> HomeEntry("replay:song", s.title, tr(R.string.your_top_song, s.artistName), image = s.thumbnail, onClick = open) },
-            top.second?.let { a -> HomeEntry("replay:artist", a.artistName, tr(R.string.your_top_artist), image = a.thumbnail, icon = PrismIcons.Person, onClick = open) },
-        ))
-        return
-    }
-    // Quiet glass with a hairline edge; the color is a faint wash of split light from one corner, a short spectrum
-    // dash under the label, and the year's months as small bars in hue order (this month brightest). The time listened
-    // is set large and light in plain ink.
-    val dark = com.aurix.studio.ui.theme.LocalIsDark.current
-    val scheme = MaterialTheme.colorScheme
-    val months = soFar.months
-    // The listener's pick of looks (Settings → Home screen → Replay card); December's Rewind card keeps its own below.
-    if (!rewind) {
-        val look = ReplayCardStyle.entries.firstOrNull { it.name == LocalAppSettings.current.replayCard } ?: ReplayCardStyle.WASH
-        val coverUrl = top.first?.thumbnail?.takeIf { look == ReplayCardStyle.COVER }
-        val art = if (coverUrl != null) coil3.compose.rememberAsyncImagePainter(coverUrl) else null
-        // How far through the year, to the minute; looked at again every 10 minutes while Home is open (the Ring shows
-        // tenths of a percent, which step up about every nine hours, not only when the page is rebuilt).
-        val yearDone by produceState(com.aurix.studio.ui.screens.yearFraction()) {
-            while (true) { kotlinx.coroutines.delay(600_000); value = com.aurix.studio.ui.screens.yearFraction() }
-        }
-        ReplayCard(
-            look,
-            ReplayCardData(year, total.full, months, top.first?.title, top.first?.artistName, top.second?.artistName, yearDone, 0, soFar.graph),
-            art, Modifier.padding(vertical = ui.gap(16.dp)),
-        ) { nav.go(Routes.REPLAY) }
-        return
-    }
-    RewindHomeCard(
-        year = year,
-        totalFull = total.full,
-        onClick = {
-            c.rewindRequest.value = year
-            nav.go(Routes.REPLAY)
-        },
-        modifier = Modifier.padding(horizontal = 16.dp, vertical = ui.gap(16.dp)),
-    )
-}
-
-/**
- * December's Rewind teaser card on Home. Unlike the non-December [ReplayCard], no month bars are drawn on the trailing
- * edge, so the headline and subtitle use the full card width and wrap cleanly on narrow phones.
- */
-@Composable
-internal fun RewindHomeCard(
-    year: Int,
-    totalFull: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    onHeadlineLayout: (androidx.compose.ui.text.TextLayoutResult) -> Unit = {},
-    onSubtitleLayout: (androidx.compose.ui.text.TextLayoutResult) -> Unit = {},
-) {
-    val ui = com.aurix.studio.ui.theme.LocalUi.current
-    val dark = com.aurix.studio.ui.theme.LocalIsDark.current
-    val scheme = MaterialTheme.colorScheme
-    val hues = com.aurix.studio.ui.theme.PrismTokens.spectrumColors(dark).map { it.second }
-    val wash = if (dark) 0.16f else 0.10f
-    Box(
-        modifier.fillMaxWidth().heightIn(min = 156.dp)
-            .pane(ui.card).border(0.7.dp, com.aurix.studio.ui.components.glassEdge(), ui.card)
-            .drawBehind {
-                // Light through a prism landing on the card: three soft pools of color fanning from the top-right corner.
-                listOf(0.0f to 0.62f, 0.5f to 0.48f, 1.0f to 0.34f).forEach { (t, r) ->
-                    val col = hues[(t * (hues.size - 1)).toInt()]
-                    drawCircle(
-                        Brush.radialGradient(listOf(col.copy(alpha = wash), Color.Transparent), center = Offset(size.width * (0.98f - t * 0.16f), size.height * (0.04f + t * 0.22f)), radius = size.width * r),
-                        radius = size.width * r, center = Offset(size.width * (0.98f - t * 0.16f), size.height * (0.04f + t * 0.22f)),
-                    )
-                }
-            }
-            .clickable(onClick = onClick)
-            .padding(22.dp),
-    ) {
-        Column(Modifier.align(Alignment.BottomStart).fillMaxWidth()) {
-            com.aurix.studio.ui.components.Eyebrow(tr(R.string.rewind, year), Modifier.padding(end = 32.dp))
-            Box(Modifier.padding(top = 6.dp, bottom = 8.dp).size(28.dp, 2.dp).clip(CircleShape).background(com.aurix.studio.ui.theme.PrismTokens.spectrum(dark)))
-            val big = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.ExtraLight)
-            Text(
-                tr(R.string.your_year_in_music),
-                style = big,
-                color = scheme.onSurface,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                onTextLayout = onHeadlineLayout,
-            )
-            Text(
-                tr(R.string.your_top_songs_and_artists_your, totalFull),
-                color = scheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodyMedium,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-                onTextLayout = onSubtitleLayout,
-            )
-        }
-        Icon(PrismIcons.Play, null, tint = scheme.onSurface, modifier = Modifier.align(Alignment.TopEnd))
     }
 }
 

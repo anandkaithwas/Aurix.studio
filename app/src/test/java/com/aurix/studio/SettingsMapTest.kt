@@ -73,7 +73,7 @@ class SettingsMapTest {
     @Test fun theMapIsTheApprovedOne() {
         fun names(g: SettingsRootGroup) = SettingsMap.groups.first { it.first == g }.second.map { it.title }
         assertEquals(listOf("Make it yours", "Listening", "Your music", "Connections", "App"), SettingsMap.groups.map { it.first.title })
-        assertEquals(listOf("Looks", "Theme & colors", "Text & icons", "Player", "Lyrics & Sing", "Home & Library", "Tabs & mini player"), names(SettingsRootGroup.MAKE_IT_YOURS))
+        assertEquals(listOf("Vibes", "Theme & colors", "Text & icons", "Player", "Lyrics & Open Mic", "Home & Library", "Tabs & mini player"), names(SettingsRootGroup.MAKE_IT_YOURS))
         assertEquals(listOf("Playback", "Sound & quality", "Gestures & buttons"), names(SettingsRootGroup.LISTENING))
         assertEquals(listOf("Downloads & data", "Recommendations & history"), names(SettingsRootGroup.YOUR_MUSIC))
         assertEquals(listOf("Car", "Speakers, TVs & browser", "Accounts & sharing"), names(SettingsRootGroup.CONNECTIONS))
@@ -284,7 +284,7 @@ class SettingsMapTest {
         assertEquals(setOf(SettingsPageId.PLAYBACK, SettingsPageId.SOUND_QUALITY), pagesFor("Playback & sound"))
         assertEquals(setOf(SettingsPageId.GESTURES_BUTTONS), pagesFor("Controls & gestures"))
         assertEquals(setOf(SettingsPageId.DOWNLOADS_DATA), pagesFor("Downloads, storage & data"))
-        assertEquals(setOf(SettingsPageId.RECOMMENDATIONS_HISTORY), pagesFor("Recommendations & Replay"))
+        assertEquals(setOf(SettingsPageId.RECOMMENDATIONS_HISTORY), pagesFor("Recommendations & History"))
         assertEquals(setOf(SettingsPageId.CAR, SettingsPageId.SPEAKERS_TVS_BROWSER, SettingsPageId.ACCOUNTS_SHARING), pagesFor("Devices & connections"))
         assertTrue(SettingsPageId.THEME_COLORS in pagesFor("Glass & backgrounds"))
         assertTrue(SettingsPageId.TEXT_ICONS in pagesFor("Icons & shapes"))

@@ -12,11 +12,9 @@ import com.aurix.studio.data.prefs.LibraryTile
 import com.aurix.studio.data.prefs.LibraryView
 import com.aurix.studio.data.prefs.ListRows
 import com.aurix.studio.data.prefs.RecentShows
-import com.aurix.studio.data.prefs.ReplayGraph
 import com.aurix.studio.data.prefs.SearchSection
 import com.aurix.studio.data.prefs.ThemeMode
 import com.aurix.studio.ui.Routes
-import com.aurix.studio.ui.screens.ReplayCardStyle
 import com.aurix.studio.ui.screens.SettingsIndex
 import com.aurix.studio.ui.screens.TopButtons
 import com.aurix.studio.ui.screens.settings.SettingsMap
@@ -53,8 +51,6 @@ class HomeLibraryPageTest : HomePagesHarness() {
     private val topButtons = t(R.string.buttons_at_the_top_of_home)
     private val keyboard = t(R.string.open_the_keyboard)
     private val arrangeSearch = t(R.string.arrange_search)
-    private val look = t(R.string.hl_card_style)
-    private val graph = t(R.string.replay_card_graph)
     private val tiles = t(R.string.library_tiles)
     private val view = t(R.string.hl_view)
     private val columns = t(R.string.covers_across)
@@ -73,14 +69,14 @@ class HomeLibraryPageTest : HomePagesHarness() {
     private val artistEssentials = t(R.string.artist_essentials_title)
     private val artistBio = t(R.string.artist_bio_title)
 
-    private val groups = listOf(R.string.home, R.string.search, R.string.replay_card, R.string.library, R.string.hl_lists, R.string.artist_pages).map { t(it) }
+    private val groups = listOf(R.string.home, R.string.search, R.string.library, R.string.hl_lists, R.string.artist_pages).map { t(it) }
 
-    @Test fun sixGroupsWithinTheBudgets() {
+    @Test fun fiveGroupsWithinTheBudgets() {
         showAt(PAGE)
         assertBudgets("defaults")
         // The ledger's layout with a fresh install's settings.
         assertEquals(groups, groupTitles())
-        assertEquals(listOf(4, 2, 2, 6, 4, 1), groupSizes())
+        assertEquals(listOf(4, 2, 6, 4, 1), groupSizes())
         assertEquals("nothing differs from how Aurix.Studio comes", 0, changedRows())
         // No group is named as the page; the jump chips are there (four or more groups).
         assertTrue(groupTitles().none { it == SettingsPageId.HOME_LIBRARY.title })
@@ -93,8 +89,6 @@ class HomeLibraryPageTest : HomePagesHarness() {
         assertEquals(SettingsTags.ROW_PICK, typeOf(topButtons))
         assertEquals(TopButtons.BOTH.label, valueOf(topButtons))
         assertEquals(SettingsTags.ROW_LINK, typeOf(arrangeSearch))
-        assertEquals(SettingsTags.ROW_PICK, typeOf(look))
-        assertEquals(ReplayCardStyle.WASH.label, valueOf(look))
         assertEquals(SettingsTags.ROW_LINK, typeOf(tiles))
         assertEquals(SettingsTags.ROW_PICK, typeOf(view))
         assertEquals(LibraryView.LIST.label, valueOf(view))
@@ -138,21 +132,9 @@ class HomeLibraryPageTest : HomePagesHarness() {
         until("search_sections back") { it.searchSections.toSet() == SearchSection.entries.toSet() }
     }
 
-    @Test fun replayCardAndLibraryStoreWhatIsPicked() {
+    @Test fun libraryStoresWhatIsPicked() {
         showAt(PAGE)
         val d = AppSettings()
-        // replay_card: its looks in a sheet, each drawn as the card.
-        tap(look)
-        assertEquals(ReplayCardStyle.entries.size, compose.onAllNodes(hasTestTag(SettingsTags.SHEET_OPTION)).fetchSemanticsNodes().size)
-        swipeSheetAway()
-        assertEquals("a sheet swiped away changes nothing", d.replayCard, stored.replayCard)
-        pick(look, ReplayCardStyle.RING.label)
-        until("replay_card") { it.replayCard == ReplayCardStyle.RING.name }
-        assertEquals(ReplayCardStyle.RING.label, valueOf(look))
-        // replay_card_graph
-        choose(graph, ReplayGraph.DAYS.label)
-        until("replay_card_graph") { it.view.replayGraph == ReplayGraph.DAYS }
-
         // library_views: one sheet with the three tabs (library_view stays what a tab without its own falls back on).
         tap(view)
         assertEquals(1, sheets())
@@ -230,7 +212,6 @@ class HomeLibraryPageTest : HomePagesHarness() {
         val d = AppSettings()
         p.setHomeContinue(!d.home.continueLine); p.setRecentShows(RecentShows.COLLECTIONS); p.setHomePodcastsButton(false)
         p.setSearchKeyboard(!d.searchKeyboard); p.setSearchSections(d.searchSections - SearchSection.MOODS)
-        p.setReplayCard(ReplayCardStyle.RING.name); p.setReplayGraph(ReplayGraph.DAYS)
         p.setLibraryTiles(d.library.tiles + LibraryTile.HISTORY); p.setLibraryTabView("ALBUMS", LibraryView.GRID); p.setLibraryColumns(LibraryColumns.THREE)
         p.setLibrarySubtitles(!d.library.subtitles); p.setLibraryStartTab("ALBUMS"); p.setMergeLikedVideos(!d.mergeLikedVideos)
         p.setPlaylistGenres(!d.behavior.playlistGenres); p.setFullWidthPictures(FullWidthPictures.ALBUMS_AND_PLAYLISTS); p.setLocatePlaying(true); p.setListRows(ListRows.LINES)
@@ -238,21 +219,21 @@ class HomeLibraryPageTest : HomePagesHarness() {
         until("everything changed") { it.behavior.artistBio != d.behavior.artistBio && it.home.continueLine != d.home.continueLine }
         showAt(PAGE)
         assertBudgets("everything changed")
-        assertEquals(listOf(4, 2, 2, 6, 4, 1), groupSizes())
+        assertEquals(listOf(4, 2, 6, 4, 1), groupSizes())
         // Every row but the link to Customize Home (a screen of its own) differs, and says so.
-        assertEquals(18, changedRows())
+        assertEquals(16, changedRows())
         // The root's line is live and short.
         val line = SettingsPageId.HOME_LIBRARY.value(stored)
         assertTrue(line, t(R.string.hl_view_mixed) in line && line.length <= 30)
         assertTrue(SettingsPageId.HOME_LIBRARY.value(d), LibraryView.LIST.label in SettingsPageId.HOME_LIBRARY.value(d))
 
         val lines = resetLines(confirm = true)
-        assertEquals(lines.joinToString("\n"), 18, lines.size)
+        assertEquals(lines.joinToString("\n"), 16, lines.size)
         assertTrue(lines.toString(), lines.any { it.startsWith("$fullWidth: ${FullWidthPictures.ALBUMS_AND_PLAYLISTS.label} → ${FullWidthPictures.PLAYLISTS.label}") })
         until("the reset") { it.behavior == d.behavior && it.view == d.view }
         until("the reset") {
             it.home.continueLine == d.home.continueLine && it.home.podcastsButton == d.home.podcastsButton && it.searchKeyboard == d.searchKeyboard &&
-                it.searchSections == d.searchSections && it.replayCard == d.replayCard && it.library.tiles == d.library.tiles &&
+                it.searchSections == d.searchSections && it.library.tiles == d.library.tiles &&
                 it.library.views == d.library.views && it.library.columns == d.library.columns && it.library.subtitles == d.library.subtitles &&
                 it.library.startTab == d.library.startTab && it.mergeLikedVideos == d.mergeLikedVideos && it.playlistHeroCover == d.playlistHeroCover
         }
@@ -298,12 +279,12 @@ class HomeLibraryPageTest : HomePagesHarness() {
         }
         // Old links: the page's old key, with and without a group.
         assertEquals(SettingsTarget(SettingsPageId.HOME_LIBRARY), SettingsMap.resolve("home"))
-        for (g in listOf(R.string.home, R.string.search, R.string.replay_card, R.string.library, R.string.artist_pages)) {
+        for (g in listOf(R.string.home, R.string.search, R.string.library, R.string.artist_pages)) {
             assertEquals(SettingsTarget(SettingsPageId.HOME_LIBRARY, t(g)), SettingsMap.resolve("home", t(g)))
         }
         // D55: both switches behind Full-width pictures are the page's to reset.
         val keys = SettingsPageId.HOME_LIBRARY.lookKeys
-        assertTrue(keys.toString(), "playlist_hero_cover" in keys && "album_hero_cover" in keys && "library_views" in keys && "replay_card" in keys)
+        assertTrue(keys.toString(), "playlist_hero_cover" in keys && "album_hero_cover" in keys && "library_views" in keys)
         // The ⓘ's words, as the owner gave them.
         assertEquals(
             "In a long list, a small button above the mini player takes you to the song that's playing. The list's menu always has 'Go to the playing song'.",

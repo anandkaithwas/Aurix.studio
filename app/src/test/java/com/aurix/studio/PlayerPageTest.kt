@@ -288,7 +288,7 @@ class PlayerPageTest {
             inSheet[sheet] = rowsIn(compose.onNodeWithTag(SettingsTags.SHEET, useUnmergedTree = true).fetchSemanticsNode()).mapNotNull { firstText(it) }.toSet()
             closeSheet()
         }
-        assertEquals(setOf("Immersive options", "Lock screen options", "Canvas", "Screen"), inSheet.keys)
+        assertEquals(setOf("Theatre options", "Lock screen options", "Live Loops", "Screen"), inSheet.keys)
         val missing = playerSettings.filter { p -> if (p.sheet == null) p.row !in onPage else p.row !in inSheet.getValue(p.sheet!!) }
         assertTrue("no row for: ${missing.map { it.keys to it.row }}", missing.isEmpty())
         assertTrue("the sheet's rows open from a row of the page", inSheet.keys.all { it in onPage })
@@ -446,17 +446,17 @@ class PlayerPageTest {
     @Test fun animatedCoversAndCanvasAreSeparate() {
         showPage()
         // Two rows of Cover, last: Animated covers (a switch on the page, on) and Canvas (a Link row, Off as Prism comes).
-        assertEquals(listOf("Animated covers", "Canvas"), coverRows().takeLast(2))
+        assertEquals(listOf("Animated covers", "Live Loops"), coverRows().takeLast(2))
         assertEquals(SettingsTags.ROW_SWITCH, rows().getValue("Animated covers").config[SemanticsProperties.TestTag])
         assertEquals(com.aurix.studio.data.prefs.CanvasKinds(covers = true, videos = false), com.aurix.studio.data.prefs.CanvasKinds.shown(stored))
-        val row = rows().getValue("Canvas")
+        val row = rows().getValue("Live Loops")
         assertEquals(SettingsTags.ROW_LINK, row.config[SemanticsProperties.TestTag])
         assertEquals("Off", row.config[SettingsRowValue])
         assertFalse("Cover animation is in Modes now", "Cover animation" in coverRows())
         assertTrue("Cover animation" in rows())
 
         // Canvas's sheet with only Animated covers on: its switch (off) and, for the covers, "Move in battery saver" (#550).
-        tap("Canvas")
+        tap("Live Loops")
         sheetOpen()
         assertEquals(listOf("Loops from music videos", "Move in battery saver"), sheetRows().keys.toList())
         assertEquals(SettingsTags.ROW_SWITCH, sheetRows().getValue("Loops from music videos").config[SemanticsProperties.TestTag])
@@ -485,12 +485,12 @@ class PlayerPageTest {
         until("lyrics") { it.behavior.canvas.lyrics }
         assertEquals(CanvasPrefsAll, stored.behavior.canvas)
         closeSheet()
-        assertEquals("Full screen", rows().getValue("Canvas").config[SettingsRowValue])
+        assertEquals("Full screen", rows().getValue("Live Loops").config[SettingsRowValue])
 
         // Animated covers off: Canvas's loops stay, "When a song has both" goes (there is no both).
         tap("Animated covers")
         until("covers off") { it.behavior.canvas.enabled && !it.behavior.canvas.covers && it.behavior.canvas.useVideos }
-        tap("Canvas")
+        tap("Live Loops")
         sheetOpen()
         assertFalse("When a song has both" in sheetRows())
         assertTrue("Lighter loops" in sheetRows() && "Where it shows" in sheetRows() && "Keep controls showing" in sheetRows() && "Keep lyrics showing" in sheetRows())
@@ -501,13 +501,13 @@ class PlayerPageTest {
         assertEquals(listOf("Loops from music videos"), sheetRows().keys.toList())
         assertTrue(stored.behavior.canvas.useVideos && stored.behavior.canvas.lighter && stored.behavior.canvas.fillsBackground)
         closeSheet()
-        assertEquals("Off", rows().getValue("Canvas").config[SettingsRowValue])
+        assertEquals("Off", rows().getValue("Live Loops").config[SettingsRowValue])
         assertTrue("it differs from how Aurix.Studio comes", rows().getValue("Animated covers").config[SettingsRowChanged])
 
         // Animated covers back on alone (Canvas was off before, its flag on): the loops stay off.
         tap("Animated covers")
         until("covers on alone") { it.behavior.canvas.enabled && it.behavior.canvas.covers && !it.behavior.canvas.useVideos }
-        assertEquals("Off", rows().getValue("Canvas").config[SettingsRowValue])
+        assertEquals("Off", rows().getValue("Live Loops").config[SettingsRowValue])
     }
 
     private val CanvasPrefsAll = com.aurix.studio.data.prefs.CanvasPrefs(useVideos = true, videoFirst = true, keepControls = true, lyrics = true, lighter = true, videosOnCellular = true, fillsBackground = true)
@@ -520,13 +520,13 @@ class PlayerPageTest {
             prefs.setCanvasUseVideos(true)
             until("videos") { it.behavior.canvas.useVideos }
             showPage()
-            assertEquals("On the cover · Still in battery saver", rows().getValue("Canvas").config[SettingsRowValue])
+            assertEquals("On the cover · Still in battery saver", rows().getValue("Live Loops").config[SettingsRowValue])
             assertEquals("Still in battery saver", rows().getValue("Animated covers").config[SettingsRowValue])
             prefs.setCanvasMovesInSaver(true)
             until("moves in saver") { it.behavior.canvas.movesInSaver }
             compose.waitForIdle()
-            assertEquals("On the cover", rows().getValue("Canvas").config[SettingsRowValue])
-            assertTrue(rows().getValue("Canvas").config[SettingsRowChanged])
+            assertEquals("On the cover", rows().getValue("Live Loops").config[SettingsRowValue])
+            assertTrue(rows().getValue("Live Loops").config[SettingsRowChanged])
             assertFalse("not part of a Look", "canvas_moves_in_saver" in prefs.lookKinds.keys)
         } finally {
             org.robolectric.Shadows.shadowOf(power).setIsPowerSaveMode(false)
@@ -538,12 +538,12 @@ class PlayerPageTest {
         until("full screen with videos") { it.behavior.canvas.fillsBackground && it.behavior.canvas.useVideos }
         showPage()
         // Existing users see no change in what is selected: the old "Fill the player" is Full screen.
-        assertEquals("Full screen", rows().getValue("Canvas").config[SettingsRowValue])
+        assertEquals("Full screen", rows().getValue("Live Loops").config[SettingsRowValue])
         // Switched off as a whole before (the old "Off"): both switches show off, Full screen kept for later.
         prefs.setCanvasEnabled(false)
         until("off") { !it.behavior.canvas.enabled }
         compose.waitForIdle()
-        assertEquals("Off", rows().getValue("Canvas").config[SettingsRowValue])
+        assertEquals("Off", rows().getValue("Live Loops").config[SettingsRowValue])
         assertEquals(com.aurix.studio.data.prefs.CanvasKinds(false, false), com.aurix.studio.data.prefs.CanvasKinds.shown(stored))
         assertTrue(rows().getValue("Animated covers").config[SettingsRowChanged])
     }
@@ -553,9 +553,9 @@ class PlayerPageTest {
         fun line(t: String) = mine.single { it.title == t }
         // Animated covers and Canvas each have their line, always there; the old names still find them.
         assertEquals(null, line("Animated covers").needs)
-        assertEquals(null, line("Canvas").needs)
+        assertEquals(null, line("Live Loops").needs)
         assertTrue(com.aurix.studio.ui.screens.SettingsIndex.search("animated covers").any { it.title == "Animated covers" && it.page == SettingsPageId.PLAYER })
-        assertTrue(com.aurix.studio.ui.screens.SettingsIndex.search("use music videos").any { it.title == "Canvas" && it.page == SettingsPageId.PLAYER })
+        assertTrue(com.aurix.studio.ui.screens.SettingsIndex.search("use music videos").any { it.title == "Live Loops" && it.page == SettingsPageId.PLAYER })
         assertTrue(com.aurix.studio.ui.screens.SettingsIndex.search("fill the player").any { it.title == "Where it shows" && it.page == SettingsPageId.PLAYER })
         assertFalse("no line of its own any more", mine.any { it.title == "Use music videos" })
         val d = AppSettings()

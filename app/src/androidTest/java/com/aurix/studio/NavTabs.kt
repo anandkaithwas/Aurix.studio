@@ -10,7 +10,7 @@ import androidx.compose.ui.test.junit4.ComposeTestRule
 
 /**
  * The tab [name] in the tab bar (or the rail on a wide window), and only there: a page can show a clickable of the same
- * name (Settings → Recommendations & history has a "Replay" jump chip), and an unscoped matcher tapped that instead.
+ * name (Settings → Recommendations & history has a jump chip of the same name), and an unscoped matcher tapped that instead.
  */
 fun navTab(name: String): SemanticsMatcher =
     (hasText(name) or hasContentDescription(name)) and hasClickAction() and hasAnyAncestor(hasTestTag(NAV_TABS_TAG))

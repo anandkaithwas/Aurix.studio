@@ -2515,12 +2515,11 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 length > 0 && ms >= length * 7 / 10 -> c.recFeedback.heard(song.id, song.primaryArtist)
             }
         }
-        // Replay, smart downloads and search taste are about music: episodes aren't counted. Long enough to be a play
+        // Listening counts, smart downloads and search taste are about music: episodes aren't counted. Long enough to be a play
         // (#263: ten seconds unless the listener picked otherwise), and not while history is paused (#296).
         if (song != null && com.aurix.studio.data.HistoryPause.keepsPlay(c.settings.current.behavior, ms, song.isEpisode)) {
             scope.launch(Dispatchers.IO) {
                 c.db.plays().insert(PlayEventEntity(songId = song.id, timestamp = System.currentTimeMillis(), playedMs = ms, source = source, excluded = excluded))
-                c.milestones.afterPlay()
             }
         }
     }

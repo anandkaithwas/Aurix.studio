@@ -155,8 +155,8 @@ class PlayerConn184Test {
         assertTrue("Smart Shuffle carried over", c.queue.smartShuffle.value)
         assertEquals("s5", order().first())
 
-        // A queue Smart Shuffle can't add to (Replay) carries on as plain shuffle.
-        c.player.playQueue(songs(20), 2, QueueSource(QueueKind.REPLAY, "Replay"))
+        // A queue Smart Shuffle can't add to (a list of its own) carries on as plain shuffle.
+        c.player.playQueue(songs(20), 2, QueueSource(QueueKind.OTHER, "Mixed"))
         assertTrue(player.shuffleModeEnabled)
         assertFalse(c.queue.smartShuffle.value)
     }
@@ -190,8 +190,8 @@ class PlayerConn184Test {
         assertTrue("Smart Shuffle carried over", c.queue.smartShuffle.value)
         assertTrue("the service is asked for picks for the new queue (heard $heard)", true in heard)
 
-        // Carried as plain shuffle (Replay can't take picks): nothing is asked, the old picks are dropped.
-        val replay = serviceHears { c.player.playQueue(songs(20), 2, QueueSource(QueueKind.REPLAY, "Replay")) }
+        // Carried as plain shuffle (this queue can't take picks): nothing is asked, the old picks are dropped.
+        val replay = serviceHears { c.player.playQueue(songs(20), 2, QueueSource(QueueKind.OTHER, "Mixed")) }
         assertTrue(player.shuffleModeEnabled)
         assertEquals(listOf(false), replay)
 

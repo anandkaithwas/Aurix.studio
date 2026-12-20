@@ -38,7 +38,7 @@ class ReleaseCheckLooks {
     private val colors = setOf("accent", "accent_light", "surface_color", "lyrics_sung_custom", "lyrics_other_custom", "lyrics_bg_color", "lyrics_bg_color2")
     /** Text settings a random value would break or that need a file: left at their defaults. */
     private val skip = setOf("app_font_name", "tab_names", "library_views", "spectrum_stops", "replay_card")
-    private val screens = listOf("HOME", "SEARCH", "LIBRARY", "REPLAY", "SETTINGS", "PLAYER")
+    private val screens = listOf("HOME", "SEARCH", "LIBRARY", "SETTINGS", "PLAYER")
 
     @Test
     fun writeRandomLooks() {

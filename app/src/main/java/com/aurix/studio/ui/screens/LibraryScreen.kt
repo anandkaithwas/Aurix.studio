@@ -269,8 +269,6 @@ fun LibraryScreen(bottomPadding: Dp) {
         if (ids.isEmpty()) return
         scope.launch {
             val removed = runCatching { com.aurix.studio.data.HistoryRemoval.remove(c.db, ids) }.getOrNull() ?: return@launch
-            // Home's Replay card keeps its year a few minutes: read again. (A finished year's kept Rewind stays as it was.)
-            forgetYearSoFar()
             historyUndo = removed
         }
     }
@@ -640,7 +638,7 @@ fun LibraryScreen(bottomPadding: Dp) {
                 }
                 when (tab) {
                     LibTab.PLAYLISTS -> {
-                      // The tiles picked and ordered with the edit button at the top (Settings → Library & Replay too).
+                      // The tiles picked and ordered with the edit button at the top (Settings → Library too).
                       val tilesPart: androidx.compose.foundation.lazy.grid.LazyGridScope.() -> Unit = {
                         settings.library.tiles.forEach { t ->
                             when (t) {
@@ -652,8 +650,7 @@ fun LibraryScreen(bottomPadding: Dp) {
                                         PrismIcons.Phone, asList,
                                     ) { nav.go(Routes.LOCAL) }
                                 }
-                                LibraryTile.REPLAY -> item(key = "tile-replay") { ShortcutTile(tr(R.string.replay_2), tr(R.string.your_listening_recap), if (LibraryTile.HISTORY in settings.library.tiles) PrismIcons.Replay else PrismIcons.History, asList) { nav.go(Routes.REPLAY) } }
-                                // Replay keeps its clock unless History's tile is there too, which takes it (Replay gets its chart).
+                                LibraryTile.DJ -> item(key = "tile-dj") { ShortcutTile(tr(R.string.dj_screen_title), tr(R.string.dj_screen_subtitle), PrismIcons.Turntable, asList) { nav.go(Routes.DJ) } }
                                 LibraryTile.HISTORY -> item(key = "tile-history") {
                                     ShortcutTile(tr(R.string.history), tr(R.string.everything_you_ve_played), PrismIcons.History, asList) {
                                         scope.launch { pager.animateScrollToPage(LibTab.HISTORY.ordinal) }
@@ -961,7 +958,7 @@ fun LibraryScreen(bottomPadding: Dp) {
                 onGone = { historyUndo = null },
             ) { removed ->
                 historyUndo = null
-                scope.launch { runCatching { com.aurix.studio.data.HistoryRemoval.restore(c.db, removed) }; forgetYearSoFar() }
+                scope.launch { runCatching { com.aurix.studio.data.HistoryRemoval.restore(c.db, removed) } }
             }
             }
         }
@@ -1141,7 +1138,7 @@ private fun ShortcutTile(title: String, subtitle: String, icon: ImageVector, asL
 
 /**
  * Edit Library's tiles (Reddit 1.7): tick the ones to show and move them up or down. Changes show at once in Library
- * behind the sheet. Opened from the edit button at the top of Library and from Settings → Library & Replay.
+ * behind the sheet. Opened from the edit button at the top of Library and from Settings → Library.
  */
 @Composable
 fun LibraryTilesSheet(onDismiss: () -> Unit) {

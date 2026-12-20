@@ -9,7 +9,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import com.aurix.studio.AppContainer
 import com.aurix.studio.R
-import com.aurix.studio.data.db.mergeUploads
 import com.aurix.studio.data.foryou.ReleaseRadar
 import com.aurix.studio.data.foryou.YourMusic
 import com.aurix.studio.data.model.AlbumItem
@@ -34,12 +33,11 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
-import java.util.Calendar
 
 /*
  * The TV Home's rows made from your own music (1.8.0, the owner: "I do not see things like Prism Music mixes or Quick
  * picks etc. that match my phone app"), from the same places the phone's Home reads them: Made for you (ForYou's mixes
- * and YourMusic's), On repeat, Repeat rewind, Forgotten favorites, New from your artists, the Replay card, Moods &
+ * and YourMusic's), On repeat, Repeat rewind, Forgotten favorites, New from your artists, Moods &
  * genres, the shortcut tiles, Liked songs, Your top genres, Downloads and your pinned items and rules. Each is only
  * worked out while Home shows it (a hidden row costs nothing), off the main thread, and kept for the session so coming
  * back to Home shows it at once.
@@ -51,14 +49,13 @@ internal object TvHomeOwn {
     /** [picks] were made with YouTube's own Quick picks (not from your listening alone, before the shelves came). */
     @Volatile var picksWithShelves = false
     @Volatile var yours: YourMusic.Sections? = null
-    @Volatile var replay: TvReplay? = null
     @Volatile var moods: List<MoodItem>? = null
     @Volatile var genres: List<Pair<String, List<Song>>>? = null
     private var account: String? = null
     private var known = false
 
     /** Signing out: nothing of the account's is kept (its Quick picks, its moods). */
-    @Synchronized fun clear() { picks = null; picksWithShelves = false; yours = null; replay = null; moods = null; genres = null }
+    @Synchronized fun clear() { picks = null; picksWithShelves = false; yours = null; moods = null; genres = null }
 
     /**
      * Home shows [now]'s rows (null: signed out). Another account than the last (signed in with the phone, switched):
@@ -82,22 +79,6 @@ internal object TvHomeOwn {
  */
 internal object TvHomeOnHome {
     @Volatile var keys: Set<String> = emptySet()
-}
-
-/** The year so far: time listened and the top songs (best first), as of [at]. */
-internal class TvReplay(val at: Long, val ms: Long, val top: List<Song>)
-
-/** How long the Replay card's year counts as fresh. */
-private const val REPLAY_FRESH_MS = 5 * 60_000L
-
-private suspend fun loadReplay(c: AppContainer): TvReplay = withContext(Dispatchers.IO) {
-    val now = System.currentTimeMillis()
-    val start = Calendar.getInstance().apply {
-        set(Calendar.DAY_OF_YEAR, 1); set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
-    }.timeInMillis
-    val ids = runCatching { c.db.plays().topSongs(start, now, 50).mergeUploads().map { it.songId } }.getOrDefault(emptyList())
-    val byId = runCatching { c.db.songs().getAll(ids).associateBy { it.id } }.getOrDefault(emptyMap())
-    TvReplay(now, runCatching { c.db.plays().totalMs(start, now) }.getOrDefault(0L), ids.mapNotNull { byId[it]?.toSong() })
 }
 
 /** A row's name: the listener's own name for it (the phone's Customize Home), else Prism's, in their language. */
@@ -180,15 +161,6 @@ internal fun rememberTvOwnRows(
     }.collectAsState(emptyList())
     LaunchedEffect(wantReleases) { if (wantReleases && c.releaseRadar.due()) ReleaseRadar.runSoon(c.app) }
 
-    // The Replay card.
-    val wantReplay = want(HomeSections.REPLAY)
-    val replay by produceState(TvHomeOwn.replay, wantReplay, lastPlayed, account) {
-        if (!wantReplay) return@produceState
-        val have = TvHomeOwn.replay
-        if (have != null && System.currentTimeMillis() - have.at < REPLAY_FRESH_MS) return@produceState
-        runCatching { loadReplay(c) }.getOrNull()?.let { value = it; TvHomeOwn.replay = it }
-    }
-
     // Moods & genres (online).
     val wantMoods = online && want(HomeSections.MOODS)
     val moods by produceState(TvHomeOwn.moods, wantMoods, account) {
@@ -225,8 +197,7 @@ internal fun rememberTvOwnRows(
         }
     }
 
-    val year = remember { Calendar.getInstance().get(Calendar.YEAR) }
-    return remember(holidayCovers, wantHoliday, picks, mixes, yours, releases, replay, moods, liked, downloads, genres, prismLists, recent, own, phone, online, settings.home.playlists, settings.home.shortcuts, settings.home.recentTiles) {
+    return remember(holidayCovers, wantHoliday, picks, mixes, yours, releases, moods, liked, downloads, genres, prismLists, recent, own, phone, online, settings.home.playlists, settings.home.shortcuts, settings.home.recentTiles) {
         buildList {
             if (wantPicks) picks?.let { tvSongRow(HomeSections.QUICK_PICKS, tvRowTitle(phone, HomeSections.QUICK_PICKS), it) }?.let(::add)
             if (wantHoliday) {
@@ -243,13 +214,6 @@ internal fun rememberTvOwnRows(
             if (want(HomeSections.REPEAT_REWIND)) yours?.repeatRewind?.let { tvSongRow(HomeSections.REPEAT_REWIND, tvRowTitle(phone, HomeSections.REPEAT_REWIND), it) }?.let(::add)
             if (want(HomeSections.FORGOTTEN)) yours?.forgotten?.let { tvSongRow(HomeSections.FORGOTTEN, tvRowTitle(phone, HomeSections.FORGOTTEN), it) }?.let(::add)
             if (wantReleases) tvReleaseRow(tvRowTitle(phone, HomeSections.NEW_RELEASES), releases)?.let(::add)
-            if (wantReplay) replay?.let { r ->
-                val top = r.top.firstOrNull()
-                tvReplayRow(
-                    tr(R.string.replay, year), r.ms, com.aurix.studio.ui.screens.hoursAndMinutes(r.ms / 60_000), tr(R.string.listened_this_year),
-                    r.top, top?.let { tr(R.string.your_top_song, it.artists.joinToString { a -> a.name }) },
-                )
-            }?.let(::add)
             if (wantMoods) moods?.let { tvMoodRow(tvRowTitle(phone, HomeSections.MOODS), it) }?.let(::add)
             if (want(HomeSections.GREETING)) {
                 val likedList = TvPlayList(tr(R.string.liked_songs), liked.filter(offline)).takeIf { HomeShortcut.LIKED in settings.home.shortcuts }

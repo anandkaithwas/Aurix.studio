@@ -28,7 +28,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
-/** #521 (1.8.8.5 L11): a Speed dial tile can be removed (hold → Remove from Speed dial), and stays away after Home refreshes. */
+/** #521 (1.8.8.5 L11): a Speed dial tile can be removed (hold → Remove from Quick Grid), and stays away after Home refreshes. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w400dp-h800dp", application = Application::class)
 class SpeedDialRemoveTest {
@@ -67,8 +67,8 @@ class SpeedDialRemoveTest {
             }
         }
         compose.onNodeWithText("Album y2").performTouchInput { longClick() }
-        compose.waitUntil(5_000) { compose.onAllNodesWithText("Remove from Speed dial").fetchSemanticsNodes().isNotEmpty() }
-        compose.onAllNodesWithText("Remove from Speed dial")[0].performScrollTo().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Remove from Quick Grid").fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodesWithText("Remove from Quick Grid")[0].performScrollTo().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         compose.waitUntil(5_000) { removed != null }
         assertEquals("y2", removed?.id)
     }

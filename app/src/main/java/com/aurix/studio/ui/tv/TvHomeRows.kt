@@ -120,26 +120,6 @@ fun tvMoodRow(title: String, moods: List<MoodItem>): TvOwnRow? =
     moods.take(12).takeIf { it.isNotEmpty() }?.let { TvOwnRow(TvHomeRow(HomeSections.MOODS, title, it)) }
 
 /**
- * The Replay card on the TV: your year's time listened (OK plays the year's top songs) and your top song. Nothing until
- * there's [MIN_REPLAY_MS] of listening, as on the phone.
- */
-fun tvReplayRow(title: String, msListened: Long, total: String, listened: String, topSongs: List<Song>, topSongLine: String?): TvOwnRow? {
-    if (msListened < MIN_REPLAY_MS || topSongs.isEmpty()) return null
-    val top = topSongs.first()
-    val items = listOfNotNull(
-        PlaylistItem(TV_PLAY + "replay", total, listened, top.thumbnail),
-        topSongLine?.let { PlaylistItem(TV_PLAY + "replay:top", top.title, it, top.thumbnail) },
-    )
-    return TvOwnRow(
-        TvHomeRow(HomeSections.REPLAY, title, items),
-        mapOf(TV_PLAY + "replay" to TvPlayList(title, topSongs), TV_PLAY + "replay:top" to TvPlayList(top.title, listOf(top))),
-    )
-}
-
-/** As the phone's Replay card: a year with less listening than this has no card. */
-const val MIN_REPLAY_MS = 60_000L
-
-/**
  * The shortcut tiles: your liked songs and downloads (each plays), your pinned playlists, and the albums you played
  * last (each opens). [likedTitle]/[downloadsTitle] with their counts as second lines.
  */

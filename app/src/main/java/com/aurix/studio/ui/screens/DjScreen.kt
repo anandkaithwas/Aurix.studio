@@ -33,9 +33,12 @@ import com.aurix.studio.playback.DjFlow
 import com.aurix.studio.playback.DjProgress
 import com.aurix.studio.playback.DjStatus
 import com.aurix.studio.playback.QueueEntry
+import com.aurix.studio.playback.QueueKind
+import com.aurix.studio.playback.QueueSource
 import com.aurix.studio.tr
 import com.aurix.studio.ui.components.Artwork
 import com.aurix.studio.ui.components.ChoiceFlow
+import com.aurix.studio.ui.components.PrismButton
 import com.aurix.studio.ui.components.PrismOutlinedButton
 import com.aurix.studio.ui.components.PrismSwitch
 import com.aurix.studio.ui.components.PrismTextButton
@@ -48,6 +51,9 @@ import com.aurix.studio.ui.theme.PrismIcons
 /** The fewest songs a DJ set can be made of. */
 private const val MIN_SET = 2
 
+/** How many liked songs a first set is made of. */
+private const val STARTERS = 50
+
 /** What the AI DJ page shows. */
 data class DjScreenState(
     val on: Boolean = false,
@@ -58,7 +64,10 @@ data class DjScreenState(
     val playing: Boolean = false,
     /** The songs still to come, in the order they'll play. */
     val upcoming: List<QueueEntry> = emptyList(),
+    /** Songs a first set can be made of while nothing's queued: your own mix, or what you've liked. */
+    val starters: List<Song> = emptyList(),
 ) {
+    val canStart: Boolean get() = !canTurnOn && starters.size >= MIN_SET
     val canTurnOn: Boolean get() = queueSize >= MIN_SET
 }
 
@@ -67,6 +76,8 @@ class DjScreenActions(
     val setOn: (Boolean) -> Unit = {},
     val setFlow: (DjFlow) -> Unit = {},
     val newSet: () -> Unit = {},
+    /** Queues the starters as a DJ set and plays it. */
+    val start: () -> Unit = {},
     /** Looks at the songs again; true: mobile data may be used for it. */
     val rescan: (Boolean) -> Unit = {},
     val previous: () -> Unit = {},
@@ -86,28 +97,35 @@ fun DjScreen(bottomPadding: Dp) {
     val current by player.currentSong.collectAsState()
     val playing by player.isPlaying.collectAsState()
     val upNext by player.upNext.collectAsState()
+    val mixes by c.forYou.mixes.collectAsState()
+    val liked by c.library.likedShown.collectAsState()
+    val mix = remember(mixes) { mixes.orEmpty().firstOrNull { it.songs.size >= MIN_SET } }
+    val starters = remember(mix, liked) { mix?.songs ?: liked.shuffled().take(STARTERS) }
     val upcoming = remember(queue, upNext) { queue.associateBy { it.index }.let { byIndex -> upNext.mapNotNull(byIndex::get) } }
     DjScreenContent(
-        DjScreenState(on, progress, settings.djFlow, queue.size, current, playing, upcoming),
+        DjScreenState(on, progress, settings.djFlow, queue.size, current, playing, upcoming, starters),
         DjScreenActions(
             setOn = player::setDjMode,
             setFlow = { c.settings.setDjFlow(it) },
             newSet = { c.dj.newSet() },
+            start = { player.playDjSet(starters, QueueSource(QueueKind.PLAYLIST, mix?.title ?: tr(R.string.liked_songs), originId = mix?.id)) },
             rescan = { c.dj.rescan(allowData = it) },
             previous = { player.previous() },
             togglePlay = { player.togglePlay() },
             next = { player.next() },
         ),
         bottomPadding,
+        // Among the tabs it is a page of its own, with nowhere to go back to.
+        showBack = com.aurix.studio.data.prefs.NavTab.DJ !in settings.navTabs,
     )
 }
 
 @Composable
-internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPadding: Dp) {
+internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPadding: Dp, showBack: Boolean = true) {
     val ui = LocalUi.current
     SubPage(
         tr(R.string.dj_screen_title), bottomPadding, Modifier.testTag("aiDjScreen"),
-        subtitle = tr(R.string.dj_screen_subtitle), horizontalPadding = 20.dp, spacing = ui.gap(14.dp),
+        subtitle = tr(R.string.dj_screen_subtitle), horizontalPadding = 20.dp, spacing = ui.gap(14.dp), showBack = showBack,
     ) {
         item(key = "engine") { Engine(s, act) }
         item(key = "energy") {
@@ -160,6 +178,7 @@ private fun Engine(s: DjScreenState, act: DjScreenActions) {
                 )
             }
             Quiet(if (s.canTurnOn) tr(R.string.dj_screen_queue_ready, s.queueSize) else tr(R.string.a_dj_set_needs_more_than))
+            if (s.canStart) PrismButton(onClick = act.start, Modifier.testTag("aiDjStart")) { Label(PrismIcons.Play, tr(R.string.dj_screen_new_set)) }
             if (s.on) {
                 val (status, offerData) = DjStatus.of(s.progress)
                 if (s.progress != null && s.progress.all > 0) Text(status, Modifier.testTag("aiDjStatus"), style = MaterialTheme.typography.bodyMedium)

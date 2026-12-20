@@ -32,21 +32,17 @@ object SupportAsks {
     private const val DAY_MS = 86_400_000L
 
     /** The kinds of ask. [WHATS_NEW] is one per release: its mark carries the release's versionCode. */
-    enum class Kind { HOME_HOURS, REPLAY, REWIND, WHATS_NEW }
+    enum class Kind { HOME_HOURS, WHATS_NEW }
 
     /** One ask; [key] is its "shown" mark. */
     data class Ask(val kind: Kind, val version: Int = 0) {
         val key: String get() = when (kind) {
             Kind.HOME_HOURS -> "home_hours"
-            Kind.REPLAY -> "replay_month"
-            Kind.REWIND -> "rewind_year"
             Kind.WHATS_NEW -> "whats_new_$version"
         }
     }
 
     val HOME = Ask(Kind.HOME_HOURS)
-    val REPLAY = Ask(Kind.REPLAY)
-    val REWIND = Ask(Kind.REWIND)
     fun whatsNew(version: Int) = Ask(Kind.WHATS_NEW, version)
 
     /** Everything [due] looks at. Times are epoch milliseconds; [lastAskAt] 0 is "never". */

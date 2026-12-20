@@ -225,7 +225,7 @@ class SmoothScrollingTest {
     @Test fun infoMentionsPerformanceModeAndBatterySaver() {
         val text = RuntimeEnvironment.getApplication().getString(R.string.smooth_scrolling_info)
         assertTrue("keeps existing explanation", text.contains("fastest refresh rate"))
-        assertTrue("mentions Performance mode: $text", text.contains("Performance mode"))
+        assertTrue("mentions Performance mode: $text", text.contains("Lite mode"))
         assertTrue("mentions battery saver: $text", text.contains("battery saver", ignoreCase = true))
     }
 

@@ -17,7 +17,6 @@ import com.aurix.studio.data.db.PlayEventEntity
 import com.aurix.studio.ui.support.SupportAsks
 import com.aurix.studio.ui.support.SupportHomeCard
 import com.aurix.studio.ui.support.SupportMarks
-import com.aurix.studio.ui.support.SupportStoryLine
 import com.aurix.studio.ui.support.SupportTags
 import com.aurix.studio.ui.support.SupportWhatsNewLine
 import com.aurix.studio.ui.theme.LocalAppSettings
@@ -37,8 +36,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 /**
- * 1.8.7.6, the three asks as they draw (plan-1.8.7.6 §4.1 S4–S6): the 100-hour card on Home, the line at the end of a
- * Replay or Rewind, and the line on a release's last What's new card. Each shows when [SupportAsks.due] says so, is
+ * 1.8.7.6, the asks as they draw (plan-1.8.7.6 §4.1 S4–S6): the 100-hour card on Home and the line on a release's last What's new card. Each shows when [SupportAsks.due] says so, is
  * marked as shown, opens only Ko-fi, and is never drawn with "I've supported Prism" on.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -87,8 +85,6 @@ class SupportLinesTest {
                     CompositionLocalProvider(LocalAppSettings provides s) {
                         Column {
                             when (what) {
-                                1 -> SupportStoryLine(rewind = false)
-                                2 -> SupportStoryLine(rewind = true)
                                 3 -> SupportWhatsNewLine(67, current = false)
                                 4 -> SupportWhatsNewLine(67, current = true)
                                 5 -> SupportHomeCard(otherOffer)
@@ -106,28 +102,6 @@ class SupportLinesTest {
     private fun marks() = SupportMarks(app).shown()
     private fun again(what: Int) { swap!!(0); compose.waitForIdle(); swap!!(what); compose.waitForIdle() }
 
-    @Test fun replaysLineOnceAndRewindsOnce() {
-        show(1)
-        assertEquals(1, drawn(SupportTags.STORY_LINE))
-        assertEquals(setOf(SupportAsks.REPLAY.key), marks())
-        compose.onNode(hasText(tr(R.string.support_prism))).performClick()
-        assertEquals(listOf(SupportAsks.KOFI_URL), opened)
-        // The next Replay: gone.
-        again(1)
-        assertEquals(0, drawn(SupportTags.STORY_LINE))
-        // The year's Rewind has its own once, but not on the same day as the Replay's.
-        again(2)
-        assertEquals("not two asks in a day", 0, drawn(SupportTags.STORY_LINE))
-        SupportMarks.testNow = System.currentTimeMillis() + 86_400_000L
-        try {
-            again(2)
-            assertEquals(1, drawn(SupportTags.STORY_LINE))
-            assertEquals(setOf(SupportAsks.REPLAY.key, SupportAsks.REWIND.key), marks())
-            again(2)
-            assertEquals(0, drawn(SupportTags.STORY_LINE))
-        } finally { SupportMarks.testNow = null }
-    }
-
     @Test fun whatsNewLineOnlyWhenItsCardIsOnScreen() {
         show(3)
         assertEquals("a card beside the one on screen doesn't ask", 0, drawn(SupportTags.WHATS_NEW_LINE))
@@ -144,10 +118,10 @@ class SupportLinesTest {
         waitFor { container.settings.stored.value.behavior.supported }
         hundredHours()
         show(0)
-        for (what in 1..5) {
+        for (what in 3..5) {
             again(what)
             compose.waitForIdle()
-            assertEquals(0, drawn(SupportTags.STORY_LINE) + drawn(SupportTags.WHATS_NEW_LINE) + drawn(SupportTags.HOME_CARD))
+            assertEquals(0, drawn(SupportTags.WHATS_NEW_LINE) + drawn(SupportTags.HOME_CARD))
         }
         assertTrue(marks().isEmpty())
     }

@@ -35,7 +35,7 @@ class SupportAsksTest {
         now = now, installedAt = installed, onboarded = true, supported = false, listenedMs = SupportAsks.HOURS_MS, zone = zone,
     )
 
-    private val all = listOf(SupportAsks.HOME, SupportAsks.REPLAY, SupportAsks.REWIND, SupportAsks.whatsNew(67))
+    private val all = listOf(SupportAsks.HOME, SupportAsks.whatsNew(67), SupportAsks.whatsNew(68))
 
     @org.junit.Before fun supportOn() { SupportAsks.enabled = true }
 
@@ -77,10 +77,9 @@ class SupportAsksTest {
             // Its mark is its own: the others are still due.
             for (b in all - a) assertTrue("${b.key} after ${a.key}", SupportAsks.due(b, shown))
         }
-        // A monthly Replay's and the year's Rewind's are two marks; each release's What's new line is its own.
-        assertTrue(SupportAsks.due(SupportAsks.REWIND, ready().copy(shown = setOf(SupportAsks.REPLAY.key))))
+        // Each release's What's new line is its own.
         assertTrue(SupportAsks.due(SupportAsks.whatsNew(68), ready().copy(shown = setOf(SupportAsks.whatsNew(67).key))))
-        assertEquals(4, all.map { it.key }.toSet().size)
+        assertEquals(3, all.map { it.key }.toSet().size)
     }
 
     @Test fun neverTwoAsksOnOneDay() {
@@ -88,15 +87,15 @@ class SupportAsksTest {
         val morning = at(20, 8)
         val s = ready(now = at(20, 23, 59)).copy(lastAskKey = SupportAsks.whatsNew(67).key, lastAskAt = morning, shown = setOf(SupportAsks.whatsNew(67).key))
         assertFalse(SupportAsks.due(SupportAsks.HOME, s))
-        assertFalse(SupportAsks.due(SupportAsks.REPLAY, s))
+        assertFalse(SupportAsks.due(SupportAsks.whatsNew(68), s))
         assertTrue("tomorrow", SupportAsks.due(SupportAsks.HOME, s.copy(now = at(21, 0, 0))))
         // The Home card seen this morning and not answered may stay on today (it is the same ask).
         val seen = ready(now = at(20, 18)).copy(lastAskKey = SupportAsks.HOME.key, lastAskAt = morning)
         assertTrue(SupportAsks.due(SupportAsks.HOME, seen))
-        assertFalse("but no other ask that day", SupportAsks.due(SupportAsks.REPLAY, seen))
+        assertFalse("but no other ask that day", SupportAsks.due(SupportAsks.whatsNew(68), seen))
         // A calendar day, in the phone's zone: 23:30 and 00:30 are two days.
         val late = ready(now = at(21, 0, 30)).copy(lastAskKey = SupportAsks.HOME.key, lastAskAt = at(20, 23, 30))
-        assertTrue(SupportAsks.due(SupportAsks.REPLAY, late))
+        assertTrue(SupportAsks.due(SupportAsks.whatsNew(68), late))
     }
 
     @Test fun theHomeCardWaitsFor100HoursOfThisPhonesListening() {
@@ -104,12 +103,12 @@ class SupportAsksTest {
         assertTrue(SupportAsks.due(SupportAsks.HOME, ready().copy(listenedMs = SupportAsks.HOURS_MS)))
         assertEquals(360_000_000L, SupportAsks.HOURS_MS)
         // The other asks don't count hours.
-        assertTrue(SupportAsks.due(SupportAsks.REPLAY, ready().copy(listenedMs = 0)))
+        assertTrue(SupportAsks.due(SupportAsks.whatsNew(68), ready().copy(listenedMs = 0)))
     }
 
     @Test fun theHomeCardNeverBesideAnotherOffer() {
         assertFalse(SupportAsks.due(SupportAsks.HOME, ready().copy(otherHomeOffer = true)))
-        assertTrue("the other asks aren't on Home", SupportAsks.due(SupportAsks.REWIND, ready().copy(otherHomeOffer = true)))
+        assertTrue("the other asks aren't on Home", SupportAsks.due(SupportAsks.whatsNew(68), ready().copy(otherHomeOffer = true)))
     }
 
     // ------------------------------------------------------------------ The marks on the phone
@@ -126,14 +125,14 @@ class SupportAsksTest {
         marks.stamp(SupportAsks.HOME)
         s = marks.state(onboarded = true, supported = false, listenedMs = SupportAsks.HOURS_MS, tv = false)
         assertTrue(SupportAsks.due(SupportAsks.HOME, s.copy(zone = ZoneId.systemDefault())))
-        assertFalse(SupportAsks.due(SupportAsks.REPLAY, s))
+        assertFalse(SupportAsks.due(SupportAsks.whatsNew(68), s))
         // Answered: gone for good, also tomorrow and with a fresh store object.
         marks.end(SupportAsks.HOME)
         SupportMarks.testNow = at(25)
         s = SupportMarks(app).state(onboarded = true, supported = false, listenedMs = SupportAsks.HOURS_MS, tv = false)
         assertEquals(setOf(SupportAsks.HOME.key), s.shown)
         assertFalse(SupportAsks.due(SupportAsks.HOME, s))
-        assertTrue(SupportAsks.due(SupportAsks.REPLAY, s))
+        assertTrue(SupportAsks.due(SupportAsks.whatsNew(68), s))
     }
 
     /** The marks go in a backup with the settings and come back with a restore; the switch travels as a setting. */
@@ -144,7 +143,7 @@ class SupportAsksTest {
         SupportMarks.testNow = at(20)
         val marks = SupportMarks(app)
         marks.end(SupportAsks.HOME)
-        marks.end(SupportAsks.REWIND)
+        marks.end(SupportAsks.whatsNew(68))
         // Written through (apply is lazy): a commit writes what's in memory.
         app.getSharedPreferences(SupportMarks.PREFS, 0).edit().commit()
         val file = File(data, "shared_prefs/${SupportMarks.PREFS}.xml")

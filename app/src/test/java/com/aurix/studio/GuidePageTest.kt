@@ -86,14 +86,14 @@ class GuidePageTest {
     private fun shown(text: String) = compose.onAllNodes(hasText(text)).fetchSemanticsNodes().size
     private fun top(text: String) = compose.onAllNodes(hasText(text)).fetchSemanticsNodes().first().boundsInRoot.top
 
-    @Test fun theEightTopicsInOrderWithFirstStepsAtTheTop() {
+    @Test fun theTopicsInOrderWithFirstStepsAtTheTop() {
         var firstSteps = 0
         val opened = ArrayList<TourTopic>()
         show { GuideContent(0.dp, onFirstSteps = { firstSteps++ }) { opened += it } }
-        assertEquals(8, count(GuideTags.TOPIC))
+        assertEquals(TourTopic.entries.size, count(GuideTags.TOPIC))
         val names = listOf(
             R.string.guide_topic_playing, R.string.guide_topic_lyrics, R.string.guide_topic_library, R.string.guide_topic_finding,
-            R.string.guide_topic_sound, R.string.guide_topic_looks, R.string.guide_topic_replay, R.string.guide_topic_devices,
+            R.string.guide_topic_sound, R.string.guide_topic_looks, R.string.guide_topic_devices,
         ).map { tr(it) }
         assertEquals(names, TourTopic.entries.map { it.title })
         // (A row's words may be merged into the row that carries the tag.)
@@ -116,7 +116,7 @@ class GuidePageTest {
     @Test fun noFirstStepsCardWithoutFirstSteps() {
         show { GuideContent(0.dp, onFirstSteps = null) {} }
         assertEquals(0, count(GuideTags.FIRST_STEPS))
-        assertEquals(8, count(GuideTags.TOPIC))
+        assertEquals(TourTopic.entries.size, count(GuideTags.TOPIC))
     }
 
     @Test fun theSearchLineNarrowsTheTopics() {
@@ -124,7 +124,6 @@ class GuidePageTest {
         assertEquals(TourTopic.entries, guideTopics(" "))
         assertEquals(listOf(TourTopic.SOUND), guideTopics(tr(R.string.guide_topic_sound_line)))
         assertTrue(TourTopic.LOOKS in guideTopics(tr(R.string.tour_186_canvas_title)))
-        assertTrue(TourTopic.REPLAY in guideTopics(tr(R.string.tour_185_rewind_title).uppercase()))
         assertEquals(emptyList<TourTopic>(), guideTopics("zqxwv"))
 
         show { GuideContent(0.dp, onFirstSteps = null) {} }

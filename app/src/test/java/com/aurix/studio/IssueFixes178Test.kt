@@ -107,29 +107,6 @@ class IssueFixes178Test {
         assertEquals(-1, com.aurix.studio.playback.QueueEdit.plan(4, listOf(3), -1) { _, _ -> 2 }.autoplayStart)
     }
 
-    /** Q11 (#149): Replay for any month and any days; a pick survives being saved and read back. */
-    @Test fun replayForAnyDates() {
-        val zone = java.time.ZoneId.systemDefault()
-        fun ms(d: java.time.LocalDate) = d.atStartOfDay(zone).toInstant().toEpochMilli()
-        val march = com.aurix.studio.ui.screens.Period.monthOf(2025, 2)
-        assertEquals(march, com.aurix.studio.ui.screens.Period.of(march.key))
-        val (a, b) = com.aurix.studio.ui.screens.range(march)
-        assertEquals(ms(java.time.LocalDate.of(2025, 3, 1)), a)
-        assertEquals(ms(java.time.LocalDate.of(2025, 4, 1)) - 1, b)
-        // Picked either way round, the days are in order; the last day counts whole.
-        val first = java.time.LocalDate.of(2025, 6, 10).toEpochDay()
-        val last = java.time.LocalDate.of(2025, 6, 12).toEpochDay()
-        val days = com.aurix.studio.ui.screens.Period.days(last, first)
-        assertEquals(days, com.aurix.studio.ui.screens.Period.of(days.key))
-        val (from, to) = com.aurix.studio.ui.screens.range(days)
-        assertEquals(ms(java.time.LocalDate.of(2025, 6, 10)), from)
-        assertEquals(ms(java.time.LocalDate.of(2025, 6, 13)) - 1, to)
-        // The old keys still read as before.
-        assertEquals(com.aurix.studio.ui.screens.Period.year(2024), com.aurix.studio.ui.screens.Period.of("y2024"))
-        assertEquals(com.aurix.studio.ui.screens.Period.DAYS30, com.aurix.studio.ui.screens.Period.of("DAYS30"))
-        assertEquals(com.aurix.studio.ui.screens.Period.TODAY, com.aurix.studio.ui.screens.Period.of("TODAY"))
-    }
-
     @Test fun theMainEndpointIsUsedWhenItAnswers() = runBlocking {
         val google = FakeGoogle(dict = 500)
         val t = LyricsTranslator(OkHttpClient.Builder().addInterceptor(google).build()).translate(lines, "es")

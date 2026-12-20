@@ -56,9 +56,9 @@ class SolidColorBackdropTest {
     fun performanceModeKeepsAColorAndStillDropsDesigns() {
         val e = AppSettings(
             performanceMode = true,
-            backdrops = mapOf("HOME" to "COLOR|#1A2B3C", "SEARCH" to "SILK", "LIBRARY" to "AURORA", "REPLAY" to "PHOTO|/data/p.jpg", "PLAYER" to "COLOR|#FFFFFF"),
+            backdrops = mapOf("HOME" to "COLOR|#1A2B3C", "SEARCH" to "SILK", "LIBRARY" to "AURORA", "SETTINGS" to "PHOTO|/data/p.jpg", "PLAYER" to "COLOR|#FFFFFF"),
         ).effective()
-        assertEquals(mapOf("HOME" to "COLOR|#1A2B3C", "REPLAY" to "PHOTO|/data/p.jpg", "PLAYER" to "COLOR|#FFFFFF"), e.backdrops)
+        assertEquals(mapOf("HOME" to "COLOR|#1A2B3C", "SETTINGS" to "PHOTO|/data/p.jpg", "PLAYER" to "COLOR|#FFFFFF"), e.backdrops)
     }
 
     @Test

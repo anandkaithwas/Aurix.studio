@@ -19,7 +19,6 @@ import com.aurix.studio.ui.tv.tvGenreRow
 import com.aurix.studio.ui.tv.tvMixRow
 import com.aurix.studio.ui.tv.tvMoodRow
 import com.aurix.studio.ui.tv.tvReleaseRow
-import com.aurix.studio.ui.tv.tvReplayRow
 import com.aurix.studio.ui.tv.tvSongRow
 import com.aurix.studio.ui.tv.tvTilesRow
 import com.aurix.studio.ui.tv.tvTopGenres
@@ -79,19 +78,6 @@ class TvHomeOwnRowsTest {
         assertNull(tvMoodRow("Moods & genres", emptyList()))
     }
 
-    @Test fun theReplayCardIsTheYearsTimeAndTopSong() {
-        val top = listOf(song(5), song(6))
-        val row = tvReplayRow("Replay 2026", 3_600_000L * 30, "30h 0m", "Listened this year", top, "Your top song · Artist 5")!!
-        assertEquals(HomeSections.REPLAY, row.row.key)
-        assertEquals(listOf("30h 0m", "Song 5"), row.row.items.map { it.title })
-        // The time plays the year's top songs; the top song plays itself.
-        assertEquals(listOf("s5", "s6"), row.plays.getValue(TV_PLAY + "replay").songs.map { it.id })
-        assertEquals(listOf("s5"), row.plays.getValue(TV_PLAY + "replay:top").songs.map { it.id })
-        // Under a minute of listening (as on the phone), or nothing played: no card.
-        assertNull(tvReplayRow("Replay 2026", 30_000L, "0h 0m", "Listened this year", top, null))
-        assertNull(tvReplayRow("Replay 2026", 3_600_000L, "1h 0m", "Listened this year", emptyList(), null))
-    }
-
     @Test fun theTilesAreLikedSongsDownloadsPinsAndRecentAlbums() {
         val pinned = listOf(PlaylistItem("prism:road", "Road trip", "Playlist", null))
         val albums = listOf(AlbumItem("MPREb_9", "Album 9", "Artist 9", null))
@@ -119,11 +105,11 @@ class TvHomeOwnRowsTest {
         fun r(key: String) = TvHomeRow(key, key, emptyList())
         val rows = listOf(
             r(HomeSections.shelfKey("Mixed for you")), r(HomeSections.pinKey("album", "x")), r(HomeSections.RECENT),
-            r(HomeSections.MADE_FOR_YOU), r(HomeSections.QUICK_PICKS), r(HomeSections.shelfKey("Throwbacks")), r(HomeSections.REPLAY),
+            r(HomeSections.MADE_FOR_YOU), r(HomeSections.QUICK_PICKS), r(HomeSections.shelfKey("Throwbacks")), r(HomeSections.GREETING),
         )
         assertEquals(
             listOf(
-                HomeSections.REPLAY, HomeSections.QUICK_PICKS, HomeSections.MADE_FOR_YOU, HomeSections.RECENT,
+                HomeSections.GREETING, HomeSections.QUICK_PICKS, HomeSections.MADE_FOR_YOU, HomeSections.RECENT,
                 HomeSections.pinKey("album", "x"), HomeSections.shelfKey("Mixed for you"), HomeSections.shelfKey("Throwbacks"),
             ),
             tvAllRows(rows).map { it.key },
