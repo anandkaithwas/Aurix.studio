@@ -257,7 +257,7 @@ internal fun androidx.compose.foundation.lazy.LazyListScope.moodSections(
         item(key = "mh:$g") { SectionHeader(if (g == 0) tr(R.string.moods_genres_for_you) else title, onMore = onMore) }
         tiles.chunked(2).forEachIndexed { i, pair ->
             item(key = "m:$g:$i") {
-                Row(Modifier.padding(horizontal = 16.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(Modifier.padding(horizontal = 16.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     pair.forEach { mood -> PrismMoodTile(mood, Modifier.weight(1f)) { onMood(mood) } }
                     if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
@@ -286,34 +286,10 @@ private fun rememberYourArtists(): List<ArtistItem> {
     return list
 }
 
-/** The simple patterns mood tiles wear, one per mood (by its name), so a mood keeps its look. */
-private val MOOD_PATTERNS = listOf(
-    BackdropKind.WAVES, BackdropKind.DIAMONDS, BackdropKind.RIPPLES, BackdropKind.ZIGZAG, BackdropKind.HALFTONE,
-    BackdropKind.CROSSES, BackdropKind.SCALES, BackdropKind.PINSTRIPE,
-)
-
-/** A mood or genre, drawn by Prism: its color deepening down the tile, a quiet pattern, and the split light's hairline. */
+/** A mood or genre on Search and Explore: a record in its sleeve ([com.aurix.studio.ui.components.MoodTile]). */
 @Composable
-internal fun PrismMoodTile(mood: MoodItem, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    val ui = com.aurix.studio.ui.theme.LocalUi.current
-    val dark = com.aurix.studio.ui.theme.LocalIsDark.current
-    val base = Color(mood.color or 0xFF000000).lit()
-    val pattern = remember(mood.title) { MOOD_PATTERNS[Math.floorMod(mood.title.hashCode(), MOOD_PATTERNS.size)] }
-    Box(modifier.height(88.dp).clip(ui.tile).clickable(onClickLabel = mood.title, onClick = onClick)) {
-        Canvas(Modifier.fillMaxSize()) {
-            drawRect(Brush.linearGradient(listOf(base, base.copy(alpha = 0.55f).compositeOver(Color.Black)), Offset.Zero, Offset(size.width, size.height)))
-            drawPattern(pattern, Color.Transparent, Color.White, Color.White, dark = true, t = 0f, density = density, glow = 0f)
-            drawRect(
-                Brush.horizontalGradient(*PrismTokens.spectrumColors(dark).toTypedArray(), startX = 0f, endX = size.width),
-                Offset(0f, size.height - 2.dp.toPx()), Size(size.width, 2.dp.toPx()),
-            )
-        }
-        Text(
-            mood.title, color = Color.White, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Medium,
-            maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.BottomStart).padding(12.dp),
-        )
-    }
-}
+internal fun PrismMoodTile(mood: MoodItem, modifier: Modifier = Modifier, onClick: () -> Unit) =
+    com.aurix.studio.ui.components.MoodTile(mood, modifier.height(92.dp), onClick)
 
 /** Show, hide and order Search's sections. */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)

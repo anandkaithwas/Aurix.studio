@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
@@ -25,6 +26,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -37,10 +40,13 @@ import com.aurix.studio.playback.DjProgress
 import com.aurix.studio.playback.QueueEntry
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Navigator
+import com.aurix.studio.ui.screens.DeckSides
+import com.aurix.studio.ui.screens.DjReading
 import com.aurix.studio.ui.screens.DjScreen
 import com.aurix.studio.ui.screens.DjScreenActions
 import com.aurix.studio.ui.screens.DjScreenContent
 import com.aurix.studio.ui.screens.DjScreenState
+import com.aurix.studio.ui.screens.otherDeck
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.PrismTheme
 import org.junit.Assert.assertEquals
@@ -72,6 +78,7 @@ class DjScreenTest {
     private val mixing = DjScreenState(
         on = true, progress = DjProgress(looked = 3, all = 5, keyed = 2, needNetwork = 1), flow = DjFlow.BUILD,
         queueSize = 6, current = set[0].song, playing = true, upcoming = set.drop(1),
+        readings = mapOf("s0" to DjReading(88, "8A"), "s1" to DjReading(128, "10A"), "s2" to DjReading(bpm = 96)),
     )
 
     private fun show(dark: Boolean = true, fontScale: Float = 1f, page: @Composable () -> Unit) {
@@ -149,7 +156,8 @@ class DjScreenTest {
         show { DjScreenContent(mixing, act, 0.dp) }
         compose.onNodeWithTag("aiDjToggle").assertIsOn()
         compose.onNodeWithTag("aiDjStatus").assertExists()
-        for (e in set) compose.onNodeWithText(e.song.title).assertExists()
+        // The next song is on the other deck and first in the list.
+        for (e in set) compose.onAllNodesWithText(e.song.title).assertCountEquals(if (e == set[1]) 2 else 1)
         compose.onNodeWithText(DjFlow.WIND_DOWN.label).performClick()
         compose.onNodeWithText(tr(R.string.dj_screen_new_set)).performClick()
         // A song waits for Wi-Fi: the button offers mobile data instead of a plain new scan.
@@ -159,8 +167,53 @@ class DjScreenTest {
         shot("on-dark")
     }
 
+    /** The crossfader is a control: drawn across it starts the other deck's song, let go early it only springs back. */
+    @Test fun drawingTheCrossfaderAcrossPlaysTheNextSong() {
+        var next = 0
+        show { DjScreenContent(mixing, DjScreenActions(next = { next++ }), 0.dp) }
+        val fader = compose.onNodeWithTag("aiDjCrossfader")
+        fader.performTouchInput { swipe(centerLeft, center) }
+        compose.waitForIdle()
+        assertEquals(0, next)
+        fader.performTouchInput { swipe(centerLeft, centerRight) }
+        compose.waitForIdle()
+        assertEquals(1, next)
+    }
+
+    @Test fun withNoSongAfterThisOneTheCrossfaderDoesNothing() {
+        var next = 0
+        show { DjScreenContent(mixing.copy(upcoming = emptyList(), onOtherDeck = null), DjScreenActions(next = { next++ }), 0.dp) }
+        compose.onNodeWithTag("aiDjCrossfader").performTouchInput { swipe(centerLeft, centerRight) }
+        compose.waitForIdle()
+        assertEquals(0, next)
+        shot("last-song-dark")
+    }
+
+    @Test fun theDecksTakeTurns() {
+        val sides = DeckSides()
+        assertTrue(sides.leftPlays("a", "b"))
+        assertTrue("b starts where it waited", !sides.leftPlays("b", "c"))
+        assertTrue("and c on the left again", sides.leftPlays("c", "d"))
+        assertTrue("the queue moving up first changes nothing", sides.leftPlays("c", "e"))
+        assertTrue("d was waiting a moment ago", !sides.leftPlays("d", "e"))
+        assertTrue("a song picked from elsewhere goes on the deck that plays", !sides.leftPlays("x", "y"))
+        assertTrue("nothing playing: as it was", !sides.leftPlays(null, null))
+    }
+
+    @Test fun theOtherDeckHoldsTheBlendsOtherSong() {
+        val (a, b, d) = set.map { it.song }
+        val find = { id: String -> set.firstOrNull { it.song.id == id }?.song }
+        assertEquals(b, otherDeck(a, b, null, null, find))
+        // An end-of-song blend: the player is on the new song already, the old one fades out on the other deck.
+        assertEquals(a, otherDeck(b, d, "s0", "s1", find))
+        // A skip-blend: the player is still on the old one.
+        assertEquals(d, otherDeck(a, b, "s0", "s2", find))
+        // The queue not moved up yet: never the same song on both.
+        assertEquals(null, otherDeck(b, b, null, null, find))
+    }
+
     @Test fun theSameSongTwiceInTheQueueIsFine() {
-        show { DjScreenContent(mixing.copy(upcoming = listOf(entry(1, "same"), entry(2, "same"))), DjScreenActions(), 0.dp) }
+        show { DjScreenContent(mixing.copy(onOtherDeck = null, upcoming = listOf(entry(1, "same"), entry(2, "same"))), DjScreenActions(), 0.dp) }
         compose.onNodeWithText(entry(2).song.title).assertExists()
     }
 

@@ -34,8 +34,8 @@ data class PrismUi(
     /** Covers' and buttons' shapes (1.7.7, Icons & shapes). */
     val songShape: com.aurix.studio.data.prefs.CoverShape = com.aurix.studio.data.prefs.CoverShape.ROUNDED,
     val albumShape: com.aurix.studio.data.prefs.CoverShape = com.aurix.studio.data.prefs.CoverShape.ROUNDED,
-    val artistShape: com.aurix.studio.data.prefs.CoverShape = com.aurix.studio.data.prefs.CoverShape.CIRCLE,
-    val buttonShape: com.aurix.studio.data.prefs.ButtonShape = com.aurix.studio.data.prefs.ButtonShape.PILL,
+    val artistShape: com.aurix.studio.data.prefs.CoverShape = com.aurix.studio.data.prefs.CoverShape.ROUNDED,
+    val buttonShape: com.aurix.studio.data.prefs.ButtonShape = com.aurix.studio.data.prefs.ButtonShape.ROUNDED,
     /** Prism 1.6's switches, sliders and buttons: Material's, in the accent (1.7.8, Classic controls). */
     val classicControls: Boolean = false,
 ) {
@@ -46,18 +46,20 @@ data class PrismUi(
     /** Vertical room designed at [base] for "Comfortable". */
     fun gap(base: Dp): Dp = base * density
 
-    // Aura × Spectrum (1.7): soft corners. The Corners setting still scales them.
-    val tile: RoundedCornerShape get() = shape(16.dp)
-    val card: RoundedCornerShape get() = shape(22.dp)
-    val art: RoundedCornerShape get() = shape(14.dp)
-    val smallArt: RoundedCornerShape get() = shape(10.dp)
+    // Cut like equipment: panels, keys and sleeves. The Corners setting still scales them.
+    val tile: RoundedCornerShape get() = shape(14.dp)
+    val card: RoundedCornerShape get() = shape(18.dp)
+    val art: RoundedCornerShape get() = shape(10.dp)
+    val smallArt: RoundedCornerShape get() = shape(7.dp)
+    /** A key: header buttons, chips, the lit tab. */
+    val key: RoundedCornerShape get() = shape(11.dp)
 
     /** A song's cover in a list (was [smallArt]). */
-    val songArt: androidx.compose.ui.graphics.Shape get() = CoverShapes.of(songShape, r(10.dp))
+    val songArt: androidx.compose.ui.graphics.Shape get() = CoverShapes.of(songShape, r(7.dp))
     /** An album's or playlist's cover (was [art]). */
-    val albumArt: androidx.compose.ui.graphics.Shape get() = CoverShapes.of(albumShape, r(14.dp))
+    val albumArt: androidx.compose.ui.graphics.Shape get() = CoverShapes.of(albumShape, r(10.dp))
     /** An artist's picture (was always a circle). */
-    val artistArt: androidx.compose.ui.graphics.Shape get() = CoverShapes.of(artistShape, r(14.dp))
+    val artistArt: androidx.compose.ui.graphics.Shape get() = CoverShapes.of(artistShape, r(10.dp))
     /** Prism's buttons: a pill, rounded, or square-cornered. */
     val button: androidx.compose.ui.graphics.Shape get() = when (buttonShape) {
         com.aurix.studio.data.prefs.ButtonShape.PILL -> androidx.compose.foundation.shape.CircleShape
@@ -69,7 +71,7 @@ data class PrismUi(
     val materialShapes: Shapes
         get() = Shapes(
             extraSmall = shape(8.dp), small = shape(12.dp), medium = shape(16.dp),
-            large = shape(22.dp), extraLarge = shape(28.dp),
+            large = shape(18.dp), extraLarge = shape(22.dp),
         )
 
     companion object {
@@ -110,7 +112,7 @@ object AppFonts {
      * phone's font, glyph by glyph. Fraunces is set at a middle optical size (its small sizes jump from light to heavy at 400, too dark beside the rest), without its wonky letters.
      */
     private fun bundled(choice: FontChoice): Pair<Int, Array<FontVariation.Setting>>? = when (choice) {
-        FontChoice.PRISM -> com.aurix.studio.R.font.outfit to emptyArray()
+        FontChoice.PRISM -> com.aurix.studio.R.font.manrope to emptyArray()
         FontChoice.CLEAN -> com.aurix.studio.R.font.manrope to emptyArray()
         FontChoice.GEOMETRIC -> com.aurix.studio.R.font.plus_jakarta_sans to emptyArray()
         FontChoice.AIRY -> com.aurix.studio.R.font.urbanist to emptyArray()
@@ -135,7 +137,10 @@ object AppFonts {
         })
     }
 
-    /** Outfit, Prism's own typeface. */
+    /** Titles' typeface beside [choice]: the app's own pairs Manrope with Urbanist; any other sets its own titles. */
+    fun titles(choice: FontChoice): FontFamily = family(if (choice == FontChoice.PRISM) FontChoice.AIRY else choice)
+
+    /** The app's own typeface (Manrope). */
     val prism: FontFamily get() = family(FontChoice.PRISM)
 
     private val axisCache = HashMap<FontChoice, FontFamily>()

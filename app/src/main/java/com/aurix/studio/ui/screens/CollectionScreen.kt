@@ -8,6 +8,8 @@ import com.aurix.studio.ui.theme.lit
 import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.border
 import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.theme.onSignal
+import com.aurix.studio.ui.theme.signal
 import com.aurix.studio.ui.theme.PrismIcons
 import com.aurix.studio.data.friendlyMessage
 import com.aurix.studio.data.albumFromPhone
@@ -1360,12 +1362,11 @@ private fun Pill(icon: androidx.compose.ui.graphics.vector.ImageVector, label: S
     // outline); Shuffle: a pill of glass. Both in the buttons' shape.
     val outlined = primary && LocalAppSettings.current.shapes.playOutlined
     val filled = primary && !outlined
-    val bg = if (filled) scheme.onSurface else if (outlined) Color.Transparent else frostFill(1.6f)
-    val fg = if (filled) scheme.surface else scheme.onSurface
+    val bg = if (filled) scheme.signal else if (outlined) Color.Transparent else frostFill(1.6f)
+    val fg = if (filled) scheme.onSignal else scheme.onSurface
     val pill = com.aurix.studio.ui.theme.LocalUi.current.button
     Row(
         modifier.height(48.dp)
-            .then(if (filled && enabled) Modifier.shadow(14.dp, pill, ambientColor = Color(0xFFFF4D5E).lit(), spotColor = Color(0xFF7C5CFF).lit()) else Modifier)
             .clip(pill).background(bg)
             .then(
                 when {

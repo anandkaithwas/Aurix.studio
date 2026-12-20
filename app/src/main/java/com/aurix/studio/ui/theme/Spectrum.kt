@@ -110,11 +110,11 @@ object PrismTokens {
         val section = 32.dp
     }
 
-    /** Aura's corners: soft. */
+    /** Corners: equipment, not pebbles. */
     object Radius {
-        val smallArt = 10.dp
-        val art = 14.dp
-        val large = 22.dp
+        val smallArt = 7.dp
+        val art = 10.dp
+        val large = 18.dp
     }
 
     /** Durations in ms; with reduced motion everything becomes a [QUICK] fade. */
@@ -137,14 +137,14 @@ fun Color.lit(): Color {
 
 /** How strong secondary ink, quiet ink and hairlines are at each contrast level (Standard, Medium, High). */
 object InkLevels {
-    val secondary = floatArrayOf(0.60f, 0.72f, 0.84f)
-    val quiet = floatArrayOf(0.38f, 0.52f, 0.68f)
+    val secondary = floatArrayOf(0.66f, 0.76f, 0.86f)
+    val quiet = floatArrayOf(0.44f, 0.56f, 0.70f)
     val line = floatArrayOf(0.09f, 0.14f, 0.22f)
 }
 
-/** Secondary text: 60% ink (firmer with more contrast). */
+/** Secondary text: 66% ink (firmer with more contrast). */
 val ColorScheme.ink2: Color get() = onBackground.copy(alpha = InkLevels.secondary[PrismTokens.contrast.coerceIn(0, 2)])
-/** Tertiary text and quiet icons: 38% ink (firmer with more contrast). */
+/** Tertiary text and quiet icons: 44% ink (firmer with more contrast). */
 val ColorScheme.ink3: Color get() = onBackground.copy(alpha = InkLevels.quiet[PrismTokens.contrast.coerceIn(0, 2)])
 /** Hairlines. */
 val ColorScheme.hairline: Color get() = onBackground.copy(alpha = InkLevels.line[PrismTokens.contrast.coerceIn(0, 2)])
@@ -167,18 +167,15 @@ object SpectrumPresets {
 
     private fun c(vararg v: Long) = v.map { Color(it) }
 
-    /** Prism's own split light, exactly as 1.7 drew it. */
+    /**
+     * Aurix.Studio's own light: the logo's run from cyan to mint. One family rather than a rainbow, so it marks what's lit
+     * without coloring the page. [Light.hues] are seven quiet tile colors white icons read on.
+     */
     val PRISM_LIGHT = Light(
-        colors = listOf(
-            0.00f to Color(0xFFFF4D5E), 0.20f to Color(0xFFFF9F43), 0.38f to Color(0xFFFFD84D),
-            0.56f to Color(0xFF3DDC97), 0.76f to Color(0xFF36B8FF), 1.00f to Color(0xFF7C5CFF),
-        ),
-        deep = listOf(
-            0.00f to Color(0xFFE23347), 0.20f to Color(0xFFE57A12), 0.38f to Color(0xFFC79A00),
-            0.56f to Color(0xFF15A86C), 0.76f to Color(0xFF1789D6), 1.00f to Color(0xFF6A44F0),
-        ),
-        ring = c(0xFFFF4D5E, 0xFFFF9F43, 0xFFFFD84D, 0xFF3DDC97, 0xFF36B8FF, 0xFF7C5CFF, 0xFFFF4D5E),
-        hues = c(0xFFFF5A6A, 0xFFFF9F43, 0xFFF2C53D, 0xFF3DDC97, 0xFF36B8FF, 0xFF5A8BFF, 0xFF8B6CFF),
+        colors = listOf(0.00f to Color(0xFF17D3E6), 0.55f to Color(0xFF2FDCC4), 1.00f to Color(0xFF5CE6A6)),
+        deep = listOf(0.00f to Color(0xFF007F90), 0.55f to Color(0xFF00847A), 1.00f to Color(0xFF0B7F57)),
+        ring = c(0xFF17D3E6, 0xFF2FDCC4, 0xFF5CE6A6, 0xFF2FDCC4, 0xFF17D3E6),
+        hues = c(0xFF0E8A9C, 0xFF1F7AB5, 0xFF5567B8, 0xFF8A5AA6, 0xFFB5526E, 0xFFB0702A, 0xFF2F8A62),
     )
 
     val all = listOf(

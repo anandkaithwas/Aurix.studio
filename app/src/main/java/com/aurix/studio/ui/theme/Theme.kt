@@ -40,7 +40,7 @@ val LocalIsDark = staticCompositionLocalOf { true }
 val PrismViolet = Color(0xFF7C5CFF)
 
 val AccentSwatches = listOf(
-    0xFF7C5CFF, 0xFFFF3B5C, 0xFFFF6B35, 0xFFFFB627, 0xFF2EC27E, 0xFF00B4D8,
+    0xFF7C5CFF, 0xFFFF3B5C, 0xFFFF6B35, 0xFFFFB627, 0xFF2EC27E, 0xFF17D3E6,
     0xFF3A86FF, 0xFFE056FD, 0xFFFF5D8F, 0xFF9BE15D, 0xFFB08968, 0xFFFFFFFF,
 ).map { Color(it) }
 
@@ -81,7 +81,7 @@ private fun neutralScheme(dark: Boolean, pureBlack: Boolean): ColorScheme {
             surfaceContainerHighest = g(if (pureBlack) 0.13f else 0.165f),
         )
     } else {
-        val bg = g(0.985f)
+        val bg = g(0.92f)
         lightColorScheme(
             primary = g(0.12f), onPrimary = Color.White,
             primaryContainer = g(0.88f), onPrimaryContainer = g(0.08f), inversePrimary = Color.White,
@@ -90,12 +90,12 @@ private fun neutralScheme(dark: Boolean, pureBlack: Boolean): ColorScheme {
             tertiary = g(0.45f), onTertiary = Color.White,
             tertiaryContainer = g(0.90f), onTertiaryContainer = g(0.10f),
             background = bg, onBackground = g(0.08f), surface = bg, onSurface = g(0.08f),
-            surfaceVariant = g(0.91f), onSurfaceVariant = g(0.34f), surfaceTint = g(0.12f),
+            surfaceVariant = g(0.86f), onSurfaceVariant = g(0.34f), surfaceTint = g(0.12f),
             inverseSurface = g(0.16f), inverseOnSurface = g(0.95f),
-            outline = g(0.52f), outlineVariant = g(0.82f),
-            surfaceBright = bg, surfaceDim = g(0.88f),
-            surfaceContainerLowest = Color.White, surfaceContainerLow = g(0.965f),
-            surfaceContainer = g(0.95f), surfaceContainerHigh = g(0.93f), surfaceContainerHighest = g(0.905f),
+            outline = g(0.48f), outlineVariant = g(0.78f),
+            surfaceBright = bg, surfaceDim = g(0.86f),
+            surfaceContainerLowest = Color.White, surfaceContainerLow = g(0.945f),
+            surfaceContainer = g(0.955f), surfaceContainerHigh = g(0.97f), surfaceContainerHighest = g(0.86f),
         )
     }
 }
@@ -137,32 +137,32 @@ fun withSurfaces(scheme: ColorScheme, h: Float, k: Float, dark: Boolean, pureBla
     // as a faded copy of the accent (an album's "Album · 2015", its description, song rows' artists).
     val ink = n.coerceAtMost(0.10f)
     val c = if (dark) {
-        val bg = if (pureBlack) Color.Black else hsl(h, n * 1.4f, 0.055f)
+        val bg = if (pureBlack) Color.Black else hsl(h, n * 3.4f, 0.072f)
         scheme.copy(
             background = bg, surface = bg, surfaceDim = bg,
             onBackground = hsl(h, ink, 0.93f), onSurface = hsl(h, ink, 0.93f),
             surfaceVariant = hsl(h, n * 1.5f, 0.20f), onSurfaceVariant = hsl(h, ink * 1.2f, 0.74f),
             inverseSurface = hsl(h, ink, 0.92f), inverseOnSurface = hsl(h, ink, 0.12f),
             outline = hsl(h, n, 0.45f), outlineVariant = hsl(h, n, 0.26f),
-            surfaceBright = hsl(h, n * 1.4f, if (pureBlack) 0.16f else 0.20f),
-            surfaceContainerLowest = if (pureBlack) Color.Black else hsl(h, n * 1.4f, 0.04f),
-            surfaceContainerLow = hsl(h, n * 1.4f, if (pureBlack) 0.05f else 0.085f),
-            surfaceContainer = hsl(h, n * 1.4f, if (pureBlack) 0.07f else 0.105f),
-            surfaceContainerHigh = hsl(h, n * 1.4f, if (pureBlack) 0.10f else 0.135f),
-            surfaceContainerHighest = hsl(h, n * 1.4f, if (pureBlack) 0.13f else 0.165f),
+            surfaceBright = hsl(h, n * 3f, if (pureBlack) 0.16f else 0.20f),
+            surfaceContainerLowest = if (pureBlack) Color.Black else hsl(h, n * 3.4f, 0.05f),
+            surfaceContainerLow = hsl(h, n * 3f, if (pureBlack) 0.05f else 0.10f),
+            surfaceContainer = hsl(h, n * 3f, if (pureBlack) 0.07f else 0.12f),
+            surfaceContainerHigh = hsl(h, n * 3f, if (pureBlack) 0.10f else 0.15f),
+            surfaceContainerHighest = hsl(h, n * 3f, if (pureBlack) 0.13f else 0.195f),
         )
     } else {
-        val bg = hsl(h, 0.30f * k, 0.985f)
+        val bg = hsl(h, 0.16f * k, 0.92f)
         scheme.copy(
             background = bg, surface = bg, surfaceBright = bg,
             onBackground = hsl(h, ink, 0.10f), onSurface = hsl(h, ink, 0.10f),
-            surfaceVariant = hsl(h, 0.18f * k, 0.91f), onSurfaceVariant = hsl(h, ink, 0.34f),
+            surfaceVariant = hsl(h, 0.16f * k, 0.86f), onSurfaceVariant = hsl(h, ink, 0.34f),
             inverseSurface = hsl(h, ink, 0.18f), inverseOnSurface = hsl(h, ink, 0.95f),
-            outline = hsl(h, n, 0.52f), outlineVariant = hsl(h, n, 0.82f),
-            surfaceDim = hsl(h, 0.15f * k, 0.88f),
-            surfaceContainerLowest = Color.White, surfaceContainerLow = hsl(h, 0.30f * k, 0.965f),
-            surfaceContainer = hsl(h, 0.28f * k, 0.95f), surfaceContainerHigh = hsl(h, 0.25f * k, 0.93f),
-            surfaceContainerHighest = hsl(h, 0.22f * k, 0.905f),
+            outline = hsl(h, n, 0.48f), outlineVariant = hsl(h, n, 0.78f),
+            surfaceDim = hsl(h, 0.15f * k, 0.86f),
+            surfaceContainerLowest = Color.White, surfaceContainerLow = hsl(h, 0.20f * k, 0.945f),
+            surfaceContainer = hsl(h, 0.22f * k, 0.955f), surfaceContainerHigh = hsl(h, 0.25f * k, 0.97f),
+            surfaceContainerHighest = hsl(h, 0.16f * k, 0.86f),
         )
     }
     return c.copy(
@@ -188,9 +188,9 @@ private fun tonalScheme(seed: Color, dark: Boolean, pureBlack: Boolean): ColorSc
     val s = out[1].coerceIn(0.30f, 0.92f)
     val n = 0.10f
     return if (dark) {
-        val bg = if (pureBlack) Color.Black else hsl(h, n * 1.4f, 0.055f)
+        val bg = if (pureBlack) Color.Black else hsl(h, n * 3.4f, 0.072f)
         darkColorScheme(
-            primary = hsl(h, s, 0.76f),
+            primary = hsl(h, s, 0.62f),
             onPrimary = hsl(h, s, 0.14f),
             primaryContainer = hsl(h, s * 0.75f, 0.30f),
             onPrimaryContainer = hsl(h, s, 0.92f),
@@ -209,21 +209,21 @@ private fun tonalScheme(seed: Color, dark: Boolean, pureBlack: Boolean): ColorSc
             onSurface = hsl(h, n, 0.93f),
             surfaceVariant = hsl(h, n * 1.5f, 0.20f),
             onSurfaceVariant = hsl(h, n * 1.2f, 0.74f),
-            surfaceTint = hsl(h, s, 0.76f),
+            surfaceTint = hsl(h, s, 0.62f),
             inverseSurface = hsl(h, n, 0.92f),
             inverseOnSurface = hsl(h, n, 0.12f),
             outline = hsl(h, n, 0.45f),
             outlineVariant = hsl(h, n, 0.26f),
-            surfaceBright = hsl(h, n * 1.4f, if (pureBlack) 0.16f else 0.20f),
+            surfaceBright = hsl(h, n * 3f, if (pureBlack) 0.16f else 0.20f),
             surfaceDim = bg,
-            surfaceContainerLowest = if (pureBlack) Color.Black else hsl(h, n * 1.4f, 0.04f),
-            surfaceContainerLow = hsl(h, n * 1.4f, if (pureBlack) 0.05f else 0.085f),
-            surfaceContainer = hsl(h, n * 1.4f, if (pureBlack) 0.07f else 0.105f),
-            surfaceContainerHigh = hsl(h, n * 1.4f, if (pureBlack) 0.10f else 0.135f),
-            surfaceContainerHighest = hsl(h, n * 1.4f, if (pureBlack) 0.13f else 0.165f),
+            surfaceContainerLowest = if (pureBlack) Color.Black else hsl(h, n * 3.4f, 0.05f),
+            surfaceContainerLow = hsl(h, n * 3f, if (pureBlack) 0.05f else 0.10f),
+            surfaceContainer = hsl(h, n * 3f, if (pureBlack) 0.07f else 0.12f),
+            surfaceContainerHigh = hsl(h, n * 3f, if (pureBlack) 0.10f else 0.15f),
+            surfaceContainerHighest = hsl(h, n * 3f, if (pureBlack) 0.13f else 0.195f),
         )
     } else {
-        val bg = hsl(h, 0.30f, 0.985f)
+        val bg = hsl(h, 0.16f, 0.92f)
         lightColorScheme(
             primary = hsl(h, s, 0.42f),
             onPrimary = Color.White,
@@ -242,20 +242,20 @@ private fun tonalScheme(seed: Color, dark: Boolean, pureBlack: Boolean): ColorSc
             onBackground = hsl(h, n, 0.10f),
             surface = bg,
             onSurface = hsl(h, n, 0.10f),
-            surfaceVariant = hsl(h, 0.18f, 0.91f),
+            surfaceVariant = hsl(h, 0.16f, 0.86f),
             onSurfaceVariant = hsl(h, n, 0.34f),
             surfaceTint = hsl(h, s, 0.42f),
             inverseSurface = hsl(h, n, 0.18f),
             inverseOnSurface = hsl(h, n, 0.95f),
-            outline = hsl(h, n, 0.52f),
-            outlineVariant = hsl(h, n, 0.82f),
+            outline = hsl(h, n, 0.48f),
+            outlineVariant = hsl(h, n, 0.78f),
             surfaceBright = bg,
-            surfaceDim = hsl(h, 0.15f, 0.88f),
+            surfaceDim = hsl(h, 0.15f, 0.86f),
             surfaceContainerLowest = Color.White,
-            surfaceContainerLow = hsl(h, 0.30f, 0.965f),
-            surfaceContainer = hsl(h, 0.28f, 0.95f),
-            surfaceContainerHigh = hsl(h, 0.25f, 0.93f),
-            surfaceContainerHighest = hsl(h, 0.22f, 0.905f),
+            surfaceContainerLow = hsl(h, 0.20f, 0.945f),
+            surfaceContainer = hsl(h, 0.22f, 0.955f),
+            surfaceContainerHigh = hsl(h, 0.25f, 0.97f),
+            surfaceContainerHighest = hsl(h, 0.16f, 0.86f),
         )
     }
 }
@@ -263,10 +263,9 @@ private fun tonalScheme(seed: Color, dark: Boolean, pureBlack: Boolean): ColorSc
 private val base = Typography()
 
 /**
- * The 1.7 type scale (Spectrum): thin and large at the top, calm in the middle, firm only for small labels.
- * The rule it keeps: ExtraLight (200) only at 28 sp and up, Light (300) from 21 sp, nothing under 400 below that,
- * so thin strokes never blur at row size or drop below contrast. Sizes are sp, so the phone's and Prism's own text size
- * still apply. [family] is the typeface picked in Look & feel (Outfit by default).
+ * The type scale: heavy, tight titles over a calm body, firm labels. Nothing is set under 400, so it reads at arm's
+ * length and in sunlight. Sizes are sp, so the phone's and the app's own text size still apply. [family] is the typeface
+ * picked in Look & feel.
  */
 fun prismTypography(
     family: FontFamily = FontFamily.Default,
@@ -281,27 +280,27 @@ fun prismTypography(
         TextStyle(fontFamily = f, fontSize = size.sp, lineHeight = line.sp, fontWeight = FontWeight((weight + weightShift).coerceIn(100, 900)), letterSpacing = (trk + tracking).em)
     return base.copy(
         // Replay's big numbers, the welcome screen.
-        displayLarge = style(56f, 60f, 200, -0.03f, titleFamily),
-        displayMedium = style(44f, 50f, 200, -0.025f, titleFamily),
-        displaySmall = style(36f, 42f, 200, -0.02f, titleFamily),
+        displayLarge = style(54f, 58f, 800, -0.03f, titleFamily),
+        displayMedium = style(42f, 48f, 800, -0.025f, titleFamily),
+        displaySmall = style(35f, 41f, 800, -0.02f, titleFamily),
         // Page titles (Home's greeting, Library, Settings…).
-        headlineLarge = style(36f, 42f, 200, -0.02f, titleFamily),
+        headlineLarge = style(34f, 40f, 800, -0.02f, titleFamily),
         // Hero titles: album, playlist, artist.
-        headlineMedium = style(28f, 34f, 300, -0.015f, titleFamily),
-        headlineSmall = style(24f, 30f, 300, -0.01f, titleFamily),
+        headlineMedium = style(27f, 33f, 800, -0.015f, titleFamily),
+        headlineSmall = style(23f, 29f, 800, -0.01f, titleFamily),
         // Section headings.
-        titleLarge = style(22f, 28f, 300, -0.01f, titleFamily),
+        titleLarge = style(21f, 27f, 800, -0.01f, titleFamily),
         // Row titles.
-        titleMedium = style(16f, 22f, 500, -0.003f),
-        titleSmall = style(14f, 20f, 500),
-        bodyLarge = style(16f, 22f, 400),
-        bodyMedium = style(14.5f, 20f, 400),
+        titleMedium = style(16f, 22f, 700, -0.003f),
+        titleSmall = style(14f, 20f, 700),
+        bodyLarge = style(15.5f, 22f, 500),
+        bodyMedium = style(14f, 20f, 500),
         // Subtitles and notes.
-        bodySmall = style(13f, 18f, 400, 0.003f),
-        // Buttons, tabs, chips; labelSmall also for eyebrows.
-        labelLarge = style(14f, 18f, 500, 0.01f),
-        labelMedium = style(12.5f, 16f, 500, 0.02f),
-        labelSmall = style(11.5f, 14f, 500, 0.05f),
+        bodySmall = style(12.5f, 18f, 500, 0.003f),
+        // Buttons, tabs, chips; labelSmall also for small captions.
+        labelLarge = style(14f, 18f, 700, 0.01f),
+        labelMedium = style(12.5f, 16f, 600, 0f),
+        labelSmall = style(11.5f, 14f, 700, 0f),
     )
 }
 
@@ -341,7 +340,7 @@ fun appTypography(s: AppSettings): Typography {
     val family = AppFonts.family(s.fontChoice)
     if (s.type.classic) return classicTypography(family, s.type.titleFont?.let { AppFonts.family(it) } ?: family, s.type.weight.shift, s.type.spacing.em).hyphenated()
     return prismTypography(
-        family, s.type.titleFont?.let { AppFonts.family(it) } ?: family,
+        family, s.type.titleFont?.let { AppFonts.family(it) } ?: AppFonts.titles(s.fontChoice),
         weightShift = s.type.weight.shift, tracking = s.type.spacing.em,
     ).hyphenated()
 }

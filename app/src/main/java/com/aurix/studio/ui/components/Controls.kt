@@ -43,6 +43,9 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.aurix.studio.ui.theme.onSignal
+import com.aurix.studio.ui.theme.signal
+import androidx.compose.foundation.shape.RoundedCornerShape
 import com.aurix.studio.ui.theme.LocalIsDark
 import com.aurix.studio.ui.theme.PrismTokens
 
@@ -72,7 +75,7 @@ internal fun glassEdge(): Brush {
     return Brush.verticalGradient(listOf(Color.White.copy(alpha = if (dark) 0.22f else 0.85f), Color.White.copy(alpha = if (dark) 0.05f else 0.3f)))
 }
 
-/** The primary action: a solid pill in the text color (white in dark mode), its label in the background's. */
+/** The primary action: a lit key, in the accent as a lamp. */
 @Composable
 fun PrismButton(
     onClick: () -> Unit,
@@ -87,7 +90,7 @@ fun PrismButton(
     Button(
         onClick, modifier.heightIn(min = 46.dp), enabled, shape,
         colors = ButtonDefaults.buttonColors(
-            containerColor = s.onSurface, contentColor = s.surface,
+            containerColor = s.signal, contentColor = s.onSignal,
             disabledContainerColor = s.onSurface.copy(alpha = 0.12f), disabledContentColor = s.onSurface.copy(alpha = 0.38f),
         ),
         elevation = null, contentPadding = contentPadding, content = content,
@@ -108,7 +111,7 @@ fun PrismOutlinedButton(
     val s = MaterialTheme.colorScheme
     OutlinedButton(
         onClick, modifier.heightIn(min = 46.dp), enabled, shape,
-        colors = ButtonDefaults.outlinedButtonColors(containerColor = glassFill(1.3f), contentColor = s.onSurface, disabledContentColor = s.onSurface.copy(alpha = 0.38f)),
+        colors = ButtonDefaults.outlinedButtonColors(containerColor = s.surfaceContainerHigh, contentColor = s.onSurface, disabledContentColor = s.onSurface.copy(alpha = 0.38f)),
         border = BorderStroke(1.dp, glassEdge()),
         contentPadding = contentPadding, content = content,
     )
@@ -222,7 +225,9 @@ fun PrismSwitch(
     )
     val x by animateDpAsState(if (checked) 19.dp else 3.dp, tween(PrismTokens.Motion.STANDARD), label = "x")
     val off = glassFill(2.2f)
-    val offInk = switchOffInk(LocalIsDark.current, LocalFrosted.current, s.onSurface)
+    val offInk = switchOffInk(LocalIsDark.current, true, s.onSurface)
+    val body = RoundedCornerShape(8.dp)
+    val cap = RoundedCornerShape(5.dp)
     Box(
         modifier.then(
             if (onCheckedChange != null) Modifier.minimumInteractiveComponentSize()
@@ -233,14 +238,14 @@ fun PrismSwitch(
     ) {
         Box(
             Modifier.scale(drawnAt).size(width = 44.dp, height = 26.dp)
-                .background(off, CircleShape)
-                .then(if (offInk != null) Modifier.background(offInk.first, CircleShape) else Modifier)
-                .then(if (white) Modifier.background(track.copy(alpha = lit * dim), CircleShape) else Modifier.background(PrismTokens.spectrum, CircleShape, alpha = lit * dim))
-                .then(if (offInk != null) Modifier.border(1.dp, offInk.second.copy(alpha = offInk.second.alpha * (1f - lit) * dim), CircleShape) else Modifier)
-                .border(1.dp, glassEdge(), CircleShape),
+                .background(off, body)
+                .then(if (offInk != null) Modifier.background(offInk.first, body) else Modifier)
+                .then(if (white) Modifier.background(track.copy(alpha = lit * dim), body) else Modifier.background(PrismTokens.spectrum, body, alpha = lit * dim))
+                .then(if (offInk != null) Modifier.border(1.dp, offInk.second.copy(alpha = offInk.second.alpha * (1f - lit) * dim), body) else Modifier)
+                .border(1.dp, glassEdge(), body),
             contentAlignment = Alignment.CenterStart,
         ) {
-            Box(Modifier.offset(x = x).size(20.dp).shadow(if (checked) 2.dp else 0.dp, CircleShape).background(knob.copy(alpha = knob.alpha * dim), CircleShape))
+            Box(Modifier.offset(x = x).size(20.dp).shadow(if (checked) 2.dp else 0.dp, cap).background(knob.copy(alpha = knob.alpha * dim), cap))
         }
     }
 }

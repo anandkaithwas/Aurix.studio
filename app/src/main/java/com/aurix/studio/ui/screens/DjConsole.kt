@@ -1,0 +1,418 @@
+package com.aurix.studio.ui.screens
+
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import com.aurix.studio.R
+import com.aurix.studio.data.model.Song
+import com.aurix.studio.playback.DjFlow
+import com.aurix.studio.tr
+import com.aurix.studio.ui.components.Record
+import com.aurix.studio.ui.player.VisualizerState
+import com.aurix.studio.ui.theme.LocalContainer
+import com.aurix.studio.ui.theme.LocalUi
+import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.Studio
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+/** What's been read of a song: its tempo and its key on the Camelot wheel ("8A"). Null: not read, or not clear. */
+data class DjReading(val bpm: Int? = null, val key: String? = null)
+
+/**
+ * The console's moving parts. The lambdas are read while drawing only, so a moving needle or lamp redraws itself and
+ * nothing around it.
+ */
+class DjLive(
+    /** The sound as it plays, for the meters; null when there's none to show (paused, Reduce motion, Lite mode). */
+    val levels: VisualizerState? = null,
+    /** How much of what's heard is the playing deck: 1, or less while two songs blend. */
+    val share: () -> Float = { 1f },
+    val blending: Boolean = false,
+    /** How far through the song playing is, 0 to 1. */
+    val played: () -> Float = { 0f },
+)
+
+/**
+ * Which deck plays. A song that was waiting on the other deck starts there, as on two turntables; anything else picked
+ * goes on the deck that's playing.
+ */
+class DeckSides {
+    private var left = true
+    private var playing: String? = null
+    private var waiting: String? = null
+    private var waitedBefore: String? = null
+
+    /** True: the left deck plays [current], with [other] on the right one. */
+    fun leftPlays(current: String?, other: String?): Boolean {
+        // The queue moves up a moment before or after the song changes, so the one waiting before counts too.
+        if (current != null && current != playing && (current == waiting || current == waitedBefore)) left = !left
+        playing = current
+        if (other != waiting) { waitedBefore = waiting; waiting = other }
+        return left
+    }
+}
+
+/**
+ * What lies on the deck that isn't playing: the other half of a blend ([from] into [to]) while there is one, else the
+ * song coming up.
+ */
+internal fun otherDeck(current: Song?, next: Song?, from: String?, to: String?, songs: (String) -> Song?): Song? {
+    val blended = when (current?.id) { null -> null; to -> from?.let(songs); from -> to?.let(songs); else -> null }
+    return (blended ?: next)?.takeIf { it.id != current?.id }
+}
+
+/**
+ * The AI DJ's console: two decks with the song playing and the one after it, their tempos and keys, the sound on the
+ * meters, the crossfader, the transport and the set's energy. Equipment: dark on light pages too, and laid out left to
+ * right in every language, as its decks, fader and transport are.
+ */
+@Composable
+internal fun DjConsole(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier: Modifier = Modifier) =
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { Panel(s, act, live, modifier) }
+
+@Composable
+private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier: Modifier) {
+    val ui = LocalUi.current
+    val accent = MaterialTheme.colorScheme.primary
+    val first = remember(accent) { Studio.lamp(accent) }
+    val second = remember(accent) { Studio.secondLamp(accent) }
+    val other = s.onOtherDeck
+    val leftSong = if (s.leftPlays) s.current else other
+    val rightSong = if (s.leftPlays) other else s.current
+    Column(
+        modifier.widthIn(max = 560.dp).fillMaxWidth().clip(ui.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card)
+            .padding(horizontal = 12.dp, vertical = 14.dp).testTag("aiDjConsole"),
+        verticalArrangement = Arrangement.spacedBy(ui.gap(10.dp)),
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            DeckTitle(leftSong, s.leftPlays, live.blending, first, Modifier.weight(1f), TextAlign.Start)
+            DeckTitle(rightSong, !s.leftPlays, live.blending, second, Modifier.weight(1f), TextAlign.End)
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Deck(leftSong, s.leftPlays || live.blending, s, live, first, mirrored = false, Modifier.weight(1f))
+            Meters(s.leftPlays, live, first, second, Modifier.size(width = 24.dp, height = 104.dp))
+            Deck(rightSong, !s.leftPlays || live.blending, s, live, second, mirrored = true, Modifier.weight(1f))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Reading(s.readings[leftSong?.id], Arrangement.Start, Modifier.weight(1f))
+            Reading(s.readings[rightSong?.id], Arrangement.End, Modifier.weight(1f))
+        }
+        Scope(live, if (s.leftPlays) first else second, Modifier.fillMaxWidth().height(50.dp))
+        Crossfader(s.leftPlays, live, first, second, enabled = other != null, onAcross = act.next, Modifier.padding(horizontal = 28.dp).fillMaxWidth().height(48.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val on = s.current != null
+            Key(PrismIcons.Previous, tr(R.string.widget_previous), on, Studio.KEY, Studio.INK, Modifier.weight(1f), act.previous)
+            Key(
+                if (s.playing) PrismIcons.Pause else PrismIcons.Play, tr(if (s.playing) R.string.widget_pause else R.string.widget_play),
+                on, first, Studio.inkOn(first), Modifier.weight(1.5f), act.togglePlay,
+            )
+            Key(PrismIcons.Next, tr(R.string.widget_next), on, Studio.KEY, Studio.INK, Modifier.weight(1f), act.next)
+        }
+        Text(tr(R.string.dj_screen_energy_curve), style = MaterialTheme.typography.labelMedium, color = Studio.QUIET)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            DjFlow.entries.forEach { f -> EnergyPad(f, f == s.flow, first, Modifier.weight(1f)) { act.setFlow(f) } }
+        }
+    }
+}
+
+/** The AI DJ's switch, a lamp on a key: lit while it's on. */
+@Composable
+internal fun OnAirSwitch(on: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
+    val ui = LocalUi.current
+    val lamp = Studio.lamp(MaterialTheme.colorScheme.primary)
+    val fill by animateColorAsState(if (on) lamp else Studio.KEY, tween(if (ui.reduceMotion) 0 else 220), label = "air")
+    val ink = if (on) Studio.inkOn(lamp) else Studio.INK
+    val name = tr(R.string.dj_mode)
+    Row(
+        Modifier.testTag("aiDjToggle").semantics { contentDescription = name }.minimumInteractiveComponentSize()
+            .toggleable(on, enabled = enabled, role = Role.Switch, onValueChange = onChange)
+            .alpha(if (enabled) 1f else 0.5f).heightIn(min = 42.dp).clip(ui.key).background(fill).padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Box(Modifier.size(9.dp).background(if (on) ink else Studio.QUIET.copy(alpha = 0.6f), CircleShape))
+        Text(tr(if (on) R.string.on_2 else R.string.off), style = MaterialTheme.typography.labelLarge, color = ink, maxLines = 1)
+    }
+}
+
+@Composable
+private fun DeckTitle(song: Song?, plays: Boolean, blending: Boolean, lamp: Color, modifier: Modifier, align: TextAlign) {
+    Column(modifier) {
+        // While two songs blend both are heard.
+        val label = if (song == null) "" else tr(if (plays || blending) R.string.playing_now else R.string.widget_next)
+        Text(label, Modifier.fillMaxWidth(), style = MaterialTheme.typography.labelMedium, color = lamp, textAlign = align, maxLines = 1)
+        Text(
+            song?.title ?: if (plays) tr(R.string.widget_nothing) else "", Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleMedium,
+            color = Studio.INK, textAlign = align, maxLines = if (song == null) 2 else 1, overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            song?.artistText.orEmpty(), Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall, color = Studio.QUIET,
+            textAlign = align, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+/** One turntable: the record set down as its song changes, and the arm, over the grooves while [heard]. */
+@Composable
+private fun Deck(song: Song?, heard: Boolean, s: DjScreenState, live: DjLive, lamp: Color, mirrored: Boolean, modifier: Modifier) {
+    val still = LocalUi.current.reduceMotion
+    val hidden = com.aurix.studio.ui.components.LocalHiddenByPlayer.current()
+    val spinning = song != null && heard && s.playing
+    val down = remember(song?.id) { Animatable(if (still || song == null) 1f else 0f) }
+    LaunchedEffect(down) { down.animateTo(1f, tween(420)) }
+    val lowered by animateFloatAsState(if (spinning) 1f else 0f, if (still) tween(0) else spring(dampingRatio = 0.8f, stiffness = 70f), label = "arm")
+    val ring by animateColorAsState(if (spinning) lamp else Studio.EDGE, tween(if (still) 0 else 300), label = "ring")
+    Box(modifier.aspectRatio(1f)) {
+        Box(Modifier.fillMaxSize().border(2.dp, ring, CircleShape).padding(4.dp)) {
+            Record(
+                song?.let { LocalContainer.current.covers.art(it) }, turning = spinning && !hidden,
+                Modifier.fillMaxSize().graphicsLayer {
+                    val up = 1f - down.value
+                    scaleX = 1f + 0.10f * up; scaleY = scaleX; alpha = 1f - 0.7f * up; translationY = -10.dp.toPx() * up
+                },
+            )
+        }
+        val side = heard
+        Canvas(Modifier.fillMaxSize().graphicsLayer { scaleX = if (mirrored) -1f else 1f }) {
+            val w = size.minDimension
+            val pivot = Offset(size.width - w * 0.03f, w * 0.07f)
+            // In over the outer grooves as it's lowered, then slowly toward the label as the song plays.
+            val over = 7f + 14f * (if (side) live.played().coerceIn(0f, 1f) else 0f)
+            rotate(-9f + (over + 9f) * lowered, pivot) {
+                val elbow = Offset(pivot.x, pivot.y + w * 0.44f)
+                val needle = Offset(pivot.x - w * 0.05f, pivot.y + w * 0.60f)
+                drawLine(Color.Black.copy(alpha = 0.4f), pivot + Offset(3f, 4f), elbow + Offset(3f, 4f), w * 0.03f, StrokeCap.Round)
+                drawLine(Studio.METAL, pivot, elbow, w * 0.024f, StrokeCap.Round)
+                drawLine(Studio.METAL, elbow, needle, w * 0.024f, StrokeCap.Round)
+                rotate(18f, needle) {
+                    drawRoundRect(Studio.INK, Offset(needle.x - w * 0.035f, needle.y - w * 0.03f), Size(w * 0.07f, w * 0.11f), CornerRadius(w * 0.012f))
+                }
+            }
+            drawCircle(Studio.KEY_LIT, w * 0.07f, pivot)
+            drawCircle(Studio.METAL, w * 0.035f, pivot)
+        }
+    }
+}
+
+/** A column of lamps for each deck: the beat as heard, shared between the two as they blend. */
+@Composable
+private fun Meters(leftPlays: Boolean, live: DjLive, first: Color, second: Color, modifier: Modifier) {
+    Canvas(modifier.clearAndSetSemantics { }) {
+        live.levels?.frame
+        val level = live.levels?.level?.floatValue ?: 0f
+        val share = live.share().coerceIn(0f, 1f)
+        val lamps = 13
+        val gap = 3.dp.toPx()
+        val w = (size.width - gap * 2) / 2
+        val h = (size.height - gap * (lamps - 1)) / lamps
+        for (side in 0..1) {
+            val lit = (level * (if ((side == 0) == leftPlays) share else 1f - share) * lamps).toInt()
+            for (i in 0 until lamps) drawRoundRect(
+                if (i >= lit) Studio.LED_OFF else if (i >= lamps - 2) Studio.HOT else if (side == 0) first else second,
+                Offset(side * (w + gap * 2), size.height - h - i * (h + gap)), Size(w, h), CornerRadius(1.dp.toPx()),
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Reading(r: DjReading?, side: Arrangement.Horizontal, modifier: Modifier) {
+    FlowRow(modifier, horizontalArrangement = side, itemVerticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(end = if (side == Arrangement.Start) 10.dp else 0.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(r?.bpm?.toString() ?: "–", style = MaterialTheme.typography.headlineSmall, color = if (r?.bpm != null) Studio.INK else Studio.QUIET, maxLines = 1)
+            Text(tr(R.string.rule_bpm), Modifier.padding(start = 4.dp), style = MaterialTheme.typography.labelMedium, color = Studio.QUIET, maxLines = 1)
+        }
+        if (r?.key != null) {
+            val name = tr(R.string.key) + " " + r.key
+            Text(
+                r.key, Modifier.padding(start = if (side == Arrangement.Start) 0.dp else 10.dp).clip(LocalUi.current.smallArt).background(Studio.KEY)
+                    .padding(horizontal = 8.dp, vertical = 4.dp).semantics { contentDescription = name },
+                style = MaterialTheme.typography.labelLarge, color = Studio.INK, maxLines = 1,
+            )
+        }
+    }
+}
+
+/** The sound's bands, low to high, mirrored about a line, over how far the song has played. */
+@Composable
+private fun Scope(live: DjLive, lamp: Color, modifier: Modifier) {
+    Canvas(modifier.clearAndSetSemantics { }) {
+        live.levels?.frame
+        val bands = live.levels?.bands
+        val n = bands?.size ?: 28
+        val line = 3.dp.toPx()
+        val room = size.height - line - 6.dp.toPx()
+        val step = size.width / n
+        val w = step * 0.6f
+        for (i in 0 until n) {
+            val v = bands?.get(i)?.coerceIn(0f, 1f) ?: 0f
+            val h = (room * v).coerceAtLeast(w)
+            drawRoundRect(
+                if (v > 0.02f) lamp.copy(alpha = 0.45f + 0.55f * v) else Studio.LED_OFF,
+                Offset(i * step + (step - w) / 2, (room - h) / 2), Size(w, h), CornerRadius(w / 2),
+            )
+        }
+        val y = size.height - line / 2
+        drawLine(Studio.LED_OFF, Offset(line / 2, y), Offset(size.width - line / 2, y), line, StrokeCap.Round)
+        val f = live.played().coerceIn(0f, 1f)
+        if (f > 0f) drawLine(lamp, Offset(line / 2, y), Offset((size.width * f).coerceAtLeast(line / 2), y), line, StrokeCap.Round)
+    }
+}
+
+/** How far across the crossfader must be let go for the next song to start. */
+private const val ACROSS = 0.6f
+
+/**
+ * The crossfader rests on the deck that plays and crosses over by itself with each blend. Drawn across by hand, it brings
+ * in the other deck's song ([onAcross], as Next does). TalkBack has the Next key for that.
+ */
+@Composable
+private fun Crossfader(leftPlays: Boolean, live: DjLive, first: Color, second: Color, enabled: Boolean, onAcross: () -> Unit, modifier: Modifier) {
+    val still = LocalUi.current.reduceMotion
+    val scope = rememberCoroutineScope()
+    // 0 on the left deck, 1 on the right one; [pulled]: how far toward the other deck a finger has it.
+    val rest = remember { Animatable(if (leftPlays) 0f else 1f) }
+    val pulled = remember { Animatable(0f) }
+    val travel = remember { FloatArray(1) { 1f } }
+    val grabs = remember { IntArray(1) }
+    val across by rememberUpdatedState(onAcross)
+    LaunchedEffect(leftPlays) {
+        val target = if (leftPlays) 0f else 1f
+        if (still || live.blending || pulled.value > 0f) rest.snapTo(target) else rest.animateTo(target, spring(dampingRatio = 0.9f, stiffness = 120f))
+        pulled.snapTo(0f)
+    }
+    val sign = if (leftPlays) 1f else -1f
+    Canvas(
+        modifier.clearAndSetSemantics { testTag = "aiDjCrossfader" }
+            .onSizeChanged { travel[0] = it.width.coerceAtLeast(1).toFloat() }
+            .draggable(
+                rememberDraggableState { dx -> scope.launch { pulled.snapTo((pulled.value + sign * dx / travel[0]).coerceIn(0f, 1f)) } },
+                Orientation.Horizontal, enabled = enabled && !live.blending,
+                onDragStarted = { grabs[0]++ },
+                onDragStopped = {
+                    val grab = grabs[0]
+                    if (pulled.value >= ACROSS) {
+                        pulled.animateTo(1f, tween(120))
+                        across()
+                        // Back, if the song didn't change after all (the end of the queue, nothing to play it with).
+                        delay(2_500)
+                    }
+                    if (grab == grabs[0]) pulled.animateTo(0f, tween(if (still) 0 else 220))
+                },
+            ),
+    ) {
+        val knob = Size(34.dp.toPx(), 36.dp.toPx())
+        val line = 5.dp.toPx()
+        val mid = size.height / 2
+        drawLine(
+            Brush.horizontalGradient(0f to first, 0.45f to Studio.LED_OFF, 0.55f to Studio.LED_OFF, 1f to second),
+            Offset(line / 2, mid), Offset(size.width - line / 2, mid), line, StrokeCap.Round,
+        )
+        val toward = maxOf(1f - live.share().coerceIn(0f, 1f), pulled.value)
+        val at = (rest.value + sign * toward).coerceIn(0f, 1f)
+        val x = (size.width - knob.width) * at
+        val top = mid - knob.height / 2
+        drawRoundRect(Color.Black.copy(alpha = 0.35f), Offset(x, top + 4.dp.toPx()), knob, CornerRadius(8.dp.toPx()))
+        drawRoundRect(if (enabled) Studio.INK else Studio.QUIET, Offset(x, top), knob, CornerRadius(7.dp.toPx()))
+        val cx = x + knob.width / 2
+        drawLine(Studio.PANEL, Offset(cx, top + 7.dp.toPx()), Offset(cx, top + knob.height - 7.dp.toPx()), 3.dp.toPx(), StrokeCap.Round)
+    }
+}
+
+@Composable
+private fun Key(icon: ImageVector, name: String, enabled: Boolean, fill: Color, ink: Color, modifier: Modifier, onClick: () -> Unit) {
+    Box(
+        modifier.alpha(if (enabled) 1f else 0.45f).height(56.dp).clip(LocalUi.current.tile).background(fill)
+            .clickable(enabled = enabled, onClickLabel = name, role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Icon(icon, name, Modifier.size(28.dp), tint = ink) }
+}
+
+/** One of the set's shapes, drawn as the line the energy follows. */
+@Composable
+private fun EnergyPad(flow: DjFlow, picked: Boolean, lamp: Color, modifier: Modifier, onClick: () -> Unit) {
+    val ui = LocalUi.current
+    val fill by animateColorAsState(if (picked) Studio.KEY_LIT else Studio.WELL, tween(if (ui.reduceMotion) 0 else 180), label = "pad")
+    Column(
+        modifier.heightIn(min = 60.dp).clip(ui.key).background(fill).then(if (picked) Modifier.border(1.5.dp, lamp, ui.key) else Modifier)
+            .selectable(picked, role = Role.RadioButton, onClick = onClick).padding(horizontal = 4.dp, vertical = 9.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+    ) {
+        Canvas(Modifier.size(width = 44.dp, height = 14.dp)) {
+            val (from, to) = when (flow) { DjFlow.STEADY -> 0.5f to 0.5f; DjFlow.BUILD -> 0.9f to 0.1f; DjFlow.WIND_DOWN -> 0.1f to 0.9f }
+            val path = Path().apply {
+                moveTo(0f, size.height * from)
+                cubicTo(size.width * 0.45f, size.height * from, size.width * 0.55f, size.height * to, size.width, size.height * to)
+            }
+            drawPath(path, if (picked) lamp else Studio.QUIET, style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round))
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(flow.label, style = MaterialTheme.typography.labelMedium, color = if (picked) Studio.INK else Studio.QUIET, textAlign = TextAlign.Center)
+    }
+}

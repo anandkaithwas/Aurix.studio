@@ -3,6 +3,8 @@ package com.aurix.studio.ui.screens
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.R
 import com.aurix.studio.tr
+import com.aurix.studio.ui.theme.onSignal
+import com.aurix.studio.ui.theme.signal
 import com.aurix.studio.ui.theme.PrismIcons
 import com.aurix.studio.data.friendlyMessage
 import android.content.Context
@@ -299,12 +301,15 @@ fun SearchScreen(bottomPadding: Dp) {
             com.aurix.studio.ui.components.ScreenHeader(tr(R.string.search), Modifier.padding(bottom = 2.dp))
         }
         if (focused || query.isNotBlank()) Spacer(Modifier.statusBarsPadding())
-        GlassSurface(Modifier.padding(horizontal = 16.dp, vertical = 10.dp).fillMaxWidth().height(54.dp), shape = ui.shape(27.dp), elevation = 6.dp, inPage = true) {
-            Row(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(PrismIcons.Search, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        GlassSurface(Modifier.padding(horizontal = 16.dp, vertical = 10.dp).fillMaxWidth().height(60.dp), shape = ui.tile, elevation = 0.dp, inPage = true) {
+            Row(Modifier.fillMaxSize().padding(start = 16.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(PrismIcons.Search, null, tint = MaterialTheme.colorScheme.onSurface)
                 Spacer(Modifier.width(12.dp))
                 Box(Modifier.weight(1f)) {
-                    if (query.isEmpty()) Text(tr(R.string.songs_albums_artists_lyrics), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (query.isEmpty()) Text(
+                        tr(R.string.songs_albums_artists_lyrics), color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    )
                     BasicTextField(
                         value = query,
                         onValueChange = { query = it },
@@ -325,9 +330,9 @@ fun SearchScreen(bottomPadding: Dp) {
                 }
                 if (query.isNotEmpty()) IconButton(onClick = { query = ""; live = ""; top = null; list = null; focusRequester.requestFocus() }) {
                     Icon(PrismIcons.Close, tr(R.string.clear))
-                } else IconButton(onClick = { nav.go(com.aurix.studio.ui.Routes.RECOGNIZE) }) {
+                } else IconButton(onClick = { nav.go(com.aurix.studio.ui.Routes.RECOGNIZE) }, Modifier.background(MaterialTheme.colorScheme.signal, ui.key)) {
                     // What's playing around you (song recognition).
-                    Icon(PrismIcons.Recognize, tr(R.string.widget_recognize_empty), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(PrismIcons.Recognize, tr(R.string.widget_recognize_empty), tint = MaterialTheme.colorScheme.onSignal)
                 }
             }
         }

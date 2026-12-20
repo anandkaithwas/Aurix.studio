@@ -25,7 +25,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -640,41 +642,53 @@ fun LibraryScreen(bottomPadding: Dp) {
                     LibTab.PLAYLISTS -> {
                       // The tiles picked and ordered with the edit button at the top (Settings → Library too).
                       val tilesPart: androidx.compose.foundation.lazy.grid.LazyGridScope.() -> Unit = {
+                        val tiles = mutableListOf<Pair<String, @Composable () -> Unit>>()
+                        fun tile(key: String, body: @Composable () -> Unit) { tiles += key to body }
                         settings.library.tiles.forEach { t ->
                             when (t) {
-                                LibraryTile.LIKED -> item(key = "tile-liked") { ShortcutTile(tr(R.string.liked_songs), com.aurix.studio.data.model.songCount(liked.size), PrismIcons.HeartFilled, asList, art = c.covers.custom("liked"), onLongClick = { menu(com.aurix.studio.ui.components.Playable.Liked) }) { nav.go(Routes.liked()) } }
-                                LibraryTile.DOWNLOADS -> item(key = "tile-downloads") { ShortcutTile(tr(R.string.downloads), com.aurix.studio.data.model.songCount(dls.values.count { it.state == androidx.media3.exoplayer.offline.Download.STATE_COMPLETED }), PrismIcons.DownloadDone, asList, onLongClick = { menu(com.aurix.studio.ui.components.Playable.Downloads) }) { nav.go(Routes.DOWNLOADS) } }
-                                LibraryTile.LOCAL -> item(key = "tile-local") {
-                                    ShortcutTile(
+                                LibraryTile.LIKED -> tile("tile-liked") { Crate(tr(R.string.liked_songs), com.aurix.studio.data.model.songCount(liked.size), PrismIcons.HeartFilled, art = c.covers.custom("liked"), onLongClick = { menu(com.aurix.studio.ui.components.Playable.Liked) }) { nav.go(Routes.liked()) } }
+                                LibraryTile.DOWNLOADS -> tile("tile-downloads") { Crate(tr(R.string.downloads), com.aurix.studio.data.model.songCount(dls.values.count { it.state == androidx.media3.exoplayer.offline.Download.STATE_COMPLETED }), PrismIcons.DownloadDone, onLongClick = { menu(com.aurix.studio.ui.components.Playable.Downloads) }) { nav.go(Routes.DOWNLOADS) } }
+                                LibraryTile.LOCAL -> tile("tile-local") {
+                                    Crate(
                                         tr(R.string.local_files), if (localTracks.isEmpty()) tr(R.string.music_files_on_this_phone) else com.aurix.studio.data.model.songCount(localTracks.size),
-                                        PrismIcons.Phone, asList,
+                                        PrismIcons.Phone,
                                     ) { nav.go(Routes.LOCAL) }
                                 }
-                                LibraryTile.DJ -> item(key = "tile-dj") { ShortcutTile(tr(R.string.dj_screen_title), tr(R.string.dj_screen_subtitle), PrismIcons.Turntable, asList) { nav.go(Routes.DJ) } }
-                                LibraryTile.HISTORY -> item(key = "tile-history") {
-                                    ShortcutTile(tr(R.string.history), tr(R.string.everything_you_ve_played), PrismIcons.History, asList) {
+                                LibraryTile.DJ -> tile("tile-dj") { Crate(tr(R.string.dj_screen_title), tr(R.string.dj_screen_subtitle), PrismIcons.Turntable) { nav.go(Routes.DJ) } }
+                                LibraryTile.HISTORY -> tile("tile-history") {
+                                    Crate(tr(R.string.history), tr(R.string.everything_you_ve_played), PrismIcons.History) {
                                         scope.launch { pager.animateScrollToPage(LibTab.HISTORY.ordinal) }
                                     }
                                 }
                                 // Home's Podcasts button turned off (#28): Podcasts lives here instead.
-                                LibraryTile.PODCASTS -> if (!settings.home.podcastsButton) item(key = "tile-podcasts") { ShortcutTile(tr(R.string.podcasts), tr(R.string.shows_and_episodes), PrismIcons.Podcasts, asList) { nav.go(Routes.PODCASTS) } }
-                                LibraryTile.TOGETHER -> item(key = "tile-together") { ShortcutTile(tr(R.string.listen_together), tr(R.string.with_friends_on_the_same_wi), PrismIcons.Groups, asList) { nav.go(Routes.TOGETHER) } }
-                                LibraryTile.BLEND -> item(key = "tile-blend") { ShortcutTile(tr(R.string.blend), tr(R.string.a_playlist_of_two_tastes), PrismIcons.Blend, asList) { nav.go(Routes.BLENDS) } }
-                                LibraryTile.RECOGNIZED -> item(key = "tile-recognized") { ShortcutTile(tr(R.string.recognized), tr(R.string.songs_found_by_listening), PrismIcons.Recognize, asList) { nav.go(Routes.RECOGNIZED) } }
-                                LibraryTile.NEW_PLAYLIST -> item(key = "tile-new") { ShortcutTile(tr(R.string.new_playlist), if (settings.isLoggedIn) tr(R.string.make_one_on_youtube_music) else tr(R.string.kept_on_this_phone), PrismIcons.Add, asList) { creating = true } }
-                                LibraryTile.IMPORT -> if (settings.isLoggedIn) item(key = "tile-import") { ShortcutTile(tr(R.string.import_playlists), tr(R.string.from_apple_music_short), PrismIcons.PlaylistAdd, asList) { nav.go(Routes.IMPORT) } }
+                                LibraryTile.PODCASTS -> if (!settings.home.podcastsButton) tile("tile-podcasts") { Crate(tr(R.string.podcasts), tr(R.string.shows_and_episodes), PrismIcons.Podcasts) { nav.go(Routes.PODCASTS) } }
+                                LibraryTile.TOGETHER -> tile("tile-together") { Crate(tr(R.string.listen_together), tr(R.string.with_friends_on_the_same_wi), PrismIcons.Groups) { nav.go(Routes.TOGETHER) } }
+                                LibraryTile.BLEND -> tile("tile-blend") { Crate(tr(R.string.blend), tr(R.string.a_playlist_of_two_tastes), PrismIcons.Blend) { nav.go(Routes.BLENDS) } }
+                                LibraryTile.RECOGNIZED -> tile("tile-recognized") { Crate(tr(R.string.recognized), tr(R.string.songs_found_by_listening), PrismIcons.Recognize) { nav.go(Routes.RECOGNIZED) } }
+                                LibraryTile.NEW_PLAYLIST -> tile("tile-new") { Crate(tr(R.string.new_playlist), if (settings.isLoggedIn) tr(R.string.make_one_on_youtube_music) else tr(R.string.kept_on_this_phone), PrismIcons.Add) { creating = true } }
+                                LibraryTile.IMPORT -> if (settings.isLoggedIn) tile("tile-import") { Crate(tr(R.string.import_playlists), tr(R.string.from_apple_music_short), PrismIcons.PlaylistAdd) { nav.go(Routes.IMPORT) } }
                                 // Only for an account with uploads (#332): for anyone else there's nothing behind it.
-                                LibraryTile.UPLOADS -> if (settings.isLoggedIn && hasUploads) item(key = "tile-uploads") { ShortcutTile(tr(R.string.uploads), tr(R.string.uploads_tile_subtitle), PrismIcons.Upload, asList) { nav.go(Routes.UPLOADS) } }
+                                LibraryTile.UPLOADS -> if (settings.isLoggedIn && hasUploads) tile("tile-uploads") { Crate(tr(R.string.uploads), tr(R.string.uploads_tile_subtitle), PrismIcons.Upload) { nav.go(Routes.UPLOADS) } }
                                 // #565: the Artists tab from the top of Library, only while there are artists.
-                                LibraryTile.ARTISTS -> if (artists.isNotEmpty()) item(key = "tile-artists") {
-                                    Box(Modifier.testTag("tile-artists")) {
-                                        ShortcutTile(
+                                LibraryTile.ARTISTS -> if (artists.isNotEmpty()) tile("tile-artists") {
+                                    Box(Modifier.testTag("tile-artists"), propagateMinConstraints = true) {
+                                        Crate(
                                             tr(R.string.your_artists), if (settings.library.subtitles) trp(R.plurals.n_artists, artists.size) else "",
-                                            PrismIcons.Person, asList,
+                                            PrismIcons.Person,
                                         ) { scope.launch { pager.animateScrollToPage(LibTab.ARTISTS.ordinal) } }
                                     }
                                 }
-                                LibraryTile.SAVED -> item(key = "tile-saved") { ShortcutTile(tr(R.string.saved_while_playing), tr(R.string.saved_while_playing_tile), PrismIcons.DownloadDone, asList) { nav.go(Routes.SAVED) } }
+                                LibraryTile.SAVED -> tile("tile-saved") { Crate(tr(R.string.saved_while_playing), tr(R.string.saved_while_playing_tile), PrismIcons.DownloadDone) { nav.go(Routes.SAVED) } }
+                            }
+                        }
+                        // As a list the crates still stand two by two; as a grid they take the grid's own columns.
+                        if (!asList) tiles.forEach { (key, body) -> item(key = key) { Box(Modifier.padding(4.dp)) { body() } } }
+                        else tiles.chunked(2).forEach { pair ->
+                            item(key = pair.joinToString("+") { it.first }) {
+                                Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp).height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    pair.forEach { (_, body) -> Box(Modifier.weight(1f).fillMaxHeight(), propagateMinConstraints = true) { body() } }
+                                    if (pair.size == 1) Spacer(Modifier.weight(1f))
+                                }
                             }
                         }
                       }
@@ -1085,18 +1099,31 @@ private fun LibraryItem(item: com.aurix.studio.data.model.BrowseItem, asList: Bo
     if (asList) ResultRow(item, onLongClick, onClick = onClick) else ItemCard(item, width = 400.dp, onLongClick = onLongClick, onClick = onClick)
 }
 
-/** Which of the spectrum's hues a Library page's tile takes, so they run red to violet down the list. */
-private fun shortcutHue(icon: ImageVector): Int = when (icon) {
-    PrismIcons.DownloadDone, PrismIcons.Download -> 0
-    PrismIcons.Phone -> 1
-    PrismIcons.History -> 2
-    PrismIcons.Groups -> 3
-    PrismIcons.Blend -> 4
-    PrismIcons.Recognize -> 5
-    PrismIcons.Upload -> 1
-    else -> 6
+/**
+ * One of Library's own pages (Downloads, AI DJ, Sync Party…) as a crate on the shelf: its icon, its name and a line about it.
+ * [PrismIcons.HeartFilled], Liked songs, is the dark one that leads. [art]: a picture the listener chose for it.
+ */
+@Composable
+private fun Crate(title: String, subtitle: String, icon: ImageVector, art: String? = null, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val ui = com.aurix.studio.ui.theme.LocalUi.current
+    val studio = com.aurix.studio.ui.theme.Studio
+    val lead = icon == PrismIcons.HeartFilled
+    Column(
+        Modifier.fillMaxWidth().heightIn(min = 112.dp).clip(ui.tile).background(if (lead) studio.PANEL else scheme.surfaceContainerHigh)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick).padding(14.dp),
+        verticalArrangement = Arrangement.SpaceBetween,
+    ) {
+        if (art != null) com.aurix.studio.ui.components.Artwork(art, Modifier.size(36.dp), ui.smallArt, size = 226)
+        else Icon(icon, null, Modifier.size(26.dp), tint = if (lead) studio.lamp(scheme.primary) else scheme.onSurface)
+        Column(Modifier.padding(top = 14.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium, color = if (lead) studio.INK else scheme.onSurface)
+            if (subtitle.isNotBlank()) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = if (lead) studio.QUIET else scheme.onSurfaceVariant)
+        }
+    }
 }
 
+/** A folder or a tag: its picture (or icon) and name, as a row or a card. */
 @Composable
 private fun ShortcutTile(title: String, subtitle: String, icon: ImageVector, asList: Boolean, art: String? = null, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
@@ -1105,14 +1132,9 @@ private fun ShortcutTile(title: String, subtitle: String, icon: ImageVector, asL
     fun Cover(modifier: Modifier, shape: androidx.compose.ui.graphics.Shape, iconSize: Dp) {
         // A picture the listener chose (Liked songs can have one too).
         if (art != null) com.aurix.studio.ui.components.Artwork(art, modifier, shape, size = 544)
-        // Liked songs wears the whole prism; the other pages take one of its hues each, in the spectrum's order.
-        else Box(
-            modifier.clip(shape).background(
-                if (icon == PrismIcons.HeartFilled) com.aurix.studio.ui.theme.PrismTokens.spectrumRing()
-                else androidx.compose.ui.graphics.SolidColor(com.aurix.studio.ui.theme.PrismTokens.hue(shortcutHue(icon))),
-            ),
-            contentAlignment = Alignment.Center,
-        ) { Icon(icon, null, Modifier.size(iconSize), tint = androidx.compose.ui.graphics.Color.White) }
+        else Box(modifier.clip(shape).background(scheme.surfaceContainerHigh), contentAlignment = Alignment.Center) {
+            Icon(icon, null, Modifier.size(iconSize), tint = scheme.onSurface)
+        }
     }
     if (asList) {
         Row(

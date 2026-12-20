@@ -21,6 +21,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.rememberScrollState
@@ -126,9 +128,9 @@ fun Artwork(
     }
 }
 
-/** A section title's style: medium weight, so headings read as headings beside the rows under them (#104). */
+/** A section title's style. */
 @Composable
-fun sectionTitleStyle(): androidx.compose.ui.text.TextStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Medium)
+fun sectionTitleStyle(): androidx.compose.ui.text.TextStyle = MaterialTheme.typography.titleLarge
 
 /**
  * A shelf's heading, as Apple Music sets them (and the artist pages do): a quiet strapline over the title. When it opens
@@ -142,9 +144,9 @@ fun SectionHeader(title: String, modifier: Modifier = Modifier, strapline: Strin
     Column(
         modifier.fillMaxWidth()
             .padding(start = 8.dp, end = 8.dp, top = ui.gap(18.dp), bottom = ui.gap(2.dp))
-            .clip(RoundedCornerShape(12.dp))
+            .clip(ui.key)
             .then(if (onMore != null) Modifier.clickable(onClickLabel = tr(R.string.see_all), onClick = onMore) else Modifier)
-            .padding(start = 12.dp, end = 4.dp, top = ui.gap(8.dp), bottom = ui.gap(8.dp)),
+            .padding(start = 8.dp, end = 4.dp, top = ui.gap(8.dp), bottom = ui.gap(8.dp)),
     ) {
         if (!strapline.isNullOrBlank()) Text(
             strapline, style = MaterialTheme.typography.labelMedium,
@@ -453,26 +455,36 @@ fun ItemCard(item: BrowseItem, modifier: Modifier = Modifier, width: Dp = Dp.Uns
     }
 }
 
+/** A mood or genre as a record half out of its sleeve: the sleeve in the mood's own color, its name set on it. */
 @Composable
 fun MoodTile(item: MoodItem, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    val color = Color(item.color or 0xFF000000).lit()
     val ui = com.aurix.studio.ui.theme.LocalUi.current
-    // The mood's own color, deepening across the tile, with a soft sheen; its name set light.
+    val color = com.aurix.studio.ui.theme.Studio.sleeve(Color(item.color or 0xFF000000).lit())
+    val record = if (com.aurix.studio.ui.theme.LocalIsDark.current) com.aurix.studio.ui.theme.Studio.KEY else com.aurix.studio.ui.theme.Studio.PANEL
     Box(
-        modifier
-            .clip(ui.tile)
-            .background(Brush.linearGradient(listOf(color, color.copy(alpha = 0.55f).compositeOverBlack())))
-            .clickable(onClick = onClick),
+        modifier.clip(ui.smallArt).clickable(onClickLabel = item.title, onClick = onClick).drawWithCache {
+            val r = size.height * 0.46f
+            val center = androidx.compose.ui.geometry.Offset(size.width - r, size.height / 2)
+            val groove = androidx.compose.ui.graphics.drawscope.Stroke(0.8.dp.toPx())
+            onDrawBehind {
+                drawCircle(record, r, center)
+                for (i in 0 until 5) drawCircle(Color.White.copy(alpha = 0.13f), r * (0.56f + 0.09f * i), center, style = groove)
+                drawCircle(color, r * 0.4f, center)
+                drawCircle(com.aurix.studio.ui.theme.Studio.INK, r * 0.06f, center)
+            }
+        },
     ) {
-        Box(Modifier.matchParentSize().background(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.18f), Color.Transparent), radius = 260f, center = androidx.compose.ui.geometry.Offset(0f, 0f))))
-        Text(
-            item.title, color = Color.White, style = MaterialTheme.typography.titleLarge, maxLines = 2,
-            modifier = Modifier.align(Alignment.BottomStart).padding(12.dp),
-        )
+        Box(Modifier.fillMaxHeight().fillMaxWidth(SLEEVE).clip(ui.smallArt).background(color)) {
+            Text(
+                item.title, color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            )
+        }
     }
 }
 
-private fun Color.compositeOverBlack(): Color = Color(red * alpha, green * alpha, blue * alpha, 1f)
+/** How much of a [MoodTile] its sleeve covers; the record shows in the rest. */
+private const val SLEEVE = 0.76f
 
 @Composable
 fun ItemCarousel(items: List<BrowseItem>, onClick: (BrowseItem) -> Unit, cardWidth: Dp = Dp.Unspecified) {

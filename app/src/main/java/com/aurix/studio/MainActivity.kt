@@ -143,6 +143,8 @@ import com.aurix.studio.ui.theme.PrismIcons
 import com.aurix.studio.ui.theme.PrismTheme
 import com.aurix.studio.ui.theme.ScreenBackdrop
 import com.aurix.studio.ui.theme.hairline
+import com.aurix.studio.ui.theme.onSignal
+import com.aurix.studio.ui.theme.signal
 import com.aurix.studio.ui.theme.ink3
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
@@ -883,11 +885,12 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                         // "Joined to the tab bar" (1.7.6): one piece of glass, the mini player on top of the tabs.
                         val joined = settings.miniPlayerJoined && settings.navStyle == NavBarStyle.FLOATING
                         if (!joined) AnimatedVisibility(song != null && !playerOpen, enter = slideInVertically { it } + fadeIn(), exit = slideOutVertically { it } + fadeOut()) {
-                            // Spectrum's bar (the Card style over the docked tab bar) sits right on the tab bar, edge to edge.
+                            // The Card style over the docked tab bar is the deck's upper half: right on the tabs, edge to edge.
                             val flush = docked && settings.miniPlayerStyle == MiniPlayerStyle.CARD && !(settings.liquidGlass || settings.frostedGlass)
                             MiniPlayer(
                                 (if (flush) Modifier else Modifier.padding(bottom = 8.dp).then(if (docked) Modifier.padding(horizontal = 10.dp) else Modifier))
                                     .customizable(com.aurix.studio.ui.components.CustomizeTarget.MINI_PLAYER),
+                                deck = flush,
                             ) { playerOpen = true }
                         }
                         val joinedMini: (@Composable () -> Unit)? = if (!joined) null else ({
@@ -1068,13 +1071,13 @@ private fun Beside(content: @Composable () -> Unit) {
 }
 
 /**
- * The tabs on wide windows: a floating glass column down the start edge, the tab bar's twin (same tabs, icons and
+ * The tabs on wide windows: a panel of keys down the start edge, the tab bar's twin (same tabs, icons and
  * label setting), so a tablet or a phone on its side keeps its height for the page.
  */
 @Composable
 private fun NavRail(tabs: List<Tab>, route: String?, settings: AppSettings, onSelect: (String) -> Unit, modifier: Modifier) {
     val scheme = MaterialTheme.colorScheme
-    GlassSurface(modifier.width(RAIL_WIDTH), shape = RoundedCornerShape(RAIL_WIDTH / 2)) {
+    GlassSurface(modifier.width(RAIL_WIDTH), shape = com.aurix.studio.ui.theme.LocalUi.current.card) {
         Column(
             Modifier.testTag(NAV_TABS_TAG).padding(vertical = 8.dp, horizontal = 6.dp).verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -1082,11 +1085,12 @@ private fun NavRail(tabs: List<Tab>, route: String?, settings: AppSettings, onSe
         ) {
             tabs.forEach { tab ->
                 val selected = isSelected(tab, route)
-                val fg = if (selected) scheme.primary else scheme.onSurfaceVariant
-                val indicator by animateColorAsState(if (selected) scheme.primary.copy(alpha = 0.16f) else Color.Transparent, label = "railTab")
+                val lit = selected && settings.shapes.tabTint == com.aurix.studio.data.prefs.TabTint.INK && !settings.shapes.tabLineHidden
+                val fg = if (lit) scheme.onSignal else if (selected) scheme.onSurface else scheme.onSurfaceVariant
+                val indicator by animateColorAsState(if (lit) scheme.signal else Color.Transparent, label = "railTab")
                 val showLabel = settings.navLabels == NavLabels.ALWAYS || settings.navLabels == NavLabels.WORDS || (settings.navLabels == NavLabels.SELECTED && selected)
                 Column(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(indicator).then(tabMark(tab.route))
+                    Modifier.fillMaxWidth().clip(com.aurix.studio.ui.theme.LocalUi.current.key).background(indicator).then(tabMark(tab.route))
                         .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClickLabel = tab.label) { onSelect(tab.route) }
                         .padding(vertical = if (showLabel) 8.dp else 12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -1147,21 +1151,21 @@ private fun TabBar(
                 }
             }
         }
-        // Spectrum's bar (1.7): flat, a hairline on top, the split-light line over the current tab. Glass, if it's on.
+        // The deck: a flat panel along the foot of the screen, the current tab a lit key on it. Glass, if it's on.
         NavBarStyle.DOCKED -> {
             val scheme = MaterialTheme.colorScheme
             val row: @Composable () -> Unit = {
                 Row(
-                    Modifier.testTag(NAV_TABS_TAG).fillMaxWidth().navigationBarsPadding().height(lerp(barSize.docked.dp, barSize.docked.dp - 12.dp, compact)).padding(horizontal = 8.dp),
+                    Modifier.testTag(NAV_TABS_TAG).fillMaxWidth().navigationBarsPadding().height(lerp(barSize.docked.dp, barSize.docked.dp - 12.dp, compact)).padding(horizontal = 8.dp, vertical = 3.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    tabs.forEach { tab -> TabItem(tab, isSelected(tab, route), settings.navLabels, compact, Modifier.weight(1f).fillMaxHeight(), line = true) { onSelect(tab.route) } }
+                    tabs.forEach { tab -> TabItem(tab, isSelected(tab, route), settings.navLabels, compact, Modifier.weight(1f).fillMaxHeight()) { onSelect(tab.route) } }
                 }
             }
             if (settings.liquidGlass || settings.frostedGlass) GlassSurface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(0.dp), elevation = 0.dp, tint = tint, refract = false) { row() }
             else Box(
-                Modifier.fillMaxWidth().background(if (tint.isSpecified) tint else scheme.background)
-                    .drawBehind { drawLine(scheme.hairline, Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx() * 0.75f) },
+                Modifier.fillMaxWidth().background(if (tint.isSpecified) tint else scheme.surfaceContainerHigh),
             ) { row() }
         }
         NavBarStyle.MINIMAL -> {
@@ -1218,19 +1222,22 @@ internal fun navFill(fill: com.aurix.studio.data.prefs.NavBarFill): Color {
 }
 
 /**
- * One tab: ink when it's the current one, quiet otherwise. [line]: Spectrum's mark, the split-light line along the
- * top of the current tab, instead of a tinted capsule behind it.
+ * One tab, a key: lit in the accent when it's the current one, quiet otherwise. With the icon given a color of its own
+ * (Icons & shapes → The tab you're on) or the mark turned off, the key stays unlit and the icon alone says it.
  */
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
-internal fun TabItem(tab: Tab, selected: Boolean, labels: NavLabels, compact: Float, modifier: Modifier, line: Boolean = false, onClick: () -> Unit) {
+internal fun TabItem(tab: Tab, selected: Boolean, labels: NavLabels, compact: Float, modifier: Modifier, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    val fg by animateColorAsState(if (selected) scheme.onSurface else scheme.ink3, label = "tabInk")
-    // Aura × Spectrum: the current tab is lifted on the glass, with a short line of split light under it.
-    val lifted = com.aurix.studio.ui.components.frostFill(2.6f)
-    val indicator by animateColorAsState(if (selected && !line) lifted else Color.Transparent, label = "tab")
-    val mark by animateFloatAsState(if (selected) 1f else 0f, tween(com.aurix.studio.ui.theme.PrismTokens.Motion.STANDARD), label = "tabLine")
-    val dark = com.aurix.studio.ui.theme.LocalIsDark.current
+    val shapes = com.aurix.studio.ui.theme.LocalAppSettings.current.shapes
+    // The current tab's icon in ink, the accent or the light (1.7.7).
+    val tabTint = shapes.tabTint
+    // u/BigCat211221 (1.8.8.5): Tabs & mini player → "Hide the tab's line", the lit key now.
+    val lit = selected && tabTint == com.aurix.studio.data.prefs.TabTint.INK && !shapes.tabLineHidden
+    val fade = tween<Color>(if (com.aurix.studio.ui.theme.LocalUi.current.reduceMotion) 0 else com.aurix.studio.ui.theme.PrismTokens.Motion.STANDARD)
+    val fg by animateColorAsState(if (lit) scheme.onSignal else if (selected) scheme.onSurface else scheme.onSurfaceVariant, fade, label = "tabInk")
+    val indicator by animateColorAsState(if (lit) scheme.signal else scheme.signal.copy(alpha = 0f), fade, label = "tab")
+    val key = com.aurix.studio.ui.theme.LocalUi.current.key
     // Holding the Settings tab switches "Customize this" on and off (1.7.3).
     val c = LocalContainer.current
     val click = Modifier.combinedClickable(
@@ -1240,26 +1247,9 @@ internal fun TabItem(tab: Tab, selected: Boolean, labels: NavLabels, compact: Fl
         onClick = onClick,
     ).semantics { this.selected = selected }.then(tabMark(tab.route))
     val icon = if (selected) tab.selectedIcon else tab.icon
-    // The current tab's icon in ink, the accent or the light (1.7.7).
-    val tabTint = com.aurix.studio.ui.theme.LocalAppSettings.current.shapes.tabTint
-    // u/BigCat211221 (1.8.8.5): Tabs & mini player → "Hide the tab's line".
-    val lineHidden = com.aurix.studio.ui.theme.LocalAppSettings.current.shapes.tabLineHidden
-    val spectrumLine = if (lineHidden) Modifier else Modifier.drawWithContent {
-        drawContent()
-        if (mark > 0f) {
-            // Docked: a longer line along the top; floating: a short one under the label.
-            val w = (if (line) 28.dp else 16.dp).toPx() * mark
-            val x = (size.width - w) / 2
-            val y = if (line) 0f else size.height - 5.dp.toPx()
-            drawRoundRect(
-                com.aurix.studio.ui.theme.PrismTokens.spectrum(dark, x, x + w),
-                Offset(x, y), androidx.compose.ui.geometry.Size(w, 2.dp.toPx()), androidx.compose.ui.geometry.CornerRadius(1.dp.toPx()),
-            )
-        }
-    }
     when (labels) {
         NavLabels.ALWAYS -> Column(
-            modifier.clip(RoundedCornerShape(26.dp)).background(indicator).then(spectrumLine).then(click),
+            modifier.clip(key).background(indicator).then(click),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
@@ -1282,11 +1272,11 @@ internal fun TabItem(tab: Tab, selected: Boolean, labels: NavLabels, compact: Fl
         // The picked tab's name under its icon, as "Always" places it (#291: it grew into a capsule with the name beside
         // the icon, which a long name pushed off the tab); the other tabs show their icons alone.
         NavLabels.SELECTED -> Column(
-            modifier.then(spectrumLine).then(click),
+            modifier.then(click),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Box(Modifier.size(52.dp, 32.dp).clip(CircleShape).background(indicator), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(52.dp, 32.dp).clip(key).background(indicator), contentAlignment = Alignment.Center) {
                 // 24 dp as in the other label styles (#272: 22 here made every icon a little smaller with "Selected").
                 Icon(icon, tab.label, tint = fg, modifier = Modifier.size(24.dp).then(if (selected) Modifier.tabTint(tabTint) else Modifier))
             }
@@ -1299,15 +1289,15 @@ internal fun TabItem(tab: Tab, selected: Boolean, labels: NavLabels, compact: Fl
                 )
             }
         }
-        NavLabels.NEVER -> Box(modifier.then(spectrumLine).then(click), contentAlignment = Alignment.Center) {
-            Box(Modifier.size(52.dp, 40.dp).clip(CircleShape).background(indicator), contentAlignment = Alignment.Center) {
+        NavLabels.NEVER -> Box(modifier.then(click), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(52.dp, 40.dp).clip(key).background(indicator), contentAlignment = Alignment.Center) {
                 Icon(icon, tab.label, tint = fg, modifier = Modifier.size(24.dp).then(if (selected) Modifier.tabTint(tabTint) else Modifier))
             }
         }
         // Words only (1.7.6): the tabs' names, no icons; the current one bolder.
         // Five or six tabs: the names get smaller rather than cut short.
-        NavLabels.WORDS -> Box(modifier.then(spectrumLine).then(click), contentAlignment = Alignment.Center) {
-            Box(Modifier.height(40.dp).clip(CircleShape).background(indicator).padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
+        NavLabels.WORDS -> Box(modifier.then(click), contentAlignment = Alignment.Center) {
+            Box(Modifier.height(40.dp).clip(key).background(indicator).padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
                 Text(
                     tab.label, color = fg, maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.labelLarge, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,

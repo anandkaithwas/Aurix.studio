@@ -37,8 +37,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * u/BigCat211221 (1.8.8.5): "hide the tab indicator", the line of light on the tab you're on (docked bar: along its
- * top). Tabs & mini player → "Hide the tab's line", off as Prism comes.
+ * u/BigCat211221 (1.8.8.5): "hide the tab indicator", the lit key behind the tab you're on. Tabs & mini player → "Hide the tab's line", off as Prism comes.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -51,7 +50,7 @@ class TabLineTest {
     private var hidden by androidx.compose.runtime.mutableStateOf<Boolean?>(null)
     private var started = false
 
-    /** Drawn pixels along the docked tab's top, where its line is (the icon starts well below). */
+    /** Drawn pixels along the tab's top, where the key is lit (the icon starts well below). */
     private fun topPixels(hide: Boolean, content: @Composable () -> Unit): Int {
         hidden = hide
         if (!started) {
@@ -70,7 +69,7 @@ class TabLineTest {
         compose.waitForIdle()
         compose.mainClock.advanceTimeBy(1_000)
         val map = compose.onNodeWithTag("tab").captureToImage().toPixelMap()
-        // The page's own color, at the tab's corner (the line is in the middle).
+        // The page's own color, at the tab's corner (outside the key's rounded corner).
         val ground = map[0, 3]
         var n = 0
         for (x in 0 until map.width) for (y in 0 until 6) {
@@ -81,7 +80,7 @@ class TabLineTest {
     }
 
     @Test fun theLineGoesWhenHidden() {
-        val docked: @Composable () -> Unit = { TabItem(tab, true, NavLabels.ALWAYS, 0f, Modifier.size(96.dp, 64.dp), line = true) {} }
+        val docked: @Composable () -> Unit = { TabItem(tab, true, NavLabels.ALWAYS, 0f, Modifier.size(96.dp, 64.dp)) {} }
         assertTrue("drawn as Aurix.Studio comes", topPixels(false, docked) > 10)
         assertEquals("hidden", 0, topPixels(true, docked))
     }

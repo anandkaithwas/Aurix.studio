@@ -7,6 +7,8 @@ import androidx.compose.foundation.border
 import com.aurix.studio.data.model.quickPicks
 import com.aurix.studio.data.model.speedDial
 import com.aurix.studio.data.model.speedDialOrderLine
+import com.aurix.studio.ui.theme.onSignal
+import com.aurix.studio.ui.theme.signal
 import com.aurix.studio.ui.theme.PrismIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -22,6 +24,8 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -524,8 +528,8 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
                             if (!m.isNullOrEmpty()) {
                                 SectionHeader(cfg.titled(), strapline = tr(R.string.picked_for_you), onMore = { nav.go(Routes.MOODS) })
                                 if (cfg.style != SectionStyle.GRID) StyledEntries(cfg.style, m.map { mood ->
-                                    val col = Color(mood.color or 0xFF000000).lit()
-                                    HomeEntry(mood.id + mood.params, mood.title, fill = Brush.linearGradient(listOf(col, col.copy(alpha = 0.6f).compositeOver(Color.Black))), onFill = true, icon = PrismIcons.Mood) { openItem(mood) }
+                                    val col = com.aurix.studio.ui.theme.Studio.sleeve(Color(mood.color or 0xFF000000).lit())
+                                    HomeEntry(mood.id + mood.params, mood.title, fill = androidx.compose.ui.graphics.SolidColor(col), onFill = true, icon = PrismIcons.Mood) { openItem(mood) }
                                 }) else LazyHorizontalGrid(
                                     GridCells.Fixed(2), Modifier.height(150.dp),
                                     contentPadding = PaddingValues(horizontal = 16.dp),
@@ -612,7 +616,7 @@ private fun PerformanceOffer() {
     if (!performanceOfferShows()) return
     val ui = com.aurix.studio.ui.theme.LocalUi.current
     Column(
-        Modifier.padding(start = 16.dp, end = 16.dp, top = ui.gap(14.dp)).fillMaxWidth().pane(ui.shape(16.dp)).padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp),
+        Modifier.padding(start = 16.dp, end = 16.dp, top = ui.gap(14.dp)).fillMaxWidth().pane(ui.tile).padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(PrismIcons.Speed, null, tint = MaterialTheme.colorScheme.onSurface)
@@ -644,7 +648,7 @@ private fun SmartDownloadsOffer(answered: Boolean?, onAnswered: () -> Unit) {
     val ui = com.aurix.studio.ui.theme.LocalUi.current
     val answer = { on: Boolean -> c.settings.setSmartDownloads(on); onAnswered() }
     Column(
-        Modifier.padding(start = 16.dp, end = 16.dp, top = ui.gap(14.dp)).fillMaxWidth().pane(ui.shape(16.dp)).padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp),
+        Modifier.padding(start = 16.dp, end = 16.dp, top = ui.gap(14.dp)).fillMaxWidth().pane(ui.tile).padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(PrismIcons.Download, null, tint = MaterialTheme.colorScheme.onSurface)
@@ -669,7 +673,7 @@ private fun SmartDownloadsOffer(answered: Boolean?, onAnswered: () -> Unit) {
 private fun OfflineNote() {
     val ui = com.aurix.studio.ui.theme.LocalUi.current
     Row(
-        Modifier.padding(start = 16.dp, end = 16.dp, top = ui.gap(14.dp)).fillMaxWidth().pane(ui.shape(16.dp)).padding(horizontal = 16.dp, vertical = 12.dp),
+        Modifier.padding(start = 16.dp, end = 16.dp, top = ui.gap(14.dp)).fillMaxWidth().pane(ui.tile).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(PrismIcons.CloudOff, null, tint = MaterialTheme.colorScheme.onSurface)
@@ -748,26 +752,27 @@ private fun HeaderPicture(header: com.aurix.studio.data.prefs.HomeHeader, pictur
     com.aurix.studio.ui.theme.BackdropLayer(style, photo, 0f, s.backdropMotion && !s.reduceMotion, modifier)
 }
 
-/** The greeting (unless [showGreeting] is off: just the buttons) and Home's round buttons. */
+/** The greeting (unless [showGreeting] is off: just the buttons) and Home's keys, over the deck to pick up from. */
 @Composable
 private fun HomeTopRow(greeting: String, today: String, showGreeting: Boolean) {
     val nav = LocalNavigator.current
     val settings = LocalAppSettings.current
     val ui = com.aurix.studio.ui.theme.LocalUi.current
+    Column(Modifier.fillMaxWidth()) {
     Row(
-        Modifier.fillMaxWidth().statusBarsPadding().padding(start = 20.dp, end = 14.dp, top = ui.gap(14.dp)),
+        Modifier.fillMaxWidth().statusBarsPadding().padding(start = 16.dp, end = 16.dp, top = ui.gap(14.dp)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (showGreeting) Column(Modifier.weight(1f)) {
-            com.aurix.studio.ui.components.Eyebrow(today)
-            Text(greeting, style = com.aurix.studio.ui.components.pageTitleStyle(), maxLines = 2)
+            // Beside three keys the greeting keeps to one line in most languages at four fifths of a page title.
+            val title = com.aurix.studio.ui.components.pageTitleStyle()
+            Text(greeting, style = title.copy(fontSize = title.fontSize * 0.8f, lineHeight = title.lineHeight * 0.84f), maxLines = 2)
+            Text(today, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             val profile by LocalContainer.current.account.profile.collectAsState()
             val name = profile?.name ?: settings.accountName
             if (settings.greetingShowName && name.isNotBlank()) Text(
                 name, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            // Settings, Home screen, Continue line hides it.
-            if (settings.home.continueLine) ContextLine()
         } else Spacer(Modifier.weight(1f))
         // The AI DJ is a tab; with that tab turned off it's a tap away up here.
         if (com.aurix.studio.data.prefs.NavTab.DJ !in settings.navTabs) {
@@ -789,36 +794,58 @@ private fun HomeTopRow(greeting: String, today: String, showGreeting: Boolean) {
             Modifier.size(42.dp).then(settingsMark?.mark ?: Modifier).clickable(onClickLabel = tr(R.string.settings)) { nav.go(Routes.SETTINGS) }, description = tr(R.string.settings),
         )
     }
+    // Settings, Home screen, Continue line hides it.
+    if (showGreeting && settings.home.continueLine) ContinueDeck()
+    }
 }
 
 /**
- * The line under the greeting: what to pick up, in a pill of glass after a short line of split light: the album
- * of the song played last ("Continue After Hours"), which it opens.
+ * What to pick up, on a deck of its own: the last record played, half off the panel, with Play on it. The panel opens its
+ * album. While something is on, it's the one before, as the mini player already shows the other.
  */
 @Composable
-private fun ContextLine() {
+private fun ContinueDeck() {
     val c = LocalContainer.current
     val nav = LocalNavigator.current
     val recent by c.library.recent.collectAsState()
-    val album = recent.firstNotNullOfOrNull { s -> s.album?.takeIf { it.id != null && it.title.isNotBlank() } }
-    val (label, open) = when {
-        album != null -> tr(R.string.continue_text, album.title) to { nav.go(Routes.album(album.id!!)) }
-        else -> return
-    }
-    val dark = com.aurix.studio.ui.theme.LocalIsDark.current
-    Row(
-        Modifier.padding(top = 10.dp).clip(CircleShape).background(com.aurix.studio.ui.components.glassFill(1.3f))
-            .border(1.dp, com.aurix.studio.ui.components.glassEdge(), CircleShape)
-            .clickable(onClickLabel = label, onClick = open).padding(start = 12.dp, end = 10.dp, top = 7.dp, bottom = 7.dp),
-        verticalAlignment = Alignment.CenterVertically,
+    val current by c.player.currentSong.collectAsState()
+    val song = continueWith(recent, current?.id) ?: return
+    val album = song.album?.takeIf { it.id != null && it.title.isNotBlank() }
+    val ui = com.aurix.studio.ui.theme.LocalUi.current
+    val lamp = com.aurix.studio.ui.theme.Studio.lamp(MaterialTheme.colorScheme.primary)
+    Box(
+        Modifier.padding(start = 16.dp, end = 16.dp, top = ui.gap(16.dp)).fillMaxWidth().testTag("continueDeck")
+            .clip(ui.card).background(com.aurix.studio.ui.theme.Studio.PANEL)
+            .then(if (album == null) Modifier else Modifier.clickable(onClickLabel = tr(R.string.continue_text, album.title)) { nav.go(Routes.album(album.id!!)) }),
     ) {
-        Box(Modifier.size(width = 20.dp, height = 3.dp).clip(CircleShape).background(com.aurix.studio.ui.theme.PrismTokens.spectrum(dark)))
-        Spacer(Modifier.width(9.dp))
-        Text(label, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-        Spacer(Modifier.width(4.dp))
-        Icon(PrismIcons.ChevronRight, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Box(Modifier.matchParentSize(), contentAlignment = Alignment.CenterEnd) {
+            com.aurix.studio.ui.components.Record(
+                c.covers.art(song), turning = false, Modifier.offset(x = 60.dp).requiredSize(208.dp),
+            )
+        }
+        Column(Modifier.fillMaxWidth(0.60f).heightIn(min = 184.dp).padding(start = 16.dp, top = 16.dp, bottom = 14.dp), verticalArrangement = Arrangement.SpaceBetween) {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(tr(R.string.recently_played), style = MaterialTheme.typography.labelMedium, color = com.aurix.studio.ui.theme.Studio.QUIET)
+                Text(song.title, style = MaterialTheme.typography.headlineSmall, color = com.aurix.studio.ui.theme.Studio.INK, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(song.artistText, style = MaterialTheme.typography.bodySmall, color = com.aurix.studio.ui.theme.Studio.QUIET, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            Row(
+                Modifier.padding(top = 14.dp).heightIn(min = 48.dp).clip(ui.key).background(lamp)
+                    .clickable(role = androidx.compose.ui.semantics.Role.Button) { c.player.playTappedSingle(song) }.padding(start = 12.dp, end = 18.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                val ink = com.aurix.studio.ui.theme.Studio.inkOn(lamp)
+                Icon(PrismIcons.Play, null, Modifier.size(22.dp), tint = ink)
+                Spacer(Modifier.width(6.dp))
+                Text(tr(R.string.widget_play), style = MaterialTheme.typography.titleSmall, color = ink, maxLines = 1)
+            }
+        }
     }
 }
+
+/** The song [ContinueDeck] offers: the last one played that isn't on now ([current]), else that one. Podcasts and live streams aren't records. */
+internal fun continueWith(recent: List<Song>, current: String?): Song? =
+    recent.filter { !it.isEpisode && !it.isLive }.let { songs -> songs.firstOrNull { it.id != current } ?: songs.firstOrNull() }
 
 /**
  * "A new Prism is out" under the greeting, when there is one. Tapping it downloads the update and
@@ -849,7 +876,7 @@ internal fun UpdateBanner(inSettings: Boolean = false) {
     val busy = progress is com.aurix.studio.data.UpdateProgress.Downloading || progress is com.aurix.studio.data.UpdateProgress.Installing
     val ui = com.aurix.studio.ui.theme.LocalUi.current
     val scheme = MaterialTheme.colorScheme
-    // Glass ringed in split light: news from Prism itself.
+    // A panel outlined in the accent: news from the app itself.
     val ink = scheme.onSurface
     val (title, detail) = when (val p = progress) {
         is com.aurix.studio.data.UpdateProgress.Downloading ->
@@ -862,7 +889,7 @@ internal fun UpdateBanner(inSettings: Boolean = false) {
     }
     Column(
         Modifier.padding(start = 16.dp, end = 16.dp, top = if (inSettings) 4.dp else ui.gap(14.dp), bottom = if (inSettings) 8.dp else 0.dp)
-            .fillMaxWidth().pane(ui.shape(16.dp)).border(1.5.dp, com.aurix.studio.ui.theme.PrismTokens.spectrum, ui.shape(16.dp))
+            .fillMaxWidth().pane(ui.tile).border(1.5.dp, scheme.primary, ui.tile)
             // While Android's installer waits, a tap brings its screen back (#278); nothing starts a second update.
             .clickable(enabled = progress !is com.aurix.studio.data.UpdateProgress.Downloading) {
                 when {
@@ -949,12 +976,11 @@ private fun GreetingSection(cfg: HomeSectionConfig, recent: List<Song>) {
     // Spotlight (the default) is the two-column tiles below; the other styles show the same shortcuts their way.
     if (cfg.style != SectionStyle.HERO) {
         Spacer(Modifier.height(ui.gap(12.dp)))
-        val glass = androidx.compose.ui.graphics.SolidColor(com.aurix.studio.ui.components.glassFill(2f))
+        val panel = androidx.compose.ui.graphics.SolidColor(scheme.surfaceContainerHigh)
         StyledEntries(cfg.style, tiles.mapIndexed { i, t ->
             HomeEntry(
                 "tile:$i:${t.title}", t.title, image = t.image, icon = t.icon,
-                fill = if (t.playable == Playable.Liked) com.aurix.studio.ui.theme.PrismTokens.spectrumRing() else glass,
-                onFill = t.playable == Playable.Liked,
+                fill = panel, onFill = false,
                 onLongClick = t.playable?.let { p -> { menu(p) } }, onClick = t.onClick,
             )
         })
@@ -966,21 +992,16 @@ private fun GreetingSection(cfg: HomeSectionConfig, recent: List<Song>) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { t ->
                     Row(
-                        Modifier.weight(1f).height(58.dp).pane(ui.tile, scheme.surfaceContainerHigh.copy(alpha = 0.9f))
+                        Modifier.weight(1f).height(62.dp).clip(ui.tile).background(scheme.surfaceContainerHigh)
                             .combinedClickable(onClick = t.onClick, onLongClick = t.playable?.let { p -> { menu(p) } }),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        // Liked songs wears the prism's colors; the other pages a tile of stronger glass.
-                        if (t.icon != null) Box(
-                            Modifier.size(58.dp).background(
-                                if (t.playable == Playable.Liked) com.aurix.studio.ui.theme.PrismTokens.spectrumRing()
-                                else androidx.compose.ui.graphics.SolidColor(com.aurix.studio.ui.components.glassFill(2f)),
-                            ),
-                            contentAlignment = Alignment.Center,
-                        ) { Icon(t.icon, null, Modifier.size(22.dp), tint = if (t.playable == Playable.Liked) Color.White else scheme.onSurface) }
-                        else Artwork(t.image, Modifier.size(58.dp), androidx.compose.ui.graphics.RectangleShape, size = 226)
+                        if (t.icon != null) Box(Modifier.size(width = 48.dp, height = 62.dp).padding(start = 6.dp), contentAlignment = Alignment.Center) {
+                            Icon(t.icon, null, Modifier.size(24.dp), tint = scheme.primary)
+                        }
+                        else Artwork(t.image, Modifier.size(62.dp), androidx.compose.ui.graphics.RectangleShape, size = 226)
                         Text(
-                            t.title, Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.labelLarge,
+                            t.title, Modifier.padding(start = if (t.icon != null) 4.dp else 12.dp, end = 10.dp), style = MaterialTheme.typography.labelLarge,
                             maxLines = 2, overflow = TextOverflow.Ellipsis,
                         )
                     }
@@ -1164,7 +1185,7 @@ internal fun SpeedDialPages(items: List<BrowseItem>, open: (BrowseItem) -> Unit,
                 pages[p].chunked(3).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         row.forEach { item ->
-                            SpeedDialTile(item, Modifier.weight(1f), ui.shape(14.dp), { open(item) }, item.playable()?.let { pl -> { menuFor(item, pl) } })
+                            SpeedDialTile(item, Modifier.weight(1f), ui.art, { open(item) }, item.playable()?.let { pl -> { menuFor(item, pl) } })
                         }
                         repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
                     }
@@ -1227,7 +1248,7 @@ internal fun HeroRow(items: List<BrowseItem>, open: (BrowseItem) -> Unit) {
     LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         items(items.take(10)) { item ->
             Box(
-                Modifier.width(300.dp).aspectRatio(1.25f).clip(ui.shape(24.dp))
+                Modifier.width(300.dp).aspectRatio(1.25f).clip(ui.card)
                     .combinedClickable(onClick = { open(item) }, onLongClick = item.playable()?.let { p -> { menu(p) } }),
             ) {
                 Artwork(LocalContainer.current.covers.art(item), Modifier.fillMaxSize(), RoundedCornerShape(0.dp), size = 900)
@@ -1238,10 +1259,10 @@ internal fun HeroRow(items: List<BrowseItem>, open: (BrowseItem) -> Unit) {
                         Text(com.aurix.studio.data.model.shownKinds(item.subtitle), color = Color.White.copy(alpha = 0.75f), style = MaterialTheme.typography.bodySmall, maxLines = 1)
                     }
                     Box(
-                        Modifier.size(44.dp).clip(CircleShape).background(Color.White).clickable { play(item) },
+                        Modifier.size(48.dp).clip(ui.key).background(MaterialTheme.colorScheme.signal).clickable { play(item) },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(PrismIcons.Play, tr(R.string.widget_play), tint = Color.Black)
+                        Icon(PrismIcons.Play, tr(R.string.widget_play), tint = MaterialTheme.colorScheme.onSignal)
                     }
                 }
             }
@@ -1267,9 +1288,9 @@ private fun TopGenresSection(cfg: HomeSectionConfig) {
     // Grid (the default) is the colored tiles below; the other styles show the same genres their way.
     if (cfg.style != SectionStyle.GRID) {
         StyledEntries(cfg.style, genres.mapIndexed { i, (g, n) ->
-            val col = Color(palette[i % palette.size]).lit()
+            val col = com.aurix.studio.ui.theme.Studio.sleeve(Color(palette[i % palette.size]).lit())
             HomeEntry("genre:$g", g, com.aurix.studio.data.model.songCount(n), icon = PrismIcons.Category,
-                fill = Brush.linearGradient(listOf(col, col.copy(alpha = 0.6f).compositeOver(Color.Black))), onFill = true) { nav.go(Routes.liked(g)) }
+                fill = androidx.compose.ui.graphics.SolidColor(col), onFill = true) { nav.go(Routes.liked(g)) }
         })
         return
     }
@@ -1279,10 +1300,10 @@ private fun TopGenresSection(cfg: HomeSectionConfig) {
     ) {
         items(genres.size) { i ->
             val (g, n) = genres[i]
-            val col = Color(palette[i % palette.size]).lit()
+            val col = com.aurix.studio.ui.theme.Studio.sleeve(Color(palette[i % palette.size]).lit())
             Box(
                 Modifier.width(160.dp).height(64.dp).clip(ui.tile)
-                    .background(Brush.linearGradient(listOf(col, col.copy(alpha = 0.6f))))
+                    .background(col)
                     .clickable { nav.go(Routes.liked(g)) }.padding(12.dp),
             ) {
                 Text(g, color = Color.White, style = MaterialTheme.typography.titleMedium, modifier = Modifier.align(Alignment.TopStart))

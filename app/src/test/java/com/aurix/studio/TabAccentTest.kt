@@ -80,7 +80,8 @@ class TabAccentTest {
 
     @Test fun wordsOnlyTakesTheAccent() {
         assertTrue("the selected name is red", redPixels(TabTint.ACCENT) { TabItem(tab, true, NavLabels.WORDS, 0f, Modifier.size(96.dp, 64.dp)) {} } > 20)
-        assertEquals("ink stays ink", 0, redPixels(TabTint.INK) { TabItem(tab, true, NavLabels.WORDS, 0f, Modifier.size(96.dp, 64.dp)) {} })
+        assertTrue("as it comes, the key behind it is lit", redPixels(TabTint.INK) { TabItem(tab, true, NavLabels.WORDS, 0f, Modifier.size(96.dp, 64.dp)) {} } > 200)
+        assertEquals("a tab you aren't on stays unlit", 0, redPixels(TabTint.INK) { TabItem(tab, false, NavLabels.WORDS, 0f, Modifier.size(96.dp, 64.dp)) {} })
     }
 
     @Test fun theMinimalBarTakesTheAccent() {

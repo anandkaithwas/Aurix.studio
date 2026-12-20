@@ -73,6 +73,11 @@ fun MiniPlayer(
     modifier: Modifier = Modifier,
     /** No surface of its own: it sits in the tab bar's glass ("Joined to the tab bar", 1.7.6). */
     bare: Boolean = false,
+    /**
+     * The Card style sitting right on the docked tab bar: the two are one deck, edge to edge, the cover filling its end and
+     * the progress along its top.
+     */
+    deck: Boolean = false,
     onOpen: () -> Unit,
 ) {
     val pc = LocalContainer.current.player
@@ -117,12 +122,12 @@ fun MiniPlayer(
     val bar = style == MiniPlayerStyle.CARD
     val height = when (style) { MiniPlayerStyle.CARD -> 64.dp; MiniPlayerStyle.SLIM -> 54.dp; MiniPlayerStyle.PILL -> 56.dp }
     val shape = when (style) {
-        MiniPlayerStyle.CARD -> ui.card
+        MiniPlayerStyle.CARD -> if (deck) RoundedCornerShape(0.dp) else ui.card
         MiniPlayerStyle.SLIM -> ui.shape(16.dp)
         MiniPlayerStyle.PILL -> RoundedCornerShape(50)
     }
-    val artSize = miniArtSize(style, settings.view.miniLargeCover)
-    val artShape = if (style == MiniPlayerStyle.PILL) CircleShape else if (bar) ui.smallArt else ui.shape(9.dp)
+    val artSize = if (deck) height else miniArtSize(style, settings.view.miniLargeCover)
+    val artShape = if (deck) androidx.compose.ui.graphics.RectangleShape else if (style == MiniPlayerStyle.PILL) CircleShape else if (bar) ui.smallArt else ui.shape(9.dp)
     // The shown song's length with its shown place (the chosen song's during a skip-blend, Q0), not the one fading out's.
     fun fraction() = (position.value.toFloat() / pc.shownDuration.coerceAtLeast(1)).coerceIn(0f, 1f)
     val dark = com.aurix.studio.ui.theme.LocalIsDark.current
@@ -130,10 +135,10 @@ fun MiniPlayer(
     val progressBrush = miniProgressBrush(settings.view.miniProgressColor, com.aurix.studio.data.PlaylistCovers.artOf(s), dark)
     // The same piece of glass as the tab bar under it, with the tab bar's own Background (see-through, solid…): Card used
     // to turn into a solid bar with the progress along its top whenever Frosted Glass was off (owner, 1.7.6).
-    val tint = com.aurix.studio.navFill(settings.navBarFill)
+    val tint = com.aurix.studio.navFill(settings.navBarFill).let { if (deck && it == androidx.compose.ui.graphics.Color.Unspecified) scheme.surfaceContainerHighest else it }
     val surface: @Composable (Modifier, @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit) -> Unit = { m, content ->
         if (bare) Box(m, content = content)
-        else GlassSurface(m, shape = shape, tint = tint, content = content)
+        else GlassSurface(m, shape = shape, tint = tint, elevation = if (deck) 0.dp else 10.dp, refract = !deck, content = content)
     }
 
     surface(
@@ -243,7 +248,7 @@ fun MiniPlayer(
         Row(
             // Holding it brings up the song's actions (like, add to playlist, share…) without opening the player.
             Modifier.fillMaxSize().combinedClickable(onClick = onOpen, onLongClick = { haptics.click(); menu = true })
-                .padding(start = if (style == MiniPlayerStyle.PILL) 6.dp else if (bar) (if (settings.view.miniLargeCover) 8.dp else 16.dp) else 8.dp, end = if (style == MiniPlayerStyle.PILL) 8.dp else if (bar) 8.dp else 4.dp),
+                .padding(start = if (deck) 0.dp else if (style == MiniPlayerStyle.PILL) 6.dp else if (bar) (if (settings.view.miniLargeCover) 8.dp else 16.dp) else 8.dp, end = if (style == MiniPlayerStyle.PILL) 8.dp else if (bar) 8.dp else 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Artwork(com.aurix.studio.data.PlaylistCovers.artOf(s), with(CoverFlight) { Modifier.size(artSize).testTag("miniCover").miniCover().graphicsLayer { alpha = if (returning) 0f else 1f } }, artShape, size = 226)
@@ -285,7 +290,10 @@ fun MiniPlayer(
             }
         }
         if (settings.miniProgress == MiniProgress.LINE) {
-            Canvas(Modifier.fillMaxWidth().height(2.dp).align(Alignment.BottomCenter).padding(horizontal = if (style == MiniPlayerStyle.PILL) 28.dp else 18.dp)) {
+            if (deck) Canvas(Modifier.fillMaxWidth().height(3.dp).align(Alignment.TopCenter)) {
+                val f = fraction()
+                if (f > 0f) drawRect(progressBrush ?: com.aurix.studio.ui.theme.PrismTokens.spectrum(dark, 0f, size.width), size = androidx.compose.ui.geometry.Size(size.width * f, size.height))
+            } else Canvas(Modifier.fillMaxWidth().height(2.dp).align(Alignment.BottomCenter).padding(horizontal = if (style == MiniPlayerStyle.PILL) 28.dp else 18.dp)) {
                 drawLine(scheme.onSurface.copy(alpha = 0.12f), Offset(0f, 0f), Offset(size.width, 0f), 2.5.dp.toPx(), StrokeCap.Round)
                 // Progress in split light (deeper on light glass).
                 val f = fraction()

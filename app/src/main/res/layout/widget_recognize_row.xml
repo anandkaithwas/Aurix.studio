@@ -77,7 +77,7 @@
         android:layout_height="52dp"
         android:layout_marginStart="8dp"
         android:background="@drawable/widget_circle"
-        android:backgroundTint="#FF7C5CFF"
+        android:backgroundTint="#FF0E8A9C"
         android:contentDescription="@string/widget_recognize_listen"
         android:padding="13dp"
         android:src="@drawable/ic_tile_recognize" />

@@ -75,7 +75,7 @@ import androidx.compose.ui.unit.em
 fun pageTitleStyle(): TextStyle = when (LocalUi.current.titleSize) {
     TitleSize.LARGE -> MaterialTheme.typography.headlineLarge
     TitleSize.MEDIUM -> MaterialTheme.typography.headlineMedium
-    TitleSize.SMALL -> MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Normal)
+    TitleSize.SMALL -> MaterialTheme.typography.titleLarge
 }
 
 /** A top-level page's heading: a big title, an optional quiet line under it, and round actions on the right. */
@@ -88,7 +88,7 @@ fun ScreenHeader(
 ) {
     val ui = LocalUi.current
     Row(
-        modifier.fillMaxWidth().statusBarsPadding().padding(start = 20.dp, end = 14.dp, top = ui.gap(14.dp), bottom = ui.gap(6.dp)),
+        modifier.fillMaxWidth().statusBarsPadding().padding(start = 16.dp, end = 16.dp, top = ui.gap(14.dp), bottom = ui.gap(6.dp)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
@@ -126,7 +126,7 @@ fun FloatingDisc(modifier: Modifier = Modifier, content: @Composable androidx.co
     ) { content(ink) }
 }
 
-/** A header action: a round of glass (a floating disc, [FloatingDisc], when it floats over a photo or artwork). */
+/** A header action: a key (a floating disc, [FloatingDisc], when it floats over a photo or artwork). */
 @Composable
 fun RoundAction(icon: ImageVector, description: String, modifier: Modifier = Modifier, glass: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
     val tint = MaterialTheme.colorScheme.onSurface.copy(alpha = if (enabled) 1f else 0.38f)
@@ -138,7 +138,7 @@ fun RoundAction(icon: ImageVector, description: String, modifier: Modifier = Mod
         }
     } else {
         Box(
-            modifier.size(42.dp).clip(CircleShape).background(glassFill(1.4f)).border(1.dp, glassEdge(), CircleShape)
+            modifier.size(42.dp).clip(LocalUi.current.key).background(MaterialTheme.colorScheme.surfaceContainerHigh)
                 .clickable(enabled = enabled, onClickLabel = description, onClick = onClick),
             contentAlignment = Alignment.Center,
         ) { Icon(icon, description, Modifier.size(22.dp), tint = tint) }
@@ -195,7 +195,7 @@ fun SubPage(
         LazyColumn(
             state = state,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = horizontalPadding + gutter, end = horizontalPadding + gutter, top = statusTop + 60.dp, bottom = bottomPadding + 28.dp),
+            contentPadding = PaddingValues(start = horizontalPadding + gutter, end = horizontalPadding + gutter, top = statusTop + (if (showBack) 60.dp else 12.dp), bottom = bottomPadding + 28.dp),
             verticalArrangement = Arrangement.spacedBy(spacing),
         ) {
             item(key = "subpage:title") {
@@ -238,25 +238,23 @@ fun SubPage(
     }
 }
 
-/** A choice: a glass pill, lifted and ringed in split light when picked ([idle] fills an unpicked one, where asked). */
+/** A choice: a key, filled with ink when picked ([idle] fills an unpicked one, where asked). */
 @Composable
 fun PrismChip(
     selected: Boolean, onClick: () -> Unit, label: String, modifier: Modifier = Modifier, icon: ImageVector? = null,
     idle: Color = Color.Unspecified, onLongClick: (() -> Unit)? = null, onLongClickLabel: String? = null,
 ) {
     val scheme = MaterialTheme.colorScheme
-    val quiet = glassFill(1.2f)
-    val lifted = glassFill(2.6f)
-    val bg by animateColorAsState(if (selected) lifted else if (idle != Color.Unspecified) idle else quiet, tween(180), label = "chipBg")
-    val fg by animateColorAsState(if (selected) scheme.onSurface else scheme.onSurfaceVariant, tween(180), label = "chipFg")
+    val shape = LocalUi.current.key
+    val bg by animateColorAsState(if (selected) scheme.onSurface else if (idle != Color.Unspecified) idle else scheme.surfaceContainerHigh, tween(180), label = "chipBg")
+    val fg by animateColorAsState(if (selected) scheme.surface else scheme.onSurfaceVariant, tween(180), label = "chipFg")
     Row(
-        modifier.height(36.dp).clip(CircleShape).background(bg)
-            .then(if (selected) Modifier.spectrumRing(CircleShape) else Modifier.border(1.dp, glassEdge(), CircleShape))
+        modifier.height(38.dp).clip(shape).background(bg)
             .semantics { this.selected = selected }
             .then(
                 if (onLongClick == null) Modifier.clickable(onClick = onClick)
                 else Modifier.combinedClickable(onClick = onClick, onLongClick = onLongClick, onLongClickLabel = onLongClickLabel),
-            ).padding(horizontal = 15.dp),
+            ).padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) { Icon(icon, null, Modifier.size(18.dp), tint = fg); Spacer(Modifier.width(6.dp)) }
@@ -279,22 +277,21 @@ fun <T> ChipRow(
     }
 }
 
-/** Two to four options side by side in one glass capsule; the picked one is lifted out and ringed in split light. */
+/** Two to four options side by side in one panel; the picked one is filled with ink. */
 @Composable
 fun <T> Segmented(options: List<T>, selected: T, label: (T) -> String, modifier: Modifier = Modifier, onSelect: (T) -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    val lifted = glassFill(3f)
+    val ui = LocalUi.current
     Row(
-        modifier.fillMaxWidth().height(48.dp).clip(CircleShape).background(glassFill(1.2f)).border(1.dp, glassEdge(), CircleShape).padding(3.dp),
+        modifier.fillMaxWidth().height(48.dp).clip(ui.tile).background(scheme.surfaceContainerHigh).padding(4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         options.forEach { o ->
             val on = o == selected
-            val bg by animateColorAsState(if (on) lifted else Color.Transparent, tween(180), label = "seg")
-            val fg by animateColorAsState(if (on) scheme.onSurface else scheme.onSurfaceVariant, tween(180), label = "segInk")
+            val bg by animateColorAsState(if (on) scheme.onSurface else Color.Transparent, tween(180), label = "seg")
+            val fg by animateColorAsState(if (on) scheme.surface else scheme.onSurfaceVariant, tween(180), label = "segInk")
             Box(
-                Modifier.weight(1f).fillMaxHeight().clip(CircleShape).background(bg)
-                    .then(if (on) Modifier.spectrumRing(CircleShape, 1.2.dp) else Modifier)
+                Modifier.weight(1f).fillMaxHeight().clip(ui.key).background(bg)
                     .semantics { this.selected = on }.clickable { onSelect(o) },
                 contentAlignment = Alignment.Center,
             ) {
@@ -316,11 +313,11 @@ fun <T> ChoiceFlow(options: List<T>, selected: (T) -> Boolean, label: (T) -> Str
     }
 }
 
-/** A small uppercase label over a group: the overline style, widely spaced, quiet. */
+/** A small quiet label over a group, as written (no capitals). */
 @Composable
 fun Eyebrow(text: String, modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.onSurfaceVariant) {
     Text(
-        text.uppercase(), modifier, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.1.em),
+        text, modifier, style = MaterialTheme.typography.labelMedium,
         color = color, maxLines = 1,
     )
 }

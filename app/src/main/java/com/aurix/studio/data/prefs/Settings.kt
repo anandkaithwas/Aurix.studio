@@ -100,7 +100,7 @@ enum class SectionStyle(val label: String) { CAROUSEL(tr(R.string.carousel)), GR
  * looks the same on every phone; [face] is the typeface's own name. SERIF and MONO keep their stored names.
  */
 enum class FontChoice(val label: String, val face: String? = null) {
-    PRISM(tr(R.string.prism_s_own), tr(R.string.outfit)), CLEAN(tr(R.string.clean), tr(R.string.manrope)), GEOMETRIC(tr(R.string.geometric), tr(R.string.plus_jakarta_sans)), AIRY(tr(R.string.airy), tr(R.string.urbanist)),
+    PRISM(tr(R.string.prism_s_own), tr(R.string.manrope)), CLEAN(tr(R.string.clean), tr(R.string.manrope)), GEOMETRIC(tr(R.string.geometric), tr(R.string.plus_jakarta_sans)), AIRY(tr(R.string.airy), tr(R.string.urbanist)),
     ROUNDED(tr(R.string.rounded), tr(R.string.nunito)), SERIF(tr(R.string.editorial), tr(R.string.fraunces)), MONO(tr(R.string.mono), tr(R.string.geist_mono)),
     /** Made to be told apart at a glance: low vision (1.7.7). */
     LEGIBLE(tr(R.string.legible), tr(R.string.atkinson_hyperlegible)),
@@ -267,9 +267,9 @@ data class ShapeLook(
     /** Covers' shapes: songs in lists, albums and playlists, artists, and the player's cover. */
     val songs: CoverShape = CoverShape.ROUNDED,
     val albums: CoverShape = CoverShape.ROUNDED,
-    val artists: CoverShape = CoverShape.CIRCLE,
+    val artists: CoverShape = CoverShape.ROUNDED,
     val player: CoverShape = CoverShape.ROUNDED,
-    val button: ButtonShape = ButtonShape.PILL,
+    val button: ButtonShape = ButtonShape.ROUNDED,
     /** Album and playlist pages' Play: outlined rather than filled. */
     val playOutlined: Boolean = false,
     /** The current tab's icon: in ink as before, the accent, or the light. */
@@ -1696,7 +1696,7 @@ data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val pureBlack: Boolean = false,
     val colorSource: ColorSource = ColorSource.CUSTOM,
-    val accent: Int = 0xFF3A86FF.toInt(),
+    val accent: Int = 0xFF17D3E6.toInt(),
     val lightStyle: LightStyle = LightStyle.SPECTRUM,
     /** The accent as picked (true), or tuned by Prism for dark and light pages (false, as before 1.7.2). */
     val accentExact: Boolean = false,
@@ -1725,7 +1725,7 @@ data class AppSettings(
     val glassKind: GlassKind = GlassKind.REGULAR,
     /** Blurred, non-refractive glass. Mutually exclusive with Liquid Glass. */
     // Aura × Spectrum (1.7): floating glass (tab bar, mini player) blurs what's behind it.
-    val frostedGlass: Boolean = true,
+    val frostedGlass: Boolean = false,
     /** Taps and swipes on player controls give a little buzz. */
     val haptics: Boolean = true,
     /** Artwork runs edge to edge at the top of the player, dissolving into the backdrop. */
@@ -1916,7 +1916,7 @@ data class AppSettings(
     val reduceMotion: Boolean = false,
     // Navigation
     // Aura × Spectrum: a floating glass capsule.
-    val navStyle: NavBarStyle = NavBarStyle.FLOATING,
+    val navStyle: NavBarStyle = NavBarStyle.DOCKED,
     val navLabels: NavLabels = NavLabels.ALWAYS,
     val navHideOnScroll: Boolean = true,
     val navTabs: List<NavTab> = listOf(NavTab.HOME, NavTab.LIBRARY, NavTab.SEARCH, NavTab.DJ),
@@ -1986,7 +1986,7 @@ data class AppSettings(
     val playlistHeroCover: Boolean = true,
     /** Artist, album and playlist pages sit on frosted glass made from their picture (Apple Music's look). */
     // Aura × Spectrum (1.7): ambient color from what's playing behind every page.
-    val frostedPages: Boolean = true,
+    val frostedPages: Boolean = false,
     /**
      * Performance mode (1.7.6): Prism drawn as lightly as 1.6 was, for slower phones ([effective]). Every feature stays;
      * only the effects that cost the phone the most each frame are paused, and the listener's own choices come back

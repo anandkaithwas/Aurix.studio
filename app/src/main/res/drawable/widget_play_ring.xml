@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Play on Aurix.Studio's widgets, as in the app: a white disc edged with a thin ring of split light (no gap). -->
+<!-- Play on Aurix.Studio's widgets, as in the app: a white disc edged with a thin ring of light (no gap). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="52dp"
@@ -11,13 +11,9 @@
         android:strokeWidth="1.5">
         <aapt:attr name="android:strokeColor">
             <gradient android:type="sweep" android:centerX="26" android:centerY="26">
-                <item android:offset="0.00" android:color="#FFFF4D5E" />
-                <item android:offset="0.17" android:color="#FFFF9F43" />
-                <item android:offset="0.33" android:color="#FFFFD84D" />
-                <item android:offset="0.50" android:color="#FF3DDC97" />
-                <item android:offset="0.67" android:color="#FF36B8FF" />
-                <item android:offset="0.83" android:color="#FF7C5CFF" />
-                <item android:offset="1.00" android:color="#FFFF4D5E" />
+                <item android:offset="0.00" android:color="#FF17D3E6" />
+                <item android:offset="0.50" android:color="#FF5CE6A6" />
+                <item android:offset="1.00" android:color="#FF17D3E6" />
             </gradient>
         </aapt:attr>
     </path>
