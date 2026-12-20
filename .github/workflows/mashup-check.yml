@@ -47,16 +47,25 @@ jobs:
           nohup "$ANDROID_HOME/emulator/emulator" -avd check -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 -cores 4 -gpu swiftshader_indirect > emulator.log 2>&1 &
           timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -50 emulator.log; exit 1; }
 
-      - name: Make a mashup and a video, play an AI DJ set
-        env:
-          # The set alone where only the AI DJ changed.
-          TESTS: com.aurix.studio.MashupAppTest,com.aurix.studio.DjBlendAppTest
+      # The set first, on a device that has done nothing yet: an emulator without a graphics chip slows down over half an
+      # hour of video making, and what is timed there says nothing of the app.
+      - name: Play an AI DJ set
         run: |
-          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          adb() { "$ANDROID_HOME/platform-tools/adb" "$@"; }
           adb install -r -t "$(ls app/build/outputs/apk/debug/*.apk | head -1)"
           adb install -r -t "$(ls app/build/outputs/apk/androidTest/debug/*.apk | head -1)"
           adb logcat -G 16M
           PKG="$(adb shell pm list instrumentation | grep -m1 'PrismTestRunner' | sed 's/instrumentation:\([^ ]*\).*/\1/')"
-          adb shell am instrument -w -e record true -e class "$TESTS" "$PKG" | tee result.txt
-          adb logcat -d -v time -s DjBlendAppTest PrismMix MashupAppTest AurixMashup AurixVideoDj PrismSing AndroidRuntime | tail -260
+          echo "PKG=$PKG" >> "$GITHUB_ENV"
+          adb shell am instrument -w -e record true -e class com.aurix.studio.DjBlendAppTest "$PKG" | tee result.txt
+          adb logcat -d -v time -s DjBlendAppTest PrismMix AndroidRuntime | grep -v 'in step?' | tail -260
+          grep -q '^OK (' result.txt
+
+      - name: Make a mashup and a video
+        if: ${{ !cancelled() }}
+        run: |
+          adb() { "$ANDROID_HOME/platform-tools/adb" "$@"; }
+          adb logcat -c
+          adb shell am instrument -w -e record true -e class com.aurix.studio.MashupAppTest "$PKG" | tee result.txt
+          adb logcat -d -v time -s MashupAppTest AurixMashup AurixVideoDj PrismSing AndroidRuntime | tail -200
           grep -q '^OK (' result.txt

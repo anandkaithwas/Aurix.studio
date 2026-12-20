@@ -99,6 +99,8 @@ class MashupAppTest {
         // … and one of clips (the first video, cut up) and photos together, wide, without the names.
         val clip = File(app.cacheDir, "clip.mp4").also { first.copyTo(it, overwrite = true) }
         video(m, listOf(Uri.fromFile(clip)) + photos.take(2), VideoWish(tall = false, titles = false))
+        // Nothing is left running once both are made.
+        Busy.log(TAG)
     }
 
     private fun video(m: Mashup, pictures: List<Uri>, wish: VideoWish): File {
