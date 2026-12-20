@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">كلمات كاريوكي، كلمة بكلمة، من عشرة مصادر</string>
     <string name="sing_the_song_with_its_voice">Open Mic: الأغنية مع إزالة صوتها</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: Daily Waves وFresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: أغانيك ممزوجة على المقام</string>
     <string name="name_the_song_playing_around_you">تعرّف على الأغنية التي تُشغَّل حولك</string>
     <string name="nothing_found">لم يتم العثور على شيء</string>
     <string name="no_shows_or_episodes_for_try">لا توجد برامج أو حلقات لـ «%1$s». جرّب اسم البرنامج، أو اسم مقدّمه.</string>
@@ -4422,7 +4421,6 @@
         <item quantity="other">جديدة: %1$s · %2$s أغنية لإضافتها إلى ما أُحضر من قبل</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">أعلى قائمة الانتظار، بجانب حفظ ومحو</string>
     <string name="menu_lyrics_only_way">يبقى ما دام الطريقة الوحيدة للوصول إلى الكلمات من المشغّل</string>
     <!-- 1.8.2 -->
     <string name="loading_list">جارٍ تحميل «%1$s»…</string>
@@ -5709,7 +5707,6 @@
     <string name="dj_screen_active">قيد التشغيل · يرتّب قائمة الانتظار هذه ويمزجها</string>
     <string name="dj_screen_inactive">متوقف · تشغيل عادي</string>
     <string name="dj_screen_energy_curve">طاقة المجموعة</string>
-    <string name="dj_screen_energy_info">«%1$s» يُبقي الطاقة متساوية. «%2$s» يرفعها أغنية بعد أغنية. «%3$s» يخفضها نحو النهاية.</string>
     <string name="dj_screen_no_up_next">لا أغانٍ بعد هذه.</string>
     <string name="dj_screen_new_set">إنشاء مجموعة DJ جديدة</string>
     <string name="welcome_message">مرحبًا بك في Aurix.Studio.</string>

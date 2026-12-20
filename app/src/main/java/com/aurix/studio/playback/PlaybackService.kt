@@ -566,6 +566,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             // Crossfade's fourth choice (Settings → Playback → Crossfade → Automix).
             automix = { c.settings.current.mix.let { it.on && it.automix } },
             mainFx = transitionFx,
+            lagStore = LagStore.Prefs(this),
             buildFxTail = { shift, fx -> buildTailPlayer(shift, normalizeGainDb, fx) },
             shapeOf = { id -> c.waves.shape(id) },
             beatsOf = { id -> c.waves.beats(id) },

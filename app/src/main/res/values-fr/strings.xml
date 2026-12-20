@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">Des paroles karaoké, mot à mot, de dix sources</string>
     <string name="sing_the_song_with_its_voice">Open Mic : le titre sans sa voix</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes : Daily Waves et Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ : vos titres mixés dans la bonne tonalité</string>
     <string name="name_the_song_playing_around_you">Identifiez le titre qui passe autour de vous</string>
     <string name="nothing_found">Aucun résultat</string>
     <string name="no_shows_or_episodes_for_try">Aucune émission ni aucun épisode pour « %1$s ». Essayez le nom de l’émission, ou d’un animateur.</string>
@@ -4275,7 +4274,6 @@
         <item quantity="other">%1$s nouvelles · %2$s titres à ajouter à celles importées avant</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">En haut de la file d’attente, à côté d’Enregistrer et d’Effacer</string>
     <string name="menu_lyrics_only_way">Reste tant que c’est le seul accès aux paroles depuis le lecteur</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Chargement de « %1$s »…</string>
@@ -5499,7 +5497,6 @@
     <string name="dj_screen_active">Activé · organise et mixe cette file d’attente</string>
     <string name="dj_screen_inactive">Désactivé · lecture normale</string>
     <string name="dj_screen_energy_curve">Énergie du set</string>
-    <string name="dj_screen_energy_info">« %1$s » garde une énergie constante. « %2$s » l’augmente titre après titre. « %3$s » la réduit vers la fin.</string>
     <string name="dj_screen_no_up_next">Aucun autre titre après celui-ci.</string>
     <string name="dj_screen_new_set">Créer un nouveau set DJ</string>
     <string name="welcome_message">Bienvenue dans Aurix.Studio.</string>

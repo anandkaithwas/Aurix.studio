@@ -12,6 +12,9 @@ data class BeatReading(val fromId: String, val fromMs: Long, val toId: String, v
  *    one tempo measured for the whole of it;
  *  - and a little on top to close what's left of the gap, in proportion to it: never more than [MOST_TRIM], never changing
  *    by more than [MOST_STEP] at once, so it's never heard as a wobble.
+ * While the incoming song is only just coming in, a gap is closed faster ([EARLY_TRIM]): how late a song starts differs
+ * from phone to phone, and a moment at another speed under the other song is far less heard than beats apart.
+ *
  * Where the beats of either song aren't clear it stops steering and lets both play at the speed last known to be right: a
  * guess followed closely is worse than none.
  *
@@ -66,9 +69,9 @@ class BeatSynchronizer(
 
     /**
      * One look, with the outgoing song at [leaderMs] and the incoming one at [followerMs] (both as heard, at one moment).
-     * [mayJump]: the incoming song is still all but silent.
+     * [mayJump]: the incoming song is still all but silent; [early]: it's still coming in, well under the other.
      */
-    fun tick(leaderMs: Double, followerMs: Double, leaderSpeed: Double = 1.0, mayJump: Boolean = false): Step {
+    fun tick(leaderMs: Double, followerMs: Double, leaderSpeed: Double = 1.0, mayJump: Boolean = false, early: Boolean = false): Step {
         val error = errorMs(leaderMs, followerMs)
         val trust = minOf(leader.trustAt(leaderMs), follower.trustAt(followerMs))
         val clear = trust >= BeatClock.TRUSTED
@@ -94,7 +97,15 @@ class BeatSynchronizer(
         }
         // Starts closing a gap that could be heard, and stops once it's well within what can't.
         steering = if (steering) abs(error) > CLOSED_MS else abs(error) > HEARD_MS
-        trim = toward(if (steering) (-error / CLOSE_OVER_MS).coerceIn(-MOST_TRIM, MOST_TRIM) else 0.0)
+        // What was asked for last is still on its way through the player: it's counted, not asked for twice.
+        val left = error + trim * PIPE_MS
+        trim = when {
+            early && steering && abs(left) > EARLY_OVER_MS -> (-left / EARLY_CLOSE_MS).coerceIn(-EARLY_TRIM, EARLY_TRIM)
+            else -> {
+                trim = trim.coerceIn(-MOST_TRIM, MOST_TRIM)
+                toward(if (steering) (-left / CLOSE_OVER_MS).coerceIn(-MOST_TRIM, MOST_TRIM) else 0.0)
+            }
+        }
         return step()
     }
 
@@ -110,7 +121,14 @@ class BeatSynchronizer(
         const val MOST_TRIM = 0.03
         const val MOST_STEP = 0.012
         const val MOST_STRETCH = 0.12
-        const val JUMP_MS = 45.0
+        /** As much as that while the incoming song is still coming in, for a gap over [EARLY_OVER_MS], closed over about [EARLY_CLOSE_MS]. */
+        const val EARLY_TRIM = 0.08
+        private const val EARLY_OVER_MS = 25.0
+        private const val EARLY_CLOSE_MS = 900.0
+        /** How long a change of speed takes to be heard, about. */
+        private const val PIPE_MS = 300.0
+        /** More than [EARLY_TRIM] closes in time. */
+        const val JUMP_MS = 130.0
         private const val STRANGE_MS = 60.0
     }
 }

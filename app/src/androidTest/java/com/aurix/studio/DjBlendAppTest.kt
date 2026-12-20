@@ -70,8 +70,8 @@ class DjBlendAppTest {
         assertTrue("$moves", moves.size >= 2 && moves.all { it == Move.BASS_SWAP || it == Move.FILTER_OUT })
         for (o in off) {
             assertTrue("the beats were compared: $o", o.size >= 3)
-            // The first reading is before anything could be put right (and the next song is barely heard).
-            val sizes = o.drop(1).map { Math.abs(it) }.sorted()
+            // From a third of the way in, when the next song has come up: what's before is the phone's start put right.
+            val sizes = o.drop(o.size / 3).map { Math.abs(it) }.sorted()
             assertTrue("beats within $mostMs ms, half the time or more: $o", sizes[sizes.size / 2] <= mostMs)
             assertTrue("and no drifting apart toward the end: $o", Math.abs(o.last()) <= mostMs * 1.5)
         }

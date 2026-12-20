@@ -254,7 +254,6 @@ private fun SetControls(s: DjScreenState, act: DjScreenActions, modifier: Modifi
             if (s.progress != null && s.progress.looked < s.progress.all) PrismProgressBar({ (s.progress.looked.toFloat() / s.progress.all).coerceIn(0f, 1f) }, Modifier.fillMaxWidth())
             if (s.upcoming.size >= MIN_SET) PrismOutlinedButton(onClick = act.newSet) { Label(PrismIcons.Shuffle, tr(R.string.dj_screen_new_set)) }
         }
-        Quiet(tr(R.string.dj_screen_energy_info, DjFlow.STEADY.label, DjFlow.BUILD.label, DjFlow.WIND_DOWN.label))
         ReadOver(s.mobileData, act.setMobileData)
     }
 }

@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">Karaoke na lyrics, bawat salita, mula sa sampung source</string>
     <string name="sing_the_song_with_its_voice">Open Mic: ang kanta na tinanggal ang boses</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: mga Daily Waves at Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: mga kanta mo na mina-mix nang nasa tono</string>
     <string name="name_the_song_playing_around_you">Alamin ang kantang tumutugtog sa paligid mo</string>
     <string name="nothing_found">Walang nahanap</string>
     <string name="no_shows_or_episodes_for_try">Walang show o episode para sa \"%1$s\". Subukan ang pangalan ng show, o ng host.</string>
@@ -4226,7 +4225,6 @@
         <item quantity="other">%1$s bago · %2$s kantang idaragdag sa mga dinala dati</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">Sa itaas ng queue, katabi ng I-save at I-clear</string>
     <string name="menu_lyrics_only_way">Nananatili habang ito ang tanging daan papunta sa lyrics mula sa player</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Nilo-load ang \"%1$s\"…</string>
@@ -5429,7 +5427,6 @@
     <string name="dj_screen_active">Naka-on · inaayos at mini-mix ang queue na ito</string>
     <string name="dj_screen_inactive">Naka-off · karaniwang pag-play</string>
     <string name="dj_screen_energy_curve">Enerhiya ng set</string>
-    <string name="dj_screen_energy_info">Pinapanatiling pantay ng %1$s ang enerhiya. Itinataas ito ng %2$s sa bawat kanta. Ibinababa ito ng %3$s bago matapos.</string>
     <string name="dj_screen_no_up_next">Wala nang kanta pagkatapos nito.</string>
     <string name="dj_screen_new_set">Gumawa ng bagong DJ set</string>
     <string name="welcome_message">Maligayang pagdating sa Aurix.Studio.</string>

@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">Στίχοι καραόκε, λέξη προς λέξη, από δέκα πηγές</string>
     <string name="sing_the_song_with_its_voice">Open Mic: το τραγούδι χωρίς τη φωνή</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: Daily Waves &amp; Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: τα τραγούδια σου μιξαρισμένα στην ίδια τονικότητα</string>
     <string name="name_the_song_playing_around_you">Βρες το τραγούδι που παίζει γύρω σου</string>
     <string name="nothing_found">Δεν βρέθηκε τίποτα</string>
     <string name="no_shows_or_episodes_for_try">Δεν βρέθηκαν εκπομπές ή επεισόδια για «%1$s». Δοκίμασε το όνομα της εκπομπής ή ενός παρουσιαστή.</string>
@@ -4226,7 +4225,6 @@
         <item quantity="other">%1$s νέα · %2$s τραγούδια για όσα έφερες πριν</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">Στην κορυφή της ουράς, δίπλα στα Αποθήκευση και Διαγραφή</string>
     <string name="menu_lyrics_only_way">Μένει όσο είναι ο μόνος τρόπος να φτάσεις στους στίχους από την οθόνη αναπαραγωγής</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Φόρτωση του «%1$s»…</string>
@@ -5429,7 +5427,6 @@
     <string name="dj_screen_active">Ενεργό · ταξινομεί και μιξάρει αυτή την ουρά</string>
     <string name="dj_screen_inactive">Ανενεργό · κανονική αναπαραγωγή</string>
     <string name="dj_screen_energy_curve">Ενέργεια του set</string>
-    <string name="dj_screen_energy_info">Το «%1$s» κρατά την ενέργεια σταθερή. Το «%2$s» την ανεβάζει τραγούδι με τραγούδι. Το «%3$s» τη χαμηλώνει προς το τέλος.</string>
     <string name="dj_screen_no_up_next">Δεν υπάρχουν άλλα τραγούδια μετά από αυτό.</string>
     <string name="dj_screen_new_set">Δημιουργία νέου DJ set</string>
     <string name="welcome_message">Καλώς ήρθες στο Aurix.Studio.</string>

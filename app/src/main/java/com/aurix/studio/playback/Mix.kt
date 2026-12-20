@@ -100,6 +100,8 @@ class MixEngine(
      * ([warmShapes]) and kept; the plan only looks in what's kept ([shapeFor]).
      */
     private val shapeOf: (String) -> SongShape? = { null },
+    /** Where what's learned of the phone's own delays is kept between launches. */
+    private val lagStore: LagStore = LagStore.None,
     /** A song's beats, one by one ([com.aurix.studio.data.SongWaves.beats]: a file read, as [shapeOf] is). */
     private val beatsOf: (String) -> BeatMap? = { null },
     /** Where [shapeOf] is read: never the main thread, where this engine's loop runs. */
@@ -215,8 +217,12 @@ class MixEngine(
     /** Where both songs were each time the beats were compared in the last blend, for tests with songs whose beats are known. */
     val lastBeats: List<BeatReading> get() = beatReadings.toList()
     /** How late a song starts after a blend's hand-over here, what was allowed for it this time, and whether this blend was read. */
-    private val startLag = StartLag()
+    private val startLag = StartLag(lagStore, "start")
+    /** The same for a jump in the song playing. */
+    private val jumpLag = StartLag(lagStore, "jump")
+    private var jumped = false
     private var leadMs = 0L
+    private var jumpLead = 0L
     private var lagRead = false
     /** Each player's position less the clock, at its freshest in the current window of readings. */
     private var mainLead = Long.MIN_VALUE
@@ -969,6 +975,7 @@ class MixEngine(
         // On the beat: further in by what it takes a song to start on this phone ([startLag]), so it's there in time.
         leadMs = if (p.beats) startLag.ms else 0L
         lagRead = false
+        jumped = false
         beatReadings.clear()
         main.seekTo(p.toIndex, p.inMs + leadMs)
         main.playbackParameters = at(p.ratio)
@@ -1122,14 +1129,17 @@ class MixEngine(
         windowFrom = 0L
         val mainNow = mainLead + (dt * speed).toLong()
         val tailNow = tailLead + (dt * tailSpeed).toLong()
-        val step = s.tick(tailNow.toDouble(), mainNow.toDouble(), tailSpeed.toDouble(), mayJump = progress < 0.2f)
+        val step = s.tick(tailNow.toDouble(), mainNow.toDouble(), tailSpeed.toDouble(), mayJump = progress < 0.2f, early = progress < EARLY)
+        if (jumped && step.steered) { jumped = false; jumpLag.read(jumpLead - step.errorMs.toLong()) }
         beatReadings += BeatReading(p.fromId, tailNow, p.toId, mainNow, step.errorMs)
         Log.d(TAG, "beats: %.1f and %.1f BPM, %+.0f ms apart, correction %+.1f %%, confidence %.2f%s".format(
             step.leaderBpm, step.followerBpm, step.errorMs, step.trim * 100, step.trust, if (step.steered) "" else " (too unclear to steer by)"))
         // The first reading of a blend says how long the next song took to start: the next one allows for it.
         if (!lagRead && step.steered) { lagRead = true; startLag.read(leadMs - step.errorMs.toLong()) }
         if (step.jumpTo != null) {
-            val to = beatSeekMs(main.currentPosition, mainNow, step.errorMs.toLong(), p.beatMs)
+            val to = beatSeekMs(main.currentPosition, mainNow, step.errorMs.toLong() - jumpLag.ms, p.beatMs)
+            jumpLead = jumpLag.ms
+            jumped = true
             // A seek ends the effects running on the main player: the move's go on from the new place (song time).
             p.fx?.second?.takeIf { it.ramps.isNotEmpty() && mainFx?.asked != null }?.let { mainFx?.arm(it, to, afterNextFlush = true) }
             main.seekTo(to)
@@ -1438,6 +1448,8 @@ class MixEngine(
          * audio buffer to reach the speaker; readings wait this long.
          */
         private const val SETTLE_READINGS_MS = 800L
+        /** Until here in a blend the next song is still coming in, under the other. */
+        private const val EARLY = 0.35f
         /** Beats this close count as together. */
         /** How much faster or slower the next song plays while its beats catch up. */
         private const val SPEED_WORTH = 0.0015
@@ -1512,19 +1524,37 @@ data class BlendNow(val fromId: String, val toId: String, val progress: Float)
  * How long a song takes to be heard once a blend moves to it (a decoder to start, a buffer to fill): learned from the
  * blends before, so the next song is taken up that much further in and its beats are right from the start.
  */
-internal class StartLag {
-    var ms = 0L
-        private set
-    private var known = false
+internal class StartLag(private val store: LagStore = LagStore.None, private val name: String = "") {
+    /** The last few, the newest last: kept between launches, since it's the phone's. */
+    private val last = ArrayDeque(store.read(name).filter { it in 0..MOST_MS }.takeLast(KEPT))
+    /** The middle one: a single slow start says little. */
+    val ms: Long get() = if (last.isEmpty()) store.usualMs else last.sorted()[last.size / 2]
 
     fun read(late: Long) {
         // A song that had to load says nothing of the usual.
         if (late !in -MOST_MS..MOST_MS) return
-        ms = (if (known) (ms + late) / 2 else late).coerceAtLeast(0)
-        known = true
+        last += late.coerceAtLeast(0)
+        while (last.size > KEPT) last.removeFirst()
+        store.write(name, last.toList())
     }
 
-    private companion object { const val MOST_MS = 400L }
+    internal companion object { const val MOST_MS = 400L; const val KEPT = 5; }
+}
+
+/** Where [StartLag]s are kept. */
+interface LagStore {
+    /** A guess, until it's been read once. */
+    val usualMs: Long get() = 0
+    fun read(name: String): List<Long>
+    fun write(name: String, ms: List<Long>)
+    object None : LagStore { override fun read(name: String) = emptyList<Long>(); override fun write(name: String, ms: List<Long>) = Unit }
+
+    class Prefs(context: android.content.Context) : LagStore {
+        override val usualMs = 60L
+        private val prefs = context.getSharedPreferences("mix_lags", android.content.Context.MODE_PRIVATE)
+        override fun read(name: String) = prefs.getString(name, null)?.split(',')?.mapNotNull { it.toLongOrNull() }.orEmpty()
+        override fun write(name: String, ms: List<Long>) = prefs.edit().putString(name, ms.joinToString(",")).apply()
+    }
 }
 
 /** What [MixEngine] tells the player about crossfades (one per app, [com.aurix.studio.AppContainer.mixState]). */

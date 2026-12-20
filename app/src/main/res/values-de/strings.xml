@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">Karaoke-Songtexte, Wort für Wort, aus zehn Quellen</string>
     <string name="sing_the_song_with_its_voice">Open Mic: der Song ohne seine Stimme</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: Daily Waves &amp; Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: deine Songs, in der passenden Tonart gemixt</string>
     <string name="name_the_song_playing_around_you">Erkenne den Song, der um dich herum läuft</string>
     <string name="nothing_found">Nichts gefunden</string>
     <string name="no_shows_or_episodes_for_try">Keine Sendungen oder Folgen für „%1$s“. Versuch den Namen der Sendung oder eines Moderators.</string>
@@ -4226,7 +4225,6 @@
         <item quantity="other">%1$s neu · %2$s Songs für schon mitgebrachte Playlists</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">Oben in der Warteschlange, neben Speichern und Löschen</string>
     <string name="menu_lyrics_only_way">Bleibt, solange es der einzige Weg vom Player zum Songtext ist</string>
     <!-- 1.8.2 -->
     <string name="loading_list">„%1$s“ wird geladen…</string>
@@ -5429,7 +5427,6 @@
     <string name="dj_screen_active">An · ordnet und mixt diese Warteschlange</string>
     <string name="dj_screen_inactive">Aus · normale Wiedergabe</string>
     <string name="dj_screen_energy_curve">Energie des Sets</string>
-    <string name="dj_screen_energy_info">„%1$s“ hält die Energie konstant. „%2$s“ erhöht sie Song für Song. „%3$s“ senkt sie zum Ende hin.</string>
     <string name="dj_screen_no_up_next">Nach diesem Song kommt nichts mehr.</string>
     <string name="dj_screen_new_set">Neues DJ-Set erstellen</string>
     <string name="welcome_message">Willkommen bei Aurix.Studio.</string>

@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">Караоке-тексты по словам из десяти источников</string>
     <string name="sing_the_song_with_its_voice">«Open Mic»: песня без голоса</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: Daily Waves и «Fresh Drops»</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: твои песни, сведённые в тональности</string>
     <string name="name_the_song_playing_around_you">Узнай песню, которая играет вокруг</string>
     <string name="nothing_found">Ничего не найдено</string>
     <string name="no_shows_or_episodes_for_try">Нет подкастов и выпусков по запросу «%1$s». Попробуй название подкаста или имя ведущего.</string>
@@ -4324,7 +4323,6 @@
         <item quantity="other">Новых: %1$s · песен к добавлению в перенесённые раньше: %2$s</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">Вверху очереди, рядом с «Сохранить» и «Очистить»</string>
     <string name="menu_lyrics_only_way">Остаётся, пока это единственный путь из плеера к тексту</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Загружается «%1$s»…</string>
@@ -5569,7 +5567,6 @@
     <string name="dj_screen_active">Вкл. · выстраивает и сводит эту очередь</string>
     <string name="dj_screen_inactive">Выкл. · обычное воспроизведение</string>
     <string name="dj_screen_energy_curve">Энергия сета</string>
-    <string name="dj_screen_energy_info">«%1$s» держит энергию на одном уровне. «%2$s» повышает её от песни к песне. «%3$s» снижает её к концу.</string>
     <string name="dj_screen_no_up_next">После этой песен больше нет.</string>
     <string name="dj_screen_new_set">Собрать новый DJ-сет</string>
     <string name="welcome_message">Добро пожаловать в Aurix.Studio.</string>

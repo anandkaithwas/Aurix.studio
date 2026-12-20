@@ -124,7 +124,7 @@ class BeatSyncTest {
         private val r = Random(5)
 
         /** [seconds] of it, a look every half second; what's asked for is heard [delayMs] later. */
-        fun run(seconds: Double, jumpFor: Double = 0.0): Blend {
+        fun run(seconds: Double, jumpFor: Double = 0.0, earlyFor: Double = 0.0): Blend {
             var speed = sync.tick(pa, pb).speed
             val coming = ArrayDeque<Pair<Int, Double>>()
             for (ms in 0 until (seconds * 1000).toInt()) {
@@ -132,7 +132,7 @@ class BeatSyncTest {
                 pa += 1.0; pb += speed
                 if (ms % 100 == 0) errors += sync.errorMs(pa, pb)
                 if (ms % 500 == 499) {
-                    val s = sync.tick(pa + r.nextDouble(-jitter, jitter), pb + r.nextDouble(-jitter, jitter), mayJump = ms < jumpFor * 1000)
+                    val s = sync.tick(pa + r.nextDouble(-jitter, jitter), pb + r.nextDouble(-jitter, jitter), mayJump = ms < jumpFor * 1000, early = ms < earlyFor * 1000)
                     steps += s; speeds += s.speed
                     if (s.jumpTo != null) { pb = s.jumpTo!!; jumps++ }
                     coming += ms + delayMs to s.speed
@@ -156,9 +156,22 @@ class BeatSyncTest {
             assertTrue(x.steps.all { abs(it.trim) <= BeatSynchronizer.MOST_TRIM + 1e-9 })
             assertTrue("no step bigger than allowed", x.steps.map { it.trim }.zipWithNext { p, q -> abs(q - p) }.all { it <= BeatSynchronizer.MOST_STEP + 1e-9 })
         }
-        val far = Blend(clock { 96.0 }, clock { 100.0 }, 60_500.0, 70_100.0, lateMs = 130.0).run(10.0, jumpFor = 2.0)
+        val far = Blend(clock { 96.0 }, clock { 100.0 }, 60_500.0, 70_100.0, lateMs = 200.0).run(10.0, jumpFor = 2.0)
         assertEquals(1, far.jumps)
         assertTrue("${far.worstAfter(3.0)}", far.worstAfter(3.0) < 14)
+    }
+
+    /** Seen on a device: the next song 100 ms late, and four seconds until it was right. */
+    @Test fun `a late start is put right while the song is still coming in`() {
+        for (late in listOf(100.0, -100.0)) {
+            val slow = Blend(clock { 96.0 }, clock { 100.0 }, 60_500.0, 70_100.0, lateMs = late).run(10.0)
+            val x = Blend(clock { 96.0 }, clock { 100.0 }, 60_500.0, 70_100.0, lateMs = late).run(10.0, earlyFor = 3.5)
+            assertTrue("${slow.worstAfter(3.0)}", slow.worstAfter(3.0) > 35)
+            assertTrue("$late: ${x.worstAfter(3.0)}", x.worstAfter(3.0) < 25)
+            assertTrue("and not past it: ${x.worstAfter(5.0)}", x.worstAfter(5.0) < 14)
+            assertTrue(x.steps.all { abs(it.trim) <= BeatSynchronizer.EARLY_TRIM + 1e-9 })
+            assertTrue("gentle again once it's up", x.steps.drop(8).all { abs(it.trim) <= BeatSynchronizer.MOST_TRIM + 1e-9 })
+        }
     }
 
     @Test fun `songs that wander are followed, both of them, in opposite directions`() {

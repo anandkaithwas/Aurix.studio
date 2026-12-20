@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">Versuri karaoke, cuvânt cu cuvânt, din zece surse</string>
     <string name="sing_the_song_with_its_voice">Open Mic: melodia fără voce</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: Daily Waves-uri și Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: melodiile tale mixate în tonalitate</string>
     <string name="name_the_song_playing_around_you">Află melodia care se aude în jurul tău</string>
     <string name="nothing_found">Nu s-a găsit nimic</string>
     <string name="no_shows_or_episodes_for_try">Nicio emisiune sau niciun episod pentru „%1$s”. Încearcă numele emisiunii sau al unui prezentator.</string>
@@ -4275,7 +4274,6 @@
         <item quantity="other">Noi: %1$s · melodii de adăugat la cele aduse înainte: %2$s</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">Sus în coadă, lângă Salvează și Șterge</string>
     <string name="menu_lyrics_only_way">Rămâne cât timp este singura cale a playerului spre versuri</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Se încarcă „%1$s”…</string>
@@ -5499,7 +5497,6 @@
     <string name="dj_screen_active">Pornit · ordonează și mixează această coadă</string>
     <string name="dj_screen_inactive">Oprit · redare normală</string>
     <string name="dj_screen_energy_curve">Energia setului</string>
-    <string name="dj_screen_energy_info">%1$s păstrează energia uniformă. %2$s o crește melodie cu melodie. %3$s o scade spre final.</string>
     <string name="dj_screen_no_up_next">Nu mai sunt melodii după aceasta.</string>
     <string name="dj_screen_new_set">Creează un set DJ nou</string>
     <string name="welcome_message">Bun venit în Aurix.Studio.</string>

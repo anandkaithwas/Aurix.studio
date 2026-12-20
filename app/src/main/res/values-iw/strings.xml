@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">מילות קריוקי, מילה אחרי מילה, מעשרה מקורות</string>
     <string name="sing_the_song_with_its_voice">Open Mic: השיר בלי הקול</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: Daily Waves ו-Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: השירים שלך ממוקססים בסולם</string>
     <string name="name_the_song_playing_around_you">זיהוי השיר שמתנגן סביבך</string>
     <string name="nothing_found">לא נמצא כלום</string>
     <string name="no_shows_or_episodes_for_try">אין תוכניות או פרקים עבור ״%1$s״. נסה את שם התוכנית, או של מגיש.</string>
@@ -4275,7 +4274,6 @@
         <item quantity="other">%1$s חדשים · %2$s שירים להוספה לאלה שהובאו קודם</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">בראש התור, ליד שמירה וניקוי</string>
     <string name="menu_lyrics_only_way">נשאר כל עוד זו הדרך היחידה מהנגן אל המילים</string>
     <!-- 1.8.2 -->
     <string name="loading_list">טוען את ״%1$s״…</string>
@@ -5499,7 +5497,6 @@
     <string name="dj_screen_active">פועל · מסדר וממקסס את התור הזה</string>
     <string name="dj_screen_inactive">כבוי · השמעה רגילה</string>
     <string name="dj_screen_energy_curve">האנרגיה של הסט</string>
-    <string name="dj_screen_energy_info">״%1$s״ שומר על אנרגיה אחידה. ״%2$s״ מעלה אותה משיר לשיר. ״%3$s״ מוריד אותה לקראת הסוף.</string>
     <string name="dj_screen_no_up_next">אין עוד שירים אחרי זה.</string>
     <string name="dj_screen_new_set">יצירת סט DJ חדש</string>
     <string name="welcome_message">ברוכים הבאים ל-Aurix.Studio.</string>

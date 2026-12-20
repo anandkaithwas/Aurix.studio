@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">متن کارائوکه، کلمه‌به‌کلمه، از ده منبع</string>
     <string name="sing_the_song_with_its_voice">Open Mic: آهنگ بدون صدای خواننده</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: Daily Waves و Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: آهنگ‌های شما هم‌کلید میکس می‌شوند</string>
     <string name="name_the_song_playing_around_you">نام آهنگی که اطرافتان پخش می‌شود را بفهمید</string>
     <string name="nothing_found">چیزی پیدا نشد</string>
     <string name="no_shows_or_episodes_for_try">برنامه یا قسمتی برای «%1$s» نیست. نام برنامه یا یک مجری را امتحان کنید.</string>
@@ -4226,7 +4225,6 @@
         <item quantity="other">%1$s جدید · %2$s آهنگ برای افزودن به آن‌هایی که قبلاً آورده شده</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">بالای صف، کنار ذخیره و پاک کردن</string>
     <string name="menu_lyrics_only_way">تا وقتی تنها راه رسیدن به متن آهنگ از پخش‌کننده است، می‌ماند</string>
     <!-- 1.8.2 -->
     <string name="loading_list">در حال بارگیری «%1$s»…</string>
@@ -5429,7 +5427,6 @@
     <string name="dj_screen_active">روشن · در حال مرتب‌کردن و میکس این صف</string>
     <string name="dj_screen_inactive">خاموش · پخش معمولی</string>
     <string name="dj_screen_energy_curve">انرژی ست</string>
-    <string name="dj_screen_energy_info">«%1$s» انرژی را ثابت نگه می‌دارد. «%2$s» آن را آهنگ به آهنگ بالا می‌برد. «%3$s» آن را نزدیک پایان کم می‌کند.</string>
     <string name="dj_screen_no_up_next">بعد از این آهنگ دیگری نیست.</string>
     <string name="dj_screen_new_set">ساخت ست DJ جدید</string>
     <string name="welcome_message">به Aurix.Studio خوش آمدید.</string>

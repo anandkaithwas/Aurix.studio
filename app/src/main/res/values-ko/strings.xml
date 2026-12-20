@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">10개 소스에서 가져오는 단어별 노래방 가사</string>
     <string name="sing_the_song_with_its_voice">Open Mic: 보컬을 뺀 곡</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: Daily Waves 및 Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: 키에 맞춰 믹스되는 내 곡</string>
     <string name="name_the_song_playing_around_you">주변에서 나오는 노래 알아보기</string>
     <string name="nothing_found">찾은 항목 없음</string>
     <string name="no_shows_or_episodes_for_try">\"%1$s\"에 해당하는 프로그램이나 에피소드가 없어요. 프로그램 이름이나 진행자로 검색해 보세요.</string>
@@ -4177,7 +4176,6 @@
         <item quantity="other">새로 %1$s개 · 전에 가져온 재생목록에 추가할 곡 %2$s곡</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">대기열 맨 위, 저장 및 지우기 옆</string>
     <string name="menu_lyrics_only_way">플레이어에서 가사로 가는 유일한 방법인 동안은 그대로 있어요</string>
     <!-- 1.8.2 -->
     <string name="loading_list">\"%1$s\" 불러오는 중…</string>
@@ -5359,7 +5357,6 @@
     <string name="dj_screen_active">켜짐 · 이 대기열을 정렬하고 믹스하는 중</string>
     <string name="dj_screen_inactive">꺼짐 · 일반 재생</string>
     <string name="dj_screen_energy_curve">세트 에너지</string>
-    <string name="dj_screen_energy_info">‘%1$s’는 에너지를 고르게 유지해요. ‘%2$s’는 곡마다 높여요. ‘%3$s’는 끝으로 갈수록 낮춰요.</string>
     <string name="dj_screen_no_up_next">이 곡 다음에는 곡이 없어요.</string>
     <string name="dj_screen_new_set">새 DJ 세트 만들기</string>
     <string name="welcome_message">Aurix.Studio에 오신 것을 환영합니다.</string>

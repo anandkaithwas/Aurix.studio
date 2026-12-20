@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">Karaoke texty slovo po slově z deseti zdrojů</string>
     <string name="sing_the_song_with_its_voice">Open Mic: skladba bez hlasu</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: Daily Waves a Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: tvoje skladby smíchané v tónině</string>
     <string name="name_the_song_playing_around_you">Pojmenuj skladbu, která kolem tebe hraje</string>
     <string name="nothing_found">Nic nenalezeno</string>
     <string name="no_shows_or_episodes_for_try">Pro „%1$s“ nejsou žádné pořady ani epizody. Zkus název pořadu nebo moderátora.</string>
@@ -4324,7 +4323,6 @@
         <item quantity="other">Nové: %1$s · skladby do dřív přenesených: %2$s</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">Nahoře ve frontě, vedle Uložit a Vymazat</string>
     <string name="menu_lyrics_only_way">Zůstává, dokud je to jediná cesta z přehrávače k textům</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Načítá se „%1$s“…</string>
@@ -5569,7 +5567,6 @@
     <string name="dj_screen_active">Zapnuto · řadí a mixuje tuto frontu</string>
     <string name="dj_screen_inactive">Vypnuto · běžné přehrávání</string>
     <string name="dj_screen_energy_curve">Energie setu</string>
-    <string name="dj_screen_energy_info">%1$s drží energii vyrovnanou. %2$s ji zvyšuje skladbu po skladbě. %3$s ji ke konci snižuje.</string>
     <string name="dj_screen_no_up_next">Po této už žádné další skladby nejsou.</string>
     <string name="dj_screen_new_set">Vytvořit nový DJ set</string>
     <string name="welcome_message">Vítej v Aurix.Studio.</string>

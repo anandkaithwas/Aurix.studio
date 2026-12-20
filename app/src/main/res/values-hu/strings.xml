@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">Karaoke dalszöveg, szóról szóra, tíz forrásból</string>
     <string name="sing_the_song_with_its_voice">Open Mic: a dal, kivett énekkel</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: Daily Waves és Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: a dalaid hangnemben keverve</string>
     <string name="name_the_song_playing_around_you">Nevezd meg a körülötted szóló dalt</string>
     <string name="nothing_found">Nincs találat</string>
     <string name="no_shows_or_episodes_for_try">Nincsenek műsorok vagy epizódok erre: „%1$s”. Próbáld a műsor nevével vagy egy műsorvezetővel.</string>
@@ -4226,7 +4225,6 @@
         <item quantity="other">%1$s új · %2$s dal a korábban áthozottakhoz</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">A lejátszási sor tetején, a Mentés és a Törlés mellett</string>
     <string name="menu_lyrics_only_way">Addig marad, amíg ez a lejátszó egyetlen útja a dalszöveghez</string>
     <!-- 1.8.2 -->
     <string name="loading_list">„%1$s” betöltése…</string>
@@ -5429,7 +5427,6 @@
     <string name="dj_screen_active">Be · rendezi és mixeli ezt a lejátszási sort</string>
     <string name="dj_screen_inactive">Ki · normál lejátszás</string>
     <string name="dj_screen_energy_curve">A szett energiája</string>
-    <string name="dj_screen_energy_info">%1$s: egyenletes energia. %2$s: dalról dalra nő. %3$s: a vége felé csökken.</string>
     <string name="dj_screen_no_up_next">Ez után nincs több dal.</string>
     <string name="dj_screen_new_set">Új DJ-szett készítése</string>
     <string name="welcome_message">Üdvözlünk az Aurix.Studioban.</string>

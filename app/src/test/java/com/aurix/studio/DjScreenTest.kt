@@ -200,7 +200,7 @@ class DjScreenTest {
         assertEquals(true, data)
     }
 
-    @Test fun onItShowsTheWholeSetAndEveryControlWorks() {
+    @Test @Config(qualifiers = "w360dp-h2000dp-xhdpi") fun onItShowsTheWholeSetAndEveryControlWorks() {
         val did = mutableListOf<String>()
         val act = DjScreenActions(
             setFlow = { did += it.name }, setOn = { did += "on $it" }, newSet = { did += "new" },

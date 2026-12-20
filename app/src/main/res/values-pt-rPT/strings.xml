@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">Letras em karaoke, palavra a palavra, de dez fontes</string>
     <string name="sing_the_song_with_its_voice">Open Mic: a música sem a voz</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: Daily Waves e Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: as tuas músicas misturadas no tom</string>
     <string name="name_the_song_playing_around_you">Descobre a música que está a tocar à tua volta</string>
     <string name="nothing_found">Nada encontrado</string>
     <string name="no_shows_or_episodes_for_try">Não há programas nem episódios para \"%1$s\". Experimenta o nome do programa ou de um apresentador.</string>
@@ -4275,7 +4274,6 @@
         <item quantity="other">%1$s novas · %2$s músicas para juntar às trazidas antes</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">No topo da fila, junto a Guardar e Limpar</string>
     <string name="menu_lyrics_only_way">Fica enquanto for a única forma de o leitor chegar à letra</string>
     <!-- 1.8.2 -->
     <string name="loading_list">A carregar \"%1$s\"…</string>
@@ -5499,7 +5497,6 @@
     <string name="dj_screen_active">Ligado · a ordenar e misturar esta fila</string>
     <string name="dj_screen_inactive">Desligado · reprodução normal</string>
     <string name="dj_screen_energy_curve">Energia do set</string>
-    <string name="dj_screen_energy_info">%1$s mantém a energia uniforme. %2$s aumenta-a música a música. %3$s diminui-a perto do fim.</string>
     <string name="dj_screen_no_up_next">Não há mais músicas depois desta.</string>
     <string name="dj_screen_new_set">Criar um novo set de DJ</string>
     <string name="welcome_message">Boas-vindas ao Aurix.Studio.</string>

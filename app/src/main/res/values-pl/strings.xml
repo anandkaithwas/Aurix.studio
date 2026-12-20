@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">Teksty karaoke, słowo po słowie, z dziesięciu źródeł</string>
     <string name="sing_the_song_with_its_voice">Open Mic: utwór bez wokalu</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: Daily Waves i Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: twoje utwory zmiksowane w tonacji</string>
     <string name="name_the_song_playing_around_you">Rozpoznaj utwór grający wokół ciebie</string>
     <string name="nothing_found">Nic nie znaleziono</string>
     <string name="no_shows_or_episodes_for_try">Brak programów i odcinków dla „%1$s”. Spróbuj nazwy programu lub prowadzącego.</string>
@@ -4324,7 +4323,6 @@
         <item quantity="other">Nowe: %1$s · utwory do dodania do przeniesionych wcześniej: %2$s</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">Na górze kolejki, obok Zapisz i Wyczyść</string>
     <string name="menu_lyrics_only_way">Zostaje, dopóki to jedyna droga odtwarzacza do tekstu</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Wczytywanie „%1$s”…</string>
@@ -5569,7 +5567,6 @@
     <string name="dj_screen_active">Wł. · układa i miksuje tę kolejkę</string>
     <string name="dj_screen_inactive">Wył. · zwykłe odtwarzanie</string>
     <string name="dj_screen_energy_curve">Energia setu</string>
-    <string name="dj_screen_energy_info">„%1$s” utrzymuje równą energię. „%2$s” podnosi ją z utworu na utwór. „%3$s” obniża ją pod koniec.</string>
     <string name="dj_screen_no_up_next">Po tym utworze nie ma kolejnych.</string>
     <string name="dj_screen_new_set">Utwórz nowy set DJ</string>
     <string name="welcome_message">Witamy w Aurix.Studio.</string>

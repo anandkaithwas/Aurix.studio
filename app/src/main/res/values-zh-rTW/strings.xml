@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">逐字卡拉 OK 歌詞，來自十個來源</string>
     <string name="sing_the_song_with_its_voice">Open Mic：移除人聲的歌曲</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes：Daily Waves 和Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ：依調性為你的歌曲混音</string>
     <string name="name_the_song_playing_around_you">辨識周遭正在播放的歌曲</string>
     <string name="nothing_found">找不到任何內容</string>
     <string name="no_shows_or_episodes_for_try">找不到「%1$s」的節目或單集。請試試節目名稱或主持人。</string>
@@ -4177,7 +4176,6 @@
         <item quantity="other">%1$s 個新的 · %2$s 首歌將加入之前匯入的播放清單</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">位於待播清單頂端，在「儲存」和「清除」旁</string>
     <string name="menu_lyrics_only_way">只要它是播放器通往歌詞的唯一途徑，就會保留</string>
     <!-- 1.8.2 -->
     <string name="loading_list">正在載入「%1$s」…</string>
@@ -5359,7 +5357,6 @@
     <string name="dj_screen_active">已開啟 · 正在為此待播清單排序與混音</string>
     <string name="dj_screen_inactive">已關閉 · 一般播放</string>
     <string name="dj_screen_energy_curve">組曲能量</string>
-    <string name="dj_screen_energy_info">「%1$s」讓能量保持平穩。「%2$s」逐首提升能量。「%3$s」在接近尾聲時降低能量。</string>
     <string name="dj_screen_no_up_next">這首之後沒有歌曲了。</string>
     <string name="dj_screen_new_set">建立新的 DJ 組曲</string>
     <string name="welcome_message">歡迎使用 Aurix.Studio。</string>

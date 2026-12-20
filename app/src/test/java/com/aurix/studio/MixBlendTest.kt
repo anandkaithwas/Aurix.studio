@@ -241,12 +241,12 @@ class MixBlendTest {
         assertFalse("still blending", engine.blending)
         assertNull(state.blend.value)
         for ((_, v) in main.volumes + tails.flatMap { it.volumes }) assertTrue("volume $v", v in 0f..1f)
-        // Inside the engine too: back to waiting, nothing of the blend kept (no plan, no second player, no catch-up timer).
+        // Inside the engine too: back to waiting, nothing of the blend kept (no plan, no second player, nothing steering the beats).
         assertEquals("phase", "IDLE", field("phase").toString())
         assertNull("plan kept", field("plan"))
         assertNull("second player kept", field("tail"))
         assertNull("shifter kept", field("shifter"))
-        assertEquals("catch-up timer", 0L, field("catchUpUntil"))
+        assertNull("beats still steered", field("sync"))
     }
 
     /** One of the engine's own fields (what it holds on to after a blend). */

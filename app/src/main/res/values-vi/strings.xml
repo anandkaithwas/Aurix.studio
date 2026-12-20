@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">Lời karaoke, theo từng từ, từ mười nguồn</string>
     <string name="sing_the_song_with_its_voice">Open Mic: bài hát đã tách giọng</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: Daily Waves &amp; Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: bài hát của bạn được mix đúng tông</string>
     <string name="name_the_song_playing_around_you">Nhận dạng bài đang phát quanh bạn</string>
     <string name="nothing_found">Không tìm thấy gì</string>
     <string name="no_shows_or_episodes_for_try">Không có chương trình hay tập nào cho \"%1$s\". Hãy thử tên chương trình, hoặc người dẫn.</string>
@@ -4177,7 +4176,6 @@
         <item quantity="other">%1$s danh sách mới · %2$s bài sẽ thêm vào các danh sách đã mang sang trước đó</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">Ở đầu danh sách chờ, cạnh Lưu và Xóa</string>
     <string name="menu_lyrics_only_way">Được giữ lại khi đây là cách duy nhất để vào lời bài hát từ trình phát</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Đang tải \"%1$s\"…</string>
@@ -5359,7 +5357,6 @@
     <string name="dj_screen_active">Đang bật · sắp xếp và phối danh sách chờ này</string>
     <string name="dj_screen_inactive">Đang tắt · phát bình thường</string>
     <string name="dj_screen_energy_curve">Năng lượng của set</string>
-    <string name="dj_screen_energy_info">%1$s giữ năng lượng ổn định. %2$s nâng dần qua từng bài. %3$s hạ dần về cuối.</string>
     <string name="dj_screen_no_up_next">Không còn bài hát nào sau bài này.</string>
     <string name="dj_screen_new_set">Tạo set DJ mới</string>
     <string name="welcome_message">Chào mừng bạn đến với Aurix.Studio.</string>

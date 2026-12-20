@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">कराओके बोल, शब्द दर शब्द, दस सोर्स से</string>
     <string name="sing_the_song_with_its_voice">Open Mic: गाना, आवाज़ निकालकर</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: Daily Waves &amp; Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: आपके गाने सही स्केल में मिक्स</string>
     <string name="name_the_song_playing_around_you">आसपास चल रहे गाने का नाम जानें</string>
     <string name="nothing_found">कुछ नहीं मिला</string>
     <string name="no_shows_or_episodes_for_try">\"%1$s\" के लिए कोई शो या एपिसोड नहीं। शो का नाम, या कोई होस्ट आज़माएं।</string>
@@ -4226,7 +4225,6 @@
         <item quantity="other">%1$s नई · पहले लाई गई प्लेलिस्ट में जोड़ने के लिए %2$s गाने</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">कतार के ऊपर, सेव करें और साफ़ करें के बगल में</string>
     <string name="menu_lyrics_only_way">जब तक प्लेयर से बोल तक पहुंचने का यही अकेला रास्ता है, तब तक यह रहता है</string>
     <!-- 1.8.2 -->
     <string name="loading_list">\"%1$s\" लोड हो रही है…</string>
@@ -5429,7 +5427,6 @@
     <string name="dj_screen_active">चालू · इस कतार को क्रम में लगाकर मिक्स किया जा रहा है</string>
     <string name="dj_screen_inactive">बंद · सामान्य प्लेबैक</string>
     <string name="dj_screen_energy_curve">सेट की एनर्जी</string>
-    <string name="dj_screen_energy_info">“%1$s” एनर्जी को बराबर रखता है। “%2$s” हर गाने के साथ उसे बढ़ाता है। “%3$s” आखिर की ओर उसे घटाता है।</string>
     <string name="dj_screen_no_up_next">इसके बाद कोई गाना नहीं है।</string>
     <string name="dj_screen_new_set">नया DJ सेट बनाएं</string>
     <string name="welcome_message">Aurix.Studio में आपका स्वागत है।</string>

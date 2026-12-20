@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">Karaoke sözler, kelime kelime, on kaynaktan</string>
     <string name="sing_the_song_with_its_voice">Open Mic: vokali ayrıştırılmış şarkı</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: Daily Waves\'ler ve Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: şarkıların tonunda mikslenir</string>
     <string name="name_the_song_playing_around_you">Etrafında çalan şarkının adını öğren</string>
     <string name="nothing_found">Hiçbir şey bulunamadı</string>
     <string name="no_shows_or_episodes_for_try">\"%1$s\" için program ya da bölüm yok. Programın adını ya da bir sunucuyu dene.</string>
@@ -4226,7 +4225,6 @@
         <item quantity="other">%1$s yeni · daha önce getirilenlere eklenecek %2$s şarkı</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">Sıranın en üstünde, Kaydet ve Temizle\'nin yanında</string>
     <string name="menu_lyrics_only_way">Oynatıcının şarkı sözlerine tek yolu olduğu sürece kalır</string>
     <!-- 1.8.2 -->
     <string name="loading_list">“%1$s” yükleniyor…</string>
@@ -5429,7 +5427,6 @@
     <string name="dj_screen_active">Açık · bu sırayı düzenliyor ve miksliyor</string>
     <string name="dj_screen_inactive">Kapalı · normal çalma</string>
     <string name="dj_screen_energy_curve">Setin enerjisi</string>
-    <string name="dj_screen_energy_info">%1$s: enerji aynı kalır. %2$s: şarkıdan şarkıya artar. %3$s: sona doğru azalır.</string>
     <string name="dj_screen_no_up_next">Bundan sonra şarkı yok.</string>
     <string name="dj_screen_new_set">Yeni DJ seti oluştur</string>
     <string name="welcome_message">Aurix.Studio\'ya hoş geldin.</string>

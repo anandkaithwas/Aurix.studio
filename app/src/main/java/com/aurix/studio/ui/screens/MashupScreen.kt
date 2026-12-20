@@ -466,7 +466,7 @@ internal fun SongPickContent(s: SongPickState, act: SongPickActions, modifier: M
             if (first == null) tr(R.string.mashup_pick_first) else tr(R.string.mashup_pick_second, first.title),
             Modifier.testTag("mashupPickTitle").semantics { heading() }, style = MaterialTheme.typography.titleLarge, maxLines = 3, overflow = TextOverflow.Ellipsis,
         )
-        SearchField(s.query, tr(R.string.tv_search_hint), act.search, Modifier.testTag("mashupSearch"), container = MaterialTheme.colorScheme.surfaceContainerHigh)
+        SearchField(s.query, tr(R.string.search), act.search, Modifier.testTag("mashupSearch"), container = MaterialTheme.colorScheme.surfaceContainerHigh)
         LazyColumn(Modifier.weight(1f, fill = false)) {
             if (words) {
                 val all = (s.own + s.found?.getOrNull().orEmpty()).filter { it.id != first?.id }.distinctBy { it.id }
@@ -495,7 +495,7 @@ internal fun SongPickContent(s: SongPickState, act: SongPickActions, modifier: M
             val mine = s.own.filter { it.id != first?.id && it.id !in shown && (first != null || it.id != s.playing?.id) }
             if (mine.isNotEmpty()) item(key = "mine") { PickHeading(tr(R.string.mashup_from_you)) }
             items(mine, key = { "mine:" + it.id }) { PickRow(it) { act.tap(it) } }
-            if (mine.isEmpty() && s.picks == null && s.playing == null) item(key = "hint") { Box(Modifier.padding(vertical = 24.dp)) { Faint(tr(R.string.tv_search_hint)) } }
+            if (mine.isEmpty() && s.picks == null && s.playing == null) item(key = "hint") { Box(Modifier.padding(vertical = 24.dp)) { Faint(tr(R.string.mashup_no_picks)) } }
         }
     }
 }

@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">Karaoketexter, ord för ord, från tio källor</string>
     <string name="sing_the_song_with_its_voice">Open Mic: låten med rösten borttagen</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: Daily Waves &amp; Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: dina låtar mixade i rätt tonart</string>
     <string name="name_the_song_playing_around_you">Ta reda på låten som spelas omkring dig</string>
     <string name="nothing_found">Inget hittades</string>
     <string name="no_shows_or_episodes_for_try">Inga poddar eller avsnitt för \"%1$s\". Prova poddens namn eller en programledare.</string>
@@ -4226,7 +4225,6 @@
         <item quantity="other">%1$s nya · %2$s låtar att lägga till i dem som tagits med tidigare</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">Överst i kön, bredvid Spara och Rensa</string>
     <string name="menu_lyrics_only_way">Finns kvar så länge det är spelarens enda väg till låttexten</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Läser in \"%1$s\"…</string>
@@ -5429,7 +5427,6 @@
     <string name="dj_screen_active">På · ordnar och mixar den här kön</string>
     <string name="dj_screen_inactive">Av · vanlig uppspelning</string>
     <string name="dj_screen_energy_curve">Setets energi</string>
-    <string name="dj_screen_energy_info">%1$s håller energin jämn. %2$s höjer den låt för låt. %3$s sänker den mot slutet.</string>
     <string name="dj_screen_no_up_next">Inga fler låtar efter den här.</string>
     <string name="dj_screen_new_set">Skapa ett nytt DJ-set</string>
     <string name="welcome_message">Välkommen till Aurix.Studio.</string>

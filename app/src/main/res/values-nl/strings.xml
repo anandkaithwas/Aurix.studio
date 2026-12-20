@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">Karaoke-songteksten, woord voor woord, uit tien bronnen</string>
     <string name="sing_the_song_with_its_voice">Open Mic: het nummer zonder de stem</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: Daily Waves &amp; Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: je nummers gemixt in de juiste toonsoort</string>
     <string name="name_the_song_playing_around_you">Ontdek welk nummer er om je heen speelt</string>
     <string name="nothing_found">Niets gevonden</string>
     <string name="no_shows_or_episodes_for_try">Geen shows of afleveringen voor \"%1$s\". Probeer de naam van de show, of een presentator.</string>
@@ -4226,7 +4225,6 @@
         <item quantity="other">%1$s nieuw · %2$s nummers om toe te voegen aan eerder meegenomen playlists</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">Bovenaan de wachtrij, naast Opslaan en Wissen</string>
     <string name="menu_lyrics_only_way">Blijft staan zolang het de enige weg van de speler naar de songtekst is</string>
     <!-- 1.8.2 -->
     <string name="loading_list">\"%1$s\" laden…</string>
@@ -5429,7 +5427,6 @@
     <string name="dj_screen_active">Aan · ordent en mixt deze wachtrij</string>
     <string name="dj_screen_inactive">Uit · normaal afspelen</string>
     <string name="dj_screen_energy_curve">Energie van de set</string>
-    <string name="dj_screen_energy_info">%1$s houdt de energie gelijk. %2$s verhoogt die nummer voor nummer. %3$s verlaagt die tegen het einde.</string>
     <string name="dj_screen_no_up_next">Geen nummers meer na dit nummer.</string>
     <string name="dj_screen_new_set">Nieuwe DJ-set maken</string>
     <string name="welcome_message">Welkom bij Aurix.Studio.</string>

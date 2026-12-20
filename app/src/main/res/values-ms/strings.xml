@@ -2591,7 +2591,6 @@
     <string name="karaoke_lyrics_word_by_word_from">Lirik karaoke, perkataan demi perkataan, daripada sepuluh sumber</string>
     <string name="sing_the_song_with_its_voice">Open Mic: lagu dengan suaranya dikeluarkan</string>
     <string name="made_for_you_daily_mixes_release">Aurix Mixes: Daily Waves &amp; Fresh Drops</string>
-    <string name="dj_mode_your_songs_mixed_in">AI DJ: lagu anda dicampur sekunci</string>
     <string name="name_the_song_playing_around_you">Kenal pasti lagu yang dimainkan di sekeliling anda</string>
     <string name="nothing_found">Tiada apa-apa ditemui</string>
     <string name="no_shows_or_episodes_for_try">Tiada rancangan atau episod untuk \"%1$s\". Cuba nama rancangan, atau nama hos.</string>
@@ -4177,7 +4176,6 @@
         <item quantity="other">%1$s baharu · %2$s lagu untuk ditambah ke senarai main yang dibawa sebelum ini</item>
     </plurals>
     <!-- 1.8.1 followed playlists, 1.8.1.1 -->
-    <string name="dj_in_the_queue_detail">Di atas baris gilir, di sebelah Simpan dan Kosongkan</string>
     <string name="menu_lyrics_only_way">Kekal selagi ia satu-satunya cara pemain ke lirik</string>
     <!-- 1.8.2 -->
     <string name="loading_list">Memuatkan \"%1$s\"…</string>
@@ -5359,7 +5357,6 @@
     <string name="dj_screen_active">Hidup · menyusun dan mengadun baris gilir ini</string>
     <string name="dj_screen_inactive">Mati · main balik biasa</string>
     <string name="dj_screen_energy_curve">Tenaga set</string>
-    <string name="dj_screen_energy_info">%1$s mengekalkan tenaga yang sekata. %2$s menaikkannya lagu demi lagu. %3$s menurunkannya menjelang akhir.</string>
     <string name="dj_screen_no_up_next">Tiada lagi lagu selepas ini.</string>
     <string name="dj_screen_new_set">Buat set DJ baharu</string>
     <string name="welcome_message">Selamat datang ke Aurix.Studio.</string>
