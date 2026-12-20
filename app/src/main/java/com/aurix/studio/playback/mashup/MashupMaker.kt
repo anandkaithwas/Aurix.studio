@@ -7,6 +7,7 @@ import com.aurix.studio.R
 import com.aurix.studio.data.ModelStore
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.playback.BackgroundBudget
+import com.aurix.studio.playback.BeatTracker
 import com.aurix.studio.playback.KeyDetector
 import com.aurix.studio.playback.MusicKey
 import com.aurix.studio.playback.Tempo
@@ -245,14 +246,17 @@ class MashupMaker(private val c: AppContainer) {
             BeatFinder.find(env, options, mel, model.path, l.mono, l.count, { _state.value = MashupState.Working(MashupStage.LISTENING, i / 2f + 0.2f + it * 0.3f) }) { job?.isActive != false }
         }
         currentCoroutineContext().ensureActive()
-        return found?.let { BarGrid.of(it.beats, it.downbeats) } ?: evenBars(l)
+        return found?.let { BarGrid.of(it.beats, it.downbeats) } ?: ownBars(l)
     }
 
-    private fun evenBars(l: Listened): BarGrid? {
-        // The tempo detector the mixes use.
+    /** The bars by Aurix's own ear, beat by beat; by one tempo only when even that hears none. */
+    private fun ownBars(l: Listened): BarGrid? {
         val bands = VideoSync.bandFeatures(l.mono, BeatFinder.RATE, l.count)
-        val tempo = Tempo.analyze(bands, (BeatFinder.RATE / 100) * 1000.0 / BeatFinder.RATE, VideoSync.WINDOW / 2 * 1000.0 / BeatFinder.RATE) ?: return null
-        return BarGrid.even(tempo.bpm, tempo.firstBeatMs / 1000.0, tempo.lastSoundMs / 1000.0)
+        val frameMs = (BeatFinder.RATE / 100) * 1000.0 / BeatFinder.RATE
+        val offsetMs = VideoSync.WINDOW / 2 * 1000.0 / BeatFinder.RATE
+        val tempo = Tempo.analyze(bands, frameMs, offsetMs) ?: return null
+        return BeatTracker.track(bands, frameMs, offsetMs, tempo)?.let(BarGrid::of)
+            ?: BarGrid.even(tempo.bpm, tempo.firstBeatMs / 1000.0, tempo.lastSoundMs / 1000.0)
     }
 
     private suspend fun voice(s: Song, i: Int): StemStore.Reader = coroutineScope {

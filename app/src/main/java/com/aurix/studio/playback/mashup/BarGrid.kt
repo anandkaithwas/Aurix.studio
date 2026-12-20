@@ -1,5 +1,8 @@
 package com.aurix.studio.playback.mashup
 
+import com.aurix.studio.playback.BeatClock
+import com.aurix.studio.playback.BeatMap
+import com.aurix.studio.playback.BeatTracker
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -10,7 +13,13 @@ import kotlin.math.roundToInt
  * @property beatsPerBar how many beats the song counts to (4 for most film songs, 3 or 6 for a swaying one).
  * @property sure the bars agree with each other well enough to lay another song's voice over them.
  */
-class BarGrid(val starts: DoubleArray, val beatsPerBar: Int, val sure: Boolean) {
+class BarGrid(val starts: DoubleArray, val beatsPerBar: Int, val sure: Boolean, /** Every beat (s), from the first bar's start to the last one's end; null: evenly spaced in each bar. */ private val beats: DoubleArray? = null) {
+    /** How many beats one of these bars has (twice [beatsPerBar] in a [doubled] one). */
+    val steps: Int get() = if (beats != null && count > 0) (beats.size - 1) / count else beatsPerBar
+
+    /** When beat [step] of [bar] is ([step] == [steps]: the next bar's start). A player leans into a bar or hangs back in it. */
+    fun beat(bar: Int, step: Int): Double = beats?.get(bar * steps + step) ?: (starts[bar] + (starts[bar + 1] - starts[bar]) * step / steps)
+
     val count: Int get() = (starts.size - 1).coerceAtLeast(0)
 
     /** The usual length of a bar (s). */
@@ -26,7 +35,7 @@ class BarGrid(val starts: DoubleArray, val beatsPerBar: Int, val sure: Boolean) 
     fun barAt(sec: Double): Int = starts.indexOfLast { it <= sec + 0.05 }.coerceIn(0, (count - 1).coerceAtLeast(0))
 
     /** Two bars counted as one, for a song written at half the other's speed. */
-    fun doubled(): BarGrid = BarGrid(DoubleArray(count / 2 + 1) { starts[it * 2] }, beatsPerBar, sure)
+    fun doubled(): BarGrid = BarGrid(DoubleArray(count / 2 + 1) { starts[it * 2] }, beatsPerBar, sure, beats?.copyOf(count / 2 * 2 * steps + 1))
 
     companion object {
         private const val MIN_BARS = 12
@@ -34,7 +43,7 @@ class BarGrid(val starts: DoubleArray, val beatsPerBar: Int, val sure: Boolean) 
         /** Bars from the beats and bar starts a song was heard to have (s, in order), or null when there are too few. */
         fun of(beats: List<Double>, downbeats: List<Double>): BarGrid? {
             if (beats.size < MIN_BARS * 2 || downbeats.size < 4) return null
-            val b = filled(beats)
+            val b = filled(beats).toDoubleArray().let { BeatTracker.evened(it, it.usual()) }.toList()
             val at = downbeats.map { d -> nearest(b, d) }.distinct()
             // How many beats there usually are from one bar's start to the next.
             val per = at.zipWithNext { x, y -> y - x }.filter { it in 2..7 }.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key ?: return null
@@ -54,8 +63,30 @@ class BarGrid(val starts: DoubleArray, val beatsPerBar: Int, val sure: Boolean) 
             val grid = BarGrid(DoubleArray(marks.size) { b[marks[it]] }, per, true)
             val agree = at.count { it in marks.toSet() }.toDouble() / at.size
             val steady = (0 until grid.count).count(grid::regular).toDouble() / grid.count
-            return BarGrid(grid.starts, per, agree >= 0.6 && steady >= 0.7)
+            // The beats inside the bars, where each bar has its whole count (a short one is never used: [regular]).
+            val inner = DoubleArray(grid.count * per + 1)
+            for (bar in 0 until grid.count) {
+                val whole = marks[bar + 1] - marks[bar] == per
+                for (k in 0 until per) inner[bar * per + k] = if (whole) b[marks[bar] + k] else grid.starts[bar] + (grid.starts[bar + 1] - grid.starts[bar]) * k / per
+            }
+            inner[inner.size - 1] = grid.starts.last()
+            return BarGrid(grid.starts, per, agree >= 0.6 && steady >= 0.7, inner)
         }
+
+        /**
+         * Bars from the beats Aurix hears by itself ([BeatTracker]), where the beat finder can't run: sure enough to lay
+         * songs over each other when the beats are clear and which one starts a bar was heard too.
+         */
+        fun of(map: BeatMap): BarGrid? {
+            val bars = (map.count - 1 - map.barOffset) / BeatClock.BAR
+            if (bars < MIN_BARS) return null
+            val beats = DoubleArray(bars * BeatClock.BAR + 1) { map.timesMs[map.barOffset + it] / 1000.0 }
+            val grid = BarGrid(DoubleArray(bars + 1) { beats[it * BeatClock.BAR] }, BeatClock.BAR, true, beats)
+            val steady = (0 until bars).count(grid::regular).toDouble() / bars
+            return BarGrid(grid.starts, BeatClock.BAR, map.barsSure && map.trust.average() >= 0.5 && steady >= 0.7, beats)
+        }
+
+        private fun DoubleArray.usual(): Double = DoubleArray(size - 1) { this[it + 1] - this[it] }.sorted().let { it[it.size / 2] }
 
         /** Bars counted from a steady tempo alone: evenly long, but which beat each starts on is a guess. */
         fun even(bpm: Double, firstBeatSec: Double, endSec: Double): BarGrid? {

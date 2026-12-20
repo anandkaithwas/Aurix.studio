@@ -1,6 +1,7 @@
 package com.aurix.studio.data
 
 import android.content.Context
+import com.aurix.studio.playback.BeatMap
 import com.aurix.studio.playback.SongShape
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -41,6 +42,7 @@ class SongWaves(context: Context) {
         synchronized(memory) { memory.remove(id) }
         runCatching { file(id).delete() }
         runCatching { shapeFile(id).delete() }
+        runCatching { beatsFile(id).delete() }
     }
 
     private fun shapeFile(id: String) = File(dir, id.replace(Regex("[^A-Za-z0-9_-]"), "_") + ".shape${SongShape.VERSION}")
@@ -58,6 +60,16 @@ class SongWaves(context: Context) {
         if (shape.seconds == 0) return
         runCatching { shapeFile(id).writeBytes(shape.encode()) }
     }
+
+    private fun beatsFile(id: String) = File(dir, id.replace(Regex("[^A-Za-z0-9_-]"), "_") + ".beats${BeatMap.VERSION}")
+
+    /** Song [id]'s beats, one by one ([BeatMap], about a kilobyte), or null when none were heard or it hasn't been listened to for them. Reads a file. */
+    fun beats(id: String): BeatMap? = runCatching { beatsFile(id).takeIf { it.isFile && it.length() > 1 }?.readBytes() }.getOrNull()?.let(BeatMap::decode)
+
+    /** Song [id] has been listened to for its beats (whether or not it has any). */
+    fun hasBeats(id: String): Boolean = beatsFile(id).isFile
+
+    fun putBeats(id: String, beats: BeatMap?) { runCatching { beatsFile(id).writeBytes(beats?.encode() ?: byteArrayOf(0)) } }
 
     fun put(id: String, wave: FloatArray) {
         if (wave.size != POINTS) return

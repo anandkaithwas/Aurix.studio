@@ -12,17 +12,22 @@ import kotlin.random.Random
 /** Songs made up for the device tests, with beats at exactly known times. */
 object MadeSongs {
     /** Drums, chords and a tune (the tune in bars 8–23 and 32–55), at [bpm], as a file of the phone's. */
-    fun song(app: android.content.Context, name: String, bpm: Double, root: Double, seed: Int): Song {
+    /** Where each made song's beats really are (s), by its id. */
+    val beats = HashMap<String, DoubleArray>()
+
+    /** [sway]: how far the speed wanders either side of [bpm] (0.02: 2 %), slowly up and down as a band's does. */
+    fun song(app: android.content.Context, name: String, bpm: Double, root: Double, seed: Int, sway: Double = 0.0): Song {
         val rate = 44_100
-        val beat = 60 / bpm
         val bars = 60
-        val n = ((bars * 4 * beat + 2) * rate).toInt()
+        val starts = DoubleArray(bars * 4 + 1).also { it[0] = 0.5; for (b in 1..bars * 4) it[b] = it[b - 1] + 60 / (bpm * (1 + sway * sin(2 * PI * b / 70 + seed))) }
+        val n = ((starts.last() + 1.5) * rate).toInt()
         val mid = FloatArray(n); val side = FloatArray(n)
         val r = Random(seed)
         val chords = listOf(0, 5, 7, 0)
         fun at(i: Int, len: Double, f: (Double) -> Double, into: FloatArray) { for (k in 0 until (len * rate).toInt()) if (i + k in 0 until n) into[i + k] += f(k.toDouble() / rate).toFloat() }
         for (b in 0 until bars * 4) {
-            val i = ((0.5 + b * beat) * rate).toInt()
+            val i = (starts[b] * rate).toInt()
+            val beat = starts[b + 1] - starts[b]
             if (b % 2 == 0) at(i, 0.3, { t -> 0.5 * sin(2 * PI * (50 * t + 2 * (1 - exp(-t * 30)))) * exp(-t * 9) }, mid)
             else at(i, 0.2, { t -> 0.25 * (r.nextDouble() * 2 - 1) * exp(-t * 22) }, mid)
             for (h in 0..1) at(i + (h * beat / 2 * rate).toInt(), 0.04, { t -> 0.06 * (r.nextDouble() * 2 - 1) * exp(-t * 90) }, side)
@@ -43,6 +48,7 @@ object MadeSongs {
             put(MediaStore.MediaColumns.DISPLAY_NAME, "$name-${System.nanoTime()}.wav"); put(MediaStore.MediaColumns.MIME_TYPE, "audio/x-wav"); put(MediaStore.MediaColumns.RELATIVE_PATH, "Music/")
         })!!
         app.contentResolver.openOutputStream(uri)!!.use { it.write(bytes) }
+        beats[Song.LOCAL_PREFIX + uri.lastPathSegment] = starts
         return Song(Song.LOCAL_PREFIX + uri.lastPathSegment, name, listOf(ArtistRef("Test")), durationSec = n / rate)
     }
 }

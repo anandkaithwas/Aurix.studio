@@ -25,7 +25,7 @@ enum class Move(val effect: Boolean) {
 }
 
 /** What Automix knows of one song: its scan ([tempo], [key], [shape]; any of them may be missing) and its length. */
-data class MixSide(val tempo: Tempo?, val key: MusicKey? = null, val shape: SongShape? = null, val durationMs: Long = 0)
+data class MixSide(val tempo: Tempo?, val key: MusicKey? = null, val shape: SongShape? = null, val durationMs: Long = 0, val beats: BeatMap? = null)
 
 /**
  * Where a move sits. All in the ending song's own time but [inMs] (where the next song starts, in its own time):

@@ -1,7 +1,6 @@
 package com.aurix.studio.playback
 
 import kotlin.math.abs
-import kotlin.math.floor
 import kotlin.math.ln
 import kotlin.math.roundToLong
 
@@ -23,30 +22,10 @@ object DjMoves {
     /** A song that dies away by itself is left as it starts to, at most this long before its end. */
     private const val MOST_FADE_MS = 12_000L
 
-    /**
-     * A song's beats at any point of it. Its tempo is measured a hair off, which is a whole beat's drift over a few
-     * minutes: the beats found at both ends of the song say exactly how long one is, and are what's counted from.
-     */
-    class Beats(t: Tempo) {
-        private val first = t.firstBeatMs.toDouble()
-        val periodMs: Double = run {
-            val span = t.outroBeatMs - t.firstBeatMs
-            val n = Math.round(span / t.periodMs)
-            val fitted = if (n > 0) span.toDouble() / n else t.periodMs
-            // Further out than the measuring can be: the ends don't belong to one steady count.
-            if (n >= 32 && abs(fitted / t.periodMs - 1) <= 0.004) fitted else t.periodMs
-        }
-
-        /** The bar line at or before [ms]. */
-        fun barAtOrBefore(ms: Double): Double = first + floor((ms - first) / (BAR * periodMs) + 1e-6) * BAR * periodMs
-        /** The bar line nearest [ms], never before the song's first. */
-        fun barNear(ms: Double): Double = (first + Math.round((ms - first) / (BAR * periodMs)) * BAR * periodMs).coerceAtLeast(first)
-    }
-
     /** The next song's speed that puts its beats on the ending song's, octave-free; null when they're too far apart. */
-    fun ratio(a: Beats, b: Beats): Double? {
-        val beat = listOf(b.periodMs, b.periodMs / 2, b.periodMs * 2).minBy { abs(ln(it / a.periodMs)) }
-        return (beat / a.periodMs).takeIf { abs(it - 1) <= MAX_STRETCH }
+    fun ratio(endingBeatMs: Double, nextBeatMs: Double): Double? {
+        val beat = listOf(nextBeatMs, nextBeatMs / 2, nextBeatMs * 2).minBy { abs(ln(it / endingBeatMs)) }
+        return (beat / endingBeatMs).takeIf { abs(it - 1) <= MAX_STRETCH }
     }
 
     /**
@@ -62,27 +41,32 @@ object DjMoves {
             val music = a?.lastSoundMs?.takeIf { it in dur / 2..dur } ?: dur
             music - (a?.fadeOutMs ?: 0L).coerceIn(0L, MOST_FADE_MS)
         }
-        val ab = a?.takeIf { it.steady }?.let(::Beats)
-        val bb = b?.takeIf { it.steady }?.let(::Beats)
-        // Where the next song is taken up: a bar line of its own, or as near as is known.
+        // Both songs by their own beats, as heard where they meet; a song whose beats aren't clear there has none to meet on.
+        val ab = BeatClock.of(ending.beats, a)?.takeIf { it.trustOver(end - LONGEST_MS.toDouble(), end.toDouble()) >= BeatClock.TRUSTED }
         val at = into?.startMs ?: (b?.firstSoundMs ?: 0L).coerceIn(0, 10_000)
-        val inMs = (if (bb != null) bb.barNear(at.toDouble()) else at.toDouble()).roundToLong().coerceAtLeast(0)
+        val bb = BeatClock.of(next.beats, b)?.takeIf { it.trustOver(at.toDouble(), at + LONGEST_MS.toDouble()) >= BeatClock.TRUSTED }
+        // Where the next song is taken up: a bar line of its own, or as near as is known.
+        val inMs = (bb?.barAt(at.toDouble(), near = true) ?: at.toDouble()).roundToLong().coerceAtLeast(0)
 
-        val r = if (ab != null && bb != null) ratio(ab, bb) else null
+        val r = if (ab != null && bb != null) ratio(ab.periodAt(end - LONGEST_MS / 2.0), bb.periodAt(at + LONGEST_MS / 2.0)) else null
         if (ab != null && r != null) {
             // Four bars, or two of a slow song's: long enough to hear the hand-over, too short to hear two songs.
-            val beats = if (4 * BAR * ab.periodMs <= LONGEST_MS) 4 * BAR else 2 * BAR
-            val len = beats * ab.periodMs
-            val start = ab.barAtOrBefore(end - len)
+            val beat = ab.periodAt(end - LONGEST_MS / 2.0)
+            val beats = if (4 * BAR * beat <= LONGEST_MS) 4 * BAR else 2 * BAR
+            val start = ab.barAt(end - beats * beat)
+            val first = ab.beatAt(start)
+            // To the beat it ends on, wherever the song has that.
+            val len = ab.timeOf(first + beats) - start
+            val pivot = ab.timeOf(first + beats / 2)
             val clash = MixMoves.clash(ending.key, next.key)
             val move = if (clash != null && clash < 0.5) Move.BASS_SWAP else Move.FILTER_OUT
-            return fits(MovePlace(move, start.roundToLong(), inMs, len.roundToLong(), r.toFloat(), ab.periodMs, (start + len / 2).roundToLong()), from, next)
+            return fits(MovePlace(move, start.roundToLong(), inMs, len.roundToLong(), r.toFloat(), len / beats, pivot.roundToLong()), from, next)
         }
         if (ab != null && !(last.size >= 2 && last.takeLast(2).all { it == Move.ECHO_OUT })) {
-            val beat = ab.periodMs
+            val beat = ab.periodAt(end.toDouble())
             val len = MixMoves.ECHO_BEATS * beat
-            var catch = ab.barAtOrBefore(end.toDouble())
-            while (catch + len > dur) catch -= BAR * beat
+            var catch = ab.barAt(end.toDouble())
+            while (catch + len > dur) catch = ab.barAt(catch - BAR * beat, near = true)
             return fits(MovePlace(Move.ECHO_OUT, catch.roundToLong(), inMs, len.roundToLong(), 1f, beat, catch.roundToLong()), from, next)
         }
         val start = end - NO_BEAT_MS

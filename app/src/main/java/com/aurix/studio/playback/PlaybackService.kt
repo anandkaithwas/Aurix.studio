@@ -450,6 +450,11 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 djSegments.clear()
             }
         } }
+        // Wi-Fi come or gone, or the listener's choice of network changed: songs left waiting are looked at again.
+        scope.launch {
+            kotlinx.coroutines.flow.combine(c.settings.flow.map { it.djOnCellular }.distinctUntilChanged(), c.network.metered, c.network.online) { _, _, _ -> c.djMayRead() }
+                .distinctUntilChanged().drop(1).collect { if (it && c.dj.onNow) { c.dj.rescan(); scanAhead() } }
+        }
         scope.launch { c.dj.rescan.drop(1).collect { if (c.dj.onNow) { djAhead(); prefetchNext() } } }
         scope.launch { c.dj.newSets.drop(1).collect { djNewSet() } }
         // Another network (or back online): songs that failed on the old one may play now (plan 4.4), and the one coming up
@@ -546,7 +551,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             // What the songs can't say about a refusal (#493): which of Sing, casting or Listen together it was.
             whyNot = { from, to -> mixWhyNot(from, to, mixWhyHeld(c.sing.onNow, c.cast.casting, togetherNow())) },
             // Its song's end is waiting for it: no scan makes way for the listener's touches meanwhile (#343).
-            scanFromPhone = { id -> scope.launch { MixTempo.urgently { c.mixTempo.measure(id, network = false) } } },
+            scanFromPhone = { id -> scope.launch { MixTempo.urgently { c.mixTempo.measure(id, network = false, beats = c.dj.onNow || c.settings.current.mix.beatMatch) } } },
             buildTail = ::buildTailPlayer,
             onSettled = ::restoreMusicSpeed,
             pitch = ::pitchNow,
@@ -563,6 +568,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             mainFx = transitionFx,
             buildFxTail = { shift, fx -> buildTailPlayer(shift, normalizeGainDb, fx) },
             shapeOf = { id -> c.waves.shape(id) },
+            beatsOf = { id -> c.waves.beats(id) },
             djSegment = { id -> djSegments[id] },
             djMode = { c.dj.onNow },
         ).also { it.start() }
@@ -1740,7 +1746,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // The AI DJ finds a song's strongest part, and its beat, by it.
         val dj = c.dj.onNow
         if (!s.mix.on && !s.normalize && !wave && !dj && s.behavior.radioTune.energy == 0f) return
-        val network = s.mix.tempoOnCellular || (dj && c.dj.dataAllowed) || getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered == false
+        val network = dj && c.djMayRead() || s.mix.tempoOnCellular || getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered == false
         val playing = player.currentMediaItem?.mediaId
         val all = items.mapNotNull { it?.toSong() }.filter { !it.isLive && !it.isEpisode }.distinctBy { it.id }
         val worth = MixTempo.worthScanning(all.map { it.id }, playing, c.visible.value, s.mix.on || wave || dj, QUEUE_AHEAD)
@@ -1767,7 +1773,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 if (c.cast.casting) return@launch
                 // Asked again for each: the listener may have left since these were lined up.
                 if (song.id !in MixTempo.worthScanning(all.map { it.id }, playing, c.visible.value, s.mix.on || wave || dj, QUEUE_AHEAD)) continue
-                c.mixTempo.measure(song.id, network, edges, wave = wave, peak = s.normalize)
+                c.mixTempo.measure(song.id, network, edges, wave = wave, peak = s.normalize, beats = dj || s.mix.on && (s.mix.beatMatch || s.mix.automix))
                 if (dj) keepDjSegment(song)
                 // Measured while it's just begun: its own figure takes over (later in the song, a jump would be heard).
                 if (trackedSong?.id == song.id && settling()) applyNormalization()
@@ -2688,9 +2694,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** [keepDjSegment], and once more with the song measured when its audio is on the phone (no network). Others are measured in [scanAhead]. */
     private suspend fun prepareDjSegment(song: Song) {
         keepDjSegment(song)
-        if (!c.dj.onNow || song.isLive || song.isEpisode || song.isRss || c.mixTempo.cached(song.id) != null) return
+        if (!c.dj.onNow || song.isLive || song.isEpisode || song.isRss || c.mixTempo.cached(song.id) != null && withContext(Dispatchers.IO) { c.waves.hasBeats(song.id) }) return
         if (!song.isLocal && !c.availableOffline(song.id) && !c.downloads.isDownloaded(song.id)) return
-        runCatching { c.mixTempo.measure(song.id, network = false) }
+        runCatching { c.mixTempo.measure(song.id, network = false, beats = true) }
         keepDjSegment(song)
     }
 
@@ -2706,8 +2712,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         if (player.shuffleModeEnabled) player.shuffleModeEnabled = false
         djJob = scope.launch {
             val s = c.settings.current
-            val network = c.dj.dataAllowed || s.mix.tempoOnCellular ||
-                getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered == false
+            val network = c.djMayRead()
             resequence()
             val cur = player.currentMediaItemIndex
             // The songs after the playing one, in queue order (the next ones matter first); the playing one last.

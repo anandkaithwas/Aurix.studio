@@ -116,7 +116,9 @@ class Stretch(private val src: StemSource, private val startSec: Double, semiton
         var best = reach
         var top = alike(best, 4)
         var d = 0
-        while (d <= 2 * reach) { val a = alike(d, 4); if (a > top) { top = a; best = d }; d += 4 }
+        // Nearly as alike and nearer to where the beat puts it is better: two songs' beats fall apart by what each is off.
+        fun near(at: Int): Float = 1 - 0.12f * kotlin.math.abs(at - reach) / reach
+        while (d <= 2 * reach) { val a = alike(d, 4).let { if (it > 0) it * near(d) else it }; if (a > top) { top = a; best = d }; d += 4 }
         top = alike(best, 2)
         for (j in (best - 3).coerceAtLeast(0)..(best + 3).coerceAtMost(2 * reach)) { val a = alike(j, 2); if (a > top) { top = a; best = j } }
         return best

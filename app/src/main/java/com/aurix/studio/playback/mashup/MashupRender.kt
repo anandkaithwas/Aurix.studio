@@ -102,7 +102,10 @@ class MashupRender(private val plan: MashupPlan, first: StemSource, second: Stem
             if (from < 0) { close(); next = -1 } else {
                 if (from != next) { close() } else { marks.removeAt(marks.lastIndex); bars.removeAt(bars.lastIndex) }
                 beat = b.barSec / grid.beatsPerBar
-                for (i in 0..b.bars) { marks += t + i * b.barSec; bars += grid.starts[from + i] }
+                // Beat by beat, not only bar by bar: both songs' beats fall together inside the bars too.
+                val steps = grid.steps
+                for (i in 0 until b.bars) for (k in 0 until steps) { marks += t + (i + k.toDouble() / steps) * b.barSec; bars += grid.beat(from + i, k) }
+                marks += t + b.bars * b.barSec; bars += grid.starts[from + b.bars]
                 val (music, voice) = when (b.part) {
                     Part.FIRST, Part.SECOND -> 1f to 1f
                     Part.SECOND_OVER_FIRST -> if (isFirst) UNDER to 0f else 0f to OVER

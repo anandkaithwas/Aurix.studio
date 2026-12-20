@@ -218,4 +218,31 @@ class MashupTest {
     }
 
     @Test fun `a plan is made of the songs' own singing`() = assertNotNull(MashupPlan.of(song(60.0), song(61.0), MashupLength.REEL))
+
+    @Test fun `beats fall together inside the bars too, in songs that lean and hang back`() {
+        // Every bar pushes on and then waits: its ends are even, its beats aren't.
+        fun leaning(bpm: Double, by: Double): BarGrid {
+            val bar = 240 / bpm
+            val b = List(64 * 4 + 1) { i -> 0.4 + (i / 4 + i % 4 / 4.0 + by * sin(PI * (i % 4) / 4.0)) * bar }
+            val from = com.aurix.studio.playback.BeatMap(FloatArray(b.size) { (b[it] * 1000).toFloat() }, FloatArray(b.size) { 1f }, 0, true)
+            return BarGrid.of(from)!!
+        }
+        val a = leaning(90.0, 0.03); val c = leaning(92.0, -0.03)
+        assertTrue(a.sure)
+        val voice = song(90.0).voice; val energy = song(90.0).energy
+        val p = MashupPlan.of(MashupSong(a, voice, energy, null, null), MashupSong(c, voice, energy, null, null), MashupLength.REEL)!!
+        assertTrue(p.layered)
+        fun ticks(g: BarGrid) = { t: Double ->
+            val bar = g.barAt(t - 0.05); val k = (0 until g.steps).last { it == 0 || g.beat(bar, it) <= t }
+            val d = t - g.beat(bar, k); if (d in 0.0..0.03) (0.6 * exp(-d * 150) * sin(2 * PI * 1500 * d)).toFloat() else 0f
+        }
+        val r = MashupRender(p, Made(44_100, ticks(a)) { 0f }, Made(44_100, ticks(c)) { 0f }, 1f, 1f)
+        val out = FloatArray((r.frames + 8192).toInt()); var n = 0
+        while (true) { val x = r.next() ?: break; for (i in 0 until x.size / 2) out[n++] = x[i * 2] }
+        // Every beat of the mashup, evenly spaced whichever song it's from.
+        val step = p.blocks.first().barSec / 4
+        val beats = (4 until ((p.seconds - 6) / step).toInt()).map { it * step }
+        val off = beats.count { t -> val at = (t * 44_100).toInt(); val hit = (at - 4000 until at + 4000).firstOrNull { abs(out[it]) > 0.08f }; hit == null || abs(hit - at) > 44_100 * 0.02 }
+        assertTrue("$off of ${beats.size} beats are off", off <= beats.size / 20)
+    }
 }

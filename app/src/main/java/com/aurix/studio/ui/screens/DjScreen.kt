@@ -49,9 +49,9 @@ import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.Artwork
 import com.aurix.studio.ui.components.PrismButton
+import com.aurix.studio.ui.components.PrismChip
 import com.aurix.studio.ui.components.PrismOutlinedButton
 import com.aurix.studio.ui.components.PrismProgressBar
-import com.aurix.studio.ui.components.PrismTextButton
 import com.aurix.studio.ui.components.SubPage
 import com.aurix.studio.ui.player.rememberPositionState
 import com.aurix.studio.ui.player.rememberVisualizer
@@ -95,10 +95,11 @@ data class DjScreenState(
     val leftPlays: Boolean = true,
     /** Tempos and keys read so far, by song. */
     val readings: Map<String, DjReading> = emptyMap(),
+    /** Keys and tempos are read over mobile data too. */
+    val mobileData: Boolean = true,
 ) {
     /** Nothing on the decks: the console offers to start instead of its transport. */
     val idle: Boolean get() = current == null
-    val canTurnOn: Boolean get() = queueSize >= MIN_SET
 }
 
 /** What can be done on the AI DJ page. */
@@ -108,8 +109,8 @@ class DjScreenActions(
     val newSet: () -> Unit = {},
     /** Starts the AI DJ: with the queue there is, with the starters, or with songs looked up for it. */
     val start: () -> Unit = {},
-    /** Looks at the songs again; true: mobile data may be used for it. */
-    val rescan: (Boolean) -> Unit = {},
+    /** Keys and tempos may be read over mobile data too, or on Wi-Fi only. */
+    val setMobileData: (Boolean) -> Unit = {},
     val previous: () -> Unit = {},
     val togglePlay: () -> Unit = {},
     val next: () -> Unit = {},
@@ -180,14 +181,14 @@ fun DjScreen(bottomPadding: Dp) {
         played = { position.value.toFloat() / player.shownDuration.coerceAtLeast(1) },
     )
     DjScreenContent(
-        DjScreenState(on, progress, settings.djFlow, queue.size, current, playing, upcoming, first?.songs.orEmpty(), first?.title.orEmpty(), start, other, leftPlays, readings),
+        DjScreenState(on, progress, settings.djFlow, queue.size, current, playing, upcoming, first?.songs.orEmpty(), first?.title.orEmpty(), start, other, leftPlays, readings, settings.djOnCellular),
         DjScreenActions(
             // Its switch starts it too: there's no other "on" with nothing queued.
             setOn = { if (it && queue.size < MIN_SET) begin() else player.setDjMode(it) },
             setFlow = { c.settings.setDjFlow(it) },
             newSet = { c.dj.newSet() },
             start = begin,
-            rescan = { c.dj.rescan(allowData = it) },
+            setMobileData = { c.settings.setDjOnCellular(it) },
             previous = { player.previous() },
             togglePlay = { player.togglePlay() },
             next = { player.next() },
@@ -218,7 +219,8 @@ internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPaddi
     SubPage(
         tr(R.string.dj_screen_title), bottomPadding, Modifier.testTag("aiDjScreen"),
         horizontalPadding = 12.dp, spacing = ui.gap(12.dp), showBack = showBack,
-        actions = { OnAirSwitch(s.on, enabled = s.start != DjStart.FINDING, onChange = act.setOn) },
+        // Started by its one key; this is how it's stopped, so it's here only while it's on.
+        actions = { if (s.on) OnAirSwitch(true, enabled = true, onChange = act.setOn) },
     ) {
         item(key = "console") {
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) { DjConsole(s, act, live) }
@@ -229,7 +231,6 @@ internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPaddi
         if (s.idle) Unit else if (s.upcoming.isEmpty()) item(key = "end") { Quiet(tr(R.string.dj_screen_no_up_next), Modifier.padding(horizontal = 8.dp)) }
         // Keyed by the queue's own ids: the same song can be in the queue twice.
         else items(s.upcoming, key = { "song:" + it.uid }) { SongLine(it.song, s.readings[it.song.id]) }
-        item(key = "footer") { Quiet(tr(R.string.dj_screen_footer), Modifier.padding(horizontal = 8.dp)) }
     }
 }
 
@@ -245,19 +246,30 @@ private fun SetControls(s: DjScreenState, act: DjScreenActions, modifier: Modifi
         if (s.start == DjStart.FAILED) Text(
             tr(R.string.dj_start_failed), Modifier.testTag("aiDjFailed").semantics { liveRegion = LiveRegionMode.Polite },
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error,
-        ) else Quiet(if (s.idle && !s.on) tr(R.string.dj_start_info) else tr(R.string.dj_screen_queue_ready, s.queueSize))
+        ) else if (!s.on) Quiet(tr(R.string.dj_start_info))
         // Something is playing without it: the same key, under the console, whose transport is in use.
         if (!s.on && !s.idle) PrismButton(onClick = act.start, Modifier.testTag("aiDjStart")) { Label(PrismIcons.Play, tr(R.string.dj_start)) }
         if (s.on) {
-            val (status, offerData) = DjStatus.of(s.progress)
-            if (s.progress != null && s.progress.all > 0) Text(status, Modifier.testTag("aiDjStatus"), style = MaterialTheme.typography.bodyMedium)
+            if (s.progress != null && s.progress.all > 0) Text(DjStatus.of(s.progress), Modifier.testTag("aiDjStatus"), style = MaterialTheme.typography.bodyMedium)
             if (s.progress != null && s.progress.looked < s.progress.all) PrismProgressBar({ (s.progress.looked.toFloat() / s.progress.all).coerceIn(0f, 1f) }, Modifier.fillMaxWidth())
             if (s.upcoming.size >= MIN_SET) PrismOutlinedButton(onClick = act.newSet) { Label(PrismIcons.Shuffle, tr(R.string.dj_screen_new_set)) }
-            PrismTextButton(onClick = { act.rescan(offerData) }) {
-                Label(PrismIcons.Refresh, tr(if (offerData) R.string.use_mobile_data else R.string.dj_screen_rescan))
-            }
         }
         Quiet(tr(R.string.dj_screen_energy_info, DjFlow.STEADY.label, DjFlow.BUILD.label, DjFlow.WIND_DOWN.label))
+        ReadOver(s.mobileData, act.setMobileData)
+    }
+}
+
+/** What songs may be fetched over to read their keys and tempos: the one choice, for the AI DJ and Mashup alike. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+internal fun ReadOver(mobileData: Boolean, set: (Boolean) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(tr(R.string.dj_data_title), style = MaterialTheme.typography.titleSmall)
+        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            PrismChip(mobileData, { set(true) }, tr(R.string.dj_data_any), Modifier.testTag("aiDjAnyData"))
+            PrismChip(!mobileData, { set(false) }, tr(R.string.dj_data_wifi), Modifier.testTag("aiDjWifiOnly"))
+        }
+        Quiet(tr(R.string.dj_data_info))
     }
 }
 

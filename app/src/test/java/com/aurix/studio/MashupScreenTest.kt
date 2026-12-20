@@ -1,6 +1,17 @@
 package com.aurix.studio
 
 import android.app.Application
+import com.aurix.studio.ui.screens.SongPickState
+import com.aurix.studio.ui.screens.SongPickContent
+import com.aurix.studio.ui.screens.SongPickActions
+import com.aurix.studio.playback.mashup.SongFacts
+import com.aurix.studio.playback.mashup.MashupPicksState
+import com.aurix.studio.playback.mashup.MashupPick
+import com.aurix.studio.playback.mashup.MashupMatch
+import com.aurix.studio.playback.mashup.MashupComparison
+import com.aurix.studio.playback.MusicKey
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.runtime.mutableStateOf
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -110,6 +121,83 @@ class MashupScreenTest {
         compose.onNodeWithTag("mashupMake").assertIsEnabled().performClick()
         assertEquals(1, go)
         shot("mashup-ready-light")
+    }
+
+    private val facts = SongFacts(96.0, MusicKey(9, true), 0.6f, "Pop", "hindi")
+    private fun goes(b: SongFacts, reading: Boolean = false, waiting: Boolean = false) = MashupComparison(facts, b, MashupMatch.of(facts, b), reading, waiting)
+
+    @Test fun thePageSaysHowTheTwoGoTogether() {
+        show { MashupScreenContent(MashupScreenState(song(1), song(2), comparison = goes(facts.copy(bpm = 140.0))), MashupScreenActions(), 0.dp) }
+        compose.onNodeWithTag("mashupMatch").assertExists()
+        compose.onNodeWithText(tr(R.string.mashup_beat_apart)).assertExists()
+        compose.onNodeWithTag("mashupMake").assertIsEnabled()
+        shot("mashup-match-dark")
+    }
+
+    /** The song playing is offered first, not picked by itself. */
+    @Test fun theFirstSongIsPickedByATap() {
+        val tapped = mutableListOf<String>()
+        show { SongPickContent(SongPickState(playing = song(1), own = listOf(song(1), song(2))), SongPickActions(tap = { tapped += it.id })) }
+        compose.onNodeWithText(tr(R.string.mashup_pick_first)).assertExists()
+        assertTrue(tapped.isEmpty())
+        compose.onNodeWithTag("pick-s2").performClick()
+        assertEquals(listOf("s2"), tapped)
+        shot("pick-first-dark")
+    }
+
+    @Test fun theSecondIsSuggestedOrYoursOrSearchedFor() {
+        val tapped = mutableListOf<String>()
+        var words = ""
+        val picks = MashupPicksState(listOf(MashupPick(song(2), MashupMatch.of(facts, facts), facts), MashupPick(song(3), MashupMatch.of(facts, SongFacts()), SongFacts())), working = false, waiting = 2)
+        show(dark = false) { SongPickContent(SongPickState(song(1), own = listOf(song(1), song(2), song(4)), picks = picks), SongPickActions(search = { words = it }, tap = { tapped += it.id })) }
+        compose.onNodeWithText(tr(R.string.mashup_great)).assertExists()
+        compose.onNodeWithText(tr(R.string.mashup_unread)).assertExists()
+        compose.onNodeWithText(tr(R.string.mashup_waiting)).assertExists()
+        compose.onNodeWithTag("pick-s1").assertDoesNotExist()
+        for (i in 2..4) compose.onNodeWithTag("pick-s$i").performClick()
+        assertEquals(listOf("s2", "s3", "s4"), tapped)
+        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextInput("tum")
+        assertEquals("tum", words)
+        shot("pick-second-light")
+    }
+
+    @Test fun withNothingToSuggestItSaysSoAndSearchStays() {
+        show { SongPickContent(SongPickState(song(1), picks = MashupPicksState(working = false)), SongPickActions()) }
+        compose.onNodeWithText(tr(R.string.mashup_no_picks)).assertExists()
+        compose.onNodeWithTag("mashupSearch").assertExists()
+    }
+
+    @Test fun whileItListensAndWhenASearchFailsItSaysSo() {
+        var again = 0
+        val state = mutableStateOf(SongPickState(song(1), picks = MashupPicksState()))
+        // A spinner never stands still: the clock is moved by hand.
+        compose.mainClock.autoAdvance = false
+        show { SongPickContent(state.value, SongPickActions(again = { again++ })) }
+        compose.mainClock.advanceTimeBy(100)
+        compose.onNodeWithTag("mashupReading").assertExists()
+        state.value = SongPickState(song(1), query = "x", found = Result.failure(java.io.IOException("offline")))
+        compose.mainClock.advanceTimeBy(200)
+        compose.mainClock.autoAdvance = true
+        compose.onNodeWithText(tr(R.string.try_again)).performClick()
+        assertEquals(1, again)
+    }
+
+    /** A tap only shows how they go together; using it is a second one, and looking further is always there. */
+    @Test fun theSecondSongIsConfirmedWithWhatsKnownOfBoth() {
+        val did = mutableListOf<String>()
+        show(fontScale = 1.3f) {
+            SongPickContent(
+                SongPickState(song(1), considering = song(2), comparison = goes(facts.copy(bpm = 104.0, key = MusicKey(10, true)))),
+                SongPickActions(use = { did += it.id }, back = { did += "back" }),
+            )
+        }
+        compose.onNodeWithText(tr(R.string.mashup_beat_meets)).assertExists()
+        compose.onNodeWithText(tr(R.string.mashup_key_moved)).assertExists()
+        compose.onNodeWithText(tr(R.string.transition_bpm, "104")).assertExists()
+        compose.onNodeWithTag("mashupUse").performClick()
+        compose.onNodeWithTag("mashupOther").performClick()
+        assertEquals(listOf("s2", "back"), did)
+        shot("pick-consider-large-text")
     }
 
     @Test fun aSongIsntMixedWithItself() {

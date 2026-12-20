@@ -26,7 +26,7 @@ class DjMode {
     private val _revision = MutableStateFlow(0)
     val revision: StateFlow<Int> = _revision
 
-    /** Bumped to look at the songs ahead again (after mobile data was allowed for it). */
+    /** Bumped to look at the songs ahead again (another choice of network). */
     private val _rescan = MutableStateFlow(0)
     val rescan: StateFlow<Int> = _rescan
 
@@ -36,18 +36,8 @@ class DjMode {
         if (!v) _progress.value = null
     }
 
-    /**
-     * Mobile data allowed for its scans from the queue's "Use mobile data", until Prism closes. The setting ("Measure
-     * songs on mobile data") isn't changed by it.
-     */
-    @Volatile var dataAllowed = false
-        private set
-
-    /** Looks at the songs ahead again; [allowData]: mobile data was just allowed for it. */
-    fun rescan(allowData: Boolean = false) {
-        if (allowData) dataAllowed = true
-        _rescan.update { it + 1 }
-    }
+    /** Looks at the songs ahead again: what they may be read over has changed. */
+    fun rescan() = _rescan.update { it + 1 }
 
     /** Bumped when Shuffle is pressed with DJ mode on (#374): the playback service deals a new DJ set. */
     private val _newSets = MutableStateFlow(0)
@@ -84,20 +74,18 @@ object DjBlend {
 
 /** What the queue says about DJ mode, honestly: it only claims an order it has. */
 object DjStatus {
-    /** The line, and whether to offer "Use mobile data" beside it. */
-    fun of(p: DjProgress?): Pair<String, Boolean> = when {
-        p == null || p.all == 0 -> tr(R.string.dj_mode) to false
-        // Songs waiting for Wi-Fi aren't being read: they're said apart (with the chip at once), not counted as done.
+    fun of(p: DjProgress?): String = when {
+        p == null || p.all == 0 -> tr(R.string.dj_mode)
+        // Songs waiting for Wi-Fi aren't being read: they're said apart, not counted as done.
         p.looked < p.all -> {
             val reading = tr(R.string.dj_mode_reading_keys_and_tempos, p.looked - p.needNetwork, p.all - p.needNetwork)
-            if (p.needNetwork > 0) tr(R.string.wait_for_wi_fi, reading, p.needNetwork) to true else reading to false
+            if (p.needNetwork > 0) tr(R.string.wait_for_wi_fi, reading, p.needNetwork) else reading
         }
-        p.needNetwork > 0 && p.keyed < MIN_ORDERED ->
-            trp(R.plurals.dj_keys_wait_for_wifi, p.needNetwork) to true
-        p.keyed < MIN_ORDERED -> tr(R.string.dj_mode_no_clear_keys_to) to false
+        p.needNetwork > 0 && p.keyed < MIN_ORDERED -> trp(R.plurals.dj_keys_wait_for_wifi, p.needNetwork)
+        p.keyed < MIN_ORDERED -> tr(R.string.dj_mode_no_clear_keys_to)
         p.keyed < p.all ->
-            trp(R.plurals.dj_n_of_songs_in_key, p.all, p.keyed, p.all) + (if (p.needNetwork > 0) tr(R.string.the_rest_wait_for_wi_fi) else tr(R.string.the_rest_stay_put)) to (p.needNetwork > 0)
-        else -> tr(R.string.dj_mode_in_key_order_beat) to false
+            trp(R.plurals.dj_n_of_songs_in_key, p.all, p.keyed, p.all) + (if (p.needNetwork > 0) tr(R.string.the_rest_wait_for_wi_fi) else tr(R.string.the_rest_stay_put))
+        else -> tr(R.string.dj_mode_in_key_order_beat)
     }
 
     /** The next song plus two to order after it. */

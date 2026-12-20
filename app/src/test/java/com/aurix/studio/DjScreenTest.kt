@@ -16,7 +16,6 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -121,10 +120,10 @@ class DjScreenTest {
         File(dir, "$name.png").outputStream().use { compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    /** A new install: nothing played, nothing liked. There's still one clear key to start with, and the switch works. */
+    /** A new install: nothing played, nothing liked. There's still one clear key to start with. */
     @Test fun withNothingPlayingItOffersToStart() {
         show { DjScreen(0.dp) }
-        compose.onNodeWithTag("aiDjToggle").assertIsOff().assertIsEnabled()
+        compose.onNodeWithTag("aiDjToggle").assertDoesNotExist()
         compose.onNodeWithText(tr(R.string.dj_ready)).assertExists()
         compose.onNodeWithTag("aiDjStart").assertIsEnabled()
         // No transport and no empty list while there's nothing to play.
@@ -145,7 +144,6 @@ class DjScreenTest {
     @Test fun whileItLooksForSongsItSaysSoAndCannotBePressedTwice() {
         show { DjScreenContent(DjScreenState(start = DjStart.FINDING), DjScreenActions(), 0.dp) }
         compose.onNodeWithTag("aiDjStart").assertIsNotEnabled()
-        compose.onNodeWithTag("aiDjToggle").assertIsNotEnabled()
         compose.onNodeWithText(tr(R.string.dj_finding)).assertExists()
     }
 
@@ -183,19 +181,29 @@ class DjScreenTest {
         compose.onNodeWithContentDescription(tr(R.string.back)).assertDoesNotExist()
     }
 
-    @Test fun offWithAQueueItCanBeTurnedOn() {
-        var on: Boolean? = null
-        show { DjScreenContent(mixing.copy(on = false, progress = null), DjScreenActions(setOn = { on = it }), 0.dp) }
-        compose.onNodeWithTag("aiDjToggle").assertIsOff().assertIsEnabled().performClick()
-        assertEquals(true, on)
+    @Test fun offWithAQueueItHasOneWayToStart() {
+        var started = 0
+        show { DjScreenContent(mixing.copy(on = false, progress = null), DjScreenActions(start = { started++ }), 0.dp) }
+        compose.onNodeWithTag("aiDjToggle").assertDoesNotExist()
+        compose.onNodeWithTag("aiDjStart").performClick()
+        assertEquals(1, started)
         assertTrue(compose.onAllNodesWithText(tr(R.string.dj_screen_new_set)).fetchSemanticsNodes().isEmpty())
         shot("off-with-a-queue")
+    }
+
+    @Test fun keysAndTemposAreReadOnMobileDataOrWifiOnly() {
+        var data: Boolean? = null
+        show { DjScreenContent(mixing.copy(mobileData = true), DjScreenActions(setMobileData = { data = it }), 0.dp) }
+        compose.onNodeWithTag("aiDjWifiOnly").performClick()
+        assertEquals(false, data)
+        compose.onNodeWithTag("aiDjAnyData").performClick()
+        assertEquals(true, data)
     }
 
     @Test fun onItShowsTheWholeSetAndEveryControlWorks() {
         val did = mutableListOf<String>()
         val act = DjScreenActions(
-            setFlow = { did += it.name }, newSet = { did += "new" }, rescan = { did += "scan $it" },
+            setFlow = { did += it.name }, setOn = { did += "on $it" }, newSet = { did += "new" },
             previous = { did += "previous" }, togglePlay = { did += "toggle" }, next = { did += "next" },
         )
         show { DjScreenContent(mixing, act, 0.dp) }
@@ -205,10 +213,9 @@ class DjScreenTest {
         for (e in set) compose.onAllNodesWithText(e.song.title).assertCountEquals(if (e == set[1]) 2 else 1)
         compose.onNodeWithText(DjFlow.WIND_DOWN.label).performClick()
         compose.onNodeWithText(tr(R.string.dj_screen_new_set)).performClick()
-        // A song waits for Wi-Fi: the button offers mobile data instead of a plain new scan.
-        compose.onNodeWithText(tr(R.string.use_mobile_data)).performClick()
+        compose.onNodeWithTag("aiDjToggle").performClick()
         for (t in listOf(R.string.widget_previous, R.string.widget_pause, R.string.widget_next)) compose.onNodeWithContentDescription(tr(t)).performClick()
-        assertEquals(listOf("WIND_DOWN", "new", "scan true", "previous", "toggle", "next"), did)
+        assertEquals(listOf("WIND_DOWN", "new", "on false", "previous", "toggle", "next"), did)
         shot("on-dark")
     }
 

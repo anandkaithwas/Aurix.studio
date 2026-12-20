@@ -60,6 +60,13 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 - Songs play as songs: a music video in any queue plays as its song until the listener presses Video (`songsEverywhere`).
 - The app opens in other colors each time (`ui/theme/ThemeShuffle.kt`), never touching light or dark or the stored colors.
 - The AI DJ's hand-overs are its own (`playback/DjMoves.kt`): on bar lines, out of one excerpt into the next.
+- Beats are kept together by each song's own beats, never by one tempo for the whole song: `playback/BeatTracker.kt` hears
+  them, `BeatClock.kt` says where they are, `BeatSynchronizer.kt` steers (bounded; it lets go where the beat isn't clear).
+  Mashups stretch beat by beat by the same (`playback/mashup/BarGrid.kt`).
+- The AI DJ and Mashup read keys and tempos over Wi-Fi and mobile data, or Wi-Fi only: one choice, on the AI DJ's page
+  (`dj_on_cellular`, `AppContainer.djMayRead`). Ordinary playback's measuring keeps its own switch.
+- Mashup asks for the first song, then the second with suggestions (`playback/mashup/MashupPicks.kt`, ranked by
+  `MashupMatch.kt`). It never picks a song by itself, and search and the listener's own songs are always there.
 - How the app looks is in Style Studio (`ui/screens/settings/StyleStudio.kt`), one entry on the Settings root.
 - Features have their own names, the same in all languages (table below). Never show Prism's names for them.
 - Keep the credit to Prism and the GPL text on the licences page and in the README: the licence requires it.
