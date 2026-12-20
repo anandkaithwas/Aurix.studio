@@ -200,6 +200,44 @@ class MashupScreenTest {
         shot("pick-consider-large-text")
     }
 
+    @Test fun beatLoopOffersBeatsWhereTheresAClearOneAndByEarAlways() {
+        val did = mutableListOf<String>()
+        val state = mutableStateOf<Triple<com.aurix.studio.playback.SongLoop?, Boolean?, Int?>>(Triple(null, true, null))
+        show(fontScale = 1.3f) {
+            val (loop, beats, failed) = state.value
+            com.aurix.studio.ui.player.BeatLoopContent(loop, beats, failed, { did += "$it" }, { did += "start" }, { did += "end" }, { did += "stop" })
+        }
+        compose.onNodeWithTag("loop-8").performClick()
+        compose.onNodeWithTag("loopEnd").assertIsNotEnabled()
+        compose.onNodeWithTag("loopStop").assertDoesNotExist()
+        compose.onNodeWithTag("loopStart").performClick()
+        shot("beat-loop-dark")
+        state.value = Triple(com.aurix.studio.playback.SongLoop("s1", 61_000.0, null), false, R.string.loop_bad_length)
+        compose.waitForIdle()
+        compose.onNodeWithTag("loop-8").assertDoesNotExist()
+        compose.onNodeWithTag("loopNoBeat").assertExists()
+        compose.onNodeWithTag("loopFailed").assertExists()
+        compose.onNodeWithTag("loopEnd").performClick()
+        compose.onNodeWithTag("loopStop").performClick()
+        assertEquals(listOf("8", "start", "end", "stop"), did)
+        shot("beat-loop-no-beat")
+    }
+
+    @Test fun theQueueRackGoesBackToAQueueOrLetsItGo() {
+        val did = mutableListOf<String>()
+        val rows = (1..3).map { com.aurix.studio.playback.RackRow(it.toLong(), "Test list $it", 40, it, 95_000, "Test song", "Test artist", song(it)) }
+        val state = mutableStateOf(rows)
+        show(dark = false) { com.aurix.studio.ui.player.QueueRackContent(state.value, { did += "play $it" }, { did += "remove $it" }) }
+        compose.onNodeWithText(tr(R.string.queue_rack_place, 3, 40, "1:35")).assertExists()
+        compose.onNodeWithTag("rack-2").performClick()
+        compose.onNodeWithTag("rackRemove-3").performClick()
+        assertEquals(listOf("play 2", "remove 3"), did)
+        shot("queue-rack-light")
+        state.value = emptyList()
+        compose.waitForIdle()
+        compose.onNodeWithText(tr(R.string.queue_rack_empty)).assertExists()
+    }
+
     @Test fun aSongIsntMixedWithItself() {
         show { MashupScreenContent(MashupScreenState(song(1), song(1)), MashupScreenActions(), 0.dp) }
         compose.onNodeWithTag("mashupMake").assertIsNotEnabled()

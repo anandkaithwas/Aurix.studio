@@ -5592,4 +5592,20 @@
     <string name="dj_data_any">Wi-Fi și date mobile</string>
     <string name="dj_data_wifi">Doar Wi-Fi</string>
     <string name="dj_data_info">AI DJ și Mashup ascultă părți din melodie pentru a-i afla tonalitatea și tempoul: circa 1 MB fiecare.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">Repetă următoarele bătăi</string>
+    <string name="loop_by_ear">Repetă după ureche</string>
+    <string name="loop_start_here">Începe aici</string>
+    <string name="loop_end_here">Termină aici</string>
+    <string name="loop_stop">Oprește bucla</string>
+    <string name="loop_n_beats">%1$d bătăi</string>
+    <string name="loop_from">De la %1$s</string>
+    <string name="loop_no_beat">Melodia nu are un ritm clar. Repet-o după ureche mai jos.</string>
+    <string name="loop_listening">Se caută ritmul…</string>
+    <string name="loop_no_room">Ritmul nu e clar aici sau a rămas prea puțin din melodie.</string>
+    <string name="loop_bad_length">O buclă poate avea până la 1 minut. Marchează un început, apoi un sfârșit.</string>
+    <string name="queue_rack_info">Cozile pe care le-ai lăsat. Atinge una ca să continui de unde ai rămas.</string>
+    <string name="queue_rack_empty">Nicio coadă încă. Când pornești altă listă, cea dinainte rămâne aici.</string>
+    <string name="queue_rack_place">Melodia %1$d din %2$d, la %3$s</string>
 </resources>

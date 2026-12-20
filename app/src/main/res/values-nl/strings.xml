@@ -5522,4 +5522,20 @@
     <string name="dj_data_any">Wifi en mobiele data</string>
     <string name="dj_data_wifi">Alleen wifi</string>
     <string name="dj_data_info">AI DJ en Mashup luisteren naar delen van een nummer voor toonsoort en tempo: ongeveer 1 MB per nummer.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">Volgende tellen herhalen</string>
+    <string name="loop_by_ear">Op gehoor herhalen</string>
+    <string name="loop_start_here">Hier beginnen</string>
+    <string name="loop_end_here">Hier eindigen</string>
+    <string name="loop_stop">Loop stoppen</string>
+    <string name="loop_n_beats">%1$d tellen</string>
+    <string name="loop_from">Vanaf %1$s</string>
+    <string name="loop_no_beat">Dit nummer heeft geen duidelijke beat. Herhaal het hieronder op gehoor.</string>
+    <string name="loop_listening">Beat zoeken…</string>
+    <string name="loop_no_room">De beat is hier niet duidelijk, of er is te weinig van het nummer over.</string>
+    <string name="loop_bad_length">Een loop duurt hooguit 1 minuut. Markeer een begin en daarna een einde.</string>
+    <string name="queue_rack_info">Wachtrijen die je hebt verlaten. Tik er een aan om verder te gaan waar je was.</string>
+    <string name="queue_rack_empty">Nog geen wachtrijen. Start je een andere lijst, dan blijft de vorige hier.</string>
+    <string name="queue_rack_place">Nummer %1$d van %2$d, op %3$s</string>
 </resources>

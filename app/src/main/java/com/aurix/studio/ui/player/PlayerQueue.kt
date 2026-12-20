@@ -139,6 +139,10 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
     val smartPicks by c.queue.smartPicks.collectAsState()
     val badge: (Song) -> String? = remember(smartPicks) { { song -> if (song.id in smartPicks) tr(R.string.pick) else null } }
 
+    val racked by c.queueRack.rows.collectAsState()
+    var rackOpen by remember { mutableStateOf(false) }
+    if (rackOpen) QueueRackSheet { rackOpen = false }
+
     var saving by remember { mutableStateOf(false) }
     val context = androidx.compose.ui.platform.LocalContext.current
     if (saving) com.aurix.studio.ui.components.NewPlaylistDialog(onDismiss = { saving = false }, local = !settings.isLoggedIn) { name, privacy ->
@@ -192,6 +196,7 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
             onSave = if (queue.size > 1) ({ saving = true }) else null,
             onClear = if (order.isNotEmpty()) ({ pc.clearUpcoming() }) else null,
             locked = locked, onLock = { c.settings.setQueueLocked(!locked) },
+            onRack = if (racked.isNotEmpty() && !c.queue.followingHost) ({ rackOpen = true }) else null,
             modifier = pullToClose,
         )
         // Q4 (1.8.8.5, #405): with "Song lengths in the queue", how many songs are still to come and how long they last.
@@ -440,7 +445,7 @@ private fun LazyListScope.queueSection(
 }
 
 /**
- * The queue's top row: its title, then Save and Clear (null: not offered) and the lock.
+ * The queue's top row: its title, then the Queue Rack, Save and Clear (null: not offered) and the lock.
  */
 @Composable
 internal fun QueueHeader(
@@ -448,6 +453,8 @@ internal fun QueueHeader(
     onSave: (() -> Unit)?,
     onClear: (() -> Unit)?,
     locked: Boolean, onLock: () -> Unit,
+    /** Opens the queues moved on from; null: there are none. */
+    onRack: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     // #427 (1.8.4): a plain Row gave the buttons their width first and the title what was left, so with a large display
@@ -461,6 +468,7 @@ internal fun QueueHeader(
                 Modifier.horizontalScroll(rememberScrollState()),
                 horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
             ) {
+                if (onRack != null) QueueChip(tr(R.string.queue_rack), onClick = onRack)
                 if (onSave != null) QueueChip(tr(R.string.save), onClick = onSave)
                 if (onClear != null) QueueChip(tr(R.string.clear), onClick = onClear)
             }

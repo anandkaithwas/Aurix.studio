@@ -5522,4 +5522,20 @@
     <string name="dj_data_any">Wi-Fi και δεδομένα κινητής</string>
     <string name="dj_data_wifi">Μόνο Wi-Fi</string>
     <string name="dj_data_info">Το AI DJ και το Mashup ακούν μέρη του τραγουδιού για να βρουν κλίμακα και τέμπο: περίπου 1 MB το καθένα.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">Επανάληψη των επόμενων χτύπων</string>
+    <string name="loop_by_ear">Επανάληψη με το αυτί</string>
+    <string name="loop_start_here">Αρχή εδώ</string>
+    <string name="loop_end_here">Τέλος εδώ</string>
+    <string name="loop_stop">Διακοπή επανάληψης</string>
+    <string name="loop_n_beats">%1$d χτύποι</string>
+    <string name="loop_from">Από %1$s</string>
+    <string name="loop_no_beat">Το τραγούδι δεν έχει καθαρό ρυθμό. Επαναλάβετέ το με το αυτί παρακάτω.</string>
+    <string name="loop_listening">Αναζήτηση ρυθμού…</string>
+    <string name="loop_no_room">Ο ρυθμός δεν είναι καθαρός εδώ ή απομένει λίγο από το τραγούδι.</string>
+    <string name="loop_bad_length">Η επανάληψη φτάνει έως 1 λεπτό. Σημειώστε αρχή και μετά τέλος.</string>
+    <string name="queue_rack_info">Ουρές που αφήσατε. Πατήστε μία για να συνεχίσετε από εκεί που μείνατε.</string>
+    <string name="queue_rack_empty">Δεν υπάρχουν ουρές ακόμη. Όταν ξεκινάτε άλλη λίστα, η προηγούμενη μένει εδώ.</string>
+    <string name="queue_rack_place">Τραγούδι %1$d από %2$d, στο %3$s</string>
 </resources>

@@ -112,6 +112,8 @@ fun lyricShiftOf(songOffsetMs: Long, settingMs: Int, videoLagMs: Long): Long = s
 
 /** A long list's later pages join the queue this many songs at a time (#356). */
 private const val FILL_BATCH = 400
+/** A loop asked for now starts no sooner than this after what's already on its way out. */
+private const val LOOP_READY_MS = 150.0
 /** With this little of the song left, the song after it stays where it is while a list fills in (#356). */
 private const val SOON_MS = 30_000L
 
@@ -308,7 +310,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     fun setMusicSpeed(speed: Float) {
         speedTouched = true
         _musicSpeed.value = speed.coerceIn(0.5f, 2f)
-        service?.musicSpeed = _musicSpeed.value
+        keepingLoop { service?.musicSpeed = _musicSpeed.value }
     }
 
     private val _musicPitch = MutableStateFlow(0)
@@ -318,7 +320,95 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     fun setMusicPitch(semitones: Int) {
         speedTouched = true
         _musicPitch.value = semitones.coerceIn(-12, 12)
-        service?.musicPitch = _musicPitch.value
+        keepingLoop { service?.musicPitch = _musicPitch.value }
+    }
+
+    // ------------------------------------------------------------ Beat Loop
+
+    private val _loop = MutableStateFlow<SongLoop?>(null)
+    /** The loop in the song playing, or its start while its end is still to be marked. */
+    val loop: StateFlow<SongLoop?> = _loop
+    private var loopJob: kotlinx.coroutines.Job? = null
+    private var loopTries = 0
+
+    /** Songs loop; not live streams, episodes, music videos, or music that plays elsewhere or with others. */
+    fun canLoop(): Boolean = service != null && _current.value?.let { !it.isLive && !it.isEpisode } == true && !_videoMode.value &&
+        !c.cast.casting && !c.queue.followingHost
+
+    private fun beatClock(id: String): BeatClock? = BeatClock.of(c.waves.beats(id), c.mixTempo.cached(id))
+
+    /** Whether [id]'s beat is known; listened to for it where it isn't. A song that hasn't a clear one says no. */
+    suspend fun beatsFor(id: String): Boolean = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        if (beatClock(id)?.heard != true) c.mixTempo.measure(id, network = c.djMayRead(), beats = true)
+        beatClock(id) != null
+    }
+
+    /** Loops the next [beats] beats, or makes the loop going round that long. False: no clear beat here, or too little song left. */
+    suspend fun loopBeats(beats: Int): Boolean {
+        val s = service ?: return false
+        val id = _current.value?.id ?: return false
+        val clock = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { beatClock(id) }
+        if (!canLoop() || _current.value?.id != id) return false
+        val now = _loop.value?.takeIf { it.songId == id && it.toMs != null }
+        val length = duration.toDouble()
+        val at = (if (now != null) BeatLoop.from(clock, now.fromMs, beats, length)
+            else BeatLoop.next(clock, (s.loopAheadMs() ?: position) + LOOP_READY_MS, beats, length)) ?: return false
+        loopTries = 0
+        if (now != null && at.first == now.fromMs) s.loopTo(at.first, at.second) else s.loop(at.first, at.second)
+        _loop.value = SongLoop(id, at.first, at.second, beats)
+        return true
+    }
+
+    /** Marks where a loop is to start: here. */
+    fun markLoopStart() {
+        val id = _current.value?.id ?: return
+        endLoop()
+        if (canLoop()) _loop.value = SongLoop(id, position.toDouble(), null)
+    }
+
+    /** Loops from the marked start to here. False: too short, or longer than a loop may be. */
+    suspend fun markLoopEnd(): Boolean {
+        val here = position.toDouble()
+        val from = _loop.value?.takeIf { it.toMs == null && it.songId == _current.value?.id } ?: return false
+        val clock = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { beatClock(from.songId) }
+        val at = BeatLoop.between(clock, from.fromMs, here, duration.toDouble()) ?: return false
+        if (_loop.value != from || !canLoop()) return false
+        loopTries = 0
+        service?.loop(at.first, at.second)
+        _loop.value = SongLoop(from.songId, at.first, at.second)
+        return true
+    }
+
+    /** The song goes on once this time round is over. */
+    fun endLoop() {
+        loopJob?.cancel(); loopJob = null
+        _loop.value = null
+        service?.endLoop()
+    }
+
+    /** The loop's sound was lost (the listener moved in the song): taken up again from its start when they're still about it. */
+    internal fun loopLost(song: Any?) {
+        val l = _loop.value ?: return
+        val to = l.toMs ?: return
+        if (l.songId != _current.value?.id || !canLoop() || position.toDouble() !in l.fromMs - 1_000..to + 1_000 || ++loopTries > 3) { endLoop(); return }
+        service?.loop(l.fromMs, to, seek = true)
+    }
+
+    /**
+     * [change] to how the song plays, which the player makes once all its sound has gone through: a loop never lets it. So
+     * the loop is let go of, and started again when the listener has settled on it.
+     */
+    private fun keepingLoop(change: () -> Unit) {
+        val l = _loop.value
+        val to = l?.toMs
+        if (l == null || to == null) { change(); return }
+        service?.endLoop()
+        change()
+        loopJob?.cancel()
+        loopJob = scope.launch {
+            kotlinx.coroutines.delay(300)
+            if (_loop.value == l && canLoop()) { loopTries = 0; service?.loop(l.fromMs, to, seek = true) }
+        }
     }
 
     /** The sheet was used before Settings' defaults were read: those don't overwrite the listener's pick. */
@@ -359,7 +449,11 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         refresh()
         // #610: the hand-over's end (the next song playing, or the blend over) is the engine's to say, not a player event.
         carryJob?.cancel()
-        carryJob = scope.launch { c.mixState.carrying.drop(1).collect { refresh() } }
+        carryJob = scope.launch {
+            launch { c.mixState.carrying.drop(1).collect { refresh() } }
+            // The sound goes elsewhere: nothing here to loop.
+            launch { c.cast.state.collect { if (c.cast.casting) endLoop() } }
+        }
         pending.toList().forEach { it(s.player) }
         pending.clear()
     }
@@ -608,6 +702,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         // I24 (1.8.8.5): with "Next, in the order added", the songs the listener queued that haven't played stay, right
         // after the new list's first song (they used to go with the old queue).
         val kept = keptQueued()
+        if (!sameList) rackNow()
         c.queue.smartShuffle.value = false
         c.queue.smartPicks.value = emptySet()
         c.queue.source.value = source
@@ -950,6 +1045,62 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         }
     }
 
+    /** Puts what's lined up on the [QueueRack], as another queue is about to take its place. */
+    private fun rackNow() {
+        val p = player ?: return
+        if (p.mediaItemCount < QueueRack.LEAST || c.queue.followingHost) return
+        val source = c.queue.source.value
+        val byHand = c.queue.userQueued.value.isNotEmpty() || (0 until p.mediaItemCount).any { p.getMediaItemAt(it).queuedMark }
+        if (!rackWorthy(source.kind, source.title, byHand)) return
+        val text = queueText(p, c.queue)
+        val at = System.currentTimeMillis()
+        c.queueRack.keep {
+            val q = com.aurix.studio.data.innertube.InnerTube.json.decodeFromString(SavedQueue.serializer(), text())
+            // What Autoplay lined up is found again when the queue runs out.
+            val own = if (q.autoplayStart in 1..q.songs.size && q.index < q.autoplayStart && !q.shuffle) q.copy(songs = q.songs.take(q.autoplayStart), autoplayStart = -1, marked = q.marked.filter { it < q.autoplayStart }) else q
+            RackedQueue(at, own, source.kind.name, source.seedId, source.originId)
+        }
+    }
+
+    /** Back to a queue on the rack: its songs, order, shuffle and repeat, from where it was left. What plays now takes its place there. */
+    suspend fun playFromRack(id: Long): Boolean {
+        if (c.queue.followingHost) return false
+        val racked = c.queueRack.take(id) ?: return false
+        val q = racked.queue
+        if (q.songs.isEmpty()) return false
+        ++playToken
+        stopFill()
+        rackNow()
+        djNext = false
+        c.dj.setOn(false)
+        c.queue.smartShuffle.value = false
+        c.queue.smartPicks.value = emptySet()
+        val kind = runCatching { QueueKind.valueOf(racked.kind) }.getOrDefault(QueueKind.OTHER)
+        c.queue.source.value = QueueSource(kind, q.title, racked.seedId, racked.originId)
+        c.queue.autoplayContinuation = null
+        c.queue.autoplayStart.value = -1
+        c.queue.userQueued.value = emptySet()
+        ensureStarted()
+        startOrHold { p ->
+            service?.dropAutoplay()
+            val marked = q.marked.toSet()
+            p.setMediaItems(q.songs.mapIndexed { i, s -> s.toMediaItem().let { if (i in marked) it.withQueuedMark(true) else it } }, q.index.coerceIn(0, q.songs.lastIndex), q.positionMs.coerceAtLeast(0))
+            p.repeatMode = q.repeat.coerceIn(Player.REPEAT_MODE_OFF, Player.REPEAT_MODE_ALL)
+            val shuffled = q.shuffle && q.shuffleOrder.size == q.songs.size && q.shuffleOrder.sorted() == q.songs.indices.toList()
+            if (shuffled) p.setShuffleOrder(HistoryShuffleOrder(q.shuffleOrder.toIntArray()) { p.currentMediaItemIndex })
+            p.shuffleModeEnabled = q.shuffle
+            if (q.shuffle && !shuffled) reshuffle(p)
+            // As the service restores them: what's still to come of what was queued by hand.
+            c.queue.autoplayStart.value = q.autoplayStart.takeIf { it in 0..q.songs.size } ?: -1
+            c.queue.userQueued.value = q.queued.toSet()
+            p.currentMediaItem?.mediaId?.let { if (!p.addedCopyComing(it)) c.queue.userQueued.value -= it }
+            p.prepare()
+            p.play()
+            service?.maybeAutoplay()
+        }
+        return true
+    }
+
     /**
      * First steps (1.8.8, plan-tour.md D12): [song] in the mini player, paused, as if it had been tapped and paused at
      * once (its Play plays it, then autoplay as after any song tapped).
@@ -957,6 +1108,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     fun cue(song: Song) {
         ++playToken
         stopFill()
+        rackNow()
         c.queue.source.value = QueueSource(QueueKind.SINGLE, tr(R.string.autoplay), seedId = song.id)
         c.queue.autoplayContinuation = null
         c.queue.autoplayStart.value = -1
@@ -977,6 +1129,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         if (songs.isEmpty()) return
         ++playToken
         stopFill()
+        rackNow()
         djNext = false
         c.dj.setOn(false)
         c.queue.smartShuffle.value = false
@@ -1032,6 +1185,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     fun stop() = withPlayer { p ->
         ++playToken
         stopFill()
+        rackNow()
         p.stop()
         p.clearMediaItems()
         c.queue.autoplayStart.value = -1
@@ -1066,7 +1220,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
     /** Moves the playhead by [ms] (negative goes back), kept inside the song. */
     fun seekBy(ms: Long) = withPlayer { p ->
         if (service?.blendSeek { pos, length -> insideSong(pos + ms, length) } == true) return@withPlayer
-        p.seekTo(insideSong(p.currentPosition + ms, p.duration))
+        p.seekTo(insideSong(position + ms, p.duration))
     }
     private fun insideSong(ms: Long, length: Long): Long {
         val end = length.takeIf { it > 0 } ?: Long.MAX_VALUE
@@ -1429,7 +1583,8 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
 
     val position: Long get() {
         val p = player ?: return 0
-        return if (android.os.Looper.myLooper() == p.applicationLooper) p.currentPosition.also { lastPosition = it } else lastPosition
+        // In a loop the player's own place stands at the loop's end: this is where the song is heard.
+        return if (android.os.Looper.myLooper() == p.applicationLooper) (service?.loopHeardMs ?: p.currentPosition).also { lastPosition = it } else lastPosition
     }
     val duration: Long get() {
         val p = player
@@ -1490,6 +1645,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         _shuffle.value = p.shuffleModeEnabled
         _repeat.value = p.repeatMode
         _videoMode.value = item?.videoModeId != null
+        if (_loop.value?.let { it.songId != song?.id || _videoMode.value } == true) endLoop()
         _hasNext.value = p.hasNextMediaItem()
         _hasPrevious.value = p.hasPreviousMediaItem()
         // Keys stay stable when items move (id + occurrence), so a dragged row keeps its gesture.

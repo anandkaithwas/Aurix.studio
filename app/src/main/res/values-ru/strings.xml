@@ -5662,4 +5662,20 @@
     <string name="dj_data_any">Wi-Fi и мобильные данные</string>
     <string name="dj_data_wifi">Только Wi-Fi</string>
     <string name="dj_data_info">AI DJ и Мэшап слушают части песни, чтобы узнать тональность и темп: около 1 МБ на песню.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">Повторять следующие доли</string>
+    <string name="loop_by_ear">Повторять на слух</string>
+    <string name="loop_start_here">Начать здесь</string>
+    <string name="loop_end_here">Закончить здесь</string>
+    <string name="loop_stop">Остановить повтор</string>
+    <string name="loop_n_beats">Долей: %1$d</string>
+    <string name="loop_from">С %1$s</string>
+    <string name="loop_no_beat">У этой песни нет чёткого ритма. Задайте повтор на слух ниже.</string>
+    <string name="loop_listening">Поиск ритма…</string>
+    <string name="loop_no_room">Здесь ритм нечёткий или песни осталось слишком мало.</string>
+    <string name="loop_bad_length">Повтор может длиться до 1 минуты. Отметьте начало, затем конец.</string>
+    <string name="queue_rack_info">Очереди, от которых вы ушли. Нажмите, чтобы продолжить с того же места.</string>
+    <string name="queue_rack_empty">Очередей пока нет. Когда вы включите другой список, прежний останется здесь.</string>
+    <string name="queue_rack_place">Песня %1$d из %2$d, на %3$s</string>
 </resources>

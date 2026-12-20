@@ -109,6 +109,37 @@ internal fun savedQueueText(
     return InnerTube.json.encodeToString(SavedQueue.serializer(), q)
 }
 
+/**
+ * What's lined up in [player], to be put together off the main thread by what's returned. On this thread only what the
+ * player has to be asked for: each item's stored song as it is (not read), the place, and the play order while shuffled,
+ * walked from its first song.
+ */
+@OptIn(UnstableApi::class)
+internal fun queueText(player: ExoPlayer, queue: QueueState): () -> String {
+    val count = player.mediaItemCount
+    val songJson = List(count) { player.getMediaItemAt(it).mediaMetadata.extras?.getString(EXTRA_SONG) }
+    val shuffle = player.shuffleModeEnabled
+    val order = if (shuffle) player.shuffleOrder.let { so ->
+        generateSequence(so.firstIndex.takeIf { it != androidx.media3.common.C.INDEX_UNSET }) { i -> so.getNextIndex(i).takeIf { it != androidx.media3.common.C.INDEX_UNSET } }
+            .take(count).toList()
+    } else emptyList()
+    val index = player.currentMediaItemIndex; val position = player.currentPosition
+    val title = queue.source.value.title; val repeat = player.repeatMode
+    val autoplayStart = queue.autoplayStart.value; val queued = queue.userQueued.value
+    val marked = (0 until count).filterTo(HashSet()) { player.getMediaItemAt(it).queuedMark }
+    return { savedQueueText(songJson, index, position, title, shuffle, order, repeat, autoplayStart, marked, queued) }
+}
+
+/**
+ * Whether a queue is worth keeping on the rack when another takes its place: not a song tapped by itself with what Autoplay
+ * added to it, unless the listener queued something in it.
+ */
+internal fun rackWorthy(kind: QueueKind, title: String, queuedByHand: Boolean): Boolean =
+    queuedByHand || (kind != QueueKind.SINGLE && title != tr(R.string.autoplay))
+
+/** A loop starts a moment after where the player goes to for it: a seek lands on a frame near the place, not on it. */
+private const val LOOP_LEAD_MS = 200.0
+
 /** What a resumed Prism plays ([resumptionOf]): the saved queue's songs, from [index] at [positionMs]. */
 internal data class Resumption(val songs: List<Song>, val index: Int, val positionMs: Long, val title: String, val marked: Set<Int> = emptySet())
 
@@ -146,7 +177,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      * Automix's effects on the song playing (1.8.8, plan-mix §3.3.2): after the silence trimmer (its song time counts
      * what that left out) and before the EQ. With no transition under way it copies the sound through untouched.
      */
-    private val transitionFx = TransitionFx(shiftMs = { edges.skippedMs })
+    private val transitionFx = TransitionFx(shiftMs = { edges.skippedMs + looper.skippedMs })
+    /** Beat Loop: a stretch of the song given again and again, before anything that counts the song's time. */
+    private val looper: LoopProcessor by lazy { LoopProcessor(edges) { range -> scope.launch { c.player.loopLost(range.song) } } }
     private val spatial = SpatialAudioProcessor()
     /** "Pause when muted" (#157). */
     private val muteWatch by lazy { MuteWatch(this, player) { c.settings.current.behavior.pauseOnMute } }
@@ -245,7 +278,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         normalizer.songGainDb = ::startingGain
         // 1.8.8.1: debug builds' output recorder (OutputTap); null in release builds.
         OutputTap.installIfDebug(this)
-        val mainTap = OutputTap.recorder?.processor("main") { edges.skippedMs }
+        val mainTap = OutputTap.recorder?.processor("main") { edges.skippedMs + looper.skippedMs }
         // Lossless mode keeps hi-res files (24-bit FLAC) at full resolution instead of rounding to 16-bit.
         val renderers = object : DefaultRenderersFactory(this) {
             override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioTrackPlaybackParams: Boolean): AudioSink =
@@ -258,7 +291,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     // was left out (#210).
                     .setAudioProcessorChain(
                         EdgeSilenceProcessor.Chain(
-                            edges, listOfNotNull(vocals, edges, transitionFx, aiEar, aiEq, headphoneEq, spatial, normalizer, mainLevel, mainTap, androidx.media3.exoplayer.audio.TeeAudioProcessor(VisualizerTap)).toTypedArray(),
+                            edges, listOfNotNull(vocals, looper, edges, transitionFx, aiEar, aiEq, headphoneEq, spatial, normalizer, mainLevel, mainTap, androidx.media3.exoplayer.audio.TeeAudioProcessor(VisualizerTap)).toTypedArray(), looper,
                         )
                     )
                     .build()
@@ -658,7 +691,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      * keeps everyone on the same song).
      */
     private fun mayBlend(from: MediaItem, to: MediaItem): Boolean {
-        if (!maySkipBlend(from, to)) return false
+        // A song held in a loop isn't ending.
+        if (looper.busy || !maySkipBlend(from, to)) return false
         val a = from.toSong() ?: return false
         val b = to.toSong() ?: return false
         // Only while an album plays through (a radio or playlist that puts two of an album's songs side by side blends).
@@ -670,6 +704,22 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      * [mayBlend] without the album rule, for "Blend when I skip" (plan-mix §2.1: a skip inside an album isn't gapless
      * listening): not live streams or music videos, not podcasts, not while singing along, casting or playing with others.
      */
+    /** Where in a loop the song is heard (ms); null when it just plays. */
+    internal val loopHeardMs: Long? get() = looper.heardMs
+    /** How far into the song playing its sound is already on its way out; null where that's another song. */
+    internal fun loopAheadMs(): Long? = looper.aheadMs.takeIf { looper.aheadIn != null && looper.aheadIn == songUid() }
+    private fun songUid(): Any? = player.currentTimeline.takeIf { !it.isEmpty }?.getUidOfPeriod(player.currentPeriodIndex)
+
+    /** Loops the song playing from [fromMs] to [toMs]; back to just before it when it's past its start already ([seek]: anyway). */
+    internal fun loop(fromMs: Double, toMs: Double, seek: Boolean = false) {
+        looper.set(fromMs, toMs, songUid())
+        val ahead = loopAheadMs()
+        if (seek || ahead == null || ahead > fromMs) player.seekTo((fromMs - LOOP_LEAD_MS).toLong().coerceAtLeast(0))
+    }
+    /** Moves the end of the loop going round. */
+    internal fun loopTo(fromMs: Double, toMs: Double) = looper.set(fromMs, toMs, songUid())
+    internal fun endLoop() = looper.clear()
+
     private fun maySkipBlend(from: MediaItem, to: MediaItem): Boolean {
         val a = from.toSong() ?: return false
         val b = to.toSong() ?: return false
@@ -3081,20 +3131,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      */
     private fun saveQueue(now: Boolean = false) {
         if (!::player.isInitialized) return
-        // On this thread only what the player has to be asked for: each item's stored song as it is (not read), the
-        // place, and the play order while shuffled, walked from its first song. The file is put together by the writer.
-        val count = player.mediaItemCount
-        val songJson = List(count) { player.getMediaItemAt(it).mediaMetadata.extras?.getString(EXTRA_SONG) }
-        val shuffle = player.shuffleModeEnabled
-        val order = if (shuffle) player.shuffleOrder.let { so ->
-            generateSequence(so.firstIndex.takeIf { it != androidx.media3.common.C.INDEX_UNSET }) { i -> so.getNextIndex(i).takeIf { it != androidx.media3.common.C.INDEX_UNSET } }
-                .take(count).toList()
-        } else emptyList()
-        val index = player.currentMediaItemIndex; val position = player.currentPosition
-        val title = c.queue.source.value.title; val repeat = player.repeatMode
-        val autoplayStart = c.queue.autoplayStart.value; val queued = c.queue.userQueued.value
-        val marked = (0 until count).filterTo(HashSet()) { player.getMediaItemAt(it).queuedMark }
-        val text = { savedQueueText(songJson, index, position, title, shuffle, order, repeat, autoplayStart, marked, queued) }
+        val text = queueText(player, c.queue)
         placeKeeper.saved(currentPlace())
         if (now) writeQueue(text()) else scope.launch(queueWriter) { writeQueue(text()) }
     }
@@ -3120,6 +3157,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         }
         // A queue started while the player was still coming up has set its own bookkeeping already: that stays.
         val untouched = c.queue.source.value == QueueSource(QueueKind.OTHER, "")
+        // … and is about to take this one's place: this one goes on the rack.
+        if (!untouched && rackWorthy(QueueKind.OTHER, q.title, q.marked.isNotEmpty())) c.queueRack.keep { RackedQueue(System.currentTimeMillis(), q) }
         c.queue.source.value = QueueSource(QueueKind.OTHER, q.title)
         val (index, position) = PlaceKeeper.start(q.songs.map { it.id }, q.index, q.positionMs, keptPlace(), placeIsNewer = true)
         player.setMediaItems(queueItems(q.songs, q.marked.toSet()), index.coerceIn(0, q.songs.lastIndex), position)

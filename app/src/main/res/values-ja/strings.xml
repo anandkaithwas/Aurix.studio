@@ -5452,4 +5452,20 @@
     <string name="dj_data_any">Wi-Fiとモバイルデータ</string>
     <string name="dj_data_wifi">Wi-Fiのみ</string>
     <string name="dj_data_info">AI DJとマッシュアップは、キーとテンポを調べるため曲の一部を聴きます。1曲あたり約1 MBです。</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">次の拍をループ</string>
+    <string name="loop_by_ear">耳で決めてループ</string>
+    <string name="loop_start_here">ここから</string>
+    <string name="loop_end_here">ここまで</string>
+    <string name="loop_stop">ループを止める</string>
+    <string name="loop_n_beats">%1$d拍</string>
+    <string name="loop_from">%1$sから</string>
+    <string name="loop_no_beat">この曲ははっきりした拍がありません。下で耳で決めてループしてください。</string>
+    <string name="loop_listening">拍を探しています…</string>
+    <string name="loop_no_room">ここは拍がはっきりしないか、曲の残りが短すぎます。</string>
+    <string name="loop_bad_length">ループは最長1分です。始まりを決めてから終わりを決めてください。</string>
+    <string name="queue_rack_info">前に聴いていたキューです。タップすると続きから再生します。</string>
+    <string name="queue_rack_empty">まだキューはありません。別のリストを始めると、前のものがここに残ります。</string>
+    <string name="queue_rack_place">%2$d曲中%1$d曲目、%3$s</string>
 </resources>

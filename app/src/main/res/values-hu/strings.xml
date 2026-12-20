@@ -5522,4 +5522,20 @@
     <string name="dj_data_any">Wi-Fi-n és mobilneten</string>
     <string name="dj_data_wifi">Csak Wi-Fi-n</string>
     <string name="dj_data_info">Az AI DJ és a Mashup a dal részeit hallgatja meg a hangnem és a tempó megállapításához: dalonként kb. 1 MB.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">A következő ütések ismétlése</string>
+    <string name="loop_by_ear">Ismétlés hallás után</string>
+    <string name="loop_start_here">Kezdet itt</string>
+    <string name="loop_end_here">Vége itt</string>
+    <string name="loop_stop">Ismétlés leállítása</string>
+    <string name="loop_n_beats">%1$d ütés</string>
+    <string name="loop_from">Innen: %1$s</string>
+    <string name="loop_no_beat">Ennek a dalnak nincs tiszta üteme. Ismételd hallás után lent.</string>
+    <string name="loop_listening">Ütem keresése…</string>
+    <string name="loop_no_room">Itt nem tiszta az ütem, vagy kevés van hátra a dalból.</string>
+    <string name="loop_bad_length">Egy ismétlés legfeljebb 1 perces lehet. Jelöld a kezdetét, majd a végét.</string>
+    <string name="queue_rack_info">Várólisták, amelyeket otthagytál. Koppints az egyikre a folytatáshoz.</string>
+    <string name="queue_rack_empty">Még nincs itt várólista. Ha másik listát indítasz, az előző ide kerül.</string>
+    <string name="queue_rack_place">Dal: %1$d / %2$d, itt: %3$s</string>
 </resources>

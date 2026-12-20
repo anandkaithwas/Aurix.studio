@@ -5452,4 +5452,20 @@
     <string name="dj_data_any">Wi-Fi 和移动数据</string>
     <string name="dj_data_wifi">仅 Wi-Fi</string>
     <string name="dj_data_info">AI DJ 和混搭会听歌曲的几个片段来判断调和速度：每首约 1 MB。</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">循环接下来的节拍</string>
+    <string name="loop_by_ear">凭听觉循环</string>
+    <string name="loop_start_here">从这里开始</string>
+    <string name="loop_end_here">到这里结束</string>
+    <string name="loop_stop">停止循环</string>
+    <string name="loop_n_beats">%1$d 拍</string>
+    <string name="loop_from">从 %1$s 起</string>
+    <string name="loop_no_beat">这首歌没有清晰的节拍。请在下方凭听觉循环。</string>
+    <string name="loop_listening">正在寻找节拍…</string>
+    <string name="loop_no_room">这里节拍不清晰，或歌曲所剩太少。</string>
+    <string name="loop_bad_length">循环最长 1 分钟。先标记开始，再标记结束。</string>
+    <string name="queue_rack_info">你离开的播放队列。点一个即可从上次的位置继续。</string>
+    <string name="queue_rack_empty">还没有队列。开始播放其他列表时，之前的会保存在这里。</string>
+    <string name="queue_rack_place">第 %1$d 首，共 %2$d 首，位于 %3$s</string>
 </resources>

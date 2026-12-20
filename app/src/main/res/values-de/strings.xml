@@ -5522,4 +5522,20 @@
     <string name="dj_data_any">WLAN und mobile Daten</string>
     <string name="dj_data_wifi">Nur WLAN</string>
     <string name="dj_data_info">AI DJ und Mashup hören Teile eines Songs an, um Tonart und Tempo zu finden: etwa 1 MB pro Song.</string>
+    <string name="beat_loop">Beat Loop</string>
+    <string name="queue_rack">Queue Rack</string>
+    <string name="loop_next_beats">Nächste Beats wiederholen</string>
+    <string name="loop_by_ear">Nach Gehör wiederholen</string>
+    <string name="loop_start_here">Hier beginnen</string>
+    <string name="loop_end_here">Hier enden</string>
+    <string name="loop_stop">Loop beenden</string>
+    <string name="loop_n_beats">%1$d Beats</string>
+    <string name="loop_from">Ab %1$s</string>
+    <string name="loop_no_beat">Dieser Song hat keinen klaren Beat. Wiederhole ihn unten nach Gehör.</string>
+    <string name="loop_listening">Beat wird gesucht…</string>
+    <string name="loop_no_room">Der Beat ist hier nicht klar, oder es ist zu wenig vom Song übrig.</string>
+    <string name="loop_bad_length">Ein Loop kann bis zu 1 Minute lang sein. Markiere einen Anfang, dann ein Ende danach.</string>
+    <string name="queue_rack_info">Warteschlangen, die du verlassen hast. Tippe auf eine, um dort weiterzumachen.</string>
+    <string name="queue_rack_empty">Noch keine Warteschlangen. Startest du eine andere Liste, bleibt die vorige hier.</string>
+    <string name="queue_rack_place">Song %1$d von %2$d, bei %3$s</string>
 </resources>

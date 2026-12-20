@@ -374,13 +374,14 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     var showPlaylists by remember { mutableStateOf(false) }
     var showShare by remember { mutableStateOf(false) }
     var showSpeed by remember { mutableStateOf(false) }
+    var showLoop by remember { mutableStateOf(false) }
     var fullscreenVideo by rememberSaveable { mutableStateOf(false) }
     var videoFill by rememberSaveable { mutableStateOf(true) }
 
     // A sheet over the player (⋯, lyrics source, sleep timer): what moves underneath it every frame (the animated
     // cover, the word sweep, the title marquee) holds still, since both windows draw on the same thread and dragging
     // the sheet stuttered. The timing sheet isn't counted: the lyrics are what's being lined up there.
-    val covered = showActions || showProviders || showSleep || showSing || showOutputs || showPlaylists || showShare || showSpeed || showSyncLyrics || showShareLrclib
+    val covered = showActions || showProviders || showSleep || showSing || showOutputs || showPlaylists || showShare || showSpeed || showLoop || showSyncLyrics || showShareLrclib
     // Where the lyrics are on show (the lyrics view, immersive mode, the source sheet): with "Lyrics on mobile data"
     // off, that's when they're looked up on mobile data (#95).
     // Settings → Player → Layout (1.7.4); a wide player (tablet, landscape) keeps its own.
@@ -835,6 +836,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
             onToggleStats = { toggleStats() },
             onSleepTimer = { showSleep = true },
             onSpeedPitch = { showSpeed = true },
+            onBeatLoop = { showLoop = true },
             onCollapse = onCollapse,
             romanizable = hasForeignScript(lyricsState),
             // Sing from the menu: the lyrics open with Sing on and its controls up (the download sheet the first time).
@@ -866,6 +868,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
         if (showPlaylists) com.aurix.studio.ui.components.PlaylistPicker(song) { showPlaylists = false }
         if (showShare) com.aurix.studio.ui.components.ShareSheet(song.shareTarget()) { showShare = false }
         if (showSpeed) SpeedPitchSheet(song) { showSpeed = false }
+        if (showLoop) BeatLoopSheet(song) { showLoop = false }
     }
 
     // ------------------------------------------------ Immersive mode (⋯ menu): the cover fills the screen, lyrics over it
