@@ -229,7 +229,12 @@ class VideoDjMaker(private val c: AppContainer) {
 
         /** What [uri] is: a photo, or a video and how long it is. Null when it can't be read. */
         private fun look(context: Context, uri: Uri): Source? = runCatching {
-            if (context.contentResolver.getType(uri)?.startsWith("image/") == true) return Source(uri, 0)
+            val type = context.contentResolver.getType(uri)
+            // Some apps don't say what a file is: a picture is one whose size can be read.
+            val photo = type?.startsWith("image/") ?: context.contentResolver.openInputStream(uri)!!.use { s ->
+                android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }.also { android.graphics.BitmapFactory.decodeStream(s, null, it) }.outWidth > 0
+            }
+            if (photo) return Source(uri, 0)
             val r = MediaMetadataRetriever()
             try {
                 r.setDataSource(context, uri)
