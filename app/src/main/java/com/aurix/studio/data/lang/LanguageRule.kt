@@ -105,6 +105,24 @@ object LanguageRule {
         return if (ours > 0 && ours * 5 >= songs.size && ours >= others) LanguageVerdict.YES else LanguageVerdict.NO
     }
 
+    /**
+     * Which of the four languages a song is in, where that's said outright: by name in its title, artist or [genre], or by
+     * Punjabi's own script. Null: not said (most Hindi film songs don't).
+     */
+    fun which(title: String, artists: List<String>, genre: String? = null): String? {
+        val words = " " + (listOf(title) + artists + listOfNotNull(genre)).joinToString(" ", transform = ::key) + " "
+        for ((language, names) in NAMED) if (names.any { " $it " in words }) return language
+        if (title.any { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.GURMUKHI }) return "punjabi"
+        return null
+    }
+
+    private val NAMED = listOf(
+        "punjabi" to listOf("punjabi", "panjabi", "bhangra", "पंजाबी", "ਪੰਜਾਬੀ"),
+        "bhojpuri" to listOf("bhojpuri", "भोजपुरी"),
+        "haryanvi" to listOf("haryanvi", "haryanavi", "hariyanvi", "हरियाणवी"),
+        "hindi" to listOf("hindi", "bollywood", "हिन्दी", "हिंदी", "बॉलीवुड"),
+    ).map { (l, n) -> l to n.map(::key) }
+
     /** The four languages by name, in English and as a phone in Hindi has them. */
     private val OURS = listOf(
         "hindi", "punjabi", "panjabi", "bhojpuri", "haryanvi", "haryanavi", "hariyanvi", "bollywood", "bhangra", "ghazal", "ghazals",

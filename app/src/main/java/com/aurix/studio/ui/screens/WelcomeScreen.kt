@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -63,7 +61,7 @@ private val ROOM_FOR_A_RECORD = 520.dp
  * the lit key; everything else the app can do is found inside, not listed here. Dark whatever the theme.
  */
 @Composable
-fun WelcomeScreen(onSignIn: () -> Unit, onAccount: () -> Unit, onSkip: () -> Unit) {
+fun WelcomeScreen(onSignIn: () -> Unit, onSkip: () -> Unit) {
     StatusBarIcons(lightBar = false)
     LightNavigationIcons()
     val lamp = Studio.lamp(MaterialTheme.colorScheme.primary)
@@ -84,7 +82,7 @@ fun WelcomeScreen(onSignIn: () -> Unit, onAccount: () -> Unit, onSkip: () -> Uni
                 Text(tr(R.string.your_music_refracted), Modifier.padding(top = 4.dp, bottom = 28.dp), color = Studio.QUIET, style = MaterialTheme.typography.titleMedium)
                 WelcomeKey(tr(R.string.sign_in_with_google), lamp, Studio.inkOn(lamp), onSignIn)
                 WelcomeKey(tr(R.string.welcome_go_on), Studio.KEY, Studio.INK, onSkip, Modifier.padding(top = 10.dp))
-                Links(onAccount, rememberRestoreFlow())
+                Links(rememberRestoreFlow())
             }
         }
     }
@@ -115,15 +113,14 @@ private fun WelcomeKey(text: String, fill: Color, ink: Color, onClick: () -> Uni
     ) { Text(text, color = ink, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center) }
 }
 
-/** The two rarer ways: an account kept on this phone, and a backup from another one. */
-@OptIn(ExperimentalLayoutApi::class)
+/** The rarer way: a backup from another phone. */
 @Composable
-private fun Links(onAccount: () -> Unit, onRestore: () -> Unit) {
-    FlowRow(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-        for ((text, act) in listOf(tr(R.string.prism_account) to onAccount, tr(R.string.restore_from_a_backup) to onRestore)) Box(
-            Modifier.heightIn(min = 48.dp).clip(LocalUi.current.key).clickable(role = Role.Button, onClick = act).padding(horizontal = 8.dp),
+private fun Links(onRestore: () -> Unit) {
+    Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.heightIn(min = 48.dp).clip(LocalUi.current.key).clickable(role = Role.Button, onClick = onRestore).padding(horizontal = 8.dp),
             contentAlignment = Alignment.Center,
-        ) { Text(text, color = Studio.QUIET, style = MaterialTheme.typography.labelLarge) }
+        ) { Text(tr(R.string.restore_from_a_backup), color = Studio.QUIET, style = MaterialTheme.typography.labelLarge) }
     }
 }
 

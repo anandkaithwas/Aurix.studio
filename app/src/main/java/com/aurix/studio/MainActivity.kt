@@ -173,6 +173,9 @@ open class MainActivity : ComponentActivity() {
         super.onResume()
         container.updates.check()
     }
+    // New colors each time the app is opened (ThemeShuffle).
+    override fun onStart() { super.onStart(); container.themeShuffle.opened() }
+    override fun onStop() { super.onStop(); if (!isChangingConfigurations) container.themeShuffle.left() }
     private val deepLink = MutableStateFlow<Uri?>(null)
 
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
@@ -476,7 +479,8 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
     val artColor = rememberArtworkColor(song, settings)
     val context = LocalContext.current
 
-    PrismTheme(settings, artColor) {
+    val worn by c.themeShuffle.look.collectAsState()
+    PrismTheme(remember(settings, worn) { com.aurix.studio.ui.theme.ThemeShuffle.wear(settings, worn) }, artColor) {
         // System bar icons follow Prism's theme, not the phone's (they differ when Appearance isn't "System").
         val dark = com.aurix.studio.ui.theme.LocalIsDark.current
         val rootView = androidx.compose.ui.platform.LocalView.current
@@ -692,8 +696,6 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                         composable(Routes.WELCOME) {
                             WelcomeScreen(
                                 onSignIn = { navController.navigate(Routes.LOGIN) },
-                                // A Prism Account (on this phone), then straight to Home.
-                                onAccount = { navController.navigate(Routes.ACCOUNT + "?onboarding=true") },
                                 onSkip = { c.settings.setOnboarded(true); goRoot() },
                             )
                         }
@@ -766,6 +768,11 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                         composable(Routes.STYLE_STUDIO) { ScreenBackdrop(BackdropScreen.SETTINGS) { com.aurix.studio.ui.screens.settings.StyleStudioScreen(bottomPadding) } }
                         composable(Routes.EQ) { ScreenBackdrop(BackdropScreen.SETTINGS) { EqualizerScreen(bottomPadding) } }
                         composable(Routes.DJ) { ScreenBackdrop(BackdropScreen.HOME) { DjScreen(bottomPadding) } }
+                        composable(Routes.MASHUP) { ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.MashupScreen(bottomPadding) } }
+                        composable(
+                            Routes.VIDEO_DJ,
+                            arguments = listOf(androidx.navigation.navArgument("mashup") { type = androidx.navigation.NavType.StringType; nullable = true }),
+                        ) { e -> ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.VideoDjScreen(e.arguments?.getString("mashup"), bottomPadding) } }
                         composable(Routes.CATALOGUE + "?find={find}", listOf(navArgument("find") { type = NavType.StringType; nullable = true; defaultValue = null })) { ScreenBackdrop(BackdropScreen.HOME) { CatalogueScreen(bottomPadding) } }
                         composable(Routes.MOODS) { ScreenBackdrop(BackdropScreen.SEARCH) { com.aurix.studio.ui.screens.MoodsScreen(bottomPadding) } }
                         composable(Routes.EXPLORE) { ScreenBackdrop(BackdropScreen.SEARCH) { com.aurix.studio.ui.screens.ExploreScreen(bottomPadding) } }

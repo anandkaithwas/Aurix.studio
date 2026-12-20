@@ -274,6 +274,9 @@ fun ThemeColorsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
                 prefs.setThemeMode(mode)
                 prefs.setPureBlack(black)
             }
+            val shuffle = LocalContainer.current.themeShuffle
+            val shuffled by shuffle.on.collectAsState()
+            SwitchRow(tr(R.string.theme_shuffle), shuffled, info = tr(R.string.theme_shuffle_info)) { shuffle.setOn(it) }
             val change = LookChoices.screenChange(s)
             ChoiceRow(
                 tr(R.string.changing_screens), ScreenChange.entries, change, { it.label }, info = tr(R.string.changing_screens_info),
@@ -658,6 +661,7 @@ val themeColorsIndex: List<SettingEntry> by lazy {
     with(SettingNeeds) {
         listOf(
             SettingEntry(page, motion, tr(R.string.theme), tr(R.string.dark_light_system_mode_night) + " " + tr(R.string.pure_black) + " " + tr(R.string.black) + " " + tr(R.string.amoled_oled)),
+            SettingEntry(page, motion, tr(R.string.theme_shuffle), tr(R.string.theme)),
             SettingEntry(page, motion, tr(R.string.changing_screens), listOf(R.string.motion, R.string.fades_between_screens_keywords, R.string.slide_between_screens_keywords, R.string.fades_between_screens, R.string.slide_between_screens).joinToString(" ") { tr(it) }),
             SettingEntry(page, motion, tr(R.string.reduce_motion), tr(R.string.animations_accessibility) + " " + tr(R.string.motion)),
             SettingEntry(page, light, tr(R.string.tl_preset), listOf(R.string.spectrum, R.string.split_light_gradient_rainbow_preset_sunset, R.string.white, R.string.white_light_black_monochrome_neutral_grey).joinToString(" ") { tr(it) }),

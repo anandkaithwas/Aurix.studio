@@ -154,7 +154,7 @@ class MixTempoTest {
             },
             step = { steps++; if (steps == 3) freedForTheLastSteps = collected(ref!!) },
         )
-        assertEquals("the scan waits its turn three times", 3, steps)
+        assertEquals("the scan waits its turn four times", 4, steps)
         assertTrue("the samples are let go before the steps that don't read them", freedForTheLastSteps)
         assertTrue("the result holds none of the samples", collected(ref!!))
 

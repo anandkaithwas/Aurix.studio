@@ -69,7 +69,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         assertEquals(defaultGroups, groups.map { it.first })
         assertEquals(
             listOf(
-                listOf("Theme", "Changing screens", "Reduce motion"),
+                listOf("Theme", "New colors each time", "Changing screens", "Reduce motion"),
                 listOf("Preset", "Smooth or bands"),
                 listOf("Accent from", "Accent color", "How it's used", "Light mode accent"),
                 listOf("Page background", "Text contrast", "Page colors", "Playing song in the page's color", "Screen backgrounds"),
@@ -80,7 +80,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         assertBudgets()
         // Each row is one of the five types, and says where it stands.
         assertEquals(
-            listOf(SettingsTags.ROW_CHOICE, SettingsTags.ROW_CHOICE, SettingsTags.ROW_SWITCH),
+            listOf(SettingsTags.ROW_CHOICE, SettingsTags.ROW_SWITCH, SettingsTags.ROW_CHOICE, SettingsTags.ROW_SWITCH),
             groups[0].second.map { tagOf(it) },
         )
         assertEquals("System", valueOf("Theme"))
@@ -127,7 +127,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         await { stored.themeMode == ThemeMode.DARK }
         page()
         assertEquals(defaultGroups, groups().map { it.first })
-        assertEquals(16, rows().size)
+        assertEquals(17, rows().size)
         assertEquals("Dark", valueOf("Theme"))
         assertBudgets()
     }
@@ -137,7 +137,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         await { stored.themeMode == ThemeMode.LIGHT }
         page()
         assertEquals(defaultGroups, groups().map { it.first })
-        assertEquals(16, rows().size)
+        assertEquals(17, rows().size)
         assertEquals("Light", valueOf("Theme"))
         assertBudgets()
     }
@@ -150,7 +150,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         assertEquals("Off", valueOf("Glass"))
         assertEquals(listOf("") + defaultGroups, groups().map { it.first })
         assertEquals("Some of these effects are paused for now", valueOf("Lite mode is on"))
-        assertEquals(17, rows().size)
+        assertEquals(18, rows().size)
         tap("Lite mode is on")
         await { !stored.performanceMode }
         assertFalse(hasRow("Lite mode is on"))
@@ -158,7 +158,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
 
     @Test fun atLargeTextNothingIsCutOff() {
         show(fontScale = 1.5f) { ThemeColorsPage(0.dp, onSearch = {}) }
-        assertEquals(16, rows().size)
+        assertEquals(17, rows().size)
         assertNoRowTextIsCutOff()
     }
 

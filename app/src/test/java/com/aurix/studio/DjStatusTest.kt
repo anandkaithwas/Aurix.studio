@@ -5,7 +5,6 @@ import com.aurix.studio.playback.DjStatus
 import com.aurix.studio.playback.QuickScan
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** DJ mode's status says only what's so; the quick scan hears three stretches of a song. */
@@ -15,32 +14,30 @@ import org.junit.Test
 class DjStatusTest {
     @Test
     fun readingThenInOrder() {
-        assertEquals("AI DJ: reading keys and tempos… 4 of 24", DjStatus.of(DjProgress(4, 24, 4)).first)
-        assertEquals("AI DJ: in key order, beat-matched", DjStatus.of(DjProgress(24, 24, 24)).first)
+        assertEquals("AI DJ: reading keys and tempos… 4 of 24", DjStatus.of(DjProgress(4, 24, 4)))
+        assertEquals("AI DJ: in key order, beat-matched", DjStatus.of(DjProgress(24, 24, 24)))
     }
 
     @Test
     fun songsWaitingForWifiAreNotCountedAsRead() {
         // Seen on the emulator (mobile data): 41 songs skipped at once, the playing one still being read.
-        val (line, chip) = DjStatus.of(DjProgress(41, 42, 0, needNetwork = 41))
+        val line = DjStatus.of(DjProgress(41, 42, 0, needNetwork = 41))
         assertEquals("AI DJ: reading keys and tempos… 0 of 1, 41 wait for Wi-Fi", line)
-        assertEquals(true, chip)
     }
 
     @Test
-    fun onMobileDataItSaysSoAndOffersData() {
+    fun waitingForWifiItSaysSo() {
         // The bug: every song skipped for lack of Wi-Fi, and it still said "in key order".
-        val (line, offer) = DjStatus.of(DjProgress(24, 24, keyed = 1, needNetwork = 23))
+        val line = DjStatus.of(DjProgress(24, 24, keyed = 1, needNetwork = 23))
         assertEquals("AI DJ: keys are read on Wi-Fi (23 songs waiting)", line)
-        assertTrue(offer)
         assertFalse(line.contains("in key order"))
     }
 
     @Test
     fun partlyOrderedSaysHowMany() {
-        assertEquals("AI DJ: 10 of 24 songs in key order, the rest wait for Wi-Fi", DjStatus.of(DjProgress(24, 24, 10, 14)).first)
-        assertEquals("AI DJ: 22 of 24 songs in key order, the rest stay put", DjStatus.of(DjProgress(24, 24, 22, 0)).first)
-        assertEquals("AI DJ: no clear keys to order these by", DjStatus.of(DjProgress(5, 5, 2, 0)).first)
+        assertEquals("AI DJ: 10 of 24 songs in key order, the rest wait for Wi-Fi", DjStatus.of(DjProgress(24, 24, 10, 14)))
+        assertEquals("AI DJ: 22 of 24 songs in key order, the rest stay put", DjStatus.of(DjProgress(24, 24, 22, 0)))
+        assertEquals("AI DJ: no clear keys to order these by", DjStatus.of(DjProgress(5, 5, 2, 0)))
     }
 
     @Test

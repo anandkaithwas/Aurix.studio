@@ -54,7 +54,7 @@ class WelcomeScreenTest {
             // (Still, or the test would wait for the record to stop.)
             PrismTheme(AppSettings(themeMode = mode, reduceMotion = true), artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides made.value, LocalNavigator provides nav, LocalDensity provides Density(d.density, fontScale)) {
-                    WelcomeScreen({ went += "google" }, { went += "account" }, { went += "skip" })
+                    WelcomeScreen({ went += "google" }, { went += "skip" })
                 }
             }
         }
@@ -78,7 +78,7 @@ class WelcomeScreenTest {
 
     private fun everyWayOn(mode: ThemeMode, name: String, fontScale: Float = 1f) {
         show(mode, fontScale)
-        val labels = listOf(R.string.sign_in_with_google, R.string.welcome_go_on, R.string.prism_account, R.string.restore_from_a_backup).map { tr(it) }
+        val labels = listOf(R.string.sign_in_with_google, R.string.welcome_go_on, R.string.restore_from_a_backup).map { tr(it) }
         for (l in labels) {
             compose.onNode(hasText(l) and hasClickAction()).assertIsDisplayed()
             assertReadable(l)
@@ -88,8 +88,8 @@ class WelcomeScreenTest {
             assertTrue("\"$l\" is cut off", !m.didExceedMaxLines && m.height <= r.single().size.height + 1f && (0 until m.lineCount).all { m.getLineWidth(it) <= r.single().size.width + 1f })
         }
         shot(name)
-        for (l in labels.take(3)) compose.onNodeWithText(l).performClick()
-        assertEquals(listOf("google", "skip", "account"), went)
+        for (l in labels.take(2)) compose.onNodeWithText(l).performClick()
+        assertEquals(listOf("google", "skip"), went)
     }
 
     @Test fun inTheLightTheme() = everyWayOn(ThemeMode.LIGHT, "light")

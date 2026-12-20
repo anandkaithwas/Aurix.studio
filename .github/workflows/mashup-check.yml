@@ -1,0 +1,71 @@
+name: Mashup on a device
+
+# The AI DJ's mashup and Video DJ from end to end on an emulator: real downloads, voice separation, sound and video files.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'fix/mashup*'
+      - 'fix/home-dj*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mashup-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  device:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ANDROID_AVD_HOME: /home/runner/avd
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build the app and its device tests
+        run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon
+
+      - name: Start an emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          mkdir -p "$ANDROID_AVD_HOME"; df -h / | tail -1; ls -l /dev/kvm
+          T="$ANDROID_HOME/cmdline-tools/latest/bin"
+          yes | "$T/sdkmanager" --install 'system-images;android-34;google_apis;x86_64' emulator platform-tools > /dev/null
+          echo no | "$T/avdmanager" create avd -n check -k 'system-images;android-34;google_apis;x86_64' -d pixel_6 --force
+          nohup "$ANDROID_HOME/emulator/emulator" -avd check -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 -cores 4 -gpu swiftshader_indirect > emulator.log 2>&1 &
+          timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -50 emulator.log; exit 1; }
+
+      # The set first, on a device that has done nothing yet: an emulator without a graphics chip slows down over half an
+      # hour of video making, and what is timed there says nothing of the app.
+      - name: Play an AI DJ set
+        run: |
+          adb() { "$ANDROID_HOME/platform-tools/adb" "$@"; }
+          adb install -r -t "$(ls app/build/outputs/apk/debug/*.apk | head -1)"
+          adb install -r -t "$(ls app/build/outputs/apk/androidTest/debug/*.apk | head -1)"
+          adb logcat -G 16M
+          PKG="$(adb shell pm list instrumentation | grep -m1 'PrismTestRunner' | sed 's/instrumentation:\([^ ]*\).*/\1/')"
+          echo "PKG=$PKG" >> "$GITHUB_ENV"
+          adb shell am instrument -w -e record true -e class com.aurix.studio.DjBlendAppTest "$PKG" | tee result.txt
+          adb logcat -d -v time -s DjBlendAppTest PrismMix AndroidRuntime | grep -v 'in step?' | tail -260
+          grep -q '^OK (' result.txt
+
+      - name: Make a mashup and a video
+        if: ${{ !cancelled() }}
+        run: |
+          adb() { "$ANDROID_HOME/platform-tools/adb" "$@"; }
+          adb logcat -c
+          adb shell am instrument -w -e record true -e class com.aurix.studio.MashupAppTest "$PKG" | tee result.txt
+          adb logcat -d -v time -s MashupAppTest AurixMashup AurixVideoDj PrismSing AndroidRuntime | tail -200
+          grep -q '^OK (' result.txt

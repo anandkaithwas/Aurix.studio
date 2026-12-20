@@ -1779,6 +1779,8 @@ data class AppSettings(
     val singCacheMb: Int = 1024,
     /** DJ mode's energy curve (picked in the queue, where DJ mode is switched on for the queue playing). */
     val djFlow: com.aurix.studio.playback.DjFlow = com.aurix.studio.playback.DjFlow.STEADY,
+    /** The AI DJ and Mashup may read songs' keys and tempos over mobile data too; off: on Wi-Fi only. */
+    val djOnCellular: Boolean = true,
     /** A notification when an artist the listener starred puts something out (Release Radar). */
     val releaseNotifications: Boolean = true,
     /** Prism Connect: control Prism from a browser on the same Wi-Fi (off until switched on; paired browsers only). */
@@ -1824,7 +1826,7 @@ data class AppSettings(
      * "Songs, not videos" everywhere (#80): with [radioSongsOnly], a music video in any queue (search, albums, playlists,
      * Liked songs, downloads) plays as its song, the video kept for the Video button; without a song it plays as it is.
      */
-    val songsEverywhere: Boolean = false,
+    val songsEverywhere: Boolean = true,
     /** The player's right-hand time shows the song's length instead of the time left (#82; tapping it switches). */
     val showTrackLength: Boolean = false,
     /** Playback diagnostics (Settings → About): a log of what the audio did, for chasing stutters ([AudioDiagnostics]). */
@@ -2205,6 +2207,7 @@ class SettingsRepository(
         val singAlwaysReady = booleanPreferencesKey("sing_always_ready")
         val singCacheMb = intPreferencesKey("sing_cache_mb")
         val djFlow = stringPreferencesKey("dj_flow")
+        val djOnCellular = booleanPreferencesKey("dj_on_cellular")
         val releaseNotifications = booleanPreferencesKey("release_notifications")
         val webRemote = booleanPreferencesKey("web_remote")
         val handoffAvailable = booleanPreferencesKey("handoff_available")
@@ -2654,7 +2657,7 @@ class SettingsRepository(
                 "account_avatar", "haptics", "immersive_player", "preload", "preload_cellular", "canvas_enabled", "canvas_on_cellular",
                 "soft_spatial", "soft_spatial_amount", "lyrics_on_player", "lyrics_order", "lyrics_off", "prefer_synced", "skip_censored",
                 "lyrics_translate", "lyrics_translate_to", "lyrics_translate_only", "romanize_lyrics", "romanize_all", "sing_cellular", "sing_always_ready",
-                "sing_cache_mb", "dj_flow", "release_notifications", "web_remote", "handoff_available",
+                "sing_cache_mb", "dj_flow", "dj_on_cellular", "release_notifications", "web_remote", "handoff_available",
                 "car_lyrics", "car_lyrics_style", "car_lyrics_on_phone", "car_lyrics_keep_title", "auto_grid", "nerd_stats",
                 "show_quality", "square_video_covers", "lyrics_on_mobile_data", "best_part_button", "show_video_switch",
                 "hold_seek_seconds", "canvas_with_downloads", "canvas_with_downloads_cellular", "audio_quality", "cellular_quality",
@@ -2847,6 +2850,7 @@ class SettingsRepository(
             singAlwaysReady = p[K.singAlwaysReady] ?: d.singAlwaysReady,
             singCacheMb = p[K.singCacheMb] ?: d.singCacheMb,
             djFlow = p.enum(K.djFlow, d.djFlow),
+            djOnCellular = p[K.djOnCellular] ?: d.djOnCellular,
             releaseNotifications = p[K.releaseNotifications] ?: d.releaseNotifications,
             webRemote = p[K.webRemote] ?: d.webRemote,
             handoffAvailable = p[K.handoffAvailable] ?: d.handoffAvailable,
@@ -3527,8 +3531,6 @@ class SettingsRepository(
         }
     }
 
-    /** Whether the listener has an answer for Smart Downloads (#339): Home offers it once until they do. */
-    suspend fun smartDownloadsChosen(): Boolean = context.dataStore.data.first()[K.smartDownloads] != null
 
     suspend fun saveAccount(cookie: String, visitorData: String, dataSyncId: String) = editNow {
         it[K.cookie] = cookie
@@ -3633,6 +3635,7 @@ class SettingsRepository(
     fun setSingOnCellular(v: Boolean) = edit { it[K.singOnCellular] = v }
     fun setSingAlwaysReady(v: Boolean) = edit { it[K.singAlwaysReady] = v }
     fun setSingCacheMb(v: Int) = edit { it[K.singCacheMb] = v }
+    fun setDjOnCellular(v: Boolean) = edit { it[K.djOnCellular] = v }
     fun setDjFlow(v: com.aurix.studio.playback.DjFlow) = edit { it[K.djFlow] = v.name }
     fun setReleaseNotifications(v: Boolean) = edit { it[K.releaseNotifications] = v }
     fun setWebRemote(v: Boolean) = edit { it[K.webRemote] = v }

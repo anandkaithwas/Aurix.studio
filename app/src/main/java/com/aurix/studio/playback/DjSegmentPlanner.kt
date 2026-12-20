@@ -34,6 +34,45 @@ object DjSegmentPlanner {
     const val MAX_LENGTH_MS = 105_000L
     private const val MIN_PHRASE_GAP_MS = 8_000L
     private const val MIN_VALID_ENERGY = 0.015f
+    /** How much of a song nothing is known of is played, from its start. */
+    const val OPENING_MS = 120_000L
+    /** A song isn't cut short for less than this: it plays whole. */
+    private const val WORTH_CUTTING_MS = 25_000L
+    /** The least a song already playing goes on for: the mixer needs about 30 s to get a blend ready. */
+    const val GOES_ON_MS = 40_000L
+
+    /**
+     * The part of a song a DJ set plays, from the best that's known of it now: around its best part or its strongest
+     * stretch on the beat ([aroundBestPart], [choose]; they need the whole song measured), else around its best part as
+     * near as can be told, else its opening. A streamed song is seldom measured in time, and played whole it's no set.
+     * Null: too short to leave anything out.
+     */
+    fun pick(bestPartMs: Long?, shape: SongShape?, tempo: Tempo?, durationMs: Long): DjSegment? =
+        aroundBestPart(bestPartMs, tempo, durationMs) ?: choose(shape, tempo, durationMs) ?: near(bestPartMs, durationMs) ?: opening(durationMs)
+
+    /** Around [bestPartMs] with no beat to go by: a third of the way into the excerpt, as [aroundBestPart] has it. */
+    private fun near(bestPartMs: Long?, durationMs: Long): DjSegment? {
+        if (bestPartMs == null || bestPartMs !in 0 until durationMs || durationMs < DEFAULT_LENGTH_MS + WORTH_CUTTING_MS) return null
+        val start = (bestPartMs - DEFAULT_LENGTH_MS / 3).coerceIn(0, durationMs - DEFAULT_LENGTH_MS)
+        return DjSegment(start, start + DEFAULT_LENGTH_MS, 0.5)
+    }
+
+    private fun opening(durationMs: Long): DjSegment? =
+        if (durationMs < OPENING_MS + WORTH_CUTTING_MS) null else DjSegment(0, OPENING_MS, 0.0)
+
+    /**
+     * The same for a song that's been playing for a while, at [positionMs]: it isn't moved, so only where it's left
+     * counts. [kept]: what it was going by until now; [found]: what's known since. A song the AI DJ was switched on in
+     * the middle of, its best part over, is left soon rather than played out.
+     */
+    fun whilePlaying(found: DjSegment?, kept: DjSegment?, positionMs: Long, durationMs: Long): DjSegment? = when {
+        // It came in at its best part, or the listener has gone past it: as it was.
+        kept != null && (kept.startMs > 0 || positionMs >= kept.endMs) -> kept
+        found != null && found.endMs >= positionMs + GOES_ON_MS -> found
+        kept != null -> kept
+        durationMs >= positionMs + GOES_ON_MS + WORTH_CUTTING_MS -> DjSegment(0, positionMs + GOES_ON_MS, 0.0)
+        else -> null
+    }
 
     fun choose(
         shape: SongShape?,

@@ -157,7 +157,10 @@ class Sing(private val c: AppContainer) : VocalStemProcessor.Source {
     private val alwaysReady: Boolean get() = c.settings.current.singAlwaysReady
 
     /** Songs are being got ready: Sing is on, or set to get them ready anyway (not after Sing let go of the player). */
-    private val working: Boolean get() = onNow || (alwaysReady && !heldBack)
+    private val working: Boolean get() = onNow || making || (alwaysReady && !heldBack)
+
+    /** A mashup is having a song's voice separated ([vocalsFor]). */
+    @Volatile private var making = false
 
     /** When Sing was last switched off (nanoTime): the song in hand is finished for [GRACE_NS] more, not thrown away. */
     @Volatile private var offAt = 0L
@@ -476,6 +479,46 @@ class Sing(private val c: AppContainer) : VocalStemProcessor.Source {
         } finally {
             enginePrefs.edit().putInt("unfinished", 0).apply()
         }
+    }
+
+    /**
+     * [song]'s voice for a mashup, separated now if it isn't already: with the networks where they run here, else the
+     * quick way. Null when neither worked. The song must be on the phone (fetched whole) first. Progress: [progress].
+     */
+    suspend fun vocalsFor(song: Song): StemStore.Reader? {
+        making = true
+        val work = scope.async(worker) {
+            if (_method.value == Separation.QUICK) _method.value = choose()
+            if (needsOwn(song.id)) try { separate(song, quickPass = false) } catch (_: EngineFailed) { }
+            if (!done(song.id) && !quickStore.complete(song.id)) separate(song, quickPass = true)
+            (if (done(song.id)) store else quickStore).reader(song.id)
+        }
+        try {
+            return work.await()
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            // Given up on: the pass in hand ends at its next piece, and closes what it made.
+            making = false
+            scope.launch { runCatching { work.await()?.close() } }
+            throw e
+        } finally {
+            making = false
+            _progress.update { it - song.id }
+            if (!working) scheduleRelease()
+        }
+    }
+
+    /**
+     * Runs [block] on Sing's own thread with the ONNX Runtime it uses (the beat finder shares it), or returns null where
+     * the engine isn't downloaded or doesn't run.
+     */
+    suspend fun <T> withEngine(block: (OrtEnvironment, OrtSession.SessionOptions) -> T): T? = withContext(worker) {
+        val runtime = ModelStore.Model.singRuntime()
+        if (runtime == null || !fullEngine || !c.models.ready(runtime)) return@withContext null
+        val e = env ?: try { OrtLoader.environment(c.models.dir(runtime)).also { env = it } } catch (t: Throwable) {
+            Log.w("PrismSing", "No engine for the beat finder: $t")
+            return@withContext null
+        }
+        options().use { block(e, it) }
     }
 
     /** The networks take ~100 MB: let go of them a few minutes after Sing is switched off. */

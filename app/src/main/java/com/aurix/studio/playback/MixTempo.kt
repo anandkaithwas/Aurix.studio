@@ -367,7 +367,7 @@ class MixTempo(
     private fun old(id: String) = prefs.getString(id, null)?.let(Tempo::isOld) == true
 
     /** [shape]: energy and bass a second at a time, for Automix (1.8.8), kept beside the waveform outline. */
-    internal class Scan(val tempo: Tempo?, val lufs: Float?, val key: MusicKey?, val peakDb: Float?, val brightness: Double?, val shape: SongShape? = null)
+    internal class Scan(val tempo: Tempo?, val lufs: Float?, val key: MusicKey?, val peakDb: Float?, val brightness: Double?, val shape: SongShape? = null, val beats: BeatMap? = null)
 
     // ---------------------------------------------------------------- DJ mode's quick scan
 
@@ -486,9 +486,11 @@ class MixTempo(
      */
     suspend fun measure(
         id: String, network: Boolean = true, edges: Boolean = true, key: Boolean = false, wave: Boolean = false, peak: Boolean = false,
+        /** Its beats one by one too ([BeatTracker]): a song measured before they were is listened to again. */
+        beats: Boolean = false,
     ): Tempo? {
         fun done() = scanned(id) && !(edges && old(id)) && !(key && !keyed(id)) && !(wave && waves?.has(id) == false) &&
-            !(peak && noPeak(id))
+            !(peak && noPeak(id)) && !(beats && waves?.hasBeats(id) == false)
         if (done() || id in failed) return cached(id)
         return lock.withLock {
             if (done()) return@withLock cached(id)
@@ -558,6 +560,7 @@ class MixTempo(
             }).also { s ->
                 // Automix's shape of the song (energy and bass a second at a time), beside its outline (1.8.8).
                 s.shape?.let { shape -> waves?.let { w -> runCatching { w.putShape(id, shape) } } }
+                waves?.putBeats(id, s.beats)
             }
         } finally {
             file.delete()
@@ -666,7 +669,11 @@ class MixTempo(
             step()
             // Energy's brightness from the same bands as the tempo (1.8.3; no extra pass).
             val brightness = runCatching { Energy.brightness(heard.bands) }.getOrNull()
-            return Scan(Tempo.analyze(heard.bands, heard.frameMs, offsetMs = heard.offsetMs), heard.lufs, heard.key, heard.peakDb, brightness, heard.shape)
+            val tempo = Tempo.analyze(heard.bands, heard.frameMs, offsetMs = heard.offsetMs)
+            step()
+            // Every beat, for lining two songs up anywhere in them; a tempo alone only tells the ends of a song.
+            val beats = tempo?.let { runCatching { BeatTracker.track(heard.bands, heard.frameMs, heard.offsetMs, it) }.getOrNull() }
+            return Scan(tempo, heard.lufs, heard.key, heard.peakDb, brightness, heard.shape, beats)
         }
 
         /** What a scan reads straight from the samples, and none of the samples themselves. */

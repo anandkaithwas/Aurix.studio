@@ -135,6 +135,8 @@ class MixPlanTest {
     private val saved = HashMap<Triple<String, String, String>, Transition>()
     private val played = ArrayList<Triple<String, String, String>>()
     private lateinit var engine: MixEngine
+    /** The AI DJ's excerpts; on while there are any. */
+    private val excerpts = HashMap<String, com.aurix.studio.playback.DjSegment>()
 
     private fun build(nextMs: Long = 200_000L) {
         main.items = listOf(item("ending"), item("next", nextMs), item("third"))
@@ -155,6 +157,8 @@ class MixPlanTest {
             playlist = { playlist },
             custom = { p, a, b -> saved[Triple(p, a, b)] },
             customPlayed = { p, a, b -> played += Triple(p, a, b) },
+            djSegment = { excerpts[it] },
+            djMode = { excerpts.isNotEmpty() },
         )
         engine.start()
     }
@@ -219,6 +223,19 @@ class MixPlanTest {
         assertEquals("third", main.mediaId)
         assertEquals(1f, main.volume)
         assertFalse(engine.blending)
+    }
+
+    /** An AI DJ set: a song that started from its top is left at its excerpt's end, into the next one's best part. */
+    @Test fun aDjSetLeavesASongAtItsExcerptsEnd() {
+        mixOn = true
+        excerpts["ending"] = com.aurix.studio.playback.DjSegment(160_000, 185_000, 0.5)
+        excerpts["next"] = com.aurix.studio.playback.DjSegment(60_000, 135_000, 0.5)
+        build()
+        // Before the excerpt, as the set's first song is for a while.
+        assertTrue(main.position() < 160_000)
+        runUntil("the hand-over") { handOver != null }
+        assertTrue("left at ${handOver!!.fromMs} ms, not near its end at 200 s", handOver!!.fromMs in 176_000..186_000)
+        assertTrue("in at ${handOver!!.toMs} ms", handOver!!.toMs in 59_000..62_000)
     }
 
     @Test fun theReversedOrderIsntTheSavedPair() {

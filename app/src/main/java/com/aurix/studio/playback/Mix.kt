@@ -100,6 +100,10 @@ class MixEngine(
      * ([warmShapes]) and kept; the plan only looks in what's kept ([shapeFor]).
      */
     private val shapeOf: (String) -> SongShape? = { null },
+    /** Where what's learned of the phone's own delays is kept between launches. */
+    private val lagStore: LagStore = LagStore.None,
+    /** A song's beats, one by one ([com.aurix.studio.data.SongWaves.beats]: a file read, as [shapeOf] is). */
+    private val beatsOf: (String) -> BeatMap? = { null },
     /** Where [shapeOf] is read: never the main thread, where this engine's loop runs. */
     private val shapeReads: kotlinx.coroutines.CoroutineDispatcher = kotlinx.coroutines.Dispatchers.IO,
     /** Selected short excerpt for a DJ track; null means play the complete track. */
@@ -116,15 +120,10 @@ class MixEngine(
         skip?.dropMix = { dropForSkip() }
     }
 
-    /** A segment is usable only before it starts or while the listener is actually within that excerpt. */
+    /** The song playing is left at its excerpt's end, wherever it started (the set's first song, from its top); gone past that, it plays out. */
     private fun outgoingDjSegment(id: String): DjSegment? {
         if (!djMode()) return null
-        val segment = djSegment(id) ?: return null
-        val position = main.currentPosition
-        return segment.takeIf {
-            position <= DJ_SEGMENT_START_TOLERANCE_MS ||
-                (position >= it.startMs - DJ_SEGMENT_START_TOLERANCE_MS && position < it.endMs - 1_000L)
-        }
+        return djSegment(id)?.takeIf { main.currentPosition < it.endMs - 1_000L }
     }
 
     /** The main player at [speed], in the music's key. */
@@ -197,7 +196,8 @@ class MixEngine(
     /** Automix's moves as they were heard, oldest first (the last [RECENT_MOVES]): no effect a third time running. */
     private val recent = ArrayList<Move>()
     /** Songs' shapes as last read ([shapeFor]): when, and what (null: none yet). */
-    private val shapes = HashMap<String, Pair<Long, SongShape?>>()
+    private val shapes = HashMap<String, Heard>()
+    private class Heard(val readAt: Long, val shape: SongShape?, val beats: BeatMap?)
     private var blendStartedAt = 0L
     private var settleFrom = 1f
     private var settleStartedAt = 0L
@@ -210,8 +210,20 @@ class MixEngine(
     private var refusal: Refusal? = null
     private var lastSyncLog = 0L
     private var syncActionAt = 0L
-    /** While the next song plays a little off tempo to bring its beats in line: when to stop (0 when it isn't). */
-    private var catchUpUntil = 0L
+    /** Keeps the next song on the ending one's beats while a blend has both ([steer]); null when they aren't matched. */
+    private var sync: BeatSynchronizer? = null
+    /** How far apart the beats were at each look of this blend (ms), for the line that sums it up. */
+    private val beatReadings = ArrayList<BeatReading>()
+    /** Where both songs were each time the beats were compared in the last blend, for tests with songs whose beats are known. */
+    val lastBeats: List<BeatReading> get() = beatReadings.toList()
+    /** How late a song starts after a blend's hand-over here, what was allowed for it this time, and whether this blend was read. */
+    private val startLag = StartLag(lagStore, "start")
+    /** The same for a jump in the song playing. */
+    private val jumpLag = StartLag(lagStore, "jump")
+    private var jumped = false
+    private var leadMs = 0L
+    private var jumpLead = 0L
+    private var lagRead = false
     /** Each player's position less the clock, at its freshest in the current window of readings. */
     private var mainLead = Long.MIN_VALUE
     private var tailLead = Long.MIN_VALUE
@@ -361,7 +373,7 @@ class MixEngine(
         val saved = savedNext(item)?.fit(dur)
         val segment = outgoingDjSegment(item.mediaId)
         // 1.8.8 Automix: only with Crossfade on (it's one of its choices).
-        val moves = MixMoves.effectsEnabled(chosen, automixOn(), djMode(), segment != null)
+        val moves = MixMoves.effectsEnabled(chosen, automixOn(), djMode())
         // With Auto, plans are made as early as the longest blend could need (with Automix, the earliest a move starts).
         val length = saved?.lengthMs ?: if (moves) AUTOMIX_AHEAD_MS else if (auto()) AUTO_MAX_MS else chosen ?: run { state.mark.value = null; return 1000 }
         // Counted to where the music ends, not the file: a song with a long silent tail blends that much earlier (counted
@@ -370,7 +382,7 @@ class MixEngine(
         val left = (if (saved != null) saved.startMs + saved.lengthMs else musicEnd) - main.currentPosition
         val planAhead = length + LEAD_MS + PREPARE_MS + 5_000
         // Automix's pick reads both songs' shapes: read off the main thread a little before it's planned.
-        if (moves && left <= planAhead + SHAPE_WARM_MS) warmShapes(item.mediaId, nextId())
+        if ((moves || beatMatch()) && left <= planAhead + SHAPE_WARM_MS) warmShapes(item.mediaId, nextId())
         // The player's crossfade mark: where the blend should start, as far as it's known yet (once it's being planned,
         // the plan's own, below: set once a step, so the bar doesn't flick between the two).
         val refused = refused(item)
@@ -378,7 +390,7 @@ class MixEngine(
         // Not scanned yet (on mobile data, say): by now the rest of the song is usually buffered, so it's scanned from
         // the song cache, to know where its music really ends (a fade-out or a silent tail would otherwise be blended
         // over, and sound like the song stopping before the next one came in).
-        if (dur - main.currentPosition < length + 60_000 && scanAskedFor != item.mediaId && tempo.cached(item.mediaId)?.edgesUnknown != false) {
+        if (dur - main.currentPosition < length + 60_000 && scanAskedFor != item.mediaId && (tempo.cached(item.mediaId)?.edgesUnknown != false || djMode() && beatsFor(item.mediaId) == null)) {
             scanAskedFor = item.mediaId
             scanFromPhone(item.mediaId)
         }
@@ -475,7 +487,10 @@ class MixEngine(
     }
 
     /** Song [id]'s shape as kept ([warmShapes]); null when it has none, or it hasn't been read yet (the same to a plan). */
-    private fun shapeFor(id: String): SongShape? = shapes[id]?.second
+    private fun shapeFor(id: String): SongShape? = shapes[id]?.shape
+    private fun beatsFor(id: String): BeatMap? = shapes[id]?.beats
+    /** Song [id]'s beats to line up on: as heard one by one, else by its tempo; null when it has no clear ones. */
+    private fun clockFor(id: String): BeatClock? = BeatClock.of(beatsFor(id), tempo.cached(id))
 
     /** Songs whose shape is being read now. */
     private val shapesAsked = HashSet<String>()
@@ -489,13 +504,13 @@ class MixEngine(
         for (id in ids) {
             if (id.isNullOrBlank() || id in shapesAsked) continue
             val kept = shapes[id]
-            if (kept != null && (kept.second != null || now - kept.first < SHAPE_AGAIN_MS)) continue
+            if (kept != null && (kept.shape != null && kept.beats != null || now - kept.readAt < SHAPE_AGAIN_MS)) continue
             shapesAsked += id
             scope.launch {
                 try {
-                    val s = kotlinx.coroutines.withContext(shapeReads) { runCatching { shapeOf(id) }.getOrNull() }
+                    val s = kotlinx.coroutines.withContext(shapeReads) { runCatching { shapeOf(id) }.getOrNull() to runCatching { beatsOf(id) }.getOrNull() }
                     if (shapes.size >= 8 && id !in shapes) shapes.clear()
-                    shapes[id] = SystemClock.elapsedRealtime() to s
+                    shapes[id] = Heard(SystemClock.elapsedRealtime(), s.first, s.second)
                 } finally {
                     shapesAsked -= id
                 }
@@ -589,6 +604,8 @@ class MixEngine(
     private fun chosenLength(item: MediaItem, next: MediaItem, a: Tempo?, b: Tempo?, length: Long): Long {
         // (Automix implies the automatic length, for a pair it blends the plain way too.)
         var chosen = if (auto() || automixOn()) autoLengthMs(a, b) else length
+        // In the middle of both songs (the AI DJ's excerpts) a long plain fade is two songs at once.
+        if (djMode() && (djSegment(item.mediaId) != null || djSegment(next.mediaId) != null)) return minOf(chosen, DjMoves.NO_BEAT_MS)
         harmonic(item.mediaId, next.mediaId)?.let { clash ->
             chosen = when {
                 clash <= 0.25 -> maxOf(chosen, HARMONIC_LONG_MS)
@@ -623,8 +640,9 @@ class MixEngine(
      * can't be placed, and today's plain blend is planned instead.
      */
     private fun movePlan(item: MediaItem, next: MediaItem, toIndex: Int, dur: Long, a: Tempo?, b: Tempo?): Plan? {
-        val ending = MixSide(a, keyOf(item.mediaId), shapeFor(item.mediaId), dur)
-        val coming = MixSide(b, keyOf(next.mediaId), shapeFor(next.mediaId), next.mediaMetadata.durationMs?.takeIf { it > 0 } ?: 0L)
+        val ending = MixSide(a, keyOf(item.mediaId), shapeFor(item.mediaId), dur, beatsFor(item.mediaId))
+        val coming = MixSide(b, keyOf(next.mediaId), shapeFor(next.mediaId), next.mediaMetadata.durationMs?.takeIf { it > 0 } ?: 0L, beatsFor(next.mediaId))
+        if (djMode()) return djPlan(item, next, toIndex, ending, coming)
         val picked = MixMoves.pick(ending, coming, recent)
         var place = MixMoves.place(picked, ending, coming)
         var scripts = place?.let { MixMoves.scripts(it) }
@@ -640,6 +658,19 @@ class MixEngine(
         val fx = scripts?.takeIf { it.first.ramps.isNotEmpty() || it.second.ramps.isNotEmpty() }
         return Plan(item.mediaId, next.mediaId, toIndex, pl.startMs, pl.inMs, pl.lengthMs, pl.ratio, beats,
             if (beats) a!!.periodMs * pl.ratio else 0.0, move = pl.move, pivot = pl.pivot, fx = fx).also { it.fellBack = why }
+    }
+
+    /**
+     * The AI DJ's own hand-over ([DjMoves]), out of the ending song's excerpt into the next one's. Null when it can't be
+     * placed (or there are no effects to play it with): a plain blend is planned instead.
+     */
+    private fun djPlan(item: MediaItem, next: MediaItem, toIndex: Int, ending: MixSide, coming: MixSide): Plan? {
+        val pl = DjMoves.place(ending, outgoingDjSegment(item.mediaId), coming, djSegment(next.mediaId), recent) ?: return null
+        val fx = MixMoves.scripts(pl)
+        if (mainFx == null && fx.second.ramps.isNotEmpty()) return null
+        val beats = pl.beatMs > 0 && pl.move != Move.ECHO_OUT
+        return Plan(item.mediaId, next.mediaId, toIndex, pl.startMs, pl.inMs, pl.lengthMs, pl.ratio, beats,
+            if (beats) pl.beatMs * pl.ratio else 0.0, move = pl.move, pivot = pl.pivot, fx = fx.takeIf { it.first.ramps.isNotEmpty() || it.second.ramps.isNotEmpty() })
     }
 
     /** [moves]: Automix picks this pair's move ([movePlan]). */
@@ -681,7 +712,7 @@ class MixEngine(
                 val beat = a.periodMs
                 val k = floor((start - a.outroBeatMs) / beat)
                 start = (a.outroBeatMs + k * beat).toLong()
-                inMs = nextSegment?.startMs ?: b.firstBeatMs
+                inMs = nextSegment?.let { (clockFor(next.mediaId)?.barAt(it.startMs.toDouble(), near = true) ?: it.startMs.toDouble()).toLong() } ?: b.firstBeatMs
                 ratio = r.toFloat()
                 beats = true
                 beatMs = beat * r
@@ -711,7 +742,7 @@ class MixEngine(
         val length = minOf(p.lengthMs, nextDur / 3)
         if (length < 1000) { followingWhy = MixWhy.NEXT_SHORT; return null }
         note("the next song changed to ${next.mediaId} (was ${p.toId}): the blend goes into it")
-        val inMs = (tempo.cached(next.mediaId)?.firstSoundMs ?: 0L).coerceIn(0, 10_000)
+        val inMs = (if (djMode()) djSegment(next.mediaId)?.startMs else null) ?: (tempo.cached(next.mediaId)?.firstSoundMs ?: 0L).coerceIn(0, 10_000)
         state.mark.value = BlendMark(p.fromId, p.startMs, length)
         return Plan(p.fromId, next.mediaId, at, p.startMs, inMs, length, 1f, false).also { it.postponed = p.postponed; plan = it }
     }
@@ -941,7 +972,12 @@ class MixEngine(
         p.fx?.second?.takeIf { it.ramps.isNotEmpty() }?.let { mainFx?.arm(it, p.inMs, afterNextFlush = true) }
         // #610: said before the seek (the player's listeners hear of the next song's loading from inside it).
         state.carrying.value = p.toId
-        main.seekTo(p.toIndex, p.inMs)
+        // On the beat: further in by what it takes a song to start on this phone ([startLag]), so it's there in time.
+        leadMs = if (p.beats) startLag.ms else 0L
+        lagRead = false
+        jumped = false
+        beatReadings.clear()
+        main.seekTo(p.toIndex, p.inMs + leadMs)
         main.playbackParameters = at(p.ratio)
         p.move?.let { heard(if (p.plain) Move.BLEND else it) }
         // The next song's bar grows in over the blend, in its own time (faster or slower by the tempo match).
@@ -953,7 +989,7 @@ class MixEngine(
         blendStartedAt = now
         syncActionAt = now
         windowFrom = 0L
-        catchUpUntil = 0L
+        sync = if (!p.beats) null else clockFor(p.fromId)?.let { a -> clockFor(p.toId)?.let { b -> BeatSynchronizer(a, b, p.startMs.toDouble(), p.inMs.toDouble()) } }
         rushedAt = 0L
         tailStalledAt = 0L
         blendFurthest = p.inMs
@@ -1052,7 +1088,7 @@ class MixEngine(
         t.volume = outgoing
         if (main.isPlaying) lastProgress = progress
         state.blend.value = BlendNow(p.fromId, p.toId, progress)
-        if (p.beats && t.isPlaying) alignBeats(p, t, progress)
+        if (t.isPlaying) sync?.let { steer(it, p, t, progress) }
         if (progress >= 1f || ended) {
             t.release()
             tail = null
@@ -1061,7 +1097,7 @@ class MixEngine(
             tailFx = null
             disarmMain()
             main.volume = 1f
-            note("blend ${p.fromId} -> ${p.toId} done in ${SystemClock.elapsedRealtime() - blendStartedAt} ms")
+            note("blend ${p.fromId} -> ${p.toId} done in ${SystemClock.elapsedRealtime() - blendStartedAt} ms" + beatsSummary(p))
             if (main.playbackParameters.speed != 1f) {
                 settleFrom = main.playbackParameters.speed
                 settleStartedAt = SystemClock.elapsedRealtime()
@@ -1072,48 +1108,53 @@ class MixEngine(
     }
 
     /**
-     * Beats: the next song started a little late (it had to load), so its beats are off the ending song's. Only the
-     * beat matters, not which one, so the gap is taken modulo a beat. It's measured over a window (each player at its
-     * freshest reading, as in [syncing]); a big gap is closed by a seek on ([beatSeekMs]) while the next song is still barely audible,
-     * a small one by playing it a few percent faster or slower for exactly as long as that takes, without steering by
-     * the reported position meanwhile (it glides for a while after a speed change).
+     * The beats: where both songs are, as heard, goes to [BeatSynchronizer] about twice a second, and what it says is done.
+     * Each place is read over a window, at its player's freshest (as in [syncing]): both go through the same output, so its
+     * own delay (Bluetooth's too) is in both alike and cancels out; the time a song takes to start is allowed for
+     * ([startLag]). A gap too wide for the speed to close soon is jumped ([beatSeekMs]) while the next song is barely heard.
      */
-    private fun alignBeats(p: Plan, t: ExoPlayer, progress: Float) {
+    private fun steer(s: BeatSynchronizer, p: Plan, t: ExoPlayer, progress: Float) {
         val now = SystemClock.elapsedRealtime()
-        if (!main.isPlaying) { syncActionAt = now; windowFrom = 0L; return }
-        if (catchUpUntil != 0L) {
-            if (now < catchUpUntil) return
-            main.playbackParameters = at(p.ratio)
-            catchUpUntil = 0L
-            syncActionAt = now
-            return
-        }
+        // Not playing, or brought in early: nothing to steer by.
+        if (!main.isPlaying || rushedAt != 0L) { syncActionAt = now; windowFrom = 0L; return }
         if (now - syncActionAt < SETTLE_READINGS_MS) return
+        val speed = main.playbackParameters.speed
+        val tailSpeed = t.playbackParameters.speed
         if (windowFrom == 0L) { windowFrom = now; mainLead = Long.MIN_VALUE; tailLead = Long.MIN_VALUE }
         val dt = now - windowFrom
         // Each player's position as of the window's start, at its freshest.
-        mainLead = maxOf(mainLead, main.currentPosition - (dt * p.ratio).toLong())
-        tailLead = maxOf(tailLead, tailPosition(t) - dt)
+        mainLead = maxOf(mainLead, main.currentPosition - (dt * speed).toLong())
+        tailLead = maxOf(tailLead, tailPosition(t) - (dt * tailSpeed).toLong())
         if (dt < WINDOW_MS) return
         windowFrom = 0L
-        val raw = mainLead - (p.inMs + (tailLead - p.startMs) * p.ratio).toLong()
-        val err = raw - (Math.round(raw / p.beatMs) * p.beatMs).toLong()
-        Log.d(TAG, "beats ${err} ms apart (${raw} ms in all)")
-        when {
-            abs(err) <= BEATS_IN_STEP_MS -> syncActionAt = now
-            abs(err) > 60 && progress < 0.2f -> {
-                val to = beatSeekMs(main.currentPosition, mainLead + (dt * p.ratio).toLong(), err, p.beatMs)
-                // A seek ends the effects running on the main player: the move's go on from the new place (song time).
-                p.fx?.second?.takeIf { it.ramps.isNotEmpty() && mainFx?.asked != null }?.let { mainFx?.arm(it, to, afterNextFlush = true) }
-                main.seekTo(to)
-                syncActionAt = now
-            }
-            else -> {
-                val faster = err < 0
-                main.playbackParameters = at(p.ratio * (if (faster) 1 + CATCH_UP else 1 - CATCH_UP))
-                catchUpUntil = now + (abs(err) / (CATCH_UP * p.ratio)).toLong()
-            }
+        val mainNow = mainLead + (dt * speed).toLong()
+        val tailNow = tailLead + (dt * tailSpeed).toLong()
+        val step = s.tick(tailNow.toDouble(), mainNow.toDouble(), tailSpeed.toDouble(), mayJump = progress < 0.2f, early = progress < EARLY)
+        if (jumped && step.steered) { jumped = false; jumpLag.read(jumpLead - step.errorMs.toLong()) }
+        beatReadings += BeatReading(p.fromId, tailNow, p.toId, mainNow, step.errorMs)
+        Log.d(TAG, "beats: %.1f and %.1f BPM, %+.0f ms apart, correction %+.1f %%, confidence %.2f%s".format(
+            step.leaderBpm, step.followerBpm, step.errorMs, step.trim * 100, step.trust, if (step.steered) "" else " (too unclear to steer by)"))
+        // The first reading of a blend says how long the next song took to start: the next one allows for it.
+        if (!lagRead && step.steered) { lagRead = true; startLag.read(leadMs - step.errorMs.toLong()) }
+        if (step.jumpTo != null) {
+            val to = beatSeekMs(main.currentPosition, mainNow, step.errorMs.toLong() - jumpLag.ms, p.beatMs)
+            jumpLead = jumpLag.ms
+            jumped = true
+            // A seek ends the effects running on the main player: the move's go on from the new place (song time).
+            p.fx?.second?.takeIf { it.ramps.isNotEmpty() && mainFx?.asked != null }?.let { mainFx?.arm(it, to, afterNextFlush = true) }
+            main.seekTo(to)
+            syncActionAt = now
         }
+        // Each change of speed is a seam in the sound, if a small one: none for what makes no difference.
+        if (abs(step.speed - speed) >= SPEED_WORTH) main.playbackParameters = at(step.speed.toFloat())
+    }
+
+    /** ", beats …": how well this blend's beats were kept together, for Share diagnostics. */
+    private fun beatsSummary(p: Plan): String {
+        if (sync == null || beatReadings.isEmpty()) return ""
+        val e = beatReadings.map { abs(it.errorMs) }.sorted()
+        val heard = listOf(p.fromId, p.toId).all { clockFor(it)?.heard == true }
+        return ", beats %.0f ms apart (at most %.0f, at the end %.0f), %s".format(e[e.size / 2], e.last(), abs(beatReadings.last().errorMs), if (heard) "by each beat heard" else "by one tempo")
     }
 
     /** After a tempo-matched blend, the song eases back to its own speed. */
@@ -1141,7 +1182,7 @@ class MixEngine(
         state.mark.value = null
         state.into.value = null
         if (main.playbackParameters.speed != 1f) main.playbackParameters = at(1f)
-        catchUpUntil = 0L
+        sync = null
         resetMainStall()
         plan = null
         // The song skipped to plays as itself; the ending song's effects go with it.
@@ -1169,7 +1210,7 @@ class MixEngine(
         shifter = null
         tailFx = null
         main.volume = 1f
-        catchUpUntil = 0L
+        sync = null
         phase = Phase.IDLE
         plan = null
         refusal = null
@@ -1182,7 +1223,7 @@ class MixEngine(
         state.carrying.value = null
         state.mark.value = null
         disarmMain()
-        catchUpUntil = 0L
+        sync = null
         resetMainStall()
         phase = Phase.IDLE
         plan = null
@@ -1226,7 +1267,7 @@ class MixEngine(
         if (main.volume != 1f) main.volume = 1f
         if (main.playbackParameters.speed != 1f) main.playbackParameters = at(1f)
         if (!again && (phase == Phase.PREPARED || phase == Phase.SYNCING)) plan?.let { refuse(it.fromId) }
-        catchUpUntil = 0L
+        sync = null
         resetMainStall()
         phase = Phase.IDLE
         plan = null
@@ -1235,7 +1276,6 @@ class MixEngine(
     }
 
     companion object {
-        private const val DJ_SEGMENT_START_TOLERANCE_MS = 5_000L
         private const val TAG = "PrismMix"
         /** Automix's moves kept as heard ([recentMoves]). */
         const val RECENT_MOVES = 16
@@ -1408,10 +1448,11 @@ class MixEngine(
          * audio buffer to reach the speaker; readings wait this long.
          */
         private const val SETTLE_READINGS_MS = 800L
+        /** Until here in a blend the next song is still coming in, under the other. */
+        private const val EARLY = 0.35f
         /** Beats this close count as together. */
-        private const val BEATS_IN_STEP_MS = 15L
         /** How much faster or slower the next song plays while its beats catch up. */
-        private const val CATCH_UP = 0.05f
+        private const val SPEED_WORTH = 0.0015
         /** How long each window of readings runs: longer than the gap between a busy player's position updates. */
         private const val WINDOW_MS = 450L
         /** Closer than this, the tail counts as in step (the ear doesn't hear a doubling this short). */
@@ -1478,6 +1519,43 @@ data class BlendIn(val songId: String, val inMs: Long, val lengthMs: Long)
 
 /** A crossfade under way: [fromId] fading out into [toId], [progress] (0 … 1) of the way (A6's blended covers). */
 data class BlendNow(val fromId: String, val toId: String, val progress: Float)
+
+/**
+ * How long a song takes to be heard once a blend moves to it (a decoder to start, a buffer to fill): learned from the
+ * blends before, so the next song is taken up that much further in and its beats are right from the start.
+ */
+internal class StartLag(private val store: LagStore = LagStore.None, private val name: String = "") {
+    /** The last few, the newest last: kept between launches, since it's the phone's. */
+    private val last = ArrayDeque(store.read(name).filter { it in 0..MOST_MS }.takeLast(KEPT))
+    /** The middle one: a single slow start says little. */
+    val ms: Long get() = if (last.isEmpty()) store.usualMs else last.sorted()[last.size / 2]
+
+    fun read(late: Long) {
+        // A song that had to load says nothing of the usual.
+        if (late !in -MOST_MS..MOST_MS) return
+        last += late.coerceAtLeast(0)
+        while (last.size > KEPT) last.removeFirst()
+        store.write(name, last.toList())
+    }
+
+    internal companion object { const val MOST_MS = 400L; const val KEPT = 5; }
+}
+
+/** Where [StartLag]s are kept. */
+interface LagStore {
+    /** A guess, until it's been read once. */
+    val usualMs: Long get() = 0
+    fun read(name: String): List<Long>
+    fun write(name: String, ms: List<Long>)
+    object None : LagStore { override fun read(name: String) = emptyList<Long>(); override fun write(name: String, ms: List<Long>) = Unit }
+
+    class Prefs(context: android.content.Context) : LagStore {
+        override val usualMs = 60L
+        private val prefs = context.getSharedPreferences("mix_lags", android.content.Context.MODE_PRIVATE)
+        override fun read(name: String) = prefs.getString(name, null)?.split(',')?.mapNotNull { it.toLongOrNull() }.orEmpty()
+        override fun write(name: String, ms: List<Long>) = prefs.edit().putString(name, ms.joinToString(",")).apply()
+    }
+}
 
 /** What [MixEngine] tells the player about crossfades (one per app, [com.aurix.studio.AppContainer.mixState]). */
 class MixState {

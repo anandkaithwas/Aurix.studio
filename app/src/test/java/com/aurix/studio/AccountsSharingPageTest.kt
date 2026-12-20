@@ -80,14 +80,14 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
     @Test fun threeGroupsWithinTheBudgets() {
         show()
         assertBudgets("defaults")
-        assertEquals(listOf(4, 1, 2), groupSizes())
+        assertEquals(listOf(3, 1, 2), groupSizes())
         assertEquals(0, changedRows())
         // Accounts and Sharing carry the page headings; Last.fm is its own card.
         assertEquals(listOf(accounts, sharing), headings())
         assertTrue(headings().none { it == me.title })
 
-        assertEquals(SettingsTags.ROW_LINK, type(prismAccount))
-        assertEquals(t(R.string.cn_not_set_up), value(prismAccount))
+        // There's no server: the app's own account isn't offered to who hasn't one.
+        assertTrue(!hasTitled(prismAccount))
         assertEquals(SettingsTags.ROW_LINK, type(youtubeMusic))
         assertEquals(t(R.string.tv_not_signed_in), value(youtubeMusic))
         assertEquals(SettingsTags.ROW_LINK, type(history))
@@ -147,7 +147,6 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
         val bring = t(R.string.imp_title)
         val titles = rows().mapNotNull { it.config.getOrNull(SemanticsProperties.Text)?.firstOrNull()?.text }
         assertEquals(titles.indexOf(history) + 1, titles.indexOf(bring))
-        assertEquals(titles.indexOf(prismAccount) + 3, titles.indexOf(bring))
         assertEquals(SettingsTags.ROW_LINK, type(bring))
         assertEquals(t(R.string.imp_row_detail), value(bring))
         val nc = navController!!

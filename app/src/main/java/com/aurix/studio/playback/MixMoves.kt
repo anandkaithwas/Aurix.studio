@@ -25,7 +25,7 @@ enum class Move(val effect: Boolean) {
 }
 
 /** What Automix knows of one song: its scan ([tempo], [key], [shape]; any of them may be missing) and its length. */
-data class MixSide(val tempo: Tempo?, val key: MusicKey? = null, val shape: SongShape? = null, val durationMs: Long = 0)
+data class MixSide(val tempo: Tempo?, val key: MusicKey? = null, val shape: SongShape? = null, val durationMs: Long = 0, val beats: BeatMap? = null)
 
 /**
  * Where a move sits. All in the ending song's own time but [inMs] (where the next song starts, in its own time):
@@ -54,10 +54,10 @@ data class MovePlace(
 object MixMoves {
     /**
      * DJ mode always uses track-aware transition processing when a blend is available. Automix can enable
-     * the same moves during ordinary playback; a selected DJ excerpt keeps its segment-safe blend.
+     * the same moves during ordinary playback. Out of an excerpt and into one, the AI DJ places its own ([DjMoves]).
      */
-    fun effectsEnabled(chosenLengthMs: Long?, automix: Boolean, djMode: Boolean, hasDjSegment: Boolean): Boolean =
-        chosenLengthMs != null && (automix || djMode) && !hasDjSegment
+    fun effectsEnabled(chosenLengthMs: Long?, automix: Boolean, djMode: Boolean): Boolean =
+        chosenLengthMs != null && (automix || djMode)
 
     /** How strong the effects are by default (0 … 1; the listening round sets it). */
     const val DEFAULT_STRENGTH = 0.6f

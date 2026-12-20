@@ -39,6 +39,7 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 | YouTube Music requests and parsing | `data/innertube/`, `data/stream/` |
 | Lyrics | `data/lyrics/` |
 | Suggestions and their language rule | `data/foryou/`, `data/lang/` |
+| Mashups and Video DJ | `playback/mashup/`; `ui/screens/MashupScreen.kt`, `ui/screens/VideoDjScreen.kt` |
 | Database | `data/db/`, schemas in `app/schemas/` |
 | Screens, theme, TV | `ui/`, `ui/theme/`, `ui/tv/` |
 
@@ -54,6 +55,18 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 - No holiday or season message ever comes up by itself. The season's Vibes stay, for who picks them.
 - DJ mode has no button in the player, its menu or the queue: the AI DJ's own page is where it starts and is steered.
   One tap on its Start key must always lead to music, also on a new install (`firstSet` in `DjScreen.kt`).
+- Home never offers to download songs ahead (Offline Boost's switch is in Downloads & data), and the app's own account is
+  never offered: there is no server. Who made one before still sees it.
+- Songs play as songs: a music video in any queue plays as its song until the listener presses Video (`songsEverywhere`).
+- The app opens in other colors each time (`ui/theme/ThemeShuffle.kt`), never touching light or dark or the stored colors.
+- The AI DJ's hand-overs are its own (`playback/DjMoves.kt`): on bar lines, out of one excerpt into the next.
+- Beats are kept together by each song's own beats, never by one tempo for the whole song: `playback/BeatTracker.kt` hears
+  them, `BeatClock.kt` says where they are, `BeatSynchronizer.kt` steers (bounded; it lets go where the beat isn't clear).
+  Mashups stretch beat by beat by the same (`playback/mashup/BarGrid.kt`).
+- The AI DJ and Mashup read keys and tempos over Wi-Fi and mobile data, or Wi-Fi only: one choice, on the AI DJ's page
+  (`dj_on_cellular`, `AppContainer.djMayRead`). Ordinary playback's measuring keeps its own switch.
+- Mashup asks for the first song, then the second with suggestions (`playback/mashup/MashupPicks.kt`, ranked by
+  `MashupMatch.kt`). It never picks a song by itself, and search and the listener's own songs are always there.
 - How the app looks is in Style Studio (`ui/screens/settings/StyleStudio.kt`), one entry on the Settings root.
 - Features have their own names, the same in all languages (table below). Never show Prism's names for them.
 - Keep the credit to Prism and the GPL text on the licences page and in the README: the licence requires it.
