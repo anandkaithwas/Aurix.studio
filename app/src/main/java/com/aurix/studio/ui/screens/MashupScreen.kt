@@ -150,13 +150,15 @@ fun MashupScreen(bottomPadding: Dp) {
     val state by c.mashups.state.collectAsState()
     val made by c.mashups.made.collectAsState()
     val models by c.models.states.collectAsState()
-    var first by remember { mutableStateOf<Song?>(null) }
-    var second by remember { mutableStateOf<Song?>(null) }
-    var length by rememberSaveable { mutableStateOf(MashupLength.SONG) }
+    // Kept by the maker, not the page: back from elsewhere in the app, the songs being made are still there.
+    val picks by c.mashups.picks.collectAsState()
+    val first = picks.first
+    val second = picks.second
+    val length = picks.length
     // Which song is being picked (true: the first). The page opens on the first one's, once.
     var picking by remember { mutableStateOf<Boolean?>(null) }
     var opened by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(Unit) { if (!opened) { opened = true; if (state !is MashupState.Working) picking = true } }
+    LaunchedEffect(Unit) { if (!opened) { opened = true; if (state !is MashupState.Working && first == null) picking = true } }
     val comparison by produceState<MashupComparison?>(null, first, second) {
         value = null
         val a = first; val b = second
@@ -169,7 +171,7 @@ fun MashupScreen(bottomPadding: Dp) {
         MashupScreenState(first, second, length, state, made, needs, comparison),
         MashupScreenActions(
             pick = { picking = it },
-            setLength = { length = it },
+            setLength = { c.mashups.pick(picks.copy(length = it)) },
             make = { val a = first; val b = second; if (a != null && b != null) { sound.stop(); c.mashups.make(a, b, length) } },
             stop = { c.mashups.stop() },
             play = { m -> if (c.player.isPlaying.value && sound.playing != m.id) c.player.togglePlay(); sound.toggle(m.id, c.mashups.fileOf(m)) },
@@ -186,7 +188,11 @@ fun MashupScreen(bottomPadding: Dp) {
         key(isFirst) {
             SongPickSheet(
                 goesWith = if (isFirst) null else first,
-                onPick = { s -> if (isFirst) { first = s; picking = if (second == null) false else null } else { second = s; picking = null } },
+                onPick = { s ->
+                    val now = c.mashups.picks.value
+                    if (isFirst) { c.mashups.pick(now.copy(first = s)); picking = if (now.second == null) false else null }
+                    else { c.mashups.pick(now.copy(second = s)); picking = null }
+                },
             ) { if (picking == isFirst) picking = null }
         }
     }

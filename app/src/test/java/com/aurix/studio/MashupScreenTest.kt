@@ -238,6 +238,19 @@ class MashupScreenTest {
         compose.onNodeWithText(tr(R.string.queue_rack_empty)).assertExists()
     }
 
+    /** Reported: a mashup being made, the app looked round in, and back on the page its songs were gone. */
+    @Test fun theSongsBeingMadeAreStillThereWhenThePageIsOpenedAgain() {
+        c.mashups.pick(com.aurix.studio.playback.mashup.MashupMaker.Picks(song(1), song(2), com.aurix.studio.playback.mashup.MashupLength.REEL))
+        val page = mutableStateOf(true)
+        show { if (page.value) com.aurix.studio.ui.screens.MashupScreen(0.dp) }
+        compose.onNodeWithText(song(1).title).assertExists()
+        page.value = false; compose.waitForIdle()
+        page.value = true; compose.waitForIdle()
+        compose.onNodeWithText(song(1).title).assertExists()
+        compose.onNodeWithText(song(2).title).assertExists()
+        compose.onNodeWithTag("mashupPickTitle").assertDoesNotExist()
+    }
+
     @Test fun aSongIsntMixedWithItself() {
         show { MashupScreenContent(MashupScreenState(song(1), song(1)), MashupScreenActions(), 0.dp) }
         compose.onNodeWithTag("mashupMake").assertIsNotEnabled()
