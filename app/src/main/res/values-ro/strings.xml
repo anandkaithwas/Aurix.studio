@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">Disociază toate browserele</string>
     <string name="they_ll_need_a_new_code">Vor avea nevoie de un cod nou</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">Disponibil pentru transfer</string>
+    <string name="available_for_handoff">Disponibil pentru Device Switch</string>
     <string name="move_music_between_your_prism_devices">Mută muzica între dispozitivele tale cu Aurix.Studio</string>
     <string name="other_devices_with_prism_on_this">Alte dispozitive cu Aurix.Studio din acest Wi-Fi pot muta aici ce redau sau pot prelua de aici. Pe dispozitivul care redă, deschide lista de dispozitive din player și alege-l pe acesta la Dispozitive Aurix.Studio (Aurix.Studio trebuie să fie deschis sau să redea aici). Prima dată apare un cod de introdus.</string>
     <string name="type_it_on">%1$s %2$s · introdu-l pe %3$s</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">Pachetul și grosimea pictogramelor, pictograma aplicației, colțuri</string>
     <string name="solid_bars">Bare solide</string>
     <string name="reduced_motion">Mișcare redusă</string>
-    <string name="save_switch_and_share_whole_looks">Salvează, schimbă și distribuie Look-uri întregi; zi și noapte</string>
+    <string name="save_switch_and_share_whole_looks">Salvează, schimbă și distribuie Vibes-uri întregi; zi și noapte</string>
     <string name="make_it_yours">Fă-l al tău</string>
     <string name="your_music">Muzica ta</string>
     <string name="devices">Dispozitive</string>
@@ -4925,7 +4925,7 @@
     <string name="tl_history_and_editing">Istoric și editare</string>
     <string name="tl_reset_everything">Resetează tot</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">Look-uri întregi, zi și noapte</string>
+    <string name="root_looks_short">Vibes-uri întregi, zi și noapte</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · backup, actualizări</string>
     <string name="root_connect_short">Redă pe boxe și televizoare</string>

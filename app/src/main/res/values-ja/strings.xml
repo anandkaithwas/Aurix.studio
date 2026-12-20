@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">すべてのブラウザのペア設定を解除</string>
     <string name="they_ll_need_a_new_code">新しいコードが必要になります</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">Handoff を受け入れる</string>
+    <string name="available_for_handoff">Device Switch を受け入れる</string>
     <string name="move_music_between_your_prism_devices">Aurix.Studio のデバイス間で音楽を移動</string>
     <string name="other_devices_with_prism_on_this">この Wi-Fi 上で Aurix.Studio を使っているほかのデバイスから、再生中の音楽をここに移したり、こちらに持ってきたりできます。再生中のデバイスでプレーヤーのデバイス一覧を開き、「Aurix.Studio デバイス」からこのデバイスを選んでください（こちらで Aurix.Studio が開いているか再生中である必要があります）。初回は入力用のコードが表示されます。</string>
     <string name="type_it_on">%1$s %2$s · %3$s で入力してください</string>
@@ -4805,7 +4805,7 @@
     <string name="tl_history_and_editing">履歴と編集</string>
     <string name="tl_reset_everything">すべてリセット</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">昼も夜も、まるごとのルック</string>
+    <string name="root_looks_short">昼も夜も、まるごとのVibes</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · バックアップ、アップデート</string>
     <string name="root_connect_short">スピーカーやテレビで再生</string>

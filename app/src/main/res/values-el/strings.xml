@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">Κατάργηση σύζευξης όλων των προγραμμάτων περιήγησης</string>
     <string name="they_ll_need_a_new_code">Θα χρειαστούν νέο κωδικό</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">Διαθέσιμο για μεταφορά</string>
+    <string name="available_for_handoff">Διαθέσιμο για Device Switch</string>
     <string name="move_music_between_your_prism_devices">Μετάφερε μουσική ανάμεσα στις συσκευές σου με Aurix.Studio</string>
     <string name="other_devices_with_prism_on_this">Άλλες συσκευές με Aurix.Studio σε αυτό το Wi-Fi μπορούν να μεταφέρουν εδώ ό,τι παίζουν ή να το φέρουν σε αυτές. Στη συσκευή που παίζει, άνοιξε τη λίστα συσκευών της οθόνης αναπαραγωγής και διάλεξε αυτήν στις Συσκευές Aurix.Studio (το Aurix.Studio πρέπει να είναι ανοιχτό ή να παίζει εδώ). Την πρώτη φορά εμφανίζεται ένας κωδικός για να τον πληκτρολογήσεις.</string>
     <string name="type_it_on">%1$s %2$s · πληκτρολόγησέ τον στη συσκευή %3$s</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">Πακέτο και πάχος εικονιδίων, εικονίδιο εφαρμογής, γωνίες</string>
     <string name="solid_bars">Συμπαγείς μπάρες</string>
     <string name="reduced_motion">Μειωμένη κίνηση</string>
-    <string name="save_switch_and_share_whole_looks">Αποθήκευσε, άλλαξε και μοιράσου ολόκληρα στυλ· μέρα και νύχτα</string>
+    <string name="save_switch_and_share_whole_looks">Αποθήκευσε, άλλαξε και μοιράσου ολόκληρα Vibes· μέρα και νύχτα</string>
     <string name="make_it_yours">Κάν\' το δικό σου</string>
     <string name="your_music">Η μουσική σου</string>
     <string name="devices">Συσκευές</string>
@@ -4865,7 +4865,7 @@
     <string name="tl_history_and_editing">Ιστορικό και επεξεργασία</string>
     <string name="tl_reset_everything">Επαναφορά όλων</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">Ολόκληρα στυλ, μέρα και νύχτα</string>
+    <string name="root_looks_short">Ολόκληρα Vibes, μέρα και νύχτα</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · αντίγραφα, ενημερώσεις</string>
     <string name="root_connect_short">Παίξε σε ηχεία και τηλεοράσεις</string>

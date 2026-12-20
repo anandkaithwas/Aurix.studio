@@ -138,10 +138,10 @@
     <string name="remove_from_history">Alih keluar daripada sejarah</string>
     <string name="removed_from_history">Dialih keluar daripada sejarah</string>
     <string name="search_history">Cari sejarah</string>
-    <string name="your_last_changes_to_the_look">%1$s perubahan terakhir anda pada gaya dipaparkan di sini, untuk diundur semula.</string>
+    <string name="your_last_changes_to_the_look">%1$s perubahan terakhir anda pada Vibe dipaparkan di sini, untuk diundur semula.</string>
     <string name="clear_history">Kosongkan sejarah</string>
     <string name="your_look_stays_as_it_is">Tetapan anda kekal seperti sekarang</string>
-    <string name="clear_the_look_s_history">Kosongkan sejarah gaya?</string>
+    <string name="clear_the_look_s_history">Kosongkan sejarah Vibe?</string>
     <string name="you_won_t_be_able_to">Anda tidak akan dapat kembali kepada perubahan ini. Gaya anda kekal seperti sekarang.</string>
     <string name="clear">Kosongkan</string>
     <string name="how_it_will_look">Rupanya nanti</string>
@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">Nyahgandingkan semua pelayar</string>
     <string name="they_ll_need_a_new_code">Pelayar itu memerlukan kod baharu</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">Tersedia untuk serahan</string>
+    <string name="available_for_handoff">Tersedia untuk Device Switch</string>
     <string name="move_music_between_your_prism_devices">Alihkan muzik antara peranti Aurix.Studio anda</string>
     <string name="other_devices_with_prism_on_this">Peranti lain yang ada Aurix.Studio pada Wi-Fi ini boleh mengalihkan apa yang sedang dimainkan ke sini, atau membawanya ke sana. Pada peranti yang sedang bermain, buka senarai peranti pemain dan pilih peranti ini di bawah peranti Aurix.Studio (Aurix.Studio mesti dibuka atau sedang bermain di sini). Kali pertama, kod akan dipaparkan untuk ditaip.</string>
     <string name="type_it_on">%1$s %2$s · taipkannya pada %3$s</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">Pek dan ketebalan ikon, ikon apl, bucu</string>
     <string name="solid_bars">Bar padu</string>
     <string name="reduced_motion">Gerakan dikurangkan</string>
-    <string name="save_switch_and_share_whole_looks">Simpan, tukar dan kongsi keseluruhan gaya; siang dan malam</string>
+    <string name="save_switch_and_share_whole_looks">Simpan, tukar dan kongsi keseluruhan Vibes; siang dan malam</string>
     <string name="make_it_yours">Jadikan milik anda</string>
     <string name="your_music">Muzik anda</string>
     <string name="devices">Peranti</string>
@@ -4805,7 +4805,7 @@
     <string name="tl_history_and_editing">Sejarah dan pengeditan</string>
     <string name="tl_reset_everything">Tetapkan semula semuanya</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">Gaya penuh, siang dan malam</string>
+    <string name="root_looks_short">Vibes penuh, siang dan malam</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · sandaran, kemas kini</string>
     <string name="root_connect_short">Main pada pembesar suara dan TV</string>

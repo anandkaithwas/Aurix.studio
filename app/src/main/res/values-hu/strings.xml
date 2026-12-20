@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">Összes böngésző párosításának bontása</string>
     <string name="they_ll_need_a_new_code">Új kód kell majd nekik</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">Elérhető átadáshoz</string>
+    <string name="available_for_handoff">Elérhető Device Switch</string>
     <string name="move_music_between_your_prism_devices">Zene áthelyezése a Aurix.Studioet futtató eszközeid között</string>
     <string name="other_devices_with_prism_on_this">Az ezen a Wi-Fi-n lévő, Aurix.Studioet futtató más eszközök ide küldhetik, amit lejátszanak, vagy átvehetik innen. A lejátszó eszközön nyisd meg a lejátszó eszközlistáját, és válaszd ki ezt a Aurix.Studio-eszközök alatt (a Aurix.Studionek itt nyitva kell lennie vagy szólnia). Első alkalommal megjelenik egy beírandó kód.</string>
     <string name="type_it_on">%1$s %2$s · írd be itt: %3$s</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">Ikoncsomag és vastagság, alkalmazásikon, sarkok</string>
     <string name="solid_bars">Tömör sávok</string>
     <string name="reduced_motion">Csökkentett mozgás</string>
-    <string name="save_switch_and_share_whole_looks">Teljes arculatok mentése, váltása és megosztása; nappal és éjjel</string>
+    <string name="save_switch_and_share_whole_looks">Teljes Vibes mentése, váltása és megosztása; nappal és éjjel</string>
     <string name="make_it_yours">Tedd a magadévá</string>
     <string name="your_music">A zenéd</string>
     <string name="devices">Eszközök</string>
@@ -4865,7 +4865,7 @@
     <string name="tl_history_and_editing">Előzmények és szerkesztés</string>
     <string name="tl_reset_everything">Minden visszaállítása</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">Teljes arculatok, éjjel-nappal</string>
+    <string name="root_looks_short">Teljes Vibes, éjjel-nappal</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · mentés, frissítések</string>
     <string name="root_connect_short">Lejátszás hangszórón és tévén</string>

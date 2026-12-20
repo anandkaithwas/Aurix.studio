@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">Alle Browser entkoppeln</string>
     <string name="they_ll_need_a_new_code">Sie brauchen dann einen neuen Code</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">Für Übergabe verfügbar</string>
+    <string name="available_for_handoff">Für Device Switch verfügbar</string>
     <string name="move_music_between_your_prism_devices">Musik zwischen deinen Aurix.Studio-Geräten verschieben</string>
     <string name="other_devices_with_prism_on_this">Andere Geräte mit Aurix.Studio in diesem WLAN können das, was sie abspielen, hierher verschieben oder es von hier holen. Öffne auf dem Gerät, das abspielt, die Geräteliste im Player und wähle dieses unter „Aurix.Studio-Geräte“ (Aurix.Studio muss hier geöffnet sein oder abspielen). Beim ersten Mal erscheint ein Code zum Eingeben.</string>
     <string name="type_it_on">%1$s %2$s · gib ihn auf %3$s ein</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">Symbolpaket und -stärke, App-Symbol, Ecken</string>
     <string name="solid_bars">Deckende Leisten</string>
     <string name="reduced_motion">Reduzierte Bewegung</string>
-    <string name="save_switch_and_share_whole_looks">Ganze Looks speichern, wechseln und teilen; Tag und Nacht</string>
+    <string name="save_switch_and_share_whole_looks">Ganze Vibes speichern, wechseln und teilen; Tag und Nacht</string>
     <string name="make_it_yours">Mach es zu deinem</string>
     <string name="your_music">Deine Musik</string>
     <string name="devices">Geräte</string>
@@ -3798,11 +3798,11 @@
     <string name="tv_not_a_tv">%1$s ist kein Fernseher: das nimmt nur ein Fernseher an</string>
     <string name="tv_paired_with">Gekoppelt mit %1$s</string>
     <string name="tv_signed_in_on">Angemeldet auf %1$s</string>
-    <string name="tv_look_sent">Dein Look ist auf %1$s</string>
+    <string name="tv_look_sent">Dein Vibe ist auf %1$s</string>
     <string name="bring_ask_title">Dein Aurix.Studio auf %1$s bringen?</string>
     <string name="bring_ask_text">Auch deinen Hörverlauf, deine Likes und Aurix.Studio-Playlists auf %1$s bringen?</string>
     <string name="bring_ask_detail">Markierte Künstler, Songversionen, Lyrics-Timings, beste Stellen und Ausschlüsse kommen mit, verschlüsselt über dein Heimnetz. Deine Anmeldung, Downloads und die Einstellungen dieses Handys bleiben hier.</string>
-    <string name="bring_with_look">Meinen Look auch</string>
+    <string name="bring_with_look">Meinen Vibe auch</string>
     <string name="bring_yes">Mitbringen</string>
     <string name="bring_my_prism">Mein Aurix.Studio mitbringen</string>
     <string name="bring_sending">Dein Aurix.Studio kommt auf %1$s…</string>
@@ -3818,7 +3818,7 @@
     <string name="bring_failed_tv">Nicht fertig geworden: Hier hat sich nichts geändert. Versuch es noch einmal auf deinem Handy</string>
     <string name="tv_remote">Fernbedienung</string>
     <string name="tv_sign_in_here">Auf diesem Fernseher anmelden</string>
-    <string name="tv_send_look">Meinen Look senden</string>
+    <string name="tv_send_look">Meinen Vibe senden</string>
     <string name="tv_sign_in_ask">Auf %1$s anmelden?</string>
     <string name="tv_sign_in_note">%2$s nutzt dein YouTube-Music-Konto (%1$s). Es geht verschlüsselt über dein Heimnetz. Last.fm bleibt auf diesem Handy.</string>
     <string name="tv_volume_down">Leiser</string>
@@ -4865,7 +4865,7 @@
     <string name="tl_history_and_editing">Verlauf und Bearbeiten</string>
     <string name="tl_reset_everything">Alles zurücksetzen</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">Ganze Looks, Tag und Nacht</string>
+    <string name="root_looks_short">Ganze Vibes, Tag und Nacht</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · Backup, Updates</string>
     <string name="root_connect_short">Auf Lautsprechern und TVs abspielen</string>

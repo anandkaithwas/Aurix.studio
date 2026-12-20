@@ -138,10 +138,10 @@
     <string name="remove_from_history">Geçmişten kaldır</string>
     <string name="removed_from_history">Geçmişten kaldırıldı</string>
     <string name="search_history">Geçmişte ara</string>
-    <string name="your_last_changes_to_the_look">Görünüme yaptığın son %1$s değişiklik geri dönebilmen için burada görünür.</string>
+    <string name="your_last_changes_to_the_look">Vibe yaptığın son %1$s değişiklik geri dönebilmen için burada görünür.</string>
     <string name="clear_history">Geçmişi temizle</string>
     <string name="your_look_stays_as_it_is">Ayarların olduğu gibi kalır</string>
-    <string name="clear_the_look_s_history">Görünüm geçmişi temizlensin mi?</string>
+    <string name="clear_the_look_s_history">Vibe geçmişi temizlensin mi?</string>
     <string name="you_won_t_be_able_to">Bu değişikliklere geri dönemezsin. Görünümün şu anki hâliyle kalır.</string>
     <string name="clear">Temizle</string>
     <string name="how_it_will_look">Nasıl görünecek</string>
@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">Tüm tarayıcıların eşlemesini kaldır</string>
     <string name="they_ll_need_a_new_code">Yeni bir koda ihtiyaçları olacak</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">Aktarmaya açık</string>
+    <string name="available_for_handoff">Device Switch açık</string>
     <string name="move_music_between_your_prism_devices">Müziği Aurix.Studio cihazların arasında taşı</string>
     <string name="other_devices_with_prism_on_this">Bu Wi-Fi\'da Aurix.Studio olan diğer cihazlar çaldıklarını buraya taşıyabilir ya da buradan alabilir. Çalan cihazda oynatıcının cihaz listesini aç ve Aurix.Studio cihazları altında bunu seç (burada Aurix.Studio açık ya da çalıyor olmalı). İlk seferde yazılacak bir kod gösterilir.</string>
     <string name="type_it_on">%1$s %2$s · şurada yaz: %3$s</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">Simge paketi ve kalınlığı, uygulama simgesi, köşeler</string>
     <string name="solid_bars">Düz çubuklar</string>
     <string name="reduced_motion">Azaltılmış hareket</string>
-    <string name="save_switch_and_share_whole_looks">Tüm görünümleri kaydet, değiştir ve paylaş; gündüz ve gece</string>
+    <string name="save_switch_and_share_whole_looks">Tüm Vibes kaydet, değiştir ve paylaş; gündüz ve gece</string>
     <string name="make_it_yours">Kendine göre yap</string>
     <string name="your_music">Müziğin</string>
     <string name="devices">Cihazlar</string>
@@ -3798,11 +3798,11 @@
     <string name="tv_not_a_tv">%1$s bir TV değil: bunu yalnızca TV kabul eder</string>
     <string name="tv_paired_with">%1$s ile eşleşti</string>
     <string name="tv_signed_in_on">%1$s üzerinde oturum açıldı</string>
-    <string name="tv_look_sent">Görünümünüz %1$s üzerinde</string>
+    <string name="tv_look_sent">Vibe %1$s üzerinde</string>
     <string name="bring_ask_title">Aurix.Studio\'ini %1$s cihazına taşımak ister misin?</string>
     <string name="bring_ask_text">Dinleme geçmişini, beğenilerini ve Aurix.Studio çalma listelerini de %1$s cihazına taşımak ister misin?</string>
     <string name="bring_ask_detail">Yıldızlı sanatçılar, şarkı sürümleri, şarkı sözü zamanlamaları, en iyi kısımlar ve hariç tutulanlar da ev ağın üzerinden şifreli olarak gelir. Oturumun, indirmelerin ve bu telefonun ayarları burada kalır.</string>
-    <string name="bring_with_look">Görünümüm de</string>
+    <string name="bring_with_look">Vibe de</string>
     <string name="bring_yes">Taşı</string>
     <string name="bring_my_prism">Aurix.Studio\'imi taşı</string>
     <string name="bring_sending">Aurix.Studio\'in %1$s cihazına taşınıyor…</string>
@@ -3818,7 +3818,7 @@
     <string name="bring_failed_tv">Bitirilemedi: burada hiçbir şey değişmedi. Telefonundan tekrar dene</string>
     <string name="tv_remote">Kumanda</string>
     <string name="tv_sign_in_here">Bu TV\'de oturum açın</string>
-    <string name="tv_send_look">Görünümümü gönder</string>
+    <string name="tv_send_look">Vibe gönder</string>
     <string name="tv_sign_in_ask">%1$s üzerinde oturum açılsın mı?</string>
     <string name="tv_sign_in_note">%2$s, YouTube Music hesabınızı (%1$s) kullanacak. Ev ağınız üzerinden şifreli gider. Last.fm bu telefonda kalır.</string>
     <string name="tv_volume_down">Sesi kıs</string>
@@ -4865,7 +4865,7 @@
     <string name="tl_history_and_editing">Geçmiş ve düzenleme</string>
     <string name="tl_reset_everything">Her şeyi sıfırla</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">Tüm görünümler, gece ve gündüz</string>
+    <string name="root_looks_short">Tüm Vibes, gece ve gündüz</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · yedek, güncellemeler</string>
     <string name="root_connect_short">Hoparlörlerde ve TV\'lerde çal</string>

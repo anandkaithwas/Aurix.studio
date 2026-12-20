@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">Desparear todos os navegadores</string>
     <string name="they_ll_need_a_new_code">Eles vão precisar de um novo código</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">Disponível para transferência</string>
+    <string name="available_for_handoff">Disponível para Device Switch</string>
     <string name="move_music_between_your_prism_devices">Passe a música entre seus dispositivos com Aurix.Studio</string>
     <string name="other_devices_with_prism_on_this">Outros dispositivos com Aurix.Studio neste Wi-Fi podem passar para cá o que estão tocando, ou trazer o que toca aqui. No dispositivo que está tocando, abra a lista de dispositivos do player e escolha este em Dispositivos Aurix.Studio (o Aurix.Studio precisa estar aberto ou tocando aqui). Na primeira vez, aparece um código para digitar.</string>
     <string name="type_it_on">%1$s %2$s · digite em %3$s</string>
@@ -4925,7 +4925,7 @@
     <string name="tl_history_and_editing">Histórico e edição</string>
     <string name="tl_reset_everything">Redefinir tudo</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">Looks inteiros, de dia e de noite</string>
+    <string name="root_looks_short">Vibes inteiros, de dia e de noite</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · backup, atualizações</string>
     <string name="root_connect_short">Tocar em alto-falantes e TVs</string>

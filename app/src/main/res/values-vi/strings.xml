@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">Hủy ghép nối mọi trình duyệt</string>
     <string name="they_ll_need_a_new_code">Chúng sẽ cần mã mới</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">Sẵn sàng nhận chuyển tiếp</string>
+    <string name="available_for_handoff">Sẵn sàng nhận Device Switch</string>
     <string name="move_music_between_your_prism_devices">Chuyển nhạc giữa các thiết bị Aurix.Studio của bạn</string>
     <string name="other_devices_with_prism_on_this">Các thiết bị khác có Aurix.Studio trên Wi-Fi này có thể chuyển nhạc đang phát sang đây, hoặc lấy nhạc từ đây. Trên thiết bị đang phát, mở danh sách thiết bị của trình phát và chọn thiết bị này trong mục Thiết bị Aurix.Studio (Aurix.Studio phải đang mở hoặc đang phát ở đây). Lần đầu sẽ hiện một mã để nhập.</string>
     <string name="type_it_on">%1$s %2$s · nhập trên %3$s</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">Gói và độ đậm biểu tượng, biểu tượng ứng dụng, góc</string>
     <string name="solid_bars">Thanh đặc</string>
     <string name="reduced_motion">Đã giảm chuyển động</string>
-    <string name="save_switch_and_share_whole_looks">Lưu, chuyển và chia sẻ toàn bộ Phong cách; ngày và đêm</string>
+    <string name="save_switch_and_share_whole_looks">Lưu, chuyển và chia sẻ toàn bộ Vibes; ngày và đêm</string>
     <string name="make_it_yours">Biến nó thành của bạn</string>
     <string name="your_music">Nhạc của bạn</string>
     <string name="devices">Thiết bị</string>
@@ -4805,7 +4805,7 @@
     <string name="tl_history_and_editing">Lịch sử và chỉnh sửa</string>
     <string name="tl_reset_everything">Đặt lại tất cả</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">Cả phong cách, ngày và đêm</string>
+    <string name="root_looks_short">Cả Vibes, ngày và đêm</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · sao lưu, cập nhật</string>
     <string name="root_connect_short">Phát trên loa và TV</string>

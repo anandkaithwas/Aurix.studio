@@ -138,10 +138,10 @@
     <string name="remove_from_history">ইতিহাস থেকে সরান</string>
     <string name="removed_from_history">ইতিহাস থেকে সরানো হয়েছে</string>
     <string name="search_history">ইতিহাস খুঁজুন</string>
-    <string name="your_last_changes_to_the_look">লুকে আপনার শেষ %1$sটি পরিবর্তন এখানে দেখা যায়, যাতে ফিরে যেতে পারেন।</string>
+    <string name="your_last_changes_to_the_look">Vibe আপনার শেষ %1$sটি পরিবর্তন এখানে দেখা যায়, যাতে ফিরে যেতে পারেন।</string>
     <string name="clear_history">ইতিহাস মুছুন</string>
     <string name="your_look_stays_as_it_is">আপনার সেটিং যেমন আছে তেমনই থাকবে</string>
-    <string name="clear_the_look_s_history">লুকের ইতিহাস মুছবেন?</string>
+    <string name="clear_the_look_s_history">Vibe ইতিহাস মুছবেন?</string>
     <string name="you_won_t_be_able_to">আপনি এই পরিবর্তনগুলোতে আর ফিরে যেতে পারবেন না। আপনার লুক এখন যেমন আছে তেমনই থাকবে।</string>
     <string name="clear">মুছুন</string>
     <string name="how_it_will_look">দেখতে কেমন হবে</string>
@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">সব ব্রাউজার আনপেয়ার করুন</string>
     <string name="they_ll_need_a_new_code">তাদের নতুন কোড লাগবে</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">হ্যান্ডঅফের জন্য উপলব্ধ</string>
+    <string name="available_for_handoff">Device Switch জন্য উপলব্ধ</string>
     <string name="move_music_between_your_prism_devices">আপনার Aurix.Studio ডিভাইসগুলোর মধ্যে গান সরান</string>
     <string name="other_devices_with_prism_on_this">এই Wi-Fi-তে Aurix.Studio থাকা অন্য ডিভাইসগুলো যা চালাচ্ছে তা এখানে সরাতে পারে, বা এখান থেকে নিয়ে যেতে পারে। যে ডিভাইসে চলছে, সেখানে প্লেয়ারের ডিভাইস তালিকা খুলে Aurix.Studio ডিভাইসের নিচে এটি বাছুন (এখানে Aurix.Studio খোলা থাকতে বা চলতে হবে)। প্রথমবার টাইপ করার জন্য একটি কোড দেখাবে।</string>
     <string name="type_it_on">%1$s %2$s · %3$s-এ টাইপ করুন</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">আইকন প্যাক ও পুরুত্ব, অ্যাপ আইকন, কোণ</string>
     <string name="solid_bars">ভরাট বার</string>
     <string name="reduced_motion">কম নড়াচড়া</string>
-    <string name="save_switch_and_share_whole_looks">পুরো লুক সেভ, বদল আর শেয়ার করুন; দিন ও রাত</string>
+    <string name="save_switch_and_share_whole_looks">পুরো Vibes সেভ, বদল আর শেয়ার করুন; দিন ও রাত</string>
     <string name="make_it_yours">নিজের মতো করুন</string>
     <string name="your_music">আপনার গান</string>
     <string name="devices">ডিভাইস</string>
@@ -3798,11 +3798,11 @@
     <string name="tv_not_a_tv">%1$s টিভি নয়: শুধু টিভি এটি নেয়</string>
     <string name="tv_paired_with">%1$s-এর সাথে পেয়ার হয়েছে</string>
     <string name="tv_signed_in_on">%1$s-এ সাইন ইন হয়েছে</string>
-    <string name="tv_look_sent">আপনার লুক এখন %1$s-এ</string>
+    <string name="tv_look_sent">আপনার Vibe এখন %1$s-এ</string>
     <string name="bring_ask_title">আপনার Aurix.Studio %1$s-এ নিয়ে যাবেন?</string>
     <string name="bring_ask_text">আপনার শোনার ইতিহাস, লাইক ও Aurix.Studio প্লেলিস্টও %1$s-এ নিয়ে যাবেন?</string>
     <string name="bring_ask_detail">তারকা দেওয়া শিল্পী, গানের ভার্সন, লিরিক্সের টাইমিং, সেরা অংশ ও বাদ দেওয়া জিনিসও যায়, আপনার হোম নেটওয়ার্কে এনক্রিপ্ট করে। আপনার সাইন-ইন, ডাউনলোড ও এই ফোনের সেটিংস এখানেই থাকে।</string>
-    <string name="bring_with_look">আমার লুকও</string>
+    <string name="bring_with_look">আমার Vibe</string>
     <string name="bring_yes">নিয়ে যান</string>
     <string name="bring_my_prism">আমার Aurix.Studio নিয়ে যান</string>
     <string name="bring_sending">আপনার Aurix.Studio %1$s-এ নিয়ে যাওয়া হচ্ছে…</string>
@@ -3818,7 +3818,7 @@
     <string name="bring_failed_tv">শেষ করা যায়নি: এখানে কিছুই বদলায়নি। আপনার ফোন থেকে আবার চেষ্টা করুন</string>
     <string name="tv_remote">রিমোট</string>
     <string name="tv_sign_in_here">এই টিভিতে সাইন ইন করুন</string>
-    <string name="tv_send_look">আমার লুক পাঠান</string>
+    <string name="tv_send_look">আমার Vibe পাঠান</string>
     <string name="tv_sign_in_ask">%1$s-এ সাইন ইন করবেন?</string>
     <string name="tv_sign_in_note">%2$s আপনার YouTube Music অ্যাকাউন্ট (%1$s) ব্যবহার করবে। এটি আপনার হোম নেটওয়ার্কে এনক্রিপ্ট করে যায়। Last.fm এই ফোনেই থাকে।</string>
     <string name="tv_volume_down">ভলিউম কমান</string>
@@ -4865,7 +4865,7 @@
     <string name="tl_history_and_editing">ইতিহাস ও সম্পাদনা</string>
     <string name="tl_reset_everything">সবকিছু রিসেট করুন</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">পুরো লুক, দিনে ও রাতে</string>
+    <string name="root_looks_short">পুরো Vibes, দিনে ও রাতে</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · ব্যাকআপ, আপডেট</string>
     <string name="root_connect_short">স্পিকার ও টিভিতে চালান</string>

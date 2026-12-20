@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">Alle browsers ontkoppelen</string>
     <string name="they_ll_need_a_new_code">Ze hebben een nieuwe code nodig</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">Beschikbaar om door te geven</string>
+    <string name="available_for_handoff">Beschikbaar voor Device Switch</string>
     <string name="move_music_between_your_prism_devices">Muziek verplaatsen tussen je Aurix.Studio-apparaten</string>
     <string name="other_devices_with_prism_on_this">Andere apparaten met Aurix.Studio op deze wifi kunnen wat ze afspelen hierheen verplaatsen, of het ophalen. Open op het apparaat dat afspeelt de apparatenlijst van de speler en kies dit apparaat onder Aurix.Studio-apparaten (Aurix.Studio moet hier open zijn of afspelen). De eerste keer verschijnt er een code om in te typen.</string>
     <string name="type_it_on">%1$s %2$s · typ hem in op %3$s</string>
@@ -3798,11 +3798,11 @@
     <string name="tv_not_a_tv">%1$s is geen tv: alleen een tv neemt dit aan</string>
     <string name="tv_paired_with">Gekoppeld met %1$s</string>
     <string name="tv_signed_in_on">Ingelogd op %1$s</string>
-    <string name="tv_look_sent">Je look staat op %1$s</string>
+    <string name="tv_look_sent">Je Vibe staat op %1$s</string>
     <string name="bring_ask_title">Je Aurix.Studio naar %1$s brengen?</string>
     <string name="bring_ask_text">Ook je luistergeschiedenis, likes en Aurix.Studio-playlists naar %1$s brengen?</string>
     <string name="bring_ask_detail">Artiesten met een ster, songversies, songtekst-timing, beste stukken en uitsluitingen gaan ook mee, versleuteld via je thuisnetwerk. Je aanmelding, downloads en de instellingen van deze telefoon blijven hier.</string>
-    <string name="bring_with_look">Mijn look ook</string>
+    <string name="bring_with_look">Mijn Vibe ook</string>
     <string name="bring_yes">Meebrengen</string>
     <string name="bring_my_prism">Mijn Aurix.Studio meebrengen</string>
     <string name="bring_sending">Je Aurix.Studio gaat naar %1$s…</string>
@@ -3818,7 +3818,7 @@
     <string name="bring_failed_tv">Kon niet afronden: hier is niets veranderd. Probeer het opnieuw op je telefoon</string>
     <string name="tv_remote">Afstandsbediening</string>
     <string name="tv_sign_in_here">Inloggen op deze tv</string>
-    <string name="tv_send_look">Mijn look sturen</string>
+    <string name="tv_send_look">Mijn Vibe sturen</string>
     <string name="tv_sign_in_ask">Inloggen op %1$s?</string>
     <string name="tv_sign_in_note">%2$s gebruikt je YouTube Music-account (%1$s). Het gaat versleuteld via je thuisnetwerk. Last.fm blijft op deze telefoon.</string>
     <string name="tv_volume_down">Zachter</string>
@@ -4865,7 +4865,7 @@
     <string name="tl_history_and_editing">Geschiedenis en bewerken</string>
     <string name="tl_reset_everything">Alles herstellen</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">Hele looks, dag en nacht</string>
+    <string name="root_looks_short">Hele Vibes, dag en nacht</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · back-up, updates</string>
     <string name="root_connect_short">Afspelen op speakers en tv\'s</string>

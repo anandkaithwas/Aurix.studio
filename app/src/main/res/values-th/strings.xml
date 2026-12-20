@@ -138,10 +138,10 @@
     <string name="remove_from_history">นำออกจากประวัติ</string>
     <string name="removed_from_history">นำออกจากประวัติแล้ว</string>
     <string name="search_history">ค้นหาประวัติ</string>
-    <string name="your_last_changes_to_the_look">การเปลี่ยนแปลงลุค %1$s ครั้งล่าสุดของคุณจะแสดงที่นี่ เพื่อย้อนกลับไปดูได้</string>
+    <string name="your_last_changes_to_the_look">การเปลี่ยนแปลงVibe %1$s ครั้งล่าสุดของคุณจะแสดงที่นี่ เพื่อย้อนกลับไปดูได้</string>
     <string name="clear_history">ล้างประวัติ</string>
     <string name="your_look_stays_as_it_is">การตั้งค่าของคุณจะคงไว้อย่างเดิม</string>
-    <string name="clear_the_look_s_history">ล้างประวัติของลุคไหม</string>
+    <string name="clear_the_look_s_history">ล้างประวัติของVibeไหม</string>
     <string name="you_won_t_be_able_to">คุณจะย้อนกลับไปที่การเปลี่ยนแปลงเหล่านี้ไม่ได้ ลุคของคุณจะคงไว้อย่างที่เป็นตอนนี้</string>
     <string name="clear">ล้าง</string>
     <string name="how_it_will_look">หน้าตาที่จะได้</string>
@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">เลิกจับคู่เบราว์เซอร์ทั้งหมด</string>
     <string name="they_ll_need_a_new_code">จะต้องใช้รหัสใหม่</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">พร้อมรับการส่งต่อ</string>
+    <string name="available_for_handoff">พร้อมรับการDevice Switch</string>
     <string name="move_music_between_your_prism_devices">ย้ายเพลงระหว่างอุปกรณ์ Aurix.Studio ของคุณ</string>
     <string name="other_devices_with_prism_on_this">อุปกรณ์อื่นที่มี Aurix.Studio บน Wi-Fi นี้สามารถย้ายเพลงที่กำลังเล่นมาที่นี่ หรือดึงไปได้ บนอุปกรณ์ที่กำลังเล่น ให้เปิดรายการอุปกรณ์ในเพลเยอร์ แล้วเลือกเครื่องนี้ใต้อุปกรณ์ Aurix.Studio (Aurix.Studio ต้องเปิดอยู่หรือกำลังเล่นที่นี่) ครั้งแรกจะมีรหัสแสดงให้พิมพ์</string>
     <string name="type_it_on">%1$s %2$s · พิมพ์บน %3$s</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">ชุดไอคอนและน้ำหนัก ไอคอนแอป มุม</string>
     <string name="solid_bars">แถบทึบ</string>
     <string name="reduced_motion">ลดการเคลื่อนไหวแล้ว</string>
-    <string name="save_switch_and_share_whole_looks">บันทึก สลับ และแชร์ทั้งลุค กลางวันและกลางคืน</string>
+    <string name="save_switch_and_share_whole_looks">บันทึก สลับ และแชร์ทั้งVibes กลางวันและกลางคืน</string>
     <string name="make_it_yours">ทำให้เป็นของคุณ</string>
     <string name="your_music">เพลงของคุณ</string>
     <string name="devices">อุปกรณ์</string>
@@ -4805,7 +4805,7 @@
     <string name="tl_history_and_editing">ประวัติและการแก้ไข</string>
     <string name="tl_reset_everything">รีเซ็ตทั้งหมด</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">ลุคทั้งชุด ทั้งกลางวันและกลางคืน</string>
+    <string name="root_looks_short">Vibesทั้งชุด ทั้งกลางวันและกลางคืน</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · สำรองข้อมูล อัปเดต</string>
     <string name="root_connect_short">เล่นบนลำโพงและทีวี</string>

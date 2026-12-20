@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">取消所有浏览器的配对</string>
     <string name="they_ll_need_a_new_code">它们需要新的代码</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">允许接力</string>
+    <string name="available_for_handoff">允许Device Switch</string>
     <string name="move_music_between_your_prism_devices">在你的 Aurix.Studio 设备之间转移音乐</string>
     <string name="other_devices_with_prism_on_this">同一 Wi-Fi 下装有 Aurix.Studio 的其他设备可以把正在播放的内容转到这里，或从这里接过去。在正在播放的设备上，打开播放器的设备列表，在“Aurix.Studio 设备”下选择这台设备（这里的 Aurix.Studio 需要处于打开或播放状态）。首次使用时会显示一个代码供你输入。</string>
     <string name="type_it_on">%1$s %2$s · 在 %3$s 上输入</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">图标包和粗细、应用图标、圆角</string>
     <string name="solid_bars">实色栏</string>
     <string name="reduced_motion">已减少动态效果</string>
-    <string name="save_switch_and_share_whole_looks">保存、切换和分享整套风格；白天和夜晚</string>
+    <string name="save_switch_and_share_whole_looks">保存、切换和分享整套Vibes；白天和夜晚</string>
     <string name="make_it_yours">打造专属于你</string>
     <string name="your_music">你的音乐</string>
     <string name="devices">设备</string>
@@ -4805,7 +4805,7 @@
     <string name="tl_history_and_editing">历史记录和编辑</string>
     <string name="tl_reset_everything">全部重置</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">整套风格，白天和夜间</string>
+    <string name="root_looks_short">整套Vibes，白天和夜间</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · 备份、更新</string>
     <string name="root_connect_short">在音箱和电视上播放</string>

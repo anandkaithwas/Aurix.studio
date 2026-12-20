@@ -139,10 +139,10 @@
     <string name="remove_from_history">Remove from history</string>
     <string name="removed_from_history">Removed from history</string>
     <string name="search_history">Search history</string>
-    <string name="your_last_changes_to_the_look">Your last %1$s changes to the look show here, to go back through.</string>
+    <string name="your_last_changes_to_the_look">Your last %1$s changes to the Vibe show here, to go back through.</string>
     <string name="clear_history">Clear history</string>
     <string name="your_look_stays_as_it_is">Your settings stay as they are</string>
-    <string name="clear_the_look_s_history">Clear the look\'s history?</string>
+    <string name="clear_the_look_s_history">Clear the Vibe\'s history?</string>
     <string name="you_won_t_be_able_to">You won\'t be able to go back to these changes. Your look stays as it is now.</string>
     <string name="clear">Clear</string>
     <string name="how_it_will_look">How it will look</string>
@@ -735,7 +735,7 @@
     <string name="unpair_all_browsers">Unpair all browsers</string>
     <string name="they_ll_need_a_new_code">They\'ll need a new code</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">Available for handoff</string>
+    <string name="available_for_handoff">Available for Device Switch</string>
     <string name="move_music_between_your_prism_devices">Move music between your Aurix.Studio devices</string>
     <string name="other_devices_with_prism_on_this">Other devices with Aurix.Studio on this Wi-Fi can move what they\'re playing here, or bring it over. On the device that\'s playing, open the player\'s device list and pick this one under Aurix.Studio devices (Aurix.Studio has to be open or playing here). The first time, a code shows to type in.</string>
     <string name="type_it_on">%1$s %2$s · type it on %3$s</string>
@@ -1987,7 +1987,7 @@
     <string name="icon_pack_and_weight_app_icon">Icon pack and weight, app icon, corners</string>
     <string name="solid_bars">Solid bars</string>
     <string name="reduced_motion">Reduced motion</string>
-    <string name="save_switch_and_share_whole_looks">Save, switch and share whole looks; day and night</string>
+    <string name="save_switch_and_share_whole_looks">Save, switch and share whole Vibes; day and night</string>
     <string name="make_it_yours">Make it yours</string>
     <string name="your_music">Your music</string>
     <string name="devices">Devices</string>
@@ -4303,11 +4303,11 @@
     <string name="tv_not_a_tv">%1$s isn\'t a TV: only a TV takes this</string>
     <string name="tv_paired_with">Paired with %1$s</string>
     <string name="tv_signed_in_on">Signed in on %1$s</string>
-    <string name="tv_look_sent">Your look is on %1$s</string>
+    <string name="tv_look_sent">Your Vibe is on %1$s</string>
     <string name="bring_ask_title">Bring your Aurix.Studio to %1$s?</string>
     <string name="bring_ask_text">Also bring your listening history, likes and Aurix.Studio playlists to %1$s?</string>
     <string name="bring_ask_detail">Starred artists, song versions, lyric timings, best parts and exclusions come too, encrypted over your home network. Your sign-in, downloads and this phone\'s settings stay here.</string>
-    <string name="bring_with_look">My look too</string>
+    <string name="bring_with_look">My Vibe too</string>
     <string name="bring_yes">Bring them</string>
     <string name="bring_my_prism">Bring my Aurix.Studio</string>
     <string name="bring_sending">Bringing your Aurix.Studio to %1$s…</string>
@@ -4323,7 +4323,7 @@
     <string name="bring_failed_tv">Couldn\'t finish: nothing here changed. Try again on your phone</string>
     <string name="tv_remote">Remote</string>
     <string name="tv_sign_in_here">Sign in on this TV</string>
-    <string name="tv_send_look">Send my look</string>
+    <string name="tv_send_look">Send my Vibe</string>
     <string name="tv_sign_in_ask">Sign in on %1$s?</string>
     <string name="tv_sign_in_note">%2$s will use your YouTube Music account (%1$s). It goes over your home network, encrypted. Last.fm stays on this phone.</string>
     <string name="tv_volume_down">Volume down</string>
@@ -5150,7 +5150,7 @@
     <string name="tl_reset_everything">Reset everything</string>
     <!-- 1.8.4 root lines -->
     <!-- old_cleanup -->
-    <string name="root_looks_short">Whole looks, day and night</string>
+    <string name="root_looks_short">Whole Vibes, day and night</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · backup, updates</string>
     <string name="root_connect_short">Play on speakers and TVs</string>

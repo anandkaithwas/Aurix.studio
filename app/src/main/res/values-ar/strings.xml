@@ -138,10 +138,10 @@
     <string name="remove_from_history">إزالة من السجلّ</string>
     <string name="removed_from_history">أُزيل من السجلّ</string>
     <string name="search_history">البحث في السجلّ</string>
-    <string name="your_last_changes_to_the_look">تظهر هنا آخر %1$s من تغييراتك على المظهر، لتعود إليها.</string>
+    <string name="your_last_changes_to_the_look">تظهر هنا آخر %1$s من تغييراتك على Vibe، لتعود إليها.</string>
     <string name="clear_history">محو السجلّ</string>
     <string name="your_look_stays_as_it_is">تبقى إعداداتك كما هي</string>
-    <string name="clear_the_look_s_history">هل تريد محو سجلّ المظهر؟</string>
+    <string name="clear_the_look_s_history">هل تريد محو سجلّ Vibe؟</string>
     <string name="you_won_t_be_able_to">لن تتمكن من العودة إلى هذه التغييرات. يبقى مظهرك كما هو الآن.</string>
     <string name="clear">محو</string>
     <string name="how_it_will_look">كيف سيبدو</string>
@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">إلغاء إقران كل المتصفحات</string>
     <string name="they_ll_need_a_new_code">ستحتاج إلى رمز جديد</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">متاح للتسليم</string>
+    <string name="available_for_handoff">متاح للDevice Switch</string>
     <string name="move_music_between_your_prism_devices">انقل الموسيقى بين أجهزتك التي عليها Aurix.Studio</string>
     <string name="other_devices_with_prism_on_this">يمكن للأجهزة الأخرى التي عليها Aurix.Studio على شبكة Wi-Fi هذه نقل ما تشغّله إلى هنا، أو جلبه منها. على الجهاز الذي يشغّل، افتح قائمة الأجهزة في المشغّل واختر هذا الجهاز ضمن أجهزة Aurix.Studio (يجب أن يكون Aurix.Studio مفتوحًا أو يشغّل هنا). في المرة الأولى، يظهر رمز لكتابته.</string>
     <string name="type_it_on">%1$s %2$s · اكتبه على %3$s</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">حزمة الأيقونات وسُمكها، أيقونة التطبيق، الزوايا</string>
     <string name="solid_bars">أشرطة مصمتة</string>
     <string name="reduced_motion">حركة مقلّلة</string>
-    <string name="save_switch_and_share_whole_looks">احفظ المظاهر كاملة وبدّلها وشاركها، للنهار والليل</string>
+    <string name="save_switch_and_share_whole_looks">احفظ Vibes كاملة وبدّلها وشاركها، للنهار والليل</string>
     <string name="make_it_yours">اجعله خاصًا بك</string>
     <string name="your_music">موسيقاك</string>
     <string name="devices">الأجهزة</string>
@@ -3946,11 +3946,11 @@
     <string name="tv_not_a_tv">‏%1$s ليس تلفزيونًا: هذا للتلفزيون فقط</string>
     <string name="tv_paired_with">تم الاقتران بـ %1$s</string>
     <string name="tv_signed_in_on">تم تسجيل الدخول على %1$s</string>
-    <string name="tv_look_sent">مظهرك الآن على %1$s</string>
+    <string name="tv_look_sent">Vibe الآن على %1$s</string>
     <string name="bring_ask_title">هل تريد نقل Aurix.Studio الخاص بك إلى %1$s؟</string>
     <string name="bring_ask_text">هل تريد أيضًا نقل سجلّ الاستماع والإعجابات وقوائم تشغيل Aurix.Studio إلى %1$s؟</string>
     <string name="bring_ask_detail">ينتقل أيضًا الفنانون المميّزون بنجمة وإصدارات الأغاني وتوقيت الكلمات وأفضل الأجزاء والاستثناءات، مشفّرةً عبر شبكتك المنزلية. يبقى تسجيل دخولك وتنزيلاتك وإعدادات هذا الهاتف هنا.</string>
-    <string name="bring_with_look">ومظهري أيضًا</string>
+    <string name="bring_with_look">وVibe أيضًا</string>
     <string name="bring_yes">انقلها</string>
     <string name="bring_my_prism">نقل Aurix.Studio الخاص بي</string>
     <string name="bring_sending">جارٍ نقل Aurix.Studio الخاص بك إلى %1$s…</string>
@@ -3966,7 +3966,7 @@
     <string name="bring_failed_tv">تعذّر الإكمال: لم يتغيّر شيء هنا. حاول مرة أخرى من هاتفك</string>
     <string name="tv_remote">جهاز التحكم</string>
     <string name="tv_sign_in_here">تسجيل الدخول على هذا التلفزيون</string>
-    <string name="tv_send_look">إرسال مظهري</string>
+    <string name="tv_send_look">إرسال Vibe</string>
     <string name="tv_sign_in_ask">تسجيل الدخول على %1$s؟</string>
     <string name="tv_sign_in_note">سيستخدم %2$s حسابك في YouTube Music ‏(%1$s). يُنقل عبر شبكتك المنزلية مشفّرًا. يبقى Last.fm على هذا الهاتف.</string>
     <string name="tv_volume_down">خفض الصوت</string>
@@ -5105,7 +5105,7 @@
     <string name="tl_history_and_editing">السجلّ والتعديل</string>
     <string name="tl_reset_everything">إعادة ضبط كل شيء</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">مظاهر كاملة، نهارًا وليلًا</string>
+    <string name="root_looks_short">Vibes كاملة، نهارًا وليلًا</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · نسخ احتياطي، تحديثات</string>
     <string name="root_connect_short">التشغيل على مكبرات الصوت والتلفزيون</string>

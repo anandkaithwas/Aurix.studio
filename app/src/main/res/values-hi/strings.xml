@@ -84,7 +84,7 @@
     <string name="refresh_the_list">सूची रीफ़्रेश करें</string>
     <string name="from_github">GitHub से</string>
     <string name="add_your_look">अपना Vibe जोड़ें</string>
-    <string name="by_pull_request_on_github">अपना लुक GitHub पर शेयर करें</string>
+    <string name="by_pull_request_on_github">अपना Vibe GitHub पर शेयर करें</string>
     <string name="save_your_look_share_it_as">अपना Vibe सेव करें, उसे टेक्स्ट के रूप में शेयर करें, और उसका कोड Aurix.Studio की रिपॉज़िटरी में themes/index.json में जोड़ें। पेज पर तरीका बताया गया है।</string>
     <string name="use">%1$s इस्तेमाल करें</string>
     <string name="more_for">%1$s के लिए और</string>
@@ -138,10 +138,10 @@
     <string name="remove_from_history">इतिहास से हटाएं</string>
     <string name="removed_from_history">इतिहास से हटाया गया</string>
     <string name="search_history">इतिहास खोजें</string>
-    <string name="your_last_changes_to_the_look">लुक में आपके आखिरी %1$s बदलाव यहां दिखते हैं, वापस जाने के लिए।</string>
+    <string name="your_last_changes_to_the_look">Vibe में आपके आखिरी %1$s बदलाव यहां दिखते हैं, वापस जाने के लिए।</string>
     <string name="clear_history">इतिहास साफ़ करें</string>
     <string name="your_look_stays_as_it_is">आपकी सेटिंग जैसी हैं वैसी रहेंगी</string>
-    <string name="clear_the_look_s_history">लुक का इतिहास साफ़ करें?</string>
+    <string name="clear_the_look_s_history">Vibe का इतिहास साफ़ करें?</string>
     <string name="you_won_t_be_able_to">आप इन बदलावों पर वापस नहीं जा पाएंगे। आपका लुक अभी जैसा है वैसा ही रहेगा।</string>
     <string name="clear">साफ़ करें</string>
     <string name="how_it_will_look">यह कैसा दिखेगा</string>
@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">सभी ब्राउज़र अनपेयर करें</string>
     <string name="they_ll_need_a_new_code">उन्हें नया कोड चाहिए होगा</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">हैंडऑफ़ के लिए उपलब्ध</string>
+    <string name="available_for_handoff">Device Switch के लिए उपलब्ध</string>
     <string name="move_music_between_your_prism_devices">अपने Aurix.Studio डिवाइसों के बीच संगीत ले जाएं</string>
     <string name="other_devices_with_prism_on_this">इस Wi-Fi पर Aurix.Studio वाले दूसरे डिवाइस जो चला रहे हैं उसे यहां भेज सकते हैं, या यहां से ले जा सकते हैं। जो डिवाइस चला रहा है, उस पर प्लेयर की डिवाइस सूची खोलें और Aurix.Studio डिवाइस में से इसे चुनें (यहां Aurix.Studio खुला हो या चल रहा हो)। पहली बार टाइप करने के लिए एक कोड दिखता है।</string>
     <string name="type_it_on">%1$s %2$s · इसे %3$s पर टाइप करें</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">आइकन पैक और मोटाई, ऐप आइकन, कोने</string>
     <string name="solid_bars">ठोस बार</string>
     <string name="reduced_motion">कम मोशन</string>
-    <string name="save_switch_and_share_whole_looks">पूरे लुक सेव करें, बदलें और शेयर करें; दिन और रात</string>
+    <string name="save_switch_and_share_whole_looks">पूरे Vibes सेव करें, बदलें और शेयर करें; दिन और रात</string>
     <string name="make_it_yours">इसे अपना बनाएं</string>
     <string name="your_music">आपका संगीत</string>
     <string name="devices">डिवाइस</string>
@@ -3798,11 +3798,11 @@
     <string name="tv_not_a_tv">%1$s टीवी नहीं है: इसे सिर्फ़ टीवी लेता है</string>
     <string name="tv_paired_with">%1$s से पेयर हुआ</string>
     <string name="tv_signed_in_on">%1$s पर साइन इन हुआ</string>
-    <string name="tv_look_sent">आपका लुक अब %1$s पर है</string>
+    <string name="tv_look_sent">आपका Vibe अब %1$s पर है</string>
     <string name="bring_ask_title">अपना Aurix.Studio %1$s पर ले जाएं?</string>
     <string name="bring_ask_text">अपना सुनने का इतिहास, लाइक और Aurix.Studio प्लेलिस्ट भी %1$s पर ले जाएं?</string>
     <string name="bring_ask_detail">स्टार किए गए कलाकार, गानों के वर्शन, लिरिक्स की टाइमिंग, सबसे अच्छे हिस्से और बाहर रखे गए आइटम भी जाते हैं, आपके होम नेटवर्क से एन्क्रिप्ट होकर। आपका साइन-इन, डाउनलोड और इस फ़ोन की सेटिंग यहीं रहती हैं।</string>
-    <string name="bring_with_look">मेरा लुक भी</string>
+    <string name="bring_with_look">मेरा Vibe भी</string>
     <string name="bring_yes">ले जाएं</string>
     <string name="bring_my_prism">मेरा Aurix.Studio ले जाएं</string>
     <string name="bring_sending">आपका Aurix.Studio %1$s पर ले जाया जा रहा है…</string>
@@ -3818,7 +3818,7 @@
     <string name="bring_failed_tv">पूरा नहीं हो सका: यहां कुछ नहीं बदला। अपने फ़ोन से फिर से कोशिश करें</string>
     <string name="tv_remote">रिमोट</string>
     <string name="tv_sign_in_here">इस टीवी पर साइन इन करें</string>
-    <string name="tv_send_look">मेरा लुक भेजें</string>
+    <string name="tv_send_look">मेरा Vibe भेजें</string>
     <string name="tv_sign_in_ask">%1$s पर साइन इन करें?</string>
     <string name="tv_sign_in_note">%2$s आपका YouTube Music खाता (%1$s) इस्तेमाल करेगा। यह आपके होम नेटवर्क से, एन्क्रिप्ट होकर जाता है। Last.fm इसी फ़ोन पर रहता है।</string>
     <string name="tv_volume_down">आवाज़ कम करें</string>
@@ -4865,7 +4865,7 @@
     <string name="tl_history_and_editing">इतिहास और एडिटिंग</string>
     <string name="tl_reset_everything">सब कुछ रीसेट करें</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">पूरे लुक, दिन और रात</string>
+    <string name="root_looks_short">पूरे Vibes, दिन और रात</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · बैकअप, अपडेट</string>
     <string name="root_connect_short">स्पीकर और टीवी पर चलाएं</string>

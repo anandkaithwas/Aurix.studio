@@ -138,10 +138,10 @@
     <string name="remove_from_history">Odebrat z historie</string>
     <string name="removed_from_history">Odebráno z historie</string>
     <string name="search_history">Hledat v historii</string>
-    <string name="your_last_changes_to_the_look">Tady je tvých posledních %1$s změn vzhledu, ke kterým se můžeš vrátit.</string>
+    <string name="your_last_changes_to_the_look">Tady je tvých posledních %1$s změn Vibe, ke kterým se můžeš vrátit.</string>
     <string name="clear_history">Vymazat historii</string>
     <string name="your_look_stays_as_it_is">Tvé nastavení zůstane, jak je</string>
-    <string name="clear_the_look_s_history">Vymazat historii vzhledu?</string>
+    <string name="clear_the_look_s_history">Vymazat historii Vibe?</string>
     <string name="you_won_t_be_able_to">K těmto změnám se už nebudeš moct vrátit. Tvůj vzhled zůstane, jak je teď.</string>
     <string name="clear">Vymazat</string>
     <string name="how_it_will_look">Jak to bude vypadat</string>
@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">Zrušit spárování všech prohlížečů</string>
     <string name="they_ll_need_a_new_code">Budou potřebovat nový kód</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">K dispozici pro předání</string>
+    <string name="available_for_handoff">K dispozici pro Device Switch</string>
     <string name="move_music_between_your_prism_devices">Přesouvej hudbu mezi svými zařízeními s Aurix.Studioem</string>
     <string name="other_devices_with_prism_on_this">Ostatní zařízení s Aurix.Studioem na této Wi-Fi sem můžou přesunout, co hrají, nebo si to odsud vzít. Na zařízení, které hraje, otevři seznam zařízení v přehrávači a vyber toto v části Zařízení s Aurix.Studioem (Aurix.Studio tu musí být otevřený nebo hrát). Poprvé se zobrazí kód k zadání.</string>
     <string name="type_it_on">%1$s %2$s · zadej ho na %3$s</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">Balíček a tloušťka ikon, ikona aplikace, rohy</string>
     <string name="solid_bars">Plné lišty</string>
     <string name="reduced_motion">Omezený pohyb</string>
-    <string name="save_switch_and_share_whole_looks">Ukládej, přepínej a sdílej celé vzhledy; den a noc</string>
+    <string name="save_switch_and_share_whole_looks">Ukládej, přepínej a sdílej celé Vibes; den a noc</string>
     <string name="make_it_yours">Po svém</string>
     <string name="your_music">Tvoje hudba</string>
     <string name="devices">Zařízení</string>
@@ -3872,11 +3872,11 @@
     <string name="tv_not_a_tv">%1$s není televize: tohle přijímá jen televize</string>
     <string name="tv_paired_with">Spárováno s %1$s</string>
     <string name="tv_signed_in_on">Přihlášeno na %1$s</string>
-    <string name="tv_look_sent">Váš vzhled je na %1$s</string>
+    <string name="tv_look_sent">Váš Vibe je na %1$s</string>
     <string name="bring_ask_title">Přenést váš Aurix.Studio do %1$s?</string>
     <string name="bring_ask_text">Přenést do %1$s i historii poslechu, oblíbené a playlisty Aurix.Studiou?</string>
     <string name="bring_ask_detail">Přenesou se i umělci s hvězdičkou, verze skladeb, časování textů, nejlepší části a výjimky, šifrovaně přes vaši domácí síť. Přihlášení, stažené skladby a nastavení tohoto telefonu zůstanou tady.</string>
-    <string name="bring_with_look">I můj vzhled</string>
+    <string name="bring_with_look">I můj Vibe</string>
     <string name="bring_yes">Přenést</string>
     <string name="bring_my_prism">Přenést můj Aurix.Studio</string>
     <string name="bring_sending">Váš Aurix.Studio se přenáší do %1$s…</string>
@@ -3892,7 +3892,7 @@
     <string name="bring_failed_tv">Nepodařilo se dokončit: tady se nic nezměnilo. Zkuste to znovu v telefonu</string>
     <string name="tv_remote">Ovladač</string>
     <string name="tv_sign_in_here">Přihlásit se na této televizi</string>
-    <string name="tv_send_look">Poslat můj vzhled</string>
+    <string name="tv_send_look">Poslat můj Vibe</string>
     <string name="tv_sign_in_ask">Přihlásit se na %1$s?</string>
     <string name="tv_sign_in_note">%2$s použije váš účet YouTube Music (%1$s). Jde přes vaši domácí síť, šifrovaně. Last.fm zůstane v tomto telefonu.</string>
     <string name="tv_volume_down">Ztlumit</string>
@@ -4985,7 +4985,7 @@
     <string name="tl_history_and_editing">Historie a úpravy</string>
     <string name="tl_reset_everything">Obnovit vše</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">Celé vzhledy, ve dne i v noci</string>
+    <string name="root_looks_short">Celé Vibes, ve dne i v noci</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · záloha, aktualizace</string>
     <string name="root_connect_short">Přehrávání na reproduktorech a TV</string>

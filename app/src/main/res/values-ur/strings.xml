@@ -138,10 +138,10 @@
     <string name="remove_from_history">ہسٹری سے ہٹائیں</string>
     <string name="removed_from_history">ہسٹری سے ہٹا دیا گیا</string>
     <string name="search_history">ہسٹری تلاش کریں</string>
-    <string name="your_last_changes_to_the_look">لُک میں آپ کی آخری %1$s تبدیلیاں یہاں دکھائی دیتی ہیں، تاکہ آپ ان میں واپس جا سکیں۔</string>
+    <string name="your_last_changes_to_the_look">Vibe میں آپ کی آخری %1$s تبدیلیاں یہاں دکھائی دیتی ہیں، تاکہ آپ ان میں واپس جا سکیں۔</string>
     <string name="clear_history">ہسٹری صاف کریں</string>
     <string name="your_look_stays_as_it_is">آپ کی سیٹنگز جیسی ہیں ویسی ہی رہیں گی</string>
-    <string name="clear_the_look_s_history">لُک کی ہسٹری صاف کریں؟</string>
+    <string name="clear_the_look_s_history">Vibe کی ہسٹری صاف کریں؟</string>
     <string name="you_won_t_be_able_to">آپ ان تبدیلیوں پر واپس نہیں جا سکیں گے۔ آپ کا لُک ویسا ہی رہے گا جیسا ابھی ہے۔</string>
     <string name="clear">صاف کریں</string>
     <string name="how_it_will_look">یہ کیسا دکھے گا</string>
@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">تمام براؤزرز کا جوڑ ختم کریں</string>
     <string name="they_ll_need_a_new_code">انہیں نیا کوڈ درکار ہوگا</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">ہینڈ آف کے لیے دستیاب</string>
+    <string name="available_for_handoff">Device Switch کے لیے دستیاب</string>
     <string name="move_music_between_your_prism_devices">اپنی Aurix.Studio ڈیوائسز کے درمیان موسیقی منتقل کریں</string>
     <string name="other_devices_with_prism_on_this">اسی Wi-Fi پر Aurix.Studio والی دوسری ڈیوائسز جو چل رہا ہے اسے یہاں منتقل کر سکتی ہیں، یا یہاں سے لے جا سکتی ہیں۔ جو ڈیوائس چلا رہی ہے اس پر پلیئر کی ڈیوائس فہرست کھولیں اور Aurix.Studio ڈیوائسز کے تحت یہ والی چنیں (یہاں Aurix.Studio کھلا ہونا یا چل رہا ہونا چاہیے)۔ پہلی بار ٹائپ کرنے کے لیے ایک کوڈ دکھائی دیتا ہے۔</string>
     <string name="type_it_on">%1$s %2$s · اسے %3$s پر ٹائپ کریں</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">آئیکن پیک اور موٹائی، ایپ آئیکن، کونے</string>
     <string name="solid_bars">ٹھوس بارز</string>
     <string name="reduced_motion">کم حرکت</string>
-    <string name="save_switch_and_share_whole_looks">مکمل لُکس محفوظ کریں، بدلیں اور شیئر کریں؛ دن اور رات</string>
+    <string name="save_switch_and_share_whole_looks">مکمل Vibes محفوظ کریں، بدلیں اور شیئر کریں؛ دن اور رات</string>
     <string name="make_it_yours">اسے اپنا بنائیں</string>
     <string name="your_music">آپ کی موسیقی</string>
     <string name="devices">ڈیوائسز</string>
@@ -4865,7 +4865,7 @@
     <string name="tl_history_and_editing">ہسٹری اور ترمیم</string>
     <string name="tl_reset_everything">سب کچھ ری سیٹ کریں</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">پوری لُکس، دن اور رات</string>
+    <string name="root_looks_short">پوری Vibes، دن اور رات</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · بیک اپ، اپ ڈیٹس</string>
     <string name="root_connect_short">اسپیکرز اور TVs پر چلائیں</string>

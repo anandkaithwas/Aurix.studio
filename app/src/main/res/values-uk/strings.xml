@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">Відключити всі браузери</string>
     <string name="they_ll_need_a_new_code">Їм знадобиться новий код</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">Доступний для передавання</string>
+    <string name="available_for_handoff">Доступний для Device Switch</string>
     <string name="move_music_between_your_prism_devices">Переміщуй музику між своїми пристроями з Aurix.Studio</string>
     <string name="other_devices_with_prism_on_this">Інші пристрої з Aurix.Studio у цій мережі Wi-Fi можуть перенести сюди те, що на них грає, або забрати звідси. На пристрої, що грає, відкрий список пристроїв у плеєрі й вибери цей у розділі «Пристрої Aurix.Studio» (тут Aurix.Studio має бути відкритий або грати). Першого разу з\'явиться код, який треба ввести.</string>
     <string name="type_it_on">%1$s %2$s · введи його на %3$s</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">Набір і товщина значків, значок застосунку, кути</string>
     <string name="solid_bars">Суцільні панелі</string>
     <string name="reduced_motion">Зменшений рух</string>
-    <string name="save_switch_and_share_whole_looks">Зберігай, перемикай і поширюй цілі стилі; день і ніч</string>
+    <string name="save_switch_and_share_whole_looks">Зберігай, перемикай і поширюй цілі Vibes; день і ніч</string>
     <string name="make_it_yours">Зроби по-своєму</string>
     <string name="your_music">Твоя музика</string>
     <string name="devices">Пристрої</string>
@@ -3872,11 +3872,11 @@
     <string name="tv_not_a_tv">%1$s не телевізор: це приймає лише телевізор</string>
     <string name="tv_paired_with">З\'єднано з %1$s</string>
     <string name="tv_signed_in_on">Вхід виконано на %1$s</string>
-    <string name="tv_look_sent">Ваш стиль тепер на %1$s</string>
+    <string name="tv_look_sent">Ваш Vibe тепер на %1$s</string>
     <string name="bring_ask_title">Перенести ваш Aurix.Studio на %1$s?</string>
     <string name="bring_ask_text">Перенести на %1$s також історію слухання, вподобання й плейлисти Aurix.Studio?</string>
     <string name="bring_ask_detail">Також перейдуть виконавці із зірочкою, версії треків, таймінги текстів, найкращі моменти й винятки, зашифровано домашньою мережею. Вхід, завантаження й налаштування цього телефона залишаться тут.</string>
-    <string name="bring_with_look">І мій стиль</string>
+    <string name="bring_with_look">І мій Vibe</string>
     <string name="bring_yes">Перенести</string>
     <string name="bring_my_prism">Перенести мій Aurix.Studio</string>
     <string name="bring_sending">Переносимо ваш Aurix.Studio на %1$s…</string>
@@ -3892,7 +3892,7 @@
     <string name="bring_failed_tv">Не вдалося завершити: тут нічого не змінилося. Спробуйте ще раз із телефона</string>
     <string name="tv_remote">Пульт</string>
     <string name="tv_sign_in_here">Увійти на цьому телевізорі</string>
-    <string name="tv_send_look">Надіслати мій стиль</string>
+    <string name="tv_send_look">Надіслати мій Vibe</string>
     <string name="tv_sign_in_ask">Увійти на %1$s?</string>
     <string name="tv_sign_in_note">%2$s використовуватиме ваш обліковий запис YouTube Music (%1$s). Він іде домашньою мережею, зашифрований. Last.fm лишається на цьому телефоні.</string>
     <string name="tv_volume_down">Тихіше</string>
@@ -4985,7 +4985,7 @@
     <string name="tl_history_and_editing">Історія й редагування</string>
     <string name="tl_reset_everything">Скинути все</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">Цілі стилі, вдень і вночі</string>
+    <string name="root_looks_short">Цілі Vibes, вдень і вночі</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · копія, оновлення</string>
     <string name="root_connect_short">На колонках і телевізорах</string>

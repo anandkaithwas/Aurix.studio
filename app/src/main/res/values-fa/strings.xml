@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">لغو جفت‌سازی همه مرورگرها</string>
     <string name="they_ll_need_a_new_code">کد جدیدی لازم خواهند داشت</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">در دسترس برای انتقال پخش</string>
+    <string name="available_for_handoff">در دسترس برای Device Switch</string>
     <string name="move_music_between_your_prism_devices">انتقال موسیقی بین دستگاه‌های Aurix.Studio شما</string>
     <string name="other_devices_with_prism_on_this">دستگاه‌های دیگری که Aurix.Studio دارند و روی همین Wi-Fi هستند می‌توانند آنچه پخش می‌کنند را به اینجا بفرستند یا از اینجا ببرند. روی دستگاهی که پخش می‌کند، فهرست دستگاه‌های پخش‌کننده را باز کنید و این یکی را زیر «دستگاه‌های Aurix.Studio» انتخاب کنید (Aurix.Studio باید اینجا باز باشد یا پخش کند). بار اول یک کد برای وارد کردن نشان داده می‌شود.</string>
     <string name="type_it_on">%1$s %2$s · آن را روی %3$s وارد کنید</string>
@@ -4865,7 +4865,7 @@
     <string name="tl_history_and_editing">تاریخچه و ویرایش</string>
     <string name="tl_reset_everything">بازنشانی همه</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">پوسته‌های کامل، روز و شب</string>
+    <string name="root_looks_short">Vibes‌های کامل، روز و شب</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · پشتیبان، به‌روزرسانی</string>
     <string name="root_connect_short">پخش روی بلندگو و تلویزیون</string>

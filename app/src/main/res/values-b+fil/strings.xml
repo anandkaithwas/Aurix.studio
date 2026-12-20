@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">I-unpair ang lahat ng browser</string>
     <string name="they_ll_need_a_new_code">Kakailanganin nila ng bagong code</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">Available para sa handoff</string>
+    <string name="available_for_handoff">Available para sa Device Switch</string>
     <string name="move_music_between_your_prism_devices">Ilipat ang musika sa pagitan ng mga Aurix.Studio device mo</string>
     <string name="other_devices_with_prism_on_this">Ang ibang device na may Aurix.Studio sa Wi-Fi na ito ay puwedeng maglipat dito ng pinapatugtog nila, o kunin ito. Sa device na nagpe-play, buksan ang listahan ng device sa player at piliin ang device na ito sa ilalim ng Mga Aurix.Studio device (dapat bukas o nagpe-play ang Aurix.Studio dito). Sa unang beses, may lalabas na code na ita-type.</string>
     <string name="type_it_on">%1$s %2$s · i-type ito sa %3$s</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">Icon pack at kapal, icon ng app, mga sulok</string>
     <string name="solid_bars">Solid na bar</string>
     <string name="reduced_motion">Binawasang galaw</string>
-    <string name="save_switch_and_share_whole_looks">Mag-save, magpalit at mag-share ng buong Look; araw at gabi</string>
+    <string name="save_switch_and_share_whole_looks">Mag-save, magpalit at mag-share ng buong Vibes; araw at gabi</string>
     <string name="make_it_yours">Gawin itong sa iyo</string>
     <string name="your_music">Ang musika mo</string>
     <string name="devices">Mga device</string>
@@ -3798,11 +3798,11 @@
     <string name="tv_not_a_tv">Hindi TV ang %1$s: TV lang ang tumatanggap nito</string>
     <string name="tv_paired_with">Naka-pair sa %1$s</string>
     <string name="tv_signed_in_on">Naka-sign in sa %1$s</string>
-    <string name="tv_look_sent">Nasa %1$s na ang look mo</string>
+    <string name="tv_look_sent">Nasa %1$s na ang Vibe mo</string>
     <string name="bring_ask_title">Dalhin ang Aurix.Studio mo sa %1$s?</string>
     <string name="bring_ask_text">Dalhin din ang history ng pakikinig, mga like at mga Aurix.Studio playlist mo sa %1$s?</string>
     <string name="bring_ask_detail">Kasama rin ang mga naka-star na artist, mga bersyon ng kanta, timing ng lyrics, pinakamagandang bahagi at mga hindi isinasama, naka-encrypt sa home network mo. Mananatili rito ang sign-in mo, mga download at mga setting ng phone na ito.</string>
-    <string name="bring_with_look">Pati ang look ko</string>
+    <string name="bring_with_look">Pati ang Vibe ko</string>
     <string name="bring_yes">Dalhin</string>
     <string name="bring_my_prism">Dalhin ang Aurix.Studio ko</string>
     <string name="bring_sending">Dinadala ang Aurix.Studio mo sa %1$s…</string>
@@ -3818,7 +3818,7 @@
     <string name="bring_failed_tv">Hindi natapos: walang nagbago rito. Subukan ulit sa phone mo</string>
     <string name="tv_remote">Remote</string>
     <string name="tv_sign_in_here">Mag-sign in sa TV na ito</string>
-    <string name="tv_send_look">Ipadala ang look ko</string>
+    <string name="tv_send_look">Ipadala ang Vibe ko</string>
     <string name="tv_sign_in_ask">Mag-sign in sa %1$s?</string>
     <string name="tv_sign_in_note">Gagamitin ng %2$s ang YouTube Music account mo (%1$s). Dumadaan ito sa home network mo, naka-encrypt. Mananatili sa phone na ito ang Last.fm.</string>
     <string name="tv_volume_down">Hinaan ang volume</string>
@@ -4865,7 +4865,7 @@
     <string name="tl_history_and_editing">History at pag-edit</string>
     <string name="tl_reset_everything">I-reset lahat</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">Buong look, araw at gabi</string>
+    <string name="root_looks_short">Buong Vibes, araw at gabi</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · backup, mga update</string>
     <string name="root_connect_short">I-play sa mga speaker at TV</string>

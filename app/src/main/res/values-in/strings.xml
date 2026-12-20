@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">Putuskan semua browser</string>
     <string name="they_ll_need_a_new_code">Browser itu akan butuh kode baru</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">Tersedia untuk handoff</string>
+    <string name="available_for_handoff">Tersedia untuk Device Switch</string>
     <string name="move_music_between_your_prism_devices">Pindahkan musik antarperangkat Aurix.Studio kamu</string>
     <string name="other_devices_with_prism_on_this">Perangkat lain dengan Aurix.Studio di Wi-Fi ini bisa memindahkan yang sedang diputarnya ke sini, atau mengambilnya. Di perangkat yang sedang memutar, buka daftar perangkat di pemutar dan pilih perangkat ini di bawah Perangkat Aurix.Studio (Aurix.Studio harus terbuka atau memutar di sini). Pertama kali, akan muncul kode untuk diketik.</string>
     <string name="type_it_on">%1$s %2$s · ketik di %3$s</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">Paket dan ketebalan ikon, ikon aplikasi, sudut</string>
     <string name="solid_bars">Bilah solid</string>
     <string name="reduced_motion">Gerakan dikurangi</string>
-    <string name="save_switch_and_share_whole_looks">Simpan, ganti, dan bagikan Look utuh; siang dan malam</string>
+    <string name="save_switch_and_share_whole_looks">Simpan, ganti, dan bagikan Vibes utuh; siang dan malam</string>
     <string name="make_it_yours">Jadikan milikmu</string>
     <string name="your_music">Musikmu</string>
     <string name="devices">Perangkat</string>
@@ -4805,7 +4805,7 @@
     <string name="tl_history_and_editing">Riwayat dan pengeditan</string>
     <string name="tl_reset_everything">Reset semuanya</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">Look lengkap, siang dan malam</string>
+    <string name="root_looks_short">Vibes lengkap, siang dan malam</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · cadangan, update</string>
     <string name="root_connect_short">Putar di speaker dan TV</string>

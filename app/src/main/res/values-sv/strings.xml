@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">Koppla från alla webbläsare</string>
     <string name="they_ll_need_a_new_code">De behöver en ny kod</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">Tillgänglig för överlämning</string>
+    <string name="available_for_handoff">Tillgänglig för Device Switch</string>
     <string name="move_music_between_your_prism_devices">Flytta musik mellan dina Aurix.Studio-enheter</string>
     <string name="other_devices_with_prism_on_this">Andra enheter med Aurix.Studio på det här Wi-Fi-nätet kan flytta det de spelar hit, eller ta över det härifrån. Öppna spelarens enhetslista på enheten som spelar och välj den här under Aurix.Studio-enheter (Aurix.Studio måste vara öppet eller spela här). Första gången visas en kod att skriva in.</string>
     <string name="type_it_on">%1$s %2$s · skriv in den på %3$s</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">Ikonpaket och vikt, appikon, hörn</string>
     <string name="solid_bars">Heltäckande fält</string>
     <string name="reduced_motion">Minskad rörelse</string>
-    <string name="save_switch_and_share_whole_looks">Spara, byt och dela hela Looks; dag och natt</string>
+    <string name="save_switch_and_share_whole_looks">Spara, byt och dela hela Vibes; dag och natt</string>
     <string name="make_it_yours">Gör det till ditt</string>
     <string name="your_music">Din musik</string>
     <string name="devices">Enheter</string>
@@ -4865,7 +4865,7 @@
     <string name="tl_history_and_editing">Historik och redigering</string>
     <string name="tl_reset_everything">Återställ allt</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">Hela looks, dag och natt</string>
+    <string name="root_looks_short">Hela Vibes, dag och natt</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · säkerhetskopia, uppdateringar</string>
     <string name="root_connect_short">Spela på högtalare och tv</string>

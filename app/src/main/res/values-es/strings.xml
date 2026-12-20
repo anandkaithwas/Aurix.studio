@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">Desvincular todos los navegadores</string>
     <string name="they_ll_need_a_new_code">Necesitarán un código nuevo</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">Disponible para traspaso</string>
+    <string name="available_for_handoff">Disponible para Device Switch</string>
     <string name="move_music_between_your_prism_devices">Pasa la música entre tus dispositivos con Aurix.Studio</string>
     <string name="other_devices_with_prism_on_this">Otros dispositivos con Aurix.Studio en esta red Wi-Fi pueden pasar aquí lo que reproducen, o traerlo desde aquí. En el dispositivo que reproduce, abre la lista de dispositivos del reproductor y elige este en Dispositivos Aurix.Studio (Aurix.Studio tiene que estar abierto o reproduciendo aquí). La primera vez aparece un código para escribir.</string>
     <string name="type_it_on">%1$s %2$s · escríbelo en %3$s</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">Paquete y grosor de íconos, ícono de la app, esquinas</string>
     <string name="solid_bars">Barras sólidas</string>
     <string name="reduced_motion">Movimiento reducido</string>
-    <string name="save_switch_and_share_whole_looks">Guarda, cambia y comparte Looks completos; día y noche</string>
+    <string name="save_switch_and_share_whole_looks">Guarda, cambia y comparte Vibes completos; día y noche</string>
     <string name="make_it_yours">Hazlo tuyo</string>
     <string name="your_music">Tu música</string>
     <string name="devices">Dispositivos</string>
@@ -4925,7 +4925,7 @@
     <string name="tl_history_and_editing">Historial y edición</string>
     <string name="tl_reset_everything">Restablecer todo</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">Looks completos, de día y de noche</string>
+    <string name="root_looks_short">Vibes completos, de día y de noche</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · copia, actualizaciones</string>
     <string name="root_connect_short">Reproducir en altavoces y TV</string>

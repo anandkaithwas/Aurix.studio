@@ -689,7 +689,7 @@
     <string name="unpair_all_browsers">Rozparuj wszystkie przeglądarki</string>
     <string name="they_ll_need_a_new_code">Będą potrzebować nowego kodu</string>
     <string name="handoff">Device Switch</string>
-    <string name="available_for_handoff">Dostępny do przekazywania</string>
+    <string name="available_for_handoff">Dostępny do Device Switch</string>
     <string name="move_music_between_your_prism_devices">Przenoś muzykę między urządzeniami z Aurix.Studio</string>
     <string name="other_devices_with_prism_on_this">Inne urządzenia z Aurix.Studio w tej sieci Wi-Fi mogą przenieść tutaj to, co grają, albo zabrać stąd. Na urządzeniu, które gra, otwórz listę urządzeń w odtwarzaczu i wybierz to w sekcji Urządzenia Aurix.Studio (Aurix.Studio musi być tu otwarty lub grać). Za pierwszym razem pojawi się kod do wpisania.</string>
     <string name="type_it_on">%1$s %2$s · wpisz go na: %3$s</string>
@@ -1748,7 +1748,7 @@
     <string name="icon_pack_and_weight_app_icon">Pakiet i grubość ikon, ikona aplikacji, rogi</string>
     <string name="solid_bars">Pełne paski</string>
     <string name="reduced_motion">Ograniczony ruch</string>
-    <string name="save_switch_and_share_whole_looks">Zapisuj, przełączaj i udostępniaj całe Looki; dzień i noc</string>
+    <string name="save_switch_and_share_whole_looks">Zapisuj, przełączaj i udostępniaj całe Vibes; dzień i noc</string>
     <string name="make_it_yours">Na twój sposób</string>
     <string name="your_music">Twoja muzyka</string>
     <string name="devices">Urządzenia</string>
@@ -4985,7 +4985,7 @@
     <string name="tl_history_and_editing">Historia i edycja</string>
     <string name="tl_reset_everything">Resetuj wszystko</string>
     <!-- 1.8.4 root lines -->
-    <string name="root_looks_short">Całe looki, na dzień i noc</string>
+    <string name="root_looks_short">Całe Vibes, na dzień i noc</string>
     <string name="root_accounts_short">Last.fm</string>
     <string name="root_backup_short">Aurix.Studio %1$s · kopia, aktualizacje</string>
     <string name="root_connect_short">Graj na głośnikach i TV</string>
