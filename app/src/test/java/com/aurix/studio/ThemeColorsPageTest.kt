@@ -80,7 +80,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         assertBudgets()
         // Each row is one of the five types, and says where it stands.
         assertEquals(
-            listOf(SettingsTags.ROW_CHOICE, SettingsTags.ROW_CHOICE, SettingsTags.ROW_SWITCH),
+            listOf(SettingsTags.ROW_CHOICE, SettingsTags.ROW_SWITCH, SettingsTags.ROW_CHOICE, SettingsTags.ROW_SWITCH),
             groups[0].second.map { tagOf(it) },
         )
         assertEquals("System", valueOf("Theme"))
