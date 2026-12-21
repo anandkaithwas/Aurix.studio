@@ -652,8 +652,8 @@ abstract class GenerateAurixIcons : DefaultTask() {
 
 val generateAurixIcons = tasks.register<GenerateAurixIcons>("generateAurixIcons") {
     drawings.set(rootProject.layout.projectDirectory.dir("design/icons"))
-    outputDir.set(layout.buildDirectory.dir("generated/prismIcons/kotlin"))
-    resDir.set(layout.buildDirectory.dir("generated/prismIcons/res"))
+    outputDir.set(layout.buildDirectory.dir("generated/aurixIcons/kotlin"))
+    resDir.set(layout.buildDirectory.dir("generated/aurixIcons/res"))
 }
 androidComponents {
     onVariants { variant ->
@@ -667,7 +667,7 @@ androidComponents {
  * it took 1.7.9's APK from 23 to 33 MB. So res/ goes to the build through this copy, in which each values-xx/strings.xml
  * keeps only what Android reads itself (the manifest's and widgets' labels, [kept]) and the plurals; every other string
  * goes into the compressed assets/i18n/<folder> (the strings' XML text in names' order, NUL between them, U+0001 for one
- * not translated yet), which Strings.kt reads. Each language's resources say which table is theirs (prism_i18n_table),
+ * not translated yet), which Strings.kt reads. Each language's resources say which table is theirs (aurix_i18n_table),
  * so Android still picks the language, exactly as it picks a values-xx folder. The files in src/main/res stay as they
  * are (TranslationsTest, corrections as pull requests).
  */
@@ -701,7 +701,7 @@ abstract class SplitTranslations : DefaultTask() {
         File(outRes, "values").mkdirs()
         File(outRes, "values/i18n_table.xml").writeText(
             "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n" +
-                "    <string name=\"prism_i18n_table\" translatable=\"false\"></string>\n</resources>\n",
+                "    <string name=\"aurix_i18n_table\" translatable=\"false\"></string>\n</resources>\n",
         )
 
         // The phone's per-app language list (Android 13+): English (resources.properties says which) and every values-xx.
@@ -729,7 +729,7 @@ abstract class SplitTranslations : DefaultTask() {
             outAssets.resolve(qualifier).writeText(names.joinToString("\u0000") { texts[it] ?: "\u0001" })
             elements(doc, "string").filter { it.getAttribute("name") !in keep }.forEach { it.parentNode.removeChild(it) }
             doc.documentElement.appendChild(doc.createElement("string").apply {
-                setAttribute("name", "prism_i18n_table")
+                setAttribute("name", "aurix_i18n_table")
                 textContent = qualifier
             })
             File(outRes, rel).apply { parentFile.mkdirs() }.outputStream().use {
