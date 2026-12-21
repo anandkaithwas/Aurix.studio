@@ -75,7 +75,12 @@ object SettingNeeds {
  */
 object SettingsIndex {
     /** A line per page of the map: found by its name, the old pages' names and what those pages were looked for by. */
-    private fun pageEntry(page: SettingsPageId) = SettingEntry(page, "", page.title, page.oldNames + " " + page.words + " " + page.plain + " " + page.group.title)
+    private fun pageEntry(page: SettingsPageId) = SettingEntry(
+        page, "", page.title,
+        // The Studio group's former name still finds its pages, as old page names do.
+        page.oldNames + " " + page.words + " " + page.plain + " " + page.group.title +
+            if (page.group == com.aurix.studio.ui.screens.settings.SettingsRootGroup.STUDIO) " " + tr(R.string.style_studio) else "",
+    )
 
     val entries: List<SettingEntry> by lazy {
         rootIndex + SettingsPageId.entries.map { pageEntry(it) } + SettingsPageId.entries.flatMap { it.index }

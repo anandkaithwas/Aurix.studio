@@ -27,17 +27,18 @@ class SettingsPlacesTest {
     }
 
     /**
-     * The root's "Listening" heading had borrowed Replay's `listening`, which is the listening time in a story: Japanese
-     * says 再生時間 ("play time") there, so the heading read as play time. It has its own string now, in every language.
+     * The root's group headings have their own strings in every language: the former "Listening" heading had borrowed
+     * Replay's `listening`, which is the listening time in a story (Japanese 再生時間, "play time"). The Aurix groups
+     * (Studio, Playback & controls, ...) use theirs the same way.
      */
     @Test fun theListeningHeadingHasItsOwnStringInEveryLanguage() {
         val map = File("src/main/java/com/aurix/studio/ui/screens/settings/SettingsMap.kt").readText()
-        assertTrue("the Listening heading uses root_listening", "LISTENING(tr(R.string.root_listening))" in map)
+        assertTrue("the Playback heading uses playback_controls", "PLAYBACK(tr(R.string.playback_controls))" in map)
         val files = File("src/main/res").listFiles { f -> f.name.startsWith("values") }!!.map { File(it, "strings.xml") }.filter { it.exists() }
         assertTrue(files.size >= 32)
-        val missing = files.filter { "name=\"root_listening\"" !in it.readText() }.map { it.parentFile.name }
-        assertTrue("root_listening missing in $missing", missing.isEmpty())
-        val ja = Regex("""name="root_listening">([^<]*)<""").find(File("src/main/res/values-ja/strings.xml").readText())!!.groupValues[1]
+        val missing = files.filter { "name=\"playback_controls\"" !in it.readText() }.map { it.parentFile.name }
+        assertTrue("playback_controls missing in $missing", missing.isEmpty())
+        val ja = Regex("""name="playback_controls">([^<]*)<""").find(File("src/main/res/values-ja/strings.xml").readText())!!.groupValues[1]
         assertTrue("Japanese heading isn't play time: $ja", ja != "再生時間")
     }
 

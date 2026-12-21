@@ -51,8 +51,8 @@ class WeightSweepTest {
     fun heavierWordsKeepTheirLightWidth() {
         val words = listOf("Waterfalls", "I", "said", "mind", "Somebody", "you", "WOW", "Lights")
         val fonts = com.aurix.studio.data.prefs.FontChoice.entries.mapNotNull { c -> AppFonts.axis(c)?.let { c to it } }
-        // Every bundled variable font (1.7.7 added Legible); OpenDyslexic comes in two weights, so it has no axis to sweep.
-        assertTrue("expected the eight bundled variable fonts, got ${fonts.map { it.first }}", fonts.size == 8)
+        // Every bundled variable font (Legible in 1.7.7, six more faces since); OpenDyslexic comes in two weights, so it has no axis to sweep.
+        assertTrue("expected the fourteen bundled variable fonts, got ${fonts.map { it.first }}", fonts.size == 14)
         for ((choice, axis) in fonts) {
             val st = style.copy(fontFamily = axis)
             // Some words come out the same width either way; most widen (else the weight axis isn't being applied).
