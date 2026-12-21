@@ -2,6 +2,7 @@ package com.aurix.studio
 
 import com.aurix.studio.playback.DjFlow
 import com.aurix.studio.playback.DjSequencer
+import com.aurix.studio.playback.DjPersonality
 import com.aurix.studio.playback.DjTrack
 import com.aurix.studio.playback.MusicKey
 import org.junit.Assert.assertEquals
@@ -101,5 +102,24 @@ class DjSequencerTest {
         val ordered = DjSequencer.total(tracks[0], tracks.drop(1), set.map { s -> tracks.drop(1).indexOf(s) }, e, DjFlow.STEADY)
         println("cost: as given %.1f, as a set %.1f".format(given, ordered))
         assertTrue(ordered < given * 0.6)
+    }
+    @Test fun personalitiesSteerTheChoices() {
+        // Two candidates identical in key, tempo and energy, differing only in artist: Smooth avoids the same
+        // artist twice running; Desi (a medley of one film/artist) prefers it. The step costs must flip.
+        val start = t("s", 0, artist = "A")
+        val same = t("same", 0, artist = "A")
+        val other = t("other", 0, artist = "B")
+        fun cost(p: DjPersonality, b: DjTrack) = DjSequencer.step(start, b, 0.5, 0.5, 1, 2, DjFlow.STEADY, p)
+        assertTrue("Smooth avoids the same artist", cost(DjPersonality.SMOOTH, other) < cost(DjPersonality.SMOOTH, same))
+        assertTrue("Desi keeps the same artist coming", cost(DjPersonality.DESI, same) < cost(DjPersonality.DESI, other))
+        // And the personalities carry their energy curves and blend lengths with them.
+        assertEquals(DjFlow.BUILD, DjPersonality.PARTY.flow)
+        assertEquals(DjFlow.BUILD, DjPersonality.DESI.flow)
+        assertEquals(DjFlow.WIND_DOWN, DjPersonality.CHILL.flow)
+        assertTrue(DjPersonality.CHILL.lengthScale > DjPersonality.SMOOTH.lengthScale)
+        assertTrue(DjPersonality.PARTY.lengthScale < DjPersonality.SMOOTH.lengthScale)
+        // Every personality still orders a set (the defaults path through the old signatures keeps working).
+        val set = DjSequencer.order(start, listOf(same, other), DjFlow.STEADY, personality = DjPersonality.DESI)
+        assertEquals("same", set.first().id)
     }
 }

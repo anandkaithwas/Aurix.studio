@@ -116,6 +116,7 @@ class SettingsReachTest {
         Allowed("app_volume", Why.ELSEWHERE, "a level, not a setting: the player's volume slider (its choice, volume_control, has a row on Player)", "PlayerControls.kt" to "setAppVolume"),
         Allowed("queue_locked", Why.ELSEWHERE, "the queue's state: the lock button in the queue's header", "PlayerQueue.kt" to "setQueueLocked"),
         Allowed("dj_flow", Why.ELSEWHERE, "the set's energy: the pads on the AI DJ's console", "DjScreen.kt" to "setDjFlow"),
+        Allowed("dj_personality", Why.ELSEWHERE, "who holds the decks: the personality chips on the AI DJ page", "DjScreen.kt" to "setDjPersonality"),
         Allowed("dj_on_cellular", Why.ELSEWHERE, "what the AI DJ reads songs over: the choice on its own page", "DjScreen.kt" to "setDjOnCellular"),
         // Prism TV's own settings pages (the phone's map leaves the TV's screens alone, plan §2.2).
         Allowed("tv_ambient_minutes", Why.TV, "TV pages: Settings on the TV", "TvSettingsPages.kt" to "setTvAmbientMinutes"),

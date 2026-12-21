@@ -605,6 +605,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             beatsOf = { id -> c.waves.beats(id) },
             djSegment = { id -> djSegments[id] },
             djMode = { c.dj.onNow },
+            blendScale = { if (c.dj.onNow) c.settings.current.djPersonality.lengthScale else 1.0 },
         ).also { it.start() }
         if (com.aurix.studio.BuildConfig.DEBUG) PlaybackServices.mixForTest = mix
         // Prism Connect: the speaker or TV being cast to plays what this player plays, and its volume is the session's.
@@ -2827,7 +2828,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val tracks = items.mapIndexed { i, item -> if (c.mixTempo.keyed(item.mediaId)) djTrack(item, id = i.toString()) else null }
         val known = tracks.filterNotNull()
         if (known.size < 2) return
-        val set = DjSequencer.order(anchor, known, c.settings.current.djFlow)
+        val set = DjSequencer.order(anchor, known, c.settings.current.djFlow, personality = c.settings.current.djPersonality)
         android.util.Log.d("AurixDj", "set after ${anchor.id}: " + (listOf(anchor) + set).joinToString(" → ") { t ->
             (t.key?.takeIf { it.sure }?.camelot ?: "?") + "/" + (t.bpm?.toInt() ?: "?")
         } + " (+${items.size - known.size} not scanned)")
@@ -2867,7 +2868,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val items = (base until end).map { player.getMediaItemAt(it) }
         val window = items.mapIndexed { i, item -> if (c.mixTempo.keyed(item.mediaId)) djTrack(item, id = i.toString()) else null }
         val start = djTrack(player.getMediaItemAt(base - 1))
-        val desired = DjSequencer.newSet(start, window, c.settings.current.djFlow, java.util.Random()) ?: return
+        val desired = DjSequencer.newSet(start, window, c.settings.current.djFlow, java.util.Random(), c.settings.current.djPersonality) ?: return
         if (desired == items.indices.toList()) return
         android.util.Log.d("AurixDj", "new set: ${items[desired.first()].mediaId} next (was ${items.first().mediaId})")
         djLead = items[desired.first()].mediaId

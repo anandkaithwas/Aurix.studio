@@ -5856,4 +5856,9 @@
     <string name="yt_new">New</string>
     <string name="yt_live">Live</string>
     <string name="videos_none">No videos right now. Try again in a moment.</string>
+    <string name="dj_p_smooth">Smooth DJ</string>
+    <string name="dj_p_party">Party DJ</string>
+    <string name="dj_p_retro">Retro DJ</string>
+    <string name="dj_p_desi">Desi DJ</string>
+    <string name="dj_p_chill">Chill DJ</string>
 </resources>

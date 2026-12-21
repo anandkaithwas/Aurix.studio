@@ -1784,6 +1784,8 @@ data class AppSettings(
     val singCacheMb: Int = 1024,
     /** DJ mode's energy curve (picked in the queue, where DJ mode is switched on for the queue playing). */
     val djFlow: com.aurix.studio.playback.DjFlow = com.aurix.studio.playback.DjFlow.STEADY,
+    /** Who holds the decks: the DJ personality (its weights steer the set and its blends' lengths). */
+    val djPersonality: com.aurix.studio.playback.DjPersonality = com.aurix.studio.playback.DjPersonality.SMOOTH,
     /** The AI DJ and Mashup may read songs' keys and tempos over mobile data too; off: on Wi-Fi only. */
     val djOnCellular: Boolean = true,
     /** A notification when an artist the listener starred puts something out (Release Radar). */
@@ -2212,6 +2214,7 @@ class SettingsRepository(
         val singAlwaysReady = booleanPreferencesKey("sing_always_ready")
         val singCacheMb = intPreferencesKey("sing_cache_mb")
         val djFlow = stringPreferencesKey("dj_flow")
+        val djPersonality = stringPreferencesKey("dj_personality")
         val djOnCellular = booleanPreferencesKey("dj_on_cellular")
         val releaseNotifications = booleanPreferencesKey("release_notifications")
         val webRemote = booleanPreferencesKey("web_remote")
@@ -2855,6 +2858,7 @@ class SettingsRepository(
             singAlwaysReady = p[K.singAlwaysReady] ?: d.singAlwaysReady,
             singCacheMb = p[K.singCacheMb] ?: d.singCacheMb,
             djFlow = p.enum(K.djFlow, d.djFlow),
+            djPersonality = p.enum(K.djPersonality, d.djPersonality),
             djOnCellular = p[K.djOnCellular] ?: d.djOnCellular,
             releaseNotifications = p[K.releaseNotifications] ?: d.releaseNotifications,
             webRemote = p[K.webRemote] ?: d.webRemote,
@@ -3642,6 +3646,9 @@ class SettingsRepository(
     fun setSingCacheMb(v: Int) = edit { it[K.singCacheMb] = v }
     fun setDjOnCellular(v: Boolean) = edit { it[K.djOnCellular] = v }
     fun setDjFlow(v: com.aurix.studio.playback.DjFlow) = edit { it[K.djFlow] = v.name }
+
+    /** The personality holding the decks; its energy curve moves with it, so the pads on the console agree. */
+    fun setDjPersonality(v: com.aurix.studio.playback.DjPersonality) = edit { it[K.djPersonality] = v.name; it[K.djFlow] = v.flow.name }
     fun setReleaseNotifications(v: Boolean) = edit { it[K.releaseNotifications] = v }
     fun setWebRemote(v: Boolean) = edit { it[K.webRemote] = v }
     fun setHandoffAvailable(v: Boolean) = edit { it[K.handoffAvailable] = v }

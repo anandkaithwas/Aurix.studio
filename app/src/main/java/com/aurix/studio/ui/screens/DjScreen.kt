@@ -49,6 +49,7 @@ import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.Artwork
 import com.aurix.studio.ui.components.AurixButton
+import androidx.compose.foundation.horizontalScroll
 import com.aurix.studio.ui.components.AurixChip
 import com.aurix.studio.ui.components.AurixOutlinedButton
 import com.aurix.studio.ui.components.AurixProgressBar
@@ -97,6 +98,8 @@ data class DjScreenState(
     val readings: Map<String, DjReading> = emptyMap(),
     /** Keys and tempos are read over mobile data too. */
     val mobileData: Boolean = true,
+    /** Who holds the decks: the DJ personality steering the set. */
+    val personality: com.aurix.studio.playback.DjPersonality = com.aurix.studio.playback.DjPersonality.SMOOTH,
 ) {
     /** Nothing on the decks: the console offers to start instead of its transport. */
     val idle: Boolean get() = current == null
@@ -116,6 +119,7 @@ class DjScreenActions(
     val next: () -> Unit = {},
     val mashup: () -> Unit = {},
     val video: () -> Unit = {},
+    val setPersonality: (com.aurix.studio.playback.DjPersonality) -> Unit = {},
 )
 
 /** The AI DJ's own page: its console ([DjConsole]), what DJ mode is doing, and the whole set to come. */
@@ -181,7 +185,7 @@ fun DjScreen(bottomPadding: Dp) {
         played = { position.value.toFloat() / player.shownDuration.coerceAtLeast(1) },
     )
     DjScreenContent(
-        DjScreenState(on, progress, settings.djFlow, queue.size, current, playing, upcoming, first?.songs.orEmpty(), first?.title.orEmpty(), start, other, leftPlays, readings, settings.djOnCellular),
+        DjScreenState(on, progress, settings.djFlow, queue.size, current, playing, upcoming, first?.songs.orEmpty(), first?.title.orEmpty(), start, other, leftPlays, readings, settings.djOnCellular, settings.djPersonality),
         DjScreenActions(
             // Its switch starts it too: there's no other "on" with nothing queued.
             setOn = { if (it && queue.size < MIN_SET) begin() else player.setDjMode(it) },
@@ -194,6 +198,7 @@ fun DjScreen(bottomPadding: Dp) {
             next = { player.next() },
             mashup = { nav.go(Routes.MASHUP) },
             video = { nav.go(Routes.videoDj()) },
+            setPersonality = { c.settings.setDjPersonality(it) },
         ),
         bottomPadding,
         // Among the tabs it is a page of its own, with nowhere to go back to.
@@ -253,6 +258,15 @@ private fun SetControls(s: DjScreenState, act: DjScreenActions, modifier: Modifi
             if (s.progress != null && s.progress.all > 0) Text(DjStatus.of(s.progress), Modifier.testTag("aiDjStatus"), style = MaterialTheme.typography.bodyMedium)
             if (s.progress != null && s.progress.looked < s.progress.all) AurixProgressBar({ (s.progress.looked.toFloat() / s.progress.all).coerceIn(0f, 1f) }, Modifier.fillMaxWidth())
             if (s.upcoming.size >= MIN_SET) AurixOutlinedButton(onClick = act.newSet) { Label(AurixIcons.Shuffle, tr(R.string.dj_screen_new_set)) }
+        }
+        // Who holds the decks: picked here, steering the set's choices and its blends' lengths.
+        Row(
+            Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()).testTag("aiDjPersonalities"),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            com.aurix.studio.playback.DjPersonality.entries.forEach { p ->
+                AurixChip(s.personality == p, { act.setPersonality(p) }, p.label, Modifier.testTag("aiDjPersonality:" + p.name))
+            }
         }
         ReadOver(s.mobileData, act.setMobileData)
     }

@@ -8,6 +8,25 @@ import kotlin.math.ln
 /** How a DJ set's energy should go: level, rising to a peak, or settling down. */
 enum class DjFlow(val label: String) { STEADY(tr(R.string.steady)), BUILD(tr(R.string.build_up)), WIND_DOWN(tr(R.string.wind_down)) }
 
+/**
+ * Who is holding the decks: a personality steers the sequencer's actual choices, not just labels. Each bundles an
+ * energy curve ([flow], kept in step with the Energy pads by [com.aurix.studio.data.prefs.SettingsRepository.setDjPersonality]),
+ * the weights of a step's key/tempo/energy/artist terms, how far apart tempos may be and still blend ([tempoTolerance],
+ * a multiplier on the match/far thresholds), and how long blends run ([lengthScale] on the automatic length, applied by
+ * the crossfade engine while DJ mode is on). DESI's artist weight is negative on purpose: the same artist (or film)
+ * back to back is the point — a medley, as in the classic Bollywood DJ mashups.
+ */
+enum class DjPersonality(
+    val label: String, val flow: DjFlow, val wKey: Double, val wTempo: Double, val wEnergy: Double, val wArtist: Double,
+    val tempoTolerance: Double, val lengthScale: Double,
+) {
+    SMOOTH(tr(R.string.dj_p_smooth), DjFlow.STEADY, 1.0, 0.8, 0.6, 0.7, 1.0, 1.0),
+    PARTY(tr(R.string.dj_p_party), DjFlow.BUILD, 0.7, 0.55, 1.05, 0.35, 1.35, 0.8),
+    RETRO(tr(R.string.dj_p_retro), DjFlow.STEADY, 1.25, 1.05, 0.45, 0.6, 0.85, 0.7),
+    DESI(tr(R.string.dj_p_desi), DjFlow.BUILD, 0.85, 0.8, 0.85, -0.55, 1.15, 1.15),
+    CHILL(tr(R.string.dj_p_chill), DjFlow.WIND_DOWN, 1.1, 0.9, 0.95, 0.7, 0.9, 1.5),
+}
+
 /** What DJ mode knows about a song: its key and tempo when they're clear, its loudness, and its artist. */
 data class DjTrack(val id: String, val key: MusicKey?, val bpm: Double?, val loudness: Float?, val artist: String?)
 
@@ -18,10 +37,6 @@ data class DjTrack(val id: String, val key: MusicKey?, val bpm: Double?, val lou
  * the set while that makes it smoother overall). Pure, so it's unit-tested.
  */
 object DjSequencer {
-    private const val W_KEY = 1.0
-    private const val W_TEMPO = 0.8
-    private const val W_ENERGY = 0.6
-    private const val W_ARTIST = 0.7
     /** Tempos up to this far apart (8%) can be beat-matched: cheap. */
     private val TEMPO_MATCH = ln(1.08)
     /** Beyond matching, the gap costs more up to this far apart (25%), the most past it. */
@@ -35,8 +50,8 @@ object DjSequencer {
      * as can be found. [first] (one of [tracks]): that song goes first, and the rest are the set that follows on from it
      * (#374, Shuffle in DJ mode); null, the default, leaves the whole order to the set.
      */
-    fun order(start: DjTrack, tracks: List<DjTrack>, flow: DjFlow, first: DjTrack? = null): List<DjTrack> {
-        if (first != null && first in tracks) return listOf(first) + order(first, tracks - first, flow)
+    fun order(start: DjTrack, tracks: List<DjTrack>, flow: DjFlow, first: DjTrack? = null, personality: DjPersonality = DjPersonality.SMOOTH): List<DjTrack> {
+        if (first != null && first in tracks) return listOf(first) + order(first, tracks - first, flow, personality = personality)
         if (tracks.size < 2) return tracks
         val energy = energies(listOf(start) + tracks)
         val n = tracks.size
@@ -46,17 +61,17 @@ object DjSequencer {
         var prev = -1
         while (left.isNotEmpty()) {
             val pos = seq.size + 1
-            val pick = left.minBy { i -> step(trackOf(start, tracks, prev), tracks[i], energyOf(energy, prev), energy[i + 1], pos, n, flow) }
+            val pick = left.minBy { i -> step(trackOf(start, tracks, prev), tracks[i], energyOf(energy, prev), energy[i + 1], pos, n, flow, personality) }
             seq += pick; left.remove(pick); prev = pick
         }
         // 2-opt: reverse any stretch that lowers the whole set's cost, until none does (a few passes at most). Steps
         // count squared, so one clash costs more than a few small compromises: a set is judged by its worst blends.
-        var best = total(start, tracks, seq, energy, flow)
+        var best = total(start, tracks, seq, energy, flow, personality)
         repeat(6) {
             var improved = false
             for (i in 0 until n - 1) for (j in i + 1 until n) {
                 seq.subList(i, j + 1).reverse()
-                val c = total(start, tracks, seq, energy, flow)
+                val c = total(start, tracks, seq, energy, flow, personality)
                 if (c < best - 1e-9) { best = c; improved = true } else seq.subList(i, j + 1).reverse()
             }
             if (!improved) return seq.map { tracks[it] }
@@ -71,7 +86,7 @@ object DjSequencer {
      * better-blending half of those that could follow [start], and the rest are the set that follows on from it
      * ([order] with `first`). Returns the window's new order as indices into it, or null when there's no other order.
      */
-    fun newSet(start: DjTrack?, window: List<DjTrack?>, flow: DjFlow, random: java.util.Random): List<Int>? {
+    fun newSet(start: DjTrack?, window: List<DjTrack?>, flow: DjFlow, random: java.util.Random, personality: DjPersonality = DjPersonality.SMOOTH): List<Int>? {
         if (window.size < 2) return null
         val known = window.indices.filter { window[it] != null }
         val rest = window.indices.filter { window[it] == null }
@@ -89,10 +104,10 @@ object DjSequencer {
         val tracks = known.map { window[it]!! }
         val energy = energies(listOf(from) + tracks)
         val candidates = known.indices.filter { known[it] != 0 }
-            .sortedBy { k -> step(from, tracks[k], energy[0], energy[k + 1], 1, tracks.size, flow) }
+            .sortedBy { k -> step(from, tracks[k], energy[0], energy[k + 1], 1, tracks.size, flow, personality) }
         val better = candidates.take(maxOf(1, (candidates.size + 1) / 2))
         val lead = tracks[better[random.nextInt(better.size)]]
-        val set = order(from, tracks, flow, first = lead)
+        val set = order(from, tracks, flow, first = lead, personality = personality)
         return set.map { t -> known[tracks.indexOf(t)] } + rest
     }
 
@@ -100,11 +115,11 @@ object DjSequencer {
     private fun energyOf(energy: DoubleArray, i: Int) = energy[i + 1]
 
     /** The whole set's cost, [seq] following [start] (each step's cost squared). */
-    fun total(start: DjTrack, tracks: List<DjTrack>, seq: List<Int>, energy: DoubleArray, flow: DjFlow): Double {
+    fun total(start: DjTrack, tracks: List<DjTrack>, seq: List<Int>, energy: DoubleArray, flow: DjFlow, personality: DjPersonality = DjPersonality.SMOOTH): Double {
         var sum = 0.0
         var prev = -1
         for ((k, i) in seq.withIndex()) {
-            val s = step(trackOf(start, tracks, prev), tracks[i], energyOf(energy, prev), energy[i + 1], k + 1, seq.size, flow)
+            val s = step(trackOf(start, tracks, prev), tracks[i], energyOf(energy, prev), energy[i + 1], k + 1, seq.size, flow, personality)
             sum += s * s
             prev = i
         }
@@ -112,10 +127,12 @@ object DjSequencer {
     }
 
     /** What going from [a] to [b] costs, [b] being the [pos]th of [n] songs in the set. */
-    fun step(a: DjTrack, b: DjTrack, ea: Double, eb: Double, pos: Int, n: Int, flow: DjFlow): Double {
+    fun step(a: DjTrack, b: DjTrack, ea: Double, eb: Double, pos: Int, n: Int, flow: DjFlow, personality: DjPersonality = DjPersonality.SMOOTH): Double {
         val key = if (a.key?.sure == true && b.key?.sure == true) MusicKey.clash(a.key, b.key) else KEY_UNKNOWN
+        val match = TEMPO_MATCH * personality.tempoTolerance
+        val far = TEMPO_FAR * personality.tempoTolerance
         val tempo = tempoGap(a.bpm, b.bpm)?.let { g ->
-            if (g <= TEMPO_MATCH) 0.5 * g / TEMPO_MATCH else 0.5 + 0.5 * ((g - TEMPO_MATCH) / (TEMPO_FAR - TEMPO_MATCH)).coerceAtMost(1.0)
+            if (g <= match) 0.5 * g / match else 0.5 + 0.5 * ((g - match) / (far - match)).coerceAtMost(1.0)
         } ?: 0.5
         // Where in the set [b] falls, 0 (first) to 1 (last): the energy curve's target there.
         val p = if (n > 1) (pos - 1).toDouble() / (n - 1) else 0.5
@@ -125,7 +142,7 @@ object DjSequencer {
             DjFlow.WIND_DOWN -> abs(eb - (1 - p))
         }
         val artist = if (a.artist != null && a.artist.equals(b.artist, ignoreCase = true)) 1.0 else 0.0
-        return W_KEY * key + W_TEMPO * tempo + W_ENERGY * energy + W_ARTIST * artist
+        return personality.wKey * key + personality.wTempo * tempo + personality.wEnergy * energy + personality.wArtist * artist
     }
 
     /** How far apart two tempos are (|ln ratio|), octave-free; null when either is unknown or invalid. */

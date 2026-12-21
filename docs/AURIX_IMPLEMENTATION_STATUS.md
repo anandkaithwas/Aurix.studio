@@ -15,6 +15,7 @@ screen exists.
 | Offline downloads + smart downloads | Implemented | Download tests |
 | Casting (Cast/Handoff/Together), TV app | Implemented | Cast tests; `CastNoRunAheadTest` is a known timing flake (passes alone) |
 | AI DJ (scan, order, blend on bar lines) | Implemented | `DjBlendAppTest` on emulator: beats 5–54 ms apart, closing ≤20 ms |
+| DJ personalities (Smooth/Party/Retro/Desi/Chill) | Implemented | Sequencer weights + tempo tolerance + blend-length scale in `DjPersonality`; `DjSequencerTest.personalitiesSteerTheChoices` |
 | BeatClock / BeatSynchronizer / BeatTracker | Implemented | `BeatSyncTest` (19), device blend test |
 | Transition planner + crossfade engine + saved transitions | Implemented | `MixBlendTest`, `DjMovesTest` |
 | Beat Loop | Implemented | `LoopCoreTest`, `LoopChainTest`, device `BeatLoopAppTest` |
@@ -31,7 +32,6 @@ screen exists.
 
 | Area | Gap |
 |---|---|
-| DJ personalities | Implemented as sequencer weights + blend-length scale (Smooth/Party/Retro/Desi/Chill); no per-personality transition *move* selection yet (Automix moves still chosen by `MixMoves`) |
 | DJ Workspace | Two-deck console with decks/meters/scope/crossfader/transport/energy is real; waiting deck has no waveform (only the playing song is analysed for display), and true headphone cueing is impossible on one output |
 | Mashup Studio | Two songs only; section/length choices exist, no per-transition timing/effects editor; export limited to what Android permits |
 | Video DJ | Cuts supplied media to bars with push-in/fade/titles; no generated audio-reactive backgrounds yet |

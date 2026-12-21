@@ -110,6 +110,8 @@ class MixEngine(
     private val djSegment: (String) -> DjSegment? = { null },
     /** True only while the dedicated DJ mode is active. */
     private val djMode: () -> Boolean = { false },
+    /** How far the DJ personality stretches/cuts automatic blends (1 = as worked out); 1 unless DJ mode is on. */
+    private val blendScale: () -> Double = { 1.0 },
 ) {
     /** Wakes the loop early (a skip-blend just started: its first steps can't wait out a long idle look). */
     private val wakes = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
@@ -593,7 +595,7 @@ class MixEngine(
         val nextDur = (next.mediaMetadata.durationMs ?: 0L).takeIf { it > 0 } ?: Long.MAX_VALUE
         // (Automix's moves are known only once planned, as an automatic length is.)
         val automatic = auto() || automixOn()
-        val len = minOf(if (automatic) autoLengthMs(a, tempo.cached(next.mediaId)) else length, dur / 3, nextDur / 3)
+        val len = minOf(if (automatic) (autoLengthMs(a, tempo.cached(next.mediaId)) * blendScale()).toLong() else length, dur / 3, nextDur / 3)
         if (len < 1000 || dur < 30_000) return null
         val segment = outgoingDjSegment(item.mediaId)
         val start = (segment?.endMs ?: a?.lastSoundMs?.takeIf { it in dur / 2..dur } ?: dur) - len
@@ -603,7 +605,7 @@ class MixEngine(
     /** The blend's length before the songs' own lengths cap it: the listener's, or worked out for the pair; DJ mode's keys stretch or cut it. */
     private fun chosenLength(item: MediaItem, next: MediaItem, a: Tempo?, b: Tempo?, length: Long): Long {
         // (Automix implies the automatic length, for a pair it blends the plain way too.)
-        var chosen = if (auto() || automixOn()) autoLengthMs(a, b) else length
+        var chosen = if (auto() || automixOn()) (autoLengthMs(a, b) * blendScale()).toLong() else length
         // In the middle of both songs (the AI DJ's excerpts) a long plain fade is two songs at once.
         if (djMode() && (djSegment(item.mediaId) != null || djSegment(next.mediaId) != null)) return minOf(chosen, DjMoves.NO_BEAT_MS)
         harmonic(item.mediaId, next.mediaId)?.let { clash ->
