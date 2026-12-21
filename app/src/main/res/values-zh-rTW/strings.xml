@@ -5500,6 +5500,6 @@
     <string name="playfair_display_the_display_serif_font">Playfair Display (the Display serif font)</string>
     <string name="the_playfair_display_project_authors">The Playfair Display Project Authors</string>
     <string name="studio_hub">Studio</string>
-    <string name="playback_controls">Playback & controls</string>
-    <string name="app_and_devices">App & devices</string>
+    <string name="playback_controls">Playback &amp; controls</string>
+    <string name="app_and_devices">App &amp; devices</string>
 </resources>
