@@ -5600,7 +5600,7 @@
     <string name="home_hero_sub">A smart music player with AI DJ, pro equalizer, YouTube music and powerful audio tools.</string>
     <string name="home_play_music">Play Music</string>
     <string name="home_explore_features">Explore Features</string>
-    <string name="home_check_dj_mashup">AI DJ & Mashup</string>
+    <string name="home_check_dj_mashup">AI DJ &amp; Mashup</string>
     <string name="home_check_pro_equalizer">Pro Equalizer</string>
     <string name="home_tile_dj_sub">Auto Mix • Mashup • Remix</string>
     <string name="home_tile_youtube_sub">Watch • Listen • Playlists</string>
