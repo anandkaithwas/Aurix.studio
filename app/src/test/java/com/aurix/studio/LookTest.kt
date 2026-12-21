@@ -114,7 +114,7 @@ class LookTest {
             assertEquals(pack, icons.pack)
             assertEquals("DUOTONE", icons.fill)
         }
-        assertEquals("PRISM", LookCode.decode(LookCode.encode(look.copy(icons = LookIcons(pack = "NOPE", fill = "NOPE"))), kinds)!!.icons.pack)
+        assertEquals("AURIX", LookCode.decode(LookCode.encode(look.copy(icons = LookIcons(pack = "NOPE", fill = "NOPE"))), kinds)!!.icons.pack)
         // Prism's own Looks are valid Looks, and each fits a QR code.
         BuiltInLooks.all.forEach { l ->
             assertEquals(l.id, l.values, LookCode.sanitized(l, kinds).values)
