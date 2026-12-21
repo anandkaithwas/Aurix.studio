@@ -22,7 +22,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.Density
 import com.aurix.studio.data.prefs.AppSettings
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.tv.TAG_PLAYER
 import com.aurix.studio.ui.tv.TvAction
 import com.aurix.studio.ui.tv.TvActionPanel
@@ -130,7 +130,7 @@ class TvNowPlayingFitTest {
     }
 
     private val songs = (1..8).map { TvSong("$it", "Song number $it of the queue", "Mira Vale", "3:41") }
-    private val actions = listOf(TvAction("Go to album", PrismIcons.Album) {}, TvAction("Mira Vale", PrismIcons.Person) {}, TvAction("Sing", PrismIcons.Mic) {})
+    private val actions = listOf(TvAction("Go to album", AurixIcons.Album) {}, TvAction("Mira Vale", AurixIcons.Person) {}, TvAction("Sing", AurixIcons.Mic) {})
 
     @Test fun aTwoLineTitleFits() {
         val n = now(long)

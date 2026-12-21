@@ -35,7 +35,7 @@ import com.aurix.studio.ui.components.SongRow
 import com.aurix.studio.ui.components.SongSelection
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -83,7 +83,7 @@ class SelectionBarTapTest {
         compose.setContent {
             val s by container.settings.stored.collectAsState()
             CompositionLocalProvider(LocalContainer provides container, LocalSongSelection provides selection, LocalRowMarks provides marks) {
-                PrismTheme(s, artworkColor = null) {
+                AurixTheme(s, artworkColor = null) {
                     CompositionLocalProvider(LocalAppSettings provides s) {
                         Box(Modifier.fillMaxSize()) {
                             SelectableSongs(liked) {
@@ -150,7 +150,7 @@ class SelectionBarTapTest {
         compose.setContent {
             val s by container.settings.stored.collectAsState()
             CompositionLocalProvider(LocalContainer provides container) {
-                PrismTheme(s, artworkColor = null) { CompositionLocalProvider(LocalAppSettings provides s) { LookUndoBar() } }
+                AurixTheme(s, artworkColor = null) { CompositionLocalProvider(LocalAppSettings provides s) { LookUndoBar() } }
             }
         }
         compose.waitForIdle()

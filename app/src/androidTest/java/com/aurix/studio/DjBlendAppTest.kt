@@ -21,7 +21,7 @@ import org.junit.runner.RunWith
 @Live
 class DjBlendAppTest {
     private val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext
-    private val c get() = (app as PrismApp).container
+    private val c get() = (app as AurixApp).container
     private fun <T> onMain(block: () -> T): T { var r: T? = null; InstrumentationRegistry.getInstrumentation().runOnMainSync { r = block() }; @Suppress("UNCHECKED_CAST") return r as T }
 
     @Test fun eachSongIsMixedIntoTheNextOnTheBeat() = set(0.0, mostMs = 25.0)

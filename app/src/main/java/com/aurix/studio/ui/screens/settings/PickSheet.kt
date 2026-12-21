@@ -60,15 +60,15 @@ import androidx.compose.ui.unit.dp
 import com.aurix.studio.R
 import com.aurix.studio.tr
 import com.aurix.studio.ui.components.KeepUpwardScroll
-import com.aurix.studio.ui.components.PrismSheet
+import com.aurix.studio.ui.components.AurixSheet
 import com.aurix.studio.ui.components.SearchField
 import com.aurix.studio.ui.components.frostFill
 import com.aurix.studio.ui.screens.InfoMark
 import com.aurix.studio.ui.screens.InfoText
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTokens
 import com.aurix.studio.ui.theme.hairline
 
 /**
@@ -211,11 +211,11 @@ internal fun SheetRows(title: String, info: String?, content: @Composable Column
     }
 }
 
-/** The sheet both kinds share: [PrismSheet] with the app's grab handle, at most half the screen tall. */
+/** The sheet both kinds share: [AurixSheet] with the app's grab handle, at most half the screen tall. */
 @Composable
 private fun SettingsSheet(onDismiss: () -> Unit, content: @Composable ColumnScope.(close: (then: () -> Unit) -> Unit) -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    PrismSheet(onDismiss, containerColor = scheme.surfaceContainerLow, contentColor = scheme.onSurface, dragHandle = null) { close ->
+    AurixSheet(onDismiss, containerColor = scheme.surfaceContainerLow, contentColor = scheme.onSurface, dragHandle = null) { close ->
         Box(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 12.dp), contentAlignment = Alignment.Center) {
             Box(Modifier.size(40.dp, 4.dp).clip(CircleShape).background(scheme.onSurface.copy(alpha = 0.3f)))
         }
@@ -285,7 +285,7 @@ internal fun <T> PickCards(
                         val on = o == selected
                         Column(
                             Modifier.weight(1f).clip(ui.tile).background(frostFill(if (on) 2.6f else 1f))
-                                .then(if (on) Modifier.border(2.dp, PrismTokens.spectrumRing(), ui.tile) else Modifier.border(1.dp, scheme.hairline, ui.tile))
+                                .then(if (on) Modifier.border(2.dp, AurixTokens.spectrumRing(), ui.tile) else Modifier.border(1.dp, scheme.hairline, ui.tile))
                                 .testTag(SettingsTags.SHEET_OPTION).semantics { role = Role.RadioButton; this.selected = on }
                                 .clickable { pick(o) }.padding(10.dp),
                         ) {
@@ -298,7 +298,7 @@ internal fun <T> PickCards(
                             Spacer(Modifier.height(6.dp))
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(label(o), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                                if (on) Icon(PrismIcons.CheckCircle, tr(R.string.picked), Modifier.size(18.dp), tint = scheme.onSurface)
+                                if (on) Icon(AurixIcons.CheckCircle, tr(R.string.picked), Modifier.size(18.dp), tint = scheme.onSurface)
                             }
                         }
                     }
@@ -364,7 +364,7 @@ internal fun <T> PickList(
                         Text(label(o), style = MaterialTheme.typography.titleMedium, color = scheme.onSurface)
                         if (second != null) Text(second, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface.copy(alpha = 0.7f))
                     }
-                    if (on) Icon(PrismIcons.Check, tr(R.string.picked), Modifier.size(20.dp), tint = scheme.onSurface)
+                    if (on) Icon(AurixIcons.Check, tr(R.string.picked), Modifier.size(20.dp), tint = scheme.onSurface)
                 }
             }
             item { Spacer(Modifier.height(16.dp)) }

@@ -4,7 +4,7 @@ import com.aurix.studio.R
 import com.aurix.studio.tr
 import com.aurix.studio.trp
 import androidx.compose.foundation.border
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -124,12 +124,12 @@ fun InlineQueue(onRevealPlayer: () -> Unit, onHidePlayer: () -> Unit, modifier: 
         com.aurix.studio.ui.components.SongActionsSheet(
             e.song,
             extra = if (isNow) listOf(
-                com.aurix.studio.ui.components.SheetItem(PrismIcons.Delete, tr(R.string.clear_everything_after_this), danger = true) { pc.clearAfter(e.index) },
+                com.aurix.studio.ui.components.SheetItem(AurixIcons.Delete, tr(R.string.clear_everything_after_this), danger = true) { pc.clearAfter(e.index) },
             ) else listOf(
-                com.aurix.studio.ui.components.SheetItem(PrismIcons.PlaylistPlay, tr(R.string.move_up_next)) { pc.moveNext(listOf(e.index)) },
-                com.aurix.studio.ui.components.SheetItem(PrismIcons.QueueMusic, tr(R.string.move_to_the_end)) { pc.moveToEnd(listOf(e.index)) },
-                com.aurix.studio.ui.components.SheetItem(PrismIcons.Close, tr(R.string.remove_from_the_queue)) { remove(e) },
-                com.aurix.studio.ui.components.SheetItem(PrismIcons.Delete, tr(R.string.clear_everything_after_this), danger = true) { pc.clearAfter(e.index) },
+                com.aurix.studio.ui.components.SheetItem(AurixIcons.PlaylistPlay, tr(R.string.move_up_next)) { pc.moveNext(listOf(e.index)) },
+                com.aurix.studio.ui.components.SheetItem(AurixIcons.QueueMusic, tr(R.string.move_to_the_end)) { pc.moveToEnd(listOf(e.index)) },
+                com.aurix.studio.ui.components.SheetItem(AurixIcons.Close, tr(R.string.remove_from_the_queue)) { remove(e) },
+                com.aurix.studio.ui.components.SheetItem(AurixIcons.Delete, tr(R.string.clear_everything_after_this), danger = true) { pc.clearAfter(e.index) },
             ),
         ) { menuFor = null }
     }
@@ -477,7 +477,7 @@ internal fun QueueHeader(
                 Modifier.padding(start = 8.dp).size(34.dp).clip(CircleShape).background(if (locked) Color.White else Color.White.copy(alpha = 0.12f))
                     .clickable(onClickLabel = if (locked) tr(R.string.unlock_the_order) else tr(R.string.lock_the_order), onClick = onLock),
                 contentAlignment = Alignment.Center,
-            ) { Icon(PrismIcons.Lock, if (locked) tr(R.string.order_locked) else tr(R.string.lock_the_order), tint = if (locked) Color.Black else Color.White, modifier = Modifier.size(17.dp)) }
+            ) { Icon(AurixIcons.Lock, if (locked) tr(R.string.order_locked) else tr(R.string.lock_the_order), tint = if (locked) Color.Black else Color.White, modifier = Modifier.size(17.dp)) }
         },
         modifier = modifier,
     ) { measurables, constraints ->
@@ -528,7 +528,7 @@ private fun Heading(title: String, modifier: Modifier = Modifier) {
 @Composable
 private fun AutoplayHeading(hasTracks: Boolean) {
     Row(Modifier.fillMaxWidth().padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-        Icon(PrismIcons.Autoplay, null, tint = Color.White.copy(alpha = 0.75f), modifier = Modifier.size(18.dp))
+        Icon(AurixIcons.Autoplay, null, tint = Color.White.copy(alpha = 0.75f), modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
         Column {
             Text(tr(R.string.autoplay), style = MaterialTheme.typography.titleMedium, color = Color.White)
@@ -606,11 +606,11 @@ internal fun QueueRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (pick != null) {
-            if (pick) Icon(PrismIcons.CheckCircle, tr(R.string.picked), tint = Color.White, modifier = Modifier.size(22.dp))
+            if (pick) Icon(AurixIcons.CheckCircle, tr(R.string.picked), tint = Color.White, modifier = Modifier.size(22.dp))
             else Box(Modifier.size(22.dp).padding(2.dp).border(1.5.dp, Color.White.copy(alpha = 0.4f), CircleShape))
             Spacer(Modifier.width(8.dp))
         } else if (dragHandle != null) {
-            Icon(PrismIcons.DragHandle, tr(R.string.drag_to_reorder), tint = Color.White.copy(alpha = 0.4f), modifier = Modifier.size(20.dp).offset(x = (-4).dp).then(dragHandle))
+            Icon(AurixIcons.DragHandle, tr(R.string.drag_to_reorder), tint = Color.White.copy(alpha = 0.4f), modifier = Modifier.size(20.dp).offset(x = (-4).dp).then(dragHandle))
             Spacer(Modifier.width(4.dp))
         }
         AsyncImage(hiRes(com.aurix.studio.data.PlaylistCovers.artOf(song), 226), null, modifier = Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)).background(Color.White.copy(alpha = 0.08f)))
@@ -637,14 +637,14 @@ internal fun QueueRow(
             Spacer(Modifier.width(8.dp))
         }
         if (isCurrent) {
-            Icon(PrismIcons.Equalizer, tr(R.string.widget_now_playing), tint = Color.White, modifier = Modifier.size(18.dp))
+            Icon(AurixIcons.Equalizer, tr(R.string.widget_now_playing), tint = Color.White, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(10.dp))
         }
         if (onMore != null && pick == null) Box(Modifier.size(32.dp).clip(CircleShape).clickable(onClick = onMore), contentAlignment = Alignment.Center) {
-            Icon(PrismIcons.More, tr(R.string.more_for, song.title), tint = Color.White.copy(alpha = 0.55f), modifier = Modifier.size(18.dp))
+            Icon(AurixIcons.More, tr(R.string.more_for, song.title), tint = Color.White.copy(alpha = 0.55f), modifier = Modifier.size(18.dp))
         }
         if (onRemove != null && removeButton) Box(Modifier.size(32.dp).clip(CircleShape).clickable(onClick = onRemove), contentAlignment = Alignment.Center) {
-            Icon(PrismIcons.Close, tr(R.string.remove), tint = Color.White.copy(alpha = 0.55f), modifier = Modifier.size(18.dp))
+            Icon(AurixIcons.Close, tr(R.string.remove), tint = Color.White.copy(alpha = 0.55f), modifier = Modifier.size(18.dp))
         }
     }
 }

@@ -13,7 +13,7 @@ import androidx.compose.ui.test.performTextReplacement
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.ui.player.SleepTimerDialog
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -37,7 +37,7 @@ class SleepTimerCustomTest {
 
     private fun openDialog(onDismiss: () -> Unit = {}) {
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides c) {
                     SleepTimerDialog(onDismiss = onDismiss)
                 }

@@ -232,7 +232,7 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
     @Suppress("DEPRECATION")
     private fun verify(apk: File) {
         val info = context.packageManager.getPackageArchiveInfo(apk.path, 0) ?: error(tr(R.string.the_downloaded_file_isn_t_an))
-        if (info.packageName != context.packageName) error(tr(R.string.the_download_isn_t_prism))
+        if (info.packageName != context.packageName) error(tr(R.string.the_download_isn_t_aurix))
         val code = if (Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
         if (code <= BuildConfig.VERSION_CODE) error(tr(R.string.that_s_not_newer_than_this))
         val theirs = signers(context.packageManager.getPackageArchiveInfo(apk.path, signingFlag()))

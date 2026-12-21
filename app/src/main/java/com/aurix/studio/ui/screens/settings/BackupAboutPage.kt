@@ -112,7 +112,7 @@ internal fun diagnosticsAbout(about: String, canvas: String, selfTest: String?):
 internal fun diagnosticsShareIntent(uri: Uri): Intent {
     val send = Intent(Intent.ACTION_SEND).setType("text/plain")
         .putExtra(Intent.EXTRA_STREAM, uri)
-        .putExtra(Intent.EXTRA_SUBJECT, tr(R.string.prism_playback_diagnostics))
+        .putExtra(Intent.EXTRA_SUBJECT, tr(R.string.aurix_playback_diagnostics))
         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     send.clipData = ClipData.newRawUri(null, uri)
     return send
@@ -133,9 +133,9 @@ internal sealed interface UpdateCheck {
 internal fun updateCheckValue(check: UpdateCheck?, offered: String?): String = when (check) {
     UpdateCheck.Asking -> tr(R.string.asking_github)
     UpdateCheck.Current -> tr(R.string.you_re_up_to_date)
-    is UpdateCheck.Newer -> tr(R.string.prism_is_out_tap_below_to, check.version)
+    is UpdateCheck.Newer -> tr(R.string.aurix_is_out_tap_below_to, check.version)
     UpdateCheck.Unreachable -> tr(R.string.couldn_t_reach_github_try_again)
-    null -> if (offered != null) tr(R.string.prism_is_available, offered) else tr(R.string.prism, BuildConfig.VERSION_NAME)
+    null -> if (offered != null) tr(R.string.aurix_is_available, offered) else tr(R.string.aurix, BuildConfig.VERSION_NAME)
 }
 
 /**
@@ -191,7 +191,7 @@ internal fun BackupAboutContent(
         group(tr(R.string.about_updates)) {
             LinkRow(
                 tr(R.string.check_for_updates), value = updateCheckValue(check, offered?.version),
-                info = tr(R.string.prism_also_checks_on_its_own), enabled = check != UpdateCheck.Asking, action = true,
+                info = tr(R.string.aurix_also_checks_on_its_own), enabled = check != UpdateCheck.Asking, action = true,
             ) {
                 scope.launch {
                     check = UpdateCheck.Asking
@@ -215,10 +215,10 @@ internal fun BackupAboutContent(
             // 1.8.7.6 Support Prism (plan-1.8.7.6 §4.1 S1–S3): Ko-fi opens in the browser, Prism never contacts it; the
             // switch is the listener's word (nothing checks it) and turns every ask off; the names are shipped in the app.
             if (SupportAsks.enabled) {
-                LinkRow(tr(R.string.support_prism), value = KOFI, info = tr(R.string.support_prism_info), external = true) { SupportAsks.openKofi(uri) }
+                LinkRow(tr(R.string.support_aurix), value = KOFI, info = tr(R.string.support_aurix_info), external = true) { SupportAsks.openKofi(uri) }
                 SwitchRow(
-                    tr(R.string.i_ve_supported_prism), s.behavior.supported, info = tr(R.string.i_ve_supported_prism_info),
-                    icon = if (s.behavior.supported) com.aurix.studio.ui.theme.PrismIcons.Heart else null,
+                    tr(R.string.i_ve_supported_aurix), s.behavior.supported, info = tr(R.string.i_ve_supported_aurix_info),
+                    icon = if (s.behavior.supported) com.aurix.studio.ui.theme.AurixIcons.Heart else null,
                 ) { c.settings.setSupported(it) }
                 LinkRow(tr(R.string.supporters), value = tr(R.string.supporters_line)) { nav.go(Routes.SUPPORTERS) }
             }
@@ -243,7 +243,7 @@ internal fun BackupAboutContent(
                 LinkRow(
                     tr(R.string.last_crash),
                     value = tr(R.string.tap_to_share_its_details, DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(at))),
-                    info = tr(R.string.prism_closed_unexpectedly_what_went_wrong), action = true, onClick = shareDiagnostics,
+                    info = tr(R.string.aurix_closed_unexpectedly_what_went_wrong), action = true, onClick = shareDiagnostics,
                 )
                 LinkRow(tr(R.string.forget_crashes), action = true) { CrashLog.clear(context); crashAt = null }
             }
@@ -307,8 +307,8 @@ internal fun SupportersList(list: Supporters, openKofi: () -> Unit) {
         if (list.isEmpty) {
             com.aurix.studio.ui.screens.Group(tr(R.string.supporters), info = tr(R.string.supporters_info)) {
                 Box(Modifier.testTag(SupportersTags.EMPTY)) { com.aurix.studio.ui.screens.Note(tr(R.string.supporters_empty)) }
-                com.aurix.studio.ui.screens.Item(tr(R.string.support_prism), KOFI, onClick = openKofi) {
-                    androidx.compose.material3.Icon(com.aurix.studio.ui.theme.PrismIcons.OpenInNew, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                com.aurix.studio.ui.screens.Item(tr(R.string.support_aurix), KOFI, onClick = openKofi) {
+                    androidx.compose.material3.Icon(com.aurix.studio.ui.theme.AurixIcons.OpenInNew, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             return@Column
@@ -351,8 +351,8 @@ val backupAboutIndex: List<SettingEntry> by lazy {
         SettingEntry(page, backup, tr(R.string.back_up), tr(R.string.backup_export_save_move_new_phone)),
         SettingEntry(page, backup, tr(R.string.restore_from_a_backup), tr(R.string.import_move_new_phone)),
         SettingEntry(page, updates, tr(R.string.check_for_updates), tr(R.string.update_new_version)),
-        SettingEntry(page, about, tr(R.string.support_prism), KOFI + " " + tr(R.string.support_prism_keywords)).takeIf { SupportAsks.KOFI_URL.isNotBlank() },
-        SettingEntry(page, about, tr(R.string.i_ve_supported_prism), tr(R.string.i_ve_supported_prism_keywords)).takeIf { SupportAsks.KOFI_URL.isNotBlank() },
+        SettingEntry(page, about, tr(R.string.support_aurix), KOFI + " " + tr(R.string.support_aurix_keywords)).takeIf { SupportAsks.KOFI_URL.isNotBlank() },
+        SettingEntry(page, about, tr(R.string.i_ve_supported_aurix), tr(R.string.i_ve_supported_aurix_keywords)).takeIf { SupportAsks.KOFI_URL.isNotBlank() },
         SettingEntry(page, about, tr(R.string.supporters), tr(R.string.supporters_keywords)).takeIf { SupportAsks.KOFI_URL.isNotBlank() },
         // "Your data stays here" is the group's ⓘ now: its words still find About.
         SettingEntry(page, about, tr(R.string.source_code), tr(R.string.app_name) + " " + tr(R.string.version_github) + " privacy " + tr(R.string.your_data_stays_here)),

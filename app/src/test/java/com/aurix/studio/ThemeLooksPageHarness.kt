@@ -44,7 +44,7 @@ import com.aurix.studio.ui.screens.settings.SettingsTags
 import com.aurix.studio.ui.theme.Backdrop
 import com.aurix.studio.ui.theme.BackdropLayer
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertFalse
@@ -97,7 +97,7 @@ abstract class ThemeLooksPageHarness {
                 LocalContainer provides container, LocalNavigator provides Navigator(controller, openPlayer = {}),
                 LocalDensity provides Density(d.density, fontScale),
             ) {
-                PrismTheme(s, artworkColor = null) {
+                AurixTheme(s, artworkColor = null) {
                     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                         if (glass) BackdropLayer(Backdrop.SPECTRUM, null, 0.35f, motion = false, modifier = Modifier.fillMaxSize())
                         CompositionLocalProvider(LocalFrosted provides glass) {

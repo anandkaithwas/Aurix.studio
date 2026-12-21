@@ -2,7 +2,7 @@ package com.aurix.studio.download
 
 import android.content.Context
 import com.aurix.studio.AppContainer
-import com.aurix.studio.data.PrismLibrary
+import com.aurix.studio.data.AurixLibrary
 import com.aurix.studio.data.model.Song
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -67,7 +67,7 @@ object PlaylistDownloads {
     fun keptFor(playlistId: String, kept: Set<String>): String? = keepKey(playlistId).takeIf { it in kept }
 
     /** Whether a playlist can be kept: a mix is different every time it's opened. */
-    fun canKeep(id: String) = !PrismLibrary.isMix(id) && keepKey(id) != "LM"
+    fun canKeep(id: String) = !AurixLibrary.isMix(id) && keepKey(id) != "LM"
 
     /** A YouTube playlist is read again at most this often by itself, since each read is a request. */
     const val READ_GAP_MS = 60 * 60_000L
@@ -139,7 +139,7 @@ class KeptPlaylists(private val c: AppContainer) {
             val e = reads.edit()
             for (id in lists) {
                 // One of Prism's own says what's on it. A YouTube one isn't asked here: its next read drops what isn't.
-                val mine = id.startsWith(PrismLibrary.PREFIX)
+                val mine = id.startsWith(AurixLibrary.PREFIX)
                 if (mine && c.prismLibrary.list(id)?.songs?.any { it.id in ids || standIns[it.id] in ids } != true) continue
                 e.putStringSet(DELETED + id, deleted(id) + ids)
             }
@@ -175,7 +175,7 @@ class KeptPlaylists(private val c: AppContainer) {
         launch {
             c.prismLibrary.lists.drop(1).collectLatest {
                 delay(2_000)
-                if (mayFetch()) kept().filter { it.startsWith(PrismLibrary.PREFIX) }.forEach { id -> runCatching { sync(id) } }
+                if (mayFetch()) kept().filter { it.startsWith(AurixLibrary.PREFIX) }.forEach { id -> runCatching { sync(id) } }
             }
         }
     }
@@ -209,7 +209,7 @@ class KeptPlaylists(private val c: AppContainer) {
     private suspend fun sync(id: String, now: Boolean = false, since: Int = stops) {
         if (!mayFetch()) return
         var whole = true
-        val songs = if (id.startsWith(PrismLibrary.PREFIX)) {
+        val songs = if (id.startsWith(AurixLibrary.PREFIX)) {
             // One of Prism's own, deleted: nothing left to keep.
             val list = c.prismLibrary.list(id)
             if (list == null) set(id, false)

@@ -61,8 +61,8 @@ import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalIsDark
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismUi
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixUi
 import com.aurix.studio.ui.theme.ThemeColors
 import com.aurix.studio.ui.theme.isAppDark
 import com.aurix.studio.ui.theme.prismTypography
@@ -82,7 +82,7 @@ private const val PHONE_DP = 360f
 fun LookTheme(s: AppSettings, dark: Boolean, content: @Composable (ThemeColors) -> Unit) {
     val c = rememberColors(s, dark)
     val typography = remember(s.fontChoice, s.fontStamp, s.type) { com.aurix.studio.ui.theme.appTypography(s) }
-    val ui = remember(s.corners, s.shapes, s.uiDensity, s.cardSize, s.titleSize, s.reduceMotion) { PrismUi.from(s) }
+    val ui = remember(s.corners, s.shapes, s.uiDensity, s.cardSize, s.titleSize, s.reduceMotion) { AurixUi.from(s) }
     val density = LocalDensity.current
     CompositionLocalProvider(
         LocalAppSettings provides s, LocalIsDark provides dark, LocalUi provides ui,
@@ -187,7 +187,7 @@ fun MiniPlayerScreen(c: ThemeColors, song: Song?) {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = if (centred) Alignment.CenterHorizontally else Alignment.Start) {
                     val big = MaterialTheme.typography.headlineSmall.let { it.copy(fontSize = it.fontSize * s.player.titleSize.scale) }
                     Text(song?.title ?: tr(R.string.northern_lights), style = big, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(song?.artistText ?: tr(R.string.prism_sample), style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.7f), maxLines = 1)
+                    Text(song?.artistText ?: tr(R.string.aurix_sample), style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.7f), maxLines = 1)
                 }
             }
             if (layout == com.aurix.studio.data.prefs.PlayerLayout.LYRICS) {
@@ -245,9 +245,9 @@ fun MiniPlayerScreen(c: ThemeColors, song: Song?) {
                             com.aurix.studio.data.prefs.DeckPart.TRANSPORT -> {
                                 Spacer(Modifier.height(20.dp))
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(PrismIcons.Previous, null, Modifier.size(34.dp), tint = Color.White)
+                                    Icon(AurixIcons.Previous, null, Modifier.size(34.dp), tint = Color.White)
                                     PreviewPlay(s, c, 76.dp)
-                                    Icon(PrismIcons.Next, null, Modifier.size(34.dp), tint = Color.White)
+                                    Icon(AurixIcons.Next, null, Modifier.size(34.dp), tint = Color.White)
                                 }
                             }
                             com.aurix.studio.data.prefs.DeckPart.VOLUME -> if (s.shows(com.aurix.studio.data.prefs.PlayerPart.VOLUME)) {
@@ -277,15 +277,15 @@ fun MiniPlayerScreen(c: ThemeColors, song: Song?) {
 @Composable
 private fun PreviewPlay(s: AppSettings, c: ThemeColors, size: Dp) {
     when (s.transportStyle) {
-        TransportStyle.GLYPHS -> Icon(PrismIcons.Pause, null, Modifier.size(size * 0.68f), tint = Color.White)
+        TransportStyle.GLYPHS -> Icon(AurixIcons.Pause, null, Modifier.size(size * 0.68f), tint = Color.White)
         TransportStyle.BUTTON -> Box(
             Modifier.size(size).clip(CircleShape).background(Color.White).border(2.dp, Brush.sweepGradient(c.ring), CircleShape),
             contentAlignment = Alignment.Center,
-        ) { Icon(PrismIcons.Pause, null, Modifier.size(size * 0.45f), tint = Color.Black) }
+        ) { Icon(AurixIcons.Pause, null, Modifier.size(size * 0.45f), tint = Color.Black) }
         TransportStyle.OUTLINE -> Box(
             Modifier.size(size).clip(CircleShape).border(1.5.dp, Brush.sweepGradient(c.ring), CircleShape),
             contentAlignment = Alignment.Center,
-        ) { Icon(PrismIcons.Pause, null, Modifier.size(size * 0.45f), tint = Color.White) }
+        ) { Icon(AurixIcons.Pause, null, Modifier.size(size * 0.45f), tint = Color.White) }
     }
 }
 

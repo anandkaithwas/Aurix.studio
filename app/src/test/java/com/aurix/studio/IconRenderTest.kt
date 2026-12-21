@@ -18,7 +18,7 @@ import androidx.compose.ui.graphics.vector.toPath
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -26,15 +26,15 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
-/** Draws Prism's own icons (PrismIcons) large, light on dark and dark on light, onto app/build/icon-previews/icons.png. */
+/** Draws Prism's own icons (AurixIcons) large, light on dark and dark on light, onto app/build/icon-previews/icons.png. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34])
 class IconRenderTest {
-    /** Every icon in PrismIcons, in the order they're declared. */
-    private val icons: List<ImageVector> = PrismIcons::class.java.declaredFields
+    /** Every icon in AurixIcons, in the order they're declared. */
+    private val icons: List<ImageVector> = AurixIcons::class.java.declaredFields
         .filter { it.type == ImageVector::class.java }
-        .map { f -> f.isAccessible = true; f.get(PrismIcons) as ImageVector }
+        .map { f -> f.isAccessible = true; f.get(AurixIcons) as ImageVector }
 
     /** [v] as Compose draws it (fill strength included), its lines scaled by [weight] relative to the built one. */
     private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawIcon(v: ImageVector, color: Color, weight: Float = 1f) {
@@ -58,8 +58,8 @@ class IconRenderTest {
      */
     @Test
     fun reviewSheets() {
-        val named = PrismIcons::class.java.declaredFields.filter { it.type == ImageVector::class.java }
-            .map { f -> f.isAccessible = true; f.name to (f.get(PrismIcons) as ImageVector) }
+        val named = AurixIcons::class.java.declaredFields.filter { it.type == ImageVector::class.java }
+            .map { f -> f.isAccessible = true; f.name to (f.get(AurixIcons) as ImageVector) }
         val measurer = androidx.compose.ui.text.TextMeasurer(
             androidx.compose.ui.text.font.createFontFamilyResolver(org.robolectric.RuntimeEnvironment.getApplication()), Density(1f), LayoutDirection.Ltr,
         )
@@ -113,8 +113,8 @@ class IconRenderTest {
      */
     @Test
     fun generatedPacks() {
-        val names = com.aurix.studio.ui.theme.PrismIconData.names.toList()
-        val packs = listOf(com.aurix.studio.ui.theme.IconPack.PRISM, com.aurix.studio.ui.theme.IconPack.FACET, com.aurix.studio.ui.theme.IconPack.DOTS, com.aurix.studio.ui.theme.IconPack.CLASSIC)
+        val names = com.aurix.studio.ui.theme.AurixIconData.names.toList()
+        val packs = listOf(com.aurix.studio.ui.theme.IconPack.AURIX, com.aurix.studio.ui.theme.IconPack.FACET, com.aurix.studio.ui.theme.IconPack.DOTS, com.aurix.studio.ui.theme.IconPack.CLASSIC)
         val measurer = androidx.compose.ui.text.TextMeasurer(
             androidx.compose.ui.text.font.createFontFamilyResolver(org.robolectric.RuntimeEnvironment.getApplication()), Density(1f), LayoutDirection.Ltr,
         )
@@ -130,7 +130,7 @@ class IconRenderTest {
                 val y = (i / cols) * cellH + 40f
                 drawText(measurer.measure(name, label), Color(0x99EEEEF5), Offset(x, y))
                 packs.forEachIndexed { k, p ->
-                    val v = PrismIcons.preview(name, com.aurix.studio.ui.theme.IconFill.OUTLINE, p)
+                    val v = AurixIcons.preview(name, com.aurix.studio.ui.theme.IconFill.OUTLINE, p)
                     translate(x + k * 90f, y + 26f) { scale(3f, Offset.Zero) { drawIcon(v, Color(0xFFEEEEF5)) } }
                 }
             }
@@ -140,7 +140,7 @@ class IconRenderTest {
     }
 
     /**
-     * A few icons in each Settings → Appearance → Icons style (#19), as `PrismIcons.line` draws them: Thin / Regular /
+     * A few icons in each Settings → Appearance → Icons style (#19), as `AurixIcons.line` draws them: Thin / Regular /
      * Bold, rounded and square, onto icon-previews/icon-styles.png.
      */
     @Test
@@ -189,12 +189,12 @@ class IconRenderTest {
      */
     @Test
     fun cupertinoPack() {
-        val holder = PrismIcons::class.java.declaredClasses.first { it.simpleName == "Cupertino" }
+        val holder = AurixIcons::class.java.declaredClasses.first { it.simpleName == "Cupertino" }
         val instance = holder.getDeclaredField("INSTANCE").apply { isAccessible = true }.get(null)
         val pack = holder.declaredFields.filter { it.type == ImageVector::class.java }
             .map { f -> f.isAccessible = true; f.name to (f.get(instance) as ImageVector) }
-        val base = PrismIcons::class.java.declaredFields.filter { it.type == ImageVector::class.java }
-            .associate { f -> f.isAccessible = true; f.name to (f.get(PrismIcons) as ImageVector) }
+        val base = AurixIcons::class.java.declaredFields.filter { it.type == ImageVector::class.java }
+            .associate { f -> f.isAccessible = true; f.name to (f.get(AurixIcons) as ImageVector) }
         val cell = 110
         val cols = 4 // pairs per row
         val rows = (pack.size + cols - 1) / cols

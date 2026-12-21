@@ -89,7 +89,7 @@ import coil3.toBitmap
 import com.aurix.studio.ui.theme.AccentSwatches
 import com.aurix.studio.ui.theme.ColorMath
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.theme.rememberHaptics
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -140,7 +140,7 @@ fun ColorPickerSheet(
     val recent by c.savedColors.recent.collectAsState()
     val saved by c.savedColors.saved.collectAsState()
 
-    PrismSheet(onDismiss) { close ->
+    AurixSheet(onDismiss) { close ->
         Column(
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 16.dp).navigationBarsPadding(),
             verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -155,7 +155,7 @@ fun ColorPickerSheet(
                 }
                 val starred = color in saved
                 Icon(
-                    if (starred) PrismIcons.StarFilled else PrismIcons.Star, if (starred) tr(R.string.remove_from_saved_colors) else tr(R.string.save_this_color),
+                    if (starred) AurixIcons.StarFilled else AurixIcons.Star, if (starred) tr(R.string.remove_from_saved_colors) else tr(R.string.save_this_color),
                     Modifier.size(44.dp).clip(CircleShape).clickable { c.savedColors.setSaved(color, !starred) }.padding(10.dp),
                     tint = if (starred) scheme.onSurface else scheme.onSurfaceVariant,
                 )
@@ -180,11 +180,11 @@ fun ColorPickerSheet(
 
             Readability(color)
             note?.invoke(color)?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant) }
-            reset?.let { (label, action) -> PrismTextButton({ close { action() } }, Modifier.fillMaxWidth()) { Text(label) } }
+            reset?.let { (label, action) -> AurixTextButton({ close { action() } }, Modifier.fillMaxWidth()) { Text(label) } }
 
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                PrismOutlinedButton({ close {} }, Modifier.weight(1f)) { Text(tr(R.string.cancel)) }
-                PrismButton({
+                AurixOutlinedButton({ close {} }, Modifier.weight(1f)) { Text(tr(R.string.cancel)) }
+                AurixButton({
                     c.savedColors.used(color)
                     close { onPick(color) }
                 }, Modifier.weight(1f)) { Text(tr(R.string.use_this_color)) }
@@ -315,7 +315,7 @@ private fun HexField(color: Int, onColor: (Int) -> Unit) {
         bad = parsed == null && t.trim().removePrefix("#").length >= 6
         if (parsed != null && (t.trim().removePrefix("#").length == 6 || t.trim().removePrefix("#").length == 8 || t.trim().removePrefix("#").length == 3)) onColor(parsed or (0xFF shl 24))
     }
-    PrismTextField(
+    AurixTextField(
         text, ::take, Modifier.fillMaxWidth(), singleLine = true,
         label = { Text(tr(R.string.color_code)) },
         placeholder = { Text("#3A86FF") },
@@ -325,7 +325,7 @@ private fun HexField(color: Int, onColor: (Int) -> Unit) {
         keyboardActions = KeyboardActions(onDone = { ColorMath.parseHex(text)?.let { onColor(it or (0xFF shl 24)) } }),
         trailingIcon = {
             Icon(
-                PrismIcons.Copy, tr(R.string.paste_a_color_code),
+                AurixIcons.Copy, tr(R.string.paste_a_color_code),
                 Modifier.size(44.dp).clip(CircleShape).clickable { clipboard.getText()?.text?.let { take(it.trim().take(12)) } }.padding(11.dp),
             )
         },
@@ -357,7 +357,7 @@ private fun Eyedropper(onColor: (Int) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Eyebrow(tr(R.string.take_a_color_from))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            PrismChip(false, { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }, tr(R.string.a_photo), icon = PrismIcons.Photo)
+            AurixChip(false, { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }, tr(R.string.a_photo), icon = AurixIcons.Photo)
         }
         if (cover.isNotEmpty()) SwatchRow(tr(R.string.what_s_playing), cover, onColor)
         if (wallpaper.isNotEmpty()) SwatchRow(tr(R.string.your_wallpaper), wallpaper, onColor)
@@ -397,7 +397,7 @@ private fun Dot(color: Int, selected: Boolean, onClick: () -> Unit) {
             .semantics { contentDescription = ColorMath.toHex(color) }
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) { if (selected) Icon(PrismIcons.Check, null, Modifier.size(16.dp), tint = if (light) Color.Black else Color.White) }
+    ) { if (selected) Icon(AurixIcons.Check, null, Modifier.size(16.dp), tint = if (light) Color.Black else Color.White) }
 }
 
 /** How the color reads as text on a dark page and a light one, and what text reads on it. */
@@ -450,7 +450,7 @@ private fun PhotoDropper(bitmap: Bitmap, onDismiss: () -> Unit, onPick: (Int) ->
     Dialog(onDismiss, DialogProperties(usePlatformDefaultWidth = false)) {
         Column(Modifier.fillMaxSize().background(Color.Black).navigationBarsPadding()) {
             Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                RoundAction(PrismIcons.Close, tr(R.string.close), glass = true, onClick = onDismiss)
+                RoundAction(AurixIcons.Close, tr(R.string.close), glass = true, onClick = onDismiss)
                 Text(tr(R.string.tap_or_drag_to_pick_a), Modifier.weight(1f).padding(horizontal = 12.dp), color = Color.White, style = MaterialTheme.typography.bodyMedium)
             }
             Box(

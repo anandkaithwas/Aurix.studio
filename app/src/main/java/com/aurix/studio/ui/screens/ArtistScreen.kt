@@ -3,7 +3,7 @@ package com.aurix.studio.ui.screens
 import com.aurix.studio.R
 import com.aurix.studio.tr
 import com.aurix.studio.trp
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -106,7 +106,7 @@ import com.aurix.studio.ui.components.FrostedPanel
 import com.aurix.studio.ui.components.ScrollEdge
 import com.aurix.studio.ui.components.ItemCarousel
 import com.aurix.studio.ui.components.LoadingState
-import com.aurix.studio.ui.components.PrismSheet
+import com.aurix.studio.ui.components.AurixSheet
 import com.aurix.studio.ui.components.SectionHeader
 import com.aurix.studio.ui.components.ShareSheet
 import com.aurix.studio.ui.components.ShareTarget
@@ -361,7 +361,7 @@ private fun ArtistContent(opened: ArtistOpened, bottomPadding: Dp) {
                     )
                 }
                 if (opened.fromPhone && page.shelves.isEmpty()) item("nothing") {
-                    com.aurix.studio.ui.components.EmptyState(PrismIcons.CloudOff, page.name, tr(R.string.artist_nothing_on_phone, page.name))
+                    com.aurix.studio.ui.components.EmptyState(AurixIcons.CloudOff, page.name, tr(R.string.artist_nothing_on_phone, page.name))
                 }
                 latestRelease(sections)?.takeIf { !offline || it.id in reachable }?.let { latest ->
                     item("latest") { Spotlight(latest, offline, onOpen = { open(latest) }) }
@@ -505,11 +505,11 @@ private fun Hero(
         }
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            HeroButton(PrismIcons.Info, tr(R.string.about, page.name), onClick = onInfo)
+            HeroButton(AurixIcons.Info, tr(R.string.about, page.name), onClick = onInfo)
             PlayCapsule(onPlay)
-            HeroButton(PrismIcons.Shuffle, tr(R.string.shuffle_2, page.name), onClick = onShuffle)
+            HeroButton(AurixIcons.Shuffle, tr(R.string.shuffle_2, page.name), onClick = onShuffle)
             HeroButton(
-                if (favorite) PrismIcons.StarFilled else PrismIcons.Star, if (favorite) tr(R.string.remove_from_favorites) else tr(R.string.add_to_favorites),
+                if (favorite) AurixIcons.StarFilled else AurixIcons.Star, if (favorite) tr(R.string.remove_from_favorites) else tr(R.string.add_to_favorites),
                 tint = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface, onClick = onFavorite,
             )
         }
@@ -538,7 +538,7 @@ private fun PlayCapsule(onClick: () -> Unit) {
         Modifier.height(50.dp).width(146.dp).clip(RoundedCornerShape(25.dp)).background(bg).clickable(onClick = onClick),
         horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(PrismIcons.Play, null, Modifier.size(26.dp), tint = fg)
+        Icon(AurixIcons.Play, null, Modifier.size(26.dp), tint = fg)
         Spacer(Modifier.width(4.dp))
         Text(tr(R.string.widget_play), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium, color = fg)
     }
@@ -578,35 +578,35 @@ internal fun ArtistTopBar(
                 page.name, Modifier.align(Alignment.Center).padding(horizontal = 112.dp).graphicsLayer { alpha = solid() },
                 style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
-            com.aurix.studio.ui.components.RoundAction(PrismIcons.ArrowBack, tr(R.string.back), Modifier.align(Alignment.CenterStart).padding(start = 12.dp), glass = true) { nav.back() }
+            com.aurix.studio.ui.components.RoundAction(AurixIcons.ArrowBack, tr(R.string.back), Modifier.align(Alignment.CenterStart).padding(start = 12.dp), glass = true) { nav.back() }
             Row(Modifier.align(Alignment.CenterEnd).padding(end = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (hasMix) com.aurix.studio.ui.components.RoundAction(PrismIcons.Radio, tr(R.string.start_mix, page.name), glass = true, onClick = onMix)
+                if (hasMix) com.aurix.studio.ui.components.RoundAction(AurixIcons.Radio, tr(R.string.start_mix, page.name), glass = true, onClick = onMix)
                 Box {
-                    com.aurix.studio.ui.components.RoundAction(PrismIcons.More, tr(R.string.more), glass = true) { menu = true }
+                    com.aurix.studio.ui.components.RoundAction(AurixIcons.More, tr(R.string.more), glass = true) { menu = true }
                     DropdownMenu(menu, { menu = false }) {
-                        if (shareable) DropdownMenuItem({ Text(tr(R.string.share_artist)) }, { menu = false; onShare() }, leadingIcon = { Icon(PrismIcons.Share, null) })
+                        if (shareable) DropdownMenuItem({ Text(tr(R.string.share_artist)) }, { menu = false; onShare() }, leadingIcon = { Icon(AurixIcons.Share, null) })
                         DropdownMenuItem(
                             { Text(if (favorite) tr(R.string.remove_from_favorites) else tr(R.string.add_to_favorites)) }, { menu = false; onFavorite() },
-                            leadingIcon = { Icon(if (favorite) PrismIcons.StarFilled else PrismIcons.Star, null) },
+                            leadingIcon = { Icon(if (favorite) AurixIcons.StarFilled else AurixIcons.Star, null) },
                         )
-                        DropdownMenuItem({ Text(tr(R.string.signature_style)) }, { menu = false; onSignature() }, leadingIcon = { Icon(PrismIcons.Signature, null) })
-                        DropdownMenuItem({ Text(tr(R.string.page_color)) }, { menu = false; onColor() }, leadingIcon = { Icon(PrismIcons.Palette, null) })
+                        DropdownMenuItem({ Text(tr(R.string.signature_style)) }, { menu = false; onSignature() }, leadingIcon = { Icon(AurixIcons.Signature, null) })
+                        DropdownMenuItem({ Text(tr(R.string.page_color)) }, { menu = false; onColor() }, leadingIcon = { Icon(AurixIcons.Palette, null) })
                         // Never in radios, autoplay, Smart Shuffle, mixes or Smart Downloads (Settings → Library & Replay → Exclusions).
                         DropdownMenuItem(
                             { Text(tr(R.string.use_your_own_photo)) },
                             { menu = false; picker.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                            leadingIcon = { Icon(PrismIcons.Photo, null) },
+                            leadingIcon = { Icon(AurixIcons.Photo, null) },
                         )
                         if (ownPhoto) DropdownMenuItem(
                             { Text(tr(R.string.use_youtube_s_photo)) }, { menu = false; c.covers.reset(photoKey) },
-                            leadingIcon = { Icon(PrismIcons.History, null) },
+                            leadingIcon = { Icon(AurixIcons.History, null) },
                         )
                         val excluded by c.exclusions.artists.collectAsState()
                         val out = excluded.any { it.id == page.id || it.name.equals(page.name, true) }
                         DropdownMenuItem(
                             { Text(if (out) tr(R.string.play_this_artist_again) else tr(R.string.don_t_play_this_artist)) },
                             { menu = false; c.exclusions.setArtist(com.aurix.studio.data.foryou.Excluded(page.id, page.name, page.thumbnail), !out) },
-                            leadingIcon = { Icon(PrismIcons.Block, null) },
+                            leadingIcon = { Icon(AurixIcons.Block, null) },
                         )
                     }
                 }
@@ -656,7 +656,7 @@ private fun Spotlight(item: AlbumItem, offline: Boolean, onOpen: () -> Unit) {
             }
             Spacer(Modifier.width(8.dp))
             Box(
-                Modifier.size(44.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onSurface).border(1.5.dp, com.aurix.studio.ui.theme.PrismTokens.spectrumRing(), CircleShape)
+                Modifier.size(44.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onSurface).border(1.5.dp, com.aurix.studio.ui.theme.AurixTokens.spectrumRing(), CircleShape)
                     .clickable(onClickLabel = tr(R.string.play, item.title)) {
                         scope.launch {
                             val songs = release ?: if (offline) emptyList() else runCatching { c.ytm.album(item.id).songs }.getOrNull().orEmpty()
@@ -664,7 +664,7 @@ private fun Spotlight(item: AlbumItem, offline: Boolean, onOpen: () -> Unit) {
                         }
                     },
                 contentAlignment = Alignment.Center,
-            ) { Icon(PrismIcons.Play, tr(R.string.widget_play), tint = MaterialTheme.colorScheme.surface) }
+            ) { Icon(AurixIcons.Play, tr(R.string.widget_play), tint = MaterialTheme.colorScheme.surface) }
         }
     }
 }
@@ -720,7 +720,7 @@ private fun TopSongsGrid(songs: List<Song>, title: String, ready: Set<String>? =
                             )
                         }
                         IconButton(onClick = { menuFor = s }, Modifier.size(36.dp)) {
-                            Icon(PrismIcons.More, tr(R.string.more), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Icon(AurixIcons.More, tr(R.string.more), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                     if (i < columns[col].lastIndex) HorizontalDivider(Modifier.padding(start = 60.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
@@ -748,7 +748,7 @@ private fun CardRow(items: List<BrowseItem>, width: Dp, aspect: Float = 1f, roun
                     LocalContainer.current.covers.art(item), Modifier.fillMaxWidth().aspectRatio(aspect),
                     if (round) ui.artistArt else ui.albumArt,
                     size = if (aspect > 1f) 720 else 544,
-                    placeholderIcon = if (item is ArtistItem) PrismIcons.Person else PrismIcons.Play,
+                    placeholderIcon = if (item is ArtistItem) AurixIcons.Person else AurixIcons.Play,
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
@@ -877,19 +877,19 @@ private fun AboutCard(page: ArtistPage, genre: String?, onOpen: () -> Unit) {
 /** The Info button: the whole biography and the facts, with the artist's actions at hand. */
 @Composable
 private fun InfoSheet(page: ArtistPage, genre: String?, favorite: Boolean, onFavorite: () -> Unit, onShare: () -> Unit, onDismiss: () -> Unit) {
-    PrismSheet(onDismiss = onDismiss) {
+    AurixSheet(onDismiss = onDismiss) {
         Column(Modifier.heightIn(max = 620.dp).verticalScroll(rememberScrollState()).padding(start = 22.dp, end = 22.dp, bottom = 28.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Artwork(page.thumbnail, Modifier.size(56.dp), CircleShape, size = 226, placeholderIcon = PrismIcons.Person)
+                Artwork(page.thumbnail, Modifier.size(56.dp), CircleShape, size = 226, placeholderIcon = AurixIcons.Person)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     Text(page.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     page.subscribers?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
                 IconButton(onClick = onFavorite) {
-                    Icon(if (favorite) PrismIcons.StarFilled else PrismIcons.Star, if (favorite) tr(R.string.remove_from_favorites) else tr(R.string.add_to_favorites), tint = MaterialTheme.colorScheme.primary)
+                    Icon(if (favorite) AurixIcons.StarFilled else AurixIcons.Star, if (favorite) tr(R.string.remove_from_favorites) else tr(R.string.add_to_favorites), tint = MaterialTheme.colorScheme.primary)
                 }
-                IconButton(onClick = onShare) { Icon(PrismIcons.Share, tr(R.string.share_artist)) }
+                IconButton(onClick = onShare) { Icon(AurixIcons.Share, tr(R.string.share_artist)) }
             }
             facts(page, genre).forEach { (k, v) ->
                 HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
@@ -911,7 +911,7 @@ private fun SignatureSheet(page: ArtistPage, genre: String?, onDismiss: () -> Un
     val signatures by c.artistPrefs.signatures.collectAsState()
     val chosen = signatures[page.id]
     val auto = remember(page.id, genre) { ArtistTypography.forArtist(page.id, genre, ArtistTypography.parseAudience(page.subscribers)) }
-    PrismSheet(onDismiss = onDismiss) {
+    AurixSheet(onDismiss = onDismiss) {
         Column(Modifier.padding(horizontal = 22.dp)) {
             Text(tr(R.string.signature), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium)
             Text(
@@ -941,7 +941,7 @@ private fun SignatureOption(name: String, label: String, type: com.aurix.studio.
             Eyebrow(label)
             SignatureSample(name, type, Modifier.padding(top = 2.dp))
         }
-        if (selected) Icon(PrismIcons.Check, tr(R.string.chosen), tint = MaterialTheme.colorScheme.primary)
+        if (selected) Icon(AurixIcons.Check, tr(R.string.chosen), tint = MaterialTheme.colorScheme.primary)
     }
 }
 
@@ -1037,7 +1037,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.releaseGrid(
             Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
         ) {
-            ReleaseSort.entries.forEach { s -> com.aurix.studio.ui.components.PrismChip(sort == s, { onSort(s) }, s.label) }
+            ReleaseSort.entries.forEach { s -> com.aurix.studio.ui.components.AurixChip(sort == s, { onSort(s) }, s.label) }
             Spacer(Modifier.weight(1f))
             Text(
                 trp(R.plurals.n_releases, items.size),
@@ -1085,7 +1085,7 @@ private fun ReleaseCard(item: BrowseItem, modifier: Modifier, open: (BrowseItem)
     ) {
         Artwork(
             LocalContainer.current.covers.art(item), Modifier.fillMaxWidth().aspectRatio(1f), ui.albumArt,
-            size = 720, placeholderIcon = PrismIcons.Play,
+            size = 720, placeholderIcon = AurixIcons.Play,
         )
         Spacer(Modifier.height(8.dp))
         Text(

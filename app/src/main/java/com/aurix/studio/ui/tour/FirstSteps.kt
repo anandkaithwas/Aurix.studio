@@ -37,10 +37,10 @@ import com.aurix.studio.R
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.tr
 import com.aurix.studio.ui.Routes
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.screens.settings.SettingsPageId
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 
 /*
  * First steps (1.8.8, plan-tour.md §3 B): a new install's tour, five things done for real on the coach ([Coach]), about a
@@ -219,11 +219,11 @@ fun FirstStepsClosing(onGuide: () -> Unit, onDone: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Box(Modifier.size(56.dp).clip(CircleShape).background(scheme.primary.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
-                Icon(PrismIcons.Spatial, null, tint = scheme.primary)
+                Icon(AurixIcons.Spatial, null, tint = scheme.primary)
             }
             Text(text, style = MaterialTheme.typography.titleMedium, color = scheme.onSurface, textAlign = TextAlign.Center)
-            PrismButton(onClick = onGuide, modifier = Modifier.fillMaxWidth().testTag(FIRST_STEPS_GUIDE_TAG)) { Text(tr(R.string.first_steps_open_guide)) }
-            PrismTextButton(onClick = onDone, modifier = Modifier.fillMaxWidth().testTag(FIRST_STEPS_DONE_TAG)) { Text(tr(R.string.done), color = scheme.onSurfaceVariant) }
+            AurixButton(onClick = onGuide, modifier = Modifier.fillMaxWidth().testTag(FIRST_STEPS_GUIDE_TAG)) { Text(tr(R.string.first_steps_open_guide)) }
+            AurixTextButton(onClick = onDone, modifier = Modifier.fillMaxWidth().testTag(FIRST_STEPS_DONE_TAG)) { Text(tr(R.string.done), color = scheme.onSurfaceVariant) }
         }
     }
 }

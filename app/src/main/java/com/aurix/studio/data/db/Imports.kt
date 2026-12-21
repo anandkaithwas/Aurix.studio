@@ -103,7 +103,7 @@ data class ImportSummary(val origin: String, val plays: Int, val firstAt: Long?,
 data class StatusCount(val status: String, val n: Int)
 
 /** A Prism play with its song's name, to tell an imported play that is really one of Prism's own. */
-data class PrismPlayName(val songId: String, val timestamp: Long, val title: String, val primaryArtist: String, val artistName: String)
+data class AurixPlayName(val songId: String, val timestamp: Long, val title: String, val primaryArtist: String, val artistName: String)
 
 @Dao
 interface ImportDao {
@@ -210,7 +210,7 @@ interface ImportDao {
         """SELECT e.songId AS songId, e.timestamp AS timestamp, s.title AS title, s.primaryArtist AS primaryArtist, s.artistName AS artistName
            FROM play_events e JOIN songs s ON s.id = e.songId WHERE e.timestamp BETWEEN :from AND :to"""
     )
-    suspend fun prismPlays(from: Long, to: Long): List<PrismPlayName>
+    suspend fun prismPlays(from: Long, to: Long): List<AurixPlayName>
 
     @Query("SELECT COUNT(*) FROM imported_plays WHERE matchedId IS NOT NULL AND playedMs >= 10000 AND origin IN (:origins)")
     suspend fun countedCount(origins: List<String>): Int
@@ -219,7 +219,7 @@ interface ImportDao {
 /**
  * Replay's and Rewind's numbers over [CountedPlay]: the same questions as [PlayEventDao]'s, asked of the sources in
  * `o` ("prism" and the imported ones the listener counts). With only "prism" each answers exactly what PlayEventDao's
- * does; Replay asks PlayEventDao itself then ([com.aurix.studio.data.imports.PrismPlays]).
+ * does; Replay asks PlayEventDao itself then ([com.aurix.studio.data.imports.AurixPlays]).
  */
 @Dao
 interface CountedPlayDao {

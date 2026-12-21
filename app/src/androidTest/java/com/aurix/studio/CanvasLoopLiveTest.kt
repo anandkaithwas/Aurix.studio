@@ -77,7 +77,7 @@ class CanvasLoopLiveTest {
         withContext(Dispatchers.Main) { c.player.playQueue(listOf(song), 0, QueueSource(QueueKind.SINGLE, "test")) }
         Fixture.context.startActivity(
             android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("prism://player"))
-                .setClass(Fixture.context, PrismActivity::class.java)
+                .setClass(Fixture.context, AurixActivity::class.java)
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP),
         )
         delay(3_000)
@@ -124,7 +124,7 @@ class CanvasLoopLiveTest {
             withContext(Dispatchers.Main) { c.player.playQueue(listOf(song), 0, QueueSource(QueueKind.SINGLE, "test")) }
             if (i == 0) Fixture.context.startActivity(
                 android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("prism://player"))
-                    .setClass(Fixture.context, PrismActivity::class.java)
+                    .setClass(Fixture.context, AurixActivity::class.java)
                     .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP),
             )
             while (System.currentTimeMillis() < asked + 45_000 && CanvasStats.showing?.startsWith("file://") != true) delay(100)
@@ -171,7 +171,7 @@ class CanvasLoopLiveTest {
             withContext(Dispatchers.Main) { c.player.playQueue(listOf(song), 0, QueueSource(QueueKind.SINGLE, "test")) }
             Fixture.context.startActivity(
                 android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("prism://player"))
-                    .setClass(Fixture.context, PrismActivity::class.java)
+                    .setClass(Fixture.context, AurixActivity::class.java)
                     .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP),
             )
             val end = System.currentTimeMillis() + 60_000
@@ -226,7 +226,7 @@ class CanvasLoopLiveTest {
         withContext(Dispatchers.Main) { c.player.playQueue(listOf(song), 0, QueueSource(QueueKind.SINGLE, "test")) }
         Fixture.context.startActivity(
             android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("prism://player"))
-                .setClass(Fixture.context, PrismActivity::class.java)
+                .setClass(Fixture.context, AurixActivity::class.java)
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP),
         )
         // The loop is found, fetched and on screen (the budget for a song met for the first time on Wi-Fi is 3 s; the
@@ -287,7 +287,7 @@ class CanvasLoopLiveTest {
         withContext(Dispatchers.Main) { c.player.playQueue(listOf(song), 0, QueueSource(QueueKind.SINGLE, "test")) }
         Fixture.context.startActivity(
             android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("prism://player"))
-                .setClass(Fixture.context, PrismActivity::class.java)
+                .setClass(Fixture.context, AurixActivity::class.java)
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP),
         )
         val end = System.currentTimeMillis() + 60_000

@@ -2,11 +2,11 @@ package com.aurix.studio.ui.screens
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismOutlinedButton
-import com.aurix.studio.ui.components.PrismSwitch
-import com.aurix.studio.ui.components.PrismTextButton
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixOutlinedButton
+import com.aurix.studio.ui.components.AurixSwitch
+import com.aurix.studio.ui.components.AurixTextButton
+import com.aurix.studio.ui.theme.AurixIcons
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -45,7 +45,7 @@ import com.aurix.studio.ui.theme.LocalContainer
 import kotlinx.coroutines.launch
 import java.io.File
 
-private fun backupName() = tr(R.string.prism_backup) + java.text.SimpleDateFormat(tr(R.string.yyyy_mm_dd), java.util.Locale.US).format(java.util.Date()) + ".zip"
+private fun backupName() = tr(R.string.aurix_backup) + java.text.SimpleDateFormat(tr(R.string.yyyy_mm_dd), java.util.Locale.US).format(java.util.Date()) + ".zip"
 
 private fun sizeText(bytes: Long) = when {
     bytes >= 1_073_741_824L -> tr(R.string.t_1f_gb).format(bytes / 1_073_741_824.0)
@@ -81,14 +81,14 @@ fun rememberBackupFlow(onDone: (Boolean) -> Unit = {}): () -> Unit {
         LaunchedEffect(parts) { size = c.backup.estimate(parts) }
         AlertDialog(
             onDismissRequest = { asking = false },
-            title = { Text(tr(R.string.back_up_prism)) },
+            title = { Text(tr(R.string.back_up_aurix)) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
                     Text(tr(R.string.pick_what_goes_into_the_file), style = MaterialTheme.typography.bodyMedium)
                     Spacer(Modifier.height(6.dp))
                     com.aurix.studio.data.BackupPart.entries.forEach { part ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            PrismCheck(part in parts, label = part.label) { on -> parts = if (on) parts + part else parts - part }
+                            AurixCheck(part in parts, label = part.label) { on -> parts = if (on) parts + part else parts - part }
                             Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
                                 Text(part.label, style = MaterialTheme.typography.bodyLarge)
                                 Text(part.detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -102,8 +102,8 @@ fun rememberBackupFlow(onDone: (Boolean) -> Unit = {}): () -> Unit {
                     )
                 }
             },
-            confirmButton = { PrismTextButton(onClick = { asking = false; save.launch(backupName()) }, enabled = parts.isNotEmpty()) { Text(tr(R.string.choose_where)) } },
-            dismissButton = { PrismTextButton(onClick = { asking = false }) { Text(tr(R.string.cancel)) } },
+            confirmButton = { AurixTextButton(onClick = { asking = false; save.launch(backupName()) }, enabled = parts.isNotEmpty()) { Text(tr(R.string.choose_where)) } },
+            dismissButton = { AurixTextButton(onClick = { asking = false }) { Text(tr(R.string.cancel)) } },
         )
     }
     if (busy) WorkingDialog(tr(R.string.backing_up))
@@ -130,11 +130,11 @@ fun rememberRestoreFlow(): () -> Unit {
                     parts?.let { p ->
                         tr(R.string.it_holds_parts, com.aurix.studio.data.looks.LookLabels.listed(com.aurix.studio.data.BackupPart.entries.filter { it in p }.map { it.label }))
 
-                    } ?: tr(R.string.prism_s_library_history_and_settings),
+                    } ?: tr(R.string.aurix_s_library_history_and_settings),
                 )
             },
             confirmButton = {
-                PrismTextButton(onClick = {
+                AurixTextButton(onClick = {
                     picked = null
                     busy = true
                     scope.launch {
@@ -146,7 +146,7 @@ fun rememberRestoreFlow(): () -> Unit {
                     }
                 }) { Text(tr(R.string.restore)) }
             },
-            dismissButton = { PrismTextButton(onClick = { picked = null }) { Text(tr(R.string.cancel)) } },
+            dismissButton = { AurixTextButton(onClick = { picked = null }) { Text(tr(R.string.cancel)) } },
         )
     }
     if (busy) WorkingDialog(tr(R.string.restoring))
@@ -160,7 +160,7 @@ private fun WorkingDialog(text: String) {
         confirmButton = {},
         text = {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                com.aurix.studio.ui.components.PrismSpinner(Modifier.size(24.dp), stroke = 2.5.dp)
+                com.aurix.studio.ui.components.AurixSpinner(Modifier.size(24.dp), stroke = 2.5.dp)
                 Spacer(Modifier.width(16.dp))
                 Text(text)
             }
@@ -190,20 +190,20 @@ fun NewSignatureSheet(version: String, apk: File, onDismiss: () -> Unit) {
     }
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(Modifier.padding(start = 24.dp, end = 24.dp, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Text(tr(R.string.moving_to_prism, version), style = MaterialTheme.typography.titleLarge)
+            Text(tr(R.string.moving_to_aurix, version), style = MaterialTheme.typography.titleLarge)
             Text(
-                tr(R.string.from_prism_is_signed_with_its_all, version),
+                tr(R.string.from_aurix_is_signed_with_its_all, version),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Step(1, tr(R.string.back_up), tr(R.string.save_a_backup_downloads_is_a), backedUp) { backup() }
-            Step(2, tr(R.string.save_the_new_prism), tr(R.string.keep_prism_apk_next_to_it, version), saved) { saveApk.launch(tr(R.string.prism_apk, version)) }
-            Step(3, tr(R.string.uninstall_this_prism), tr(R.string.then_open_prism_apk_from_your, version), false, enabled = backedUp && saved) {
+            Step(2, tr(R.string.save_the_new_aurix), tr(R.string.keep_aurix_apk_next_to_it, version), saved) { saveApk.launch(tr(R.string.aurix_apk, version)) }
+            Step(3, tr(R.string.uninstall_this_aurix), tr(R.string.then_open_aurix_apk_from_your, version), false, enabled = backedUp && saved) {
                 runCatching { context.startActivity(c.updates.uninstallIntent()) }.onFailure {
                     context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:${context.packageName}")))
                 }
             }
             Text(
-                tr(R.string.when_the_new_prism_opens_tap),
+                tr(R.string.when_the_new_aurix_opens_tap),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -218,8 +218,8 @@ private fun Step(n: Int, title: String, detail: String, done: Boolean, enabled: 
             Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.width(12.dp))
-        if (done) Icon(PrismIcons.Check, tr(R.string.done), tint = MaterialTheme.colorScheme.primary)
-        else if (n == 3) PrismButton(onClick = onClick, enabled = enabled) { Text(tr(R.string.uninstall)) }
-        else PrismOutlinedButton(onClick = onClick, enabled = enabled) { Text(if (n == 1) tr(R.string.back_up) else tr(R.string.save)) }
+        if (done) Icon(AurixIcons.Check, tr(R.string.done), tint = MaterialTheme.colorScheme.primary)
+        else if (n == 3) AurixButton(onClick = onClick, enabled = enabled) { Text(tr(R.string.uninstall)) }
+        else AurixOutlinedButton(onClick = onClick, enabled = enabled) { Text(if (n == 1) tr(R.string.back_up) else tr(R.string.save)) }
     }
 }

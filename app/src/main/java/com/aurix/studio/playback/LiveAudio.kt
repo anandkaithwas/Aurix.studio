@@ -40,7 +40,7 @@ class BestLiveAudioParserFactory(private val inner: HlsPlaylistParserFactory = D
                 playlist.audios.forEachIndexed { i, r -> if (lc(r)) add(StreamKey(HlsMultivariantPlaylist.GROUP_INDEX_AUDIO, i)) }
                 playlist.subtitles.indices.forEach { add(StreamKey(HlsMultivariantPlaylist.GROUP_INDEX_SUBTITLE, it)) }
             }
-            android.util.Log.i("PrismLive", "audio renditions ${playlist.audios.map { it.format.codecs }} -> AAC-LC only")
+            android.util.Log.i("AurixLive", "audio renditions ${playlist.audios.map { it.format.codecs }} -> AAC-LC only")
             return playlist.copy(keys)
         }
     }

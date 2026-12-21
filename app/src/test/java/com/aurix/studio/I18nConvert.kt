@@ -152,7 +152,7 @@ class I18nConvert {
     }
 
     private val KEEP_BEFORE = listOf(
-        "Log." to "log", "log(" to "log", "AudioDiagnostics" to "log", "note(" to "log", "PrismLog" to "log", "println(" to "log",
+        "Log." to "log", "log(" to "log", "AudioDiagnostics" to "log", "note(" to "log", "AurixLog" to "log", "println(" to "log",
         "Regex(" to "pattern", "toRegex" to "pattern", "PreferencesKey(" to "key", "getSharedPreferences(" to "key",
         // (Keys and routes are lowercase codes, which never look like text; a route's words, like a settings group to
         // open, are the group's own title, so they move with it.)
@@ -166,8 +166,8 @@ class I18nConvert {
         // Stored as the listener's own: Home's section titles (renamable), the equalizer's preset name.
         "HomeSectionConfig(" to "stored title", "copy(key =" to "stored title", "val preset: String" to "stored name",
         "header(" to "protocol", "getInstance(" to "algorithm", "\"single\" ->" to "YouTube kind",
-        // Icons are looked up by their drawing's name (not their descriptions: Icon(PrismIcons.Share, "Share") is text).
-        "drawn(" to "icon name", "icon(" to "icon name", "PrismIcons.preview(" to "icon name",
+        // Icons are looked up by their drawing's name (not their descriptions: Icon(AurixIcons.Share, "Share") is text).
+        "drawn(" to "icon name", "icon(" to "icon name", "AurixIcons.preview(" to "icon name",
     )
 
     /**
@@ -191,8 +191,8 @@ class I18nConvert {
         if (sinksOnly && SINKS.none { before.contains(it) }) return "not on screen"
         val trimmed = before.trimStart()
         if (trimmed.startsWith("@") || trimmed.contains("const val")) return "constant"
-        // A list of icon names handed to a lookup later on the line: listOf("Home", "Search").map { PrismIcons.preview(it) }.
-        if (after.contains("PrismIcons.preview(") || after.contains("Icons.preview(")) return "icon name"
+        // A list of icon names handed to a lookup later on the line: listOf("Home", "Search").map { AurixIcons.preview(it) }.
+        if (after.contains("AurixIcons.preview(") || after.contains("Icons.preview(")) return "icon name"
         // An enum entry's own words are its label (read once; Prism restarts when its language changes), but not a
         // code like "PRISM" (looksLikeText leaves single capitals words alone).
         // A when's case: "A", "B" -> …

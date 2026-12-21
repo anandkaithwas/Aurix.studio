@@ -37,15 +37,15 @@ import androidx.tv.material3.Text
 import com.aurix.studio.R
 import com.aurix.studio.data.model.BrowseItem
 import com.aurix.studio.tr
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.launch
 
 /** Prism TV's top-level places, in the side navigation's order. */
 enum class TvSection(val label: () -> String, val icon: () -> ImageVector) {
-    HOME({ tr(R.string.home) }, { PrismIcons.Home }),
-    SEARCH({ tr(R.string.search) }, { PrismIcons.Search }),
-    LIBRARY({ tr(R.string.library) }, { PrismIcons.Library }),
-    SETTINGS({ tr(R.string.settings) }, { PrismIcons.Settings }),
+    HOME({ tr(R.string.home) }, { AurixIcons.Home }),
+    SEARCH({ tr(R.string.search) }, { AurixIcons.Search }),
+    LIBRARY({ tr(R.string.library) }, { AurixIcons.Library }),
+    SETTINGS({ tr(R.string.settings) }, { AurixIcons.Settings }),
 }
 
 /** A page opened over the top-level places (Back closes it). [key] files its scroll and focus. */

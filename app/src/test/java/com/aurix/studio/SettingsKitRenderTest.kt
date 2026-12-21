@@ -46,7 +46,7 @@ import com.aurix.studio.ui.screens.settings.SliderRow
 import com.aurix.studio.ui.screens.settings.SwitchRow
 import com.aurix.studio.ui.theme.Backdrop
 import com.aurix.studio.ui.theme.BackdropLayer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -71,7 +71,7 @@ class SettingsKitRenderTest {
     /** [glass]: on a background, as the app's frosted pages are (the Spectrum field stands in for the ambient frost). */
     private fun show(settings: AppSettings, glass: Boolean, content: @Composable () -> Unit) {
         compose.setContent {
-            PrismTheme(settings, artworkColor = null) {
+            AurixTheme(settings, artworkColor = null) {
                 Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                     if (glass) BackdropLayer(Backdrop.SPECTRUM, null, 0.35f, motion = false, modifier = Modifier.fillMaxSize())
                     CompositionLocalProvider(LocalFrosted provides glass) { content() }
@@ -141,7 +141,7 @@ class SettingsKitRenderTest {
             }
             group("On it") {
                 ShowChipsRow("Show", listOf(ShowOption("Like", true) {}, ShowOption("Lyrics", true) {}, ShowOption("Queue", true) {}, ShowOption("Sleep timer", false) {}, ShowOption("Speed", false) {}))
-                LinkRow("Lock screen and desk mode", value = "Cover layout", icon = com.aurix.studio.ui.theme.PrismIcons.Settings) {}
+                LinkRow("Lock screen and desk mode", value = "Cover layout", icon = com.aurix.studio.ui.theme.AurixIcons.Settings) {}
             }
         }
     }
@@ -197,7 +197,7 @@ class SettingsKitRenderTest {
         compose.setContent {
             val d = androidx.compose.ui.platform.LocalDensity.current
             CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density, fontScale)) {
-                PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
+                AurixTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
                     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                         SettingsPageScaffold(title, 0.dp, onBack = {}, onSearch = {}, reset = PageReset(emptyList()) {}) {
                             repeat(4) { g -> group("Group ${g + 1}") { repeat(5) { SwitchRow("Option ${it + 1}", it % 2 == 0) {} } } }

@@ -22,9 +22,9 @@ import androidx.compose.ui.unit.dp
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.ui.components.ActionHeader
 import com.aurix.studio.ui.components.ActionSheet
-import com.aurix.studio.ui.components.PrismChip
-import com.aurix.studio.ui.components.PrismSlider
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixChip
+import com.aurix.studio.ui.components.AurixSlider
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.screens.pitchText
 import com.aurix.studio.ui.screens.speedText
 import com.aurix.studio.ui.theme.LocalContainer
@@ -65,12 +65,12 @@ fun SpeedPitchSheet(song: Song, onDismiss: () -> Unit) {
                 Text(tr(R.string.speed), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
                 Text(speedText(speed), style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"))
             }
-            PrismSlider(speed, { pc.setMusicSpeed((it * 20).roundToInt() / 20f) }, valueRange = 0.5f..2f, steps = 29)
+            AurixSlider(speed, { pc.setMusicSpeed((it * 20).roundToInt() / 20f) }, valueRange = 0.5f..2f, steps = 29)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(tr(R.string.pitch), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
                 Text(pitchText(pitch), style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"))
             }
-            PrismSlider(pitch.toFloat(), { pc.setMusicPitch(it.roundToInt()) }, valueRange = -12f..12f, steps = 23)
+            AurixSlider(pitch.toFloat(), { pc.setMusicPitch(it.roundToInt()) }, valueRange = -12f..12f, steps = 23)
             Text(
                 tr(R.string.semitones_up_or_down_apart_from),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -78,13 +78,13 @@ fun SpeedPitchSheet(song: Song, onDismiss: () -> Unit) {
             Spacer(Modifier.height(10.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 PRESETS.forEach { p ->
-                    PrismChip(speed == p.speed && pitch == p.pitch, { pc.setMusicSpeed(p.speed); pc.setMusicPitch(p.pitch) }, p.name)
+                    AurixChip(speed == p.speed && pitch == p.pitch, { pc.setMusicSpeed(p.speed); pc.setMusicPitch(p.pitch) }, p.name)
                 }
             }
             Spacer(Modifier.height(6.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                PrismTextButton({ c.settings.setMusicDefaults(speed, pitch) }, enabled = !isDefault) {
-                    Text(if (isDefault) tr(R.string.prism_starts_like_this) else tr(R.string.start_like_this_every_time))
+                AurixTextButton({ c.settings.setMusicDefaults(speed, pitch) }, enabled = !isDefault) {
+                    Text(if (isDefault) tr(R.string.aurix_starts_like_this) else tr(R.string.start_like_this_every_time))
                 }
             }
             Spacer(Modifier.height(16.dp))

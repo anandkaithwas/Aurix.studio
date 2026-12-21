@@ -135,7 +135,7 @@ object BringOver {
      * Merges [content] in. The database's part is one transaction (all of it, or none); preferences and playlists after
      * it. [library] is the TV's own; [prefs] opens its saved preferences by name.
      */
-    suspend fun merge(content: BringContent, db: PrismDatabase, prefs: (String) -> SharedPreferences, library: PrismLibrary?): BringMerged {
+    suspend fun merge(content: BringContent, db: PrismDatabase, prefs: (String) -> SharedPreferences, library: AurixLibrary?): BringMerged {
         val history = mergeHistory(db, content.history)
         var changedPrefs = 0
         for ((name, theirs) in content.prefs) {

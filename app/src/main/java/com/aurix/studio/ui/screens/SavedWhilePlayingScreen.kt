@@ -43,7 +43,7 @@ import com.aurix.studio.ui.components.SongRow
 import com.aurix.studio.ui.components.SwipeToQueue
 import com.aurix.studio.ui.components.pageTitleStyle
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 
 /**
  * Library → Saved while playing (#159): songs in the song cache whole, so they play without a connection
@@ -62,13 +62,13 @@ fun SavedWhilePlayingScreen(bottomPadding: Dp) {
 
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().statusBarsPadding().height(60.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            RoundAction(PrismIcons.ArrowBack, tr(R.string.back)) { nav.back() }
+            RoundAction(AurixIcons.ArrowBack, tr(R.string.back)) { nav.back() }
             Spacer(Modifier.weight(1f))
             val list = songs.orEmpty()
             if (list.isNotEmpty()) {
-                RoundAction(PrismIcons.Shuffle, tr(R.string.shuffle)) { c.player.playQueue(list, 0, source, shuffle = true) }
+                RoundAction(AurixIcons.Shuffle, tr(R.string.shuffle)) { c.player.playQueue(list, 0, source, shuffle = true) }
                 Spacer(Modifier.width(8.dp))
-                RoundAction(PrismIcons.Play, tr(R.string.widget_play)) { c.player.playQueue(list, 0, source) }
+                RoundAction(AurixIcons.Play, tr(R.string.widget_play)) { c.player.playQueue(list, 0, source) }
             }
         }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 10.dp)) {
@@ -82,7 +82,7 @@ fun SavedWhilePlayingScreen(bottomPadding: Dp) {
         val list = songs
         when {
             list == null -> LoadingState()
-            list.isEmpty() -> EmptyState(PrismIcons.DownloadDone, tr(R.string.saved_while_playing_none_title), tr(R.string.saved_while_playing_none_body))
+            list.isEmpty() -> EmptyState(AurixIcons.DownloadDone, tr(R.string.saved_while_playing_none_title), tr(R.string.saved_while_playing_none_body))
             else -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 8.dp, top = 4.dp, end = 8.dp, bottom = bottomPadding + 16.dp)) {
                 itemsIndexed(list, key = { _, s -> s.id }) { i, s ->
                     SwipeToQueue(s) { SongRow(s) { c.player.playTapped(list, i, source) } }

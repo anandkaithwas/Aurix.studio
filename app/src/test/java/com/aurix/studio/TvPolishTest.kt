@@ -131,7 +131,7 @@ class TvPolishTest {
     /** A long choice (Settings' languages, 33 of them) scrolls: the last one can be reached and picked. */
     @Test fun everyChoiceInALongListIsReachable() {
         val picked = ArrayList<Int>()
-        val choices = (0 until 33).map { i -> com.aurix.studio.ui.tv.TvAction("Language $i", com.aurix.studio.ui.theme.PrismIcons.Check) { picked += i } }
+        val choices = (0 until 33).map { i -> com.aurix.studio.ui.tv.TvAction("Language $i", com.aurix.studio.ui.theme.AurixIcons.Check) { picked += i } }
         compose.setContent {
             focus = LocalFocusManager.current
             TvTheme(AppSettings()) {

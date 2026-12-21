@@ -65,7 +65,7 @@ object TvPlay {
             when (item) {
                 is AlbumItem -> QueueKind.ALBUM to c.ytm.album(item.id).songs
                 is PlaylistItem -> QueueKind.PLAYLIST to (
-                    if (com.aurix.studio.data.PrismLibrary.isPrismList(item.id)) c.prismLibrary.list(item.id)?.songs.orEmpty() else c.ytm.playlist(item.id).songs
+                    if (com.aurix.studio.data.AurixLibrary.isPrismList(item.id)) c.prismLibrary.list(item.id)?.songs.orEmpty() else c.ytm.playlist(item.id).songs
                     )
                 else -> null
             }

@@ -203,7 +203,7 @@ class Recognizer(private val c: AppContainer) {
     }
 
     companion object {
-        private const val TAG = "PrismRecognize"
+        private const val TAG = "AurixRecognize"
         const val MAX_MS = 12_000L
         private val TRIES_MS = longArrayOf(4_000, 8_000, 12_000)
 

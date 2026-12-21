@@ -4,8 +4,8 @@ import com.aurix.studio.R
 import com.aurix.studio.tr
 import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.launch
-import com.aurix.studio.ui.components.PrismSlider
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixSlider
+import com.aurix.studio.ui.components.AurixTextButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -55,7 +55,7 @@ import androidx.compose.material3.SliderDefaults
 import com.aurix.studio.playback.VideoSyncState
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.MonoStyle
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlin.math.roundToInt
 
 /** Plain-language codec name from a codec / mime string ("opus" → "Opus", "mp4a.40.2" → "AAC"). */
@@ -214,12 +214,12 @@ fun LyricsTimingSheet(onDismiss: () -> Unit) {
                 Text(tr(R.string.later), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant, modifier = Modifier.weight(1f))
                 Text(tr(R.string.earlier), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
             }
-            PrismSlider(offset / 1000f, { pc.setLyricOffset((it * 10).roundToInt() * 100L) }, valueRange = -reach..reach)
+            AurixSlider(offset / 1000f, { pc.setLyricOffset((it * 10).roundToInt() * 100L) }, valueRange = -reach..reach)
             Text(
                 tr(R.string.kept_on_this_phone_for_this),
                 style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp),
             )
-            if (offset != 0L) PrismTextButton(onClick = { pc.setLyricOffset(0) }, Modifier.align(Alignment.End)) { Text(tr(R.string.reset)) }
+            if (offset != 0L) AurixTextButton(onClick = { pc.setLyricOffset(0) }, Modifier.align(Alignment.End)) { Text(tr(R.string.reset)) }
             if (videoMode) {
                 Spacer(Modifier.height(10.dp))
                 Text(tr(R.string.music_video_3), style = MaterialTheme.typography.titleSmall)
@@ -237,7 +237,7 @@ fun LyricsTimingSheet(onDismiss: () -> Unit) {
                     style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant,
                 )
                 if (sync is VideoSyncState.Synced || sync == VideoSyncState.Unmatched) {
-                    PrismTextButton(onClick = { pc.resyncVideo() }) {
+                    AurixTextButton(onClick = { pc.resyncVideo() }) {
                         Text(if (sync == VideoSyncState.Unmatched) tr(R.string.try_again) else tr(R.string.match_again))
                     }
                 }
@@ -292,7 +292,7 @@ fun BestPartSheet(onDismiss: () -> Unit) {
                 style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant, modifier = Modifier.align(Alignment.CenterHorizontally),
             )
             Spacer(Modifier.height(8.dp))
-            PrismSlider(at.toFloat() / duration, { set((it * duration).toLong()) })
+            AurixSlider(at.toFloat() / duration, { set((it * duration).toLong()) })
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(-5_000L to "−5 s", 5_000L to "+5 s").forEach { (d, label) ->
                     Text(
@@ -310,11 +310,11 @@ fun BestPartSheet(onDismiss: () -> Unit) {
             }
             Spacer(Modifier.height(16.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                PrismTextButton(onClick = { pc.seekToLyric(at) }) { Text(tr(R.string.listen_from_here)) }
+                AurixTextButton(onClick = { pc.seekToLyric(at) }) { Text(tr(R.string.listen_from_here)) }
                 Spacer(Modifier.weight(1f))
-                com.aurix.studio.ui.components.PrismButton(onClick = { scope.launch { c.bestParts.setMine(s, at); onDismiss() } }) { Text(tr(R.string.save)) }
+                com.aurix.studio.ui.components.AurixButton(onClick = { scope.launch { c.bestParts.setMine(s, at); onDismiss() } }) { Text(tr(R.string.save)) }
             }
-            if (mine != null) PrismTextButton(onClick = { scope.launch { c.bestParts.setMine(s, null); onDismiss() } }) {
+            if (mine != null) AurixTextButton(onClick = { scope.launch { c.bestParts.setMine(s, null); onDismiss() } }) {
                 Text(if (auto != null) tr(R.string.back_to_the_part_people_replay) else tr(R.string.forget_my_best_part))
             }
         }
@@ -395,18 +395,18 @@ fun SleepTimerDialog(onDismiss: () -> Unit) {
         },
         confirmButton = {
             if (!customOpen) {
-                PrismTextButton(onClick = onDismiss) { Text(tr(R.string.close)) }
+                AurixTextButton(onClick = onDismiss) { Text(tr(R.string.close)) }
             } else {
-                PrismTextButton(
+                AurixTextButton(
                     onClick = { pc.setSleepTimer(totalMinutes); onDismiss() },
                     enabled = totalMinutes in 1..SLEEP_MAX_MINUTES,
                 ) { Text(tr(R.string.start)) }
             }
         },
         dismissButton = if (customOpen) ({
-            PrismTextButton(onClick = { customOpen = false }) { Text(tr(R.string.back)) }
+            AurixTextButton(onClick = { customOpen = false }) { Text(tr(R.string.back)) }
         }) else if (sleepAt > 0 || endOfSong) ({
-            PrismTextButton(onClick = { pc.setSleepTimer(0); pc.setSleepEndOfSong(false); onDismiss() }) { Text(tr(R.string.turn_off)) }
+            AurixTextButton(onClick = { pc.setSleepTimer(0); pc.setSleepEndOfSong(false); onDismiss() }) { Text(tr(R.string.turn_off)) }
         }) else null,
     )
 }
@@ -433,7 +433,7 @@ private fun DurationColumn(
             enabled = value < range.last,
             modifier = Modifier.testTag(upTag),
         ) {
-            Icon(PrismIcons.ChevronUp, "${tr(R.string.sleep_timer_increase)}: $label")
+            Icon(AurixIcons.ChevronUp, "${tr(R.string.sleep_timer_increase)}: $label")
         }
         Box(
             Modifier
@@ -472,7 +472,7 @@ private fun DurationColumn(
             enabled = value > range.first,
             modifier = Modifier.testTag(downTag),
         ) {
-            Icon(PrismIcons.ChevronDown, "${tr(R.string.sleep_timer_decrease)}: $label")
+            Icon(AurixIcons.ChevronDown, "${tr(R.string.sleep_timer_decrease)}: $label")
         }
     }
 }

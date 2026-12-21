@@ -33,7 +33,7 @@ import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalIsDark
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.theme.Studio
 
 /** Style Studio's key among the root's entries (it's a page of pages, not one of the map's). */
@@ -87,6 +87,6 @@ private fun DeskRow(page: SettingsPageId, value: String, onClick: () -> Unit) {
             if (value.isNotBlank()) Text(value, style = MaterialTheme.typography.bodySmall, color = scheme.onSurface.copy(alpha = 0.65f), maxLines = lines, overflow = TextOverflow.Ellipsis)
         }
         Spacer(Modifier.width(12.dp))
-        Icon(PrismIcons.ChevronRight, null, Modifier.size(18.dp), tint = scheme.onSurfaceVariant)
+        Icon(AurixIcons.ChevronRight, null, Modifier.size(18.dp), tint = scheme.onSurfaceVariant)
     }
 }

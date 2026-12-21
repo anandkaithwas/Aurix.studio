@@ -1,6 +1,6 @@
 package com.aurix.studio
 
-import com.aurix.studio.data.PrismLibrary
+import com.aurix.studio.data.AurixLibrary
 import com.aurix.studio.data.SavedPlaylist
 import com.aurix.studio.ui.screens.playlistIdIn
 import org.junit.Assert.assertEquals
@@ -15,14 +15,14 @@ class SavedPlaylistsTest {
     @Test
     fun savedPlaylistsAreKeptAndReadBack() {
         val dir = Files.createTempDirectory("prismlib").toFile()
-        val lib = PrismLibrary(dir)
+        val lib = AurixLibrary(dir)
         lib.savePlaylist(SavedPlaylist("VLPLabc", "Road trip", "Playlist • Someone", null, 1))
         // The same playlist by its plain id: one entry, the newest.
         lib.savePlaylist(SavedPlaylist("PLabc", "Road trip!", "Playlist • Someone", null, 2))
         assertEquals(1, lib.playlists.value.size)
         assertTrue(lib.isPlaylistSaved("VLPLabc"))
         // Read back from the file (what a restart, or a restored backup, sees).
-        val again = PrismLibrary(dir)
+        val again = AurixLibrary(dir)
         assertEquals("Road trip!", again.playlists.value.single().title)
         again.unsavePlaylist("VLPLabc")
         assertFalse(again.isPlaylistSaved("PLabc"))
@@ -33,7 +33,7 @@ class SavedPlaylistsTest {
     @Test
     fun foldersHoldPlaylists() {
         val dir = Files.createTempDirectory("prismlib").toFile()
-        val lib = PrismLibrary(dir)
+        val lib = AurixLibrary(dir)
         val gym = lib.createFolder("Gym", "VLPLa")
         val chill = lib.createFolder("Chill")
         lib.moveToFolder("PLb", chill)
@@ -44,17 +44,17 @@ class SavedPlaylistsTest {
         lib.moveToFolder("PLb", null)
         assertNull(lib.folderOf("PLb"))
         lib.deleteFolder(chill)
-        assertEquals(listOf("Gym"), PrismLibrary(dir).folders.value.map { it.name })
+        assertEquals(listOf("Gym"), AurixLibrary(dir).folders.value.map { it.name })
         dir.deleteRecursively()
     }
 
     @Test
     fun mixesAreNotKept() {
-        assertTrue(PrismLibrary.isMix("RDTMAK5uy_abc"))
-        assertTrue(PrismLibrary.isMix("VLRDAMVMxyz"))
-        assertFalse(PrismLibrary.isMix("PLabc"))
+        assertTrue(AurixLibrary.isMix("RDTMAK5uy_abc"))
+        assertTrue(AurixLibrary.isMix("VLRDAMVMxyz"))
+        assertFalse(AurixLibrary.isMix("PLabc"))
         // YouTube Music's own featured playlists stay as they are: they can be kept.
-        assertFalse(PrismLibrary.isMix("RDCLAK5uy_kmPRjHDECIcuVwnKsx2Ng7fyNgFKWNJFs"))
+        assertFalse(AurixLibrary.isMix("RDCLAK5uy_kmPRjHDECIcuVwnKsx2Ng7fyNgFKWNJFs"))
     }
 
     @Test

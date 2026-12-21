@@ -106,10 +106,10 @@ fun PlaybackPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = tr
     // The two are stored together: either one's reset writes the pair as it will be once both are back.
     val speedAfter = d.sound.musicSpeed
     val pitchAfter = d.sound.musicPitch
-    val speedChanged = reset.add(tr(R.string.speed_when_prism_starts), s.sound.musicSpeed, speedAfter, ::speedText) {
+    val speedChanged = reset.add(tr(R.string.speed_when_aurix_starts), s.sound.musicSpeed, speedAfter, ::speedText) {
         prefs.setMusicDefaults(speedAfter, pitchAfter); c.player.setMusicSpeed(speedAfter)
     }
-    val pitchChanged = reset.add(tr(R.string.pitch_when_prism_starts), s.sound.musicPitch, pitchAfter, ::pitchText) {
+    val pitchChanged = reset.add(tr(R.string.pitch_when_aurix_starts), s.sound.musicPitch, pitchAfter, ::pitchText) {
         prefs.setMusicDefaults(speedAfter, pitchAfter); c.player.setMusicPitch(pitchAfter)
     }
     val sleepFadeChanged = reset.add(tr(R.string.sleep_timer_fades_out), s.sound.sleepFadeSeconds, d.sound.sleepFadeSeconds, fade) { prefs.setSleepFade(it) }
@@ -229,11 +229,11 @@ fun PlaybackPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = tr
         }
         group(tr(R.string.playback_speed_and_pitch)) {
             SliderRow(
-                tr(R.string.speed_when_prism_starts), s.sound.musicSpeed, 0.5f..2f, { speedText(it) }, steps = 29,
+                tr(R.string.speed_when_aurix_starts), s.sound.musicSpeed, 0.5f..2f, { speedText(it) }, steps = 29,
                 info = tr(R.string.songs_start_at_this_speed_each), changed = speedChanged,
             ) { prefs.setMusicDefaults(it, s.sound.musicPitch); c.player.setMusicSpeed(it) }
             SliderRow(
-                tr(R.string.pitch_when_prism_starts), s.sound.musicPitch.toFloat(), -12f..12f, { pitchText(it.roundToInt()) }, steps = 23,
+                tr(R.string.pitch_when_aurix_starts), s.sound.musicPitch.toFloat(), -12f..12f, { pitchText(it.roundToInt()) }, steps = 23,
                 info = tr(R.string.moves_every_song_up_or_down), changed = pitchChanged,
             ) { prefs.setMusicDefaults(s.sound.musicSpeed, it.roundToInt()); c.player.setMusicPitch(it.roundToInt()) }
         }
@@ -243,7 +243,7 @@ fun PlaybackPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = tr
                 info = tr(R.string.the_music_fades_out_over_the), changed = sleepFadeChanged,
             ) { prefs.setSleepFade(it.roundToInt()) }
             SwitchRow(tr(R.string.fade_on_pause_and_play), s.sound.pauseFade, info = tr(R.string.pausing_fades_the_sound_out_over), changed = pauseFadeChanged) { prefs.setPauseFade(it) }
-            SwitchRow(tr(R.string.stop_when_swiped_away), s.stopOnSwipeAway, info = tr(R.string.swiping_prism_out_of_recent_apps), changed = stopOnSwipeChanged) { prefs.setStopOnSwipeAway(it) }
+            SwitchRow(tr(R.string.stop_when_swiped_away), s.stopOnSwipeAway, info = tr(R.string.swiping_aurix_out_of_recent_apps), changed = stopOnSwipeChanged) { prefs.setStopOnSwipeAway(it) }
             SwitchRow(tr(R.string.pause_when_muted), s.behavior.pauseOnMute, info = tr(R.string.only_the_phone_s_media_volume), changed = pauseOnMuteChanged) { prefs.setPauseOnMute(it) }
             // 1.8.5: the accelerometer, only while this is on and music plays (playback/FaceDown.kt).
             SwitchRow(tr(R.string.playback_face_down_pause), s.behavior.faceDownPause, info = tr(R.string.playback_face_down_pause_info), changed = faceDownChanged) { prefs.setFaceDownPause(it) }
@@ -356,7 +356,7 @@ val playbackIndex: List<SettingEntry> by lazy {
         listOf(
             // 1.8.0 (#210): merged choices; the old titles stay as search words.
             SettingEntry(page, next, next),
-            SettingEntry(page, next, tr(R.string.when_the_queue_ends), tr(R.string.radio_continue_similar) + " " + tr(R.string.autoplay) + " " + tr(R.string.autoplay_from) + " " + tr(R.string.radio_your_music_prism_radio_youtube)),
+            SettingEntry(page, next, tr(R.string.when_the_queue_ends), tr(R.string.radio_continue_similar) + " " + tr(R.string.autoplay) + " " + tr(R.string.autoplay_from) + " " + tr(R.string.radio_your_music_aurix_radio_youtube)),
             // #461 (1.8.8.5).
             SettingEntry(page, next, tr(R.string.own_in_mix), tr(R.string.own_in_mix_keywords) + " " + tr(R.string.own_in_mix_little),
                 needs = com.aurix.studio.ui.screens.Needs(tr(R.string.own_in_mix_needs)) { com.aurix.studio.ui.screens.SoundChoices.queueEnd(it) == QueueEnd.MIXED }),
@@ -381,8 +381,8 @@ val playbackIndex: List<SettingEntry> by lazy {
             SettingEntry(page, between, tr(R.string.match_tempo_and_beats_dj_style), tr(R.string.bpm_beatmatch), needs = crossfade),
             SettingEntry(page, between, tr(R.string.keep_an_album_s_songs_whole), tr(R.string.keep_albums_keywords), needs = crossfade),
             SettingEntry(page, between, tr(R.string.how_they_cross), tr(R.string.curve_equal_power_linear_s_curve)),
-            SettingEntry(page, speed, tr(R.string.speed_when_prism_starts), tr(R.string.playback_speed_default_tempo_faster_slower)),
-            SettingEntry(page, speed, tr(R.string.pitch_when_prism_starts), tr(R.string.key_semitones_transpose_higher_lower_slowed)),
+            SettingEntry(page, speed, tr(R.string.speed_when_aurix_starts), tr(R.string.playback_speed_default_tempo_faster_slower)),
+            SettingEntry(page, speed, tr(R.string.pitch_when_aurix_starts), tr(R.string.key_semitones_transpose_higher_lower_slowed)),
             SettingEntry(page, stopping, stopping),
             SettingEntry(page, stopping, tr(R.string.sleep_timer_fades_out), tr(R.string.sleep_fade_out_bedtime)),
             SettingEntry(page, stopping, tr(R.string.fade_on_pause_and_play), tr(R.string.pause_fade_gentle_soft)),

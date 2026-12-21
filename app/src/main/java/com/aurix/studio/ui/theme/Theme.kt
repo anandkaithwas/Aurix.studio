@@ -37,7 +37,7 @@ val LocalAppSettings = staticCompositionLocalOf { AppSettings() }
 val LocalContainer = staticCompositionLocalOf<AppContainer> { error("No container") }
 val LocalIsDark = staticCompositionLocalOf { true }
 
-val PrismViolet = Color(0xFF7C5CFF)
+val AurixViolet = Color(0xFF7C5CFF)
 
 val AccentSwatches = listOf(
     0xFF7C5CFF, 0xFFFF3B5C, 0xFFFF6B35, 0xFFFFB627, 0xFF2EC27E, 0xFF17D3E6,
@@ -304,7 +304,7 @@ fun prismTypography(
     )
 }
 
-val PrismTypography = prismTypography()
+val AurixTypography = prismTypography()
 
 /**
  * Prism 1.6's type (1.7.8, Classic type, #155): Material's sizes with tight, heavy headings over a calm body, as 1.6.9
@@ -359,12 +359,12 @@ val LocalArtworkColor = staticCompositionLocalOf<Color?> { null }
 
 /**
  * Every color Prism draws with for one set of settings on one kind of page: the Material scheme, the accent that
- * stands in for the light in White light, and the light itself. [PrismTheme] uses it for the app; Appearance → Color
+ * stands in for the light in White light, and the light itself. [AurixTheme] uses it for the app; Appearance → Color
  * uses it to show what a choice would look like before it's picked, so the two can't disagree.
  */
 class ThemeColors(
     val scheme: ColorScheme,
-    val whiteAccent: PrismTokens.Accent?,
+    val whiteAccent: AurixTokens.Accent?,
     val light: SpectrumPresets.Light,
     val white: Boolean,
     val dark: Boolean,
@@ -374,9 +374,9 @@ class ThemeColors(
     val settings: AppSettings? = null,
 ) {
     /** The light across a line, as drawn on this page. */
-    val run: List<Pair<Float, Color>> get() = PrismTokens.runOf(white, whiteAccent, light, dark)
+    val run: List<Pair<Float, Color>> get() = AurixTokens.runOf(white, whiteAccent, light, dark)
     /** The light round a ring. */
-    val ring: List<Color> get() = PrismTokens.ringOf(white, whiteAccent, light)
+    val ring: List<Color> get() = AurixTokens.ringOf(white, whiteAccent, light)
     val ink2: Color get() = scheme.onBackground.copy(alpha = InkLevels.secondary[contrast])
     val ink3: Color get() = scheme.onBackground.copy(alpha = InkLevels.quiet[contrast])
     val line: Color get() = scheme.onBackground.copy(alpha = InkLevels.line[contrast])
@@ -427,7 +427,7 @@ fun themeColors(s: AppSettings, dark: Boolean, seed: Color, dynamic: ((Boolean) 
     // The White preset (1.7.2, "Black" in light mode) lights progress, Play and switches in white / black whatever the
     // accent: it's one of the Spectrum's lights, named for what it shows. (Until then White light put the accent there.)
     // The accent stays on the accent's own things (②).
-    val whiteAccent: PrismTokens.Accent? = null
+    val whiteAccent: AurixTokens.Accent? = null
     return ThemeColors(scheme, whiteAccent, light, white, dark, s.contrast.ordinal.coerceIn(0, 2), s)
 }
 
@@ -463,33 +463,33 @@ private const val GREY_COVER_SATURATION = 0.15f
 private const val MIN_SWATCH_SHARE = 0.02f
 
 @Composable
-fun PrismTheme(settings: AppSettings, artworkColor: Color?, content: @Composable () -> Unit) {
+fun AurixTheme(settings: AppSettings, artworkColor: Color?, content: @Composable () -> Unit) {
     val dark = isAppDark(settings)
     val context = LocalContext.current
     // White light: neutral surfaces (no tint from the accent) and, where the spectrum would be, the accent color as in
-    // Prism's earlier look; with a white accent, greys and ink only (PrismTokens). Written before anything below reads
+    // Prism's earlier look; with a white accent, greys and ink only (AurixTokens). Written before anything below reads
     // it, so the first frame is already right.
     val white = settings.lightStyle == com.aurix.studio.data.prefs.LightStyle.WHITE
-    if (PrismTokens.white != white) PrismTokens.white = white
+    if (AurixTokens.white != white) AurixTokens.white = white
     // Your light (1.7.2): the split light's own colors, worked out once per change.
     // From the cover (#123): a new light with each cover (no fade: the whole app would redraw every frame of one).
     val coverStops = if (settings.spectrumPreset == SpectrumPresets.COVER) SpectrumPresets.coverStops else null
     val light = remember(settings.spectrumPreset, settings.spectrumStops, settings.spectrumBands, coverStops) {
         SpectrumPresets.light(settings.spectrumPreset, settings.spectrumStops, settings.spectrumBands)
     }
-    if (PrismTokens.light !== light) PrismTokens.light = light
+    if (AurixTokens.light !== light) AurixTokens.light = light
     val contrastStep = settings.contrast.ordinal
-    if (PrismTokens.contrast != contrastStep) PrismTokens.contrast = contrastStep
+    if (AurixTokens.contrast != contrastStep) AurixTokens.contrast = contrastStep
     val seedTarget = seedFor(settings, dark, artworkColor)
     val seed by animateColorAsState(seedTarget, tween(if (settings.colorSource == ColorSource.ARTWORK) settings.artworkChange.ms else 900), label = "seed")
     val dynamic = dynamicSchemes(settings, context)
     val colors = remember(settings, seed, dark) { themeColors(settings, dark, seed, dynamic) }
     val scheme = colors.scheme
     val whiteAccent = colors.whiteAccent
-    if (PrismTokens.whiteAccent?.now != whiteAccent?.now || (PrismTokens.whiteAccent == null) != (whiteAccent == null)) PrismTokens.whiteAccent = whiteAccent
+    if (AurixTokens.whiteAccent?.now != whiteAccent?.now || (AurixTokens.whiteAccent == null) != (whiteAccent == null)) AurixTokens.whiteAccent = whiteAccent
 
     // Shapes (1.7.7) are part of it: a cover shape, the corner slider or the buttons' shape applies at once.
-    val ui = remember(settings.corners, settings.shapes, settings.uiDensity, settings.cardSize, settings.titleSize, settings.reduceMotion) { PrismUi.from(settings) }
+    val ui = remember(settings.corners, settings.shapes, settings.uiDensity, settings.cardSize, settings.titleSize, settings.reduceMotion) { AurixUi.from(settings) }
     val typography = remember(settings.fontChoice, settings.fontStamp, settings.type) { appTypography(settings) }
     // Settings → Appearance → Text → "Lyrics font" (#12): null keeps each lyric style's own face.
     val lyricsFont = remember(settings.lyrics.font, settings.fontStamp) {

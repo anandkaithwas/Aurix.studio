@@ -11,7 +11,7 @@ import com.aurix.studio.data.ModelStore
 import com.aurix.studio.playback.sing.Separation
 import com.aurix.studio.ui.player.SingSheet
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -51,7 +51,7 @@ class SingWaysTest {
         assertEquals(Separation.QUICK, c.sing.method.value)
 
         val song = Fixture.songs(1, "Sing quick").first()
-        compose.setContent { CompositionLocalProvider(LocalContainer provides c) { PrismTheme(c.settings.current, null) { SingSheet(song) {} } } }
+        compose.setContent { CompositionLocalProvider(LocalContainer provides c) { AurixTheme(c.settings.current, null) { SingSheet(song) {} } } }
         val why = if (ModelStore.Model.singRuntime() == null) tr(R.string.sing_doesn_t_run_on_this) else tr(R.string.sing_quick_slow)
         compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("singQuickNote") and hasText(why), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
     }
@@ -113,7 +113,7 @@ class SingWaysTest {
         val expected = if (ModelStore.Model.singRuntime() == null) Separation.QUICK else Separation.FULL
         assertEquals(expected, c.sing.method.value)
         val song = Fixture.songs(1, "Sing full").first()
-        compose.setContent { CompositionLocalProvider(LocalContainer provides c) { PrismTheme(c.settings.current, null) { SingSheet(song) {} } } }
+        compose.setContent { CompositionLocalProvider(LocalContainer provides c) { AurixTheme(c.settings.current, null) { SingSheet(song) {} } } }
         compose.waitUntil(10_000) { compose.onAllNodes(hasText(tr(R.string.sing))).fetchSemanticsNodes().isNotEmpty() }
         val notes = compose.onAllNodes(hasTestTag("singQuickNote"), useUnmergedTree = true).fetchSemanticsNodes().size
         assertEquals(if (expected == Separation.QUICK) 1 else 0, notes)

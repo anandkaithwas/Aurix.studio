@@ -20,7 +20,7 @@ import org.robolectric.RobolectricTestRunner
  */
 @RunWith(RobolectricTestRunner::class)
 class PickedSongsQueue476Test {
-    private val app get() = ApplicationProvider.getApplicationContext<PrismApp>()
+    private val app get() = ApplicationProvider.getApplicationContext<AurixApp>()
     private val c get() = app.container
     private lateinit var player: ExoPlayer
 

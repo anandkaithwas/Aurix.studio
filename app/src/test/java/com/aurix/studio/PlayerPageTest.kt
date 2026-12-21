@@ -41,7 +41,7 @@ import com.aurix.studio.ui.screens.settings.playerLookKeys
 import com.aurix.studio.ui.screens.settings.playerSettings
 import com.aurix.studio.ui.screens.settings.screenWords
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -78,7 +78,7 @@ class PlayerPageTest {
             val nav = Navigator(rememberNavController(), openPlayer = {})
             val d = LocalDensity.current
             CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav, LocalDensity provides Density(d.density, fontScale)) {
-                PrismTheme(theme, artworkColor = null) { StoredSettings { SettingsPageContent(SettingsPageId.PLAYER, 0.dp, onSearch = {}) } }
+                AurixTheme(theme, artworkColor = null) { StoredSettings { SettingsPageContent(SettingsPageId.PLAYER, 0.dp, onSearch = {}) } }
             }
         }
         compose.waitForIdle()

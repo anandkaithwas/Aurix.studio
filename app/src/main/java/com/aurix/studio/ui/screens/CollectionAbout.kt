@@ -36,7 +36,7 @@ import com.aurix.studio.R
 import com.aurix.studio.tr
 import com.aurix.studio.ui.components.frostFill
 import com.aurix.studio.ui.theme.LocalAppSettings
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 
 /** A description in two parts: what it says, and the credit YouTube puts at its end (null when there's none). */
 internal data class AboutText(val body: String, val credit: List<CreditPart>?)
@@ -112,7 +112,7 @@ internal fun AboutBox(text: String, modifier: Modifier = Modifier) {
             if (more || open) Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(if (open) tr(R.string.show_less) else tr(R.string.show_more), style = MaterialTheme.typography.labelLarge, color = scheme.primary)
                 Spacer(Modifier.width(2.dp))
-                Icon(if (open) PrismIcons.ChevronUp else PrismIcons.ChevronDown, null, Modifier.size(18.dp), tint = scheme.primary)
+                Icon(if (open) AurixIcons.ChevronUp else AurixIcons.ChevronDown, null, Modifier.size(18.dp), tint = scheme.primary)
             }
         }
         about.credit?.let { CreditLine(it, Modifier.padding(start = 14.dp, end = 14.dp, top = if (about.body.isEmpty()) 12.dp else 0.dp, bottom = 12.dp)) }

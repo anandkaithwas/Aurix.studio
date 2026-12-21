@@ -44,7 +44,7 @@ class SearchTypingCostTest {
         val name = "Simon & Garfunkel – Beyoncé (Live)"
         val old = medianMs(1) { repeat(20) { normAsItWas(name) } }
         val now = medianMs(1) { repeat(20) { SearchRank.norm(name) } }
-        Log.i("PrismTyping", "norm ×20: now $now ms, with Regexes $old ms")
+        Log.i("AurixTyping", "norm ×20: now $now ms, with Regexes $old ms")
         assertTrue("norm should be far cheaper than three Regexes: now $now ms, with them $old ms", now * 5 < old)
     }
 
@@ -54,14 +54,14 @@ class SearchTypingCostTest {
         val recents = (1..20).map { "an earlier search $it" }
         SearchRank.predict("warm up", taste, recents)
         val ms = medianMs { SearchRank.predict(it, taste, recents, limit = 2) }
-        Log.i("PrismTyping", "predict: $ms ms a letter")
+        Log.i("AurixTyping", "predict: $ms ms a letter")
         assertTrue("predict took $ms ms a letter", ms < LIMIT_MS)
     }
 
     @Test fun aLetterInSettingsCostsLittle() {
         SettingsIndex.prepare()
         val ms = medianMs { SettingsIndex.search(it) }
-        Log.i("PrismTyping", "settings search: $ms ms a letter")
+        Log.i("AurixTyping", "settings search: $ms ms a letter")
         assertTrue("settings search took $ms ms a letter", ms < LIMIT_MS)
     }
 

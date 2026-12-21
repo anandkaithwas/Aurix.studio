@@ -18,7 +18,7 @@ import com.aurix.studio.data.looks.LookIcons
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.data.prefs.SettingsRepository
 import com.aurix.studio.data.prefs.ThemeMode
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -124,7 +124,7 @@ class CommunityLooksTest {
         val gallery = LookGallery.parse(File("../themes/index.json").readText(), kinds).map { it.look }
         val shown = gallery.filter { g -> looks.none { it.name == g.name } } + looks
         compose.setContent {
-            PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
+            AurixTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
                 androidx.compose.foundation.layout.Column(
                     Modifier.width(412.dp).background(MaterialTheme.colorScheme.background).padding(8.dp),
                     verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp),

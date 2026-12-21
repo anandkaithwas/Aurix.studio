@@ -175,7 +175,7 @@ fun TvHomePlace(nav: TvNav, onSearch: () -> Unit) {
                     onUpdate = { if (!c.updates.canInstall()) runCatching { context.startActivity(c.updates.permissionIntent()) } else c.updates.install(u) },
                     note = when (val p = progress) {
                         is com.aurix.studio.data.UpdateProgress.Downloading -> tr(R.string.downloading_4, u.version)
-                        com.aurix.studio.data.UpdateProgress.NeedsPermission -> tr(R.string.allow_prism_to_install_updates)
+                        com.aurix.studio.data.UpdateProgress.NeedsPermission -> tr(R.string.allow_aurix_to_install_updates)
                         is com.aurix.studio.data.UpdateProgress.Failed -> p.message
                         else -> null
                     },
@@ -352,10 +352,10 @@ fun TvLyricsPage(nav: TvNav) = TvSongLyrics({ nav.back() })
  * check. [close] puts the panel away first.
  */
 internal fun songActions(c: AppContainer, nav: TvNav, s: com.aurix.studio.data.model.Song?, singReady: Boolean, close: () -> Unit): List<TvAction> = buildList {
-    s?.album?.id?.let { id -> add(TvAction(tr(R.string.go_to_album), com.aurix.studio.ui.theme.PrismIcons.Album) { close(); nav.go(TvRoute.Collection(AlbumItem(id, s.album.title, s.primaryArtist, s.thumbnail))) }) }
-    s?.artists?.filter { it.id != null }?.forEach { a -> add(TvAction(a.name, com.aurix.studio.ui.theme.PrismIcons.Person) { close(); nav.go(TvRoute.Artist(a.id!!)) }) }
+    s?.album?.id?.let { id -> add(TvAction(tr(R.string.go_to_album), com.aurix.studio.ui.theme.AurixIcons.Album) { close(); nav.go(TvRoute.Collection(AlbumItem(id, s.album.title, s.primaryArtist, s.thumbnail))) }) }
+    s?.artists?.filter { it.id != null }?.forEach { a -> add(TvAction(a.name, com.aurix.studio.ui.theme.AurixIcons.Person) { close(); nav.go(TvRoute.Artist(a.id!!)) }) }
     // Sing, once this TV passed its speed check (Settings → Sing).
-    if (singReady && s != null && c.sing.canSing(s)) add(TvAction(tr(R.string.sing), com.aurix.studio.ui.theme.PrismIcons.Mic) { close(); nav.go(TvRoute.Sing) })
+    if (singReady && s != null && c.sing.canSing(s)) add(TvAction(tr(R.string.sing), com.aurix.studio.ui.theme.AurixIcons.Mic) { close(); nav.go(TvRoute.Sing) })
 }
 
 /** An album or playlist: its songs from YouTube (or Prism's own list), Play and Shuffle, a song plays from there. */
@@ -369,7 +369,7 @@ fun TvCollectionPage(item: BrowseItem, nav: TvNav) {
             runCatching {
                 when {
                     item is AlbumItem -> c.ytm.album(item.id)
-                    com.aurix.studio.data.PrismLibrary.isPrismList(item.id) -> c.prismLibrary.list(item.id)?.let { l ->
+                    com.aurix.studio.data.AurixLibrary.isPrismList(item.id) -> c.prismLibrary.list(item.id)?.let { l ->
                         com.aurix.studio.data.model.CollectionPage(l.id, com.aurix.studio.data.model.CollectionKind.PLAYLIST, l.title, "", thumbnail = l.songs.firstOrNull()?.thumbnail, songs = l.songs)
                     }
                     else -> c.ytm.playlist(item.id)

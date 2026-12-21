@@ -26,8 +26,8 @@ import com.aurix.studio.data.prefs.ThemeMode
 import com.aurix.studio.ui.theme.Backdrop
 import com.aurix.studio.ui.theme.BackdropLayer
 import com.aurix.studio.ui.theme.LocalIsDark
-import com.aurix.studio.ui.theme.PrismTheme
-import com.aurix.studio.ui.theme.PrismViolet
+import com.aurix.studio.ui.theme.AurixTheme
+import com.aurix.studio.ui.theme.AurixViolet
 import com.aurix.studio.ui.theme.SolidInk
 import com.aurix.studio.ui.theme.contrastRatio
 import com.aurix.studio.ui.theme.schemeFromSeed
@@ -60,8 +60,8 @@ class SolidColorInkTest {
 
     /** Prism's own themes the page's colors start from: dark and light, the default accent and a white one. */
     private val themes: Map<String, ColorScheme> = mapOf(
-        "dark" to schemeFromSeed(PrismViolet, dark = true, pureBlack = false),
-        "light" to schemeFromSeed(PrismViolet, dark = false, pureBlack = false),
+        "dark" to schemeFromSeed(AurixViolet, dark = true, pureBlack = false),
+        "light" to schemeFromSeed(AurixViolet, dark = false, pureBlack = false),
         "dark, white accent" to schemeFromSeed(Color.White, dark = true, pureBlack = false),
         "light, pale yellow accent" to schemeFromSeed(Color(0xFFFFE066), dark = false, pureBlack = false),
     )
@@ -117,7 +117,7 @@ class SolidColorInkTest {
         var seen: Triple<Color, Color, Boolean>? = null
         compose.setContent {
             // A light theme under a dark color, then a dark... the theme stays light: the color decides.
-            PrismTheme(AppSettings(themeMode = ThemeMode.LIGHT), artworkColor = null) {
+            AurixTheme(AppSettings(themeMode = ThemeMode.LIGHT), artworkColor = null) {
                 val (style, detail) = Backdrop.parse(value)
                 Box(Modifier.fillMaxSize().background(Color.Magenta), contentAlignment = Alignment.Center) {
                     BackdropLayer(style, detail, dim = 0f, motion = false, modifier = Modifier.fillMaxSize())

@@ -78,7 +78,7 @@ import com.aurix.studio.ui.components.Record
 import com.aurix.studio.ui.player.VisualizerState
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.theme.Studio
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -169,12 +169,12 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
         Crossfader(s.leftPlays, live, first, second, enabled = other != null, onAcross = act.next, Modifier.padding(horizontal = 28.dp).fillMaxWidth().height(48.dp))
         if (s.idle) StartKey(s.start == DjStart.FINDING, first, act.start)
         else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Key(PrismIcons.Previous, tr(R.string.widget_previous), true, Studio.KEY, Studio.INK, Modifier.weight(1f), act.previous)
+            Key(AurixIcons.Previous, tr(R.string.widget_previous), true, Studio.KEY, Studio.INK, Modifier.weight(1f), act.previous)
             Key(
-                if (s.playing) PrismIcons.Pause else PrismIcons.Play, tr(if (s.playing) R.string.widget_pause else R.string.widget_play),
+                if (s.playing) AurixIcons.Pause else AurixIcons.Play, tr(if (s.playing) R.string.widget_pause else R.string.widget_play),
                 true, first, Studio.inkOn(first), Modifier.weight(1.5f), act.togglePlay,
             )
-            Key(PrismIcons.Next, tr(R.string.widget_next), true, Studio.KEY, Studio.INK, Modifier.weight(1f), act.next)
+            Key(AurixIcons.Next, tr(R.string.widget_next), true, Studio.KEY, Studio.INK, Modifier.weight(1f), act.next)
         }
         Text(tr(R.string.dj_screen_energy_curve), style = MaterialTheme.typography.labelMedium, color = Studio.QUIET)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -224,7 +224,7 @@ private fun StartKey(finding: Boolean, lamp: Color, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
     ) {
         if (finding) CircularProgressIndicator(Modifier.size(22.dp), color = lamp, trackColor = Studio.LED_OFF, strokeWidth = 2.5.dp)
-        else Icon(PrismIcons.Play, null, Modifier.size(26.dp), tint = ink)
+        else Icon(AurixIcons.Play, null, Modifier.size(26.dp), tint = ink)
         Text(tr(if (finding) R.string.dj_finding else R.string.dj_start), Modifier.weight(1f, fill = false), style = MaterialTheme.typography.titleMedium, color = ink)
     }
 }

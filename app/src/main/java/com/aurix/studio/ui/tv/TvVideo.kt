@@ -61,7 +61,7 @@ import com.aurix.studio.TvMediaKeys
 import com.aurix.studio.tr
 import com.aurix.studio.ui.components.Artwork
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.delay
 
 /*
@@ -165,17 +165,17 @@ fun TvVideoControls(
         } else TvProgress(now.fraction, now.played, now.total, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp))
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
-            TvIconButton(PrismIcons.Previous, tr(R.string.previous_song), onPrevious, Modifier.control(TvVideoControl.PREVIOUS))
+            TvIconButton(AurixIcons.Previous, tr(R.string.previous_song), onPrevious, Modifier.control(TvVideoControl.PREVIOUS))
             TvIconButton(
-                if (now.playing) PrismIcons.Pause else PrismIcons.Play, tr(if (now.playing) R.string.widget_pause else R.string.widget_play),
+                if (now.playing) AurixIcons.Pause else AurixIcons.Play, tr(if (now.playing) R.string.widget_pause else R.string.widget_play),
                 onPlayPause, Modifier.control(TvVideoControl.PLAYPAUSE), big = true,
             )
-            TvIconButton(PrismIcons.Next, tr(R.string.next_song), onNext, Modifier.control(TvVideoControl.NEXT))
+            TvIconButton(AurixIcons.Next, tr(R.string.next_song), onNext, Modifier.control(TvVideoControl.NEXT))
             Spacer(Modifier.width(12.dp))
-            if (onLyrics != null && TvVideoControl.LYRICS in shown) TvButton(tr(R.string.lyrics), onLyrics, Modifier.control(TvVideoControl.LYRICS), icon = PrismIcons.Lyrics)
-            if (onQueue != null) TvButton(tr(R.string.queue), onQueue, Modifier.control(TvVideoControl.QUEUE), icon = PrismIcons.Queue)
-            TvButton(tr(R.string.back_to_the_song), onSong, Modifier.control(TvVideoControl.SONG), icon = PrismIcons.Song)
-            if (onMore != null) TvIconButton(PrismIcons.More, tr(R.string.more), onMore, Modifier.control(TvVideoControl.MORE))
+            if (onLyrics != null && TvVideoControl.LYRICS in shown) TvButton(tr(R.string.lyrics), onLyrics, Modifier.control(TvVideoControl.LYRICS), icon = AurixIcons.Lyrics)
+            if (onQueue != null) TvButton(tr(R.string.queue), onQueue, Modifier.control(TvVideoControl.QUEUE), icon = AurixIcons.Queue)
+            TvButton(tr(R.string.back_to_the_song), onSong, Modifier.control(TvVideoControl.SONG), icon = AurixIcons.Song)
+            if (onMore != null) TvIconButton(AurixIcons.More, tr(R.string.more), onMore, Modifier.control(TvVideoControl.MORE))
         }
     }
 }
@@ -465,7 +465,7 @@ private fun TvVideoCover(now: TvNow, status: TvVideoStatus) {
             Spacer(Modifier.height(24.dp))
             Box(Modifier.height(32.dp), contentAlignment = Alignment.Center) {
                 when (status) {
-                    TvVideoStatus.LOADING -> com.aurix.studio.ui.components.PrismSpinner(Modifier.size(28.dp).testTag(TAG_VIDEO_SPINNER))
+                    TvVideoStatus.LOADING -> com.aurix.studio.ui.components.AurixSpinner(Modifier.size(28.dp).testTag(TAG_VIDEO_SPINNER))
                     TvVideoStatus.NO_VIDEO -> Text(tr(R.string.no_music_video_for_this_song), style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.8f))
                     TvVideoStatus.FAILED -> Text(tr(R.string.tv_video_failed), style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.8f))
                     TvVideoStatus.PICTURE -> Unit

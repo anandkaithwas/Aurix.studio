@@ -51,7 +51,7 @@ class LocalCoverEverywhereTest {
         val values = ContentValues().apply {
             put(MediaStore.Audio.Media.DISPLAY_NAME, "${asset.removeSuffix(".mp3")}-${System.currentTimeMillis()}.mp3")
             put(MediaStore.Audio.Media.MIME_TYPE, "audio/mpeg")
-            put(MediaStore.Audio.Media.RELATIVE_PATH, "Music/PrismCovers/")
+            put(MediaStore.Audio.Media.RELATIVE_PATH, "Music/AurixCovers/")
             put(MediaStore.Audio.Media.IS_PENDING, 1)
         }
         val uri = context.contentResolver.insert(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, values)!!

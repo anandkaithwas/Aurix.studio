@@ -13,7 +13,7 @@ import com.aurix.studio.ui.screens.settings.SettingsPageContent
 import com.aurix.studio.ui.screens.settings.SettingsPageId
 import com.aurix.studio.ui.screens.settings.SettingsTags
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -50,7 +50,7 @@ class PlayerPagePreviewTest {
         compose.setContent {
             val nav = Navigator(rememberNavController(), openPlayer = {})
             CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav) {
-                PrismTheme(AppSettings(), artworkColor = null) { StoredSettings { SettingsPageContent(SettingsPageId.PLAYER, 0.dp, onSearch = {}) } }
+                AurixTheme(AppSettings(), artworkColor = null) { StoredSettings { SettingsPageContent(SettingsPageId.PLAYER, 0.dp, onSearch = {}) } }
             }
         }
         compose.waitForIdle()

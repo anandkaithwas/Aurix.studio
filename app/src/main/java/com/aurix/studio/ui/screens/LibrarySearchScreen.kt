@@ -40,10 +40,10 @@ import com.aurix.studio.playback.QueueSource
 import com.aurix.studio.tr
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.components.EmptyState
-import com.aurix.studio.ui.components.PrismChip
+import com.aurix.studio.ui.components.AurixChip
 import com.aurix.studio.ui.components.SongRow
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -73,7 +73,7 @@ fun LibrarySearchScreen(initial: String, bottomPadding: androidx.compose.ui.unit
     val accountProfile by c.account.profile.collectAsState()
     val signedIn = com.aurix.studio.ui.theme.LocalAppSettings.current.isLoggedIn
     val shadowedCopies = remember(accountProfile, playlists, signedIn) {
-        com.aurix.studio.data.PrismAccount.shadowedCopies(accountProfile?.brought.orEmpty(), playlists.mapTo(HashSet()) { it.id }, signedIn)
+        com.aurix.studio.data.AurixAccount.shadowedCopies(accountProfile?.brought.orEmpty(), playlists.mapTo(HashSet()) { it.id }, signedIn)
     }
     val spellings by c.titleSpellings.known.collectAsState()
     // Everything that's the listener's, as entries; read again when any of it changes.
@@ -103,7 +103,7 @@ fun LibrarySearchScreen(initial: String, bottomPadding: androidx.compose.ui.unit
     LaunchedEffect(Unit) { if (initial.isBlank()) runCatching { focus.requestFocus() } }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.statusBarsPadding().padding(start = 4.dp, end = 16.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { nav.back() }) { Icon(PrismIcons.ArrowBack,tr(R.string.back)) }
+            IconButton(onClick = { nav.back() }) { Icon(AurixIcons.ArrowBack,tr(R.string.back)) }
             com.aurix.studio.ui.components.SearchField(query, tr(R.string.search_your_library), { query = it }, Modifier.weight(1f).focusRequester(focus).testTag("librarySearchField"))
         }
         // One kind, or all of them.
@@ -113,22 +113,22 @@ fun LibrarySearchScreen(initial: String, bottomPadding: androidx.compose.ui.unit
             val kinds = listOf<LibKind?>(null) + LibKind.entries
             items(kinds.size) { i ->
                 val k = kinds[i]
-                PrismChip(kind == k, { kind = k }, kindLabel(k), Modifier.testTag("kind:${k?.name ?: "ALL"}"))
+                AurixChip(kind == k, { kind = k }, kindLabel(k), Modifier.testTag("kind:${k?.name ?: "ALL"}"))
             }
         }
         // For songs: where they are.
         androidx.compose.foundation.lazy.LazyRow(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            item { PrismChip(liked, { liked = !liked }, tr(R.string.liked), Modifier.testTag("flag:liked"), icon = PrismIcons.HeartFilled.takeIf { liked }) }
-            item { PrismChip(downloaded, { downloaded = !downloaded }, tr(R.string.downloaded), Modifier.testTag("flag:downloaded"), icon = PrismIcons.Check.takeIf { downloaded }) }
-            item { PrismChip(onPhone, { onPhone = !onPhone }, tr(R.string.on_this_phone), Modifier.testTag("flag:onPhone"), icon = PrismIcons.Check.takeIf { onPhone }) }
+            item { AurixChip(liked, { liked = !liked }, tr(R.string.liked), Modifier.testTag("flag:liked"), icon = AurixIcons.HeartFilled.takeIf { liked }) }
+            item { AurixChip(downloaded, { downloaded = !downloaded }, tr(R.string.downloaded), Modifier.testTag("flag:downloaded"), icon = AurixIcons.Check.takeIf { downloaded }) }
+            item { AurixChip(onPhone, { onPhone = !onPhone }, tr(R.string.on_this_phone), Modifier.testTag("flag:onPhone"), icon = AurixIcons.Check.takeIf { onPhone }) }
         }
         val songs = remember(found) { found.mapNotNull { (it.item as? SongItem)?.song } }
         val source = QueueSource(QueueKind.OTHER, tr(R.string.your_library))
         LazyColumn(Modifier.fillMaxSize().testTag("libraryResults"), contentPadding = PaddingValues(bottom = bottomPadding + 16.dp)) {
             if (entries != null && found.isEmpty() && (query.isNotBlank() || filter != LibFilter())) item("none") {
-                EmptyState(PrismIcons.Search, tr(R.string.nothing_in_your_library_matches), tr(R.string.try_fewer_words_or_another_filter))
+                EmptyState(AurixIcons.Search, tr(R.string.nothing_in_your_library_matches), tr(R.string.try_fewer_words_or_another_filter))
             }
             var last: LibKind? = null
             found.forEach { e ->

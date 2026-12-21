@@ -19,7 +19,7 @@ import com.aurix.studio.ui.Navigator
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.screens.ArtistTopBar
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -66,7 +66,7 @@ class ArtistOwnPhotoTest {
         compose.setContent {
             val nav = Navigator(rememberNavController(), openPlayer = {})
             CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav, LocalActivityResultRegistryOwner provides owner) {
-                PrismTheme(AppSettings(), artworkColor = null) {
+                AurixTheme(AppSettings(), artworkColor = null) {
                     ArtistTopBar(page, { 0f }, hasMix = false, favorite = false, onMix = {}, onShare = {}, onSignature = {}, onFavorite = {}, onColor = {})
                 }
             }

@@ -18,7 +18,7 @@ import java.time.ZoneId
 
 /**
  * What Replay, Rewind and the Replay card count (1.8.1): Prism's own plays, plus the imported sources the listener
- * counts ("Count history from"). With none of them, [PrismPlays] asks exactly what Replay always asked, so its numbers
+ * counts ("Count history from"). With none of them, [AurixPlays] asks exactly what Replay always asked, so its numbers
  * can't change; with some, [CountedPlays] asks the same questions of [com.aurix.studio.data.db.CountedPlay].
  */
 interface PlayStats {
@@ -59,7 +59,7 @@ interface PlayStats {
 }
 
 /** Prism's own plays only: [PlayEventDao] itself, call for call. */
-class PrismPlays(private val d: PlayEventDao) : PlayStats {
+class AurixPlays(private val d: PlayEventDao) : PlayStats {
     override val sources: List<ImportSource> get() = emptyList()
     override suspend fun totalMs(from: Long, to: Long) = d.totalMs(from, to)
     override suspend fun count(from: Long, to: Long) = d.count(from, to)

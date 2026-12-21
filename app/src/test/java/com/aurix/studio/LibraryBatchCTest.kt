@@ -1,6 +1,6 @@
 package com.aurix.studio
 
-import com.aurix.studio.data.PrismAccount
+import com.aurix.studio.data.AurixAccount
 import com.aurix.studio.data.SongsFrom
 import com.aurix.studio.data.friendlyMessage
 import com.aurix.studio.data.innertube.YouTubeMusic
@@ -211,17 +211,17 @@ class LibraryBatchCTest {
         // Signed in with both originals in account: both copies shadowed.
         assertEquals(
             setOf("prism_copy1", "prism_copy2"),
-            PrismAccount.shadowedCopies(brought, setOf("PLone", "VLPLtwo"), signedIn = true),
+            AurixAccount.shadowedCopies(brought, setOf("PLone", "VLPLtwo"), signedIn = true),
         )
         // Original PLtwo removed from account: only prism_copy1 shadowed, prism_copy2 shows up.
         assertEquals(
             setOf("prism_copy1"),
-            PrismAccount.shadowedCopies(brought, setOf("PLone"), signedIn = true),
+            AurixAccount.shadowedCopies(brought, setOf("PLone"), signedIn = true),
         )
         // Signed out: nothing shadowed.
         assertEquals(
             emptySet<String>(),
-            PrismAccount.shadowedCopies(brought, setOf("PLone", "VLPLtwo"), signedIn = false),
+            AurixAccount.shadowedCopies(brought, setOf("PLone", "VLPLtwo"), signedIn = false),
         )
 
         // Part 2: clearBroughtCopies removes all brought copies and leaves the user's own Prism playlists.

@@ -52,7 +52,7 @@ import com.aurix.studio.trp
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.ColorPickerSheet
-import com.aurix.studio.ui.components.PrismSheet
+import com.aurix.studio.ui.components.AurixSheet
 import com.aurix.studio.ui.screens.ColorSample
 import com.aurix.studio.ui.screens.ColorStage
 import com.aurix.studio.ui.screens.GlassChoice
@@ -78,7 +78,7 @@ import com.aurix.studio.ui.theme.ColorMath
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalIsDark
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.theme.SpectrumPresets
 import com.aurix.studio.ui.theme.ThemeColors
 import com.aurix.studio.ui.theme.glassSnap
@@ -293,7 +293,7 @@ fun ThemeColorsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
             info = listOfNotNull(
                 tr(R.string.tl_colors_intro),
                 changesInfo(
-                    tr(R.string.the_light_the_colors_prism_lights), tr(R.string.the_progress_bar_and_play_ring_all),
+                    tr(R.string.the_light_the_colors_aurix_lights), tr(R.string.the_progress_bar_and_play_ring_all),
                     if (!white) null else tr(
                         R.string.lights_all_of_these_in_in_all, whiteName(dark), whiteName(dark).lowercase(), whiteName(!dark).lowercase(),
                         if (dark) tr(R.string.mode_light) else tr(R.string.mode_dark),
@@ -336,7 +336,7 @@ fun ThemeColorsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
                     tr(R.string.tl_your_own_colors), trp(R.plurals.tl_n_colors, s.spectrumStops.size), changed = s.spectrumStops != d.spectrumStops,
                     thumbnail = { Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(*rememberColors(s, dark).run.toTypedArray()))) },
                 ) { editing = true }
-                if (editing) PrismSheet({ editing = false }) { _ ->
+                if (editing) AurixSheet({ editing = false }) { _ ->
                     StopEditor(s.spectrumStops, onEdit = { picking = ThemePicking.Stop(it) }) { prefs.setSpectrumStops(s.spectrumStops.reversed()) }
                     Spacer(Modifier.height(20.dp))
                 }
@@ -366,7 +366,7 @@ fun ThemeColorsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
                     ) { picking = ThemePicking.Accent }
                     if (!isNeutralSeed(s.accent)) ChoiceRow(
                         tr(R.string.how_it_s_used), listOf(false, true), s.accentExact, ::exactLabel,
-                        info = tr(R.string.prism_can_soften_it_to_suit), changed = s.accentExact != d.accentExact,
+                        info = tr(R.string.aurix_can_soften_it_to_suit), changed = s.accentExact != d.accentExact,
                     ) { prefs.setAccentExact(it) }
                     // 0 = the same as the accent; the picker starts from the accent, and "Use the same" in it clears it.
                     PickRow(
@@ -401,7 +401,7 @@ fun ThemeColorsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
 
         group(
             tr(R.string.pages),
-            info = changesInfo(tr(R.string.the_background_what_prism_s_own), tr(R.string.the_ambient_frost_behind_home_search_all)),
+            info = changesInfo(tr(R.string.the_background_what_aurix_s_own), tr(R.string.the_ambient_frost_behind_home_search_all)),
         ) {
             // In White light, Automatic is already plain grey: Plain would be the same choice twice.
             val tints = SurfaceTint.entries.filter { !(white && it == SurfaceTint.NEUTRAL && s.surfaceTint != SurfaceTint.NEUTRAL) }
@@ -440,7 +440,7 @@ fun ThemeColorsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
                 info = tr(R.string.on_album_playlist_and_artist_pages_the_playing_song), changed = s.view.playingInPageColor != d.view.playingInPageColor,
             ) { prefs.setPlayingInPageColor(it) }
             LinkRow(
-                tr(R.string.screen_backgrounds), value = backgroundsText(s), icon = PrismIcons.Photo,
+                tr(R.string.screen_backgrounds), value = backgroundsText(s), icon = AurixIcons.Photo,
                 changed = s.backdrops.screensOnly.isNotEmpty() || s.backdropDim != d.backdropDim || s.backdropMotion != d.backdropMotion || s.view.backdropFade != d.view.backdropFade,
             ) { nav.go(Routes.BACKGROUNDS) }
         }
@@ -571,7 +571,7 @@ private fun LightSwatch(c: ThemeColors, empty: Boolean) {
         Row(Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             val outline = Brush.linearGradient(listOf(c.ink3, c.ink3))
             Box(Modifier.size(40.dp).clip(CircleShape).border(4.dp, if (empty) outline else Brush.sweepGradient(c.ring), CircleShape), contentAlignment = Alignment.Center) {
-                if (empty) Icon(PrismIcons.Add, null, Modifier.size(18.dp), tint = c.scheme.onBackground)
+                if (empty) Icon(AurixIcons.Add, null, Modifier.size(18.dp), tint = c.scheme.onBackground)
             }
             Spacer(Modifier.width(12.dp))
             Box(Modifier.weight(1f).height(14.dp).clip(CircleShape).background(if (empty) outline else Brush.horizontalGradient(*c.run.toTypedArray())))

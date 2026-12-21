@@ -33,15 +33,15 @@ import com.aurix.studio.R
 import com.aurix.studio.tr
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.components.SearchField
 import com.aurix.studio.ui.screens.settings.LinkRow
 import com.aurix.studio.ui.screens.settings.SettingsPageId
 import com.aurix.studio.ui.screens.settings.SettingsPageScaffold
 import com.aurix.studio.ui.screens.settings.settingsCard
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixTokens
 
 /*
  * The Guide (1.8.8, plan-tour.md §3 D, D6): where the tour's cards live now. Settings → Backup & about → Guide opens a
@@ -215,7 +215,7 @@ private fun Offer(title: String, line: String, button: String, tag: String, onCl
             Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.width(12.dp))
-        PrismButton(onClick = onClick) { Text(button) }
+        AurixButton(onClick = onClick) { Text(button) }
     }
 }
 
@@ -243,13 +243,13 @@ internal fun GuideCard(step: TourStep, onShowMe: (String) -> Unit) {
         Text(step.body, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface)
         step.points.forEachIndexed { i, p ->
             Row(verticalAlignment = Alignment.Top) {
-                Box(Modifier.padding(top = 7.dp).size(7.dp).clip(CircleShape).background(PrismTokens.hue(i % 7)))
+                Box(Modifier.padding(top = 7.dp).size(7.dp).clip(CircleShape).background(AurixTokens.hue(i % 7)))
                 Spacer(Modifier.width(12.dp))
                 Text(p, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
             }
         }
         step.showMe?.let { route ->
-            PrismTextButton(onClick = { onShowMe(route) }) { Text(tr(R.string.show_me)) }
+            AurixTextButton(onClick = { onShowMe(route) }) { Text(tr(R.string.show_me)) }
         }
     }
 }

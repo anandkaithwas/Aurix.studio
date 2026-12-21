@@ -205,7 +205,7 @@ internal class TvFollower(private val c: AppContainer, private val link: HLink, 
     private fun <T> onMain(block: () -> T): T = runBlocking(Dispatchers.Main) { block() }
 
     companion object {
-        private const val TAG = "PrismTvFollow"
+        private const val TAG = "AurixTvFollow"
         /** How often the TV says where it is. */
         const val WHERE_EVERY_MS = 1_000L
         /** The phone this TV is playing along with now. */

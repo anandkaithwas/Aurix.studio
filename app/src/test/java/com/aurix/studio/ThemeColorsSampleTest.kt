@@ -14,7 +14,7 @@ import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.data.prefs.ThemeMode
 import com.aurix.studio.ui.screens.PageGround
 import com.aurix.studio.ui.screens.rememberColors
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Rule
@@ -39,7 +39,7 @@ class ThemeColorsSampleTest {
 
     private fun ground(settings: AppSettings): Pair<Int, Int> {
         if (shown == null) compose.setContent {
-            shown?.let { s -> PrismTheme(s, artworkColor = null) { PageGround(rememberColors(s, true), Modifier.size(120.dp).testTag("ground")) } }
+            shown?.let { s -> AurixTheme(s, artworkColor = null) { PageGround(rememberColors(s, true), Modifier.size(120.dp).testTag("ground")) } }
         }
         shown = settings
         compose.waitForIdle()

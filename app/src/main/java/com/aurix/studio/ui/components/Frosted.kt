@@ -603,7 +603,7 @@ fun ArtworkAccent(palette: ArtPalette?, override: Color? = null, content: @Compo
         scheme.copy(primary = accent, onPrimary = if (accent.luminance() > 0.5f) Color.Black else Color.White, surfaceTint = accent)
     } else {
         // White with a white accent keeps every page neutral, so the artwork's color stays in the artwork.
-        val neutral = com.aurix.studio.ui.theme.PrismTokens.white && com.aurix.studio.ui.theme.isNeutralSeed(scheme.primary.toArgb())
+        val neutral = com.aurix.studio.ui.theme.AurixTokens.white && com.aurix.studio.ui.theme.isNeutralSeed(scheme.primary.toArgb())
         val fromPicture = if (palette == null || !pageColors || neutral) null
             else palette.accent(dark)
         // A picture with no color of its own (black and white) leaves the listener's accent in place.

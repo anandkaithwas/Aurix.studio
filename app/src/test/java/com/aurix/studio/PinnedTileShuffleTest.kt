@@ -15,7 +15,7 @@ import com.aurix.studio.data.prefs.ThemeMode
 import com.aurix.studio.playback.QueueKind
 import com.aurix.studio.playback.QueueSource
 import com.aurix.studio.ui.screens.PinnedTile
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -31,7 +31,7 @@ import org.robolectric.RobolectricTestRunner
 class PinnedTileShuffleTest {
     @get:Rule val compose = createComposeRule()
 
-    private val app get() = ApplicationProvider.getApplicationContext<PrismApp>()
+    private val app get() = ApplicationProvider.getApplicationContext<AurixApp>()
     private lateinit var player: ExoPlayer
 
     @Before fun setUp() {
@@ -48,7 +48,7 @@ class PinnedTileShuffleTest {
         val songs = (1..5).map { Song("s$it", "Song $it") }
         val source = QueueSource(QueueKind.OTHER, "Pinned Mix")
         compose.setContent {
-            PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
+            AurixTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
                 Column(Modifier.width(400.dp)) {
                     PinnedTile(
                         "Pinned Mix", "Playlist", null,

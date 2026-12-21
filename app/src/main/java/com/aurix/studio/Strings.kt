@@ -14,7 +14,7 @@ import androidx.annotation.StringRes
  * Which table is the listener's is still Android's own choice: each language's resources name theirs (prism_i18n_table).
  */
 object Strings {
-    /** Set first thing in PrismApp.onCreate (the language's resources). */
+    /** Set first thing in AurixApp.onCreate (the language's resources). */
     @Volatile var resources: Resources? = null
 
     internal fun get(id: Int): String = android()?.let { r -> runCatching { text(r, id) }.getOrNull() } ?: english(id)
@@ -47,7 +47,7 @@ object Strings {
     }
 
     private fun load(r: Resources): Table {
-        val folder = runCatching { r.getString(R.string.prism_i18n_table) }.getOrDefault("")
+        val folder = runCatching { r.getString(R.string.aurix_i18n_table) }.getOrDefault("")
         val bytes = folder.takeIf { it.isNotEmpty() }?.let { f -> runCatching { r.assets.open("i18n/$f").use { it.readBytes() } }.getOrNull() }
             ?: return Table(r, null, IntArray(0))
         if (names == null) names = r.assets.open("i18n/names").use { it.readBytes() }.toString(Charsets.UTF_8).split('\n')

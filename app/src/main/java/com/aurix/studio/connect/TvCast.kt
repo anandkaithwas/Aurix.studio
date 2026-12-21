@@ -230,7 +230,7 @@ internal class TvCast(
     class Built(val state: FollowState, val indices: List<Int>)
 
     companion object {
-        private const val TAG = "PrismTvCast"
+        private const val TAG = "AurixTvCast"
         private const val KEEPALIVE_MS = 3_000L
 
         /**

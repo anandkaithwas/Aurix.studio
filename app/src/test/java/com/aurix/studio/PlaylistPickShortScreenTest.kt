@@ -13,7 +13,7 @@ import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Navigator
 import com.aurix.studio.ui.components.PlaylistPicker
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -44,7 +44,7 @@ class PlaylistPickShortScreenTest {
         compose.setContent {
             val nav = Navigator(rememberNavController(), openPlayer = {})
             CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav) {
-                PrismTheme(AppSettings(), artworkColor = null) { PlaylistPicker(Song(id = "dQw4w9WgXcQ", title = "A song")) {} }
+                AurixTheme(AppSettings(), artworkColor = null) { PlaylistPicker(Song(id = "dQw4w9WgXcQ", title = "A song")) {} }
             }
         }
         compose.waitForIdle()

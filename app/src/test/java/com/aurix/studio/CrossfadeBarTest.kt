@@ -30,7 +30,7 @@ import com.aurix.studio.ui.player.BlendShape
 import com.aurix.studio.ui.player.ThinSlider
 import com.aurix.studio.ui.player.barHeights
 import com.aurix.studio.ui.theme.LocalAppSettings
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -180,7 +180,7 @@ class CrossfadeBarTest {
         val wave = FloatArray(48) { i -> (0.3f + 0.7f * kotlin.math.abs(kotlin.math.sin(i * 0.9f) * kotlin.math.cos(i * 0.37f))) }
         compose.setContent {
             CompositionLocalProvider(LocalAppSettings provides settings) {
-                PrismTheme(settings, artworkColor = null) {
+                AurixTheme(settings, artworkColor = null) {
                     // The player is dark in both themes; the page around it follows the theme.
                     Column(
                         Modifier.width(720.dp).background(if (dark) Color(0xFF0D0D12) else Color(0xFFF2F2F5)).padding(12.dp),

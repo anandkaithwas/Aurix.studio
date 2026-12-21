@@ -136,7 +136,7 @@ class HistoryImports(private val c: AppContainer) {
     fun countedOrigins(): List<String> = listOf(CountedPlays.PRISM) + _counted.value.sortedBy { it.ordinal }.map { it.key }
 
     fun stats(sources: Set<ImportSource>): PlayStats =
-        if (sources.isEmpty()) PrismPlays(c.db.plays()) else CountedPlays(sources.sortedBy { it.ordinal }, c.db.counted(), c.db.plays())
+        if (sources.isEmpty()) AurixPlays(c.db.plays()) else CountedPlays(sources.sortedBy { it.ordinal }, c.db.counted(), c.db.plays())
 
     /** Plays the recommendations learn from ([TasteHistory]). */
     val taste = TasteHistory(c.db.plays(), c.db.counted()) { if (_teach.value) ImportSource.entries else emptyList() }

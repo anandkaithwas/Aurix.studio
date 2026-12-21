@@ -30,10 +30,10 @@ import com.aurix.studio.data.model.formatDuration
 import com.aurix.studio.playback.RackRow
 import com.aurix.studio.tr
 import com.aurix.studio.ui.components.Artwork
-import com.aurix.studio.ui.components.PrismSheet
+import com.aurix.studio.ui.components.AurixSheet
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -42,7 +42,7 @@ import kotlinx.coroutines.launch
 fun QueueRackSheet(onDismiss: () -> Unit) {
     val c = LocalContainer.current
     val rows by c.queueRack.rows.collectAsState()
-    PrismSheet(onDismiss) { close ->
+    AurixSheet(onDismiss) { close ->
         QueueRackContent(rows, onPlay = { id -> c.scope.launch(Dispatchers.Main) { c.player.playFromRack(id) }; close {} }, onRemove = { c.queueRack.remove(it) })
     }
 }
@@ -65,7 +65,7 @@ internal fun QueueRackContent(rows: List<RackRow>, onPlay: (Long) -> Unit, onRem
                         Text(r.song, style = MaterialTheme.typography.bodySmall, color = faint, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(tr(R.string.queue_rack_place, r.index + 1, r.count, formatDuration((r.positionMs / 1000).toInt())), style = MaterialTheme.typography.labelMedium, color = faint)
                     }
-                    IconButton({ onRemove(r.id) }, Modifier.testTag("rackRemove-${r.id}")) { Icon(PrismIcons.Close, tr(R.string.remove), tint = faint) }
+                    IconButton({ onRemove(r.id) }, Modifier.testTag("rackRemove-${r.id}")) { Icon(AurixIcons.Close, tr(R.string.remove), tint = faint) }
                 }
             }
         }

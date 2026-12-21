@@ -47,7 +47,7 @@ import com.aurix.studio.ui.theme.onSignal
 import com.aurix.studio.ui.theme.signal
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.aurix.studio.ui.theme.LocalIsDark
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixTokens
 
 /*
  * Prism's own controls (1.7 redesign, Aura × Spectrum): Material's buttons are tonal pills in the accent and its switch
@@ -77,7 +77,7 @@ internal fun glassEdge(): Brush {
 
 /** The primary action: a lit key, in the accent as a lamp. */
 @Composable
-fun PrismButton(
+fun AurixButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -99,7 +99,7 @@ fun PrismButton(
 
 /** A secondary action: a glass pill. */
 @Composable
-fun PrismOutlinedButton(
+fun AurixOutlinedButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -119,7 +119,7 @@ fun PrismOutlinedButton(
 
 /** A quieter filled action: a stronger glass pill. */
 @Composable
-fun PrismFilledTonalButton(
+fun AurixFilledTonalButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -141,7 +141,7 @@ fun PrismFilledTonalButton(
 
 /** A text-only action (dialogs, inline links), in the text color. */
 @Composable
-fun PrismTextButton(
+fun AurixTextButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -163,7 +163,7 @@ fun PrismTextButton(
  * (no accent box). Same parameters as Material's OutlinedTextField for plain text.
  */
 @Composable
-fun PrismTextField(
+fun AurixTextField(
     value: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -202,7 +202,7 @@ fun PrismTextField(
  * knob. [onCheckedChange] null: it only shows the state (its row does the toggling), as Material's does.
  */
 @Composable
-fun PrismSwitch(
+fun AurixSwitch(
     checked: Boolean,
     onCheckedChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,
@@ -213,17 +213,17 @@ fun PrismSwitch(
     if (classic()) { androidx.compose.material3.Switch(checked, onCheckedChange, modifier.scale(drawnAt), enabled = enabled); return }
     val s = MaterialTheme.colorScheme
     val dim = if (enabled) 1f else 0.4f
-    val lit by animateFloatAsState(if (checked) 1f else 0f, tween(PrismTokens.Motion.STANDARD), label = "lit")
+    val lit by animateFloatAsState(if (checked) 1f else 0f, tween(AurixTokens.Motion.STANDARD), label = "lit")
     // White light: the accent's track with its own ink for the knob (or, with a white accent, an ink track and the
     // page's color for the knob), so it still reads.
-    val white = PrismTokens.white
-    val accent = PrismTokens.whiteAccent != null
+    val white = AurixTokens.white
+    val accent = AurixTokens.whiteAccent != null
     val track = if (accent) s.primary else s.onSurface
     val knob by animateColorAsState(
         if (checked) (if (white) (if (accent) s.onPrimary else s.surface) else Color.White) else s.onSurface.copy(alpha = 0.6f),
-        tween(PrismTokens.Motion.QUICK), label = "knob",
+        tween(AurixTokens.Motion.QUICK), label = "knob",
     )
-    val x by animateDpAsState(if (checked) 19.dp else 3.dp, tween(PrismTokens.Motion.STANDARD), label = "x")
+    val x by animateDpAsState(if (checked) 19.dp else 3.dp, tween(AurixTokens.Motion.STANDARD), label = "x")
     val off = glassFill(2.2f)
     val offInk = switchOffInk(LocalIsDark.current, true, s.onSurface)
     val body = RoundedCornerShape(8.dp)
@@ -240,7 +240,7 @@ fun PrismSwitch(
             Modifier.scale(drawnAt).size(width = 44.dp, height = 26.dp)
                 .background(off, body)
                 .then(if (offInk != null) Modifier.background(offInk.first, body) else Modifier)
-                .then(if (white) Modifier.background(track.copy(alpha = lit * dim), body) else Modifier.background(PrismTokens.spectrum, body, alpha = lit * dim))
+                .then(if (white) Modifier.background(track.copy(alpha = lit * dim), body) else Modifier.background(AurixTokens.spectrum, body, alpha = lit * dim))
                 .then(if (offInk != null) Modifier.border(1.dp, offInk.second.copy(alpha = offInk.second.alpha * (1f - lit) * dim), body) else Modifier)
                 .border(1.dp, glassEdge(), body),
             contentAlignment = Alignment.CenterStart,
@@ -261,7 +261,7 @@ internal fun switchOffInk(dark: Boolean, frosted: Boolean, ink: Color): Pair<Col
 /** A slider: a soft 4 dp track lit with the split light up to a white knob; steps show as dots. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PrismSlider(
+fun AurixSlider(
     value: Float,
     onValueChange: (Float) -> Unit,
     modifier: Modifier = Modifier,
@@ -295,7 +295,7 @@ fun PrismSlider(
                 val w = 4.dp.toPx()
                 drawLine(track, Offset(0f, y), Offset(size.width, y), w, StrokeCap.Round)
                 if (f > 0f) drawLine(
-                    PrismTokens.spectrum(dark, 0f, size.width), Offset(0f, y), Offset(size.width * f, y), w, StrokeCap.Round, alpha = alpha,
+                    AurixTokens.spectrum(dark, 0f, size.width), Offset(0f, y), Offset(size.width * f, y), w, StrokeCap.Round, alpha = alpha,
                 )
                 if (state.steps > 0) for (i in 0..state.steps + 1) {
                     val tx = size.width * i / (state.steps + 1)
@@ -320,10 +320,10 @@ fun Modifier.tabTint(tint: com.aurix.studio.data.prefs.TabTint): Modifier {
         .drawWithContent {
             drawContent()
             val brush = if (tint == com.aurix.studio.data.prefs.TabTint.ACCENT) androidx.compose.ui.graphics.SolidColor(accent)
-                else PrismTokens.spectrum(dark, 0f, size.width)
+                else AurixTokens.spectrum(dark, 0f, size.width)
             drawRect(brush, blendMode = androidx.compose.ui.graphics.BlendMode.SrcIn)
         }
 }
 
 /** A thin ring of split light round [shape]: the mark of what's picked (a chip, a background, a Sing button that's on). */
-fun Modifier.spectrumRing(shape: Shape, width: androidx.compose.ui.unit.Dp = 1.5.dp): Modifier = border(width, PrismTokens.spectrum, shape)
+fun Modifier.spectrumRing(shape: Shape, width: androidx.compose.ui.unit.Dp = 1.5.dp): Modifier = border(width, AurixTokens.spectrum, shape)

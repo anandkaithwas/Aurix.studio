@@ -26,7 +26,7 @@ import org.junit.runner.RunWith
 @Live
 class BeatLoopAppTest {
     private val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext
-    private val c get() = (app as PrismApp).container
+    private val c get() = (app as AurixApp).container
     private fun <T> onMain(block: () -> T): T { var r: T? = null; InstrumentationRegistry.getInstrumentation().runOnMainSync { r = block() }; @Suppress("UNCHECKED_CAST") return r as T }
     private val place get() = onMain { c.player.position }
     private fun wait(what: String, ms: Long = 20_000, until: () -> Boolean) {

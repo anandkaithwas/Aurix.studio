@@ -127,7 +127,7 @@ class Romanizer(
         if (!models.ready(ModelStore.Model.JAPANESE)) return null
         val reader = jaLock.withLock {
             japanese ?: runCatching { withContext(Dispatchers.Default) { Japanese.load(models.dir(ModelStore.Model.JAPANESE)) } }
-                .onFailure { android.util.Log.w("PrismRoman", "Couldn't load the Japanese dictionary: $it") }
+                .onFailure { android.util.Log.w("AurixRoman", "Couldn't load the Japanese dictionary: $it") }
                 .getOrNull()?.also { japanese = it }
         }
         releaseJob?.cancel()
@@ -188,7 +188,7 @@ class Romanizer(
             if (online.isNotEmpty()) {
                 val texts = online.flatMap { i -> listOf(lines[i].text, lines[i].backgroundLine?.text.orEmpty()) }
                 val fromGoogle = if (network) runCatching { google(texts, japaneseSong) }.onFailure {
-                    android.util.Log.w("PrismRoman", "Google's romanization failed: $it")
+                    android.util.Log.w("AurixRoman", "Google's romanization failed: $it")
                 }.getOrNull() else null
                 // Android's own transliterator for what Google didn't spell out, but never in a Japanese song: it reads kanji
                 // as Chinese and leaves kana as they are (#256, "jūn の zhōng" under a RADWIMPS song). Such a line stays as

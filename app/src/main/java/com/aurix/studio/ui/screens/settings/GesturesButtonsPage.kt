@@ -45,7 +45,7 @@ import com.aurix.studio.ui.screens.SettingEntry
 import com.aurix.studio.ui.screens.sessionIcon
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlin.math.roundToInt
 
 private val page = SettingsPageId.GESTURES_BUTTONS
@@ -207,7 +207,7 @@ fun GesturesButtonsPage(bottomPadding: Dp, find: String? = null, showBack: Boole
             ) { prefs.setCarLyricsOnPhone(it) }
         }
         group(tr(R.string.screen)) {
-            SwitchRow(tr(R.string.lock_to_portrait), s.behavior.lockPortrait, info = tr(R.string.on_a_phone_prism_no_longer), changed = portraitChanged) { prefs.setLockPortrait(it) }
+            SwitchRow(tr(R.string.lock_to_portrait), s.behavior.lockPortrait, info = tr(R.string.on_a_phone_aurix_no_longer), changed = portraitChanged) { prefs.setLockPortrait(it) }
             ChoiceRow(
                 tr(R.string.picture_in_picture), PipMode.entries, s.behavior.pip, { it.label },
                 info = tr(R.string.when_a_playing_music_video_floats), changed = pipChanged,
@@ -255,9 +255,9 @@ private fun GbSessionButtons(changed: Boolean) {
             val ink = Color.White.copy(alpha = 0.85f)
             Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
                 chosen.getOrNull(0)?.let { Icon(sessionIcon(it), null, Modifier.size(20.dp), tint = ink) }
-                Icon(PrismIcons.Previous, null, Modifier.size(22.dp), tint = Color.White)
-                Box(Modifier.size(30.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) { Icon(PrismIcons.Pause, null, Modifier.size(16.dp), tint = Color.Black) }
-                Icon(PrismIcons.Next, null, Modifier.size(22.dp), tint = Color.White)
+                Icon(AurixIcons.Previous, null, Modifier.size(22.dp), tint = Color.White)
+                Box(Modifier.size(30.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) { Icon(AurixIcons.Pause, null, Modifier.size(16.dp), tint = Color.Black) }
+                Icon(AurixIcons.Next, null, Modifier.size(22.dp), tint = Color.White)
                 chosen.getOrNull(1)?.let { Icon(sessionIcon(it), null, Modifier.size(20.dp), tint = ink) }
             }
         }

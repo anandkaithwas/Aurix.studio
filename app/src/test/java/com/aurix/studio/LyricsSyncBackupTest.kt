@@ -135,7 +135,7 @@ class LyricsSyncBackupTest {
         assertNull(store.get(ytSong.id))
         assertNull(store.get(localSong.id))
 
-        // Unpack zip into restore_pending (as Backup.restore does) and applyPending (as PrismApp.onCreate does).
+        // Unpack zip into restore_pending (as Backup.restore does) and applyPending (as AurixApp.onCreate does).
         val staging = File(files, "restore_pending").apply { mkdirs() }
         ZipInputStream(zipBytes.inputStream()).use { zip ->
             while (true) {

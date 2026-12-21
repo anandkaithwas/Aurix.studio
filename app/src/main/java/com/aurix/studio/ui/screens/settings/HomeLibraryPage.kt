@@ -41,7 +41,7 @@ import com.aurix.studio.ui.screens.ShowOption
 import com.aurix.studio.ui.screens.TopButtons
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 
 private val page = SettingsPageId.HOME_LIBRARY
 
@@ -132,7 +132,7 @@ fun HomeLibraryPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
     SettingsPageScaffold(page.title, bottomPadding, showBack = showBack, onSearch = onSearch, find = find, reset = reset.pageReset()) {
         group(HlGroups.home) {
             // Sections, the top of Home, the shortcut tiles and Home's options: a screen of its own (plan §2.6).
-            LinkRow(tr(R.string.customize_home), value = tr(R.string.sections_the_top_of_home_shortcuts), icon = PrismIcons.Customize) { nav.go(Routes.CATALOGUE) }
+            LinkRow(tr(R.string.customize_home), value = tr(R.string.sections_the_top_of_home_shortcuts), icon = AurixIcons.Customize) { nav.go(Routes.CATALOGUE) }
             SwitchRow(tr(R.string.continue_line), s.home.continueLine, info = tr(R.string.the_album_you_were_last_playing), changed = continueChanged) { prefs.setHomeContinue(it) }
             ChoiceRow(
                 tr(R.string.recently_played_shows), RecentShows.entries, s.behavior.recentShows, { it.label },
@@ -262,7 +262,7 @@ private val libraryViewTabs: List<Triple<String, Int, (LibraryViews) -> LibraryV
 private fun shownWords(labels: List<String>): String = labels.joinToString(" · ").ifEmpty { tr(R.string.none) }
 
 /** A reset line's words for a list kept in a sheet: "Changed", and "As Prism comes" for [default]. */
-internal fun <T> asPrismComes(default: T): (T) -> String = { if (it == default) tr(R.string.hl_as_prism_comes) else tr(R.string.changed) }
+internal fun <T> asPrismComes(default: T): (T) -> String = { if (it == default) tr(R.string.hl_as_aurix_comes) else tr(R.string.changed) }
 
 
 // ---------------------------------------------------------------------------- One control instead of several (plan §2.5)
@@ -413,7 +413,7 @@ val homeLibraryIndex: List<SettingEntry> by lazy {
         onHome(options, tr(R.string.ch_hide_from_home), words(R.string.leave_off_music_video_sections, R.string.leave_off_podcast_sections, R.string.ch_hide_keywords)),
         onHome(options, tr(R.string.quick_picks_from), tr(R.string.quick_picks_from_keywords)),
         onHome(options, tr(R.string.quick_picks_start_a_radio)),
-        onHome(options, tr(R.string.speed_dial_youtube_music_s_only), tr(R.string.without_the_albums_and_songs_prism)),
+        onHome(options, tr(R.string.speed_dial_youtube_music_s_only), tr(R.string.without_the_albums_and_songs_aurix)),
         // #372. Only there, so its result opens that screen (1.8.4's bug round).
         SettingEntry(page, options, tr(R.string.speed_dial_your_plays_first), tr(R.string.speed_dial_your_plays_first_sub), needs = notYouTubeOnly, route = customizeHomeRoute(options), routeTitle = customizeHome),
         onHome(options, tr(R.string.customize_button_on_home), tr(R.string.customize_button_at_the_bottom)),

@@ -38,7 +38,7 @@ import kotlin.coroutines.resume
  * Another Prism on this network that's available for handoff. [hosts]: every address it answers on, the likeliest first
  * ([LinkReach.order]); [host] is the first.
  */
-data class PrismDevice(
+data class AurixDevice(
     val name: String, val host: String, val port: Int, val id: String?, val key: String, val paired: Boolean, val tv: Boolean = false,
     val hosts: List<String> = listOf(host),
 )
@@ -59,8 +59,8 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
     private val nsd: NsdManager? by lazy { app.getSystemService(NsdManager::class.java) }
     private val peer = HandoffPeer(this)
 
-    private val _devices = MutableStateFlow<List<PrismDevice>>(emptyList())
-    val devices: StateFlow<List<PrismDevice>> = _devices.asStateFlow()
+    private val _devices = MutableStateFlow<List<AurixDevice>>(emptyList())
+    val devices: StateFlow<List<AurixDevice>> = _devices.asStateFlow()
     private val _shown = MutableStateFlow<ShownCode?>(null)
     /** The pairing code this device is showing (in the app and as a notification). */
     val shownCode: StateFlow<ShownCode?> = _shown.asStateFlow()
@@ -73,7 +73,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
     private val _events = MutableSharedFlow<String>(extraBufferCapacity = 8)
     val events = _events.asSharedFlow()
     private val _unreachable = MutableStateFlow<Map<String, String>>(emptyMap())
-    /** Devices (by [PrismDevice.key]) that didn't answer the last time, and why: shown on their rows, tapped to try again. */
+    /** Devices (by [AurixDevice.key]) that didn't answer the last time, and why: shown on their rows, tapped to try again. */
     val unreachable: StateFlow<Map<String, String>> = _unreachable.asStateFlow()
     init {
         // 1.8.0: links are encrypted now (version 2); keys from before can't be used for it, so those devices pair again once.
@@ -100,7 +100,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
 
     private fun pairings(): List<Pair<String, String>> = prefs.all.keys.filter { it.startsWith("k:") }.map { k ->
         val id = k.removePrefix("k:")
-        id to (prefs.getString("n:$id", null) ?: tr(R.string.a_prism_device))
+        id to (prefs.getString("n:$id", null) ?: tr(R.string.a_aurix_device))
     }.sortedBy { it.second.lowercase() }
 
     override fun secretFor(device: String): String? = prefs.getString("k:$device", null)
@@ -172,7 +172,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
         val canPlay = runBlocking(Dispatchers.Main) { onScreen() || c.player.isPlaying.value }
         if (s.playing && !canPlay) {
             Log.i(TAG, "turned down a move from $from: not on screen or playing here")
-            return tr(R.string.open_prism_on_first_android_only, name)
+            return tr(R.string.open_aurix_on_first_android_only, name)
         }
         runBlocking(Dispatchers.Main) {
             c.player.takeOver(s.songs, s.index, s.positionMs, s.playing, s.order.takeIf { s.shuffle }, s.repeat, s.title.ifBlank { tr(R.string.from, from) })
@@ -180,7 +180,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
         if (s.playing) {
             // Started for real (the speaker can still be refused): only then does the other device stop.
             val started = runBlocking { withTimeoutOrNull(START_WAIT_MS) { while (!c.player.isPlaying.value) delay(100); true } } == true
-            if (!started) return tr(R.string.couldn_t_start_playing_open_prism, name)
+            if (!started) return tr(R.string.couldn_t_start_playing_open_aurix, name)
         }
         _events.tryEmit(tr(R.string.playing_here_from, from))
         return null
@@ -243,10 +243,10 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
             .build().toString()
     }
 
-    private val _signInAsk = MutableStateFlow<PrismDevice?>(null)
+    private val _signInAsk = MutableStateFlow<AurixDevice?>(null)
     /** A TV this phone just paired with asked for its sign-in: the phone asks the listener first ([HandoffDialogs]). */
-    val signInAsk: StateFlow<PrismDevice?> = _signInAsk.asStateFlow()
-    fun askSignIn(d: PrismDevice?) { _signInAsk.value = d }
+    val signInAsk: StateFlow<AurixDevice?> = _signInAsk.asStateFlow()
+    fun askSignIn(d: AurixDevice?) { _signInAsk.value = d }
 
     /** A pairing link opened on this phone, waiting for the listener's yes ([HandoffDialogs]). */
     data class LinkPair(val name: String, val address: java.net.InetAddress, val port: Int, val code: String, val signIn: Boolean) {
@@ -290,12 +290,12 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
                     // The sign-in is offered to the device that just proved itself, and only if it says it's a TV (and
                     // there's a sign-in here to give); then, as without one, bringing the listener's Prism there.
                     if (them.tv) {
-                        val tv = PrismDevice(them.name, ask.shownAddress, ask.port, them.device, "link:${them.device}", true, tv = true)
+                        val tv = AurixDevice(them.name, ask.shownAddress, ask.port, them.device, "link:${them.device}", true, tv = true)
                         if (ask.signIn && c.settings.current.isLoggedIn) _signInAsk.value = tv else _bringAsk.value = tv
                     }
                 }
                 is HandoffResult.Failed -> _events.tryEmit(r.reason)
-                else -> _events.tryEmit(tr(R.string.couldn_t_reach_is_prism_open, ask.name))
+                else -> _events.tryEmit(tr(R.string.couldn_t_reach_is_aurix_open, ask.name))
             }
         }
     }
@@ -304,7 +304,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
      * This phone's YouTube Music sign-in, sent to [d] (after the listener said yes); what to tell them. Only to the
      * device [d] names, paired already and a TV ([HandoffPeer.request]).
      */
-    suspend fun sendSignIn(d: PrismDevice): String {
+    suspend fun sendSignIn(d: AurixDevice): String {
         if (d.id == null) return tr(R.string.tv_sign_in_pair_first, d.name)
         val values = c.settings.forBackup(settings = false, accounts = true).filterKeys { it in SIGN_IN_KEYS }
         val account = c.settings.current.let { it.accountEmail.ifBlank { it.accountName } }
@@ -315,7 +315,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
                 tr(R.string.tv_signed_in_on, d.name)
             }
             is HandoffResult.Failed -> r.reason
-            else -> tr(R.string.couldn_t_reach_is_prism_open, d.name)
+            else -> tr(R.string.couldn_t_reach_is_aurix_open, d.name)
         }
     }
 
@@ -324,13 +324,13 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
 
     // ------------------------------------------------------------ Bring your Prism (1.8.0), the phone's side
 
-    private val _bringAsk = MutableStateFlow<PrismDevice?>(null)
+    private val _bringAsk = MutableStateFlow<AurixDevice?>(null)
     /** A TV to offer "Bring your Prism" to (after pairing with it, or signing it in): asked first ([HandoffDialogs]). */
-    val bringAsk: StateFlow<PrismDevice?> = _bringAsk.asStateFlow()
-    fun askBring(d: PrismDevice?) { _bringAsk.value = d }
+    val bringAsk: StateFlow<AurixDevice?> = _bringAsk.asStateFlow()
+    fun askBring(d: AurixDevice?) { _bringAsk.value = d }
 
     /** A bring under way, or just over ([done], or [failed] with why), from this phone to [device]. */
-    data class Bringing(val device: PrismDevice, val sent: Long = 0, val total: Long = 0, val done: Boolean = false, val failed: String? = null) {
+    data class Bringing(val device: AurixDevice, val sent: Long = 0, val total: Long = 0, val done: Boolean = false, val failed: String? = null) {
         val running: Boolean get() = !done && failed == null
         val fraction: Float get() = if (total > 0) (sent.toFloat() / total).coerceIn(0f, 1f) else 0f
     }
@@ -344,7 +344,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
      * saved albums, starred artists, song versions, lyric timings, best parts and exclusions ([com.aurix.studio.data.Backup.bringBundle]),
      * and the look with [withLook]. Only to the TV [d] names, paired already ([HandoffPeer.request]). Progress in [bringing].
      */
-    fun bringTo(d: PrismDevice, withLook: Boolean) {
+    fun bringTo(d: AurixDevice, withLook: Boolean) {
         if (_bringing.value?.running == true) return
         _bringing.value = Bringing(d)
         scope.launch {
@@ -416,11 +416,11 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
     }
 
     /** The look this phone has now, sent to [d] as a Look code; what to tell the listener. */
-    suspend fun sendLook(d: PrismDevice): String {
+    suspend fun sendLook(d: AurixDevice): String {
         return when (val r = ask(d, HandoffRequest.Look(lookCode()))) {
             is HandoffResult.Done -> tr(R.string.tv_look_sent, d.name)
             is HandoffResult.Failed -> r.reason
-            else -> tr(R.string.couldn_t_reach_is_prism_open, d.name)
+            else -> tr(R.string.couldn_t_reach_is_aurix_open, d.name)
         }
     }
 
@@ -584,7 +584,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
      * Debug builds only: Prisms by address, one "host:port|name|tv" per line in …/files/connect_peers.txt, for the
      * two-emulator tests (emulators can't find each other on a network; adb forwards a port between them).
      */
-    private fun testPeers(): List<PrismDevice> {
+    private fun testPeers(): List<AurixDevice> {
         if (!com.aurix.studio.BuildConfig.DEBUG) return emptyList()
         val f = app.getExternalFilesDir(null)?.let { java.io.File(it, "connect_peers.txt") }?.takeIf { it.isFile } ?: return emptyList()
         return f.readLines().mapNotNull { line ->
@@ -592,7 +592,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
             val host = parts[0].substringBeforeLast(':').takeIf { it.isNotBlank() } ?: return@mapNotNull null
             val port = parts[0].substringAfterLast(':').toIntOrNull() ?: return@mapNotNull null
             val name = parts.getOrNull(1)?.takeIf { it.isNotBlank() } ?: host
-            PrismDevice(name, host, port, null, "test:$host:$port", false, tv = parts.getOrNull(2) == "tv")
+            AurixDevice(name, host, port, null, "test:$host:$port", false, tv = parts.getOrNull(2) == "tv")
         }
     }
 
@@ -611,7 +611,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
     }
 
     /** The Prism advertised as [info], looked up afresh (its addresses and port); null if it didn't answer, or is this one. */
-    private suspend fun lookUp(info: NsdServiceInfo): PrismDevice? {
+    private suspend fun lookUp(info: NsdServiceInfo): AurixDevice? {
         val manager = nsd ?: return null
         return resolveLock.withLock {
             val r = withTimeoutOrNull(6_000) {
@@ -633,7 +633,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
             val said = r.attributes["a"]?.toString(Charsets.UTF_8)?.split(',').orEmpty()
             val hosts = LinkReach.order(all, said, Lan.ownNetworks(), ::scopedToWifi).takeIf { it.isNotEmpty() } ?: return@withLock null
             val tv = r.attributes["tv"]?.toString(Charsets.UTF_8) == "1"
-            val d = PrismDevice(r.serviceName.removePrefix(NAME_PREFIX), hosts.first(), r.port, id, r.serviceName, id != null && secretFor(id) != null, tv, hosts)
+            val d = AurixDevice(r.serviceName.removePrefix(NAME_PREFIX), hosts.first(), r.port, id, r.serviceName, id != null && secretFor(id) != null, tv, hosts)
             if (tv) prefs.edit().apply { hosts.forEach { putString("tvhost:$it", d.name) } }.apply()
             Log.i(TAG, "found ${d.name} on ${hosts.joinToString()} port ${d.port}")
             d
@@ -664,12 +664,12 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
     fun prismTvAt(host: String?): String? = host?.let { prefs.getString("tvhost:$it", null) }
 
     /** What's playing here goes to [d]. */
-    fun moveTo(d: PrismDevice) = run(d, HandoffCommand.MOVE, tr(R.string.moving_to, d.name))
+    fun moveTo(d: AurixDevice) = run(d, HandoffCommand.MOVE, tr(R.string.moving_to, d.name))
 
     /** What's playing on [d] comes here. */
-    fun bringFrom(d: PrismDevice) = run(d, HandoffCommand.PULL, tr(R.string.bringing_it_over_from, d.name))
+    fun bringFrom(d: AurixDevice) = run(d, HandoffCommand.PULL, tr(R.string.bringing_it_over_from, d.name))
 
-    private fun run(d: PrismDevice, command: HandoffCommand, label: String) {
+    private fun run(d: AurixDevice, command: HandoffCommand, label: String) {
         if (_busy.value != null) return
         _busy.value = label
         scope.launch {
@@ -697,22 +697,22 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
      * [request] of [d] (a TV's remote button, what it's playing, a sign-in, a Look), pairing first if they aren't yet
      * (the code is asked for as for a move); its answer. Off the main thread.
      */
-    suspend fun ask(d: PrismDevice, request: HandoffRequest): HandoffResult = withContext(Dispatchers.IO) {
+    suspend fun ask(d: AurixDevice, request: HandoffRequest): HandoffResult = withContext(Dispatchers.IO) {
         val r = attempt(d, request)
         if (r == HandoffResult.Unpaired) attempt(d, request, repair = true) else r
     }
 
     /** [repair]: pair again though a key is kept (it was refused); the kept key is replaced only once that works. */
-    private fun attempt(d: PrismDevice, request: HandoffRequest, repair: Boolean = false): HandoffResult {
+    private fun attempt(d: AurixDevice, request: HandoffRequest, repair: Boolean = false): HandoffResult {
         val (link, why) = connect(d)
-        return link?.use { attempt(d, it, request, repair) } ?: HandoffResult.Failed(why ?: tr(R.string.couldn_t_reach_is_prism_open, d.name))
+        return link?.use { attempt(d, it, request, repair) } ?: HandoffResult.Failed(why ?: tr(R.string.couldn_t_reach_is_aurix_open, d.name))
     }
 
     /**
      * A connection to [d], or why not: each of its addresses in turn ([LinkReach]), then, if none answered, each of the
      * ones a fresh lookup gives (it may have moved to another address, or another port, since it was found). Blocking.
      */
-    private fun connect(d: PrismDevice): Pair<HLink?, String?> {
+    private fun connect(d: AurixDevice): Pair<HLink?, String?> {
         val failures = ArrayList<LinkReach.Failure>()
         val tried = HashSet<String>()
         fun tryAll(hosts: List<String>, port: Int): HLink? {
@@ -745,7 +745,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
         return null to why
     }
 
-    private fun attempt(d: PrismDevice, link: HLink, request: HandoffRequest, repair: Boolean): HandoffResult = runCatching {
+    private fun attempt(d: AurixDevice, link: HLink, request: HandoffRequest, repair: Boolean): HandoffResult = runCatching {
         peer.request(link, request, HandoffExpect(device = d.id, repair = repair)) { them ->
             val wait = CompletableDeferred<String?>()
             code = wait
@@ -759,10 +759,10 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
      * yet: the connection, kept open for it, or why not (null and null: the listener cancelled the code). Off the main
      * thread.
      */
-    fun openFollow(d: PrismDevice, first: FollowState): Pair<HLink?, String?> {
+    fun openFollow(d: AurixDevice, first: FollowState): Pair<HLink?, String?> {
         for (repair in listOf(false, true)) {
             val (link, why) = connect(d)
-            if (link == null) return null to (why ?: tr(R.string.couldn_t_reach_is_prism_open, d.name))
+            if (link == null) return null to (why ?: tr(R.string.couldn_t_reach_is_aurix_open, d.name))
             when (val r = attempt(d, link, HandoffRequest.Follow(first), repair)) {
                 is HandoffResult.Done -> return link to null
                 // Its key was refused (forgotten over there): pair again, once.
@@ -781,7 +781,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
     override fun follow(link: HLink, first: FollowState, from: String) = TvFollower(c, link, from).run(first)
 
     companion object {
-        private const val TAG = "PrismHandoff"
+        private const val TAG = "AurixHandoff"
         /** 2 (1.8.0): X25519 + AES-GCM; a version 1 Prism is told both need the latest. */
         const val VERSION = 2
         const val PORT = 47321

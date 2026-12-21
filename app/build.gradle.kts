@@ -34,11 +34,11 @@ android {
         // Only the side-by-side test copy can be profiled from adb (simpleperf / Perfetto), for chasing jank (1.7.4).
         manifestPlaceholders["profileable"] = "false"
         // In-app tests (app/src/androidTest, 1.7.9): Aurix on a fixed offline setup, YouTube and lyrics answered from
-        // recordings (PrismTestRunner), each test in a fresh app with its data cleared (the orchestrator).
-        testInstrumentationRunner = "com.aurix.studio.PrismTestRunner"
+        // recordings (AurixTestRunner), each test in a fresh app with its data cleared (the orchestrator).
+        testInstrumentationRunner = "com.aurix.studio.AurixTestRunner"
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
         // Tests that need the real internet (@Live) only run when asked for. Aurix TV's (@TvTest, 1.8.0) are left out by
-        // PrismTestRunner unless a run asks for them (a second name here only works without the orchestrator).
+        // AurixTestRunner unless a run asks for them (a second name here only works without the orchestrator).
         testInstrumentationRunnerArguments["notAnnotation"] = "com.aurix.studio.Live"
         // Optional: `lastfm.apiKey=…` in local.properties lets genre detection ask Last.fm too.
         val localProps = Properties().apply {
@@ -493,12 +493,12 @@ object IconGeometry {
 
 /**
  * Prism's icons are drawn as SVG files in design/icons (see its README). This turns them into
- * `PrismIconData` (generated Kotlin: each icon's path data and how it's drawn), which `PrismIcons` builds from, so the
+ * `AurixIconData` (generated Kotlin: each icon's path data and how it's drawn), which `AurixIcons` builds from, so the
  * app can't drift from the drawings. It reads the small part of SVG the drawings use: path, circle and rect (with rx),
  * class "f" (filled) or "o" (outline that the selected twin fills), stroke-width, and on the root data-filled
  * ("tint" or "solid": the icon has a selected twin, NameFilled) and data-mirror ("true": flipped right to left).
  */
-abstract class GeneratePrismIcons : DefaultTask() {
+abstract class GenerateAurixIcons : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val drawings: DirectoryProperty
@@ -534,7 +534,7 @@ abstract class GeneratePrismIcons : DefaultTask() {
         val (mirror, twin, parts) = spec
         val sb = StringBuilder()
         sb.append("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n")
-        sb.append("<!-- ${dr.note}. Generated from design/icons/${dr.icon}.svg by app/build.gradle.kts (GeneratePrismIcons). -->\n")
+        sb.append("<!-- ${dr.note}. Generated from design/icons/${dr.icon}.svg by app/build.gradle.kts (GenerateAurixIcons). -->\n")
         sb.append("<vector xmlns:android=\"http://schemas.android.com/apk/res/android\"\n")
         sb.append("    android:width=\"24dp\" android:height=\"24dp\" android:viewportWidth=\"24\" android:viewportHeight=\"24\"")
         sb.append(if (mirror) "\n    android:autoMirrored=\"true\">\n" else ">\n")
@@ -572,9 +572,9 @@ abstract class GeneratePrismIcons : DefaultTask() {
         val parser = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder()
         val generated = HashMap<String, Triple<Boolean, Int, List<GenPart>>>()
         val out = StringBuilder()
-        out.append("// Generated from design/icons/*.svg by app/build.gradle.kts (GeneratePrismIcons). Edit the drawings, not this.\n")
+        out.append("// Generated from design/icons/*.svg by app/build.gradle.kts (GenerateAurixIcons). Edit the drawings, not this.\n")
         out.append("package com.aurix.studio.ui.theme\n\n")
-        out.append("internal object PrismIconData {\n")
+        out.append("internal object AurixIconData {\n")
         out.append("    /** [kind]: 0 a line, 1 filled, 2 a line the selected twin fills. [width] in grid units (24 a side). */\n")
         out.append("    class Part(val d: String, val kind: Int, val width: Float)\n")
         out.append("    /**\n")
@@ -640,7 +640,7 @@ abstract class GeneratePrismIcons : DefaultTask() {
         }
         out.append("        else -> error(\"No drawing for icon \$name in design/icons\")\n    }\n}\n")
         val dir = outputDir.get().asFile.resolve("com/aurix/studio/ui/theme").apply { mkdirs() }
-        dir.resolve("PrismIconData.kt").writeText(out.toString())
+        dir.resolve("AurixIconData.kt").writeText(out.toString())
 
         val res = resDir.get().asFile.resolve("drawable").apply { deleteRecursively(); mkdirs() }
         for ((file, dr) in drawables) {

@@ -45,7 +45,7 @@ class PlaylistPickerFlingTest {
         Fixture.launch()
         Fixture.context.startActivity(
             android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("prism://downloads"))
-                .setClass(Fixture.context, PrismActivity::class.java)
+                .setClass(Fixture.context, AurixActivity::class.java)
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP),
         )
         compose.waitForText("Fling song 1", 15_000)

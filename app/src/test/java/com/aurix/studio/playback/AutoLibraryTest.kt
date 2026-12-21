@@ -1,7 +1,7 @@
 package com.aurix.studio.playback
 
 import androidx.test.core.app.ApplicationProvider
-import com.aurix.studio.PrismApp
+import com.aurix.studio.AurixApp
 import com.aurix.studio.data.SavedAlbum
 import com.aurix.studio.data.SavedPlaylist
 import com.aurix.studio.data.model.AlbumItem
@@ -27,7 +27,7 @@ import java.util.concurrent.CopyOnWriteArrayList
  */
 @RunWith(RobolectricTestRunner::class)
 class AutoLibraryTest {
-    private val app get() = ApplicationProvider.getApplicationContext<PrismApp>()
+    private val app get() = ApplicationProvider.getApplicationContext<AurixApp>()
 
     @Test fun libraryHasAlbumsArtistsAndSavedPlaylistsButNotHiddenOnes() {
         val c = app.container

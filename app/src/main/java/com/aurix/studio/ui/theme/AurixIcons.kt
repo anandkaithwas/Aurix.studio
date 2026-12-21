@@ -17,10 +17,10 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * Prism's own icons, used everywhere in the app (issue #2; redrawn for the 1.7 redesign): circles, straight lines and
+ * Aurix's own icons, used everywhere in the app (issue #2; redrawn for the 1.7 redesign): circles, straight lines and
  * one corner radius on a 24-unit grid, 1.5-unit lines with round ends, play and skip filled. The drawings are SVG files
  * in design/icons; a selected twin (NameFilled) fills the same outline, tinted for tabs and solid for things like a
- * liked heart. Drawn for Prism rather than taken from an icon library, so there's no extra dependency or license.
+ * liked heart. Drawn for Aurix.Studio rather than taken from an icon library, so there's no extra dependency or license.
  * `IconRenderTest` draws them all onto app/build/icon-previews/ for a look.
  */
 /** How heavy Prism's line icons are drawn (#19). */
@@ -33,14 +33,14 @@ enum class IconWeight(val label: String, val scale: Float) { THIN(tr(R.string.th
  */
 /** Sets of icons to pick from (Settings → Appearance → Icons): Prism's own, or Cupertino, drawn after Apple's style. */
 enum class IconPack(val label: String, val detail: String) {
-    PRISM(tr(R.string.prism_s_own), tr(R.string.prism_s_own_icons)),
+    AURIX(tr(R.string.aurix_s_own), tr(R.string.aurix_s_own_icons)),
     CUPERTINO(tr(R.string.cupertino), tr(R.string.in_the_style_of_apple_s)),
     /** Every icon with its curves cut into straight facets and sharp corners (1.7.7, generated from Prism's drawings). */
     FACET(tr(R.string.facet), tr(R.string.straight_lines_and_sharp_corners_every)),
     /** Every icon in dots, like a dot-matrix display (1.7.7, generated from Prism's drawings). */
     DOTS(tr(R.string.dots), tr(R.string.drawn_in_dots_like_a_dot)),
     /** Prism 1.6's hand-drawn icons, a heavier line (1.7.8, #155; [ClassicIcons]). */
-    CLASSIC(tr(R.string.classic), tr(R.string.prism_1_6_s_icons_a)),
+    CLASSIC(tr(R.string.classic), tr(R.string.aurix_1_6_s_icons_a)),
 }
 
 /** How Prism's icons are filled (1.7.7): lines, a light second tone inside, or solid. */
@@ -56,7 +56,7 @@ object IconStyle {
         private set
     @Volatile var rounded = true
         private set
-    @Volatile var pack = IconPack.PRISM
+    @Volatile var pack = IconPack.AURIX
         private set
     /** Likes drawn as a star instead of a heart (Reddit 1.7: "if you changed the heart to a star"). */
     @Volatile var likeStar = false
@@ -89,7 +89,9 @@ object IconStyle {
 
     fun savedPack(context: android.content.Context): IconPack {
         val p = context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
-        return IconPack.entries.firstOrNull { it.name == p.getString("pack", null) } ?: IconPack.PRISM
+        // "PRISM" was this entry's stored name before the rename; it reads as AURIX now.
+        val saved = p.getString("pack", null)
+        return IconPack.entries.firstOrNull { it.name == saved || (saved == "PRISM" && it == IconPack.AURIX) } ?: IconPack.AURIX
     }
 
     fun savePack(context: android.content.Context, pack: IconPack) {
@@ -109,7 +111,7 @@ object IconStyle {
     }
 }
 
-object PrismIcons {
+object AurixIcons {
     private const val STROKE = 1.8f
 
     /** [mirror]: flipped in right-to-left languages (arrows, lists). */
@@ -149,7 +151,7 @@ object PrismIcons {
 
     // ---------------------------------------------------------------- Prism's icons
     // Drawn as SVG in design/icons (24-unit grid, 1.5-unit lines, round ends; see its README) and built from
-    // PrismIconData, which the build generates from those files. To change an icon, change its drawing.
+    // AurixIconData, which the build generates from those files. To change an icon, change its drawing.
 
     /** Classic's line against today's drawings' (1.8 / 1.5). */
     private const val CLASSIC_LINE = 1.2f
@@ -167,7 +169,7 @@ object PrismIcons {
     private fun drawn(name: String, filled: Boolean = false, style: IconFill = IconStyle.fill, pack: IconPack = IconStyle.pack): ImageVector {
         // Classic (1.7.8, #155): 1.6.9's own drawing where it had one; Lyrics stays today's (the one #155 didn't miss).
         if (pack == IconPack.CLASSIC && name != "Lyrics") ClassicIcons.find(if (filled) "${name}Filled" else name)?.let { return it }
-        val s = PrismIconData.spec(name)
+        val s = AurixIconData.spec(name)
         val ink = SolidColor(Color.Black)
         // Icons Classic has no drawing for: today's, at its line (1.8 units against today's 1.5).
         val classicLine = if (pack == IconPack.CLASSIC) CLASSIC_LINE else 1f
@@ -205,7 +207,7 @@ object PrismIcons {
      * Line weight sizes the dots a little (Thin smaller, Bold fuller).
      */
     private fun dotted(name: String, dots: String, filled: Boolean, mirror: Boolean): ImageVector {
-        val r = PrismIconData.DOT_SPACING * 0.36f * IconStyle.weight.scale.coerceIn(0.8f, 1.2f)
+        val r = AurixIconData.DOT_SPACING * 0.36f * IconStyle.weight.scale.coerceIn(0.8f, 1.2f)
         return ImageVector.Builder(if (filled) "${name}Filled" else name, 24.dp, 24.dp, 24f, 24f, autoMirror = mirror).apply {
             addPath(
                 androidx.compose.ui.graphics.vector.PathBuilder().apply {

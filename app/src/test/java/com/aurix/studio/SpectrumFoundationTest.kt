@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import com.aurix.studio.ui.theme.AccentSwatches
 import com.aurix.studio.ui.theme.AppFonts
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixTokens
 import com.aurix.studio.ui.theme.contrastRatio
 import com.aurix.studio.ui.theme.prismTypography
 import com.aurix.studio.ui.theme.readableOn
@@ -144,7 +144,7 @@ class SpectrumFoundationTest {
                     drawText(measurer.measure(samples.getValue(name), st), ink, Offset(x + 22 * d, y))
                     y += (st.lineHeight.value + 12) * d
                 }
-                val line = androidx.compose.ui.graphics.Brush.horizontalGradient(*PrismTokens.spectrumColors.toTypedArray(), startX = x + 22 * d, endX = x + 142 * d)
+                val line = androidx.compose.ui.graphics.Brush.horizontalGradient(*AurixTokens.spectrumColors.toTypedArray(), startX = x + 22 * d, endX = x + 142 * d)
                 drawRect(line, Offset(x + 22 * d, h - 16 * d), Size(120 * d, 2 * d))
             }
         }

@@ -37,7 +37,7 @@ import com.aurix.studio.ui.screens.InfoMark
 import com.aurix.studio.ui.screens.InfoText
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixTokens
 import com.aurix.studio.ui.theme.hairline
 
 /** Whether a settings card is drawn as glass (true) or as a plain, solid surface (false: Performance mode, plain pages). */
@@ -92,7 +92,7 @@ fun SettingsGroup(
         }
         Column(
             Modifier.fillMaxWidth().settingsCard(shape)
-                .then(if (glow.value > 0.02f) Modifier.border((2.5f * glow.value).dp, PrismTokens.spectrum, shape) else Modifier),
+                .then(if (glow.value > 0.02f) Modifier.border((2.5f * glow.value).dp, AurixTokens.spectrum, shape) else Modifier),
         ) {
             InfoText(open && info != null, info, Modifier.padding(horizontal = 16.dp, vertical = 10.dp))
             HairlineColumn(content)

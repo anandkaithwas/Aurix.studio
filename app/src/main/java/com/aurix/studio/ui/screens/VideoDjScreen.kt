@@ -58,16 +58,16 @@ import com.aurix.studio.playback.mashup.VideoWish
 import com.aurix.studio.tr
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismChip
-import com.aurix.studio.ui.components.PrismOutlinedButton
-import com.aurix.studio.ui.components.PrismProgressBar
-import com.aurix.studio.ui.components.PrismSwitch
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixChip
+import com.aurix.studio.ui.components.AurixOutlinedButton
+import com.aurix.studio.ui.components.AurixProgressBar
+import com.aurix.studio.ui.components.AurixSwitch
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.components.SubPage
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.theme.Studio
 import kotlinx.coroutines.launch
 import java.io.File
@@ -145,7 +145,7 @@ internal fun VideoDjScreenContent(s: VideoDjScreenState, act: VideoDjScreenActio
             item(key = "none") {
                 Column(verticalArrangement = Arrangement.spacedBy(ui.gap(12.dp))) {
                     Text(tr(R.string.mashup_none), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    PrismButton(act.toMashups, Modifier.testTag("videoToMashups")) { Named(PrismIcons.Blend, tr(R.string.mashup_make)) }
+                    AurixButton(act.toMashups, Modifier.testTag("videoToMashups")) { Named(AurixIcons.Blend, tr(R.string.mashup_make)) }
                 }
             }
             return@SubPage
@@ -160,14 +160,14 @@ internal fun VideoDjScreenContent(s: VideoDjScreenState, act: VideoDjScreenActio
             }
         }
         if (s.others.size > 1 && working == null) item(key = "others") {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { itemsIndexed(s.others, key = { _, o -> o.id }) { _, o -> PrismChip(o.id == m.id, { act.choose(o) }, o.title) } }
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { itemsIndexed(s.others, key = { _, o -> o.id }) { _, o -> AurixChip(o.id == m.id, { act.choose(o) }, o.title) } }
         }
         s.video?.takeIf { working == null }?.let { (file, revision) ->
             item(key = "video") { Preview(file, revision, onPlay) }
             item(key = "keep") {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (android.os.Build.VERSION.SDK_INT >= 29) PrismButton(act.save) { Named(PrismIcons.Download, tr(R.string.save)) }
-                    PrismOutlinedButton(act.share) { Named(PrismIcons.Share, tr(R.string.share)) }
+                    if (android.os.Build.VERSION.SDK_INT >= 29) AurixButton(act.save) { Named(AurixIcons.Download, tr(R.string.save)) }
+                    AurixOutlinedButton(act.share) { Named(AurixIcons.Share, tr(R.string.share)) }
                 }
             }
         }
@@ -175,9 +175,9 @@ internal fun VideoDjScreenContent(s: VideoDjScreenState, act: VideoDjScreenActio
             item(key = "work") {
                 Column(Modifier.testTag("videoWork"), verticalArrangement = Arrangement.spacedBy(ui.gap(10.dp))) {
                     Text(tr(R.string.video_making, (working.done * 100).toInt()), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.titleMedium)
-                    PrismProgressBar({ working.done }, height = 6.dp)
+                    AurixProgressBar({ working.done }, height = 6.dp)
                     Faint(tr(R.string.mashup_keep_open))
-                    PrismTextButton(act.stop) { Text(tr(R.string.cancel)) }
+                    AurixTextButton(act.stop) { Text(tr(R.string.cancel)) }
                 }
             }
             return@SubPage
@@ -186,19 +186,19 @@ internal fun VideoDjScreenContent(s: VideoDjScreenState, act: VideoDjScreenActio
         item(key = "look") {
             Column(verticalArrangement = Arrangement.spacedBy(ui.gap(10.dp))) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    PrismChip(s.wish.tall, { act.setWish(s.wish.copy(tall = true)) }, tr(R.string.video_tall))
-                    PrismChip(!s.wish.tall, { act.setWish(s.wish.copy(tall = false)) }, tr(R.string.video_wide))
+                    AurixChip(s.wish.tall, { act.setWish(s.wish.copy(tall = true)) }, tr(R.string.video_tall))
+                    AurixChip(!s.wish.tall, { act.setWish(s.wish.copy(tall = false)) }, tr(R.string.video_wide))
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     for ((p, words) in listOf(VideoPace.CALM to R.string.video_calm, VideoPace.STEADY to R.string.video_steady, VideoPace.FAST to R.string.video_fast))
-                        PrismChip(s.wish.pace == p, { act.setWish(s.wish.copy(pace = p)) }, tr(words))
+                        AurixChip(s.wish.pace == p, { act.setWish(s.wish.copy(pace = p)) }, tr(words))
                 }
                 Row(
                     Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(s.wish.titles, role = Role.Switch) { act.setWish(s.wish.copy(titles = it)) },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(tr(R.string.video_titles), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                    PrismSwitch(s.wish.titles, null)
+                    AurixSwitch(s.wish.titles, null)
                 }
             }
         }
@@ -207,7 +207,7 @@ internal fun VideoDjScreenContent(s: VideoDjScreenState, act: VideoDjScreenActio
                 (s.state as? VideoState.Failed)?.takeIf { it.mashup == m.id }?.let {
                     Text(it.message, Modifier.testTag("videoFailed").semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
                 }
-                PrismButton(act.make, Modifier.fillMaxWidth().testTag("videoMake"), enabled = s.chosen.isNotEmpty()) { Named(PrismIcons.Video, tr(R.string.video_make)) }
+                AurixButton(act.make, Modifier.fillMaxWidth().testTag("videoMake"), enabled = s.chosen.isNotEmpty()) { Named(AurixIcons.Video, tr(R.string.video_make)) }
                 Faint(tr(R.string.rights_note))
             }
         }
@@ -219,7 +219,7 @@ internal fun VideoDjScreenContent(s: VideoDjScreenState, act: VideoDjScreenActio
 private fun Pictures(chosen: List<Uri>, act: VideoDjScreenActions) {
     val ui = LocalUi.current
     Column(verticalArrangement = Arrangement.spacedBy(ui.gap(10.dp))) {
-        PrismOutlinedButton(act.pick, Modifier.fillMaxWidth().testTag("videoPick")) { Named(PrismIcons.Photo, tr(R.string.video_pick)) }
+        AurixOutlinedButton(act.pick, Modifier.fillMaxWidth().testTag("videoPick")) { Named(AurixIcons.Photo, tr(R.string.video_pick)) }
         if (chosen.isEmpty()) Faint(tr(R.string.video_choose_first))
         else LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             itemsIndexed(chosen, key = { _, u -> u.toString() }) { i, u ->
@@ -228,7 +228,7 @@ private fun Pictures(chosen: List<Uri>, act: VideoDjScreenActions) {
                     Box(
                         Modifier.align(Alignment.TopEnd).size(48.dp).clickable(role = Role.Button) { act.remove(i) }.semantics { contentDescription = tr(R.string.remove) }.padding(start = 16.dp, bottom = 16.dp, top = 4.dp, end = 4.dp),
                         contentAlignment = Alignment.Center,
-                    ) { Icon(PrismIcons.Close, null, Modifier.clip(ui.key).background(Studio.PANEL).padding(4.dp).size(18.dp), tint = Studio.INK) }
+                    ) { Icon(AurixIcons.Close, null, Modifier.clip(ui.key).background(Studio.PANEL).padding(4.dp).size(18.dp), tint = Studio.INK) }
                 }
             }
         }

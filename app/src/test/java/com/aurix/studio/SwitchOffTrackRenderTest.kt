@@ -20,9 +20,9 @@ import androidx.compose.ui.unit.dp
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.data.prefs.ThemeMode
 import com.aurix.studio.ui.components.LocalFrosted
-import com.aurix.studio.ui.components.PrismSwitch
+import com.aurix.studio.ui.components.AurixSwitch
 import com.aurix.studio.ui.components.pane
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -55,11 +55,11 @@ class SwitchOffTrackRenderTest {
     /** The switch, off, on a glass card on the page: (card, track's fill, darkest of its right edge) as colors. */
     private fun draw(theme: ThemeMode, frosted: Boolean): Triple<Int, Int, Int> {
         compose.setContent {
-            PrismTheme(AppSettings(themeMode = theme), artworkColor = null) {
+            AurixTheme(AppSettings(themeMode = theme), artworkColor = null) {
                 CompositionLocalProvider(LocalFrosted provides frosted) {
                     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface), contentAlignment = Alignment.Center) {
                         Box(Modifier.size(200.dp, 100.dp).pane(RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
-                            PrismSwitch(false, null, Modifier.testTag("switch"))
+                            AurixSwitch(false, null, Modifier.testTag("switch"))
                         }
                     }
                 }

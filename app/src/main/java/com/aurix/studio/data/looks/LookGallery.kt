@@ -96,7 +96,7 @@ class LookGallery(private val http: OkHttpClient, private val dir: File, private
          */
         fun parse(text: String, kinds: Map<String, Char>): List<GalleryLook> {
             val index = json.decodeFromString(GalleryIndex.serializer(), text)
-            if (index.format > 1) throw IOException(tr(R.string.the_gallery_needs_a_newer_prism))
+            if (index.format > 1) throw IOException(tr(R.string.the_gallery_needs_a_newer_aurix))
             val seen = HashSet<String>()
             return index.looks.mapNotNull { e ->
                 if (!ID.matches(e.id) || !seen.add(e.id)) return@mapNotNull null

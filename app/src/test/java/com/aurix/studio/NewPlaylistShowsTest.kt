@@ -52,7 +52,7 @@ class NewPlaylistShowsTest {
     }
 
     @Test fun aNewPlaylistShowsAtOnceAndOutlivesRefreshesThatDontListIt() {
-        val app = ApplicationProvider.getApplicationContext<PrismApp>()
+        val app = ApplicationProvider.getApplicationContext<AurixApp>()
         val lib = app.container.library
         val old = item("PLold", "Old one")
         var listed = listOf<BrowseItem>(old)

@@ -35,7 +35,7 @@ import com.aurix.studio.ui.screens.TransitionEditing
 import com.aurix.studio.ui.screens.TransitionEditorBody
 import com.aurix.studio.ui.screens.TransitionPair
 import com.aurix.studio.ui.screens.TransitionSide
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -75,7 +75,7 @@ class TransitionEditorTest {
     private fun show(measured: Boolean = true, start: Transition = Transition(170_000, 5_000, 8_000)) {
         t = start
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 Box(Modifier.fillMaxSize()) {
                     TransitionEditorBody(
                         pair, TransitionSide(from, 200_000, tempoA.takeIf { measured }, null, wave(90).takeIf { measured }),

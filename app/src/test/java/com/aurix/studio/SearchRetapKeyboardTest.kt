@@ -13,7 +13,7 @@ import com.aurix.studio.ui.Navigator
 import com.aurix.studio.ui.screens.SearchScreen
 import com.aurix.studio.ui.screens.SearchTabRetap
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -29,7 +29,7 @@ import org.robolectric.annotation.Config
  * keyboard.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w400dp-h800dp", application = PrismApp::class)
+@Config(sdk = [34], qualifiers = "w400dp-h800dp", application = AurixApp::class)
 class SearchRetapKeyboardTest {
     @get:Rule val compose = createComposeRule()
 
@@ -37,14 +37,14 @@ class SearchRetapKeyboardTest {
     @After fun tearDown() = SearchTabRetap.reset()
 
     @Test fun secondTapOnSearchOpensKeyboard() {
-        val app = RuntimeEnvironment.getApplication() as PrismApp
+        val app = RuntimeEnvironment.getApplication() as AurixApp
         var shown = 0
         val keyboard = object : SoftwareKeyboardController {
             override fun show() { shown++ }
             override fun hide() {}
         }
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 val nav = rememberNavController()
                 CompositionLocalProvider(
                     LocalContainer provides app.container,

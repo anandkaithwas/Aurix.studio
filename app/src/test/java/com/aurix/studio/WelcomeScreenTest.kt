@@ -23,7 +23,7 @@ import com.aurix.studio.ui.Navigator
 import com.aurix.studio.ui.screens.EqualizerScreen
 import com.aurix.studio.ui.screens.WelcomeScreen
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import java.io.File
 import kotlinx.coroutines.flow.first
 import org.junit.Assert.assertEquals
@@ -52,7 +52,7 @@ class WelcomeScreenTest {
             val d = LocalDensity.current
             val nav = Navigator(androidx.navigation.compose.rememberNavController(), openPlayer = {})
             // (Still, or the test would wait for the record to stop.)
-            PrismTheme(AppSettings(themeMode = mode, reduceMotion = true), artworkColor = null) {
+            AurixTheme(AppSettings(themeMode = mode, reduceMotion = true), artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides made.value, LocalNavigator provides nav, LocalDensity provides Density(d.density, fontScale)) {
                     WelcomeScreen({ went += "google" }, { went += "skip" })
                 }
@@ -102,7 +102,7 @@ class WelcomeScreenTest {
     @Test @Config(qualifiers = "w360dp-h2600dp-xhdpi") fun theAiEqualizersPage() {
         compose.setContent {
             val nav = Navigator(androidx.navigation.compose.rememberNavController(), openPlayer = {})
-            PrismTheme(AppSettings(themeMode = ThemeMode.LIGHT, reduceMotion = true), artworkColor = null) {
+            AurixTheme(AppSettings(themeMode = ThemeMode.LIGHT, reduceMotion = true), artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides made.value, LocalNavigator provides nav) { EqualizerScreen(androidx.compose.ui.unit.Dp(0f)) }
             }
         }

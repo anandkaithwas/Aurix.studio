@@ -10,7 +10,7 @@ import androidx.media3.common.Player
 import androidx.media3.common.Timeline
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.test.core.app.ApplicationProvider
-import com.aurix.studio.PrismApp
+import com.aurix.studio.AurixApp
 import com.aurix.studio.container
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -37,7 +37,7 @@ import java.time.Duration
  */
 @RunWith(RobolectricTestRunner::class)
 class SkipFadeTest {
-    private val context = ApplicationProvider.getApplicationContext<PrismApp>()
+    private val context = ApplicationProvider.getApplicationContext<AurixApp>()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val state = MixState()
 

@@ -49,7 +49,7 @@ fun LyricsToFilesHost() {
         if (r.resultCode == Activity.RESULT_OK) write(pending) else toast(tr(R.string.nothing_was_changed))
     }
     val legacy = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) write(pending) else toast(tr(R.string.prism_needs_permission_to_change_your))
+        if (granted) write(pending) else toast(tr(R.string.aurix_needs_permission_to_change_your))
     }
     LaunchedEffect(Unit) {
         c.lyricsToFiles.requests.collect { songs ->

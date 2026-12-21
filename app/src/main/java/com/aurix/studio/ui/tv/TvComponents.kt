@@ -47,7 +47,7 @@ import androidx.tv.material3.Text
 import com.aurix.studio.R
 import com.aurix.studio.tr
 import com.aurix.studio.ui.components.Artwork
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 
 /*
  * Prism TV's pieces (1.8.0): every TV screen is made of these, so focus looks and behaves the same everywhere. Prism's
@@ -193,7 +193,7 @@ fun TvSongRow(
         border = ListItemDefaults.border(focusedBorder = tvFocusBorder(TvShapes.card, TV_RING_THIN)),
         leadingContent = when {
             art != null -> { { Artwork(art, Modifier.size(44.dp), shape = RoundedCornerShape(6.dp), size = 120) } }
-            number != null && playing -> { { Box(Modifier.width(28.dp).testTag(TAG_PLAYING_MARK), contentAlignment = Alignment.Center) { Icon(PrismIcons.Equalizer, tr(R.string.now_playing), Modifier.size(20.dp)) } } }
+            number != null && playing -> { { Box(Modifier.width(28.dp).testTag(TAG_PLAYING_MARK), contentAlignment = Alignment.Center) { Icon(AurixIcons.Equalizer, tr(R.string.now_playing), Modifier.size(20.dp)) } } }
             number != null -> { { Box(Modifier.width(28.dp), contentAlignment = Alignment.Center) { Text("$number", style = MaterialTheme.typography.titleSmall) } } }
             else -> null
         },

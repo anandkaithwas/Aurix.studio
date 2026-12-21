@@ -52,7 +52,7 @@ class SearchTypedMenuAppTest {
           {"musicResponsiveListItemFlexColumnRenderer":{"text":{"runs":[{"text":"Song"},{"text":" • "},{"text":"Michael Jackson"}]}}}],
           "playlistItemData":{"videoId":"oRdxUFDoQe0"}}}]}}]}"""
 
-    private fun keyboardUp(scenario: ActivityScenario<PrismActivity>): Boolean {
+    private fun keyboardUp(scenario: ActivityScenario<AurixActivity>): Boolean {
         var up = false
         scenario.onActivity { a -> up = ViewCompat.getRootWindowInsets(a.window.decorView)?.isVisible(WindowInsetsCompat.Type.ime()) == true }
         return up

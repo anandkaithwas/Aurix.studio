@@ -37,12 +37,12 @@ import androidx.compose.ui.unit.dp
 import com.aurix.studio.R
 import com.aurix.studio.connect.HandoffRequest
 import com.aurix.studio.connect.HandoffResult
-import com.aurix.studio.connect.PrismDevice
+import com.aurix.studio.connect.AurixDevice
 import com.aurix.studio.connect.RemoteKey
 import com.aurix.studio.connect.RemoteNow
 import com.aurix.studio.tr
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -56,7 +56,7 @@ private const val POLL_MS = 1_500L
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TvRemoteSheet(tv: PrismDevice, onDismiss: () -> Unit) {
+fun TvRemoteSheet(tv: AurixDevice, onDismiss: () -> Unit) {
     val c = LocalContainer.current
     val handoff = c.handoff
     val context = LocalContext.current
@@ -89,7 +89,7 @@ fun TvRemoteSheet(tv: PrismDevice, onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).navigationBarsPadding().testTag("tvRemote"), horizontalAlignment = Alignment.CenterHorizontally) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(PrismIcons.Tv, null, Modifier.size(22.dp))
+                Icon(AurixIcons.Tv, null, Modifier.size(22.dp))
                 Spacer(Modifier.width(10.dp))
                 Text(tv.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -102,25 +102,25 @@ fun TvRemoteSheet(tv: PrismDevice, onDismiss: () -> Unit) {
                 Text(n.artist, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             } else failed?.let { why ->
                 Text(why, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.testTag("tvRemote/why"))
-                PrismTextButton(onClick = { failed = null; tries++ }, Modifier.testTag("tvRemote/retry")) { Text(tr(R.string.try_again)) }
+                AurixTextButton(onClick = { failed = null; tries++ }, Modifier.testTag("tvRemote/retry")) { Text(tr(R.string.try_again)) }
             } ?: Text(tr(R.string.one_moment), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(14.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { press(RemoteKey.VOLUME_DOWN) }) { Icon(PrismIcons.VolumeDown, tr(R.string.tv_volume_down)) }
-                IconButton(onClick = { press(RemoteKey.PREVIOUS) }) { Icon(PrismIcons.Previous, tr(R.string.previous_song)) }
+                IconButton(onClick = { press(RemoteKey.VOLUME_DOWN) }) { Icon(AurixIcons.VolumeDown, tr(R.string.tv_volume_down)) }
+                IconButton(onClick = { press(RemoteKey.PREVIOUS) }) { Icon(AurixIcons.Previous, tr(R.string.previous_song)) }
                 FilledIconButton(onClick = { press(RemoteKey.TOGGLE) }, Modifier.size(64.dp).testTag("tvRemote/toggle")) {
-                    Icon(if (n?.playing == true) PrismIcons.Pause else PrismIcons.Play, tr(R.string.play_pause), Modifier.size(32.dp))
+                    Icon(if (n?.playing == true) AurixIcons.Pause else AurixIcons.Play, tr(R.string.play_pause), Modifier.size(32.dp))
                 }
-                IconButton(onClick = { press(RemoteKey.NEXT) }) { Icon(PrismIcons.Next, tr(R.string.next_song)) }
-                IconButton(onClick = { press(RemoteKey.VOLUME_UP) }) { Icon(PrismIcons.VolumeUp, tr(R.string.tv_volume_up)) }
+                IconButton(onClick = { press(RemoteKey.NEXT) }) { Icon(AurixIcons.Next, tr(R.string.next_song)) }
+                IconButton(onClick = { press(RemoteKey.VOLUME_UP) }) { Icon(AurixIcons.VolumeUp, tr(R.string.tv_volume_up)) }
             }
             Spacer(Modifier.height(16.dp))
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 // Plays along with this phone (1.8.0), as a speaker cast to: the phone stays its remote.
-                PrismTextButton(onClick = { c.cast.connectTv(tv); onDismiss() }, Modifier.fillMaxWidth()) { Text(tr(R.string.move_the_music_there)) }
-                if (settings.isLoggedIn) PrismTextButton(onClick = { askSignIn = true }, Modifier.fillMaxWidth().testTag("tvRemote/signIn")) { Text(tr(R.string.tv_sign_in_here)) }
-                PrismTextButton(onClick = { scope.launch { say(handoff.sendLook(tv)) } }, Modifier.fillMaxWidth()) { Text(tr(R.string.tv_send_look)) }
-                PrismTextButton(onClick = { askBring = true }, Modifier.fillMaxWidth().testTag("tvRemote/bring")) { Text(tr(R.string.bring_my_prism)) }
+                AurixTextButton(onClick = { c.cast.connectTv(tv); onDismiss() }, Modifier.fillMaxWidth()) { Text(tr(R.string.move_the_music_there)) }
+                if (settings.isLoggedIn) AurixTextButton(onClick = { askSignIn = true }, Modifier.fillMaxWidth().testTag("tvRemote/signIn")) { Text(tr(R.string.tv_sign_in_here)) }
+                AurixTextButton(onClick = { scope.launch { say(handoff.sendLook(tv)) } }, Modifier.fillMaxWidth()) { Text(tr(R.string.tv_send_look)) }
+                AurixTextButton(onClick = { askBring = true }, Modifier.fillMaxWidth().testTag("tvRemote/bring")) { Text(tr(R.string.bring_my_aurix)) }
             }
             // A bring to this TV under way: how far it is, here too.
             val bringing by handoff.bringing.collectAsState()
@@ -128,7 +128,7 @@ fun TvRemoteSheet(tv: PrismDevice, onDismiss: () -> Unit) {
                 Spacer(Modifier.height(6.dp))
                 Text(tr(R.string.bring_sending, tv.name), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(6.dp))
-                PrismProgressBar(progress = { b.fraction }, modifier = Modifier.fillMaxWidth())
+                AurixProgressBar(progress = { b.fraction }, modifier = Modifier.fillMaxWidth())
             }
             Spacer(Modifier.height(12.dp))
         }
@@ -143,7 +143,7 @@ fun TvRemoteSheet(tv: PrismDevice, onDismiss: () -> Unit) {
  * once the listener says yes here; their look only if they tick it. The sign-in, downloads and settings never go.
  */
 @Composable
-fun TvBringAsk(tv: PrismDevice, onDone: () -> Unit) {
+fun TvBringAsk(tv: AurixDevice, onDone: () -> Unit) {
     val c = LocalContainer.current
     var withLook by remember { mutableStateOf(false) }
     AlertDialog(
@@ -156,16 +156,16 @@ fun TvBringAsk(tv: PrismDevice, onDone: () -> Unit) {
                 Text(tr(R.string.bring_ask_detail), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(10.dp))
                 Row(Modifier.fillMaxWidth().testTag("tvBring/look"), verticalAlignment = Alignment.CenterVertically) {
-                    com.aurix.studio.ui.screens.PrismCheck(withLook, label = tr(R.string.bring_with_look)) { withLook = it }
+                    com.aurix.studio.ui.screens.AurixCheck(withLook, label = tr(R.string.bring_with_look)) { withLook = it }
                     Spacer(Modifier.width(6.dp))
                     Text(tr(R.string.bring_with_look), style = MaterialTheme.typography.bodyLarge)
                 }
             }
         },
         confirmButton = {
-            PrismTextButton(onClick = { c.handoff.bringTo(tv, withLook); onDone() }, Modifier.testTag("tvBring/yes")) { Text(tr(R.string.bring_yes)) }
+            AurixTextButton(onClick = { c.handoff.bringTo(tv, withLook); onDone() }, Modifier.testTag("tvBring/yes")) { Text(tr(R.string.bring_yes)) }
         },
-        dismissButton = { PrismTextButton(onClick = onDone) { Text(tr(R.string.not_now)) } },
+        dismissButton = { AurixTextButton(onClick = onDone) { Text(tr(R.string.not_now)) } },
     )
 }
 
@@ -192,7 +192,7 @@ fun TvBringProgress(state: com.aurix.studio.connect.Handoff.Bringing, onTryAgain
                 if (state.failed != null) {
                     if (state.failed != tr(R.string.bring_failed)) Text(state.failed, style = MaterialTheme.typography.bodyMedium)
                 } else {
-                    PrismProgressBar(progress = { if (state.done) 1f else state.fraction }, modifier = Modifier.fillMaxWidth())
+                    AurixProgressBar(progress = { if (state.done) 1f else state.fraction }, modifier = Modifier.fillMaxWidth())
                     if (state.total > 0) {
                         Spacer(Modifier.height(8.dp))
                         Text(
@@ -205,12 +205,12 @@ fun TvBringProgress(state: com.aurix.studio.connect.Handoff.Bringing, onTryAgain
         },
         confirmButton = {
             when {
-                state.failed != null -> PrismTextButton(onClick = onTryAgain, Modifier.testTag("tvBring/again")) { Text(tr(R.string.try_again)) }
-                state.done -> PrismTextButton(onClick = onClose) { Text(tr(R.string.done)) }
+                state.failed != null -> AurixTextButton(onClick = onTryAgain, Modifier.testTag("tvBring/again")) { Text(tr(R.string.try_again)) }
+                state.done -> AurixTextButton(onClick = onClose) { Text(tr(R.string.done)) }
                 else -> Unit
             }
         },
-        dismissButton = { if (state.failed != null) PrismTextButton(onClick = onClose) { Text(tr(R.string.close)) } },
+        dismissButton = { if (state.failed != null) AurixTextButton(onClick = onClose) { Text(tr(R.string.close)) } },
     )
 }
 
@@ -219,7 +219,7 @@ fun TvBringProgress(state: com.aurix.studio.connect.Handoff.Bringing, onTryAgain
  * Last.fm stays on the phone.
  */
 @Composable
-fun TvSignInAsk(tv: PrismDevice, onDone: () -> Unit) {
+fun TvSignInAsk(tv: AurixDevice, onDone: () -> Unit) {
     val c = LocalContainer.current
     val context = LocalContext.current.applicationContext
     val account = c.settings.current.let { it.accountEmail.ifBlank { it.accountName } }
@@ -228,7 +228,7 @@ fun TvSignInAsk(tv: PrismDevice, onDone: () -> Unit) {
         title = { Text(tr(R.string.tv_sign_in_ask, tv.name)) },
         text = { Text(tr(R.string.tv_sign_in_note, account, tv.name)) },
         confirmButton = {
-            PrismTextButton(onClick = {
+            AurixTextButton(onClick = {
                 // On the app's scope: the dialog closes now, the answer comes after (a toast on the main thread).
                 c.scope.launch {
                     val said = c.handoff.sendSignIn(tv)
@@ -237,6 +237,6 @@ fun TvSignInAsk(tv: PrismDevice, onDone: () -> Unit) {
                 onDone()
             }, Modifier.testTag("tvSignIn/yes")) { Text(tr(R.string.sign_in)) }
         },
-        dismissButton = { PrismTextButton(onClick = onDone) { Text(tr(R.string.cancel)) } },
+        dismissButton = { AurixTextButton(onClick = onDone) { Text(tr(R.string.cancel)) } },
     )
 }

@@ -26,7 +26,7 @@ import com.aurix.studio.ui.components.LocalRowMarks
 import com.aurix.studio.ui.components.SongRow
 import com.aurix.studio.ui.components.rememberRowMarks
 import com.aurix.studio.ui.theme.LocalAppSettings
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -57,7 +57,7 @@ class SongRowMarksTest {
     private fun page(perRow: Boolean) {
         compose.setContent {
             CompositionLocalProvider(LocalAppSettings provides com.aurix.studio.data.prefs.AppSettings()) {
-                PrismTheme(com.aurix.studio.data.prefs.AppSettings(), artworkColor = null) {
+                AurixTheme(com.aurix.studio.data.prefs.AppSettings(), artworkColor = null) {
                     val shared = rememberRowMarks(liked, downloads, standIns, videos)
                     CompositionLocalProvider(LocalRowMarks provides shared) {
                         list = rememberLazyListState()

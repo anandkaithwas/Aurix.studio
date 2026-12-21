@@ -21,7 +21,7 @@ import com.aurix.studio.data.model.ArtistRef
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.ui.Routes
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import com.aurix.studio.ui.tour.COACH_CAPTION_TAG
 import com.aurix.studio.ui.tour.COACH_NEXT_TAG
 import com.aurix.studio.ui.tour.COACH_SKIP_TAG
@@ -90,7 +90,7 @@ class FirstStepsTest {
     private val loadPick: () -> Unit = { picksLoaded++; state = state.copy(song = pick, playing = false) }
 
     @Composable private fun App() {
-        PrismTheme(AppSettings(), artworkColor = null) {
+        AurixTheme(AppSettings(), artworkColor = null) {
             Box(Modifier.fillMaxSize()) {
                 Column(Modifier.align(Alignment.TopStart).padding(top = 120.dp)) {
                     Box(Modifier.padding(16.dp).size(160.dp, 56.dp).tourAnchor(TourAnchor.QUICK_PICK))
@@ -275,7 +275,7 @@ class FirstStepsTest {
     @Test fun theClosingCardOpensTheGuideOrIsDone() {
         var guide = 0
         var done = 0
-        compose.setContent { PrismTheme(AppSettings(), artworkColor = null) { FirstStepsClosing(onGuide = { guide++ }, onDone = { done++ }) } }
+        compose.setContent { AurixTheme(AppSettings(), artworkColor = null) { FirstStepsClosing(onGuide = { guide++ }, onDone = { done++ }) } }
         compose.onNodeWithText(tr(R.string.first_steps_closing)).assertExists()
         compose.onNodeWithTag(FIRST_STEPS_GUIDE_TAG).performClick()
         compose.onNodeWithTag(FIRST_STEPS_DONE_TAG).performClick()

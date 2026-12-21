@@ -55,7 +55,7 @@ import com.aurix.studio.ui.screens.VideoDjScreenActions
 import com.aurix.studio.ui.screens.VideoDjScreenContent
 import com.aurix.studio.ui.screens.VideoDjScreenState
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -83,7 +83,7 @@ class MashupScreenTest {
         compose.setContent {
             val nav = Navigator(androidx.navigation.compose.rememberNavController(), openPlayer = {})
             val d = LocalDensity.current
-            PrismTheme(AppSettings(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT), artworkColor = null) {
+            AurixTheme(AppSettings(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT), artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav, LocalDensity provides Density(d.density, fontScale)) {
                     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { page() }
                 }

@@ -77,8 +77,8 @@ import com.aurix.studio.R
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.tr
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
 import kotlinx.coroutines.delay
@@ -317,7 +317,7 @@ fun CoachLayer(
         CaptionPlacement(hole) {
             Caption(run, step, i)
         }
-        PrismTextButton(
+        AurixTextButton(
             onClick = {
                 // #539: not in the coach's first moment (a tool tapping past splash ads); the tap is logged either way.
                 if (!skipReady) TourLog.log("Coach: a tap on Skip ${secondsSince(openedAt)} after it opened was ignored")
@@ -351,10 +351,10 @@ private fun Caption(run: CoachRun, step: CoachStep, i: Int) {
             modifier = Modifier.padding(top = 2.dp, bottom = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },
         )
         Row(Modifier.fillMaxWidth().heightIn(min = 40.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            if (i > 0) PrismTextButton(onClick = run::back, modifier = Modifier.testTag(COACH_BACK_TAG)) {
+            if (i > 0) AurixTextButton(onClick = run::back, modifier = Modifier.testTag(COACH_BACK_TAG)) {
                 Text(tr(R.string.back), color = scheme.onSurfaceVariant)
             } else Spacer(Modifier)
-            if (run.nextOffered) PrismButton(onClick = run::next, modifier = Modifier.testTag(COACH_NEXT_TAG)) { Text(tr(R.string.widget_next)) }
+            if (run.nextOffered) AurixButton(onClick = run::next, modifier = Modifier.testTag(COACH_NEXT_TAG)) { Text(tr(R.string.widget_next)) }
         }
     }
 }

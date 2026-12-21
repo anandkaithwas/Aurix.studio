@@ -57,7 +57,7 @@ import androidx.tv.material3.Text
 import com.aurix.studio.R
 import com.aurix.studio.tr
 import com.aurix.studio.ui.components.Artwork
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 
 /** One row of cards under a title, remembering its column (search results, artist pages). */
 @Composable
@@ -137,12 +137,12 @@ fun TvSearchScreen(
                     scale = ClickableSurfaceDefaults.scale(focusedScale = 1.02f),
                 ) {
                     Row(Modifier.fillMaxSize().padding(horizontal = 22.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(PrismIcons.Search, null, Modifier.size(24.dp))
+                        Icon(AurixIcons.Search, null, Modifier.size(24.dp))
                         Spacer(Modifier.width(14.dp))
                         Text(query.ifEmpty { tr(R.string.tv_search_hint) }, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
-                TvIconButton(PrismIcons.Mic, tr(R.string.tv_voice_search), onVoice, Modifier.tvItem("$TAG_SEARCH/voice"))
+                TvIconButton(AurixIcons.Mic, tr(R.string.tv_voice_search), onVoice, Modifier.tvItem("$TAG_SEARCH/voice"))
             }
         }
         if (query.isEmpty()) {
@@ -157,7 +157,7 @@ fun TvSearchScreen(
                 Column {
                     TvRowTitle(tr(R.string.recent_searches), Modifier.padding(start = 48.dp))
                     LazyRow(Modifier.rememberedFocus(), horizontalArrangement = Arrangement.spacedBy(14.dp), contentPadding = TvRowPadding) {
-                        itemsIndexed(recent) { i, r -> TvButton(r, { onRecent(r) }, Modifier.tvItem("$TAG_SEARCH/recent/$i"), icon = PrismIcons.History) }
+                        itemsIndexed(recent) { i, r -> TvButton(r, { onRecent(r) }, Modifier.tvItem("$TAG_SEARCH/recent/$i"), icon = AurixIcons.History) }
                     }
                 }
             }
@@ -208,7 +208,7 @@ private fun TvSearchInput(query: String, onQueryChange: (String) -> Unit, onSubm
             .focusRequester(focus).testTag("$TAG_SEARCH/input"),
         decorationBox = { inner ->
             Row(Modifier.fillMaxSize().padding(horizontal = 22.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(PrismIcons.Search, null, Modifier.size(24.dp), tint = scheme.onSurface)
+                Icon(AurixIcons.Search, null, Modifier.size(24.dp), tint = scheme.onSurface)
                 Spacer(Modifier.width(14.dp))
                 Box(Modifier.weight(1f)) {
                     if (query.isEmpty()) Text(tr(R.string.tv_search_hint), style = MaterialTheme.typography.titleMedium, color = scheme.onSurfaceVariant, maxLines = 1)
@@ -330,8 +330,8 @@ fun TvCollectionScreen(
             Text(details, style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(20.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                TvButton(tr(R.string.widget_play), onPlay, down.tvItem("$TAG_COLLECTION/play", entry = true), icon = PrismIcons.Play, primary = true)
-                TvButton(tr(R.string.shuffle), onShuffle, down.tvItem("$TAG_COLLECTION/shuffle"), icon = PrismIcons.Shuffle)
+                TvButton(tr(R.string.widget_play), onPlay, down.tvItem("$TAG_COLLECTION/play", entry = true), icon = AurixIcons.Play, primary = true)
+                TvButton(tr(R.string.shuffle), onShuffle, down.tvItem("$TAG_COLLECTION/shuffle"), icon = AurixIcons.Shuffle)
             }
         }
         Spacer(Modifier.width(48.dp))
@@ -389,16 +389,16 @@ fun TvArtistScreen(
     ) {
         item {
             Row(Modifier.padding(horizontal = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-                Artwork(art, Modifier.size(200.dp), shape = CircleShape, size = 544, placeholderIcon = PrismIcons.Person)
+                Artwork(art, Modifier.size(200.dp), shape = CircleShape, size = 544, placeholderIcon = AurixIcons.Person)
                 Spacer(Modifier.width(36.dp))
                 Column {
                     Text(name, style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.SemiBold), color = scheme.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     if (details != null) Text(details, style = MaterialTheme.typography.titleMedium, color = scheme.onSurfaceVariant)
                     Spacer(Modifier.height(18.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                        TvButton(tr(R.string.widget_play), onPlay, Modifier.tvItem("$TAG_ARTIST/play", entry = true), icon = PrismIcons.Play, primary = true)
-                        TvButton(tr(R.string.shuffle), onShuffle, Modifier.tvItem("$TAG_ARTIST/shuffle"), icon = PrismIcons.Shuffle)
-                        TvButton(tr(R.string.tv_radio), onRadio, Modifier.tvItem("$TAG_ARTIST/radio"), icon = PrismIcons.Radio)
+                        TvButton(tr(R.string.widget_play), onPlay, Modifier.tvItem("$TAG_ARTIST/play", entry = true), icon = AurixIcons.Play, primary = true)
+                        TvButton(tr(R.string.shuffle), onShuffle, Modifier.tvItem("$TAG_ARTIST/shuffle"), icon = AurixIcons.Shuffle)
+                        TvButton(tr(R.string.tv_radio), onRadio, Modifier.tvItem("$TAG_ARTIST/radio"), icon = AurixIcons.Radio)
                     }
                 }
             }
@@ -420,7 +420,7 @@ fun TvLibraryEmpty(signedIn: Boolean, onSignIn: () -> Unit) {
             tr(if (signedIn) R.string.nothing_here_yet else R.string.tv_library_signed_out),
             style = MaterialTheme.typography.titleLarge, color = scheme.onSurfaceVariant,
         )
-        if (!signedIn) TvButton(tr(R.string.tv_sign_in_with_phone), onSignIn, Modifier.tvItem("$TAG_LIBRARY/signin"), icon = PrismIcons.Phone, primary = true)
+        if (!signedIn) TvButton(tr(R.string.tv_sign_in_with_phone), onSignIn, Modifier.tvItem("$TAG_LIBRARY/signin"), icon = AurixIcons.Phone, primary = true)
     }
 }
 

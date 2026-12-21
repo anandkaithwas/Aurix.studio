@@ -139,8 +139,8 @@ import com.aurix.studio.ui.theme.BackdropScreen
 import com.aurix.studio.ui.theme.GlassSurface
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalHazeState
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTheme
 import com.aurix.studio.ui.theme.ScreenBackdrop
 import com.aurix.studio.ui.theme.hairline
 import com.aurix.studio.ui.theme.onSignal
@@ -158,7 +158,7 @@ import kotlinx.coroutines.withContext
 import kotlin.math.abs
 
 /**
- * The app's screen. Declared in the manifest as [PrismActivity], so that ".MainActivity" can be the classic app-icon
+ * The app's screen. Declared in the manifest as [AurixActivity], so that ".MainActivity" can be the classic app-icon
  * alias (#20) and home-screen icons made before stay valid.
  */
 /** How .prismlook files are sent (a zip: the Look's code and any photos or font it carries). */
@@ -223,7 +223,7 @@ open class MainActivity : ComponentActivity() {
             ) {
                 // Opened by hand, not by a link or after a turn of the phone: hello first, while Home loads behind it.
                 var welcoming by rememberSaveable { mutableStateOf(savedInstanceState == null && deepLink.value == null) }
-                PrismRoot(deepLink, welcoming) { welcoming = false }
+                AurixRoot(deepLink, welcoming) { welcoming = false }
             }
         }
         quietGraphicsLayers()
@@ -351,7 +351,7 @@ open class MainActivity : ComponentActivity() {
             container.scope.launch(Dispatchers.Main) {
                 val look = runCatching { contentResolver.openInputStream(file)?.use { container.looks.readFile(it) } }
                 look.getOrNull()?.let { container.looks.pending.value = it }
-                    ?: Toast.makeText(this@MainActivity, look.exceptionOrNull()?.message ?: tr(R.string.that_file_isn_t_a_prism), Toast.LENGTH_SHORT).show()
+                    ?: Toast.makeText(this@MainActivity, look.exceptionOrNull()?.message ?: tr(R.string.that_file_isn_t_a_aurix), Toast.LENGTH_SHORT).show()
             }
             return Uri.parse("prism://looks")
         }
@@ -386,15 +386,15 @@ internal data class Tab(val route: String, val label: String, val icon: ImageVec
 private fun NavTab.tab(name: String? = null): Tab {
     val label = name ?: label
     return when (this) {
-        NavTab.HOME -> Tab(Routes.HOME, label, PrismIcons.Home, PrismIcons.HomeFilled)
-        NavTab.SEARCH -> Tab(Routes.SEARCH, label, PrismIcons.Search, PrismIcons.SearchBold)
-        NavTab.LIBRARY -> Tab(Routes.LIBRARY, label, PrismIcons.Library, PrismIcons.LibraryFilled)
-        NavTab.DJ -> Tab(Routes.DJ, label, PrismIcons.Turntable, PrismIcons.Turntable)
-        NavTab.SETTINGS -> Tab(Routes.SETTINGS, label, PrismIcons.Settings, PrismIcons.SettingsFilled)
-        NavTab.LOCAL -> Tab(Routes.LOCAL, label, PrismIcons.Phone, PrismIcons.Phone)
-        NavTab.DOWNLOADS -> Tab(Routes.DOWNLOADS, label, PrismIcons.Download, PrismIcons.DownloadDone)
-        NavTab.LIKED -> Tab(Routes.liked(), label, PrismIcons.Heart, PrismIcons.HeartFilled)
-        NavTab.PODCASTS -> Tab(Routes.PODCASTS, label, PrismIcons.Podcasts, PrismIcons.Podcasts)
+        NavTab.HOME -> Tab(Routes.HOME, label, AurixIcons.Home, AurixIcons.HomeFilled)
+        NavTab.SEARCH -> Tab(Routes.SEARCH, label, AurixIcons.Search, AurixIcons.SearchBold)
+        NavTab.LIBRARY -> Tab(Routes.LIBRARY, label, AurixIcons.Library, AurixIcons.LibraryFilled)
+        NavTab.DJ -> Tab(Routes.DJ, label, AurixIcons.Turntable, AurixIcons.Turntable)
+        NavTab.SETTINGS -> Tab(Routes.SETTINGS, label, AurixIcons.Settings, AurixIcons.SettingsFilled)
+        NavTab.LOCAL -> Tab(Routes.LOCAL, label, AurixIcons.Phone, AurixIcons.Phone)
+        NavTab.DOWNLOADS -> Tab(Routes.DOWNLOADS, label, AurixIcons.Download, AurixIcons.DownloadDone)
+        NavTab.LIKED -> Tab(Routes.liked(), label, AurixIcons.Heart, AurixIcons.HeartFilled)
+        NavTab.PODCASTS -> Tab(Routes.PODCASTS, label, AurixIcons.Podcasts, AurixIcons.Podcasts)
     }
 }
 
@@ -472,7 +472,7 @@ private fun rememberArtworkColor(song: Song?, settings: com.aurix.studio.data.pr
 }
 
 @Composable
-private fun PrismRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWelcomed: () -> Unit) {
+private fun AurixRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWelcomed: () -> Unit) {
     val c = LocalContainer.current
     val settings by c.settings.flow.collectAsState()
     val song by c.player.currentSong.collectAsState()
@@ -480,7 +480,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
     val context = LocalContext.current
 
     val worn by c.themeShuffle.look.collectAsState()
-    PrismTheme(remember(settings, worn) { com.aurix.studio.ui.theme.ThemeShuffle.wear(settings, worn) }, artColor) {
+    AurixTheme(remember(settings, worn) { com.aurix.studio.ui.theme.ThemeShuffle.wear(settings, worn) }, artColor) {
         // System bar icons follow Prism's theme, not the phone's (they differ when Appearance isn't "System").
         val dark = com.aurix.studio.ui.theme.LocalIsDark.current
         val rootView = androidx.compose.ui.platform.LocalView.current
@@ -705,7 +705,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                         ) {
                             val onboarding = it.arguments?.getBoolean("onboarding") == true
                             ScreenBackdrop(BackdropScreen.SETTINGS) {
-                                com.aurix.studio.ui.screens.PrismAccountScreen(onboarding, if (onboarding) 0.dp else bottomPadding) {
+                                com.aurix.studio.ui.screens.AurixAccountScreen(onboarding, if (onboarding) 0.dp else bottomPadding) {
                                     if (onboarding) { c.settings.setOnboarded(true); goRoot() } else navController.popBackStack()
                                 }
                             }
@@ -730,7 +730,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                             }
                         }
                         composable(Routes.LOOK_SCAN) {
-                            com.aurix.studio.ui.screens.BlendScanScreen(tr(R.string.point_at_a_prism_look_s), com.aurix.studio.data.looks.LookCode::findIn) { code ->
+                            com.aurix.studio.ui.screens.BlendScanScreen(tr(R.string.point_at_a_aurix_look_s), com.aurix.studio.data.looks.LookCode::findIn) { code ->
                                 navController.popBackStack()
                                 c.looks.decode(code)?.let { c.looks.pending.value = it }
                                     ?: Toast.makeText(context, tr(R.string.that_look_code_couldn_t_be), Toast.LENGTH_SHORT).show()
@@ -813,7 +813,7 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                         composable("playlist/{id}", listOf(navArgument("id") { type = NavType.StringType })) {
                             val id = it.arguments?.getString("id")!!
                             // A playlist made in Prism (kept on the phone) opens on the same page, from the phone.
-                            val type = if (com.aurix.studio.data.PrismLibrary.isPrismList(id)) CollectionType.PRISM else CollectionType.PLAYLIST
+                            val type = if (com.aurix.studio.data.AurixLibrary.isPrismList(id)) CollectionType.PRISM else CollectionType.PLAYLIST
                             // A tag found by Search (1.8.3) comes as a playlist: its own page.
                             if (id.startsWith(com.aurix.studio.ui.screens.TAG_PAGE)) Beside { CollectionScreen(CollectionType.TAG, id.removePrefix(com.aurix.studio.ui.screens.TAG_PAGE), null, bottomPadding) }
                             else Beside { CollectionScreen(type, id, null, bottomPadding) }
@@ -1018,9 +1018,9 @@ private fun PrismRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
 private fun TogetherPill(state: com.aurix.studio.playback.together.TogetherState, modifier: Modifier, onClick: () -> Unit) {
     val (icon, text) = when (state) {
         is com.aurix.studio.playback.together.TogetherState.Hosting ->
-            PrismIcons.Radio to tr(R.string.hosting_code, state.code) + when (state.guests.size) { 0 -> ""; 1 -> tr(R.string.t_1_listening); else -> tr(R.string.listening_3, state.guests.size) }
+            AurixIcons.Radio to tr(R.string.hosting_code, state.code) + when (state.guests.size) { 0 -> ""; 1 -> tr(R.string.t_1_listening); else -> tr(R.string.listening_3, state.guests.size) }
         is com.aurix.studio.playback.together.TogetherState.Guest ->
-            PrismIcons.Groups to tr(R.string.with, state.hostName) + when {
+            AurixIcons.Groups to tr(R.string.with, state.hostName) + when {
                 !state.listenHere -> tr(R.string.adding_songs)
                 !state.inSync -> tr(R.string.out_of_step_2)
                 else -> ""
@@ -1217,7 +1217,7 @@ internal fun TabItem(tab: Tab, selected: Boolean, labels: NavLabels, compact: Fl
     val tabTint = shapes.tabTint
     // u/BigCat211221 (1.8.8.5): Tabs & mini player → "Hide the tab's line", the lit key now.
     val lit = selected && tabTint == com.aurix.studio.data.prefs.TabTint.INK && !shapes.tabLineHidden
-    val fade = tween<Color>(if (com.aurix.studio.ui.theme.LocalUi.current.reduceMotion) 0 else com.aurix.studio.ui.theme.PrismTokens.Motion.STANDARD)
+    val fade = tween<Color>(if (com.aurix.studio.ui.theme.LocalUi.current.reduceMotion) 0 else com.aurix.studio.ui.theme.AurixTokens.Motion.STANDARD)
     val fg by animateColorAsState(if (lit) scheme.onSignal else if (selected) scheme.onSurface else scheme.onSurfaceVariant, fade, label = "tabInk")
     val indicator by animateColorAsState(if (lit) scheme.signal else scheme.signal.copy(alpha = 0f), fade, label = "tab")
     val key = com.aurix.studio.ui.theme.LocalUi.current.key

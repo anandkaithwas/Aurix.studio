@@ -20,7 +20,7 @@ import com.aurix.studio.ui.screens.CollectionType
 import com.aurix.studio.ui.screens.LiveCollection
 import com.aurix.studio.ui.screens.SongsFromSheet
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -62,7 +62,7 @@ class CollectionSearchScrollTest {
             compose.setContent {
                 val nav = Navigator(rememberNavController(), openPlayer = {})
                 CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav) {
-                    PrismTheme(AppSettings(), artworkColor = null) {
+                    AurixTheme(AppSettings(), artworkColor = null) {
                         CollectionContent(CollectionType.PLAYLIST, live, initialGenre = null, bottomPadding = 0.dp) {}
                     }
                 }
@@ -85,7 +85,7 @@ class CollectionSearchScrollTest {
         val playlists = listOf(PlaylistItem("PLreal1", "Gym", "", null), PlaylistItem("PLreal2", "Road", "", null))
         var saved: SongsFrom? = null
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 SongsFromSheet(stale, playlists, onDismiss = {}) { saved = it }
             }
         }

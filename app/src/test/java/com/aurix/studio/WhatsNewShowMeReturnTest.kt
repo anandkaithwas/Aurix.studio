@@ -14,8 +14,8 @@ import androidx.navigation.compose.rememberNavController
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Navigator
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTheme
 import com.aurix.studio.ui.tour.BackToWhatsNew
 import com.aurix.studio.ui.tour.TourPlan
 import com.aurix.studio.ui.tour.TourStep
@@ -47,8 +47,8 @@ class WhatsNewShowMeReturnTest {
     private fun twoCardPlan() = TourPlan(
         welcome = false,
         steps = listOf(
-            TourStep(since = 71, icon = PrismIcons.Settings, title = "Card 1", body = "First card", showMe = "settings"),
-            TourStep(since = 71, icon = PrismIcons.Settings, title = "Card 2", body = "Second card", showMe = "settings"),
+            TourStep(since = 71, icon = AurixIcons.Settings, title = "Card 1", body = "First card", showMe = "settings"),
+            TourStep(since = 71, icon = AurixIcons.Settings, title = "Card 2", body = "Second card", showMe = "settings"),
         ),
     )
 
@@ -56,7 +56,7 @@ class WhatsNewShowMeReturnTest {
         lateinit var nav: NavHostController
         var returned by mutableStateOf<TourPlan?>(null)
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 nav = rememberNavController()
                 CompositionLocalProvider(LocalNavigator provides remember(nav) { Navigator(nav, {}) }) {
                     NavHost(nav, startDestination = "home") {
@@ -86,7 +86,7 @@ class WhatsNewShowMeReturnTest {
         lateinit var nav: NavHostController
         var returned by mutableStateOf<TourPlan?>(null)
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 nav = rememberNavController()
                 CompositionLocalProvider(LocalNavigator provides remember(nav) { Navigator(nav, {}) }) {
                     NavHost(nav, startDestination = "home") {

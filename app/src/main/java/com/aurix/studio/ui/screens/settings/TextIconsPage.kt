@@ -77,7 +77,7 @@ private fun cornerText(v: Float): String =
     Corners.entries.minByOrNull { abs(it.scale - v) }!!.let { if (abs(it.scale - v) < 0.08f) it.label else "${(v * 100).roundToInt()}%" }
 
 private fun onOff(on: Boolean) = if (on) tr(R.string.on_2) else tr(R.string.off)
-private fun typeName(classic: Boolean) = if (classic) tr(R.string.classic) else tr(R.string.prism_s_own)
+private fun typeName(classic: Boolean) = if (classic) tr(R.string.classic) else tr(R.string.aurix_s_own)
 private fun playName(outlined: Boolean) = if (outlined) tr(R.string.outlined) else tr(R.string.filled)
 private fun titleFontName(f: FontChoice?) = f?.label ?: tr(R.string.same_as_the_text)
 
@@ -118,7 +118,7 @@ fun TextIconsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = t
         Triple(tr(R.string.letter_spacing), s.type.spacing.label, d.type.spacing.label),
         Triple(tr(R.string.titles), titleFontName(s.type.titleFont), titleFontName(d.type.titleFont)),
         Triple(tr(R.string.icon_style), icons.fill.label, IconFill.OUTLINE.label),
-        Triple(tr(R.string.pack), icons.pack.label, IconPack.PRISM.label),
+        Triple(tr(R.string.pack), icons.pack.label, IconPack.AURIX.label),
         Triple(tr(R.string.icon_weight), iconLineLabel(iconLineToMerged(icons.line)), iconLineLabel(defaultLine)),
         Triple(tr(R.string.likes_as_stars), onOff(icons.likeStar), onOff(false)),
         Triple(tr(R.string.card_and_cover_corners), cornerText(corner), cornerText(d.corners.scale)),
@@ -150,11 +150,11 @@ fun TextIconsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = t
             ) { prefs.setTextScale(it) }
             // Classic type (1.7.8, #155): Prism 1.6's bold headings, or today's light ones.
             PickCardsRow(
-                tr(R.string.type), listOf(false, true), s.type.classic, ::typeName, info = tr(R.string.prism_1_7_writes_big_titles),
+                tr(R.string.type), listOf(false, true), s.type.classic, ::typeName, info = tr(R.string.aurix_1_7_writes_big_titles),
                 changed = s.type.classic != d.type.classic, onPick = { prefs.setTypeClassic(it) },
             ) { TypeSample(s, s.type.copy(classic = it)) }
             PickCardsRow(
-                tr(R.string.weight), TypeWeight.entries, s.type.weight, { it.label }, info = tr(R.string.how_heavy_all_of_prism_s),
+                tr(R.string.weight), TypeWeight.entries, s.type.weight, { it.label }, info = tr(R.string.how_heavy_all_of_aurix_s),
                 changed = s.type.weight != d.type.weight, columns = 3, onPick = { prefs.setTypeWeight(it) },
             ) { TypeSample(s, s.type.copy(weight = it)) }
             PickCardsRow(
@@ -176,7 +176,7 @@ fun TextIconsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = t
                 onPick = { icons.saveFill(it); changedIcons() },
             ) { IconsSample(it, icons.pack, fills = true) }
             PickCardsRow(
-                tr(R.string.pack), IconPack.entries, icons.pack, { it.label }, changed = icons.pack != IconPack.PRISM,
+                tr(R.string.pack), IconPack.entries, icons.pack, { it.label }, changed = icons.pack != IconPack.AURIX,
                 onPick = { icons.savePack(it); changedIcons() },
             ) { IconsSample(IconFill.OUTLINE, it) }
             PickListRow(
@@ -192,7 +192,7 @@ fun TextIconsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = t
                 changed = icons.appIcon != AppIcon.CLASSIC, columns = 3, thumbnail = { AppIconPicture(it, 30.dp) },
                 onPick = { icons.saveAppIcon(it) },
             ) { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { AppIconPicture(it, 60.dp) } }
-            if (icons.restart) LinkRow(tr(R.string.restart_prism_to_see_them), value = tr(R.string.playback_stops_for_a_moment), action = true) {
+            if (icons.restart) LinkRow(tr(R.string.restart_aurix_to_see_them), value = tr(R.string.playback_stops_for_a_moment), action = true) {
                 val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)
                 if (launch != null) {
                     context.startActivity(android.content.Intent.makeRestartActivityTask(launch.component).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -248,7 +248,7 @@ internal fun TextIconsButtonsRows() {
     // Classic controls (1.7.8, #155): each card draws a switch and a slider its way.
     PickCardsRow(
         tr(R.string.switches_sliders_and_buttons), listOf(false, true), s.shapes.classicControls, ::typeName,
-        info = tr(R.string.prism_s_own_lit_with_your), changed = s.shapes.classicControls != d.shapes.classicControls,
+        info = tr(R.string.aurix_s_own_lit_with_your), changed = s.shapes.classicControls != d.shapes.classicControls,
         onPick = { prefs.setControlsClassic(it) },
     ) { ControlsSample(it) }
 }
@@ -338,9 +338,9 @@ val textIconsIndex: List<SettingEntry> by lazy {
     val buttons = tr(R.string.buttons)
     val covers = tr(R.string.cover_shape_circle_squircle_flower_cookie) + " " + tr(R.string.covers_shapes)
     listOf(
-        SettingEntry(page, text, tr(R.string.font), tr(R.string.typeface_custom_ttf_otf_outfit_prism)),
+        SettingEntry(page, text, tr(R.string.font), tr(R.string.typeface_custom_ttf_otf_outfit_aurix)),
         // In the font's sheet.
-        SettingEntry(page, text, tr(R.string.use_a_font_from_your_phone), tr(R.string.typeface_custom_ttf_otf_outfit_prism)),
+        SettingEntry(page, text, tr(R.string.use_a_font_from_your_phone), tr(R.string.typeface_custom_ttf_otf_outfit_aurix)),
         SettingEntry(page, text, tr(R.string.installed_fonts), tr(R.string.installed_fonts_keywords)),
         SettingEntry(page, text, tr(R.string.remove_your_font)),
         SettingEntry(page, text, tr(R.string.app_text_size), tr(R.string.font_size_scale_bigger_smaller) + " " + tr(R.string.text_size)),
@@ -355,7 +355,7 @@ val textIconsIndex: List<SettingEntry> by lazy {
         SettingEntry(page, icons, tr(R.string.rounded), tr(R.string.icon_corners), shown = tr(R.string.search_shown_as, tr(R.string.icon_weight), tr(R.string.rounded))),
         SettingEntry(page, icons, tr(R.string.likes_as_stars), tr(R.string.heart_star_like_favourite_favorite_icon)),
         SettingEntry(page, icons, tr(R.string.app_icon), tr(R.string.launcher_home_screen_icon_logo)),
-        SettingEntry(page, icons, tr(R.string.restart_prism_to_see_them)),
+        SettingEntry(page, icons, tr(R.string.restart_aurix_to_see_them)),
         SettingEntry(page, shapes, tr(R.string.card_and_cover_corners), tr(R.string.rounded_square_shape_radius_slider) + " " + tr(R.string.corners)),
         SettingEntry(page, shapes, tr(R.string.songs_covers), covers),
         SettingEntry(page, shapes, tr(R.string.albums_covers), covers),

@@ -50,10 +50,10 @@ import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.tr
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismOutlinedButton
-import com.aurix.studio.ui.components.PrismSpinner
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixOutlinedButton
+import com.aurix.studio.ui.components.AurixSpinner
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.screens.InfoMark
 import com.aurix.studio.ui.screens.InfoText
 import com.aurix.studio.ui.screens.LookActions
@@ -73,7 +73,7 @@ import com.aurix.studio.ui.screens.lookStepLine
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.theme.isAppDark
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -135,7 +135,7 @@ fun LooksPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true,
 
     fun apply(look: Look) = scope.launch { c.looks.apply(look) }
     fun take(look: Look?) {
-        if (look == null) Toast.makeText(context, tr(R.string.that_isn_t_a_prism_look), Toast.LENGTH_SHORT).show() else c.looks.pending.value = look
+        if (look == null) Toast.makeText(context, tr(R.string.that_isn_t_a_aurix_look), Toast.LENGTH_SHORT).show() else c.looks.pending.value = look
     }
     fun load(refresh: Boolean) = scope.launch {
         shown = Gallery.Loading
@@ -148,7 +148,7 @@ fun LooksPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true,
         if (file != null) scope.launch {
             val r = runCatching { withContext(Dispatchers.IO) { context.contentResolver.openInputStream(file)?.use { c.looks.readFile(it) } } }
             r.getOrNull()?.let { c.looks.pending.value = it }
-                ?: Toast.makeText(context, r.exceptionOrNull()?.message ?: tr(R.string.that_file_isn_t_a_prism), Toast.LENGTH_SHORT).show()
+                ?: Toast.makeText(context, r.exceptionOrNull()?.message ?: tr(R.string.that_file_isn_t_a_aurix), Toast.LENGTH_SHORT).show()
         }
     }
     val today = remember { Seasons.today() }
@@ -173,7 +173,7 @@ fun LooksPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true,
         item("now") { LookNow(current?.let(c.looks::find), edited, onSave = { saving = true }, onShare = { sharing = it }, onApply = { apply(it) }) }
         seasonLook?.let { look -> item("season") { SeasonCard(look) { apply(look) } } }
 
-        group(tr(R.string.prism_s_looks)) {
+        group(tr(R.string.aurix_s_looks)) {
             // The season's Look has its own card above while it shows: not again in the grid, unless it's the one in use.
             LookGrid(BuiltInLooks.all.filter { (Seasons.shown(it.id, today) && it.id != seasonLook?.id) || it.id == current }, current, onPick = { apply(it) }, onMore = { acting = it })
         }
@@ -184,11 +184,11 @@ fun LooksPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true,
         group(tr(R.string.from_the_community)) {
             when (val g = shown) {
                 Gallery.Closed -> LinkRow(
-                    tr(R.string.browse_community_looks), value = tr(R.string.looks_people_shared_on_github), icon = PrismIcons.Globe,
-                    info = tr(R.string.the_list_is_downloaded_from_prism), action = true,
+                    tr(R.string.browse_community_looks), value = tr(R.string.looks_people_shared_on_github), icon = AurixIcons.Globe,
+                    info = tr(R.string.the_list_is_downloaded_from_aurix), action = true,
                 ) { load(false) }
-                Gallery.Loading -> Row(Modifier.fillMaxWidth().padding(24.dp), horizontalArrangement = Arrangement.Center) { PrismSpinner(Modifier.size(28.dp)) }
-                is Gallery.Failed -> LinkRow(tr(R.string.couldn_t_load_the_gallery), value = tr(R.string.tap_to_try_again, g.why), icon = PrismIcons.Globe, action = true) { load(true) }
+                Gallery.Loading -> Row(Modifier.fillMaxWidth().padding(24.dp), horizontalArrangement = Arrangement.Center) { AurixSpinner(Modifier.size(28.dp)) }
+                is Gallery.Failed -> LinkRow(tr(R.string.couldn_t_load_the_gallery), value = tr(R.string.tap_to_try_again, g.why), icon = AurixIcons.Globe, action = true) { load(true) }
                 is Gallery.Shown -> {
                     if (g.looks.isEmpty()) StateLine(tr(R.string.no_community_looks_yet_yours_could))
                     else LookGrid(
@@ -206,18 +206,18 @@ fun LooksPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true,
                         onMore = null,
                     )
                     if (opening != null) StateLine(tr(R.string.downloading_its_photos))
-                    LinkRow(tr(R.string.refresh_the_list), value = tr(R.string.from_github), icon = PrismIcons.Refresh, action = true) { load(true) }
+                    LinkRow(tr(R.string.refresh_the_list), value = tr(R.string.from_github), icon = AurixIcons.Refresh, action = true) { load(true) }
                 }
             }
             LinkRow(
-                tr(R.string.add_your_look), value = tr(R.string.by_pull_request_on_github), icon = PrismIcons.Add,
+                tr(R.string.add_your_look), value = tr(R.string.by_pull_request_on_github), icon = AurixIcons.Add,
                 info = tr(R.string.save_your_look_share_it_as), external = true,
             ) { runCatching { uri.openUri(LookGallery.ADD_YOURS) } }
         }
         group(tr(R.string.get_a_look), info = tr(R.string.you_see_a_look_first_and)) {
-            LinkRow(tr(R.string.scan_a_look_s_qr_code), value = tr(R.string.from_a_friend_s_prism), icon = PrismIcons.Camera) { nav.go(Routes.LOOK_SCAN) }
-            LinkRow(tr(R.string.paste_a_look_code), value = tr(R.string.a_code_someone_sent_you), icon = PrismIcons.Copy, action = true) { take(c.looks.decode(clipboard.getText()?.text)) }
-            LinkRow(tr(R.string.open_a_look_file), value = tr(R.string.a_prismlook_file_with_its_photos), icon = PrismIcons.Photo, action = true) {
+            LinkRow(tr(R.string.scan_a_look_s_qr_code), value = tr(R.string.from_a_friend_s_aurix), icon = AurixIcons.Camera) { nav.go(Routes.LOOK_SCAN) }
+            LinkRow(tr(R.string.paste_a_look_code), value = tr(R.string.a_code_someone_sent_you), icon = AurixIcons.Copy, action = true) { take(c.looks.decode(clipboard.getText()?.text)) }
+            LinkRow(tr(R.string.open_a_look_file), value = tr(R.string.a_aurixlook_file_with_its_photos), icon = AurixIcons.Photo, action = true) {
                 openFile.launch(arrayOf("application/zip", "application/octet-stream"))
             }
         }
@@ -247,10 +247,10 @@ fun LooksPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true,
             if (steps.isEmpty()) StateLine(tr(R.string.your_last_changes_to_the_look, LookStore.MAX_STEPS))
             steps.forEachIndexed { i, step ->
                 val ago = android.text.format.DateUtils.getRelativeTimeSpanString(step.at, System.currentTimeMillis(), android.text.format.DateUtils.MINUTE_IN_MILLIS).toString()
-                LinkRow(step.label, value = lookStepLine(ago, newest = i == 0), icon = PrismIcons.Undo, action = true) { c.looks.goBack(i) }
+                LinkRow(step.label, value = lookStepLine(ago, newest = i == 0), icon = AurixIcons.Undo, action = true) { c.looks.goBack(i) }
             }
             // #152: the list can go; the look itself stays as it is.
-            if (steps.isNotEmpty()) LinkRow(tr(R.string.clear_history), value = tr(R.string.your_look_stays_as_it_is), icon = PrismIcons.Delete, action = true) { clearing = true }
+            if (steps.isNotEmpty()) LinkRow(tr(R.string.clear_history), value = tr(R.string.your_look_stays_as_it_is), icon = AurixIcons.Delete, action = true) { clearing = true }
             // "Customize this" (1.7.3): tap the mini player, tab bar, player or a Home section to change it there.
             SwitchRow(
                 tr(R.string.customize_by_tapping), customizing, value = tr(R.string.tap_the_mini_player_tab_bar),
@@ -281,16 +281,16 @@ fun LooksPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true,
         onDismissRequest = { clearing = false },
         title = { Text(tr(R.string.clear_the_look_s_history)) },
         text = { Text(tr(R.string.you_won_t_be_able_to)) },
-        confirmButton = { PrismTextButton({ c.looks.clearHistory(); clearing = false }) { Text(tr(R.string.clear)) } },
-        dismissButton = { PrismTextButton({ clearing = false }) { Text(tr(R.string.cancel)) } },
+        confirmButton = { AurixTextButton({ c.looks.clearHistory(); clearing = false }) { Text(tr(R.string.clear)) } },
+        dismissButton = { AurixTextButton({ clearing = false }) { Text(tr(R.string.cancel)) } },
     )
     // "Reset everything": the confirm the old "Reset look & layout" button had, word for word.
     if (resetting) AlertDialog(
         onDismissRequest = { resetting = false },
         title = { Text(tr(R.string.reset_look_layout)) },
         text = { Text(tr(R.string.font_text_size_corners_spacing_navigation)) },
-        confirmButton = { PrismTextButton(onClick = { c.settings.resetLook(); resetting = false }) { Text(tr(R.string.reset)) } },
-        dismissButton = { PrismTextButton(onClick = { resetting = false }) { Text(tr(R.string.cancel)) } },
+        confirmButton = { AurixTextButton(onClick = { c.settings.resetLook(); resetting = false }) { Text(tr(R.string.reset)) } },
+        dismissButton = { AurixTextButton(onClick = { resetting = false }) { Text(tr(R.string.cancel)) } },
     )
 }
 
@@ -334,25 +334,25 @@ private fun LookNow(now: Look?, edited: Look?, onSave: () -> Unit, onShare: (Loo
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             if (edited != null) {
-                PrismButton({ scope.launch { c.looks.update(edited) } }) { Icon(PrismIcons.Update, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.update)) }
-                PrismOutlinedButton(onSave) { Icon(PrismIcons.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.save_as_new)) }
-            } else PrismButton(onSave) { Icon(PrismIcons.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.save_as_a_look)) }
-            if (now != null && edited == null) PrismOutlinedButton({ onShare(now) }) { Icon(PrismIcons.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.share)) }
+                AurixButton({ scope.launch { c.looks.update(edited) } }) { Icon(AurixIcons.Update, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.update)) }
+                AurixOutlinedButton(onSave) { Icon(AurixIcons.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.save_as_new)) }
+            } else AurixButton(onSave) { Icon(AurixIcons.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.save_as_a_look)) }
+            if (now != null && edited == null) AurixOutlinedButton({ onShare(now) }) { Icon(AurixIcons.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.share)) }
         }
         edited?.let { e ->
-            PrismTextButton({ onApply(e) }) {
-                Icon(PrismIcons.Undo, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
+            AurixTextButton({ onApply(e) }) {
+                Icon(AurixIcons.Undo, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
                 Text(tr(R.string.go_back_to_as_saved, e.name), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         // Icons are drawn as Prism starts: a Look with other icons shows them after a restart.
-        if (c.looks.iconsNeedRestart()) PrismTextButton({
+        if (c.looks.iconsNeedRestart()) AurixTextButton({
             val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)
             if (launch != null) {
                 context.startActivity(Intent.makeRestartActivityTask(launch.component).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 Runtime.getRuntime().exit(0)
             }
-        }) { Icon(PrismIcons.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.restart_prism_to_see_its_icons)) }
+        }) { Icon(AurixIcons.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.restart_aurix_to_see_its_icons)) }
     }
 }
 
@@ -399,7 +399,7 @@ val looksOldGroups: Map<String, String> by lazy {
 val looksIndex: List<SettingEntry> by lazy {
     val history = tr(R.string.tl_history_and_editing)
     listOf(
-        SettingEntry(page, tr(R.string.prism_s_looks), tr(R.string.prism_s_looks), tr(R.string.theme_preset_paper_midnight_neon_soft)),
+        SettingEntry(page, tr(R.string.aurix_s_looks), tr(R.string.aurix_s_looks), tr(R.string.theme_preset_paper_midnight_neon_soft)),
         SettingEntry(page, tr(R.string.your_looks), tr(R.string.your_looks), tr(R.string.saved_theme_preset_save_rename_duplicate)),
         SettingEntry(page, tr(R.string.from_the_community), tr(R.string.browse_community_looks), tr(R.string.gallery_github_themes_shared_download_others)),
         SettingEntry(page, tr(R.string.from_the_community), tr(R.string.couldn_t_load_the_gallery), tr(R.string.gallery_offline)),
@@ -407,7 +407,7 @@ val looksIndex: List<SettingEntry> by lazy {
         SettingEntry(page, tr(R.string.from_the_community), tr(R.string.add_your_look), tr(R.string.gallery_github_pull_request_contribute_share)),
         SettingEntry(page, tr(R.string.get_a_look), tr(R.string.scan_a_look_s_qr_code), tr(R.string.camera_theme_share_friend)),
         SettingEntry(page, tr(R.string.get_a_look), tr(R.string.paste_a_look_code), tr(R.string.clipboard_theme_share)),
-        SettingEntry(page, tr(R.string.get_a_look), tr(R.string.open_a_look_file), tr(R.string.prismlook_file_import_theme)),
+        SettingEntry(page, tr(R.string.get_a_look), tr(R.string.open_a_look_file), tr(R.string.aurixlook_file_import_theme)),
         SettingEntry(page, tr(R.string.day_and_night), tr(R.string.day_and_night_looks), tr(R.string.schedule_sunset_sunrise_automatic_dark_mode)),
         // The schedule is the Looks' own (not a stored setting): its rows show once it is on, and are found by their group.
         SettingEntry(page, tr(R.string.day_and_night), tr(R.string.by_day), tr(R.string.schedule_day_look_morning)),

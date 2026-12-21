@@ -86,8 +86,8 @@ class ListsAndFilesAppTest {
     @Test fun aFolderLeftOutLeavesTheListAndTheFileStays() {
         Fixture.ready()
         mayReadMusic()
-        addFile("kept", "PrismKept", asset("cover-tone-png.mp3"))
-        val leftOut = addFile("out", "PrismLeftOut", asset("cover-tone-jpg.mp3"))
+        addFile("kept", "AurixKept", asset("cover-tone-png.mp3"))
+        val leftOut = addFile("out", "AurixLeftOut", asset("cover-tone-jpg.mp3"))
         val size = asset("cover-tone-jpg.mp3").size
         Fixture.launch()
         runBlocking { c.localMusic.scan() }
@@ -96,8 +96,8 @@ class ListsAndFilesAppTest {
         // Its page: Downloads & data → Files on your phone (1.8.4); the row opens the folders' sheet as before.
         openSetting("Folders in Local files", "folders in local")
         compose.clickWhenFound(settingsRow("Folders in Local files"))
-        compose.waitForText("PrismLeftOut")
-        val tick = isToggleable() and hasContentDescription("PrismLeftOut")
+        compose.waitForText("AurixLeftOut")
+        val tick = isToggleable() and hasContentDescription("AurixLeftOut")
         compose.onNode(tick and isOn()).performClick()
         compose.waitUntil(15_000) { onPhone().size == 1 }
 
@@ -126,7 +126,7 @@ class ListsAndFilesAppTest {
         Fixture.ready()
         mayReadMusic()
         val lrc = "[00:01.00]A made up first line\n[00:03.50]A made up second line\n"
-        addFile("lyrics", "PrismLyrics", withLyrics(asset("cover-tone-png.mp3"), "Aurix.Studio lyrics file", lrc))
+        addFile("lyrics", "AurixLyrics", withLyrics(asset("cover-tone-png.mp3"), "Aurix.Studio lyrics file", lrc))
         Fixture.launch()
         runBlocking { c.localMusic.scan() }
         compose.waitUntil(30_000) { c.localMusic.tracks.value.any { it.song.title == "Aurix.Studio lyrics file" } }

@@ -3,9 +3,9 @@ package com.aurix.studio.ui.screens
 import com.aurix.studio.R
 import com.aurix.studio.tr
 import com.aurix.studio.trp
-import com.aurix.studio.ui.components.PrismOutlinedButton
-import com.aurix.studio.ui.components.PrismTextButton
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.components.AurixOutlinedButton
+import com.aurix.studio.ui.components.AurixTextButton
+import com.aurix.studio.ui.theme.AurixIcons
 import android.webkit.CookieManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -100,36 +100,36 @@ import com.aurix.studio.ui.screens.settings.lookKeys
  * lists inside the pages that aren't rebuilt yet; nothing new should use them.
  */
 enum class SettingsSection(val key: String, val title: String, val icon: ImageVector) {
-    APPEARANCE("appearance", tr(R.string.customize_prism), PrismIcons.Palette),
-    SOUND("sound", tr(R.string.playback_sound), PrismIcons.Equalizer),
-    LYRICS("lyrics", tr(R.string.lyrics_sing), PrismIcons.Lyrics),
-    CONTROLS("controls", tr(R.string.controls_gestures), PrismIcons.Touch),
-    LIBRARY("library", tr(R.string.recommendations_replay), PrismIcons.Library),
-    DOWNLOADS("downloads", tr(R.string.downloads_storage_data), PrismIcons.DownloadCircle),
-    DEVICES("devices", tr(R.string.devices_connections), PrismIcons.Car),
-    LANGUAGE("language", tr(R.string.language), PrismIcons.Globe),
-    ABOUT("about", tr(R.string.backup_about), PrismIcons.Info),
+    APPEARANCE("appearance", tr(R.string.customize_aurix), AurixIcons.Palette),
+    SOUND("sound", tr(R.string.playback_sound), AurixIcons.Equalizer),
+    LYRICS("lyrics", tr(R.string.lyrics_sing), AurixIcons.Lyrics),
+    CONTROLS("controls", tr(R.string.controls_gestures), AurixIcons.Touch),
+    LIBRARY("library", tr(R.string.recommendations_replay), AurixIcons.Library),
+    DOWNLOADS("downloads", tr(R.string.downloads_storage_data), AurixIcons.DownloadCircle),
+    DEVICES("devices", tr(R.string.devices_connections), AurixIcons.Car),
+    LANGUAGE("language", tr(R.string.language), AurixIcons.Globe),
+    ABOUT("about", tr(R.string.backup_about), AurixIcons.Info),
     /** Not on the hub: Devices & connections' own pages. */
-    CONNECT("connect", tr(R.string.speakers_tvs_browser), PrismIcons.Cast),
-    LASTFM("lastfm", "Last.fm", PrismIcons.Replay),
+    CONNECT("connect", tr(R.string.speakers_tvs_browser), AurixIcons.Cast),
+    LASTFM("lastfm", "Last.fm", AurixIcons.Replay),
     /** Not on the hub: opened from About. */
-    LICENSES("licenses", tr(R.string.open_source_licenses), PrismIcons.Info),
+    LICENSES("licenses", tr(R.string.open_source_licenses), AurixIcons.Info),
     /** Not on the hub: Customize Prism's pages. */
-    LOOKS("looks", tr(R.string.looks), PrismIcons.Looks),
-    COLOR("color", tr(R.string.color_2), PrismIcons.Palette),
-    TEXT("text", tr(R.string.text), PrismIcons.Signature),
-    ICONS("icons", tr(R.string.icons_shapes), PrismIcons.Category),
-    GLASS("glass", tr(R.string.glass_backgrounds), PrismIcons.Photo),
-    INTERFACE("interface", tr(R.string.tabs_mini_player), PrismIcons.Customize),
-    HOME("home", tr(R.string.home_library), PrismIcons.Home),
-    PLAYER("player", tr(R.string.player_desk), PrismIcons.PlayCircle),
-    LYRICS_LOOK("lyrics_look", tr(R.string.lyrics), PrismIcons.Lyrics);
+    LOOKS("looks", tr(R.string.looks), AurixIcons.Looks),
+    COLOR("color", tr(R.string.color_2), AurixIcons.Palette),
+    TEXT("text", tr(R.string.text), AurixIcons.Signature),
+    ICONS("icons", tr(R.string.icons_shapes), AurixIcons.Category),
+    GLASS("glass", tr(R.string.glass_backgrounds), AurixIcons.Photo),
+    INTERFACE("interface", tr(R.string.tabs_mini_player), AurixIcons.Customize),
+    HOME("home", tr(R.string.home_library), AurixIcons.Home),
+    PLAYER("player", tr(R.string.player_desk), AurixIcons.PlayCircle),
+    LYRICS_LOOK("lyrics_look", tr(R.string.lyrics), AurixIcons.Lyrics);
 
     fun summary(s: AppSettings, dark: Boolean = true): String = when (this) {
         APPEARANCE -> tr(R.string.looks_colors_fonts_the_player_and)
         INTERFACE -> listOf(tr(R.string.nav_bar_x, s.navStyle.label), com.aurix.studio.trp(R.plurals.n_tabs, s.navTabs.size), tr(R.string.mini_player_x, s.miniPlayerStyle.label)).joinToString(" · ")
         PLAYER -> com.aurix.studio.ui.screens.settings.playerValue(s, dark)
-        SOUND -> listOfNotNull(if (s.lossless) tr(R.string.lossless) else tr(R.string.audio_quality_x, s.audioQuality.label), if (s.mix.on) tr(R.string.crossfade) else null, if (s.normalize) tr(R.string.normalized) else null, if (s.spatial) tr(R.string.prism_spatial) else null, if (s.eq.enabled) "EQ ${com.aurix.studio.playback.EqPresets.label(s.eq.preset)}" else null).joinToString(" · ")
+        SOUND -> listOfNotNull(if (s.lossless) tr(R.string.lossless) else tr(R.string.audio_quality_x, s.audioQuality.label), if (s.mix.on) tr(R.string.crossfade) else null, if (s.normalize) tr(R.string.normalized) else null, if (s.spatial) tr(R.string.aurix_spatial) else null, if (s.eq.enabled) "EQ ${com.aurix.studio.playback.EqPresets.label(s.eq.preset)}" else null).joinToString(" · ")
         LYRICS -> listOfNotNull(tr(R.string.first, s.lyricsSources.first().label), if (s.lyrics.translate) tr(R.string.translated) else null, tr(R.string.sing)).joinToString(" · ")
         LYRICS_LOOK -> tr(R.string.style_2, s.lyricsStyle.label, s.lyricsPosition.label)
         CONTROLS -> tr(R.string.swipes_and_taps_on_the_player)
@@ -252,13 +252,13 @@ internal fun PerformancePaused() {
         Item(
             tr(R.string.performance_mode_is_on), tr(R.string.some_of_these_effects_are_paused),
             info = tr(R.string.paused_you_can_still_change_them, PERFORMANCE_PAUSES.lowercase()),
-            icon = PrismIcons.Speed, onClick = { c.settings.setPerformanceMode(false) },
-        ) { PrismTextButton(onClick = { c.settings.setPerformanceMode(false) }) { Text(tr(R.string.turn_off)) } }
+            icon = AurixIcons.Speed, onClick = { c.settings.setPerformanceMode(false) },
+        ) { AurixTextButton(onClick = { c.settings.setPerformanceMode(false) }) { Text(tr(R.string.turn_off)) } }
     }
 }
 
 @Composable
-internal fun Chevron() = Icon(PrismIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+internal fun Chevron() = Icon(AurixIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
 
 // ---------------------------------------------------------------------------- Account
 
@@ -290,7 +290,7 @@ internal fun AccountCard() {
         title = { Text(tr(R.string.sign_out_of_youtube_music)) },
         text = { Text(tr(R.string.keep_a_copy_of_its_playlists)) },
         confirmButton = {
-            PrismTextButton({
+            AurixTextButton({
                 confirmSignOut = false
                 c.scope.launch {
                     val r = runCatching { c.account.bringOver() }.getOrNull()
@@ -301,7 +301,7 @@ internal fun AccountCard() {
                 }
             }) { Text(tr(R.string.keep_a_copy)) }
         },
-        dismissButton = { PrismTextButton({ confirmSignOut = false; signOut() }) { Text(tr(R.string.just_sign_out)) } },
+        dismissButton = { AurixTextButton({ confirmSignOut = false; signOut() }) { Text(tr(R.string.just_sign_out)) } },
     )
     Column(Modifier.fillMaxWidth().featurePane(ui.card)) {
     // Who the listener is in the app, on this phone: for those who made one before. There's no server, so none is offered.
@@ -318,12 +318,12 @@ internal fun AccountCard() {
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
             Text(
-                tr(R.string.prism_account_on_this_phone),
+                tr(R.string.aurix_account_on_this_phone),
                 style = MaterialTheme.typography.bodySmall, color = ink.copy(alpha = 0.75f),
                 maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
         }
-        Icon(PrismIcons.ChevronRight, null, tint = ink)
+        Icon(AurixIcons.ChevronRight, null, tint = ink)
     }
     // YouTube Music: optional, for the account's library, history and recommendations.
     Row(
@@ -334,7 +334,7 @@ internal fun AccountCard() {
     ) {
         Box(Modifier.size(32.dp).clip(CircleShape).background(if (frosted) com.aurix.studio.ui.components.frostFill(1.6f) else scheme.surface.copy(alpha = 0.5f)), contentAlignment = Alignment.Center) {
             if (s.isLoggedIn && s.accountAvatar.isNotBlank()) AsyncImage(s.accountAvatar, null, Modifier.fillMaxSize())
-            else Icon(PrismIcons.Login, null, Modifier.size(18.dp), tint = if (frosted) scheme.primary else ink)
+            else Icon(AurixIcons.Login, null, Modifier.size(18.dp), tint = if (frosted) scheme.primary else ink)
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
@@ -347,18 +347,18 @@ internal fun AccountCard() {
                 style = MaterialTheme.typography.bodySmall, color = ink.copy(alpha = 0.75f), maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
         }
-        if (s.isLoggedIn) PrismOutlinedButton(onClick = { if (profile != null) confirmSignOut = true else signOut() }) {
-            Icon(PrismIcons.Logout, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr(R.string.sign_out))
+        if (s.isLoggedIn) AurixOutlinedButton(onClick = { if (profile != null) confirmSignOut = true else signOut() }) {
+            Icon(AurixIcons.Logout, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr(R.string.sign_out))
         }
-        else Icon(PrismIcons.ChevronRight, null, tint = ink)
+        else Icon(AurixIcons.ChevronRight, null, tint = ink)
     }
     // Another channel of the same Google account (brand accounts), or another Google account altogether.
     if (s.isLoggedIn) Row(Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, bottom = 8.dp)) {
-        PrismTextButton(onClick = { switching = true }) {
-            Icon(PrismIcons.Person, null, Modifier.size(18.dp), tint = ink); Spacer(Modifier.width(6.dp)); Text(tr(R.string.switch_account), color = ink)
+        AurixTextButton(onClick = { switching = true }) {
+            Icon(AurixIcons.Person, null, Modifier.size(18.dp), tint = ink); Spacer(Modifier.width(6.dp)); Text(tr(R.string.switch_account), color = ink)
         }
-        PrismTextButton(onClick = { nav.go(Routes.LOGIN_ADD) }) {
-            Icon(PrismIcons.Add, null, Modifier.size(18.dp), tint = ink); Spacer(Modifier.width(6.dp)); Text(tr(R.string.add_a_google_account), color = ink)
+        AurixTextButton(onClick = { nav.go(Routes.LOGIN_ADD) }) {
+            Icon(AurixIcons.Add, null, Modifier.size(18.dp), tint = ink); Spacer(Modifier.width(6.dp)); Text(tr(R.string.add_a_google_account), color = ink)
         }
     }
     // #372, #373, #377: YouTube's own answers say it isn't taking Prism's requests as this account.
@@ -389,7 +389,7 @@ private fun AccountSwitcher(onDismiss: () -> Unit) {
         )
         val list = accounts
         when {
-            list == null -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { com.aurix.studio.ui.components.PrismSpinner(Modifier.size(30.dp)) }
+            list == null -> Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { com.aurix.studio.ui.components.AurixSpinner(Modifier.size(30.dp)) }
             list.isEmpty() -> Text(
                 tr(R.string.youtube_didn_t_list_any_other),
                 Modifier.padding(24.dp), style = MaterialTheme.typography.bodyMedium,
@@ -415,14 +415,14 @@ private fun AccountSwitcher(onDismiss: () -> Unit) {
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Box(Modifier.size(40.dp).clip(CircleShape).background(com.aurix.studio.ui.components.glassFill(2f)), contentAlignment = Alignment.Center) {
-                            if (a.avatar != null) AsyncImage(a.avatar, null, Modifier.fillMaxSize()) else Icon(PrismIcons.Person, null)
+                            if (a.avatar != null) AsyncImage(a.avatar, null, Modifier.fillMaxSize()) else Icon(AurixIcons.Person, null)
                         }
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
                             Text(a.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             a.byline?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1) }
                         }
-                        if (current) Icon(PrismIcons.Check, tr(R.string.in_use), tint = MaterialTheme.colorScheme.primary)
+                        if (current) Icon(AurixIcons.Check, tr(R.string.in_use), tint = MaterialTheme.colorScheme.primary)
                     }
                 }
             }
@@ -462,21 +462,21 @@ internal fun ResetPage(section: SettingsSection) = ResetPage(section.page.title,
 internal fun ResetPage(title: String, lookKeys: List<String>, also: () -> Unit = {}) {
     val c = LocalContainer.current
     var ask by remember { mutableStateOf(false) }
-    PrismTextButton(onClick = { ask = true }, Modifier.fillMaxWidth()) {
-        Icon(PrismIcons.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.reset_this_page))
+    AurixTextButton(onClick = { ask = true }, Modifier.fillMaxWidth()) {
+        Icon(AurixIcons.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.reset_this_page))
     }
     if (ask) androidx.compose.material3.AlertDialog(
         onDismissRequest = { ask = false },
         title = { Text(tr(R.string.reset_2, title)) },
         text = { Text(tr(R.string.this_page_s_look_goes_back)) },
         confirmButton = {
-            PrismTextButton(onClick = {
+            AurixTextButton(onClick = {
                 ask = false
                 c.settings.resetLookKeys(lookKeys)
                 also()
             }) { Text(tr(R.string.reset)) }
         },
-        dismissButton = { PrismTextButton(onClick = { ask = false }) { Text(tr(R.string.cancel)) } },
+        dismissButton = { AurixTextButton(onClick = { ask = false }) { Text(tr(R.string.cancel)) } },
     )
 }
 
@@ -544,12 +544,12 @@ private fun CustomizeSheetContent(target: com.aurix.studio.ui.components.Customi
             val steps by c.looks.steps.collectAsState()
             val openedAt = remember { System.currentTimeMillis() }
             steps.firstOrNull()?.takeIf { it.at >= openedAt }?.let { step ->
-                PrismTextButton({ c.looks.undo() }, Modifier.fillMaxWidth()) {
-                    Icon(PrismIcons.Undo, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
+                AurixTextButton({ c.looks.undo() }, Modifier.fillMaxWidth()) {
+                    Icon(AurixIcons.Undo, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
                     Text(tr(R.string.undo_2, step.label), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
-            PrismTextButton({ close { onLeave(); nav.go(Routes.settings(page.key)) } }, Modifier.fillMaxWidth()) {
+            AurixTextButton({ close { onLeave(); nav.go(Routes.settings(page.key)) } }, Modifier.fillMaxWidth()) {
                 Text(tr(R.string.all_settings, page.title)); Spacer(Modifier.width(6.dp)); Chevron()
             }
         }

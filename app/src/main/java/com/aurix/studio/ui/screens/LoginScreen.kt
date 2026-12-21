@@ -2,8 +2,8 @@ package com.aurix.studio.ui.screens
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.ui.components.PrismTextButton
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.components.AurixTextButton
+import com.aurix.studio.ui.theme.AurixIcons
 import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.webkit.CookieManager
@@ -120,18 +120,18 @@ fun LoginScreen(onDone: () -> Unit, onBack: () -> Unit, addAccount: Boolean = fa
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         TopAppBar(
             title = { Text(tr(R.string.sign_in_to_youtube_music)) },
-            navigationIcon = { IconButton(onClick = onBack) { Icon(PrismIcons.ArrowBack, tr(R.string.back)) } },
-            actions = { PrismTextButton(onClick = { pasteDialog = true }) { Text(tr(R.string.use_cookie)) } },
+            navigationIcon = { IconButton(onClick = onBack) { Icon(AurixIcons.ArrowBack, tr(R.string.back)) } },
+            actions = { AurixTextButton(onClick = { pasteDialog = true }) { Text(tr(R.string.use_cookie)) } },
         )
         if (finishing) {
             Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                com.aurix.studio.ui.components.PrismSpinner(Modifier.size(30.dp))
+                com.aurix.studio.ui.components.AurixSpinner(Modifier.size(30.dp))
                 Spacer(Modifier.height(20.dp))
-                Text(tr(R.string.signing_you_in_to_prism), style = MaterialTheme.typography.titleMedium)
+                Text(tr(R.string.signing_you_in_to_aurix), style = MaterialTheme.typography.titleMedium)
             }
             return@Column
         }
-        if (progress < 1f) com.aurix.studio.ui.components.PrismProgressBar({ progress }, Modifier.fillMaxWidth(), height = 2.dp)
+        if (progress < 1f) com.aurix.studio.ui.components.AurixProgressBar({ progress }, Modifier.fillMaxWidth(), height = 2.dp)
         AndroidView(
             modifier = Modifier.fillMaxSize(),
             onRelease = { it.stopLoading(); it.destroy() },
@@ -208,13 +208,13 @@ fun LoginScreen(onDone: () -> Unit, onBack: () -> Unit, addAccount: Boolean = fa
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Spacer(Modifier.height(10.dp))
-                    com.aurix.studio.ui.components.PrismTextField(text, { text = it }, Modifier.fillMaxWidth().height(140.dp), placeholder = { Text(tr(R.string.sapisid_secure_3papisid)) })
+                    com.aurix.studio.ui.components.AurixTextField(text, { text = it }, Modifier.fillMaxWidth().height(140.dp), placeholder = { Text(tr(R.string.sapisid_secure_3papisid)) })
                 }
             },
             confirmButton = {
-                PrismTextButton(enabled = text.contains("SAPISID"), onClick = { pasteDialog = false; complete(text.trim()) }) { Text(tr(R.string.sign_in)) }
+                AurixTextButton(enabled = text.contains("SAPISID"), onClick = { pasteDialog = false; complete(text.trim()) }) { Text(tr(R.string.sign_in)) }
             },
-            dismissButton = { PrismTextButton(onClick = { pasteDialog = false }) { Text(tr(R.string.cancel)) } },
+            dismissButton = { AurixTextButton(onClick = { pasteDialog = false }) { Text(tr(R.string.cancel)) } },
         )
     }
 }

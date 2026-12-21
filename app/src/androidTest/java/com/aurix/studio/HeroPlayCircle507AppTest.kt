@@ -21,7 +21,7 @@ import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.data.prefs.ThemeMode
 import com.aurix.studio.ui.screens.HeroRow
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -81,7 +81,7 @@ class HeroPlayCircle507AppTest {
 
         val opened = Collections.synchronizedList(ArrayList<BrowseItem>())
         compose.setContent {
-            PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
+            AurixTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides c) {
                     Column(Modifier.fillMaxSize().background(Color.Black)) { HeroRow(listOf(mix)) { opened += it } }
                 }

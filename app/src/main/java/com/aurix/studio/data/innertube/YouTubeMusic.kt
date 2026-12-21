@@ -1060,7 +1060,7 @@ class YouTubeMusic(
         return (found.filter { it.id == own } + found.filter { it.id != own }).distinctBy { it.id }.take(10)
     }
 
-    private fun log(message: String) { runCatching { android.util.Log.i("PrismVideo", message) } }
+    private fun log(message: String) { runCatching { android.util.Log.i("AurixVideo", message) } }
 
     suspend fun lyrics(browseId: String): String? {
         val res = browse(browseId)
@@ -1110,7 +1110,7 @@ class YouTubeMusic(
         ).also {
             if (it.trackingUrl == null) {
                 val why = "no tracking URL: ${res.str("playabilityStatus", "status")} ${res.str("playabilityStatus", "reason")} (signature timestamp ${if (signatureTimestamp != null) "known" else "NOT known"}), ${it.seen}"
-                android.util.Log.w("PrismHistory", "$videoId: $why")
+                android.util.Log.w("AurixHistory", "$videoId: $why")
                 com.aurix.studio.playback.AudioDiagnostics.log("history", "$videoId: not sent: $why")
             }
         }
@@ -1125,7 +1125,7 @@ class YouTubeMusic(
         val cpn = (1..16).map { "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_".random() }.joinToString("")
         val sep = if (base.contains("?")) "&" else "?"
         val code = api.ping("$base${sep}ver=2&c=WEB_REMIX&cver=${api.clientVersion}&cpn=$cpn")
-        android.util.Log.i("PrismHistory", "play sent to YouTube Music: HTTP $code")
+        android.util.Log.i("AurixHistory", "play sent to YouTube Music: HTTP $code")
         // #377: a 204 taken for a request that isn't the account's would still not be in its history; so it says both.
         com.aurix.studio.playback.AudioDiagnostics.log("history", "$songId: sent${if (api.brandChannel) " for the brand channel" else ""}, YouTube answered ${code?.let { "HTTP $it" } ?: "nothing (no connection?)"}; ${extras.seen ?: "not said if signed in"}")
         return code != null && code in 200..299

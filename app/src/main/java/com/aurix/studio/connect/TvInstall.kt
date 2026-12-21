@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.StateFlow
  * the APK (no page to click through with a remote). Local network only ([Lan.isLocal]); stops when the page goes.
  */
 class TvInstall(private val apk: () -> File?) {
-    private val server = HttpServer("PrismTv", PORT, handler = ::handle)
+    private val server = HttpServer("AurixTv", PORT, handler = ::handle)
     private val _sent = MutableStateFlow(0)
     /** Whole copies a TV finished fetching since sharing started. */
     val sent: StateFlow<Int> = _sent

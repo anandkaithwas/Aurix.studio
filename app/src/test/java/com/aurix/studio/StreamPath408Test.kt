@@ -184,7 +184,7 @@ class StreamPath408Test {
         val yt = FakeYouTube()
         val url = yt.streams.resolve("songA").audioUrl.toHttpUrl()
         yt.streams.fetched(url, 403, NetFamily.V6)
-        val lines = ShadowLog.getLogsForTag("PrismStream").map { it.msg }
+        val lines = ShadowLog.getLogsForTag("AurixStream").map { it.msg }
         val refused = lines.single { "refused (HTTP 403)" in it }
         assertEquals("songA: refused (HTTP 403), link from visionOS: asked over ?, link for v4, fetched over v6 (families differ)", refused)
         assertTrue(lines.any { it == "songA: link from visionOS: asked over ?, link for v4" })

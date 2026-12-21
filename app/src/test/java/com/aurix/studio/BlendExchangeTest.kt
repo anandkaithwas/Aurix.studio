@@ -41,7 +41,7 @@ class BlendExchangeTest {
     }
 
     /**
-     * With PRISM_BLEND_SEND=port:key (from a debug build's "PrismBlend" log while its Blend screen is open, after
+     * With PRISM_BLEND_SEND=port:key (from a debug build's "AurixBlend" log while its Blend screen is open, after
      * `adb forward tcp:<port> tcp:<port>`): plays a friend's phone that scanned it, sending a made-up friend's code.
      */
     @Test

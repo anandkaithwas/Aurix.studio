@@ -32,7 +32,7 @@ class ByteAnswer(private val type: String, private val bytes: ByteArray, private
 /**
  * Prism's network in the in-app tests: every request is answered from a recording in the test APK's assets
  * (`recorded/<key>.json`), the same on every run. A request with no recording gets a 503 ("offline"), logged under
- * PrismTestNet with its key, and is never sent. With [record] the requests go out for real and their answers are kept in
+ * AurixTestNet with its key, and is never sent. With [record] the requests go out for real and their answers are kept in
  * [RECORDED] (audio and pictures aren't: tests play local files and don't look at covers).
  *
  * A request's key is its method, host and path, plus what picks the answer out: the query string without the API key,
@@ -113,7 +113,7 @@ class RecordedNetwork(private val record: Boolean) : Interceptor {
     }
 
     companion object {
-        private const val TAG = "PrismTestNet"
+        private const val TAG = "AurixTestNet"
         private const val MAX_RECORDING = 4L * 1024 * 1024
         const val RECORDED = "/sdcard/prism-tests/recorded"
         private val GOOGLE_KEY = Regex("AIza[0-9A-Za-z_-]{35}")

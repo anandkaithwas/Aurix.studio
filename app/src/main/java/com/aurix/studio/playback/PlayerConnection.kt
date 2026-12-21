@@ -843,7 +843,7 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         scope.launch {
             val start = kotlinx.coroutines.withTimeoutOrNull(5_000) { runCatching { c.bestParts.startMs(song) }.getOrNull() }
             if (token != playToken) return@launch
-            if (start == null) reportError(tr(R.string.prism_doesn_t_know_a_best, song.title))
+            if (start == null) reportError(tr(R.string.aurix_doesn_t_know_a_best, song.title))
             startQueue(listOf(song), 0, QueueSource(QueueKind.SINGLE, tr(R.string.autoplay), seedId = song.id), shuffle = false, startVideo = null, startMs = start ?: 0)
         }
     }

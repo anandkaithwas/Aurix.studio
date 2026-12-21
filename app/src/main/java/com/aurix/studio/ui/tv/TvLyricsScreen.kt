@@ -552,10 +552,10 @@ fun TvLyricsPlace(
                         val canFocus = Modifier.focusProperties { canFocus = chrome }
                         if (picked != null) TvButton(
                     tr(R.string.tv_back_to_now), follow,
-                    canFocus.onFocusChanged { nowFocused = it.isFocused }.tvItem("$TAG_LYRICS/now"), icon = com.aurix.studio.ui.theme.PrismIcons.Lyrics,
+                    canFocus.onFocusChanged { nowFocused = it.isFocused }.tvItem("$TAG_LYRICS/now"), icon = com.aurix.studio.ui.theme.AurixIcons.Lyrics,
                 )
                         buttons()
-                        TvButton(tr(R.string.lyrics_timing), { timing = true }, canFocus.tvItem("$TAG_LYRICS/timing"), icon = com.aurix.studio.ui.theme.PrismIcons.Timer)
+                        TvButton(tr(R.string.lyrics_timing), { timing = true }, canFocus.tvItem("$TAG_LYRICS/timing"), icon = com.aurix.studio.ui.theme.AurixIcons.Timer)
                     }
                 }
             }

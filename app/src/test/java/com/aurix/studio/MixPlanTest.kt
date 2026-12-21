@@ -44,7 +44,7 @@ import kotlin.math.abs
  */
 @RunWith(RobolectricTestRunner::class)
 class MixPlanTest {
-    private val context = ApplicationProvider.getApplicationContext<PrismApp>()
+    private val context = ApplicationProvider.getApplicationContext<AurixApp>()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val state = MixState()
     private val prefs = context.getSharedPreferences("mix_tempo", Context.MODE_PRIVATE)

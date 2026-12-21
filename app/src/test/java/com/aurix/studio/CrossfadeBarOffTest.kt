@@ -39,7 +39,7 @@ import java.io.File
 @Config(sdk = [34], application = android.app.Application::class)
 class CrossfadeBarOffTest {
     @get:Rule val compose = createComposeRule()
-    @org.junit.After fun todaysLight() { com.aurix.studio.ui.theme.PrismTokens.light = com.aurix.studio.ui.theme.SpectrumPresets.PRISM_LIGHT }
+    @org.junit.After fun todaysLight() { com.aurix.studio.ui.theme.AurixTokens.light = com.aurix.studio.ui.theme.SpectrumPresets.PRISM_LIGHT }
 
     /** The bars, only through the parameters 1.8.0's ThinSlider had. */
     @Composable
@@ -61,7 +61,7 @@ class CrossfadeBarOffTest {
     }
 
     @Test fun theBarWithTheOptionOffIs180s() {
-        com.aurix.studio.ui.theme.PrismTokens.light = OldLook.light
+        com.aurix.studio.ui.theme.AurixTokens.light = OldLook.light
         compose.setContent { Bars() }
         compose.waitForIdle()
         val now = compose.onRoot().captureToImage().asAndroidBitmap()

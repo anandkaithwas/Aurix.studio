@@ -19,7 +19,7 @@ import com.aurix.studio.ui.screens.CollectionContent
 import com.aurix.studio.ui.screens.CollectionType
 import com.aurix.studio.ui.screens.LiveCollection
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -64,7 +64,7 @@ class EmptyDownloadsLayoutTest {
         val live = LiveCollection(page, c.scope, null)
         compose.setContent {
             val nav = Navigator(androidx.navigation.compose.rememberNavController(), openPlayer = {})
-            PrismTheme(settings(pictures), artworkColor = null) {
+            AurixTheme(settings(pictures), artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav) {
                     CollectionContent(CollectionType.DOWNLOADS, live, null, bottomPadding = bottomChrome) {}
                 }

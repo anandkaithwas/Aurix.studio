@@ -43,9 +43,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.aurix.studio.container
-import com.aurix.studio.ui.components.PrismButton
+import com.aurix.studio.ui.components.AurixButton
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import com.aurix.studio.widget.WidgetBackground
 import com.aurix.studio.widget.WidgetOptions
 import com.aurix.studio.widget.WidgetOptionsStore
@@ -77,7 +77,7 @@ class WidgetConfigActivity : ComponentActivity() {
         setContent {
             val settings by c.settings.flow.collectAsState()
             CompositionLocalProvider(LocalContainer provides c) {
-                PrismTheme(settings, null) { WidgetSettingsScreen(id, style) { finish() } }
+                AurixTheme(settings, null) { WidgetSettingsScreen(id, style) { finish() } }
             }
         }
     }
@@ -103,7 +103,7 @@ private fun WidgetSettingsScreen(id: Int, style: WidgetStyle, onDone: () -> Unit
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(tr(R.string.widget), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
-            PrismButton(onDone) { Text(tr(R.string.done)) }
+            AurixButton(onDone) { Text(tr(R.string.done)) }
         }
         WidgetPreview(style, o)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -138,7 +138,7 @@ private fun WidgetSettingsScreen(id: Int, style: WidgetStyle, onDone: () -> Unit
                 Toggle(tr(R.string.previous_and_next), null, o.skips) { change(o.copy(skips = it)) }
                 if (style != WidgetStyle.APPLE) Toggle(tr(R.string.progress), null, o.progress) { change(o.copy(progress = it)) }
             }
-            if (!o.isDefault) com.aurix.studio.ui.components.PrismTextButton({ change(WidgetOptions()) }, Modifier.padding(start = 12.dp)) {
+            if (!o.isDefault) com.aurix.studio.ui.components.AurixTextButton({ change(WidgetOptions()) }, Modifier.padding(start = 12.dp)) {
                 Text(tr(R.string.back_to_how_it_s_designed))
             }
         }

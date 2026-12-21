@@ -82,7 +82,7 @@ fun AccountsSharingPage(bottomPadding: Dp, find: String? = null, showBack: Boole
     SettingsPageScaffold(page.title, bottomPadding, showBack = showBack, onSearch = onSearch, find = find, reset = reset.pageReset()) {
         group(tr(R.string.accounts)) {
             // Each has its own screen; the root's account card is where signing out and switching are.
-            if (profile != null) LinkRow(tr(R.string.prism_account), value = profile?.name.orEmpty(), info = tr(R.string.your_name_and_picture_kept_on)) { nav.go(Routes.ACCOUNT) }
+            if (profile != null) LinkRow(tr(R.string.aurix_account), value = profile?.name.orEmpty(), info = tr(R.string.your_name_and_picture_kept_on)) { nav.go(Routes.ACCOUNT) }
             LinkRow(
                 tr(R.string.youtube_music_2),
                 value = if (s.isLoggedIn) s.accountName.takeIf { it.isNotBlank() }?.let { tr(R.string.cn_signed_in_as, it) } ?: tr(R.string.signed_in_2) else tr(R.string.tv_not_signed_in),
@@ -118,11 +118,11 @@ fun AccountsSharingPage(bottomPadding: Dp, find: String? = null, showBack: Boole
                 onPick = { c.settings.setShareYoutubeLinks(it) },
             ) { SharedLinkExample(it) }
             LinkRow(
-                tr(R.string.open_youtube_music_links_in_prism),
+                tr(R.string.open_youtube_music_links_in_aurix),
                 value = when (opensLinks) {
                     true -> tr(R.string.on_links_you_tap_open_here)
                     false -> tr(R.string.off_turn_on_open_supported_links)
-                    null -> tr(R.string.choose_prism_when_a_link_asks)
+                    null -> tr(R.string.choose_aurix_when_a_link_asks)
                 },
                 info = tr(R.string.android_only_lets_an_app_open), external = true,
             ) { LinkHandling.openSettings(context) }
@@ -169,7 +169,7 @@ internal fun LastFmRows(
 ) {
     val about = tr(R.string.sends_what_you_listen_to_scrobbles_all)
     when {
-        !available -> LinkRow(LAST_FM, value = tr(R.string.this_copy_of_prism_was_built), enabled = false) {}
+        !available -> LinkRow(LAST_FM, value = tr(R.string.this_copy_of_aurix_was_built), enabled = false) {}
         user == null -> LinkRow(LAST_FM, value = tr(R.string.cn_not_connected), info = about, external = true, onClick = onConnect)
         else -> {
             SwitchRow(
@@ -224,6 +224,6 @@ val accountsSharingIndex: List<SettingEntry> by lazy {
         SettingEntry(page, LAST_FM, tr(R.string.cn_disconnect_lastfm), tr(R.string.lastfm_sign_out)),
         SettingEntry(page, sharing, sharing, tr(R.string.share_link)),
         SettingEntry(page, sharing, tr(R.string.links_you_share), tr(R.string.share_link_youtube_youtu_be_youtube)),
-        SettingEntry(page, sharing, tr(R.string.open_youtube_music_links_in_prism), tr(R.string.open_by_default_supported_links_music)),
+        SettingEntry(page, sharing, tr(R.string.open_youtube_music_links_in_aurix), tr(R.string.open_by_default_supported_links_music)),
     )
 }

@@ -84,7 +84,7 @@ class OfflineArtistAppTest {
     /** As a shared link to the artist opens: straight to their page. */
     private fun openArtist(id: String) {
         Fixture.context.startActivity(
-            Intent(Intent.ACTION_VIEW, Uri.parse("https://music.youtube.com/channel/$id")).setClass(Fixture.context, PrismActivity::class.java)
+            Intent(Intent.ACTION_VIEW, Uri.parse("https://music.youtube.com/channel/$id")).setClass(Fixture.context, AurixActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
         )
     }

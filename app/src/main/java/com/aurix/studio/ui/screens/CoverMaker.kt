@@ -60,11 +60,11 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aurix.studio.R
-import com.aurix.studio.ui.components.PrismChip
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixChip
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.theme.BackdropKind
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixTokens
 import com.aurix.studio.ui.theme.drawPattern
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -115,7 +115,7 @@ private fun DrawScope.drawCover(d: CoverDesign, text: TextMeasurer) {
     if (d.edge) {
         val stroke = w * 0.018f
         drawRect(
-            Brush.horizontalGradient(*PrismTokens.spectrumColors(true).toTypedArray(), startX = 0f, endX = w),
+            Brush.horizontalGradient(*AurixTokens.spectrumColors(true).toTypedArray(), startX = 0f, endX = w),
             topLeft = Offset(stroke / 2, stroke / 2), size = Size(w - stroke, size.height - stroke), style = Stroke(stroke),
         )
     }
@@ -150,7 +150,7 @@ fun CoverMakerSheet(key: String, title: String, onDismiss: () -> Unit) {
             Box(Modifier.fillMaxWidth().padding(vertical = 14.dp), contentAlignment = Alignment.Center) {
                 Canvas(Modifier.size(220.dp).clip(RoundedCornerShape(10.dp))) { drawCover(design, measurer) }
             }
-            com.aurix.studio.ui.components.PrismTextField(
+            com.aurix.studio.ui.components.AurixTextField(
                 design.title, { design = design.copy(title = it.take(60)) }, Modifier.fillMaxWidth().padding(horizontal = 20.dp),
                 singleLine = true, label = { Text(tr(R.string.name_on_the_cover)) },
             )
@@ -161,15 +161,15 @@ fun CoverMakerSheet(key: String, title: String, onDismiss: () -> Unit) {
             }
             Text(tr(R.string.pattern), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 24.dp, top = 8.dp))
             FlowRow(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                PrismChip(design.pattern == null, { design = design.copy(pattern = null) }, tr(R.string.none))
+                AurixChip(design.pattern == null, { design = design.copy(pattern = null) }, tr(R.string.none))
                 COVER_PATTERNS.forEach { k ->
-                    PrismChip(design.pattern == k, { design = design.copy(pattern = k) }, k.name.lowercase().replaceFirstChar { it.uppercase() })
+                    AurixChip(design.pattern == k, { design = design.copy(pattern = k) }, k.name.lowercase().replaceFirstChar { it.uppercase() })
                 }
             }
             Toggle(tr(R.string.split_light_around_it), null, design.edge) { design = design.copy(edge = it) }
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.End) {
-                PrismTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) }
-                PrismTextButton(onClick = {
+                AurixTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) }
+                AurixTextButton(onClick = {
                     val made = design
                     scope.launch {
                         val bmp = withContext(Dispatchers.Default) { renderCover(context, made) }

@@ -242,7 +242,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             standby = true
             AudioDiagnostics.init(this)
             val line = "a second playback service (${this::class.java.simpleName}) started beside ${other.simpleName}: stopped"
-            android.util.Log.w("PrismControl", line)
+            android.util.Log.w("AurixControl", line)
             AudioDiagnostics.log("control", line)
             stopSelf()
             return
@@ -313,7 +313,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             // a quarter of the heap on a phone with a small one (I75: a 48 MB heap ran out with a blend's player beside it).
             .setLoadControl(PlayerBuffers.mainLoadControl(WHOLE_SONG_MS))
             .setMediaSourceFactory(
-                PrismMediaSourceFactory(
+                AurixMediaSourceFactory(
                     c.playbackDataSourceFactory(), c.videoDataSourceFactory(),
                     localFiles(),
                     localAudio = { item -> losslessFileFor(item) },
@@ -364,7 +364,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 PendingIntent.getActivity(
                     this, 0,
                     // On a TV, Prism TV's own screen (1.8.0).
-                    Intent(this, if (com.aurix.studio.ui.tv.TvDevice.isTv(this)) com.aurix.studio.TvActivity::class.java else com.aurix.studio.PrismActivity::class.java)
+                    Intent(this, if (com.aurix.studio.ui.tv.TvDevice.isTv(this)) com.aurix.studio.TvActivity::class.java else com.aurix.studio.AurixActivity::class.java)
                         .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
                     PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
                 )
@@ -778,7 +778,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         }
         return ExoPlayer.Builder(this, renderers)
             .setMediaSourceFactory(
-                PrismMediaSourceFactory(
+                AurixMediaSourceFactory(
                     c.playbackDataSourceFactory(), c.videoDataSourceFactory(),
                     localFiles(),
                     localAudio = { item -> losslessFileFor(item) },
@@ -837,7 +837,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             if (other != null && other != this::class.java) return null
             // It has gone, and something connects here (Prism itself, once the other one stopped): this one plays now.
             standby = false
-            android.util.Log.i("PrismControl", "${this::class.java.simpleName} takes over: the other playback service has gone")
+            android.util.Log.i("AurixControl", "${this::class.java.simpleName} takes over: the other playback service has gone")
             begin()
             AudioDiagnostics.log("control", "${this::class.java.simpleName} takes over: the other playback service has gone")
         }
@@ -895,7 +895,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // unlock closing it isn't the listener closing Prism (it stopped the music with "Stop when swiped away" on, and a
         // paused song's notification with it; 1.8.2's check on a real lock screen).
         if (rootIntent?.component?.className == com.aurix.studio.ui.lockscreen.LockScreenActivity::class.java.name) return
-        android.util.Log.i("PrismControl", "swiped away: wants to play ${player.playWhenReady}, ${player.mediaItemCount} songs, stop on swipe ${c.settings.current.stopOnSwipeAway}")
+        android.util.Log.i("AurixControl", "swiped away: wants to play ${player.playWhenReady}, ${player.mediaItemCount} songs, stop on swipe ${c.settings.current.stopOnSwipeAway}")
         saveQueue(now = true)
         // Settings → Playback → "Stop when swiped away" (#45): closing Prism from Recents ends the music too (some
         // phones, Samsung's among them, otherwise keep it playing with no app on screen).
@@ -912,7 +912,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         if (!player.playWhenReady || player.mediaItemCount == 0) {
             flushPlayTime()
             saveEpisodePosition()
-            android.util.Log.i("PrismControl", "swiped away while paused: stopping, notification closed until something plays")
+            android.util.Log.i("AurixControl", "swiped away while paused: stopping, notification closed until something plays")
             AudioDiagnostics.log("control", "swiped away while paused: Aurix.Studio stops until something plays")
             setNotificationClosed(true)
             player.stop()
@@ -1220,7 +1220,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         c.episodes.save(song, player.currentPosition, player.duration.takeIf { it > 0 } ?: song.durationSec * 1000L)
     }
 
-    /** The song that just came up and when, until it's heard: how long starting a song takes (logcat tag PrismStream). */
+    /** The song that just came up and when, until it's heard: how long starting a song takes (logcat tag AurixStream). */
     private var startedLoading: Pair<String, Long>? = null
 
     /** Whether the listener swiped the notification away and nothing has played since. */
@@ -1242,7 +1242,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      */
     private fun closedFromNotification() {
         if (player.isPlaying) return
-        android.util.Log.i("PrismControl", "the notification was swiped away: stopping until something plays")
+        android.util.Log.i("AurixControl", "the notification was swiped away: stopping until something plays")
         AudioDiagnostics.log("control", "the notification was swiped away: Aurix.Studio stops until something plays")
         setNotificationClosed(true)
         flushPlayTime()
@@ -1256,7 +1256,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         PlayTileService.update(this)
         val now = SystemClock.elapsedRealtime()
         if (isPlaying) startedLoading?.let { (id, at) ->
-            if (id == player.currentMediaItem?.mediaId) android.util.Log.i("PrismStream", "$id playing ${now - at} ms after it came up (${c.streamDetails[id]?.first ?: "?"})")
+            if (id == player.currentMediaItem?.mediaId) android.util.Log.i("AurixStream", "$id playing ${now - at} ms after it came up (${c.streamDetails[id]?.first ?: "?"})")
             startedLoading = null
         }
         if (!isPlaying) saveEpisodePosition()
@@ -1318,7 +1318,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** When a spoken request last found something to play (elapsed realtime), till its songs are in; 0: none waiting. */
     private var voiceAnsweredAt = 0L
 
-    /** When playback stalled waiting for data (logged with how long, tag PrismStream). */
+    /** When playback stalled waiting for data (logged with how long, tag AurixStream). */
     private var stalledAt = 0L
 
     override fun onPlaybackStateChanged(playbackState: Int) {
@@ -1328,7 +1328,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         else if (playbackState != Player.STATE_BUFFERING) AudioDiagnostics.session.bufferingEnded()
         if (playbackState == Player.STATE_BUFFERING && player.playWhenReady && startedLoading == null) stalledAt = now
         else if (playbackState == Player.STATE_READY && stalledAt > 0) {
-            android.util.Log.i("PrismStream", "${player.currentMediaItem?.mediaId} stalled ${now - stalledAt} ms at ${player.currentPosition} ms")
+            android.util.Log.i("AurixStream", "${player.currentMediaItem?.mediaId} stalled ${now - stalledAt} ms at ${player.currentPosition} ms")
             stalledAt = 0
         }
         if (playbackState == Player.STATE_READY) checkLength()
@@ -1773,7 +1773,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             loudnessDb = (measured ?: yt)?.toDouble(), loudnessMeasured = measured != null, normalizationGainDb = gain,
         )
         android.util.Log.i(
-            "PrismNormalize",
+            "AurixNormalize",
             (if (measured != null) "measured %.1f LUFS".format(measured) else "YouTube's figure ${yt ?: "unknown"} dB") +
                 " -> gain %.1f dB (normalize ${c.settings.current.normalize})".format(gain),
         )
@@ -1910,7 +1910,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             // With no repeats on, a wider draw: most of Prism's best picks for a song may well have played by now.
             suspend fun ownRadio(): List<com.aurix.studio.data.foryou.LocalRadio.Pick> = runCatching {
                 withContext(Dispatchers.IO) { c.yourMusic.radio(seeds, existing, if (noRepeats) 60 else 15, offlineOnly = offline) }
-            }.onFailure { android.util.Log.w("PrismRadio", "Aurix.Studio radio failed", it) }.getOrNull().orEmpty()
+            }.onFailure { android.util.Log.w("AurixRadio", "Aurix.Studio radio failed", it) }.getOrNull().orEmpty()
                 .let { picks -> if (noRepeats) picks.filter { !session.has(it.song) }.take(15) else picks }
             val ownPicks = if (!useYours) emptyList() else ownRadio()
             // "Your music": YouTube only fills in when your own music has too little to follow with.
@@ -1967,7 +1967,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             if (!isActive || c.queue.source.value !== src || (!c.settings.current.autoplay && !radio)) return@launch
             c.queue.autoplayContinuation = answer.continuation
             if (answer.seed != seed) c.queue.reseed(src, answer.seed)
-            android.util.Log.i("PrismRadio", "autoplay after ${answer.seed}: ${mine.size} of yours, ${r?.songs?.size ?: 0} from YouTube, adding ${answer.add.size} ($mode${if (offline) ", offline" else ""}${if (noRepeats) ", no repeats" else ""}${if (answer.cameRound) ", coming round" else ""})")
+            android.util.Log.i("AurixRadio", "autoplay after ${answer.seed}: ${mine.size} of yours, ${r?.songs?.size ?: 0} from YouTube, adding ${answer.add.size} ($mode${if (offline) ", offline" else ""}${if (noRepeats) ", no repeats" else ""}${if (answer.cameRound) ", coming round" else ""})")
             if (answer.add.isNotEmpty()) {
                 if (c.queue.autoplayStart.value < 0) c.queue.autoplayStart.value = player.mediaItemCount
                 player.addMediaItems(answer.add.map { it.toMediaItem() })
@@ -2031,7 +2031,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         if (song.id in c.queue.noVideo) return VideoLookup(null)
         val found = runCatching { withContext(Dispatchers.IO) { c.ytm.findMusicVideo(song) } }
         found.getOrNull()?.let { c.queue.counterparts[song.id] = it; return VideoLookup(it) }
-        found.exceptionOrNull()?.let { android.util.Log.w("PrismVideo", "video lookup for ${song.id} failed: $it") }
+        found.exceptionOrNull()?.let { android.util.Log.w("AurixVideo", "video lookup for ${song.id} failed: $it") }
         if (found.isSuccess) c.queue.noVideo.add(song.id)
         return VideoLookup(null, lookupFailed = found.isFailure)
     }
@@ -2453,7 +2453,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             // Its song if one was found to play, else the same title by the same artist at any length: only for the
             // cover, so it's never kept as the song to play in its place ([coverSongFor]).
             val found = c.player.songFor(song) ?: coverSongFor(song)
-            android.util.Log.i("PrismVideo", "cover for video ${song.id} \"${song.title}\": song ${found?.id} ${found?.thumbnail}")
+            android.util.Log.i("AurixVideo", "cover for video ${song.id} \"${song.title}\": song ${found?.id} ${found?.thumbnail}")
             if (found == null) return@launch
             val cover = found.thumbnail?.takeIf { it != song.thumbnail } ?: return@launch
             val idx = player.currentMediaItemIndex
@@ -2537,7 +2537,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             return
         }
         current.videoModeId?.let { failedVideos += it; prefetched -= it }
-        android.util.Log.w("PrismVideo", "video ${current.videoModeId} for $songId didn't load (${player.playerError?.errorCodeName ?: "no picture in time"}); back to the song")
+        android.util.Log.w("AurixVideo", "video ${current.videoModeId} for $songId didn't load (${player.playerError?.errorCodeName ?: "no picture in time"}); back to the song")
         val pos = (takeOver as? VideoTakeOver.Song)?.atMs ?: (videoPos - lag).coerceAtLeast(0)
         swapInPlace(idx, song.toMediaItem(null))
         player.seekTo(idx, pos)
@@ -2789,7 +2789,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     if (r == MixTempo.QuickResult.KEYED) resequenceSoon()
                 }
             }
-            android.util.Log.i("PrismDj", "looked at ${ids.size} songs in ${SystemClock.elapsedRealtime() - started} ms: $keyed keyed, $needNetwork waiting for Wi-Fi")
+            android.util.Log.i("AurixDj", "looked at ${ids.size} songs in ${SystemClock.elapsedRealtime() - started} ms: $keyed keyed, $needNetwork waiting for Wi-Fi")
         }
     }
 
@@ -2828,7 +2828,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val known = tracks.filterNotNull()
         if (known.size < 2) return
         val set = DjSequencer.order(anchor, known, c.settings.current.djFlow)
-        android.util.Log.d("PrismDj", "set after ${anchor.id}: " + (listOf(anchor) + set).joinToString(" → ") { t ->
+        android.util.Log.d("AurixDj", "set after ${anchor.id}: " + (listOf(anchor) + set).joinToString(" → ") { t ->
             (t.key?.takeIf { it.sure }?.camelot ?: "?") + "/" + (t.bpm?.toInt() ?: "?")
         } + " (+${items.size - known.size} not scanned)")
         val ordered = set.map { it.id.toInt() }
@@ -2869,7 +2869,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val start = djTrack(player.getMediaItemAt(base - 1))
         val desired = DjSequencer.newSet(start, window, c.settings.current.djFlow, java.util.Random()) ?: return
         if (desired == items.indices.toList()) return
-        android.util.Log.d("PrismDj", "new set: ${items[desired.first()].mediaId} next (was ${items.first().mediaId})")
+        android.util.Log.d("AurixDj", "new set: ${items[desired.first()].mediaId} next (was ${items.first().mediaId})")
         djLead = items[desired.first()].mediaId
         djMoving = true
         try {

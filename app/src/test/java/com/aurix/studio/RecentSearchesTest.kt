@@ -11,7 +11,7 @@ import androidx.compose.ui.test.performTouchInput
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.ui.screens.RecentSearchRows
 import com.aurix.studio.ui.screens.RecentSearches
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -62,7 +62,7 @@ class RecentSearchesTest {
         var removed: String? = null
         var filled: String? = null
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 RecentSearchRows(recents, onPick = {}, onFill = { filled = it }, onRemove = { removed = it }, onClearAll = { cleared = true })
             }
         }
@@ -83,7 +83,7 @@ class RecentSearchesTest {
 
     @Test fun aFewHaveNoShowAll() {
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 RecentSearchRows((1..5).map { "s$it" }, onPick = {}, onFill = {}, onRemove = {}, onClearAll = {})
             }
         }

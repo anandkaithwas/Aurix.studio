@@ -59,14 +59,14 @@ import com.aurix.studio.data.prefs.rowButtons
 import com.aurix.studio.playback.sing.words
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.ui.components.ActionSheet
-import com.aurix.studio.ui.components.PrismSlider
-import com.aurix.studio.ui.components.PrismSwitch
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixSlider
+import com.aurix.studio.ui.components.AurixSwitch
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTokens
 import com.aurix.studio.ui.theme.rememberHaptics
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -146,8 +146,8 @@ fun LyricsSourceButton(state: LyricsState, onClick: () -> Unit, modifier: Modifi
             .padding(start = 12.dp, end = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (state.loading) com.aurix.studio.ui.components.PrismSpinner(Modifier.size(16.dp), stroke = 2.dp)
-        else Icon(PrismIcons.Lyrics, null, tint = Color.White.copy(alpha = 0.85f), modifier = Modifier.size(18.dp))
+        if (state.loading) com.aurix.studio.ui.components.AurixSpinner(Modifier.size(16.dp), stroke = 2.dp)
+        else Icon(AurixIcons.Lyrics, null, tint = Color.White.copy(alpha = 0.85f), modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
         Text(
             when {
@@ -164,7 +164,7 @@ fun LyricsSourceButton(state: LyricsState, onClick: () -> Unit, modifier: Modifi
             tr(R.string.karaoke).trimStart(), style = MaterialTheme.typography.labelLarge, color = Color.White.copy(alpha = 0.55f),
             maxLines = 1, modifier = Modifier.padding(start = 5.dp),
         )
-        Icon(PrismIcons.ChevronDown, null, Modifier.padding(start = 4.dp).size(16.dp), tint = Color.White.copy(alpha = 0.5f))
+        Icon(AurixIcons.ChevronDown, null, Modifier.padding(start = 4.dp).size(16.dp), tint = Color.White.copy(alpha = 0.5f))
     }
 }
 
@@ -190,7 +190,7 @@ fun SingButton(song: Song, onNeedsDownload: () -> Unit) {
     val scope = rememberCoroutineScope()
     val levelNow by rememberUpdatedState(level)
     val onNow by rememberUpdatedState(on)
-    val ring = PrismTokens.spectrum
+    val ring = AurixTokens.spectrum
     val size = SING_BUTTON
     Box(
         Modifier.size(size)
@@ -205,7 +205,7 @@ fun SingButton(song: Song, onNeedsDownload: () -> Unit) {
                 drawRoundRect(Color.White.copy(alpha = 0.10f * g), Offset(0f, top), Size(this.size.width, h), r)
                 val fill = h * levelNow
                 if (fill > 0f) drawRoundRect(
-                    androidx.compose.ui.graphics.Brush.verticalGradient(PrismTokens.spectrumColors(true).map { it.second }.reversed(), top, this.size.height),
+                    androidx.compose.ui.graphics.Brush.verticalGradient(AurixTokens.spectrumColors(true).map { it.second }.reversed(), top, this.size.height),
                     Offset(0f, this.size.height - fill), Size(this.size.width, fill), r, alpha = g,
                 )
                 drawRoundRect(Color.White.copy(alpha = 0.22f * g), Offset(0f, top), Size(this.size.width, h), r, style = Stroke(1.dp.toPx()))
@@ -274,7 +274,7 @@ fun SingButton(song: Song, onNeedsDownload: () -> Unit) {
             },
         contentAlignment = Alignment.Center,
     ) {
-        Icon(if (on) PrismIcons.MicFilled else PrismIcons.Mic, null, tint = Color.White, modifier = Modifier.size(20.dp))
+        Icon(if (on) AurixIcons.MicFilled else AurixIcons.Mic, null, tint = Color.White, modifier = Modifier.size(20.dp))
     }
 }
 
@@ -323,13 +323,13 @@ fun SingSheet(song: Song, onDismiss: () -> Unit) {
     ActionSheet(song.thumbnail, onDismiss) { _ ->
         Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(PrismIcons.MicFilled, null, Modifier.size(26.dp), tint = MaterialTheme.colorScheme.primary)
+                Icon(AurixIcons.MicFilled, null, Modifier.size(26.dp), tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(tr(R.string.sing), style = MaterialTheme.typography.titleLarge)
                     Text(tr(R.string.the_song_s_own_music_with), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                if (ready) PrismSwitch(on, { sing.setOn(it) })
+                if (ready) AurixSwitch(on, { sing.setOn(it) })
             }
             Spacer(Modifier.height(16.dp))
             when {
@@ -341,14 +341,14 @@ fun SingSheet(song: Song, onDismiss: () -> Unit) {
                     Spacer(Modifier.height(10.dp))
                     when {
                         downloading.isNotEmpty() -> Row(verticalAlignment = Alignment.CenterVertically) {
-                            com.aurix.studio.ui.components.PrismSpinner(Modifier.size(18.dp), stroke = 2.dp)
+                            com.aurix.studio.ui.components.AurixSpinner(Modifier.size(18.dp), stroke = 2.dp)
                             Spacer(Modifier.width(10.dp))
                             Text(tr(R.string.downloading_5, (downloading.first().fraction * 100).toInt()), style = MaterialTheme.typography.bodyMedium)
                         }
                         else -> {
                             if (failed != null) Text(tr(R.string.couldn_t_download_it, failed.message), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                             Spacer(Modifier.height(4.dp))
-                            com.aurix.studio.ui.components.PrismButton(
+                            com.aurix.studio.ui.components.AurixButton(
                                 onClick = { scope.launch { if (sing.downloadEngine()) { sing.setOn(true); SingUi.say(tr(R.string.sing_getting_ready)); onDismiss() } } },
                                 modifier = Modifier.fillMaxWidth(),
                             ) { Text(if (failed != null) tr(R.string.try_again) else tr(R.string.download_and_turn_on)) }
@@ -382,14 +382,14 @@ fun SingSheet(song: Song, onDismiss: () -> Unit) {
                         Text(tr(R.string.lead_voice), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                         Text(if (level <= 0.005f) tr(R.string.none) else "${(level * 100).toInt()}%", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                     }
-                    PrismSlider(level, { sing.setLevel(it) }, enabled = on, valueRange = 0f..1f)
+                    AurixSlider(level, { sing.setLevel(it) }, enabled = on, valueRange = 0f..1f)
                     Text(tr(R.string.keep_a_little_of_it_in), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(14.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(tr(R.string.key), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                        PrismTextButton(onClick = { sing.setSemitones(semitones - 1) }, enabled = on && semitones > -6) { Text("−", style = MaterialTheme.typography.titleLarge) }
+                        AurixTextButton(onClick = { sing.setSemitones(semitones - 1) }, enabled = on && semitones > -6) { Text("−", style = MaterialTheme.typography.titleLarge) }
                         Text(if (semitones == 0) tr(R.string.original) else "%+d".format(semitones), Modifier.width(72.dp), style = MaterialTheme.typography.titleMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                        PrismTextButton(onClick = { sing.setSemitones(semitones + 1) }, enabled = on && semitones < 6) { Text("+", style = MaterialTheme.typography.titleLarge) }
+                        AurixTextButton(onClick = { sing.setSemitones(semitones + 1) }, enabled = on && semitones < 6) { Text("+", style = MaterialTheme.typography.titleLarge) }
                     }
                     Text(tr(R.string.moves_the_song_up_or_down), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }

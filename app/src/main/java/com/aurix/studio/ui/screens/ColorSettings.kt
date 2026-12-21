@@ -60,8 +60,8 @@ import com.aurix.studio.data.prefs.ContrastLevel
 import com.aurix.studio.data.prefs.LightStyle
 import com.aurix.studio.data.prefs.SurfaceTint
 import com.aurix.studio.ui.components.ColorPickerSheet
-import com.aurix.studio.ui.components.PrismSlider
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixSlider
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.components.Segmented
 import com.aurix.studio.ui.components.frostFill
 import com.aurix.studio.ui.theme.ColorMath
@@ -69,8 +69,8 @@ import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalIsDark
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTokens
 import com.aurix.studio.ui.theme.SpectrumPresets
 import com.aurix.studio.ui.theme.ThemeColors
 import com.aurix.studio.ui.theme.isNeutralSeed
@@ -95,7 +95,7 @@ internal fun LightStrip(c: ThemeColors) {
 
 /** What Prism does with an accent, when it doesn't use it exactly as picked. */
 internal fun accentNote(c: Int, exact: Boolean): String? = when {
-    isNeutralSeed(c) -> tr(R.string.white_black_and_greys_give_prism)
+    isNeutralSeed(c) -> tr(R.string.white_black_and_greys_give_aurix)
     !exact -> tr(R.string.shown_softened_lighter_on_dark_pages)
     ColorMath.contrast(c, 0xFF0E0E12.toInt()) < 4.5 || ColorMath.contrast(c, 0xFFFAFAFB.toInt()) < 4.5 ->
         tr(R.string.made_a_little_lighter_or_darker)
@@ -123,11 +123,11 @@ internal fun StopEditor(stops: List<Int>, onEdit: (Int) -> Unit, onReverse: () -
             if (stops.size < 7) Box(
                 Modifier.size(38.dp).clip(CircleShape).border(1.5.dp, scheme.onSurface.copy(alpha = 0.3f), CircleShape).clickable { onEdit(stops.size) },
                 contentAlignment = Alignment.Center,
-            ) { Icon(PrismIcons.Add, tr(R.string.add_a_color), Modifier.size(20.dp)) }
+            ) { Icon(AurixIcons.Add, tr(R.string.add_a_color), Modifier.size(20.dp)) }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(tr(R.string.tap_a_color_to_change_or), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
-            PrismTextButton(onReverse) { Text(tr(R.string.reverse)) }
+            AurixTextButton(onReverse) { Text(tr(R.string.reverse)) }
         }
     }
 }

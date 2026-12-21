@@ -51,7 +51,7 @@ import com.aurix.studio.ui.theme.BackdropScreen
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.PLAYER_BACKDROP
 import com.aurix.studio.ui.theme.ambientFrostShown
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixTokens
 import com.aurix.studio.ui.theme.pickSwatch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -190,7 +190,7 @@ internal const val LOCK_RIBBON_STRANDS = 3
  */
 internal fun DrawScope.drawPlayerBar(look: LockBarLook, fraction: Float, strands: List<Path>) {
     val filled = size.width * fraction.coerceIn(0f, 1f)
-    val brush = look.fill ?: Brush.horizontalGradient(*PrismTokens.spectrumColors(true).toTypedArray(), startX = 0f, endX = size.width)
+    val brush = look.fill ?: Brush.horizontalGradient(*AurixTokens.spectrumColors(true).toTypedArray(), startX = 0f, endX = size.width)
     val wave = look.wave?.takeIf { it.isNotEmpty() }
     val h = (if (wave != null) WAVE_HEIGHT else barHeights(look.style, look.thick).first).toPx().coerceAtMost(size.height)
     val top = (size.height - h) / 2

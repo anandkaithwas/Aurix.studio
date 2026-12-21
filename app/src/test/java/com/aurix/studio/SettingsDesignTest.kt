@@ -49,7 +49,7 @@ import com.aurix.studio.ui.screens.settings.customizeHomeRoute
 import com.aurix.studio.ui.screens.settings.lookKeys
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -130,7 +130,7 @@ class SettingsDesignTest {
     private val grids: Map<String, Map<String, String>> by lazy {
         mapOf(
             SettingsPageId.LOOKS.title to mapOf(
-                tr(R.string.prism_s_looks) to "Aurix.Studio's own looks, as cards to pick from",
+                tr(R.string.aurix_s_looks) to "Aurix.Studio's own looks, as cards to pick from",
                 tr(R.string.your_looks) to "the looks you saved, as cards to pick from",
             ),
         )
@@ -216,7 +216,7 @@ class SettingsDesignTest {
             val s by container.settings.stored.collectAsState()
             val d = LocalDensity.current
             CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav, LocalDensity provides Density(d.density, fontScale)) {
-                PrismTheme(s, artworkColor = null) {
+                AurixTheme(s, artworkColor = null) {
                     CompositionLocalProvider(LocalAppSettings provides s, LocalFrosted provides false) {
                         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                             NavHost(controller, "page") {
@@ -407,7 +407,7 @@ class SettingsDesignTest {
         var studio by mutableStateOf(false)
         compose.setContent {
             val s by container.settings.stored.collectAsState()
-            PrismTheme(s, artworkColor = null) {
+            AurixTheme(s, artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides container, LocalAppSettings provides s, LocalFrosted provides false) {
                     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                         if (studio) com.aurix.studio.ui.screens.settings.StyleStudioContent(0.dp, s, dark = true, showBack = false) { p -> opened += p to null }

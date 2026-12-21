@@ -23,8 +23,8 @@ import com.aurix.studio.data.Duplicates
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.tr
 import com.aurix.studio.trp
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.components.SongRow
 
 /**
@@ -35,7 +35,7 @@ import com.aurix.studio.ui.components.SongRow
 internal fun DuplicatesSheet(groups: List<Duplicates.Group>, youTube: Boolean, onDismiss: () -> Unit, onRemove: (List<Song>) -> Unit) {
     val extras = groups.flatMap { it.extras }
     var asking by remember { mutableStateOf(false) }
-    com.aurix.studio.ui.components.PrismSheet(onDismiss = onDismiss) {
+    com.aurix.studio.ui.components.AurixSheet(onDismiss = onDismiss) {
         Column(Modifier.padding(bottom = 16.dp).testTag("duplicates")) {
             Text(
                 trp(R.plurals.n_songs_are_here_more_than_once, groups.size), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium,
@@ -54,8 +54,8 @@ internal fun DuplicatesSheet(groups: List<Duplicates.Group>, youTube: Boolean, o
                 }
             }
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.End) {
-                PrismTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) }
-                PrismButton(onClick = { asking = true }, modifier = Modifier.testTag("removeDuplicates")) {
+                AurixTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) }
+                AurixButton(onClick = { asking = true }, modifier = Modifier.testTag("removeDuplicates")) {
                     Text(trp(R.plurals.remove_n_extra_copies, extras.size))
                 }
             }
@@ -64,7 +64,7 @@ internal fun DuplicatesSheet(groups: List<Duplicates.Group>, youTube: Boolean, o
     if (asking) AlertDialog(
         onDismissRequest = { asking = false },
         text = { Text(trp(if (youTube) R.plurals.this_takes_n_songs_out_on_youtube else R.plurals.this_takes_n_songs_out, extras.size)) },
-        confirmButton = { PrismTextButton(onClick = { asking = false; onRemove(extras) }, modifier = Modifier.testTag("confirmRemoveDuplicates")) { Text(tr(R.string.remove)) } },
-        dismissButton = { PrismTextButton(onClick = { asking = false }) { Text(tr(R.string.cancel)) } },
+        confirmButton = { AurixTextButton(onClick = { asking = false; onRemove(extras) }, modifier = Modifier.testTag("confirmRemoveDuplicates")) { Text(tr(R.string.remove)) } },
+        dismissButton = { AurixTextButton(onClick = { asking = false }) { Text(tr(R.string.cancel)) } },
     )
 }

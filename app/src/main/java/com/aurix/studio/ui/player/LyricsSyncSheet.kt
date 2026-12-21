@@ -69,16 +69,16 @@ import com.aurix.studio.data.model.Song
 import com.aurix.studio.playback.VideoSyncState
 import com.aurix.studio.tr
 import com.aurix.studio.trp
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismOutlinedButton
-import com.aurix.studio.ui.components.PrismSlider
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixOutlinedButton
+import com.aurix.studio.ui.components.AurixSlider
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.components.pane
 import com.aurix.studio.ui.components.quietFill
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
 import com.aurix.studio.ui.theme.MonoStyle
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.theme.rememberHaptics
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -306,13 +306,13 @@ fun LyricsSyncDialog(
                 onDismissRequest = { confirmDiscard = false },
                 title = { Text(tr(R.string.sync_lyrics_discard_title)) },
                 confirmButton = {
-                    PrismTextButton(onClick = {
+                    AurixTextButton(onClick = {
                         confirmDiscard = false
                         onDismiss()
                     }) { Text(tr(R.string.sync_lyrics_discard)) }
                 },
                 dismissButton = {
-                    PrismTextButton(onClick = { confirmDiscard = false }) { Text(tr(R.string.sync_lyrics_keep_timing)) }
+                    AurixTextButton(onClick = { confirmDiscard = false }) { Text(tr(R.string.sync_lyrics_keep_timing)) }
                 },
             )
         }
@@ -366,7 +366,7 @@ private fun LyricsSyncContent(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onClose) {
-                Icon(PrismIcons.Close, tr(R.string.close), tint = scheme.onSurface)
+                Icon(AurixIcons.Close, tr(R.string.close), tint = scheme.onSurface)
             }
             Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
                 Text(tr(R.string.sync_lyrics_title), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -380,10 +380,10 @@ private fun LyricsSyncContent(
             }
             when (step) {
                 SyncStep.TAP -> when {
-                    session.canSave -> PrismTextButton(onClick = onOpenReview) { Text(tr(R.string.sync_lyrics_review)) }
-                    hadExistingTimings -> PrismTextButton(onClick = onAdjustExisting) { Text(tr(R.string.sync_lyrics_adjust_existing)) }
+                    session.canSave -> AurixTextButton(onClick = onOpenReview) { Text(tr(R.string.sync_lyrics_review)) }
+                    hadExistingTimings -> AurixTextButton(onClick = onAdjustExisting) { Text(tr(R.string.sync_lyrics_adjust_existing)) }
                 }
-                SyncStep.REVIEW -> PrismTextButton(onClick = onBackToTap) { Text(tr(R.string.sync_lyrics_re_tap)) }
+                SyncStep.REVIEW -> AurixTextButton(onClick = onBackToTap) { Text(tr(R.string.sync_lyrics_re_tap)) }
             }
         }
 
@@ -438,7 +438,7 @@ private fun PlaybackBar(
     val scheme = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
         val fraction = (positionMs.toFloat() / durationMs.coerceAtLeast(1L)).coerceIn(0f, 1f)
-        PrismSlider(
+        AurixSlider(
             value = fraction,
             onValueChange = { onSeekTo((it * durationMs).toLong()) },
             modifier = Modifier.fillMaxWidth(),
@@ -461,8 +461,8 @@ private fun PlaybackBar(
             horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TransportChip(PrismIcons.Refresh, tr(R.string.sync_lyrics_restart), onClick = onRestart)
-            TransportChip(PrismIcons.Backward, tr(R.string.sync_lyrics_rewind), label = "−5s", onClick = { onSeekBy(-SEEK_STEP_MS) })
+            TransportChip(AurixIcons.Refresh, tr(R.string.sync_lyrics_restart), onClick = onRestart)
+            TransportChip(AurixIcons.Backward, tr(R.string.sync_lyrics_rewind), label = "−5s", onClick = { onSeekBy(-SEEK_STEP_MS) })
             Box(
                 Modifier
                     .size(50.dp)
@@ -473,13 +473,13 @@ private fun PlaybackBar(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    if (isPlaying) PrismIcons.Pause else PrismIcons.Play,
+                    if (isPlaying) AurixIcons.Pause else AurixIcons.Play,
                     contentDescription = if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play),
                     tint = scheme.surface,
                     modifier = Modifier.size(24.dp),
                 )
             }
-            TransportChip(PrismIcons.Forward, tr(R.string.sync_lyrics_forward), label = "+5s", onClick = { onSeekBy(SEEK_STEP_MS) })
+            TransportChip(AurixIcons.Forward, tr(R.string.sync_lyrics_forward), label = "+5s", onClick = { onSeekBy(SEEK_STEP_MS) })
         }
     }
 }
@@ -608,18 +608,18 @@ private fun TapStepBody(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            PrismOutlinedButton(
+            AurixOutlinedButton(
                 onClick = onUndo,
                 enabled = session.canUndo,
                 modifier = Modifier.height(56.dp).testTag("syncUndoButton"),
                 contentPadding = PaddingValues(horizontal = 18.dp),
             ) {
-                Icon(PrismIcons.Undo, null, Modifier.size(18.dp))
+                Icon(AurixIcons.Undo, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(tr(R.string.undo))
             }
             val isLast = session.cursor == session.lines.lastIndex
-            PrismButton(
+            AurixButton(
                 onClick = onTapLine,
                 enabled = canTap && !session.isComplete,
                 modifier = Modifier.weight(1f).height(56.dp).testTag("syncTapButton"),
@@ -775,7 +775,7 @@ private fun ReviewStepBody(
                                 onClick = { onPlayLine(line.timeMs) },
                                 modifier = Modifier.size(48.dp),
                             ) {
-                                Icon(PrismIcons.Play, tr(R.string.sync_lyrics_play_line), Modifier.size(16.dp), tint = scheme.onSurfaceVariant)
+                                Icon(AurixIcons.Play, tr(R.string.sync_lyrics_play_line), Modifier.size(16.dp), tint = scheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -822,7 +822,7 @@ private fun ReviewStepBody(
             Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
             horizontalArrangement = Arrangement.End,
         ) {
-            PrismButton(
+            AurixButton(
                 onClick = onSave,
                 enabled = session.canSave && !saving,
                 modifier = Modifier.fillMaxWidth().height(52.dp).testTag("syncSaveButton"),
@@ -937,7 +937,7 @@ internal fun ShareToLrclibContent(
                 sendJob?.cancel()
                 onClose()
             }) {
-                Icon(PrismIcons.Close, tr(R.string.close), tint = scheme.onSurface)
+                Icon(AurixIcons.Close, tr(R.string.close), tint = scheme.onSurface)
             }
             Text(
                 tr(R.string.share_to_lrclib),
@@ -1027,13 +1027,13 @@ internal fun ShareToLrclibContent(
                     Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    PrismOutlinedButton(
+                    AurixOutlinedButton(
                         onClick = { haptics.tick(); onClose() },
                         modifier = Modifier.height(52.dp).testTag("lrclibCancelButton"),
                     ) {
                         Text(tr(R.string.not_now))
                     }
-                    PrismButton(
+                    AurixButton(
                         onClick = { haptics.click(); startSend() },
                         enabled = payload.canPublish,
                         modifier = Modifier.weight(1f).height(52.dp).testTag("lrclibConfirmButton"),
@@ -1073,7 +1073,7 @@ internal fun ShareToLrclibContent(
                     Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
                     horizontalArrangement = Arrangement.End,
                 ) {
-                    PrismOutlinedButton(
+                    AurixOutlinedButton(
                         onClick = { haptics.tick(); cancelSend() },
                         modifier = Modifier.fillMaxWidth().height(52.dp).testTag("lrclibStopButton"),
                     ) {
@@ -1091,7 +1091,7 @@ internal fun ShareToLrclibContent(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    Icon(PrismIcons.CheckCircle, null, Modifier.size(44.dp), tint = scheme.primary)
+                    Icon(AurixIcons.CheckCircle, null, Modifier.size(44.dp), tint = scheme.primary)
                     Spacer(Modifier.height(14.dp))
                     Text(
                         tr(R.string.lrclib_shared),
@@ -1104,7 +1104,7 @@ internal fun ShareToLrclibContent(
                 Row(
                     Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
                 ) {
-                    PrismButton(
+                    AurixButton(
                         onClick = { haptics.tick(); onClose() },
                         modifier = Modifier.fillMaxWidth().height(52.dp).testTag("lrclibDoneButton"),
                     ) {
@@ -1149,13 +1149,13 @@ internal fun ShareToLrclibContent(
                     Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    PrismOutlinedButton(
+                    AurixOutlinedButton(
                         onClick = { haptics.tick(); onClose() },
                         modifier = Modifier.height(52.dp),
                     ) {
                         Text(tr(R.string.close))
                     }
-                    PrismButton(
+                    AurixButton(
                         onClick = { haptics.click(); startSend() },
                         modifier = Modifier.weight(1f).height(52.dp).testTag("lrclibRetryButton"),
                     ) {

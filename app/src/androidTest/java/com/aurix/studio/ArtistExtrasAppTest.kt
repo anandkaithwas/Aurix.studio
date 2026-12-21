@@ -133,7 +133,7 @@ class ArtistExtrasAppTest {
 
     private fun openArtist() {
         Fixture.context.startActivity(
-            Intent(Intent.ACTION_VIEW, Uri.parse("https://music.youtube.com/channel/$artistId")).setClass(Fixture.context, PrismActivity::class.java)
+            Intent(Intent.ACTION_VIEW, Uri.parse("https://music.youtube.com/channel/$artistId")).setClass(Fixture.context, AurixActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
         )
     }

@@ -40,7 +40,7 @@ import com.aurix.studio.ui.screens.settings.SettingsRowValue
 import com.aurix.studio.ui.screens.settings.SettingsTags
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 
@@ -72,7 +72,7 @@ abstract class HomePagesHarness : ListeningPageHarness(SettingsPageId.HOME_LIBRA
             val shown = this.over(s)
             val d = LocalDensity.current
             CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav, LocalDensity provides Density(d.density, fontScale)) {
-                PrismTheme(shown, artworkColor = null) {
+                AurixTheme(shown, artworkColor = null) {
                     CompositionLocalProvider(LocalAppSettings provides shown, LocalFrosted provides glass) {
                         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                             NavHost(controller, start) {

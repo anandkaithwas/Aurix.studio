@@ -2,9 +2,9 @@ package com.aurix.studio.ui.screens
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismTextButton
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixTextButton
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.data.friendlyMessage
 import android.text.format.DateUtils
 import android.widget.Toast
@@ -77,12 +77,12 @@ fun LikedPlaylistSheet(art: String?, onDismiss: () -> Unit) {
             title = { Text(tr(R.string.delete_the_playlist)) },
             text = { Text(tr(R.string.will_be_deleted_from_your_youtube_3, title ?: tr(R.string.the_playlist))) },
             confirmButton = {
-                PrismTextButton(onClick = {
+                AurixTextButton(onClick = {
                     confirmDelete = false
                     scope.launch { mirror.stop(delete = true).onFailure { toast(tr(R.string.couldn_t_delete_it, it.friendlyMessage())) } }
                 }) { Text(tr(R.string.delete), color = scheme.error) }
             },
-            dismissButton = { PrismTextButton(onClick = { confirmDelete = false }) { Text(tr(R.string.cancel)) } },
+            dismissButton = { AurixTextButton(onClick = { confirmDelete = false }) { Text(tr(R.string.cancel)) } },
         )
     }
 
@@ -90,7 +90,7 @@ fun LikedPlaylistSheet(art: String?, onDismiss: () -> Unit) {
         ActionHeader(
             art, tr(R.string.liked_songs_playlist),
             if (id != null) tr(R.string.kept_up_to_date) else com.aurix.studio.data.model.songCount(liked.size),
-            placeholderIcon = PrismIcons.HeartFilled,
+            placeholderIcon = AurixIcons.HeartFilled,
         )
         when {
             !settings.isLoggedIn -> Text(
@@ -103,9 +103,9 @@ fun LikedPlaylistSheet(art: String?, onDismiss: () -> Unit) {
                     tr(R.string.makes_a_youtube_music_playlist_of_all),
                     style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant,
                 )
-                com.aurix.studio.ui.components.PrismTextField(name, { name = it.take(150) }, label = { Text(tr(R.string.name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                com.aurix.studio.ui.components.AurixTextField(name, { name = it.take(150) }, label = { Text(tr(R.string.name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                 Segmented(listOf("PRIVATE", "UNLISTED", "PUBLIC"), privacy, { when (it) { "PRIVATE" -> tr(R.string.private_text); "UNLISTED" -> tr(R.string.unlisted); else -> tr(R.string.public_text) } }) { privacy = it }
-                PrismButton(
+                AurixButton(
                     onClick = {
                         making = true
                         scope.launch {
@@ -127,7 +127,7 @@ fun LikedPlaylistSheet(art: String?, onDismiss: () -> Unit) {
             }
             else -> {
                 Row(Modifier.padding(horizontal = 24.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (syncing) { com.aurix.studio.ui.components.PrismSpinner(Modifier.size(14.dp), stroke = 2.dp); Spacer(Modifier.width(8.dp)) }
+                    if (syncing) { com.aurix.studio.ui.components.AurixSpinner(Modifier.size(14.dp), stroke = 2.dp); Spacer(Modifier.width(8.dp)) }
                     Text(
                         when {
                             syncing -> tr(R.string.updating)
@@ -139,12 +139,12 @@ fun LikedPlaylistSheet(art: String?, onDismiss: () -> Unit) {
                     )
                 }
                 ActionGroup(null, listOf(
-                    ActionItem(PrismIcons.PlaylistPlay, tr(R.string.open_the_playlist)) { nav.go(Routes.playlist(id!!)) },
-                    ActionItem(PrismIcons.Refresh, tr(R.string.update_now), keepOpen = true) { scope.launch { mirror.sync(full = true) } },
+                    ActionItem(AurixIcons.PlaylistPlay, tr(R.string.open_the_playlist)) { nav.go(Routes.playlist(id!!)) },
+                    ActionItem(AurixIcons.Refresh, tr(R.string.update_now), keepOpen = true) { scope.launch { mirror.sync(full = true) } },
                 )) { runAction(it, close) }
                 ActionGroup(null, listOf(
-                    ActionItem(PrismIcons.SyncOff, tr(R.string.stop_updating_it)) { scope.launch { mirror.stop(delete = false); toast(tr(R.string.the_playlist_stays_but_won_t)) } },
-                    ActionItem(PrismIcons.Delete, tr(R.string.delete_the_playlist_2), danger = true, keepOpen = true) { confirmDelete = true },
+                    ActionItem(AurixIcons.SyncOff, tr(R.string.stop_updating_it)) { scope.launch { mirror.stop(delete = false); toast(tr(R.string.the_playlist_stays_but_won_t)) } },
+                    ActionItem(AurixIcons.Delete, tr(R.string.delete_the_playlist_2), danger = true, keepOpen = true) { confirmDelete = true },
                 )) { runAction(it, close) }
             }
         }

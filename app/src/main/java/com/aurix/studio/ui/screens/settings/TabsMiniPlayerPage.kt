@@ -41,18 +41,18 @@ import com.aurix.studio.data.prefs.UiDensity
 import com.aurix.studio.data.prefs.cleanTabName
 import com.aurix.studio.tr
 import com.aurix.studio.ui.components.DragGrip
-import com.aurix.studio.ui.components.PrismTextButton
-import com.aurix.studio.ui.components.PrismTextField
+import com.aurix.studio.ui.components.AurixTextButton
+import com.aurix.studio.ui.components.AurixTextField
 import com.aurix.studio.ui.components.ReorderList
 import com.aurix.studio.ui.screens.Needs
-import com.aurix.studio.ui.screens.PrismCheck
+import com.aurix.studio.ui.screens.AurixCheck
 import com.aurix.studio.ui.screens.SettingEntry
 import com.aurix.studio.ui.screens.SettingsSection
 import com.aurix.studio.ui.screens.ShowOption
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalWindowLayout
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlin.math.roundToInt
 
 private val page = SettingsPageId.TABS_MINI_PLAYER
@@ -151,7 +151,7 @@ fun TabsMiniPlayerPage(bottomPadding: Dp, find: String? = null, showBack: Boolea
         Triple(tr(R.string.hide_the_tab_line), onOff(s.shapes.tabLineHidden), onOff(d.shapes.tabLineHidden)),
         Triple(tr(R.string.shrink_while_scrolling), onOff(s.navHideOnScroll), onOff(d.navHideOnScroll)),
         Triple(tr(R.string.tabs), tabs.joinToString(" · ") { name(it) }, d.navTabs.joinToString(" · ") { it.label }),
-        Triple(tr(R.string.open_prism_on), start.label, d.startTab.label),
+        Triple(tr(R.string.open_aurix_on), start.label, d.startTab.label),
         Triple(tr(R.string.mini_player), s.miniPlayerStyle.label, d.miniPlayerStyle.label),
         Triple(tr(R.string.larger_cover), onOff(s.view.miniLargeCover), onOff(d.view.miniLargeCover)),
         Triple(tr(R.string.joined_to_the_tab_bar), onOff(s.miniPlayerJoined), onOff(d.miniPlayerJoined)),
@@ -176,7 +176,7 @@ fun TabsMiniPlayerPage(bottomPadding: Dp, find: String? = null, showBack: Boolea
         group(tr(R.string.tabs), info = tr(R.string.tick_up_to_tabs_and_hold, NavTab.MAX)) {
             TabsList()
             ChoiceRow(
-                tr(R.string.open_prism_on), tabs, start, { name(it) }, info = tr(R.string.from_prism_s_next_start), changed = start != d.startTab,
+                tr(R.string.open_aurix_on), tabs, start, { name(it) }, info = tr(R.string.from_aurix_s_next_start), changed = start != d.startTab,
             ) { prefs.setStartTab(it) }
         }
         group(tr(R.string.mini_player)) { TabsMiniPlayerMiniRows() }
@@ -310,7 +310,7 @@ private fun TabsList() {
         val on = t in tabs
         val name = s.tabNames[t]
         Row(modifier.fillMaxWidth().padding(start = 4.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            PrismCheck(on, enabled = if (on) allowed(tabs - t) else allowed(tabs + t), label = t.label) { v ->
+            AurixCheck(on, enabled = if (on) allowed(tabs - t) else allowed(tabs + t), label = t.label) { v ->
                 val next = if (v) tabs + t else tabs - t
                 if (allowed(next)) {
                     prefs.setNavTabs(next)
@@ -338,13 +338,13 @@ private fun RenameTabDialog(tab: NavTab, current: String, onDismiss: () -> Unit,
         onDismissRequest = onDismiss,
         title = { Text(tr(R.string.rename_2, tab.label)) },
         text = {
-            PrismTextField(text, { text = cleanTabName(it) }, Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(tab.label) })
+            AurixTextField(text, { text = cleanTabName(it) }, Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(tab.label) })
         },
-        confirmButton = { PrismTextButton(onClick = { onSave(text) }) { Text(tr(R.string.save)) } },
+        confirmButton = { AurixTextButton(onClick = { onSave(text) }) { Text(tr(R.string.save)) } },
         dismissButton = {
             Row {
-                if (current != tab.label) PrismTextButton(onClick = { onSave("") }) { Text(tr(R.string.use_2, tab.label)) }
-                PrismTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) }
+                if (current != tab.label) AurixTextButton(onClick = { onSave("") }) { Text(tr(R.string.use_2, tab.label)) }
+                AurixTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) }
             }
         },
     )
@@ -390,7 +390,7 @@ val tabsMiniPlayerIndex: List<SettingEntry> by lazy {
             needs = Needs(tr(R.string.hide_the_tab_line_needs)) { it.navStyle != NavBarStyle.MINIMAL && it.navLabels == com.aurix.studio.data.prefs.NavLabels.ALWAYS }),
         SettingEntry(page, bar, tr(R.string.shrink_while_scrolling), tr(R.string.tab_bar_hide)),
         SettingEntry(page, tabs, tabs, tr(R.string.tab_bar_order_home_search_library)),
-        SettingEntry(page, tabs, tr(R.string.open_prism_on), tr(R.string.start_tab_first_screen)),
+        SettingEntry(page, tabs, tr(R.string.open_aurix_on), tr(R.string.start_tab_first_screen)),
         SettingEntry(page, mini, tr(R.string.style), tr(R.string.style_card_slim_pill)),
         SettingEntry(page, mini, tr(R.string.larger_cover), tr(R.string.larger_cover_keywords),
             needs = Needs(tr(R.string.larger_cover_needs) + ". " + tr(R.string.mini_player_joined_needs)) { it.miniPlayerStyle == MiniPlayerStyle.CARD && !com.aurix.studio.ui.player.miniDeck(it) }),

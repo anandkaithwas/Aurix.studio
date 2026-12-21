@@ -47,7 +47,7 @@ import com.aurix.studio.ui.screens.settings.updateCheckValue
 import com.aurix.studio.ui.screens.settings.value
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -138,11 +138,11 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
     private val clearLog = t(R.string.clear_diagnostics)
     private val selfTest = t(R.string.selftest_title)
     private val unofficial = t(R.string.unofficial_not_affiliated_with_google_or)
-    private val installed = tr(R.string.prism, BuildConfig.VERSION_NAME)
+    private val installed = tr(R.string.aurix, BuildConfig.VERSION_NAME)
 
     // 1.8.7.6: Support Prism's three rows, first in About.
-    private val support = t(R.string.support_prism)
-    private val supported = t(R.string.i_ve_supported_prism)
+    private val support = t(R.string.support_aurix)
+    private val supported = t(R.string.i_ve_supported_aurix)
     private val supporters = t(R.string.supporters)
 
     /** Debug builds (as the tests are) also have the design gallery's row; 1.8.7.6 adds Support Prism's three. */
@@ -164,7 +164,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
             val s by container.settings.stored.collectAsState()
             val links = object : UriHandler { override fun openUri(uri: String) { opened += uri } }
             CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav, LocalUriHandler provides links) {
-                PrismTheme(s, artworkColor = null) {
+                AurixTheme(s, artworkColor = null) {
                     CompositionLocalProvider(LocalAppSettings provides s) {
                         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                             NavHost(controller, "page") {
@@ -231,7 +231,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertEquals(1, shown(t(R.string.about_data_info)))
         // The old second lines are no longer prose on the page.
         for (id in listOf(
-            R.string.settings_library_replay_sign_in_you, R.string.replaces_what_the_backup_holds_then, R.string.prism_also_checks_on_its_own,
+            R.string.settings_library_replay_sign_in_you, R.string.replaces_what_the_backup_holds_then, R.string.aurix_also_checks_on_its_own,
             R.string.guide_info, R.string.a_log_for_tracking_down_stutters, R.string.keeps_a_log_on_this_phone,
         )) assertEquals(t(id), 0, shown(t(id)))
         // One tap away: Back up's.
@@ -307,7 +307,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         assertEquals(Intent.ACTION_SEND, send.action)
         assertEquals("text/plain", send.type)
         assertEquals(uri, send.getParcelableExtra(Intent.EXTRA_STREAM, android.net.Uri::class.java))
-        assertEquals(t(R.string.prism_playback_diagnostics), send.getStringExtra(Intent.EXTRA_SUBJECT))
+        assertEquals(t(R.string.aurix_playback_diagnostics), send.getStringExtra(Intent.EXTRA_SUBJECT))
         assertTrue(send.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
         assertEquals(uri, send.clipData!!.getItemAt(0).uri)
         assertNull("no app is named: the listener picks", send.component)
@@ -377,12 +377,12 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
     @Test fun backUpAsksWhatGoesIn() {
         show()
         tap(backUp)
-        assertEquals(1, shown(t(R.string.back_up_prism)))
+        assertEquals(1, shown(t(R.string.back_up_aurix)))
         for (part in BackupPart.entries) assertTrue(part.label, shown(part.label) >= 1)
         assertEquals(1, shown(t(R.string.choose_where)))
         compose.onNodeWithText(t(R.string.cancel)).performClick()
         compose.waitForIdle()
-        assertEquals(0, shown(t(R.string.back_up_prism)))
+        assertEquals(0, shown(t(R.string.back_up_aurix)))
         assertNull("nothing was opened", shadowOf(app).nextStartedActivity)
     }
 
@@ -399,10 +399,10 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
 
     @Test fun theUpdateRowsValueLine() {
         assertEquals(installed, updateCheckValue(null, null))
-        assertEquals(tr(R.string.prism_is_available, "2.0"), updateCheckValue(null, "2.0"))
+        assertEquals(tr(R.string.aurix_is_available, "2.0"), updateCheckValue(null, "2.0"))
         assertEquals(t(R.string.asking_github), updateCheckValue(UpdateCheck.Asking, "2.0"))
         assertEquals(t(R.string.you_re_up_to_date), updateCheckValue(UpdateCheck.Current, null))
-        assertEquals(tr(R.string.prism_is_out_tap_below_to, "2.0"), updateCheckValue(UpdateCheck.Newer("2.0"), "2.0"))
+        assertEquals(tr(R.string.aurix_is_out_tap_below_to, "2.0"), updateCheckValue(UpdateCheck.Newer("2.0"), "2.0"))
         assertEquals(t(R.string.couldn_t_reach_github_try_again), updateCheckValue(UpdateCheck.Unreachable, null))
     }
 
@@ -424,7 +424,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
 
         answer = { "9.9.9" }
         tap(check)
-        compose.waitUntil(5_000) { valueOf(check) == tr(R.string.prism_is_out_tap_below_to, "9.9.9") }
+        compose.waitUntil(5_000) { valueOf(check) == tr(R.string.aurix_is_out_tap_below_to, "9.9.9") }
 
         answer = { throw java.io.IOException("offline") }
         tap(check)
@@ -437,7 +437,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
     @Test fun anUpdateIsOfferedUnderItsRow() {
         show()
         assertEquals(newer, container.updates.available.value?.version)
-        val offer = tr(R.string.prism_is_available, newer)
+        val offer = tr(R.string.aurix_is_available, newer)
         assertEquals(offer, valueOf(check))
         val card = compose.onNodeWithTag(BACKUP_ABOUT_UPDATE).fetchSemanticsNode()
         assertEquals("the card's own title too", 2, shown(offer))
@@ -490,8 +490,8 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         fun top(title: String) = compose.onAllNodes(hasText(title)).fetchSemanticsNodes().first().boundsInRoot.top
         assertTrue(top(support) < top(supported) && top(supported) < top(supporters) && top(supporters) < top(source))
         // Explanations only behind the ⓘ.
-        assertEquals(0, shown(t(R.string.support_prism_info)))
-        assertEquals(0, shown(t(R.string.i_ve_supported_prism_info)))
+        assertEquals(0, shown(t(R.string.support_aurix_info)))
+        assertEquals(0, shown(t(R.string.i_ve_supported_aurix_info)))
         tap(support)
         assertEquals(listOf(SupportAsks.KOFI_URL), opened)
         // The switch: off as Prism comes, the listener's word when on.
@@ -512,7 +512,7 @@ class BackupAboutPageTest : ListeningPageHarness(SettingsPageId.BACKUP_ABOUT) {
         compose.setContent {
             val s by container.settings.stored.collectAsState()
             CompositionLocalProvider(LocalContainer provides container) {
-                PrismTheme(s, artworkColor = null) {
+                AurixTheme(s, artworkColor = null) {
                     CompositionLocalProvider(LocalAppSettings provides s) {
                         var list by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(com.aurix.studio.ui.support.Supporters()) }
                         listState = { list = it }

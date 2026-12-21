@@ -47,7 +47,7 @@ import com.aurix.studio.ui.components.ShareTarget
 import com.aurix.studio.ui.components.SheetItem
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -121,12 +121,12 @@ fun holidayActions(c: AppContainer, context: android.content.Context, mix: Holid
     val layout = c.settings.current.home.layout
     val on = layout.any { it.key == pin.key }
     return listOf(
-        SheetItem(if (on) PrismIcons.PinFilled else PrismIcons.Pin, if (on) tr(R.string.unpin_from_home) else tr(R.string.pin_to_home)) {
+        SheetItem(if (on) AurixIcons.PinFilled else AurixIcons.Pin, if (on) tr(R.string.unpin_from_home) else tr(R.string.pin_to_home)) {
             val now = c.settings.current.home.layout
             c.settings.setHomeLayout(if (now.any { it.key == pin.key }) now.filterNot { it.key == pin.key } else listOf(pin) + now)
             Toast.makeText(context, if (on) tr(R.string.taken_off_home) else tr(R.string.pinned_to_the_top_of_home), Toast.LENGTH_SHORT).show()
         },
-        SheetItem(PrismIcons.PlaylistAdd, tr(R.string.save_a_copy_as_a_prism)) { copyHolidayMix(c, context, mix) },
+        SheetItem(AurixIcons.PlaylistAdd, tr(R.string.save_a_copy_as_a_aurix)) { copyHolidayMix(c, context, mix) },
     )
 }
 
@@ -141,6 +141,6 @@ private fun copyHolidayMix(c: AppContainer, context: android.content.Context, mi
             return@launch
         }
         c.prismLibrary.create(name, songs)
-        Toast.makeText(context, tr(R.string.saved_as_a_prism_playlist, name, com.aurix.studio.data.model.songCount(songs.size)), Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, tr(R.string.saved_as_a_aurix_playlist, name, com.aurix.studio.data.model.songCount(songs.size)), Toast.LENGTH_SHORT).show()
     }
 }

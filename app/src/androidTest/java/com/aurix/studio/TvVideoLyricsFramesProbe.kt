@@ -16,7 +16,7 @@ import org.junit.runner.RunWith
  * The TV's frames with lyrics sung over a playing music video (1.8.0, the owner's Google TV: "the video seems to lag
  * when showing lyrics over it"; ~47 fps there, 111 of 474 frames missed in 10 s): a measurement, run only when asked
  * (`-e tvperf 1`). The test clip (a test pattern, H.264) plays as its own video with word-timed lyrics saved for it;
- * `dumpsys gfxinfo` over [SECONDS] with the video alone, then with the lyrics over it. Numbers to logcat (PrismTvPerf).
+ * `dumpsys gfxinfo` over [SECONDS] with the video alone, then with the lyrics over it. Numbers to logcat (AurixTvPerf).
  */
 @TvTest
 @Measurement
@@ -114,7 +114,7 @@ class TvVideoLyricsFramesProbe {
         TvFixture.ok(); Thread.sleep(4_000)
         run("lyrics over video")
         val report = "${android.os.Build.MODEL} (API ${android.os.Build.VERSION.SDK_INT})\n" + out.joinToString("\n")
-        report.lines().forEach { android.util.Log.i("PrismTvPerf", it) }
+        report.lines().forEach { android.util.Log.i("AurixTvPerf", it) }
     }
 
     /** The test clip (assets/tv-test-video.m4a: a test pattern, H.264 + silent AAC) in the TV's music, as [title]. */

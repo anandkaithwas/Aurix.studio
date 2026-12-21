@@ -22,7 +22,7 @@ import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.ui.screens.GenreSpine
 import com.aurix.studio.ui.screens.LanguageKeys
 import com.aurix.studio.ui.screens.MoodTuner
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -44,7 +44,7 @@ class SearchPartsTest {
     private fun show(fontScale: Float = 1f, content: @androidx.compose.runtime.Composable () -> Unit) {
         compose.setContent {
             val d = LocalDensity.current
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale)) { Column { content() } }
             }
         }

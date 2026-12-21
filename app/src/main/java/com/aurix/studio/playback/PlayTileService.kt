@@ -10,14 +10,14 @@ import android.graphics.drawable.Icon
 import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
-import com.aurix.studio.PrismActivity
+import com.aurix.studio.AurixActivity
 import com.aurix.studio.R
 import com.aurix.studio.container
 
 /**
  * The "Prism" Quick Settings tile (1.7.8, Reddit): play or pause what Prism has lined up, with the song under its
  * name; lit while it plays. With nothing lined up (or Prism not running) a tap opens Prism. Holding it opens Prism too
- * (Android's tile long press, PrismActivity's QS_TILE_PREFERENCES filter).
+ * (Android's tile long press, AurixActivity's QS_TILE_PREFERENCES filter).
  */
 class PlayTileService : TileService() {
     override fun onStartListening() = refresh()
@@ -32,7 +32,7 @@ class PlayTileService : TileService() {
             qsTile?.apply { state = if (state == Tile.STATE_ACTIVE) Tile.STATE_INACTIVE else Tile.STATE_ACTIVE; updateTile() }
             return
         }
-        val intent = Intent(this, PrismActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        val intent = Intent(this, AurixActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         if (Build.VERSION.SDK_INT >= 34) {
             startActivityAndCollapse(PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
         } else {

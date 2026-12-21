@@ -5,7 +5,7 @@ import com.aurix.studio.R
 import com.aurix.studio.tr
 import com.aurix.studio.ui.theme.onSignal
 import com.aurix.studio.ui.theme.signal
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.data.friendlyMessage
 import android.content.Context
 import androidx.compose.foundation.background
@@ -290,7 +290,7 @@ fun SearchScreen(bottomPadding: Dp) {
         Spacer(Modifier.statusBarsPadding())
         GlassSurface(Modifier.padding(horizontal = 16.dp, vertical = 10.dp).fillMaxWidth().height(60.dp), shape = ui.tile, elevation = 0.dp, inPage = true) {
             Row(Modifier.fillMaxSize().padding(start = 16.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(PrismIcons.Search, null, tint = MaterialTheme.colorScheme.onSurface)
+                Icon(AurixIcons.Search, null, tint = MaterialTheme.colorScheme.onSurface)
                 Spacer(Modifier.width(12.dp))
                 Box(Modifier.weight(1f)) {
                     if (query.isEmpty()) Text(
@@ -316,10 +316,10 @@ fun SearchScreen(bottomPadding: Dp) {
                     )
                 }
                 if (query.isNotEmpty()) IconButton(onClick = { query = ""; live = ""; top = null; list = null; focusRequester.requestFocus() }) {
-                    Icon(PrismIcons.Close, tr(R.string.clear))
+                    Icon(AurixIcons.Close, tr(R.string.clear))
                 } else IconButton(onClick = { nav.go(com.aurix.studio.ui.Routes.RECOGNIZE) }, Modifier.background(MaterialTheme.colorScheme.signal, ui.key)) {
                     // What's playing around you (song recognition).
-                    Icon(PrismIcons.Recognize, tr(R.string.widget_recognize_empty), tint = MaterialTheme.colorScheme.onSignal)
+                    Icon(AurixIcons.Recognize, tr(R.string.widget_recognize_empty), tint = MaterialTheme.colorScheme.onSignal)
                 }
             }
         }
@@ -343,9 +343,9 @@ fun SearchScreen(bottomPadding: Dp) {
         // with three kinds of rows at once.
         if (focused) {
             LazyColumn(contentPadding = PaddingValues(top = 2.dp, bottom = bottomPadding + 16.dp)) {
-                item("search-for") { SuggestionRow(PrismIcons.Search, tr(R.string.search_for, query.trim()), onFill = null, strong = true) { submit(query) } }
+                item("search-for") { SuggestionRow(AurixIcons.Search, tr(R.string.search_for, query.trim()), onFill = null, strong = true) { submit(query) } }
                 // Each once (#330/#346: a row repeated crashed the list with "Key was already used").
-                items(suggestions.filterNot { it.equals(query.trim(), true) }.distinct(), key = { "s:$it" }) { s -> SuggestionRow(PrismIcons.Search, s, onFill = { query = it }) { submit(s) } }
+                items(suggestions.filterNot { it.equals(query.trim(), true) }.distinct(), key = { "s:$it" }) { s -> SuggestionRow(AurixIcons.Search, s, onFill = { query = it }) { submit(s) } }
                 // A tap opens or plays one straight away.
                 items(suggestedItems.distinctBy { it.id }, key = { "i:" + it.id }) { item -> ResultRow(item, swipe = true) { saveQuery(query); open(item) } }
             }
@@ -358,7 +358,7 @@ fun SearchScreen(bottomPadding: Dp) {
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 4.dp),
         ) { if (it == null) onPhone = true else { onPhone = false; filter = it } }
         Box(Modifier.fillMaxWidth().height(3.dp).padding(horizontal = 16.dp)) {
-            if (loading) com.aurix.studio.ui.components.PrismProgressBar(null, Modifier.fillMaxWidth())
+            if (loading) com.aurix.studio.ui.components.AurixProgressBar(null, Modifier.fillMaxWidth())
         }
 
         if (onPhone) PhoneResults(live, bottomPadding) { saveQuery(live); focus.clearFocus() }
@@ -427,7 +427,7 @@ private fun PhoneResults(query: String, bottomPadding: Dp, onPlay: () -> Unit) {
     val (files, downloads) = found ?: return
     if (files.isEmpty() && downloads.isEmpty()) {
         com.aurix.studio.ui.components.EmptyState(
-            PrismIcons.Phone, tr(R.string.nothing_on_this_phone_matches),
+            AurixIcons.Phone, tr(R.string.nothing_on_this_phone_matches),
             if (tracks.isEmpty() && !c.localMusic.hasPermission()) tr(R.string.allow_access_to_your_music_files) else tr(R.string.your_music_files_and_downloads_are),
         )
         return
@@ -610,11 +610,11 @@ private fun TopCard(item: BrowseItem, onClick: () -> Unit, onPlay: () -> Unit) {
     ) {
         Artwork(
             LocalContainer.current.covers.art(item), Modifier.size(96.dp), when (item) { is ArtistItem -> ui.artistArt; is SongItem -> ui.songArt; else -> ui.albumArt }, size = 544,
-            placeholderIcon = if (item is ArtistItem) PrismIcons.Person else PrismIcons.Album,
+            placeholderIcon = if (item is ArtistItem) AurixIcons.Person else AurixIcons.Album,
         )
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
-            Text(tr(R.string.top_result), style = MaterialTheme.typography.labelSmall.copy(brush = com.aurix.studio.ui.theme.PrismTokens.spectrum(com.aurix.studio.ui.theme.LocalIsDark.current), letterSpacing = 0.1.em), fontWeight = FontWeight.Medium)
+            Text(tr(R.string.top_result), style = MaterialTheme.typography.labelSmall.copy(brush = com.aurix.studio.ui.theme.AurixTokens.spectrum(com.aurix.studio.ui.theme.LocalIsDark.current), letterSpacing = 0.1.em), fontWeight = FontWeight.Medium)
             Text(item.title, style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(listOf(kind, detail).filter { it.isNotBlank() }.joinToString(" · "), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
@@ -633,10 +633,10 @@ private fun TopCard(item: BrowseItem, onClick: () -> Unit, onPlay: () -> Unit) {
         // The play disc, edged in split light like the player's (one ring, no gap).
         Box(
             Modifier.size(50.dp).clip(CircleShape).background(scheme.onSurface)
-                .border(1.5.dp, com.aurix.studio.ui.theme.PrismTokens.spectrumRing(), CircleShape).clickable { if (mine) c.player.togglePlay() else onPlay() },
+                .border(1.5.dp, com.aurix.studio.ui.theme.AurixTokens.spectrumRing(), CircleShape).clickable { if (mine) c.player.togglePlay() else onPlay() },
             contentAlignment = Alignment.Center,
         ) {
-            Icon(if (playing) PrismIcons.Pause else PrismIcons.Play, if (playing) tr(R.string.widget_pause) else tr(R.string.widget_play), Modifier.size(22.dp), tint = scheme.surface)
+            Icon(if (playing) AurixIcons.Pause else AurixIcons.Play, if (playing) tr(R.string.widget_pause) else tr(R.string.widget_play), Modifier.size(22.dp), tint = scheme.surface)
         }
     }
 }
@@ -657,7 +657,7 @@ internal fun SuggestionRow(
             text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis,
             fontWeight = if (strong) FontWeight.Medium else null,
         )
-        if (onFill != null) IconButton(onClick = { onFill(text) }, Modifier.size(32.dp)) { Icon(PrismIcons.FillIn, tr(R.string.fill), Modifier.size(18.dp)) }
+        if (onFill != null) IconButton(onClick = { onFill(text) }, Modifier.size(32.dp)) { Icon(AurixIcons.FillIn, tr(R.string.fill), Modifier.size(18.dp)) }
     }
 }
 
@@ -683,9 +683,9 @@ fun ResultRow(item: BrowseItem, onLongClick: (() -> Unit)? = null, swipe: Boolea
             LocalContainer.current.covers.art(item), Modifier.size(56.dp),
             when (item) { is ArtistItem -> ui.artistArt; is SongItem -> ui.songArt; else -> ui.albumArt }, size = 226,
             placeholderIcon = when (item) {
-                is ArtistItem -> PrismIcons.Person
-                is AlbumItem -> PrismIcons.Album
-                else -> PrismIcons.QueueMusic
+                is ArtistItem -> AurixIcons.Person
+                is AlbumItem -> AurixIcons.Album
+                else -> AurixIcons.QueueMusic
             },
         )
         Spacer(Modifier.width(14.dp))

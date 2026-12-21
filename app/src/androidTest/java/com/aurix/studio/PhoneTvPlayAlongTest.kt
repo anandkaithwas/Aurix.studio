@@ -10,7 +10,7 @@ import com.aurix.studio.connect.HandoffLocal
 import com.aurix.studio.connect.HandoffPeer
 import com.aurix.studio.connect.HandoffSnapshot
 import com.aurix.studio.connect.LinkKeys
-import com.aurix.studio.connect.PrismDevice
+import com.aurix.studio.connect.AurixDevice
 import com.aurix.studio.connect.TvAct
 import com.aurix.studio.connect.TvWhere
 import com.aurix.studio.playback.QueueKind
@@ -110,7 +110,7 @@ class PhoneTvPlayAlongTest {
         val songs = titles.map { t -> c.localMusic.tracks.value.first { it.song.title == t }.song }
         instrumentation.runOnMainSync { c.player.playQueue(songs, 0, QueueSource(QueueKind.OTHER, "Play along test")) }
         waitFor(20_000, "playing") { c.player.isPlaying.value }
-        val device = PrismDevice(tv.name, "127.0.0.1", server.localPort, tv.device, "test", paired = true, tv = true)
+        val device = AurixDevice(tv.name, "127.0.0.1", server.localPort, tv.device, "test", paired = true, tv = true)
 
         // Moved to the TV: the phone shows it as playing there, stays connected, its own sound muted.
         instrumentation.runOnMainSync { c.cast.connectTv(device) }
@@ -171,7 +171,7 @@ class PhoneTvPlayAlongTest {
         val song = c.localMusic.tracks.value.first { it.song.title == "Aurix.Studio along code" }.song
         instrumentation.runOnMainSync { c.player.playQueue(listOf(song), 0, QueueSource(QueueKind.OTHER, "Play along test")) }
         waitFor(20_000, "playing") { c.player.isPlaying.value }
-        val device = PrismDevice(tv.name, "127.0.0.1", server.localPort, tv.device, "test", paired = false, tv = true)
+        val device = AurixDevice(tv.name, "127.0.0.1", server.localPort, tv.device, "test", paired = false, tv = true)
         instrumentation.runOnMainSync { c.cast.connectTv(device) }
         waitFor(10_000, "the code asked for") { c.handoff.askingCodeFor.value != null }
         instrumentation.runOnMainSync { c.cast.disconnect() }

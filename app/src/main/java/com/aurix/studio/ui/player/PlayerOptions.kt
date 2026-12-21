@@ -3,7 +3,7 @@ package com.aurix.studio.ui.player
 import com.aurix.studio.R
 import com.aurix.studio.data.prefs.CanvasPrefs
 import com.aurix.studio.tr
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -165,34 +165,34 @@ fun PlayerOptionsSheet(
     val sleeping = sleepAt > 0 || sleepEnd
     val inSession = together !is com.aurix.studio.playback.together.TogetherState.Idle
     val downloadItem = ActionItem(
-        if (downloaded) PrismIcons.DownloadDone else PrismIcons.Download, tr(R.string.download),
+        if (downloaded) AurixIcons.DownloadDone else AurixIcons.Download, tr(R.string.download),
         value = when { downloaded -> tr(R.string.downloaded); dl != null -> "${dl.percent.toInt().coerceAtLeast(0)}%"; else -> null },
         active = downloaded, keepOpen = true,
     ) { if (dl != null) c.downloads.remove(song.id) else c.downloads.download(song) }
     val sleepItem = ActionItem(
-        PrismIcons.Moon, tr(R.string.sleep_timer),
+        AurixIcons.Moon, tr(R.string.sleep_timer),
         value = when { sleepEnd -> tr(R.string.song_end); sleepAt > 0 -> tr(R.string.min, sleepMin); else -> null },
         active = sleeping, onClick = onSleepTimer,
     )
 
     val speed by c.player.episodeSpeed.collectAsState()
-    val statsItem = ActionItem(PrismIcons.Stats, tr(R.string.stats_for_nerds), active = statsShown, onClick = onToggleStats)
+    val statsItem = ActionItem(AurixIcons.Stats, tr(R.string.stats_for_nerds), active = statsShown, onClick = onToggleStats)
     if (song.isEpisode) {
         val speeds = EPISODE_SPEEDS
         val episode = listOfNotNull(
             ActionItem(
-                PrismIcons.Speed, tr(R.string.playback_speed_2), value = "${speed.toString().removeSuffix(".0")}×", active = speed != 1f, keepOpen = true,
+                AurixIcons.Speed, tr(R.string.playback_speed_2), value = "${speed.toString().removeSuffix(".0")}×", active = speed != 1f, keepOpen = true,
             ) { c.player.setEpisodeSpeed(speeds[(speeds.indexOf(speed) + 1) % speeds.size]) },
-            song.podcastId?.let { id -> ActionItem(PrismIcons.Podcasts, tr(R.string.go_to_podcast)) { onCollapse(); nav.go(Routes.podcast(id)) } },
+            song.podcastId?.let { id -> ActionItem(AurixIcons.Podcasts, tr(R.string.go_to_podcast)) { onCollapse(); nav.go(Routes.podcast(id)) } },
             // What the episode's hidden row did (1.8.0): its queue.
             if (MenuAction.OPEN_QUEUE in c.settings.flow.collectAsState().value.episodeMenuFromPlayer())
-                ActionItem(PrismIcons.Queue, tr(R.string.up_next), onClick = onOpenQueue) else null,
+                ActionItem(AurixIcons.Queue, tr(R.string.up_next), onClick = onOpenQueue) else null,
             statsItem,
         )
         ActionSheet(com.aurix.studio.data.PlaylistCovers.artOf(song), onDismiss) { close ->
             ActionHeader(com.aurix.studio.data.PlaylistCovers.artOf(song), song.shown.title, song.shown.artistText) {
                 // (A feed's episode has no address on YouTube to share, and doesn't download.)
-                if (!song.isRss) SheetIconButton(PrismIcons.Share, tr(R.string.share)) { sharing = true }
+                if (!song.isRss) SheetIconButton(AurixIcons.Share, tr(R.string.share)) { sharing = true }
             }
             // An episode has no radio and goes in no playlist: download and sleep.
             QuickActions(listOfNotNull(downloadItem.takeIf { !song.isRss }, sleepItem.tile(MenuAction.SLEEP))) { runAction(it, close) }
@@ -218,37 +218,37 @@ fun PlayerOptionsSheet(
     val items = linkedMapOf<MenuAction, List<ActionItem>>()
     fun put(a: MenuAction, item: ActionItem?) { if (item != null) items[a] = listOf(item) }
     // This song
-    put(MenuAction.ADD_TO_PLAYLIST, ActionItem(PrismIcons.PlaylistAdd, tr(R.string.add_to_playlist), keepOpen = true) { pickPlaylist = true })
-    put(MenuAction.TAGS, ActionItem(PrismIcons.Tag, tr(R.string.add_a_tag), value = com.aurix.studio.ui.components.tagsValue(songTags), active = songTags.isNotEmpty(), keepOpen = true) { tagging = true })
-    if (!local) put(MenuAction.RADIO, ActionItem(PrismIcons.Radio, tr(R.string.start_radio)) { c.player.playRadio(song, announce = true) })
+    put(MenuAction.ADD_TO_PLAYLIST, ActionItem(AurixIcons.PlaylistAdd, tr(R.string.add_to_playlist), keepOpen = true) { pickPlaylist = true })
+    put(MenuAction.TAGS, ActionItem(AurixIcons.Tag, tr(R.string.add_a_tag), value = com.aurix.studio.ui.components.tagsValue(songTags), active = songTags.isNotEmpty(), keepOpen = true) { tagging = true })
+    if (!local) put(MenuAction.RADIO, ActionItem(AurixIcons.Radio, tr(R.string.start_radio)) { c.player.playRadio(song, announce = true) })
     if (!local) put(MenuAction.DOWNLOAD, downloadItem)
-    put(MenuAction.ALBUM, song.shown.album?.id?.let { id -> ActionItem(PrismIcons.Album, tr(R.string.go_to_album)) { onCollapse(); nav.go(Routes.album(id)) } })
+    put(MenuAction.ALBUM, song.shown.album?.id?.let { id -> ActionItem(AurixIcons.Album, tr(R.string.go_to_album)) { onCollapse(); nav.go(Routes.album(id)) } })
     com.aurix.studio.ui.components.goToArtists(song) { route -> onCollapse(); nav.go(route) }.takeIf { it.isNotEmpty() }?.let { items[MenuAction.ARTIST] = it }
-    if (!song.isEpisode && !local && !song.isLive) put(MenuAction.CREDITS, ActionItem(PrismIcons.Info, tr(R.string.song_credits), keepOpen = true) { credits = true })
+    if (!song.isEpisode && !local && !song.isLive) put(MenuAction.CREDITS, ActionItem(AurixIcons.Info, tr(R.string.song_credits), keepOpen = true) { credits = true })
     // As in the song menu: YouTube has nothing to say about the listener's own uploads.
-    if (!song.isEpisode && !local && !song.isLive && !song.isUpload) put(MenuAction.DETAILS, ActionItem(PrismIcons.Replay, tr(R.string.song_details), keepOpen = true) { details = true })
+    if (!song.isEpisode && !local && !song.isLive && !song.isUpload) put(MenuAction.DETAILS, ActionItem(AurixIcons.Replay, tr(R.string.song_details), keepOpen = true) { details = true })
     // Another recording in its place (Reddit 1.7.9: an album song played as someone's cover).
     if (!local && !song.isLive && together !is com.aurix.studio.playback.together.TogetherState.Guest) put(
-        MenuAction.VERSION, ActionItem(PrismIcons.SwapVertical, tr(R.string.play_a_different_version), active = song.id in picks, keepOpen = true) { versions = true },
+        MenuAction.VERSION, ActionItem(AurixIcons.SwapVertical, tr(R.string.play_a_different_version), active = song.id in picks, keepOpen = true) { versions = true },
     )
     // #305: a cover of the listener's choosing (a photo, another version's, or back to its own).
-    if (!song.isLive) put(MenuAction.COVER, ActionItem(PrismIcons.Photo, tr(R.string.change_cover), active = c.covers.custom(c.covers.songKey(song.id)) != null, keepOpen = true) { coverPick = true })
+    if (!song.isLive) put(MenuAction.COVER, ActionItem(AurixIcons.Photo, tr(R.string.change_cover), active = c.covers.custom(c.covers.songKey(song.id)) != null, keepOpen = true) { coverPick = true })
     put(
         MenuAction.NOT_FOR_ME,
-        if (song.id in disliked) ActionItem(PrismIcons.ThumbDownFilled, tr(R.string.not_for_me), active = true, keepOpen = true) { c.library.setDisliked(song, false) }
-        else ActionItem(PrismIcons.ThumbDown, tr(R.string.not_for_me)) {
+        if (song.id in disliked) ActionItem(AurixIcons.ThumbDownFilled, tr(R.string.not_for_me), active = true, keepOpen = true) { c.library.setDisliked(song, false) }
+        else ActionItem(AurixIcons.ThumbDown, tr(R.string.not_for_me)) {
             c.library.setDisliked(song, true)
-            toast(tr(R.string.got_it_prism_will_steer_clear))
+            toast(tr(R.string.got_it_aurix_will_steer_clear))
             if (hasNext) c.player.next()
         },
     )
     // Lyrics
-    put(MenuAction.SING, ActionItem(PrismIcons.Mic, tr(R.string.sing), value = if (singOn) tr(R.string.on_2) else null, active = singOn, onClick = onSing))
-    put(MenuAction.LYRICS_SOURCE, ActionItem(PrismIcons.Lyrics, tr(R.string.lyrics_source), onClick = onLyricsSource))
-    put(MenuAction.LYRICS_TIMING, ActionItem(PrismIcons.Timer, tr(R.string.lyrics_timing), onClick = onLyricsTiming))
-    if (canSyncLyrics) put(MenuAction.SYNC_LYRICS, ActionItem(PrismIcons.Sync, tr(R.string.sync_these_lyrics), onClick = onSyncLyrics))
-    if (canShareLrclib) put(MenuAction.SHARE_LYRICS_LRCLIB, ActionItem(PrismIcons.Upload, tr(R.string.share_to_lrclib), onClick = onShareLrclib))
-    if (canSyncLyrics) put(MenuAction.REPORT_WRONG_LYRICS, ActionItem(PrismIcons.Edit, tr(R.string.report_wrong_lyrics), onClick = onReportWrongLyrics))
+    put(MenuAction.SING, ActionItem(AurixIcons.Mic, tr(R.string.sing), value = if (singOn) tr(R.string.on_2) else null, active = singOn, onClick = onSing))
+    put(MenuAction.LYRICS_SOURCE, ActionItem(AurixIcons.Lyrics, tr(R.string.lyrics_source), onClick = onLyricsSource))
+    put(MenuAction.LYRICS_TIMING, ActionItem(AurixIcons.Timer, tr(R.string.lyrics_timing), onClick = onLyricsTiming))
+    if (canSyncLyrics) put(MenuAction.SYNC_LYRICS, ActionItem(AurixIcons.Sync, tr(R.string.sync_these_lyrics), onClick = onSyncLyrics))
+    if (canShareLrclib) put(MenuAction.SHARE_LYRICS_LRCLIB, ActionItem(AurixIcons.Upload, tr(R.string.share_to_lrclib), onClick = onShareLrclib))
+    if (canSyncLyrics) put(MenuAction.REPORT_WRONG_LYRICS, ActionItem(AurixIcons.Edit, tr(R.string.report_wrong_lyrics), onClick = onReportWrongLyrics))
     items[MenuAction.TRANSLATE] = translateMenuItems(
         translating = translating,
         translateFailed = translateFailed,
@@ -262,45 +262,45 @@ fun PlayerOptionsSheet(
     // This song in Latin letters, or not (whatever Settings → Lyrics says for songs in general).
     if (romanizable) {
         val romanOn = romanizeMode(song.id) != com.aurix.studio.data.prefs.RomanizeMode.OFF
-        put(MenuAction.ROMANIZE, ActionItem(PrismIcons.Romanize, tr(R.string.romanize_lyrics), value = if (romanOn) tr(R.string.on_2) else tr(R.string.off), active = romanOn, keepOpen = true) {
+        put(MenuAction.ROMANIZE, ActionItem(AurixIcons.Romanize, tr(R.string.romanize_lyrics), value = if (romanOn) tr(R.string.on_2) else tr(R.string.off), active = romanOn, keepOpen = true) {
             c.romanizer.setOverride(song.id, !romanOn)
         })
     }
-    put(MenuAction.LYRICS_AGAIN, ActionItem(PrismIcons.Refresh, tr(R.string.download_lyrics_again)) { onRedownloadLyrics(); toast(tr(R.string.downloading_lyrics_again)) })
+    put(MenuAction.LYRICS_AGAIN, ActionItem(AurixIcons.Refresh, tr(R.string.download_lyrics_again)) { onRedownloadLyrics(); toast(tr(R.string.downloading_lyrics_again)) })
     // Into your own FLAC / MP3 file, for other players (#16).
-    if (local || c.downloads.downloads.value[song.id]?.lossless == true) put(MenuAction.LYRICS_INTO_FILE, ActionItem(PrismIcons.Download, tr(R.string.save_lyrics_into_the_file)) { c.lyricsToFiles.request(listOf(song)) })
+    if (local || c.downloads.downloads.value[song.id]?.lossless == true) put(MenuAction.LYRICS_INTO_FILE, ActionItem(AurixIcons.Download, tr(R.string.save_lyrics_into_the_file)) { c.lyricsToFiles.request(listOf(song)) })
     // Playing: first what the player's hidden parts did.
-    if (MenuAction.OPEN_LYRICS in fromPlayer) put(MenuAction.OPEN_LYRICS, ActionItem(PrismIcons.Lyrics, tr(R.string.show_lyrics), onClick = onOpenLyrics))
-    if (MenuAction.OPEN_QUEUE in fromPlayer) put(MenuAction.OPEN_QUEUE, ActionItem(PrismIcons.Queue, tr(R.string.up_next), onClick = onOpenQueue))
+    if (MenuAction.OPEN_LYRICS in fromPlayer) put(MenuAction.OPEN_LYRICS, ActionItem(AurixIcons.Lyrics, tr(R.string.show_lyrics), onClick = onOpenLyrics))
+    if (MenuAction.OPEN_QUEUE in fromPlayer) put(MenuAction.OPEN_QUEUE, ActionItem(AurixIcons.Queue, tr(R.string.up_next), onClick = onOpenQueue))
     if (MenuAction.VIDEO_SWITCH in fromPlayer && !local && (videoAvailable || videoMode)) put(
-        MenuAction.VIDEO_SWITCH, ActionItem(PrismIcons.Video, if (videoMode) tr(R.string.back_to_the_song) else tr(R.string.music_video_3), active = videoMode) { onVideoMode(!videoMode) },
+        MenuAction.VIDEO_SWITCH, ActionItem(AurixIcons.Video, if (videoMode) tr(R.string.back_to_the_song) else tr(R.string.music_video_3), active = videoMode) { onVideoMode(!videoMode) },
     )
-    if (MenuAction.PREVIOUS in fromPlayer) put(MenuAction.PREVIOUS, ActionItem(PrismIcons.Previous, tr(R.string.previous_song), keepOpen = true) { c.player.previous() })
-    if (MenuAction.NEXT in fromPlayer && hasNext) put(MenuAction.NEXT, ActionItem(PrismIcons.Next, tr(R.string.next_song), keepOpen = true) { c.player.next() })
-    if (MenuAction.EQUALIZER in fromPlayer) put(MenuAction.EQUALIZER, ActionItem(PrismIcons.Equalizer, tr(R.string.equalizer)) { onButton(PlayerButton.EQUALIZER) })
+    if (MenuAction.PREVIOUS in fromPlayer) put(MenuAction.PREVIOUS, ActionItem(AurixIcons.Previous, tr(R.string.previous_song), keepOpen = true) { c.player.previous() })
+    if (MenuAction.NEXT in fromPlayer && hasNext) put(MenuAction.NEXT, ActionItem(AurixIcons.Next, tr(R.string.next_song), keepOpen = true) { c.player.next() })
+    if (MenuAction.EQUALIZER in fromPlayer) put(MenuAction.EQUALIZER, ActionItem(AurixIcons.Equalizer, tr(R.string.equalizer)) { onButton(PlayerButton.EQUALIZER) })
     put(MenuAction.SLEEP, sleepItem)
     if (!local && !song.isLive) put(
         MenuAction.SPEED_PITCH,
         ActionItem(
-            PrismIcons.Speed, tr(R.string.speed_pitch_2),
+            AurixIcons.Speed, tr(R.string.speed_pitch_2),
             value = if (musicSpeed == 1f && musicPitch == 0) null else "${com.aurix.studio.ui.screens.speedText(musicSpeed)} · ${com.aurix.studio.ui.screens.pitchText(musicPitch)}",
             active = musicSpeed != 1f || musicPitch != 0, onClick = onSpeedPitch,
         ),
     )
     if (c.player.canLoop()) put(
         MenuAction.BEAT_LOOP,
-        ActionItem(PrismIcons.Repeat, tr(R.string.beat_loop), value = beatLoopValue(beatLoop), active = beatLoop?.toMs != null, onClick = onBeatLoop),
+        ActionItem(AurixIcons.Repeat, tr(R.string.beat_loop), value = beatLoopValue(beatLoop), active = beatLoop?.toMs != null, onClick = onBeatLoop),
     )
-    put(MenuAction.OUTPUT, ActionItem(PrismIcons.Cast, tr(R.string.play_on_a_speaker_or_tv), keepOpen = true) { outputs = true })
+    put(MenuAction.OUTPUT, ActionItem(AurixIcons.Cast, tr(R.string.play_on_a_speaker_or_tv), keepOpen = true) { outputs = true })
     // The cover fills the screen with the lyrics over it; a tap there brings this back.
     val immersive = settings.immersivePlayer
-    put(MenuAction.IMMERSIVE, ActionItem(PrismIcons.Fullscreen, tr(R.string.immersive_mode), value = if (immersive) tr(R.string.on_2) else null, active = immersive) { c.settings.setImmersivePlayer(!immersive) })
+    put(MenuAction.IMMERSIVE, ActionItem(AurixIcons.Fullscreen, tr(R.string.immersive_mode), value = if (immersive) tr(R.string.on_2) else null, active = immersive) { c.settings.setImmersivePlayer(!immersive) })
     if (!local) put(MenuAction.VIDEO_DOWNLOAD, com.aurix.studio.ui.components.videoDownloadAction(song, videos[song.id]))
-    if (!local) put(MenuAction.LISTEN_TOGETHER, ActionItem(PrismIcons.Groups, tr(R.string.listen_together), value = if (inSession) tr(R.string.on_2) else null, active = inSession) { onCollapse(); nav.go(Routes.TOGETHER) })
+    if (!local) put(MenuAction.LISTEN_TOGETHER, ActionItem(AurixIcons.Groups, tr(R.string.listen_together), value = if (inSession) tr(R.string.on_2) else null, active = inSession) { onCollapse(); nav.go(Routes.TOGETHER) })
     // Where Best part takes you in this song (also: hold the Best part button).
     if (!song.isLive) put(
         MenuAction.BEST_PART,
-        ActionItem(PrismIcons.Flame, tr(R.string.your_best_part), value = c.bestParts.mine(song.id)?.let { "%d:%02d".format(it / 60_000, it / 1000 % 60) }) { BestPartEditor.open = true },
+        ActionItem(AurixIcons.Flame, tr(R.string.your_best_part), value = c.bestParts.mine(song.id)?.let { "%d:%02d".format(it / 60_000, it / 1000 % 60) }) { BestPartEditor.open = true },
     )
     // Which video the song's loop comes from: offered for every song while Canvas uses music videos, also one with no
     // loop yet (the listener may know a video Prism didn't find or wouldn't take).
@@ -314,29 +314,29 @@ fun PlayerOptionsSheet(
     val coversKind = com.aurix.studio.data.canvas.prismCoversOn(settings)
     val canvasOn = settings.behavior.canvas.enabled
     if (canvasVideoPickShown(settings.behavior.canvas.enabled, canvasPrefs.useVideos, isSong, loopOff)) {
-        put(MenuAction.CANVAS_VIDEO, ActionItem(PrismIcons.Video, tr(R.string.canvas_pick_video), keepOpen = true) { canvasVideos = true })
+        put(MenuAction.CANVAS_VIDEO, ActionItem(AurixIcons.Video, tr(R.string.canvas_pick_video), keepOpen = true) { canvasVideos = true })
     }
     // Each switch stays after it was switched off for the song, the only way back.
     val coverSwitch = canvasCoverSwitchShown(settings.behavior.canvas.enabled, coversKind, hasCover, coverOff)
     val loopSwitch = canvasLoopSwitchShown(settings.behavior.canvas.enabled, canvasPrefs.useVideos, isSong, hasVideo, loopOff)
     if ((hasCanvas || coverSwitch || loopSwitch) && !local) {
-        if (coverSwitch) put(MenuAction.ANIMATED_COVER, canvasToggleItem(!coverOff, tr(R.string.animated_cover), PrismIcons.AnimatedCover) { c.canvas.setHidden(song.id, !coverOff) })
+        if (coverSwitch) put(MenuAction.ANIMATED_COVER, canvasToggleItem(!coverOff, tr(R.string.animated_cover), AurixIcons.AnimatedCover) { c.canvas.setHidden(song.id, !coverOff) })
         if (loopSwitch) put(MenuAction.CANVAS, canvasToggleItem(!loopOff) { c.canvas.setLoopHidden(song.id, !loopOff) })
         // A loop from the song's music video shows: another part of it, or not this video at all.
         if (shownClip != null && !loopOff) {
-            put(MenuAction.CANVAS_PART, ActionItem(PrismIcons.Carousel, tr(R.string.canvas_pick_part), keepOpen = true) { canvasParts = true })
-            put(MenuAction.CANVAS_NOT_THIS_VIDEO, ActionItem(PrismIcons.Block, tr(R.string.canvas_not_this_video)) {
+            put(MenuAction.CANVAS_PART, ActionItem(AurixIcons.Carousel, tr(R.string.canvas_pick_part), keepOpen = true) { canvasParts = true })
+            put(MenuAction.CANVAS_NOT_THIS_VIDEO, ActionItem(AurixIcons.Block, tr(R.string.canvas_not_this_video)) {
                 c.scope.launch { c.canvasClips.rejectVideo(song.id) }
             })
         }
         if (canvasUseShown(canvasOn, coversKind, canvasPrefs.useVideos, hasCover, hasVideo, coverOff, loopOff)) {
             val now = canvasUseNow(settings, clipRow)
-            put(MenuAction.CANVAS_USE, ActionItem(PrismIcons.Video, tr(R.string.canvas_use), value = canvasSourceName(now), keepOpen = true) { canvasUse = true })
+            put(MenuAction.CANVAS_USE, ActionItem(AurixIcons.Video, tr(R.string.canvas_use), value = canvasSourceName(now), keepOpen = true) { canvasUse = true })
         }
         if (known != null) put(
             MenuAction.SAVE_ANIMATED_COVER,
-            if (saved.has(song.id, cover)) ActionItem(PrismIcons.Download, tr(R.string.animated_cover_saved), active = true, keepOpen = true) { c.canvasStore.unsave(song) }
-            else ActionItem(PrismIcons.Download, tr(R.string.save_animated_cover), keepOpen = true) {
+            if (saved.has(song.id, cover)) ActionItem(AurixIcons.Download, tr(R.string.animated_cover_saved), active = true, keepOpen = true) { c.canvasStore.unsave(song) }
+            else ActionItem(AurixIcons.Download, tr(R.string.save_animated_cover), keepOpen = true) {
                 c.canvasStore.save(song)
                 toast(tr(R.string.saving_animated_covers_for_this_album))
             },
@@ -345,7 +345,7 @@ fun PlayerOptionsSheet(
     // Help
     put(MenuAction.STATS, statsItem)
     // Playback diagnostics are on (Settings → About): the listener marks the moment they heard a stutter.
-    if (settings.audioDiagnostics) put(MenuAction.MARK_STUTTER, ActionItem(PrismIcons.Info, tr(R.string.mark_a_stutter)) {
+    if (settings.audioDiagnostics) put(MenuAction.MARK_STUTTER, ActionItem(AurixIcons.Info, tr(R.string.mark_a_stutter)) {
         val at = c.player.position
         com.aurix.studio.playback.AudioDiagnostics.log(
             "mark", tr(R.string.the_listener_heard_a_stutter_in, song.title, song.artistText, song.id).format(at / 60_000, at / 1000 % 60),
@@ -357,10 +357,10 @@ fun PlayerOptionsSheet(
     var moreOpen by remember { mutableStateOf(false) }
     ActionSheet(com.aurix.studio.data.PlaylistCovers.artOf(song), onDismiss) { close ->
         ActionHeader(com.aurix.studio.data.PlaylistCovers.artOf(song), song.shown.title, song.shown.artistText) {
-            SheetIconButton(if (isLiked) PrismIcons.HeartFilled else PrismIcons.Heart, if (isLiked) tr(R.string.remove_from_liked) else tr(R.string.widget_like), active = isLiked) {
+            SheetIconButton(if (isLiked) AurixIcons.HeartFilled else AurixIcons.Heart, if (isLiked) tr(R.string.remove_from_liked) else tr(R.string.widget_like), active = isLiked) {
                 c.library.toggleLike(song)
             }
-            if (!local) SheetIconButton(PrismIcons.Share, tr(R.string.share)) { sharing = true }
+            if (!local) SheetIconButton(AurixIcons.Share, tr(R.string.share)) { sharing = true }
         }
         QuickActions(layout.tiles.mapNotNull { a -> items[a]?.firstOrNull()?.tile(a) }) { runAction(it, close) }
         val extraTranslateOff = if (MenuAction.TRANSLATE in layout.tiles) items[MenuAction.TRANSLATE]?.drop(1).orEmpty() else emptyList()
@@ -370,17 +370,17 @@ fun PlayerOptionsSheet(
         }
         // Hidden with Edit this menu: folded here, a tap away.
         if (layout.more.isNotEmpty()) {
-            val fold = ActionItem(if (moreOpen) PrismIcons.ChevronUp else PrismIcons.ChevronDown, tr(R.string.more), value = if (moreOpen) null else "${layout.more.size}", keepOpen = true) { moreOpen = !moreOpen }
+            val fold = ActionItem(if (moreOpen) AurixIcons.ChevronUp else AurixIcons.ChevronDown, tr(R.string.more), value = if (moreOpen) null else "${layout.more.size}", keepOpen = true) { moreOpen = !moreOpen }
             ActionGroup(null, listOf(fold) + if (moreOpen) layout.more.flatMap { items[it].orEmpty() } else emptyList()) { runAction(it, close) }
         }
         // The player's look, changed right here over the player ("Customize this", 1.7.3), with the whole Player page a
         // tap further; Settings → Player where there's no sheet to open. Edit this menu beside it. Both always stay.
         val customize = com.aurix.studio.ui.components.LocalCustomize.current
-        val settingsRow = ActionItem(PrismIcons.Settings, tr(R.string.player_settings)) {
+        val settingsRow = ActionItem(AurixIcons.Settings, tr(R.string.player_settings)) {
             if (customize != null) customize(com.aurix.studio.ui.components.CustomizeTarget.PLAYER, null)
             else { onCollapse(); nav.go(Routes.settings(com.aurix.studio.ui.screens.SettingsSection.PLAYER.key)) }
         }
-        val editRow = ActionItem(PrismIcons.Edit, tr(R.string.edit_this_menu), keepOpen = true) { editing = true }
+        val editRow = ActionItem(AurixIcons.Edit, tr(R.string.edit_this_menu), keepOpen = true) { editing = true }
         ActionGroup(null, listOf(settingsRow, editRow)) { runAction(it, close) }
     }
 }
@@ -409,13 +409,13 @@ internal fun translateMenuItems(
 ): List<ActionItem> = if (translating && translateFailed) {
     listOf(
         ActionItem(
-            PrismIcons.Refresh, tr(R.string.translate_lyrics),
+            AurixIcons.Refresh, tr(R.string.translate_lyrics),
             value = tr(R.string.try_again),
             keepOpen = false,
             onClick = onRetry,
         ),
         ActionItem(
-            PrismIcons.Translate, tr(R.string.turn_off_translation),
+            AurixIcons.Translate, tr(R.string.turn_off_translation),
             value = tr(R.string.off),
             keepOpen = true,
             onClick = { onSetTranslate(false) },
@@ -424,7 +424,7 @@ internal fun translateMenuItems(
 } else {
     listOf(
         ActionItem(
-            PrismIcons.Translate, tr(R.string.translate_lyrics),
+            AurixIcons.Translate, tr(R.string.translate_lyrics),
             value = if (translating) tr(R.string.into, translateInto) else tr(R.string.off),
             active = translating,
             keepOpen = true,
@@ -435,50 +435,50 @@ internal fun translateMenuItems(
 
 /** An action's icon and name in Edit this menu, whatever song is playing. */
 internal fun menuIcon(a: MenuAction): ImageVector = when (a) {
-    MenuAction.ADD_TO_PLAYLIST -> PrismIcons.PlaylistAdd
-    MenuAction.TAGS -> PrismIcons.Tag
-    MenuAction.RADIO -> PrismIcons.Radio
-    MenuAction.DOWNLOAD -> PrismIcons.Download
-    MenuAction.ALBUM -> PrismIcons.Album
-    MenuAction.ARTIST -> PrismIcons.Person
-    MenuAction.CREDITS -> PrismIcons.Info
-    MenuAction.DETAILS -> PrismIcons.Replay
-    MenuAction.VERSION -> PrismIcons.SwapVertical
-    MenuAction.COVER -> PrismIcons.Photo
-    MenuAction.NOT_FOR_ME -> PrismIcons.ThumbDown
-    MenuAction.SING -> PrismIcons.Mic
-    MenuAction.LYRICS_SOURCE -> PrismIcons.Lyrics
-    MenuAction.LYRICS_TIMING -> PrismIcons.Timer
-    MenuAction.SYNC_LYRICS -> PrismIcons.Sync
-    MenuAction.SHARE_LYRICS_LRCLIB -> PrismIcons.Upload
-    MenuAction.REPORT_WRONG_LYRICS -> PrismIcons.Edit
-    MenuAction.TRANSLATE -> PrismIcons.Translate
-    MenuAction.ROMANIZE -> PrismIcons.Romanize
-    MenuAction.LYRICS_AGAIN -> PrismIcons.Refresh
-    MenuAction.LYRICS_INTO_FILE -> PrismIcons.Download
-    MenuAction.OPEN_LYRICS -> PrismIcons.Lyrics
-    MenuAction.OPEN_QUEUE -> PrismIcons.Queue
-    MenuAction.VIDEO_SWITCH -> PrismIcons.Video
-    MenuAction.PREVIOUS -> PrismIcons.Previous
-    MenuAction.NEXT -> PrismIcons.Next
-    MenuAction.EQUALIZER -> PrismIcons.Equalizer
-    MenuAction.SLEEP -> PrismIcons.Moon
-    MenuAction.SPEED_PITCH -> PrismIcons.Speed
-    MenuAction.BEAT_LOOP -> PrismIcons.Repeat
-    MenuAction.OUTPUT -> PrismIcons.Cast
-    MenuAction.IMMERSIVE -> PrismIcons.Fullscreen
-    MenuAction.VIDEO_DOWNLOAD -> PrismIcons.Video
-    MenuAction.LISTEN_TOGETHER -> PrismIcons.Groups
-    MenuAction.BEST_PART -> PrismIcons.Flame
-    MenuAction.ANIMATED_COVER -> PrismIcons.AnimatedCover
-    MenuAction.CANVAS -> PrismIcons.Video
-    MenuAction.CANVAS_PART -> PrismIcons.Carousel
-    MenuAction.CANVAS_VIDEO -> PrismIcons.Video
-    MenuAction.CANVAS_USE -> PrismIcons.Video
-    MenuAction.CANVAS_NOT_THIS_VIDEO -> PrismIcons.Block
-    MenuAction.SAVE_ANIMATED_COVER -> PrismIcons.Download
-    MenuAction.STATS -> PrismIcons.Stats
-    MenuAction.MARK_STUTTER -> PrismIcons.Info
+    MenuAction.ADD_TO_PLAYLIST -> AurixIcons.PlaylistAdd
+    MenuAction.TAGS -> AurixIcons.Tag
+    MenuAction.RADIO -> AurixIcons.Radio
+    MenuAction.DOWNLOAD -> AurixIcons.Download
+    MenuAction.ALBUM -> AurixIcons.Album
+    MenuAction.ARTIST -> AurixIcons.Person
+    MenuAction.CREDITS -> AurixIcons.Info
+    MenuAction.DETAILS -> AurixIcons.Replay
+    MenuAction.VERSION -> AurixIcons.SwapVertical
+    MenuAction.COVER -> AurixIcons.Photo
+    MenuAction.NOT_FOR_ME -> AurixIcons.ThumbDown
+    MenuAction.SING -> AurixIcons.Mic
+    MenuAction.LYRICS_SOURCE -> AurixIcons.Lyrics
+    MenuAction.LYRICS_TIMING -> AurixIcons.Timer
+    MenuAction.SYNC_LYRICS -> AurixIcons.Sync
+    MenuAction.SHARE_LYRICS_LRCLIB -> AurixIcons.Upload
+    MenuAction.REPORT_WRONG_LYRICS -> AurixIcons.Edit
+    MenuAction.TRANSLATE -> AurixIcons.Translate
+    MenuAction.ROMANIZE -> AurixIcons.Romanize
+    MenuAction.LYRICS_AGAIN -> AurixIcons.Refresh
+    MenuAction.LYRICS_INTO_FILE -> AurixIcons.Download
+    MenuAction.OPEN_LYRICS -> AurixIcons.Lyrics
+    MenuAction.OPEN_QUEUE -> AurixIcons.Queue
+    MenuAction.VIDEO_SWITCH -> AurixIcons.Video
+    MenuAction.PREVIOUS -> AurixIcons.Previous
+    MenuAction.NEXT -> AurixIcons.Next
+    MenuAction.EQUALIZER -> AurixIcons.Equalizer
+    MenuAction.SLEEP -> AurixIcons.Moon
+    MenuAction.SPEED_PITCH -> AurixIcons.Speed
+    MenuAction.BEAT_LOOP -> AurixIcons.Repeat
+    MenuAction.OUTPUT -> AurixIcons.Cast
+    MenuAction.IMMERSIVE -> AurixIcons.Fullscreen
+    MenuAction.VIDEO_DOWNLOAD -> AurixIcons.Video
+    MenuAction.LISTEN_TOGETHER -> AurixIcons.Groups
+    MenuAction.BEST_PART -> AurixIcons.Flame
+    MenuAction.ANIMATED_COVER -> AurixIcons.AnimatedCover
+    MenuAction.CANVAS -> AurixIcons.Video
+    MenuAction.CANVAS_PART -> AurixIcons.Carousel
+    MenuAction.CANVAS_VIDEO -> AurixIcons.Video
+    MenuAction.CANVAS_USE -> AurixIcons.Video
+    MenuAction.CANVAS_NOT_THIS_VIDEO -> AurixIcons.Block
+    MenuAction.SAVE_ANIMATED_COVER -> AurixIcons.Download
+    MenuAction.STATS -> AurixIcons.Stats
+    MenuAction.MARK_STUTTER -> AurixIcons.Info
 }
 
 internal fun menuLabel(a: MenuAction): String = when (a) {
@@ -518,7 +518,7 @@ internal fun menuLabel(a: MenuAction): String = when (a) {
     MenuAction.LISTEN_TOGETHER -> tr(R.string.listen_together)
     MenuAction.BEST_PART -> tr(R.string.your_best_part)
     MenuAction.ANIMATED_COVER -> tr(R.string.animated_cover)
-    MenuAction.CANVAS -> tr(R.string.prism_canvas)
+    MenuAction.CANVAS -> tr(R.string.aurix_canvas)
     MenuAction.CANVAS_PART -> tr(R.string.canvas_pick_part)
     MenuAction.CANVAS_VIDEO -> tr(R.string.canvas_pick_video)
     MenuAction.CANVAS_USE -> tr(R.string.canvas_use)
@@ -567,7 +567,7 @@ fun MenuEditorContent(
     Column(Modifier.fillMaxWidth().testTag("menuEditor")) {
         Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(tr(R.string.edit_this_menu), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-            com.aurix.studio.ui.components.PrismTextButton(onDone) { Text(tr(R.string.done)) }
+            com.aurix.studio.ui.components.AurixTextButton(onDone) { Text(tr(R.string.done)) }
         }
         // The tiles as the menu will show them; a tap takes one off.
         com.aurix.studio.ui.screens.Label(tr(R.string.quick_tiles), info = tr(R.string.up_to_four_actions_as_tiles_at_the_top))
@@ -597,9 +597,9 @@ fun MenuEditorContent(
             }
         }
         // Player settings and this row always stay: said once, under the ⓘ of the tiles' heading.
-        if (parts.menuTiles != MenuAction.DEFAULT_TILES || parts.menuHidden.isNotEmpty()) com.aurix.studio.ui.components.PrismTextButton(
+        if (parts.menuTiles != MenuAction.DEFAULT_TILES || parts.menuHidden.isNotEmpty()) com.aurix.studio.ui.components.AurixTextButton(
             onReset, Modifier.padding(start = 20.dp, top = 10.dp),
-        ) { Text(tr(R.string.back_to_prism_s_menu)) }
+        ) { Text(tr(R.string.back_to_aurix_s_menu)) }
     }
 }
 
@@ -627,13 +627,13 @@ private fun MenuEditRow(
         }
         val pinLabel = tr(R.string.quick_tile_s, label)
         Icon(
-            if (tile) PrismIcons.PinFilled else PrismIcons.Pin, null,
+            if (tile) AurixIcons.PinFilled else AurixIcons.Pin, null,
             Modifier.size(44.dp)
                 .toggleable(tile, enabled = canTile, role = Role.Checkbox, onValueChange = onTile)
                 .semantics { contentDescription = pinLabel }
                 .padding(11.dp),
             tint = when { tile -> scheme.onSurface; canTile -> scheme.onSurfaceVariant; else -> scheme.onSurfaceVariant.copy(alpha = 0.3f) },
         )
-        com.aurix.studio.ui.components.PrismSwitch(shown, null)
+        com.aurix.studio.ui.components.AurixSwitch(shown, null)
     }
 }

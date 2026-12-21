@@ -35,7 +35,7 @@ import com.aurix.studio.data.innertube.SearchFilter
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.data.model.SongItem
 import com.aurix.studio.data.model.formatDuration
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
 import kotlinx.coroutines.Dispatchers
@@ -105,7 +105,7 @@ fun SongVersionsSheet(song: Song, onDismiss: () -> Unit) {
         }
     }
     if (choosingFile) { PhoneFilePicker(files.map { it.song }) { f -> choosingFile = false; f?.let { choose(SongVersions.Pick(it.id, fileLabel(it), it)) } }; return }
-    PrismSheet(onDismiss) { _ ->
+    AurixSheet(onDismiss) { _ ->
         Column(
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 24.dp).navigationBarsPadding(),
             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -136,7 +136,7 @@ fun SongVersionsSheet(song: Song, onDismiss: () -> Unit) {
                     Modifier.fillMaxWidth().clickable { choosingFile = true }.padding(horizontal = 22.dp, vertical = 12.dp).testTag("version:chooseFile"),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(PrismIcons.Folder, null, Modifier.size(22.dp))
+                    Icon(AurixIcons.Folder, null, Modifier.size(22.dp))
                     Spacer(Modifier.width(14.dp))
                     Text(tr(R.string.choose_a_file_on_this_phone), style = MaterialTheme.typography.bodyLarge)
                 }
@@ -144,7 +144,7 @@ fun SongVersionsSheet(song: Song, onDismiss: () -> Unit) {
             val r = found
             val listed = r?.getOrNull()?.let { SongVersions.matching(it, query) }
             when {
-                r == null -> PrismSpinner(Modifier.padding(22.dp).size(22.dp), stroke = 2.dp)
+                r == null -> AurixSpinner(Modifier.padding(22.dp).size(22.dp), stroke = 2.dp)
                 r.isFailure -> if (!filtering) Quiet(tr(R.string.couldn_t_look_for_other_versions))
                 r.getOrThrow().isEmpty() -> if (!filtering) Quiet(tr(R.string.youtube_has_no_other_version_of))
                 else -> listed.orEmpty().forEach { v ->
@@ -161,14 +161,14 @@ fun SongVersionsSheet(song: Song, onDismiss: () -> Unit) {
                     Modifier.fillMaxWidth().clickable { searchFor = words }.padding(horizontal = 22.dp, vertical = 12.dp).testTag(VERSIONS_SEARCH),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(PrismIcons.Search, null, Modifier.size(22.dp))
+                    Icon(AurixIcons.Search, null, Modifier.size(22.dp))
                     Spacer(Modifier.width(14.dp))
                     Text(tr(R.string.versions_search_youtube, words), style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 else {
                     val s = searched
                     when {
-                        s == null -> PrismSpinner(Modifier.padding(22.dp).size(22.dp), stroke = 2.dp)
+                        s == null -> AurixSpinner(Modifier.padding(22.dp).size(22.dp), stroke = 2.dp)
                         s.isFailure -> Quiet(tr(R.string.couldn_t_look_for_other_versions))
                         s.getOrThrow().isEmpty() -> Quiet(tr(R.string.no_matches))
                         else -> s.getOrThrow().forEach { v ->
@@ -206,7 +206,7 @@ private fun PhoneFilePicker(files: List<Song>, onPick: (Song?) -> Unit) {
             files.filter { f -> com.aurix.studio.data.LibrarySearch.norm("${f.title} ${f.artistText} ${f.album?.title.orEmpty()}").let { hay -> words.all { it in hay } } }.take(300)
         }
     }
-    PrismSheet({ onPick(null) }) { _ ->
+    AurixSheet({ onPick(null) }) { _ ->
         Column(Modifier.fillMaxWidth().padding(bottom = 16.dp).navigationBarsPadding().testTag("filePicker")) {
             Text(tr(R.string.choose_a_file_on_this_phone), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 22.dp))
             SearchField(query, tr(R.string.search), { query = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp))
@@ -242,6 +242,6 @@ private fun VersionRow(v: Song, tag: String?, current: Boolean, modifier: Modifi
                 style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
         }
-        if (current) Icon(PrismIcons.Check, tr(R.string.playing_this_one), Modifier.padding(start = 8.dp).size(20.dp), tint = scheme.onSurface)
+        if (current) Icon(AurixIcons.Check, tr(R.string.playing_this_one), Modifier.padding(start = 8.dp).size(20.dp), tint = scheme.onSurface)
     }
 }

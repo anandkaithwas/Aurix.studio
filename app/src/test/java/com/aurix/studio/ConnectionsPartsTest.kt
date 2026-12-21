@@ -29,7 +29,7 @@ import com.aurix.studio.ui.screens.settings.SettingsRowValue
 import com.aurix.studio.ui.screens.settings.SettingsTags
 import com.aurix.studio.ui.screens.settings.pairedDevicesValue
 import com.aurix.studio.ui.screens.settings.sharedLinkLabel
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -78,7 +78,7 @@ class ConnectionsPartsTest {
 
     private fun showLastFm() {
         compose.setContent {
-            PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
+            AurixTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
                 Box(Modifier.width(360.dp).background(MaterialTheme.colorScheme.background)) {
                     SettingsGroup(null) {
                         val d = LastFm.Options()
@@ -141,7 +141,7 @@ class ConnectionsPartsTest {
         user = "mina"
         showLastFm()
         assertEquals(listOf("Last.fm"), titles())
-        assertEquals(t(R.string.this_copy_of_prism_was_built), rows().single().config[SettingsRowValue])
+        assertEquals(t(R.string.this_copy_of_aurix_was_built), rows().single().config[SettingsRowValue])
         assertEquals(SettingsTags.ROW_LINK, rows().single().config[SemanticsProperties.TestTag])
     }
 }

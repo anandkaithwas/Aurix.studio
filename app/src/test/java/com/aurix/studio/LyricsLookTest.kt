@@ -33,8 +33,8 @@ import com.aurix.studio.ui.player.upper
 import com.aurix.studio.ui.player.withWords
 import com.aurix.studio.ui.screens.LyricsSample
 import com.aurix.studio.ui.theme.LocalAppSettings
-import com.aurix.studio.ui.theme.PrismTheme
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixTheme
+import com.aurix.studio.ui.theme.AurixTokens
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
@@ -132,7 +132,7 @@ class LyricsLookTest {
         val looks = buildList {
             LyricsStyle.entries.forEach { st -> add(st.label to lookOf(LyricsLookPrefs().startFrom(st))) }
             add("Accent sung, bold, capitals" to LyricsLook(sung = androidx.compose.ui.graphics.SolidColor(Color(0xFFFF7A59)), weight = 700, sungWeight = 900, uppercase = true))
-            add("Glow in your light, shadow" to lookOf(LyricsLookPrefs(style = LyricsStyle.GLOW, shadow = true)).copy(sung = PrismTokens.spectrum(true)))
+            add("Glow in your light, shadow" to lookOf(LyricsLookPrefs(style = LyricsStyle.GLOW, shadow = true)).copy(sung = AurixTokens.spectrum(true)))
             add("Thin, airy, faint others" to LyricsLook(weight = 200, sungWeight = 400, spacing = 1.6f, othersAlpha = 0.25f))
         }
         sheet("styles.png", looks, extraFor = "Calm")
@@ -162,7 +162,7 @@ class LyricsLookTest {
         val dark = AppSettings(themeMode = ThemeMode.DARK, reduceMotion = true)
         compose.setContent {
             CompositionLocalProvider(LocalAppSettings provides dark) {
-                PrismTheme(dark, artworkColor = null) {
+                AurixTheme(dark, artworkColor = null) {
                     Column(Modifier.width(412.dp).background(Color(0xFF0A0A0D)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         looks.forEach { (name, look) ->
                             Text(name, color = Color.White.copy(alpha = 0.7f))

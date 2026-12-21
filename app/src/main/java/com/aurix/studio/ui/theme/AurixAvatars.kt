@@ -22,7 +22,7 @@ import kotlin.math.sin
  * spectrum as a ring, the mark's bars, an aurora, a dawn and more. Drawn (any size, nothing to download), in a plain
  * [DrawScope.drawPrismAvatar] so `AvatarRenderTest` can put them all on one sheet. Ids are stored: never rename one.
  */
-enum class PrismAvatar(val id: String, val label: String) {
+enum class AurixAvatar(val id: String, val label: String) {
     PRISM("prism", tr(R.string.app_name)),
     RING("ring", tr(R.string.ring)),
     BARS("bars", tr(R.string.the_mark)),
@@ -37,7 +37,7 @@ enum class PrismAvatar(val id: String, val label: String) {
     NIGHT("night", tr(R.string.night_sky));
 
     companion object {
-        fun of(id: String?): PrismAvatar? = entries.firstOrNull { it.id == id }
+        fun of(id: String?): AurixAvatar? = entries.firstOrNull { it.id == id }
     }
 }
 
@@ -48,11 +48,11 @@ private val INK = Color(0xFF0E0C14)
 private val NIGHT_BLUE = Color(0xFF0B1230)
 
 /** Draws [avatar] filling the whole (square) area; the caller clips it to a circle. */
-fun DrawScope.drawPrismAvatar(avatar: PrismAvatar) {
+fun DrawScope.drawPrismAvatar(avatar: AurixAvatar) {
     val w = size.minDimension
     val c = Offset(size.width / 2, size.height / 2)
     when (avatar) {
-        PrismAvatar.PRISM -> {
+        AurixAvatar.PRISM -> {
             // Prism's own picture of its name: white light falls straight down into a glass prism (point down) and opens
             // out of its tip as a soft fan of color, red to violet, all inside the circle.
             drawRect(Brush.radialGradient(listOf(Color(0xFF1F1A35), Color(0xFF100D1A), Color(0xFF07060B)), Offset(c.x, c.y + w * 0.1f), w * 0.75f))
@@ -91,12 +91,12 @@ fun DrawScope.drawPrismAvatar(avatar: PrismAvatar) {
             drawLine(Color.White.copy(alpha = 0.5f), Offset(tl.x + w * 0.07f, tl.y + w * 0.035f), Offset(c.x - w * 0.06f, tl.y + w * 0.035f), w * 0.012f, StrokeCap.Round)
             drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.85f), Color.Transparent), tip, w * 0.055f), w * 0.055f, tip)
         }
-        PrismAvatar.RING -> {
+        AurixAvatar.RING -> {
             drawRect(INK)
             drawCircle(Brush.sweepGradient(HUES + HUES.first(), c), w * 0.30f, c, style = Stroke(w * 0.11f))
             drawCircle(Color.White, w * 0.06f, c)
         }
-        PrismAvatar.BARS -> {
+        AurixAvatar.BARS -> {
             drawRect(Brush.verticalGradient(listOf(Color(0xFF18141F), INK)))
             val heights = listOf(0.30f, 0.52f, 0.40f, 0.66f, 0.46f, 0.58f, 0.34f)
             val bar = w * 0.07f
@@ -107,7 +107,7 @@ fun DrawScope.drawPrismAvatar(avatar: PrismAvatar) {
                 drawRoundRect(h, Offset(c.x - total / 2 + i * (bar + gap), c.y - hh / 2), Size(bar, hh), CornerRadius(bar / 2))
             }
         }
-        PrismAvatar.AURORA -> {
+        AurixAvatar.AURORA -> {
             drawRect(INK)
             // Pools of color that add up to light where they meet (screen blending), not mud.
             listOf(Triple(0.22f, 0.30f, 6), Triple(0.75f, 0.28f, 3), Triple(0.62f, 0.76f, 0), Triple(0.22f, 0.78f, 4), Triple(0.5f, 0.5f, 2)).forEach { (x, y, i) ->
@@ -116,7 +116,7 @@ fun DrawScope.drawPrismAvatar(avatar: PrismAvatar) {
                 drawCircle(Brush.radialGradient(listOf(HUES[i], HUES[i].copy(alpha = 0f)), p, r), r, p, blendMode = androidx.compose.ui.graphics.BlendMode.Screen)
             }
         }
-        PrismAvatar.DAWN -> {
+        AurixAvatar.DAWN -> {
             drawRect(Brush.verticalGradient(listOf(Color(0xFFFFF4E8), Color(0xFFFFE3D2))))
             // The sun's rays in hue order over a horizon.
             val sun = Offset(c.x, size.height * 0.68f)
@@ -128,7 +128,7 @@ fun DrawScope.drawPrismAvatar(avatar: PrismAvatar) {
             drawRect(Color(0xFFFFE3D2), Offset(0f, sun.y), Size(size.width, size.height - sun.y))
             drawLine(Color(0xFF2A2433).copy(alpha = 0.25f), Offset(0f, sun.y), Offset(size.width, sun.y), w * 0.012f)
         }
-        PrismAvatar.SPLIT -> {
+        AurixAvatar.SPLIT -> {
             drawRect(Color.White)
             // White on the left, split into the spectrum across a diagonal.
             rotate(-30f, c) {
@@ -136,14 +136,14 @@ fun DrawScope.drawPrismAvatar(avatar: PrismAvatar) {
                 HUES.forEachIndexed { i, h -> drawRect(h, Offset(c.x, c.y - size.height * 0.8f + i * stripe), Size(size.width * 1.2f, stripe + 1f)) }
             }
         }
-        PrismAvatar.ORBIT -> {
+        AurixAvatar.ORBIT -> {
             drawRect(INK)
             HUES.forEachIndexed { i, h ->
                 drawCircle(h, w * (0.08f + i * 0.055f), c, style = Stroke(w * 0.02f))
             }
             drawCircle(Color.White, w * 0.04f, c)
         }
-        PrismAvatar.PETALS -> {
+        AurixAvatar.PETALS -> {
             drawRect(INK)
             HUES.forEachIndexed { i, h ->
                 val a = 2 * PI * i / HUES.size - PI / 2
@@ -152,7 +152,7 @@ fun DrawScope.drawPrismAvatar(avatar: PrismAvatar) {
             }
             drawCircle(Color.White.copy(alpha = 0.9f), w * 0.07f, c)
         }
-        PrismAvatar.WAVE -> {
+        AurixAvatar.WAVE -> {
             drawRect(INK)
             HUES.forEachIndexed { i, h ->
                 val y0 = size.height * (0.22f + i * 0.095f)
@@ -167,12 +167,12 @@ fun DrawScope.drawPrismAvatar(avatar: PrismAvatar) {
                 drawPath(path, h, style = Stroke(w * 0.035f, cap = StrokeCap.Round))
             }
         }
-        PrismAvatar.GLASS -> {
+        AurixAvatar.GLASS -> {
             drawRect(Brush.sweepGradient((HUES + HUES.first()).map { it.copy(alpha = 0.55f).compositeOverWhite() }, c))
             drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.85f), Color.White.copy(alpha = 0f)), c, w * 0.5f), w * 0.5f, c)
             drawCircle(Color.White.copy(alpha = 0.55f), w * 0.2f, Offset(c.x - w * 0.12f, c.y - w * 0.12f))
         }
-        PrismAvatar.MONO -> {
+        AurixAvatar.MONO -> {
             drawRect(Color(0xFFF6F6F8))
             val tri = Path().apply {
                 moveTo(c.x, c.y - w * 0.26f); lineTo(c.x + w * 0.23f, c.y + w * 0.16f); lineTo(c.x - w * 0.23f, c.y + w * 0.16f); close()
@@ -180,7 +180,7 @@ fun DrawScope.drawPrismAvatar(avatar: PrismAvatar) {
             drawPath(tri, Color(0xFF141418), style = Stroke(w * 0.03f, join = StrokeJoin.Round))
             drawLine(Brush.horizontalGradient(HUES, startX = c.x, endX = size.width), Offset(c.x + w * 0.12f, c.y - w * 0.02f), Offset(size.width, c.y + w * 0.08f), w * 0.05f)
         }
-        PrismAvatar.NIGHT -> {
+        AurixAvatar.NIGHT -> {
             drawRect(Brush.verticalGradient(listOf(NIGHT_BLUE, INK)))
             // Stars (fixed, so the picture never changes), and a shooting star in the spectrum.
             listOf(0.18f to 0.22f, 0.72f to 0.16f, 0.34f to 0.58f, 0.82f to 0.62f, 0.58f to 0.82f, 0.12f to 0.74f, 0.48f to 0.30f, 0.88f to 0.38f).forEachIndexed { i, (x, y) ->

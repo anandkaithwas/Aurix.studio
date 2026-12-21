@@ -346,7 +346,7 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
     private fun applyIcons(i: LookIcons) {
         if (i == currentIcons()) return
         IconStyle.save(app, IconWeight.entries.firstOrNull { it.name == i.weight } ?: IconWeight.REGULAR, i.rounded)
-        IconStyle.savePack(app, IconPack.entries.firstOrNull { it.name == i.pack } ?: IconPack.PRISM)
+        IconStyle.savePack(app, IconPack.entries.firstOrNull { it.name == i.pack } ?: IconPack.AURIX)
         IconStyle.saveLikeStar(app, i.likeStar)
         IconStyle.saveFill(app, com.aurix.studio.ui.theme.IconFill.entries.firstOrNull { it.name == i.fill } ?: com.aurix.studio.ui.theme.IconFill.OUTLINE)
         iconsChanged()
@@ -426,7 +426,7 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
                 }
             }
         }
-        val l = look ?: error(tr(R.string.that_file_isn_t_a_prism))
+        val l = look ?: error(tr(R.string.that_file_isn_t_a_aurix))
         val wanted = (l.photoAssets + listOfNotNull(l.font)).toSet()
         files.filterKeys { it in wanted }.forEach { (h, bytes) ->
             if (sha1(bytes) == h) { assetDir.mkdirs(); File(assetDir, h).writeBytes(bytes) }

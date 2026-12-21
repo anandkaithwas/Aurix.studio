@@ -63,6 +63,6 @@ class MoodsCache(dir: File, private val now: () -> Long = System::currentTimeMil
     companion object {
         /** A day: the page changes a few times a year. */
         const val MAX_AGE_MS = 24 * 60 * 60_000L
-        private const val TAG = "PrismMoods"
+        private const val TAG = "AurixMoods"
     }
 }

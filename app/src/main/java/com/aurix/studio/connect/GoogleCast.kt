@@ -469,7 +469,7 @@ class GoogleCastLink(
     }
 
     companion object {
-        private const val TAG = "PrismCast"
+        private const val TAG = "AurixCast"
         /** The track a device reports once another app has it: not one of Prism's. */
         const val OTHER = "googlecast://other"
 

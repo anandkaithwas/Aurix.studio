@@ -64,8 +64,8 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
     private val beatMatch = t(R.string.match_tempo_and_beats_dj_style)
     private val keepAlbums = t(R.string.keep_an_album_s_songs_whole)
     private val curve = t(R.string.how_they_cross)
-    private val speed = t(R.string.speed_when_prism_starts)
-    private val pitch = t(R.string.pitch_when_prism_starts)
+    private val speed = t(R.string.speed_when_aurix_starts)
+    private val pitch = t(R.string.pitch_when_aurix_starts)
     private val sleepFade = t(R.string.sleep_timer_fades_out)
     private val pauseFade = t(R.string.fade_on_pause_and_play)
     private val stopOnSwipe = t(R.string.stop_when_swiped_away)
@@ -365,7 +365,7 @@ class PlaybackPageTest : ListeningPageHarness(SettingsPageId.PLAYBACK) {
         var at by androidx.compose.runtime.mutableStateOf<Long?>(null)
         compose.setContent {
             androidx.compose.runtime.CompositionLocalProvider(com.aurix.studio.ui.theme.LocalContainer provides container) {
-                com.aurix.studio.ui.theme.PrismTheme(stored, artworkColor = null) {
+                com.aurix.studio.ui.theme.AurixTheme(stored, artworkColor = null) {
                     androidx.compose.runtime.CompositionLocalProvider(com.aurix.studio.ui.theme.LocalAppSettings provides stored) {
                         androidx.compose.foundation.layout.Column { com.aurix.studio.ui.screens.settings.HearItButton(at) { heard = it } }
                     }

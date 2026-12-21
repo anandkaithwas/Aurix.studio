@@ -9,7 +9,7 @@ import com.aurix.studio.data.model.speedDial
 import com.aurix.studio.data.model.speedDialOrderLine
 import com.aurix.studio.ui.theme.onSignal
 import com.aurix.studio.ui.theme.signal
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -530,7 +530,7 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
                                 SectionHeader(cfg.titled(), strapline = tr(R.string.picked_for_you), onMore = { nav.go(Routes.MOODS) })
                                 if (cfg.style != SectionStyle.GRID) StyledEntries(cfg.style, m.map { mood ->
                                     val col = com.aurix.studio.ui.theme.Studio.sleeve(Color(mood.color or 0xFF000000).lit())
-                                    HomeEntry(mood.id + mood.params, mood.title, fill = androidx.compose.ui.graphics.SolidColor(col), onFill = true, icon = PrismIcons.Mood) { openItem(mood) }
+                                    HomeEntry(mood.id + mood.params, mood.title, fill = androidx.compose.ui.graphics.SolidColor(col), onFill = true, icon = AurixIcons.Mood) { openItem(mood) }
                                 }) else LazyHorizontalGrid(
                                     GridCells.Fixed(2), Modifier.height(150.dp),
                                     contentPadding = PaddingValues(horizontal = 16.dp),
@@ -587,7 +587,7 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
                             .clickable { nav.go(Routes.CATALOGUE) }.padding(horizontal = 18.dp, vertical = 11.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(PrismIcons.Customize, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Icon(AurixIcons.Customize, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(Modifier.width(8.dp))
                         Text(tr(R.string.customize_home), style = MaterialTheme.typography.labelLarge)
                     }
@@ -616,7 +616,7 @@ private fun HomeHero(recent: List<Song>) {
             .clip(ui.card).background(deep).border(1.dp, Color(0xFF1E5B8A), ui.card),
     ) {
         Icon(
-            PrismIcons.Headphones, null,
+            AurixIcons.Headphones, null,
             Modifier.align(Alignment.CenterEnd).offset(x = 18.dp).requiredSize(190.dp),
             tint = Color(0xFF38BDF8).copy(alpha = 0.16f),
         )
@@ -648,7 +648,7 @@ private fun HomeHero(recent: List<Song>) {
                         .testTag("homePlayMusic").padding(horizontal = 22.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Icon(PrismIcons.Play, null, Modifier.size(18.dp), tint = Color.White)
+                    Icon(AurixIcons.Play, null, Modifier.size(18.dp), tint = Color.White)
                     Text(tr(R.string.home_play_music), style = MaterialTheme.typography.labelLarge, color = Color.White)
                 }
                 Row(
@@ -664,7 +664,7 @@ private fun HomeHero(recent: List<Song>) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (tick in listOf(R.string.home_check_dj_mashup, R.string.home_check_pro_equalizer, R.string.youtube)) {
                     Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                        Icon(PrismIcons.Check, null, Modifier.size(15.dp), tint = Color(0xFF38BDF8))
+                        Icon(AurixIcons.Check, null, Modifier.size(15.dp), tint = Color(0xFF38BDF8))
                         Text(tr(tick), style = MaterialTheme.typography.labelSmall, color = Color(0xFFB9D2E4), maxLines = 2)
                     }
                 }
@@ -683,10 +683,10 @@ private fun HomeFeatureTiles() {
     val ui = com.aurix.studio.ui.theme.LocalUi.current
     data class Tile(val tag: String, val title: String, val sub: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val from: Color, val to: Color, val route: String)
     val tiles = listOf(
-        Tile("homeTileDj", tr(R.string.dj_screen_title), tr(R.string.home_tile_dj_sub), PrismIcons.Turntable, Color(0xFF7C3AED), Color(0xFF3B1163), Routes.DJ),
-        Tile("homeTileYoutube", tr(R.string.youtube), tr(R.string.home_tile_youtube_sub), PrismIcons.Play, Color(0xFFDC2626), Color(0xFF7F1D1D), Routes.SEARCH),
-        Tile("homeTileEq", tr(R.string.equalizer), tr(R.string.home_tile_eq_sub), PrismIcons.Equalizer, Color(0xFF059669), Color(0xFF064E3B), Routes.EQ),
-        Tile("homeTileMashup", tr(R.string.mashup_title), tr(R.string.home_tile_mashup_sub), PrismIcons.Headphones, Color(0xFFF59E0B), Color(0xFF7C3AED), Routes.MASHUP),
+        Tile("homeTileDj", tr(R.string.dj_screen_title), tr(R.string.home_tile_dj_sub), AurixIcons.Turntable, Color(0xFF7C3AED), Color(0xFF3B1163), Routes.DJ),
+        Tile("homeTileYoutube", tr(R.string.youtube), tr(R.string.home_tile_youtube_sub), AurixIcons.Play, Color(0xFFDC2626), Color(0xFF7F1D1D), Routes.SEARCH),
+        Tile("homeTileEq", tr(R.string.equalizer), tr(R.string.home_tile_eq_sub), AurixIcons.Equalizer, Color(0xFF059669), Color(0xFF064E3B), Routes.EQ),
+        Tile("homeTileMashup", tr(R.string.mashup_title), tr(R.string.home_tile_mashup_sub), AurixIcons.Headphones, Color(0xFFF59E0B), Color(0xFF7C3AED), Routes.MASHUP),
     )
     @Composable
     fun tile(t: Tile, modifier: Modifier) {
@@ -734,10 +734,10 @@ private fun PerformanceOffer() {
         Modifier.padding(start = 16.dp, end = 16.dp, top = ui.gap(14.dp)).fillMaxWidth().pane(ui.tile).padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(PrismIcons.Speed, null, tint = MaterialTheme.colorScheme.onSurface)
+            Icon(AurixIcons.Speed, null, tint = MaterialTheme.colorScheme.onSurface)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
-                Text(tr(R.string.make_prism_lighter_on_this_phone), style = MaterialTheme.typography.titleSmall)
+                Text(tr(R.string.make_aurix_lighter_on_this_phone), style = MaterialTheme.typography.titleSmall)
                 Text(
                     tr(R.string.performance_mode_pauses_blur_moving_backgrounds),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -745,8 +745,8 @@ private fun PerformanceOffer() {
             }
         }
         Row(Modifier.align(Alignment.End)) {
-            com.aurix.studio.ui.components.PrismTextButton(onClick = { c.settings.setPerformanceOffered() }) { Text(tr(R.string.no_thanks)) }
-            com.aurix.studio.ui.components.PrismTextButton(onClick = { c.settings.setPerformanceMode(true) }) { Text(tr(R.string.turn_on)) }
+            com.aurix.studio.ui.components.AurixTextButton(onClick = { c.settings.setPerformanceOffered() }) { Text(tr(R.string.no_thanks)) }
+            com.aurix.studio.ui.components.AurixTextButton(onClick = { c.settings.setPerformanceMode(true) }) { Text(tr(R.string.turn_on)) }
         }
     }
 }
@@ -759,7 +759,7 @@ private fun OfflineNote() {
         Modifier.padding(start = 16.dp, end = 16.dp, top = ui.gap(14.dp)).fillMaxWidth().pane(ui.tile).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(PrismIcons.CloudOff, null, tint = MaterialTheme.colorScheme.onSurface)
+        Icon(AurixIcons.CloudOff, null, tint = MaterialTheme.colorScheme.onSurface)
         Spacer(Modifier.width(14.dp))
         Column {
             Text(tr(R.string.you_re_offline), style = MaterialTheme.typography.titleSmall)
@@ -859,12 +859,12 @@ private fun HomeTopRow(greeting: String, today: String, showGreeting: Boolean) {
         } else Spacer(Modifier.weight(1f))
         // The AI DJ is a tab; with that tab turned off it's a tap away up here.
         if (com.aurix.studio.data.prefs.NavTab.DJ !in settings.navTabs) {
-            com.aurix.studio.ui.components.RoundAction(PrismIcons.Turntable, tr(R.string.dj_screen_title)) { nav.go(Routes.DJ) }
+            com.aurix.studio.ui.components.RoundAction(AurixIcons.Turntable, tr(R.string.dj_screen_title)) { nav.go(Routes.DJ) }
             if (settings.home.customizeTopButton) Spacer(Modifier.width(8.dp))
         }
         // No Podcasts button for now (to revisit in a later update): the top of Home is Customize and the account.
         if (settings.home.customizeTopButton) {
-            com.aurix.studio.ui.components.RoundAction(PrismIcons.Customize, tr(R.string.customize_home_2)) { nav.go(Routes.CATALOGUE) }
+            com.aurix.studio.ui.components.RoundAction(AurixIcons.Customize, tr(R.string.customize_home_2)) { nav.go(Routes.CATALOGUE) }
         }
         Spacer(Modifier.width(8.dp))
         // 1.8.8: with no Settings tab in the bar, this is where the coach's "Everything can look your way" points.
@@ -914,7 +914,7 @@ private fun ContinueDeck() {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 val ink = com.aurix.studio.ui.theme.Studio.inkOn(lamp)
-                Icon(PrismIcons.Play, null, Modifier.size(22.dp), tint = ink)
+                Icon(AurixIcons.Play, null, Modifier.size(22.dp), tint = ink)
                 Spacer(Modifier.width(6.dp))
                 Text(tr(R.string.widget_play), style = MaterialTheme.typography.titleSmall, color = ink, maxLines = 1)
             }
@@ -959,12 +959,12 @@ internal fun UpdateBanner(inSettings: Boolean = false) {
     val ink = scheme.onSurface
     val (title, detail) = when (val p = progress) {
         is com.aurix.studio.data.UpdateProgress.Downloading ->
-            tr(R.string.downloading_prism, u.version) to (p.fraction?.let { "${(it * 100).toInt()}%" } ?: tr(R.string.starting_2))
-        com.aurix.studio.data.UpdateProgress.Installing -> tr(R.string.installing_prism, u.version) to tr(R.string.confirm_in_android_s_installer)
+            tr(R.string.downloading_aurix, u.version) to (p.fraction?.let { "${(it * 100).toInt()}%" } ?: tr(R.string.starting_2))
+        com.aurix.studio.data.UpdateProgress.Installing -> tr(R.string.installing_aurix, u.version) to tr(R.string.confirm_in_android_s_installer)
         is com.aurix.studio.data.UpdateProgress.Failed -> tr(R.string.update_didn_t_finish) to tr(R.string.tap_to_try_again_2, p.message)
-        com.aurix.studio.data.UpdateProgress.NeedsPermission -> tr(R.string.allow_prism_to_install_updates) to tr(R.string.turn_on_allow_from_this_source)
-        com.aurix.studio.data.UpdateProgress.Idle -> tr(R.string.prism_is_available, u.version) to tr(R.string.tap_to_update)
-        is com.aurix.studio.data.UpdateProgress.NewSignature -> tr(R.string.prism_needs_a_reinstall, u.version) to tr(R.string.tap_to_move_over_your_things)
+        com.aurix.studio.data.UpdateProgress.NeedsPermission -> tr(R.string.allow_aurix_to_install_updates) to tr(R.string.turn_on_allow_from_this_source)
+        com.aurix.studio.data.UpdateProgress.Idle -> tr(R.string.aurix_is_available, u.version) to tr(R.string.tap_to_update)
+        is com.aurix.studio.data.UpdateProgress.NewSignature -> tr(R.string.aurix_needs_a_reinstall, u.version) to tr(R.string.tap_to_move_over_your_things)
     }
     Column(
         Modifier.padding(start = 16.dp, end = 16.dp, top = if (inSettings) 4.dp else ui.gap(14.dp), bottom = if (inSettings) 8.dp else 0.dp)
@@ -980,16 +980,16 @@ internal fun UpdateBanner(inSettings: Boolean = false) {
             },
     ) {
         Row(Modifier.padding(start = 16.dp, top = 6.dp, bottom = 6.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(PrismIcons.Update, null, tint = ink)
+            Icon(AurixIcons.Update, null, tint = ink)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f).padding(vertical = if (busy) 10.dp else 0.dp)) {
                 Text(title, style = MaterialTheme.typography.titleSmall, color = ink)
                 Text(detail, style = MaterialTheme.typography.bodySmall, color = ink.copy(alpha = 0.8f))
             }
-            if (!busy && !inSettings) IconButton(onClick = { c.updates.dismiss() }) { Icon(PrismIcons.Close, tr(R.string.dismiss), tint = ink) }
+            if (!busy && !inSettings) IconButton(onClick = { c.updates.dismiss() }) { Icon(AurixIcons.Close, tr(R.string.dismiss), tint = ink) }
         }
         (progress as? com.aurix.studio.data.UpdateProgress.Downloading)?.let { p ->
-            com.aurix.studio.ui.components.PrismProgressBar(p.fraction?.let { f -> { f } }, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp))
+            com.aurix.studio.ui.components.AurixProgressBar(p.fraction?.let { f -> { f } }, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp))
         }
     }
 }
@@ -1005,14 +1005,14 @@ private fun GreetingSection(cfg: HomeSectionConfig, recent: List<Song>) {
     val tiles = buildList {
         settings.home.shortcuts.forEach { sc ->
             val (icon, route) = when (sc) {
-                HomeShortcut.LIKED -> PrismIcons.HeartFilled to Routes.liked()
-                HomeShortcut.DOWNLOADS -> PrismIcons.DownloadDone to Routes.DOWNLOADS
-                HomeShortcut.DJ -> PrismIcons.Turntable to Routes.DJ
-                HomeShortcut.LIBRARY -> PrismIcons.LibraryFilled to Routes.LIBRARY
-                HomeShortcut.MOODS -> PrismIcons.Mood to Routes.MOODS
-                HomeShortcut.SEARCH -> PrismIcons.Search to Routes.SEARCH
-                HomeShortcut.EQUALIZER -> PrismIcons.Equalizer to Routes.EQ
-                HomeShortcut.TOGETHER -> PrismIcons.Groups to Routes.TOGETHER
+                HomeShortcut.LIKED -> AurixIcons.HeartFilled to Routes.liked()
+                HomeShortcut.DOWNLOADS -> AurixIcons.DownloadDone to Routes.DOWNLOADS
+                HomeShortcut.DJ -> AurixIcons.Turntable to Routes.DJ
+                HomeShortcut.LIBRARY -> AurixIcons.LibraryFilled to Routes.LIBRARY
+                HomeShortcut.MOODS -> AurixIcons.Mood to Routes.MOODS
+                HomeShortcut.SEARCH -> AurixIcons.Search to Routes.SEARCH
+                HomeShortcut.EQUALIZER -> AurixIcons.Equalizer to Routes.EQ
+                HomeShortcut.TOGETHER -> AurixIcons.Groups to Routes.TOGETHER
             }
             val playable = when (sc) {
                 HomeShortcut.LIKED -> Playable.Liked
@@ -1022,7 +1022,7 @@ private fun GreetingSection(cfg: HomeSectionConfig, recent: List<Song>) {
             add(Tile(sc.label, icon, null, playable) { nav.go(route) })
         }
         settings.home.playlists.forEach { pin ->
-            val prism = pin.id.startsWith(com.aurix.studio.data.PrismLibrary.PREFIX)
+            val prism = pin.id.startsWith(com.aurix.studio.data.AurixLibrary.PREFIX)
             // A deleted Prism playlist's pin has nothing to open.
             if (prism && prismLists.none { it.id == pin.id }) return@forEach
             // A Prism playlist shows its current name and cover (it changes on the phone; the pin keeps a copy).
@@ -1246,7 +1246,7 @@ internal fun SpeedDialPages(items: List<BrowseItem>, open: (BrowseItem) -> Unit,
     var held by remember { mutableStateOf<Pair<BrowseItem, com.aurix.studio.ui.components.Playable>?>(null) }
     held?.let { (item, pl) ->
         com.aurix.studio.ui.components.PlayActionsSheet(
-            pl, extra = listOf(com.aurix.studio.ui.components.SheetItem(PrismIcons.Hidden, tr(R.string.remove_from_speed_dial)) { onRemove?.invoke(item) }),
+            pl, extra = listOf(com.aurix.studio.ui.components.SheetItem(AurixIcons.Hidden, tr(R.string.remove_from_speed_dial)) { onRemove?.invoke(item) }),
         ) { held = null }
     }
     val menuFor: (BrowseItem, com.aurix.studio.ui.components.Playable) -> Unit = { item, pl -> if (onRemove != null) held = item to pl else plainMenu(pl) }
@@ -1300,7 +1300,7 @@ private fun SpeedDialTile(item: BrowseItem, modifier: Modifier, shape: androidx.
     ) {
         if (round) Artwork(
             LocalContainer.current.covers.art(item), Modifier.fillMaxSize().padding(10.dp), CircleShape, size = 400,
-            placeholderIcon = PrismIcons.Person,
+            placeholderIcon = AurixIcons.Person,
         ) else Artwork(LocalContainer.current.covers.art(item), Modifier.fillMaxSize(), RoundedCornerShape(0.dp), size = 400)
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.75f))))
         Text(
@@ -1341,7 +1341,7 @@ internal fun HeroRow(items: List<BrowseItem>, open: (BrowseItem) -> Unit) {
                         Modifier.size(48.dp).clip(ui.key).background(MaterialTheme.colorScheme.signal).clickable { play(item) },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(PrismIcons.Play, tr(R.string.widget_play), tint = MaterialTheme.colorScheme.onSignal)
+                        Icon(AurixIcons.Play, tr(R.string.widget_play), tint = MaterialTheme.colorScheme.onSignal)
                     }
                 }
             }
@@ -1368,7 +1368,7 @@ private fun TopGenresSection(cfg: HomeSectionConfig) {
     if (cfg.style != SectionStyle.GRID) {
         StyledEntries(cfg.style, genres.mapIndexed { i, (g, n) ->
             val col = com.aurix.studio.ui.theme.Studio.sleeve(Color(palette[i % palette.size]).lit())
-            HomeEntry("genre:$g", g, com.aurix.studio.data.model.songCount(n), icon = PrismIcons.Category,
+            HomeEntry("genre:$g", g, com.aurix.studio.data.model.songCount(n), icon = AurixIcons.Category,
                 fill = androidx.compose.ui.graphics.SolidColor(col), onFill = true) { nav.go(Routes.liked(g)) }
         })
         return

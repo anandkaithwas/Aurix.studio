@@ -17,7 +17,7 @@ import com.aurix.studio.data.SelfTestChecks
 import com.aurix.studio.data.SelfTestRow
 import com.aurix.studio.data.SelfTestText
 import com.aurix.studio.tr
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 
 /**
  * "Is playback working?" (1.8.7, plan §9): the sheet the Diagnostics row opens. It runs [checks] at once, one after
@@ -56,8 +56,8 @@ internal fun SelfTestSheet(checks: () -> List<SelfTestCheck>, share: (String) ->
  * A16, 2026-11-15: "Works" and "Problem" were the same grey line).
  */
 internal fun selfTestIcon(status: CheckStatus) = when (status) {
-    CheckStatus.OK -> PrismIcons.Check
-    CheckStatus.PROBLEM -> PrismIcons.Close
-    CheckStatus.SKIPPED -> PrismIcons.Remove
-    CheckStatus.WAITING, CheckStatus.RUNNING -> PrismIcons.Sync
+    CheckStatus.OK -> AurixIcons.Check
+    CheckStatus.PROBLEM -> AurixIcons.Close
+    CheckStatus.SKIPPED -> AurixIcons.Remove
+    CheckStatus.WAITING, CheckStatus.RUNNING -> AurixIcons.Sync
 }

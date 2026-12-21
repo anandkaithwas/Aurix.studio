@@ -40,7 +40,7 @@ import com.aurix.studio.ui.screens.SettingsIndex
 import com.aurix.studio.ui.screens.StoredSettings
 import com.aurix.studio.ui.screens.settings.CanvasOptions
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -139,7 +139,7 @@ class PlayerBatchBTest {
         compose.setContent {
             val nav = Navigator(rememberNavController(), openPlayer = {})
             CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav) {
-                PrismTheme(AppSettings(), artworkColor = null) {
+                AurixTheme(AppSettings(), artworkColor = null) {
                     StoredSettings {
                         Column { CustomizePlayerGroups() }
                     }
@@ -179,7 +179,7 @@ class PlayerBatchBTest {
         compose.setContent {
             val nav = Navigator(rememberNavController(), openPlayer = {})
             CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav) {
-                PrismTheme(AppSettings(), artworkColor = null) {
+                AurixTheme(AppSettings(), artworkColor = null) {
                     StoredSettings {
                         Column { CanvasOptions() }
                     }

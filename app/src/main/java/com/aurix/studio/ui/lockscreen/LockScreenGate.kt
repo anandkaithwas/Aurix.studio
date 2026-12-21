@@ -90,7 +90,7 @@ internal object LockScreenRules {
  */
 class LockScreenGate(private val context: Context, private val settings: Flow<AppSettings>, private val player: Player, private val scope: CoroutineScope) : Player.Listener {
     companion object {
-        const val TAG = "PrismLock"
+        const val TAG = "AurixLock"
         private const val CHANNEL = "lock_screen"
         private const val FALLBACK_ID = 7711
 

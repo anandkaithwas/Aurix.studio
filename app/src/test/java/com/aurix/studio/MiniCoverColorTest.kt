@@ -29,7 +29,7 @@ import com.aurix.studio.ui.screens.settings.TabsMiniPlayerPage
 import com.aurix.studio.ui.screens.settings.miniFillShown
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -54,7 +54,7 @@ import java.io.File
 @Config(sdk = [34], qualifiers = "w400dp-h800dp-xhdpi")
 class MiniCoverColorTest {
     @get:Rule val compose = createComposeRule()
-    private val c get() = androidx.test.core.app.ApplicationProvider.getApplicationContext<PrismApp>().container
+    private val c get() = androidx.test.core.app.ApplicationProvider.getApplicationContext<AurixApp>().container
     private val cover = "https://example.com/cover601.jpg"
     private val red = Color(0xFFE53935)
 
@@ -86,7 +86,7 @@ class MiniCoverColorTest {
                     view = base.view.copy(miniCoverColor = t),
                 )
                 CompositionLocalProvider(LocalContainer provides c) {
-                    PrismTheme(s, artworkColor = null) {
+                    AurixTheme(s, artworkColor = null) {
                         CompositionLocalProvider(LocalAppSettings provides s) {
                             Box(Modifier.width(400.dp).padding(8.dp).testTag("mini")) { MiniPlayer(onOpen = {}) }
                         }

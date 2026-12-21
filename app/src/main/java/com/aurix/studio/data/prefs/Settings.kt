@@ -81,7 +81,7 @@ enum class HomeShortcut(val label: String) {
 data class PinnedPlaylist(val id: String, val title: String, val thumbnail: String? = null)
 
 /** Where Autoplay finds what to play next. */
-enum class AutoplaySource(val label: String) { MIXED(tr(R.string.both)), YOURS(tr(R.string.your_music)), YOUTUBE(tr(R.string.prism_music)) }
+enum class AutoplaySource(val label: String) { MIXED(tr(R.string.both)), YOURS(tr(R.string.your_music)), YOUTUBE(tr(R.string.aurix_music)) }
 
 /** #461 (1.8.8.5): how much of your own music [AutoplaySource.MIXED] mixes in: about two in five (as before), or one in five. */
 enum class OwnInMix(val label: String) { SOME(tr(R.string.own_in_mix_some)), LITTLE(tr(R.string.own_in_mix_little)) }
@@ -100,7 +100,7 @@ enum class SectionStyle(val label: String) { CAROUSEL(tr(R.string.carousel)), GR
  * looks the same on every phone; [face] is the typeface's own name. SERIF and MONO keep their stored names.
  */
 enum class FontChoice(val label: String, val face: String? = null) {
-    PRISM(tr(R.string.prism_s_own), tr(R.string.manrope)), CLEAN(tr(R.string.clean), tr(R.string.manrope)), GEOMETRIC(tr(R.string.geometric), tr(R.string.plus_jakarta_sans)), AIRY(tr(R.string.airy), tr(R.string.urbanist)),
+    PRISM(tr(R.string.aurix_s_own), tr(R.string.manrope)), CLEAN(tr(R.string.clean), tr(R.string.manrope)), GEOMETRIC(tr(R.string.geometric), tr(R.string.plus_jakarta_sans)), AIRY(tr(R.string.airy), tr(R.string.urbanist)),
     ROUNDED(tr(R.string.rounded), tr(R.string.nunito)), SERIF(tr(R.string.editorial), tr(R.string.fraunces)), MONO(tr(R.string.mono), tr(R.string.geist_mono)),
     /** Made to be told apart at a glance: low vision (1.7.7). */
     LEGIBLE(tr(R.string.legible), tr(R.string.atkinson_hyperlegible)),
@@ -795,7 +795,7 @@ enum class LockPaused(val label: String) {
 }
 
 /** Whose Quick picks Home shows (#349). */
-enum class QuickPicksSource(val label: String) { PRISM(tr(R.string.quick_picks_from_prism)), YOUTUBE(tr(R.string.quick_picks_from_youtube)) }
+enum class QuickPicksSource(val label: String) { PRISM(tr(R.string.quick_picks_from_aurix)), YOUTUBE(tr(R.string.quick_picks_from_youtube)) }
 
 /**
  * Explicit songs (#216, 1.8.1): YouTube Music marks them "E". [SHOW] is as before; [SKIP] leaves them out of what plays
@@ -846,7 +846,7 @@ data class TvPrefs(
 }
 
 /** Picture-in-picture for a playing video (1.7.8, #167). */
-enum class PipMode(val label: String) { AUTO(tr(R.string.when_you_leave_prism)), MENU(tr(R.string.only_with_its_button)) }
+enum class PipMode(val label: String) { AUTO(tr(R.string.when_you_leave_aurix)), MENU(tr(R.string.only_with_its_button)) }
 
 /** What Home's Recently played lists (1.7.8, #196). */
 enum class RecentShows(val label: String) { SONGS(tr(R.string.songs)), COLLECTIONS(tr(R.string.albums_playlists)) }
@@ -1341,7 +1341,7 @@ enum class ScrubberColor(val label: String) { SPECTRUM(tr(R.string.your_light)),
 
 /** How the line being sung is drawn. [PRISM] is the lyrics as 1.7 drew them. */
 enum class LyricsStyle(val label: String, val note: String) {
-    PRISM(tr(R.string.prism_s_own), tr(R.string.each_word_grows_bolder_as_it)),
+    PRISM(tr(R.string.aurix_s_own), tr(R.string.each_word_grows_bolder_as_it)),
     KARAOKE(tr(R.string.classic_karaoke), tr(R.string.color_fills_the_words_as_they)),
     CARD(tr(R.string.bold_card), tr(R.string.big_bold_lines_on_the_cover)),
     GLOW(tr(R.string.glow), tr(R.string.the_sung_words_glow)),
@@ -1350,7 +1350,7 @@ enum class LyricsStyle(val label: String, val note: String) {
 }
 
 /** What the player's volume slider changes (#116): the phone's media volume (as before), or Prism's own. */
-enum class VolumeControl(val label: String) { PHONE(tr(R.string.the_phone_s_volume)), PRISM(tr(R.string.prism_s_own_volume)) }
+enum class VolumeControl(val label: String) { PHONE(tr(R.string.the_phone_s_volume)), PRISM(tr(R.string.aurix_s_own_volume)) }
 
 /** A color for lyrics: white, your light, the accent, the cover's, or one of your own. */
 enum class LyricsColor(val label: String) { WHITE(tr(R.string.white)), SPECTRUM(tr(R.string.your_light)), ACCENT(tr(R.string.accent)), COVER(tr(R.string.from_the_cover)), CUSTOM(tr(R.string.your_color)) }
@@ -3358,7 +3358,7 @@ class SettingsRepository(
                         batch += w.block
                     }
                     runCatching { context.dataStore.edit { p -> batch.forEach { b -> runCatching { b(p) } } } }
-                        .onFailure { android.util.Log.w("PrismSettings", "a settings write failed", it) }
+                        .onFailure { android.util.Log.w("AurixSettings", "a settings write failed", it) }
                 }
             } finally {
                 next?.done?.completeExceptionally(WriterGone())

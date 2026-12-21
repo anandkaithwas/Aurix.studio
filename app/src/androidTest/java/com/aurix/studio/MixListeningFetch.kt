@@ -78,7 +78,7 @@ class MixListeningFetch {
     }
 
     companion object {
-        private const val TAG = "PrismListen"
+        private const val TAG = "AurixListen"
         const val OUT = "/sdcard/prism-tests/listening"
 
         /** plan-mix.md §3.4: the owner's ten pairs (ending song, next song), each as (title, artist). */

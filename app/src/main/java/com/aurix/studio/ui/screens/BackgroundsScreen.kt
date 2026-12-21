@@ -2,10 +2,10 @@ package com.aurix.studio.ui.screens
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.ui.components.PrismSlider
-import com.aurix.studio.ui.components.PrismSwitch
-import com.aurix.studio.ui.components.PrismTextButton
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.components.AurixSlider
+import com.aurix.studio.ui.components.AurixSwitch
+import com.aurix.studio.ui.components.AurixTextButton
+import com.aurix.studio.ui.theme.AurixIcons
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -145,7 +145,7 @@ fun BackgroundsScreen(bottomPadding: Dp, forPlayer: Boolean = false) {
                             Text(tr(R.string.same_as_home), style = MaterialTheme.typography.bodyLarge)
                             Text(tr(R.string.the_player_follows_home_s_background), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        PrismSwitch(own == null, null)
+                        AurixSwitch(own == null, null)
                     }
                 }
             }
@@ -156,12 +156,12 @@ fun BackgroundsScreen(bottomPadding: Dp, forPlayer: Boolean = false) {
                             Text(tr(R.string.same_on_every_screen), style = MaterialTheme.typography.bodyLarge)
                             Text(tr(R.string.home_search_library_replay_and_settings), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        PrismSwitch(everywhere, { everywhere = it })
+                        AurixSwitch(everywhere, { everywhere = it })
                     }
                     if (!everywhere) LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         rowItems(BackdropScreen.entries) { sc ->
                             val (st, _) = Backdrop.parse(s.backdrops[sc.name])
-                            com.aurix.studio.ui.components.PrismChip(sc == screen, { screen = sc }, if (st == Backdrop.DEFAULT) sc.label else "${sc.label} · ${st.label}")
+                            com.aurix.studio.ui.components.AurixChip(sc == screen, { screen = sc }, if (st == Backdrop.DEFAULT) sc.label else "${sc.label} · ${st.label}")
                         }
                     }
                 }
@@ -196,7 +196,7 @@ fun BackgroundsScreen(bottomPadding: Dp, forPlayer: Boolean = false) {
                         Modifier.fillMaxWidth().aspectRatio(0.62f).clip(ui.card)
                             // The picked one is ringed in split light.
                             .then(
-                                if (selected) Modifier.border(2.5.dp, com.aurix.studio.ui.theme.PrismTokens.spectrum, ui.card)
+                                if (selected) Modifier.border(2.5.dp, com.aurix.studio.ui.theme.AurixTokens.spectrum, ui.card)
                                 else Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f), ui.card)
                             )
                             .clickable {
@@ -228,11 +228,11 @@ fun BackgroundsScreen(bottomPadding: Dp, forPlayer: Boolean = false) {
                         }
                         // On a solid color the text and glass are the ones that read on that color, as on the screen.
                         if (style == Backdrop.COLOR) com.aurix.studio.ui.theme.SolidInk(Color(solidNow)) { hint() } else hint()
-                        if (style == Backdrop.PHOTO && photo == null) Icon(PrismIcons.Photo, null, Modifier.size(30.dp), tint = MaterialTheme.colorScheme.onSurface)
+                        if (style == Backdrop.PHOTO && photo == null) Icon(AurixIcons.Photo, null, Modifier.size(30.dp), tint = MaterialTheme.colorScheme.onSurface)
                         if (selected) Box(
-                            Modifier.align(Alignment.TopEnd).padding(6.dp).size(22.dp).clip(CircleShape).background(com.aurix.studio.ui.theme.PrismTokens.spectrumRing()),
+                            Modifier.align(Alignment.TopEnd).padding(6.dp).size(22.dp).clip(CircleShape).background(com.aurix.studio.ui.theme.AurixTokens.spectrumRing()),
                             contentAlignment = Alignment.Center,
-                        ) { Icon(PrismIcons.Check, null, Modifier.size(15.dp), tint = Color.White) }
+                        ) { Icon(AurixIcons.Check, null, Modifier.size(15.dp), tint = Color.White) }
                     }
                     Spacer(Modifier.height(6.dp))
                     Text(style.label, style = MaterialTheme.typography.labelLarge)
@@ -249,13 +249,13 @@ fun BackgroundsScreen(bottomPadding: Dp, forPlayer: Boolean = false) {
                         Text("${kotlin.math.round(dim / 0.8f * 100).toInt()}%", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Text(tr(R.string.how_much_the_theme_color_washes), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    PrismSlider(dim, { dim = it }, valueRange = 0f..0.8f, onValueChangeFinished = { c.settings.setBackdropDim(dim) })
+                    AurixSlider(dim, { dim = it }, valueRange = 0f..0.8f, onValueChangeFinished = { c.settings.setBackdropDim(dim) })
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text(tr(R.string.gentle_motion), style = MaterialTheme.typography.bodyLarge)
                             Text(tr(R.string.color_fields_drift_waves_roll_and), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        PrismSwitch(s.backdropMotion, { c.settings.setBackdropMotion(it) })
+                        AurixSwitch(s.backdropMotion, { c.settings.setBackdropMotion(it) })
                     }
                     // #283 (1.8.1): while a screen uses "Now playing", its cover can fade into the next song's.
                     if (s.backdrops.values.any { Backdrop.parse(it).first == Backdrop.ARTWORK }) Row(verticalAlignment = Alignment.CenterVertically) {
@@ -263,9 +263,9 @@ fun BackgroundsScreen(bottomPadding: Dp, forPlayer: Boolean = false) {
                             Text(tr(R.string.now_playing_background_fades), style = MaterialTheme.typography.bodyLarge)
                             Text(tr(R.string.now_playing_background_fades_detail), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        PrismSwitch(s.view.backdropFade, { c.settings.setBackdropFade(it) }, Modifier.testTag("backdropFade"))
+                        AurixSwitch(s.view.backdropFade, { c.settings.setBackdropFade(it) }, Modifier.testTag("backdropFade"))
                     }
-                    if (s.backdrops.isNotEmpty()) PrismTextButton(onClick = { c.settings.setBackdrops(emptyMap()) }, Modifier.align(Alignment.End)) { Text(tr(R.string.reset_all_to_ambient)) }
+                    if (s.backdrops.isNotEmpty()) AurixTextButton(onClick = { c.settings.setBackdrops(emptyMap()) }, Modifier.align(Alignment.End)) { Text(tr(R.string.reset_all_to_ambient)) }
                 }
             }
     }

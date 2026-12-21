@@ -71,7 +71,7 @@ import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalWindowLayout
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.theme.rememberHaptics
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -294,7 +294,7 @@ private fun WideCover(
         } else {
             Box(Modifier.fillMaxSize().shadow(10.dp, shape).clip(shape).background(Color.Black.copy(alpha = 0.18f)), contentAlignment = Alignment.Center) {
                 if (song.isLocal) com.aurix.studio.ui.components.LocalCoverFill(song)
-                else Icon(PrismIcons.Song, null, tint = Color.White.copy(alpha = 0.35f), modifier = Modifier.size(40.dp))
+                else Icon(AurixIcons.Song, null, tint = Color.White.copy(alpha = 0.35f), modifier = Modifier.size(40.dp))
                 AsyncImage(artRequest, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 1f - canvasCover })
                 canvas?.let { clip -> CanvasPlayer(clip, canvasSaved, isPlaying, Modifier.fillMaxSize(), onCoverChanged = { canvasCover = it }, hold = covered) }
             }
@@ -313,7 +313,7 @@ private fun PaneTabs(pane: PlayerPane, onPane: (PlayerPane) -> Unit, modifier: M
             Box(
                 Modifier.clip(RoundedCornerShape(50))
                     .background(if (on) Color.White.copy(alpha = 0.18f) else Color.Transparent)
-                    .then(if (on) Modifier.border(1.2.dp, com.aurix.studio.ui.theme.PrismTokens.spectrum, RoundedCornerShape(50)) else Modifier)
+                    .then(if (on) Modifier.border(1.2.dp, com.aurix.studio.ui.theme.AurixTokens.spectrum, RoundedCornerShape(50)) else Modifier)
                     .clickable(onClickLabel = p.label) { haptics.tick(); onPane(p) }
                     .padding(horizontal = 16.dp, vertical = 7.dp),
             ) {
@@ -364,7 +364,7 @@ internal fun PlayerCredits(song: Song, onMore: () -> Unit, onCollapse: () -> Uni
                 )
                 DropdownMenu(pickArtist, { pickArtist = false }) {
                     linked.forEach { a ->
-                        DropdownMenuItem({ Text(a.name) }, { pickArtist = false; onCollapse(); nav.go(Routes.artist(a)) }, leadingIcon = { Icon(PrismIcons.Person, null) })
+                        DropdownMenuItem({ Text(a.name) }, { pickArtist = false; onCollapse(); nav.go(Routes.artist(a)) }, leadingIcon = { Icon(AurixIcons.Person, null) })
                     }
                 }
             }
@@ -372,9 +372,9 @@ internal fun PlayerCredits(song: Song, onMore: () -> Unit, onCollapse: () -> Uni
         Spacer(Modifier.width(10.dp))
         val isLiked = song.id in liked
         if (heart) {
-            CircleGlyph(if (isLiked) PrismIcons.HeartFilled else PrismIcons.Heart, if (isLiked) tr(R.string.remove_from_liked) else tr(R.string.widget_like), isLiked) { c.library.toggleLike(song) }
+            CircleGlyph(if (isLiked) AurixIcons.HeartFilled else AurixIcons.Heart, if (isLiked) tr(R.string.remove_from_liked) else tr(R.string.widget_like), isLiked) { c.library.toggleLike(song) }
             Spacer(Modifier.width(8.dp))
         }
-        if (settings.showsMenuButton(wide = true)) CircleGlyph(PrismIcons.More, tr(R.string.song_options), onClick = onMore)
+        if (settings.showsMenuButton(wide = true)) CircleGlyph(AurixIcons.More, tr(R.string.song_options), onClick = onMore)
     }
 }

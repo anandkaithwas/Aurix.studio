@@ -159,7 +159,7 @@ class SpatialAudioProcessor : BaseAudioProcessor() {
         val now = System.currentTimeMillis()
         if (now - lastLog > 10_000) {
             lastLog = now
-            runCatching { Log.i("PrismSpatial", "processing ${rate} Hz ${if (float) "float" else "16-bit"}, intensity ${(goal * 100).roundToInt()}%, ${framesProcessed / rate} s so far") }
+            runCatching { Log.i("AurixSpatial", "processing ${rate} Hz ${if (float) "float" else "16-bit"}, intensity ${(goal * 100).roundToInt()}%, ${framesProcessed / rate} s so far") }
         }
         val glide = 1f - exp(-1f / (0.05f * rate))
         for (f in 0 until frames) {

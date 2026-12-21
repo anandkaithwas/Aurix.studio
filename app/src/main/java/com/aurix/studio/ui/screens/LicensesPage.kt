@@ -2,7 +2,7 @@ package com.aurix.studio.ui.screens
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -62,7 +62,7 @@ private val libraries = listOf(
     Library(tr(R.string.onnx_runtime_sing_s_engine_downloaded), tr(R.string.microsoft), "MIT", "onnxruntime", "https://github.com/microsoft/onnxruntime"),
     Library(tr(R.string.spleeter_2_stem_model_sing_downloaded), tr(R.string.deezer_onnx_conversion_by_sherpa_onnx), "MIT", "spleeter", "https://github.com/deezer/spleeter"),
     Library(tr(R.string.beat_this_license), tr(R.string.beat_this_authors), "MIT", "beat_this", "https://github.com/CPJKU/beat_this"),
-    Library(tr(R.string.outfit_prism_s_typeface), tr(R.string.the_outfit_project_authors), tr(R.string.sil_open_font_license_1_1), "outfit", "https://github.com/Outfitio/Outfit-Fonts"),
+    Library(tr(R.string.outfit_aurix_s_typeface), tr(R.string.the_outfit_project_authors), tr(R.string.sil_open_font_license_1_1), "outfit", "https://github.com/Outfitio/Outfit-Fonts"),
     Library(tr(R.string.manrope_the_clean_font), tr(R.string.the_manrope_project_authors), tr(R.string.sil_open_font_license_1_1), "manrope", "https://github.com/googlefonts/manrope"),
     Library(tr(R.string.plus_jakarta_sans_the_geometric_font), tr(R.string.the_plus_jakarta_sans_project_authors), tr(R.string.sil_open_font_license_1_1), "plus_jakarta_sans", "https://github.com/tokotype/PlusJakartaSans"),
     Library(tr(R.string.urbanist_the_airy_font), tr(R.string.the_urbanist_project_authors), tr(R.string.sil_open_font_license_1_1), "urbanist", "https://github.com/coreyhu/Urbanist"),
@@ -80,11 +80,11 @@ fun LicensesPage() {
     val uri = LocalUriHandler.current
     Column(verticalArrangement = Arrangement.spacedBy(22.dp)) {
         Group(tr(R.string.app_name)) {
-            Note(tr(R.string.prism_is_free_software_under_the))
+            Note(tr(R.string.aurix_is_free_software_under_the))
             Item(tr(R.string.source_code), SOURCE_URL.removePrefix("https://"), onClick = { uri.openUri(SOURCE_URL) }) {
-                Icon(PrismIcons.OpenInNew, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(AurixIcons.OpenInNew, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            LicenseRow(tr(R.string.gnu_gpl_3_0), tr(R.string.prism_s_license), "gpl-3.0")
+            LicenseRow(tr(R.string.gnu_gpl_3_0), tr(R.string.aurix_s_license), "gpl-3.0")
         }
         Group(tr(R.string.built_with)) {
             Note(tr(R.string.tap_one_to_read_its_license))
@@ -99,12 +99,12 @@ private fun LicenseRow(title: String, subtitle: String, text: String, url: Strin
     var open by rememberSaveable(title) { mutableStateOf(false) }
     val uri = LocalUriHandler.current
     Item(title, subtitle, onClick = { open = !open }) {
-        Icon(if (open) PrismIcons.ChevronUp else PrismIcons.ChevronDown, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(if (open) AurixIcons.ChevronUp else AurixIcons.ChevronDown, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     AnimatedVisibility(open) {
         Column {
             if (url != null) Item(tr(R.string.project_page), url.removePrefix("https://"), onClick = { uri.openUri(url) }) {
-                Icon(PrismIcons.OpenInNew, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(AurixIcons.OpenInNew, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) { LicenseText(text) }
         }

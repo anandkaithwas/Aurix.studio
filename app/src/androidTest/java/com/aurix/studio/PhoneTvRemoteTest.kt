@@ -11,12 +11,12 @@ import com.aurix.studio.connect.HandoffLocal
 import com.aurix.studio.connect.HandoffPeer
 import com.aurix.studio.connect.HandoffSnapshot
 import com.aurix.studio.connect.LinkKeys
-import com.aurix.studio.connect.PrismDevice
+import com.aurix.studio.connect.AurixDevice
 import com.aurix.studio.connect.RemoteKey
 import com.aurix.studio.connect.RemoteNow
 import com.aurix.studio.ui.components.TvRemoteSheet
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -86,13 +86,13 @@ class PhoneTvRemoteTest {
         }
         // Signed in on the phone (a made-up account), so "Sign in on this TV" is offered.
         runBlocking { c.settings.fromBackup(mapOf("cookie" to "s:SAPISID=phone-sapisid; SID=phone-sid", "account_name" to "s:Phone Listener"), settings = false, accounts = true) }
-        val device = PrismDevice(tv.name, "127.0.0.1", server.localPort, tv.device, "test", paired = true, tv = true)
+        val device = AurixDevice(tv.name, "127.0.0.1", server.localPort, tv.device, "test", paired = true, tv = true)
         // The link itself first, so a failure says why (the sheet only shows it as a toast).
         val first = runBlocking { c.handoff.ask(device, com.aurix.studio.connect.HandoffRequest.Now) }
         assertTrue("the TV answers what it plays: $first", first is com.aurix.studio.connect.HandoffResult.Playing)
         compose.setContent {
             CompositionLocalProvider(LocalContainer provides c) {
-                PrismTheme(c.settings.current, null) { TvRemoteSheet(device) {} }
+                AurixTheme(c.settings.current, null) { TvRemoteSheet(device) {} }
             }
         }
         // What the TV plays (after the dropped ask), then play/pause pressed on the phone reaches it.

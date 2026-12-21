@@ -4,11 +4,11 @@ import com.aurix.studio.R
 import com.aurix.studio.tr
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.border
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismFilledTonalButton
-import com.aurix.studio.ui.components.PrismOutlinedButton
-import com.aurix.studio.ui.components.PrismTextButton
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixFilledTonalButton
+import com.aurix.studio.ui.components.AurixOutlinedButton
+import com.aurix.studio.ui.components.AurixTextButton
+import com.aurix.studio.ui.theme.AurixIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -101,18 +101,18 @@ private fun Idle() {
     }
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
         BigCard(
-            PrismIcons.Radio, tr(R.string.start_a_session),
+            AurixIcons.Radio, tr(R.string.start_a_session),
             tr(R.string.friends_on_this_wi_fi_join),
             tr(R.string.start), onClick = { c.together.host() },
         )
         Group(tr(R.string.sessions_nearby)) {
             if (nearby.isEmpty()) Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                com.aurix.studio.ui.components.PrismSpinner(Modifier.size(18.dp), stroke = 2.dp)
+                com.aurix.studio.ui.components.AurixSpinner(Modifier.size(18.dp), stroke = 2.dp)
                 Spacer(Modifier.width(12.dp))
                 Text(tr(R.string.looking_on_this_network), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             nearby.forEach { n ->
-                Item(n.name, tr(R.string.tap_to_join_with_their_code), onClick = { joinTarget = n }, icon = PrismIcons.Groups)
+                Item(n.name, tr(R.string.tap_to_join_with_their_code), onClick = { joinTarget = n }, icon = AurixIcons.Groups)
             }
             Item(tr(R.string.join_with_an_address), tr(R.string.if_a_session_doesn_t_show), onClick = { manual = true })
         }
@@ -141,25 +141,25 @@ private fun JoinDialog(name: String, askAddress: Boolean, onDismiss: () -> Unit,
         title = { Text(tr(R.string.join, name)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (askAddress) com.aurix.studio.ui.components.PrismTextField(
+                if (askAddress) com.aurix.studio.ui.components.AurixTextField(
                     address, { address = it.trim() }, label = { Text(tr(R.string.address_on_the_host_s_screen)) }, placeholder = { Text("192.168.1.20") },
                     singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), modifier = Modifier.fillMaxWidth(),
                 )
-                com.aurix.studio.ui.components.PrismTextField(
+                com.aurix.studio.ui.components.AurixTextField(
                     code, { code = it.filter(Char::isDigit).take(4) }, label = { Text(tr(R.string.session_code)) }, singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword), modifier = Modifier.fillMaxWidth(),
                 )
             }
         },
-        confirmButton = { PrismTextButton(onClick = { onJoin(address, code) }, enabled = code.length == 4 && (!askAddress || address.isNotBlank())) { Text(tr(R.string.join_2)) } },
-        dismissButton = { PrismTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) } },
+        confirmButton = { AurixTextButton(onClick = { onJoin(address, code) }, enabled = code.length == 4 && (!askAddress || address.isNotBlank())) { Text(tr(R.string.join_2)) } },
+        dismissButton = { AurixTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) } },
     )
 }
 
 @Composable
 private fun Joining(name: String) {
     Row(Modifier.fillMaxWidth().padding(24.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-        com.aurix.studio.ui.components.PrismSpinner(Modifier.size(22.dp), stroke = 2.dp)
+        com.aurix.studio.ui.components.AurixSpinner(Modifier.size(22.dp), stroke = 2.dp)
         Spacer(Modifier.width(14.dp))
         Text(tr(R.string.joining, name), style = MaterialTheme.typography.titleMedium)
     }
@@ -180,10 +180,10 @@ private fun Hosting(s: TogetherState.Hosting) {
             Eyebrow(tr(R.string.session_code), color = ink.copy(alpha = 0.8f))
             Text(
                 s.code.toCharArray().joinToString(" "), color = ink,
-                style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.Light, letterSpacing = 0.08.em, brush = com.aurix.studio.ui.theme.PrismTokens.spectrum(com.aurix.studio.ui.theme.LocalIsDark.current)),
+                style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.Light, letterSpacing = 0.08.em, brush = com.aurix.studio.ui.theme.AurixTokens.spectrum(com.aurix.studio.ui.theme.LocalIsDark.current)),
             )
             Text(
-                tr(R.string.friends_open_listen_together_in_prism),
+                tr(R.string.friends_open_listen_together_in_aurix),
                 style = MaterialTheme.typography.bodySmall, color = ink.copy(alpha = 0.85f), textAlign = TextAlign.Center,
             )
             s.address?.let {
@@ -197,14 +197,14 @@ private fun Hosting(s: TogetherState.Hosting) {
         NowPlayingCard(song, if (song == null) tr(R.string.play_something_and_everyone_hears_it) else tr(R.string.everyone_in_the_session_hears_this))
         Group(tr(R.string.listening_2, s.guests.size)) {
             if (s.guests.isEmpty()) Note(tr(R.string.no_one_yet))
-            s.guests.forEach { g -> Item(g, null, onClick = {}, icon = PrismIcons.Headphones) }
+            s.guests.forEach { g -> Item(g, null, onClick = {}, icon = AurixIcons.Headphones) }
             Toggle(tr(R.string.guests_can_control_playback), tr(R.string.play_pause_and_skip_from_their), s.guestsControl) { c.together.setGuestsControl(it) }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            PrismFilledTonalButton(onClick = { nav.go(Routes.SEARCH) }, Modifier.weight(1f)) {
-                Icon(PrismIcons.Search, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr(R.string.find_songs))
+            AurixFilledTonalButton(onClick = { nav.go(Routes.SEARCH) }, Modifier.weight(1f)) {
+                Icon(AurixIcons.Search, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr(R.string.find_songs))
             }
-            PrismOutlinedButton(onClick = { c.together.leave() }, Modifier.weight(1f)) { Text(tr(R.string.end_session)) }
+            AurixOutlinedButton(onClick = { c.together.leave() }, Modifier.weight(1f)) { Text(tr(R.string.end_session)) }
         }
     }
 }
@@ -224,7 +224,7 @@ private fun GuestView(s: TogetherState.Guest) {
             ) { c.together.setListenHere(it) }
             if (s.listenHere && !s.inSync) Item(
                 tr(R.string.out_of_step), tr(R.string.you_paused_or_played_something_else, s.hostName),
-                onClick = { c.together.resync() }, icon = PrismIcons.Sync,
+                onClick = { c.together.resync() }, icon = AurixIcons.Sync,
             )
         }
         val upcoming = now?.songs?.drop(1).orEmpty()
@@ -234,10 +234,10 @@ private fun GuestView(s: TogetherState.Guest) {
         }
         Note(tr(R.string.add_songs_from_any_song_s_2, s.hostName))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            PrismButton(onClick = { nav.go(Routes.SEARCH) }, Modifier.weight(1f)) {
-                Icon(PrismIcons.Search, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr(R.string.add_songs))
+            AurixButton(onClick = { nav.go(Routes.SEARCH) }, Modifier.weight(1f)) {
+                Icon(AurixIcons.Search, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr(R.string.add_songs))
             }
-            PrismOutlinedButton(onClick = { c.together.leave() }, Modifier.weight(1f)) { Text(tr(R.string.leave)) }
+            AurixOutlinedButton(onClick = { c.together.leave() }, Modifier.weight(1f)) { Text(tr(R.string.leave)) }
         }
     }
 }
@@ -247,17 +247,17 @@ private fun GuestView(s: TogetherState.Guest) {
 private fun HostControls(now: Msg.State) {
     val c = LocalContainer.current
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = { c.together.control("previous") }) { Icon(PrismIcons.Previous, tr(R.string.widget_previous), Modifier.size(30.dp)) }
+        IconButton(onClick = { c.together.control("previous") }) { Icon(AurixIcons.Previous, tr(R.string.widget_previous), Modifier.size(30.dp)) }
         Spacer(Modifier.width(18.dp))
         Box(
-            Modifier.size(58.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onSurface).border(1.5.dp, com.aurix.studio.ui.theme.PrismTokens.spectrumRing(), CircleShape)
+            Modifier.size(58.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onSurface).border(1.5.dp, com.aurix.studio.ui.theme.AurixTokens.spectrumRing(), CircleShape)
                 .clickable { c.together.control(if (now.playing) "pause" else "play") },
             contentAlignment = Alignment.Center,
         ) {
-            Icon(if (now.playing) PrismIcons.Pause else PrismIcons.Play, if (now.playing) tr(R.string.widget_pause) else tr(R.string.widget_play), Modifier.size(32.dp), tint = MaterialTheme.colorScheme.surface)
+            Icon(if (now.playing) AurixIcons.Pause else AurixIcons.Play, if (now.playing) tr(R.string.widget_pause) else tr(R.string.widget_play), Modifier.size(32.dp), tint = MaterialTheme.colorScheme.surface)
         }
         Spacer(Modifier.width(18.dp))
-        IconButton(onClick = { c.together.control("next") }) { Icon(PrismIcons.Next, tr(R.string.widget_next), Modifier.size(30.dp)) }
+        IconButton(onClick = { c.together.control("next") }) { Icon(AurixIcons.Next, tr(R.string.widget_next), Modifier.size(30.dp)) }
     }
 }
 
@@ -298,19 +298,19 @@ private fun BigCard(icon: androidx.compose.ui.graphics.vector.ImageVector, title
         Modifier.fillMaxWidth().featurePane(ui.card)
             .clickable(onClick = onClick).padding(20.dp),
     ) {
-        Box(Modifier.size(48.dp).border(1.5.dp, com.aurix.studio.ui.theme.PrismTokens.spectrumRing(), CircleShape), contentAlignment = Alignment.Center) { Icon(icon, null, Modifier.size(24.dp), tint = ink) }
+        Box(Modifier.size(48.dp).border(1.5.dp, com.aurix.studio.ui.theme.AurixTokens.spectrumRing(), CircleShape), contentAlignment = Alignment.Center) { Icon(icon, null, Modifier.size(24.dp), tint = ink) }
         Spacer(Modifier.height(10.dp))
         Text(title, style = MaterialTheme.typography.titleLarge, color = ink)
         Text(body, style = MaterialTheme.typography.bodyMedium, color = ink.copy(alpha = 0.85f))
         Spacer(Modifier.height(14.dp))
-        PrismButton(onClick = onClick) { Text(action) }
+        AurixButton(onClick = onClick) { Text(action) }
     }
 }
 
 @Composable
 private fun HowItWorks() {
     Group(tr(R.string.how_it_works)) {
-        Note(tr(R.string.everyone_needs_prism_on_the_same))
+        Note(tr(R.string.everyone_needs_aurix_on_the_same))
         Note(tr(R.string.each_phone_streams_the_music_itself))
         Note(tr(R.string.phones_talk_to_each_other_directly))
         Note(tr(R.string.some_public_and_work_wi_fi))

@@ -31,7 +31,7 @@ object AppShortcuts {
                 .setLongLabel(s.long)
                 .setIcon(IconCompat.createWithResource(context, s.icon))
                 .setRank(i)
-                .setIntent(Intent(Intent.ACTION_VIEW, Uri.parse(s.link), context, PrismActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
+                .setIntent(Intent(Intent.ACTION_VIEW, Uri.parse(s.link), context, AurixActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
                 .build()
         }
         ShortcutManagerCompat.setDynamicShortcuts(context, shortcuts)
@@ -60,7 +60,7 @@ object AppShortcuts {
      * with Prism closed; the screen hands the link to [playlistIn] and plays it.
      */
     fun playIntent(context: Context, item: PlaylistItem): Intent =
-        Intent(Intent.ACTION_VIEW, playLink(item), context, PrismActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        Intent(Intent.ACTION_VIEW, playLink(item), context, AurixActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
 
     /** The playlist a prism://play link names, or null if it isn't one (or names something that isn't an id). */
     fun playlistIn(uri: Uri): PlaylistItem? {

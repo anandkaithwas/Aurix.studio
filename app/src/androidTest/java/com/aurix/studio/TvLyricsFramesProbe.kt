@@ -15,7 +15,7 @@ import org.junit.runner.RunWith
  * The TV lyrics' frames while lines are sung (1.8.0, the owner: "they should flow smoother"): not a pass or fail, a
  * measurement, so it runs only when asked (`-e tvperf 1`). Two silent songs with lyrics saved for them, one timed word
  * by word, one line by line; the lyrics page open and playing, `dumpsys gfxinfo` over [SECONDS] for each, in the
- * default look (Prism) and in Glow. The numbers go to logcat (PrismTvPerf).
+ * default look (Prism) and in Glow. The numbers go to logcat (AurixTvPerf).
  */
 @TvTest
 @Measurement
@@ -107,7 +107,7 @@ class TvLyricsFramesProbe {
         instrumentation.runOnMainSync { player.setPlaying(false) }
         settings.setLyricsStyle(com.aurix.studio.data.prefs.LyricsStyle.PRISM)
         val report = "${android.os.Build.MODEL} (API ${android.os.Build.VERSION.SDK_INT})\n" + out.joinToString("\n")
-        report.lines().forEach { android.util.Log.i("PrismTvPerf", it) }
+        report.lines().forEach { android.util.Log.i("AurixTvPerf", it) }
     }
 
     private companion object { const val SECONDS = 15 }

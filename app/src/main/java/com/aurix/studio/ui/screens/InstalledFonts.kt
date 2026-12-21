@@ -26,8 +26,8 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.aurix.studio.ui.components.PrismSheet
-import com.aurix.studio.ui.components.PrismSpinner
+import com.aurix.studio.ui.components.AurixSheet
+import com.aurix.studio.ui.components.AurixSpinner
 import com.aurix.studio.ui.theme.AppFonts
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -45,7 +45,7 @@ fun InstalledFontsSheet(slot: AppFonts.FontSlot, onPicked: (String) -> Unit, onD
     val fonts by produceState<List<AppFonts.InstalledFont>?>(null) {
         value = withContext(Dispatchers.IO) { runCatching { AppFonts.installed() }.getOrDefault(emptyList()) }
     }
-    PrismSheet(onDismiss) { close ->
+    AurixSheet(onDismiss) { close ->
         Column(Modifier.padding(bottom = 20.dp)) {
             Text(
                 if (slot == AppFonts.FontSlot.APP) tr(R.string.installed_fonts) else tr(R.string.installed_fonts_for_lyrics),
@@ -58,7 +58,7 @@ fun InstalledFontsSheet(slot: AppFonts.FontSlot, onPicked: (String) -> Unit, onD
             error?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(horizontal = 20.dp)) }
             val list = fonts
             when {
-                list == null -> PrismSpinner(Modifier.padding(20.dp).size(22.dp), stroke = 2.dp)
+                list == null -> AurixSpinner(Modifier.padding(20.dp).size(22.dp), stroke = 2.dp)
                 list.isEmpty() -> Text(
                     tr(R.string.no_installed_fonts), style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(20.dp),

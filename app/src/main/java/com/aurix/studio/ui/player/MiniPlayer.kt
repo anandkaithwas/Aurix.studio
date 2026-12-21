@@ -2,7 +2,7 @@ package com.aurix.studio.ui.player
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.fadeIn
@@ -239,7 +239,7 @@ fun MiniPlayer(
             Modifier.matchParentSize().drawBehind {
                 val f = fraction()
                 if (f > 0f) drawRect(
-                    progressBrush ?: com.aurix.studio.ui.theme.PrismTokens.spectrum(dark, 0f, size.width),
+                    progressBrush ?: com.aurix.studio.ui.theme.AurixTokens.spectrum(dark, 0f, size.width),
                     size = androidx.compose.ui.geometry.Size(size.width * f, size.height),
                     alpha = settings.view.miniFillStrength * (if (dark) 1f else 0.82f),
                 )
@@ -270,7 +270,7 @@ fun MiniPlayer(
                 }
             }
             if (settings.miniPrevButton) {
-                IconButton(onClick = { haptics.click(); pc.previous() }, modifier = Modifier.size(40.dp)) { Icon(PrismIcons.Previous, tr(R.string.widget_previous)) }
+                IconButton(onClick = { haptics.click(); pc.previous() }, modifier = Modifier.size(40.dp)) { Icon(AurixIcons.Previous, tr(R.string.widget_previous)) }
             }
             // Play / pause can be left off (Reddit, 1.8.1): a tap still opens the player.
             if (!settings.view.miniPlayButton) {
@@ -279,26 +279,26 @@ fun MiniPlayer(
                 Box(
                     Modifier.size(40.dp).clip(CircleShape).background(scheme.onSurface).clickable { haptics.click(); pc.togglePlay() },
                     contentAlignment = Alignment.Center,
-                ) { Icon(if (playing) PrismIcons.Pause else PrismIcons.Play, tr(R.string.play_pause), Modifier.size(24.dp), tint = scheme.surface) }
+                ) { Icon(if (playing) AurixIcons.Pause else AurixIcons.Play, tr(R.string.play_pause), Modifier.size(24.dp), tint = scheme.surface) }
             } else {
                 IconButton(onClick = { haptics.click(); pc.togglePlay() }, modifier = Modifier.size(44.dp)) {
-                    Icon(if (playing) PrismIcons.Pause else PrismIcons.Play, tr(R.string.play_pause), Modifier.size(if (style == MiniPlayerStyle.SLIM) 26.dp else 28.dp))
+                    Icon(if (playing) AurixIcons.Pause else AurixIcons.Play, tr(R.string.play_pause), Modifier.size(if (style == MiniPlayerStyle.SLIM) 26.dp else 28.dp))
                 }
             }
             if (settings.miniSkipButtons) {
-                IconButton(onClick = { haptics.click(); pc.next() }, modifier = Modifier.size(40.dp)) { Icon(PrismIcons.Next, tr(R.string.widget_next)) }
+                IconButton(onClick = { haptics.click(); pc.next() }, modifier = Modifier.size(40.dp)) { Icon(AurixIcons.Next, tr(R.string.widget_next)) }
             }
         }
         if (settings.miniProgress == MiniProgress.LINE) {
             if (deck) Canvas(Modifier.fillMaxWidth().height(3.dp).align(Alignment.TopCenter)) {
                 val f = fraction()
-                if (f > 0f) drawRect(progressBrush ?: com.aurix.studio.ui.theme.PrismTokens.spectrum(dark, 0f, size.width), size = androidx.compose.ui.geometry.Size(size.width * f, size.height))
+                if (f > 0f) drawRect(progressBrush ?: com.aurix.studio.ui.theme.AurixTokens.spectrum(dark, 0f, size.width), size = androidx.compose.ui.geometry.Size(size.width * f, size.height))
             } else Canvas(Modifier.fillMaxWidth().height(2.dp).align(Alignment.BottomCenter).padding(horizontal = if (style == MiniPlayerStyle.PILL) 28.dp else 18.dp)) {
                 drawLine(scheme.onSurface.copy(alpha = 0.12f), Offset(0f, 0f), Offset(size.width, 0f), 2.5.dp.toPx(), StrokeCap.Round)
                 // Progress in split light (deeper on light glass).
                 val f = fraction()
                 if (f > 0f) drawLine(
-                    progressBrush ?: com.aurix.studio.ui.theme.PrismTokens.spectrum(dark, 0f, size.width), Offset(0f, 0f), Offset(size.width * f, 0f), 2.5.dp.toPx(), StrokeCap.Round,
+                    progressBrush ?: com.aurix.studio.ui.theme.AurixTokens.spectrum(dark, 0f, size.width), Offset(0f, 0f), Offset(size.width * f, 0f), 2.5.dp.toPx(), StrokeCap.Round,
                 )
             }
         }

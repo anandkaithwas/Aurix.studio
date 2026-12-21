@@ -3,9 +3,9 @@ package com.aurix.studio.ui.screens
 import com.aurix.studio.R
 import com.aurix.studio.tr
 import com.aurix.studio.trp
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismOutlinedButton
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixOutlinedButton
+import com.aurix.studio.ui.components.AurixTextButton
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -112,7 +112,7 @@ import com.aurix.studio.ui.components.recordInto
 import com.aurix.studio.ui.components.shareLayer
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.guava.await
 import kotlinx.coroutines.launch
@@ -191,7 +191,7 @@ fun BlendsScreen(bottomPadding: Dp) {
                 }
             }
             Blends.Import.Yours -> Toast.makeText(context, tr(R.string.that_s_your_own_code), Toast.LENGTH_SHORT).show()
-            Blends.Import.NotACode -> Toast.makeText(context, tr(R.string.that_isn_t_a_prism_blend), Toast.LENGTH_SHORT).show()
+            Blends.Import.NotACode -> Toast.makeText(context, tr(R.string.that_isn_t_a_aurix_blend), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -206,13 +206,13 @@ fun BlendsScreen(bottomPadding: Dp) {
                     when {
                         friend == null -> tr(R.string.that_message_didn_t_hold_a)
                         com.aurix.studio.data.blend.BlendExchange.parseHint(p) != null ->
-                            tr(R.string.prism_makes_a_playlist_from_your)
-                        else -> tr(R.string.prism_makes_a_playlist_from_your_2)
+                            tr(R.string.aurix_makes_a_playlist_from_your)
+                        else -> tr(R.string.aurix_makes_a_playlist_from_your_2)
                     },
                 )
             },
-            confirmButton = { if (friend != null) PrismTextButton({ c.blends.pending.value = null; take(p) }) { Text(tr(R.string.make_the_blend)) } },
-            dismissButton = { PrismTextButton({ c.blends.pending.value = null }) { Text(tr(R.string.not_now)) } },
+            confirmButton = { if (friend != null) AurixTextButton({ c.blends.pending.value = null; take(p) }) { Text(tr(R.string.make_the_blend)) } },
+            dismissButton = { AurixTextButton({ c.blends.pending.value = null }) { Text(tr(R.string.not_now)) } },
         )
     }
 
@@ -230,16 +230,16 @@ fun BlendsScreen(bottomPadding: Dp) {
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
                 )
                 Spacer(Modifier.height(12.dp))
-                com.aurix.studio.ui.components.PrismTextField(
+                com.aurix.studio.ui.components.AurixTextField(
                     name, { name = it.take(30) }, Modifier.fillMaxWidth(), singleLine = true,
                     label = { Text(tr(R.string.your_name_in_blends)) },
-                    trailingIcon = { if (name != c.blends.myName) PrismTextButton({ c.blends.myName = name; nameVersion++ }) { Text(tr(R.string.save)) } },
+                    trailingIcon = { if (name != c.blends.myName) AurixTextButton({ c.blends.myName = name; nameVersion++ }) { Text(tr(R.string.save)) } },
                 )
                 Spacer(Modifier.height(12.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    PrismButton({ nav.go(Routes.BLEND_SCAN) }) { Icon(PrismIcons.Camera, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.scan_a_code)) }
-                    PrismOutlinedButton({ code?.let { shareCodeText(context, it, name) } }, enabled = code != null) { Icon(PrismIcons.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.send_my_code)) }
-                    PrismOutlinedButton({
+                    AurixButton({ nav.go(Routes.BLEND_SCAN) }) { Icon(AurixIcons.Camera, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.scan_a_code)) }
+                    AurixOutlinedButton({ code?.let { shareCodeText(context, it, name) } }, enabled = code != null) { Icon(AurixIcons.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.send_my_code)) }
+                    AurixOutlinedButton({
                         val t = clipboard.getText()?.text
                         if (t.isNullOrBlank()) Toast.makeText(context, tr(R.string.copy_a_friend_s_code_first), Toast.LENGTH_SHORT).show() else take(t)
                     }) { Text(tr(R.string.paste_a_code)) }
@@ -307,7 +307,7 @@ fun BlendCover(e: com.aurix.studio.data.db.BlendEntity, modifier: Modifier = Mod
             val theirs = (songs.firstOrNull { it.from == theirsFrom } ?: songs.lastOrNull { it.from == BlendSong.BOTH })?.let { c.blends.songOf(it.song).thumbnail }
             // A soft glow of the split light where the two meet.
             androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
-                val hues = com.aurix.studio.ui.theme.PrismTokens.spectrumColors.map { it.second }
+                val hues = com.aurix.studio.ui.theme.AurixTokens.spectrumColors.map { it.second }
                 drawRect(Brush.radialGradient(listOf(hues[hues.size / 2].copy(alpha = 0.30f), hues.first().copy(alpha = 0.10f), Color.Transparent), center = center.copy(y = size.height * 0.46f), radius = size.minDimension * 0.62f))
             }
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.matchParentSize()) {
@@ -326,7 +326,7 @@ fun BlendCover(e: com.aurix.studio.data.db.BlendEntity, modifier: Modifier = Mod
                     ) {
                         val initial = name?.trim()?.take(1)?.uppercase().orEmpty()
                         if (initial.isNotEmpty()) Text(initial, color = Color.White.copy(alpha = 0.8f), fontSize = (d.value * 0.38f).sp, fontWeight = FontWeight.Light)
-                        else Icon(PrismIcons.Person, null, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(d * 0.4f))
+                        else Icon(AurixIcons.Person, null, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(d * 0.4f))
                         if (art != null) coil3.compose.AsyncImage(art, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                     }
                 }
@@ -336,7 +336,7 @@ fun BlendCover(e: com.aurix.studio.data.db.BlendEntity, modifier: Modifier = Mod
                     val cy = y.toPx() + r
                     listOf(left.toPx() + r, right.toPx() + r).forEach { cx ->
                         val center = androidx.compose.ui.geometry.Offset(cx, cy)
-                        drawCircle(com.aurix.studio.ui.theme.PrismTokens.spectrumRing(center), r - edge.toPx() / 2, center, style = androidx.compose.ui.graphics.drawscope.Stroke(edge.toPx()))
+                        drawCircle(com.aurix.studio.ui.theme.AurixTokens.spectrumRing(center), r - edge.toPx() / 2, center, style = androidx.compose.ui.graphics.drawscope.Stroke(edge.toPx()))
                     }
                 }
             }
@@ -399,15 +399,15 @@ fun BlendScreen(who: String, bottomPadding: Dp) {
         title, bottomPadding, subtitle = tr(R.string.taste_match, blend.match),
         actions = {
             Box {
-                RoundAction(PrismIcons.More, tr(R.string.more), glass = true) { menu = true }
+                RoundAction(AurixIcons.More, tr(R.string.more), glass = true) { menu = true }
                 DropdownMenu(menu, { menu = false }) {
-                    DropdownMenuItem({ Text(tr(R.string.share_as_a_picture)) }, { menu = false; card = true }, leadingIcon = { Icon(PrismIcons.Share, null) })
+                    DropdownMenuItem({ Text(tr(R.string.share_as_a_picture)) }, { menu = false; card = true }, leadingIcon = { Icon(AurixIcons.Share, null) })
                     DropdownMenuItem({ Text(if (hasOwnCover) tr(R.string.change_the_cover) else tr(R.string.pick_a_cover)) }, {
                         menu = false
                         pickCover.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                    }, leadingIcon = { Icon(PrismIcons.Photo, null) })
-                    if (hasOwnCover) DropdownMenuItem({ Text(tr(R.string.use_prism_s_cover)) }, { menu = false; c.blends.clearCover(who) }, leadingIcon = { Icon(PrismIcons.Blend, null) })
-                    DropdownMenuItem({ Text(tr(R.string.send_my_code_back)) }, { menu = false; shareCodeText(context, e.myCode, me.name) }, leadingIcon = { Icon(PrismIcons.Groups, null) })
+                    }, leadingIcon = { Icon(AurixIcons.Photo, null) })
+                    if (hasOwnCover) DropdownMenuItem({ Text(tr(R.string.use_aurix_s_cover)) }, { menu = false; c.blends.clearCover(who) }, leadingIcon = { Icon(AurixIcons.Blend, null) })
+                    DropdownMenuItem({ Text(tr(R.string.send_my_code_back)) }, { menu = false; shareCodeText(context, e.myCode, me.name) }, leadingIcon = { Icon(AurixIcons.Groups, null) })
                     if (c.settings.current.isLoggedIn) DropdownMenuItem({ Text(tr(R.string.save_to_youtube_music)) }, {
                         menu = false
                         scope.launch {
@@ -416,11 +416,11 @@ fun BlendScreen(who: String, bottomPadding: Dp) {
                             Toast.makeText(context, if (id != null) tr(R.string.saved_as_a_private_playlist) else tr(R.string.couldn_t_save_the_blend), Toast.LENGTH_SHORT).show()
                             if (id != null) c.library.created(id, name, songs.size)
                         }
-                    }, leadingIcon = { Icon(PrismIcons.PlaylistAdd, null) })
+                    }, leadingIcon = { Icon(AurixIcons.PlaylistAdd, null) })
                     DropdownMenuItem({ Text(tr(R.string.remove_this_blend)) }, {
                         menu = false
                         scope.launch { c.blends.remove(who); nav.back() }
-                    }, leadingIcon = { Icon(PrismIcons.Delete, null) })
+                    }, leadingIcon = { Icon(AurixIcons.Delete, null) })
                 }
             }
         },
@@ -448,8 +448,8 @@ fun BlendScreen(who: String, bottomPadding: Dp) {
                 )
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    PrismButton({ c.player.playQueue(songs, 0, source) }, Modifier.weight(1f)) { Icon(PrismIcons.Play, null); Spacer(Modifier.width(6.dp)); Text(tr(R.string.widget_play)) }
-                    PrismOutlinedButton({ c.player.playQueue(songs, 0, source, shuffle = true) }, Modifier.weight(1f)) { Icon(PrismIcons.Shuffle, null); Spacer(Modifier.width(6.dp)); Text(tr(R.string.shuffle)) }
+                    AurixButton({ c.player.playQueue(songs, 0, source) }, Modifier.weight(1f)) { Icon(AurixIcons.Play, null); Spacer(Modifier.width(6.dp)); Text(tr(R.string.widget_play)) }
+                    AurixOutlinedButton({ c.player.playQueue(songs, 0, source, shuffle = true) }, Modifier.weight(1f)) { Icon(AurixIcons.Shuffle, null); Spacer(Modifier.width(6.dp)); Text(tr(R.string.shuffle)) }
                 }
             }
         }
@@ -464,7 +464,7 @@ fun BlendScreen(who: String, bottomPadding: Dp) {
                 Modifier.fillMaxWidth().clickable { c.player.playTapped(songs, i, source) }.padding(horizontal = 20.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Artwork(songs[i].thumbnail, Modifier.size(48.dp), LocalUi.current.art, placeholderIcon = PrismIcons.Song)
+                Artwork(songs[i].thumbnail, Modifier.size(48.dp), LocalUi.current.art, placeholderIcon = AurixIcons.Song)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(s.song.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -496,15 +496,15 @@ private fun BlendCardDialog(blend: Blend, me: TasteCode, friend: TasteCode, onDi
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
-            PrismTextButton({
+            AurixTextButton({
                 scope.launch {
-                    val ok = shareLayer(context, layer, "aurix-blend.png", tr(R.string.our_blend_on_prism_taste_match, blend.match), tr(R.string.share_your_blend))
+                    val ok = shareLayer(context, layer, "aurix-blend.png", tr(R.string.our_blend_on_aurix_taste_match, blend.match), tr(R.string.share_your_blend))
                     if (!ok) Toast.makeText(context, tr(R.string.couldn_t_make_the_picture), Toast.LENGTH_SHORT).show()
                     onDismiss()
                 }
             }) { Text(tr(R.string.share)) }
         },
-        dismissButton = { PrismTextButton(onDismiss) { Text(tr(R.string.cancel)) } },
+        dismissButton = { AurixTextButton(onDismiss) { Text(tr(R.string.cancel)) } },
         text = {
             Column(
                 Modifier.fillMaxWidth().aspectRatio(9f / 16f).recordInto(layer).clip(RoundedCornerShape(16.dp))
@@ -529,7 +529,7 @@ private fun BlendCardDialog(blend: Blend, me: TasteCode, friend: TasteCode, onDi
                     Text(tr(R.string.top_of_the_blend), color = Color.White.copy(alpha = 0.75f), style = MaterialTheme.typography.labelLarge)
                     blend.songs.take(4).forEach { Text("${it.song.title} · ${it.song.artist}", color = Color.White, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 }
-                Text(tr(R.string.made_with_prism), color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.labelMedium, modifier = Modifier.align(Alignment.End))
+                Text(tr(R.string.made_with_aurix), color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.labelMedium, modifier = Modifier.align(Alignment.End))
             }
         },
     )
@@ -555,11 +555,11 @@ fun BlendScanScreen(
     LaunchedEffect(Unit) { if (!granted) ask.launch(Manifest.permission.CAMERA) }
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         if (granted) CameraScanner(find, onCode) else Column(Modifier.align(Alignment.Center).padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(tr(R.string.prism_needs_the_camera_to_scan), color = Color.White, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
+            Text(tr(R.string.aurix_needs_the_camera_to_scan), color = Color.White, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(12.dp))
-            PrismButton({ ask.launch(Manifest.permission.CAMERA) }) { Text(tr(R.string.allow_the_camera)) }
+            AurixButton({ ask.launch(Manifest.permission.CAMERA) }) { Text(tr(R.string.allow_the_camera)) }
         }
-        Row(Modifier.statusBarsPadding().padding(12.dp)) { RoundAction(PrismIcons.ArrowBack, tr(R.string.back), glass = true) { nav.back() } }
+        Row(Modifier.statusBarsPadding().padding(12.dp)) { RoundAction(AurixIcons.ArrowBack, tr(R.string.back), glass = true) { nav.back() } }
         Text(
             prompt, color = Color.White, style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 64.dp).clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.5f)).padding(horizontal = 18.dp, vertical = 10.dp),

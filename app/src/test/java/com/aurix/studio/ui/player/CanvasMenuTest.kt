@@ -26,7 +26,7 @@ import com.aurix.studio.data.prefs.menuLayout
 import com.aurix.studio.tr
 import com.aurix.studio.ui.components.ActionGroup
 import com.aurix.studio.ui.components.QuickActions
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -53,14 +53,14 @@ class CanvasMenuTest {
         var on by mutableStateOf(true)
         var taps = 0
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 Column {
                     QuickActions(listOf(canvasToggleItem(on) { taps++; on = !on })) { it.onClick() }
                     ActionGroup(null, listOf(canvasToggleItem(on) { taps++; on = !on })) { it.onClick() }
                 }
             }
         }
-        val canvas = hasText(tr(R.string.prism_canvas))
+        val canvas = hasText(tr(R.string.aurix_canvas))
         val nodes = compose.onAllNodes(canvas, useUnmergedTree = false)
         nodes.assertCountEquals(2)
         nodes[0].assert(isSwitch(true))
@@ -77,8 +77,8 @@ class CanvasMenuTest {
 
     @Test fun anItemThatIsNoSwitchStaysAButton() {
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
-                ActionGroup(null, listOf(com.aurix.studio.ui.components.ActionItem(com.aurix.studio.ui.theme.PrismIcons.Block, tr(R.string.canvas_not_this_video)) {}))
+            AurixTheme(AppSettings(), artworkColor = null) {
+                ActionGroup(null, listOf(com.aurix.studio.ui.components.ActionItem(com.aurix.studio.ui.theme.AurixIcons.Block, tr(R.string.canvas_not_this_video)) {}))
                 { it.onClick() }
             }
         }
@@ -127,9 +127,9 @@ class CanvasMenuTest {
         assertTrue(l.groups.first { it.first == MenuGroup.PLAYING }.second.containsAll(listOf(MenuAction.CANVAS, MenuAction.CANVAS_PART, MenuAction.CANVAS_USE, MenuAction.CANVAS_NOT_THIS_VIDEO)))
         // Owner, 2026-11-13: two switches, each named for what it switches.
         assertEquals(tr(R.string.animated_cover), menuLabel(MenuAction.ANIMATED_COVER))
-        assertEquals(tr(R.string.prism_canvas), menuLabel(MenuAction.CANVAS))
+        assertEquals(tr(R.string.aurix_canvas), menuLabel(MenuAction.CANVAS))
         // The menu retains the two supported local Canvas controls.
-        assertEquals("Live Loops", tr(R.string.prism_canvas))
+        assertEquals("Live Loops", tr(R.string.aurix_canvas))
         assertEquals(2, setOf(menuLabel(MenuAction.ANIMATED_COVER), menuLabel(MenuAction.CANVAS)).size)
     }
 
@@ -137,19 +137,19 @@ class CanvasMenuTest {
     @Test fun theAnimatedCoverSwitchIsItsOwn() {
         var cover by mutableStateOf(false)
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 ActionGroup(null, listOf(
-                    canvasToggleItem(cover, tr(R.string.animated_cover), com.aurix.studio.ui.theme.PrismIcons.AnimatedCover) { cover = !cover },
+                    canvasToggleItem(cover, tr(R.string.animated_cover), com.aurix.studio.ui.theme.AurixIcons.AnimatedCover) { cover = !cover },
                     canvasToggleItem(true) {},
                 )) { it.onClick() }
             }
         }
         val coverRow = compose.onAllNodes(hasText(tr(R.string.animated_cover)))[0]
         coverRow.assert(isSwitch(false))
-        compose.onAllNodes(hasText(tr(R.string.prism_canvas)))[0].assert(isSwitch(true))
+        compose.onAllNodes(hasText(tr(R.string.aurix_canvas)))[0].assert(isSwitch(true))
         coverRow.performClick()
         compose.waitForIdle()
         coverRow.assert(isSwitch(true))
-        compose.onAllNodes(hasText(tr(R.string.prism_canvas)))[0].assert(isSwitch(true))
+        compose.onAllNodes(hasText(tr(R.string.aurix_canvas)))[0].assert(isSwitch(true))
     }
 }

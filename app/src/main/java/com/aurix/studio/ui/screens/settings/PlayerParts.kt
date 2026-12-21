@@ -72,7 +72,7 @@ import com.aurix.studio.data.prefs.VolumeControl
 import com.aurix.studio.data.prefs.shows
 import com.aurix.studio.tr
 import com.aurix.studio.ui.components.KeepUpwardScroll
-import com.aurix.studio.ui.components.PrismSheet
+import com.aurix.studio.ui.components.AurixSheet
 import com.aurix.studio.ui.screens.LookTheme
 import com.aurix.studio.ui.screens.MiniPlayerScreen
 import com.aurix.studio.ui.screens.PreviewPhone
@@ -516,7 +516,7 @@ internal fun SheetRow(
 @Composable
 private fun UntitledSheet(onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    PrismSheet(onDismiss, containerColor = scheme.surfaceContainerLow, contentColor = scheme.onSurface, dragHandle = null) { _ ->
+    AurixSheet(onDismiss, containerColor = scheme.surfaceContainerLow, contentColor = scheme.onSurface, dragHandle = null) { _ ->
         Box(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 12.dp), contentAlignment = Alignment.Center) {
             Box(Modifier.size(40.dp, 4.dp).clip(CircleShape).background(scheme.onSurface.copy(alpha = 0.3f)))
         }

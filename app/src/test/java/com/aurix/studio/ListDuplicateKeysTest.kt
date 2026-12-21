@@ -22,7 +22,7 @@ import com.aurix.studio.ui.screens.HomeEntry
 import com.aurix.studio.ui.screens.StyledEntries
 import com.aurix.studio.ui.screens.extraShelves
 import com.aurix.studio.ui.screens.shelfKey
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -83,7 +83,7 @@ class ListDuplicateKeysTest {
 
     /** Home's sections of Prism's own entries (moods from YouTube, mixes, genres), in every style. */
     @Test fun aSectionWithAnEntryTwiceShowsInEveryStyle() {
-        fun entry(key: String, title: String) = HomeEntry(key, title, icon = PrismIcons.Mood) {}
+        fun entry(key: String, title: String) = HomeEntry(key, title, icon = AurixIcons.Mood) {}
         val entries = listOf(entry("mood|p1", "Chill"), entry("mood|p2", "Focus"), entry("mood|p1", "Chill"))
         val styles = listOf(SectionStyle.CAROUSEL, SectionStyle.GRID, SectionStyle.LIST, SectionStyle.HERO)
         compose.setContent {

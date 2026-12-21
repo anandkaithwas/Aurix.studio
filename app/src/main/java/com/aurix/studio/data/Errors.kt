@@ -20,7 +20,7 @@ inline fun <T> readOrElse(what: String, fallback: T, read: () -> T): T = try {
 } catch (e: kotlinx.coroutines.CancellationException) {
     throw e
 } catch (e: Exception) {
-    android.util.Log.w("PrismRead", "couldn't read $what", e)
+    android.util.Log.w("AurixRead", "couldn't read $what", e)
     fallback
 }
 
@@ -41,10 +41,10 @@ fun Throwable.friendlyMessage(fallback: String = tr(R.string.something_went_wron
         stuck != null -> fallback
         chain.any { it is UnknownHostException || it is ConnectException || it is NoRouteToHostException } ->
             tr(R.string.you_re_offline_check_your_connection)
-        chain.any { it is SocketTimeoutException } -> tr(R.string.prism_music_took_too_long_to)
+        chain.any { it is SocketTimeoutException } -> tr(R.string.aurix_music_took_too_long_to)
         chain.any { it is SSLException } -> tr(R.string.couldn_t_connect_securely_on_public)
         code == 429 -> tr(R.string.youtube_is_limiting_requests_right_now)
-        code != null && code >= 500 -> tr(R.string.prism_music_is_having_trouble_right)
+        code != null && code >= 500 -> tr(R.string.aurix_music_is_having_trouble_right)
         else -> chain.firstOrNull { it is StreamException || it is InnerTubeException }?.message?.takeIf { it.isNotBlank() }
             ?: chain.mapNotNull { it.message }.firstOrNull(::readable)
             ?: fallback

@@ -53,7 +53,7 @@ class LikedPlaylist(private val c: AppContainer) {
             runCatching {
                 val ids = likedOldestFirst()
                 // Made with the first few, then filled in batches: one huge create request can be refused.
-                val id = c.ytm.createPlaylist(name, ids.take(50), tr(R.string.every_song_liked_in_prism_kept), privacy)
+                val id = c.ytm.createPlaylist(name, ids.take(50), tr(R.string.every_song_liked_in_aurix_kept), privacy)
                     ?: throw java.io.IOException(tr(R.string.youtube_music_didn_t_make_the))
                 if (ids.size > 50) c.ytm.addAllToPlaylist(id, ids.drop(50))
                 save(id, name, ids.toSet())

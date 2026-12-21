@@ -23,7 +23,7 @@ import com.aurix.studio.ui.player.LyricsSyncDialog
 import com.aurix.studio.ui.player.hasUnsavedTaps
 import com.aurix.studio.ui.player.syncTapAllowed
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
 import org.junit.Assert.assertFalse
@@ -67,7 +67,7 @@ class LyricsSyncSongChangeTest {
         playing(first)
         val shown = mutableStateOf(first to stateFor(first, "one", "two", "three"))
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides c) {
                     val (song, state) = shown.value
                     LyricsSyncDialog(song, state) {}
@@ -101,7 +101,7 @@ class LyricsSyncSongChangeTest {
         playing(first)
         var dismissed = false
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides c) {
                     LyricsSyncDialog(first, stateFor(first, "one", "two")) { dismissed = true }
                 }
@@ -135,7 +135,7 @@ class LyricsSyncSongChangeTest {
     @Test fun fullSaveOffersShareToLrclib() {
         playing(first)
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides c) {
                     LyricsSyncDialog(first, stateFor(first, "one", "two")) {}
                 }
@@ -153,7 +153,7 @@ class LyricsSyncSongChangeTest {
         playing(first)
         var dismissed = false
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides c) {
                     LyricsSyncDialog(first, stateFor(first, "one", "two", "three")) { dismissed = true }
                 }

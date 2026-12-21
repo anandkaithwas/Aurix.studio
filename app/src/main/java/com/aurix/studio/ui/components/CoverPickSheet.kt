@@ -32,7 +32,7 @@ import com.aurix.studio.data.model.SongItem
 import com.aurix.studio.data.model.hiRes
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -94,7 +94,7 @@ fun CoverPickSheet(target: CoverFor, onDismiss: () -> Unit) {
             }.getOrDefault(emptyList())
         }
     }
-    PrismSheet(onDismiss) { close ->
+    AurixSheet(onDismiss) { close ->
         Column(Modifier.fillMaxWidth().padding(bottom = 20.dp).navigationBarsPadding()) {
             Text(tr(R.string.change_cover), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 20.dp))
             Text(target.title, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp), maxLines = 1)
@@ -108,11 +108,11 @@ fun CoverPickSheet(target: CoverFor, onDismiss: () -> Unit) {
                     Text(tr(R.string.yours), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            SheetAction(PrismIcons.Photo, tr(R.string.choose_a_photo)) {
+            SheetAction(AurixIcons.Photo, tr(R.string.choose_a_photo)) {
                 picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             }
             val list = others
-            if (target is CoverFor.OfSong && list == null) PrismSpinner(Modifier.padding(horizontal = 20.dp, vertical = 8.dp).size(20.dp), stroke = 2.dp)
+            if (target is CoverFor.OfSong && list == null) AurixSpinner(Modifier.padding(horizontal = 20.dp, vertical = 8.dp).size(20.dp), stroke = 2.dp)
             if (!list.isNullOrEmpty()) {
                 Text(
                     tr(R.string.covers_of_other_versions), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -135,7 +135,7 @@ fun CoverPickSheet(target: CoverFor, onDismiss: () -> Unit) {
                     }
                 }
             }
-            if (own != null) SheetAction(PrismIcons.Undo, tr(R.string.use_the_original)) {
+            if (own != null) SheetAction(AurixIcons.Undo, tr(R.string.use_the_original)) {
                 c.covers.reset(target.key)
                 refresh()
                 toast(tr(R.string.its_own_cover_again))

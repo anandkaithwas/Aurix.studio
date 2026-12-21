@@ -2,7 +2,7 @@ package com.aurix.studio.playback
 
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
-import com.aurix.studio.PrismApp
+import com.aurix.studio.AurixApp
 import com.aurix.studio.connect.CastState
 import com.aurix.studio.connect.Describe
 import com.aurix.studio.connect.FakeRenderer
@@ -25,7 +25,7 @@ import org.robolectric.android.controller.ServiceController
  */
 @RunWith(RobolectricTestRunner::class)
 class CastScanAheadTest {
-    private val app get() = ApplicationProvider.getApplicationContext<PrismApp>()
+    private val app get() = ApplicationProvider.getApplicationContext<AurixApp>()
     private val c get() = app.container
     private var service: ServiceController<PlaybackService>? = null
     private lateinit var fake: FakeRenderer

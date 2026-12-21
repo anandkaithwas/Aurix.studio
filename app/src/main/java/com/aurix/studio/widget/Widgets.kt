@@ -42,8 +42,8 @@ import kotlinx.coroutines.sync.withLock
 
 /** The home screen widgets' looks; each is its own widget in the launcher's list. */
 enum class WidgetStyle(val layout: Int, val provider: Class<out AppWidgetProvider>, val artCorner: Float) {
-    /** Prism's own: the cover as frosted glass behind it. */
-    PRISM(R.layout.widget_prism, PrismWidget::class.java, 0.16f),
+    /** Aurix's own: the cover as frosted glass behind it. */
+    AURIX(R.layout.widget_aurix, AurixWidget::class.java, 0.16f),
     /** A slim near-black bar with a green play button. */
     GREEN(R.layout.widget_green, GreenBarWidget::class.java, 0.08f),
     /** After Apple Music's: a big cover on a card the color of the cover. */
@@ -64,7 +64,7 @@ abstract class NowPlayingWidget : AppWidgetProvider() {
     override fun onDeleted(context: Context, ids: IntArray) = WidgetOptionsStore.remove(context, ids)
 }
 
-class PrismWidget : NowPlayingWidget()
+class AurixWidget : NowPlayingWidget()
 class GreenBarWidget : NowPlayingWidget()
 class AppleStyleWidget : NowPlayingWidget()
 class YtMusicStyleWidget : NowPlayingWidget()
@@ -116,8 +116,8 @@ object Widgets {
     private class State(val song: Song?, val playing: Boolean, val liked: Boolean, val positionMs: Long, val durationMs: Long)
 
     /** Prism's own widgets whose play button sits in the spectrum ring, and whose progress is in split light. */
-    private val RINGED = setOf(WidgetStyle.PRISM, WidgetStyle.COVER, WidgetStyle.STRIP)
-    private val SPLIT_PROGRESS = setOf(WidgetStyle.PRISM, WidgetStyle.COVER, WidgetStyle.DISC)
+    private val RINGED = setOf(WidgetStyle.AURIX, WidgetStyle.COVER, WidgetStyle.STRIP)
+    private val SPLIT_PROGRESS = setOf(WidgetStyle.AURIX, WidgetStyle.COVER, WidgetStyle.DISC)
 
     /** Whether [style]'s play button or progress can take another color ([WidgetOptions.buttons]): Android 12+. */
     fun hasButtonColor(style: WidgetStyle) = Build.VERSION.SDK_INT >= 31 && (style in RINGED || style in SPLIT_PROGRESS)
@@ -266,7 +266,7 @@ object Widgets {
             pad(id, padDp)
         }
         when (style) {
-            WidgetStyle.PRISM -> {
+            WidgetStyle.AURIX -> {
                 v.setViewLayoutHeight(R.id.widget_controls, 54f * scale, unit)
                 square(R.id.widget_play, 52f, 15f)
                 tall(R.id.widget_prev, 40f, 7f)
@@ -337,7 +337,7 @@ object Widgets {
         }
 
         when (style) {
-            WidgetStyle.PRISM -> {
+            WidgetStyle.AURIX -> {
                 // Frosted cover behind (Android 12+ rounds it for us); older launchers get the plain dark card.
                 if (art?.frost != null && Build.VERSION.SDK_INT >= 31) v.setImageViewBitmap(R.id.widget_bg, art.frost)
                 else v.setImageViewBitmap(R.id.widget_bg, null)
@@ -358,13 +358,13 @@ object Widgets {
         v.setOnClickPendingIntent(R.id.widget_like, broadcast(ACTION_LIKE, 4))
         val open = PendingIntent.getActivity(
             context, 5,
-            Intent(context, com.aurix.studio.PrismActivity::class.java).setData(Uri.parse("prism://player"))
+            Intent(context, com.aurix.studio.AurixActivity::class.java).setData(Uri.parse("prism://player"))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         v.setOnClickPendingIntent(R.id.widget_open, open)
         v.setOnClickPendingIntent(R.id.widget_art, open)
-        if (style == WidgetStyle.PRISM) v.setOnClickPendingIntent(R.id.widget_logo, open)
+        if (style == WidgetStyle.AURIX) v.setOnClickPendingIntent(R.id.widget_logo, open)
         if (scale > 1.01f && Build.VERSION.SDK_INT >= 31) applyButtonScale(context, v, style, scale)
         if (!o.isDefault) applyOptions(v, style, o, art)
         return v
@@ -419,7 +419,7 @@ object Widgets {
         }
         if (o.background == WidgetBackground.DESIGN) return
         // The style's own color layers go (Prism's frost, Apple's and Strip's tint); the panel takes the new color.
-        if (style == WidgetStyle.PRISM) v.setViewVisibility(R.id.widget_bg, gone)
+        if (style == WidgetStyle.AURIX) v.setViewVisibility(R.id.widget_bg, gone)
         if (style == WidgetStyle.APPLE || style == WidgetStyle.STRIP) v.setViewVisibility(R.id.widget_tint, gone)
         val base = when (o.background) {
             WidgetBackground.COLOR -> o.color
@@ -448,7 +448,7 @@ object Widgets {
     @androidx.annotation.RequiresApi(31)
     private fun wallpaperColors(v: RemoteViews, style: WidgetStyle, o: WidgetOptions) {
         val gone = android.view.View.GONE
-        if (style == WidgetStyle.PRISM) v.setViewVisibility(R.id.widget_bg, gone)
+        if (style == WidgetStyle.AURIX) v.setViewVisibility(R.id.widget_bg, gone)
         if (style == WidgetStyle.APPLE || style == WidgetStyle.STRIP) v.setViewVisibility(R.id.widget_tint, gone)
         val root = if (style == WidgetStyle.DISC) R.id.widget_open else android.R.id.background
         v.setColorStateList(root, "setBackgroundTintList", R.color.widget_wallpaper_panel)

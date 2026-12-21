@@ -99,7 +99,7 @@ object BackgroundBudget {
         }
     }
 
-    private const val TAG = "PrismBudget"
+    private const val TAG = "AurixBudget"
     private const val ONE_CORE = 1.0
     /** Out of sight with nothing playing: well under Android's lowest limit that can apply in the first minutes. */
     internal const val AWAY_SHARE = 0.15

@@ -2,8 +2,8 @@ package com.aurix.studio.ui.screens
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.ui.components.PrismSlider
-import com.aurix.studio.ui.components.PrismSwitch
+import com.aurix.studio.ui.components.AurixSlider
+import com.aurix.studio.ui.components.AurixSwitch
 import android.content.Intent
 import android.media.audiofx.AudioEffect
 import android.widget.Toast
@@ -113,10 +113,10 @@ fun EqualizerScreen(bottomPadding: Dp) {
             }
             item {
                 val s = LocalAppSettings.current
-                Group(tr(R.string.prism_spatial)) {
+                Group(tr(R.string.aurix_spatial)) {
                     Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                         Text(tr(R.string.software_spatial_audio), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                        PrismSwitch(s.spatial, { c.settings.setSpatial(it) })
+                        AurixSwitch(s.spatial, { c.settings.setSpatial(it) })
                     }
                     if (s.spatial) SliderRow(tr(R.string.intensity), "${(s.spatialAmount * 100).toInt()}%", s.spatialAmount, 0.1f..1f) { c.settings.setSpatialAmount(it) }
                 }
@@ -149,7 +149,7 @@ private fun YourEqPresets(eq: EqSettings, onApply: (EqSettings) -> Unit) {
         ) {
             saved.forEach { p ->
                 Box {
-                    com.aurix.studio.ui.components.PrismChip(
+                    com.aurix.studio.ui.components.AurixChip(
                         eq.enabled && eq.preset == p.name, { onApply(p.applyTo(eq)) }, p.name,
                         onLongClick = { menuFor = p },
                     )
@@ -167,7 +167,7 @@ private fun YourEqPresets(eq: EqSettings, onApply: (EqSettings) -> Unit) {
         Item(tr(R.string.save_as_a_preset), if (saved.isEmpty()) tr(R.string.keep_this_sound_under_a_name) else tr(R.string.hold_a_preset_to_share_or), onClick = { naming = true })
         Item(tr(R.string.add_a_shared_preset), tr(R.string.paste_a_code_someone_sent_you), onClick = {
             val preset = clipboard.getText()?.text?.let { EqPresetStore.parse(it) }
-            if (preset == null) Toast.makeText(context, tr(R.string.copy_a_prism_equalizer_code_first), Toast.LENGTH_SHORT).show()
+            if (preset == null) Toast.makeText(context, tr(R.string.copy_a_aurix_equalizer_code_first), Toast.LENGTH_SHORT).show()
             else {
                 c.eqPresets.add(preset)
                 onApply(preset.applyTo(eq))
@@ -192,18 +192,18 @@ private fun YourEqPresets(eq: EqSettings, onApply: (EqSettings) -> Unit) {
             onDismissRequest = { naming = false },
             title = { Text(tr(R.string.save_as_a_preset)) },
             text = {
-                com.aurix.studio.ui.components.PrismTextField(
+                com.aurix.studio.ui.components.AurixTextField(
                     name, { name = it.take(SavedEq.MAX_NAME) }, singleLine = true,
                     placeholder = { Text(tr(R.string.car_running_late_night)) },
                 )
             },
             confirmButton = {
-                com.aurix.studio.ui.components.PrismTextButton({
+                com.aurix.studio.ui.components.AurixTextButton({
                     naming = false
                     onApply(c.eqPresets.save(name, eq).applyTo(eq))
                 }, enabled = name.isNotBlank()) { Text(tr(R.string.save)) }
             },
-            dismissButton = { com.aurix.studio.ui.components.PrismTextButton({ naming = false }) { Text(tr(R.string.cancel)) } },
+            dismissButton = { com.aurix.studio.ui.components.AurixTextButton({ naming = false }) { Text(tr(R.string.cancel)) } },
         )
     }
 }
@@ -234,7 +234,7 @@ private fun SliderRow(title: String, value: String, v: Float, range: ClosedFloat
             Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
             Text(value, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         }
-        PrismSlider(v, onChange, valueRange = range)
+        AurixSlider(v, onChange, valueRange = range)
     }
 }
 

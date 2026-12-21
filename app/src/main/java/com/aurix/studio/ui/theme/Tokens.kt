@@ -22,10 +22,10 @@ import java.io.File
 
 /**
  * The look & layout knobs every screen reads: how round things are, how much room they get,
- * how wide cards are and how big page titles are. Built from [AppSettings] by [PrismTheme].
+ * how wide cards are and how big page titles are. Built from [AppSettings] by [AurixTheme].
  */
 @Immutable
-data class PrismUi(
+data class AurixUi(
     val corner: Float = 1f,
     val density: Float = 1f,
     val cardWidth: Dp = 152.dp,
@@ -75,7 +75,7 @@ data class PrismUi(
         )
 
     companion object {
-        fun from(s: AppSettings) = PrismUi(
+        fun from(s: AppSettings) = AurixUi(
             corner = s.shapes.cornerScale ?: s.corners.scale,
             density = s.uiDensity.scale,
             cardWidth = s.cardSize.widthDp.dp,
@@ -90,7 +90,7 @@ data class PrismUi(
     }
 }
 
-val LocalUi = staticCompositionLocalOf { PrismUi() }
+val LocalUi = staticCompositionLocalOf { AurixUi() }
 
 /** The font picked for lyrics (#12), or null to keep each lyric style's own. Apply with [withLyricsFont]. */
 val LocalLyricsFont = staticCompositionLocalOf<FontFamily?> { null }

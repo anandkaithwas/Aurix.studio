@@ -20,7 +20,7 @@ import com.aurix.studio.playback.QueueKind
 import com.aurix.studio.playback.QueueSource
 import com.aurix.studio.ui.player.InlineQueue
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -46,7 +46,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [34], qualifiers = "w360dp-h640dp-xhdpi")
 class QueueDragUiTest {
     @get:Rule val compose = createComposeRule()
-    private val app get() = ApplicationProvider.getApplicationContext<PrismApp>()
+    private val app get() = ApplicationProvider.getApplicationContext<AurixApp>()
     private val c get() = app.container
     private lateinit var player: ExoPlayer
 
@@ -75,7 +75,7 @@ class QueueDragUiTest {
     private fun show() {
         compose.setContent {
             CompositionLocalProvider(LocalContainer provides c) {
-                PrismTheme(AppSettings(), artworkColor = null) {
+                AurixTheme(AppSettings(), artworkColor = null) {
                     Box(Modifier.height(600.dp)) { InlineQueue(onRevealPlayer = {}, onHidePlayer = {}) }
                 }
             }

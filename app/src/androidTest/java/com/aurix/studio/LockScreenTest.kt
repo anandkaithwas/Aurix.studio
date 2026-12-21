@@ -410,7 +410,7 @@ class LockScreenTest {
         LockScreenActivity.pretendLocked = true
         settings.setLockScreen(true)
         playTone("Aurix.Studio lock cover tone")
-        val monitor = instrumentation.addMonitor(PrismActivity::class.java.name, null, false)
+        val monitor = instrumentation.addMonitor(AurixActivity::class.java.name, null, false)
         try {
             startLockScreen()
             waitUntilShown()

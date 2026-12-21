@@ -322,7 +322,7 @@ class LocalMusic(
         }
 
         private const val RELINK_SLACK_SEC = 3
-        private const val TAG = "PrismLocal"
+        private const val TAG = "AurixLocal"
         private const val MIN_DURATION_MS = 20_000L
         private const val MAX_COVER_READS = 400
         private const val UNKNOWN = "<unknown>"

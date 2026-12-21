@@ -27,7 +27,7 @@ import java.io.File
 /** The Queue Rack on the real [com.aurix.studio.playback.PlayerConnection]: what's moved on from is kept whole, and comes back so. */
 @RunWith(RobolectricTestRunner::class)
 class QueueRackTest {
-    private val app get() = ApplicationProvider.getApplicationContext<PrismApp>()
+    private val app get() = ApplicationProvider.getApplicationContext<AurixApp>()
     private val c get() = app.container
     private lateinit var player: ExoPlayer
 

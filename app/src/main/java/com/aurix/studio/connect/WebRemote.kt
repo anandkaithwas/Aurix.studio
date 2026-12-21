@@ -283,5 +283,5 @@ class WebRemote(private val app: Application, private val c: AppContainer) : Rem
         return "image/jpeg" to bytes
     }
 
-    private companion object { const val TAG = "PrismRemote" }
+    private companion object { const val TAG = "AurixRemote" }
 }

@@ -22,7 +22,7 @@ import java.util.zip.ZipOutputStream
 /** The parts a backup can hold (1.7.8, #149: settings can be shared without your listening or your sign-in). */
 enum class BackupPart(val label: String, val detail: String) {
     SETTINGS(tr(R.string.settings_looks), tr(R.string.everything_you_ve_set_your_looks)),
-    LIBRARY(tr(R.string.library), tr(R.string.prism_playlists_folders_and_pins_starred)),
+    LIBRARY(tr(R.string.library), tr(R.string.aurix_playlists_folders_and_pins_starred)),
     HISTORY(tr(R.string.listening_history_replay), tr(R.string.what_you_ve_played_likes_replay)),
     ACCOUNTS(tr(R.string.accounts), tr(R.string.your_youtube_music_sign_in_and)),
     DOWNLOADS(tr(R.string.downloaded_songs), tr(R.string.the_audio_itself_otherwise_they_re)),
@@ -151,8 +151,8 @@ class Backup(private val c: AppContainer) {
                     target.outputStream().use { zip.copyTo(it) }
                 }
             }
-            val m = manifest ?: error(tr(R.string.that_file_isn_t_a_prism_2))
-            if (!fromPrism(m) || m.bring) error(tr(R.string.that_file_isn_t_a_prism_2))
+            val m = manifest ?: error(tr(R.string.that_file_isn_t_a_aurix_2))
+            if (!fromPrism(m) || m.bring) error(tr(R.string.that_file_isn_t_a_aurix_2))
             if (m.format > FORMAT) error(tr(R.string.that_backup_is_from_a_newer))
             File(staging, MANIFEST).writeText(InnerTube.json.encodeToString(BackupManifest.serializer(), m))
         } catch (e: Throwable) {

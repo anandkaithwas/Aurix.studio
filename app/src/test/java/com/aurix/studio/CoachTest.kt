@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.data.prefs.AppSettings
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import com.aurix.studio.ui.tour.COACH_CAPTION_TAG
 import com.aurix.studio.ui.tour.COACH_NEXT_TAG
 import com.aurix.studio.ui.tour.COACH_SKIP_TAG
@@ -76,7 +76,7 @@ class CoachTest {
 
     /** A stand-in app: the mini player's anchor in the middle (or at [targetAt]), something else to tap up top. */
     @Composable private fun App(targetAt: Alignment = Alignment.Center) {
-        PrismTheme(AppSettings(), artworkColor = null) {
+        AurixTheme(AppSettings(), artworkColor = null) {
             Box(Modifier.fillMaxSize()) {
                 Box(Modifier.align(targetAt).padding(vertical = 24.dp).size(120.dp, 56.dp).tourAnchor(TourAnchor.MINI_PLAYER).testTag("target").clickable { targetTaps++ })
                 Box(Modifier.align(Alignment.TopStart).padding(top = 120.dp, start = 20.dp).size(80.dp, 48.dp).testTag("outside").clickable { outsideTaps++ })
@@ -264,7 +264,7 @@ class CoachTest {
         lateinit var dispatcher: androidx.activity.OnBackPressedDispatcher
         compose.setContent {
             dispatcher = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current!!.onBackPressedDispatcher
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 Box(Modifier.fillMaxSize()) {
                     if (state.playerOpen) androidx.activity.compose.BackHandler { playerBacks++ }
                     Coach.run?.let { CoachLayer(it, state, reduceMotion = true) }

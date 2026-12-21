@@ -19,7 +19,7 @@ import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.ui.player.PlayerMarquee
 import com.aurix.studio.ui.player.playerArtistStyle
 import com.aurix.studio.ui.player.playerTitleStyle
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -43,7 +43,7 @@ class PlayerArtistLineTest {
     @Test fun artistLineKeepsItsFullHeightWhenTheRowIsTight() {
         var artistLayout: TextLayoutResult? = null
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 val title = playerTitleStyle(MaterialTheme.typography, AppSettings())
                 val artist = playerArtistStyle(MaterialTheme.typography, AppSettings())
                 // 40 dp: less than the two lines need, as when the title comes out taller than counted.

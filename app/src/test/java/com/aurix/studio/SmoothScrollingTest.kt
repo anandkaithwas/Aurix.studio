@@ -35,7 +35,7 @@ import com.aurix.studio.ui.screens.settings.SettingsTags
 import com.aurix.studio.ui.screens.settings.rootIndex
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -179,7 +179,7 @@ class SmoothScrollingTest {
     private fun showRoot(fastScreen: Boolean) {
         compose.setContent {
             val s by container.settings.stored.collectAsState()
-            PrismTheme(s, artworkColor = null) {
+            AurixTheme(s, artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides container, LocalAppSettings provides s) {
                     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                         SettingsRootContent(

@@ -298,7 +298,7 @@ class DownloadRepository(private val context: Context, private val c: AppContain
                 when (download.state) {
                     Download.STATE_FAILED -> {
                         noteFailure(download.request.id, DownloadFailures.describe(finalException))
-                        android.util.Log.w("PrismDownload", "failed ${download.request.id}", finalException)
+                        android.util.Log.w("AurixDownload", "failed ${download.request.id}", finalException)
                         soundOfVideoInstead(download, finalException)
                     }
                     Download.STATE_COMPLETED -> noteFailure(download.request.id, null)
@@ -408,7 +408,7 @@ class DownloadRepository(private val context: Context, private val c: AppContain
     }
 
     /**
-     * N3: an add/remove intent sent while Prism was on screen can reach [PrismDownloadService] after it has left. The
+     * N3: an add/remove intent sent while Prism was on screen can reach [AurixDownloadService] after it has left. The
      * service doesn't start in the background (#631), so the request goes to the manager directly, as [add] and
      * [remove] do out of sight. True when [intent] was one of those and has been handed over. Main thread.
      */
@@ -432,7 +432,7 @@ class DownloadRepository(private val context: Context, private val c: AppContain
      * (Smart Downloads' worker ran into that).
      */
     private fun add(request: DownloadRequest) {
-        if (c.visible.value) DownloadService.sendAddDownload(context, PrismDownloadService::class.java, request, false)
+        if (c.visible.value) DownloadService.sendAddDownload(context, AurixDownloadService::class.java, request, false)
         else mainHandler.post { manager.addDownload(request) }
     }
 
@@ -487,7 +487,7 @@ class DownloadRepository(private val context: Context, private val c: AppContain
             for (d in failed) {
                 streamOf(d)?.let(c.streams::invalidate)
                 // Out of sight, the service would drop the intent (#631), so the manager takes it as [add] does.
-                if (c.visible.value) runCatching { DownloadService.sendAddDownload(context, PrismDownloadService::class.java, d.request, false) }
+                if (c.visible.value) runCatching { DownloadService.sendAddDownload(context, AurixDownloadService::class.java, d.request, false) }
                 else manager.addDownload(d.request)
             }
         }
@@ -744,9 +744,9 @@ class DownloadRepository(private val context: Context, private val c: AppContain
         val id = keptAs(asked)
         if (isLosslessOnly(id)) { c.losslessSync.hide(listOf(id)); return }
         if (byListener) c.keptPlaylists.noteDeleted(setOf(asked, id))
-        // Out of sight (Smart Downloads tidying up in a worker, Android Auto), PrismDownloadService drops what it's sent
+        // Out of sight (Smart Downloads tidying up in a worker, Android Auto), AurixDownloadService drops what it's sent
         // so it can't be made to start in the background (#631): the manager removes it directly then.
-        if (c.visible.value) DownloadService.sendRemoveDownload(context, PrismDownloadService::class.java, id, false)
+        if (c.visible.value) DownloadService.sendRemoveDownload(context, AurixDownloadService::class.java, id, false)
         else mainHandler.post { manager.removeDownload(id) }
         removeVideo(id)
         c.scope.launch(Dispatchers.IO) { c.db.songs().setSmart(id, false); refreshSmartIds() }
@@ -857,7 +857,7 @@ class DownloadRepository(private val context: Context, private val c: AppContain
 internal const val DOWNLOAD_NOTIFICATION_ID = 1157
 
 @OptIn(UnstableApi::class)
-class PrismDownloadService : DownloadService(
+class AurixDownloadService : DownloadService(
     DOWNLOAD_NOTIFICATION_ID, DEFAULT_FOREGROUND_NOTIFICATION_UPDATE_INTERVAL, null, 0, 0,
 ) {
     override fun onCreate() {

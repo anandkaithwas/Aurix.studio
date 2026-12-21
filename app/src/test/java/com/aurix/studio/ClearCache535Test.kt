@@ -31,7 +31,7 @@ class ClearCache535Test {
     }
 
     @Test fun clearingTakesTheCachesAndLeavesTheRest() = runBlocking {
-        val app = ApplicationProvider.getApplicationContext<PrismApp>()
+        val app = ApplicationProvider.getApplicationContext<AurixApp>()
         val c = app.container
 
         // What stays: a download, a saved loop, a liked song, a setting.

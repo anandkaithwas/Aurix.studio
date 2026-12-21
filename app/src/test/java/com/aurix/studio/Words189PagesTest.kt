@@ -16,9 +16,9 @@ import androidx.compose.ui.unit.dp
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.ui.components.RoundAction
 import com.aurix.studio.ui.components.ScreenHeader
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.screens.settings.SettingsPageId
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -48,9 +48,9 @@ class Fit189Test {
     /** Signed out, Library's header has four round buttons beside its title (Settings not among the tabs: five). */
     @Test fun libraryTitleIsWholeBesideItsButtons() {
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 ScreenHeader("ライブラリ", Modifier.width(360.dp)) {
-                    repeat(4) { RoundAction(PrismIcons.Search, "a$it") {} }
+                    repeat(4) { RoundAction(AurixIcons.Search, "a$it") {} }
                 }
             }
         }

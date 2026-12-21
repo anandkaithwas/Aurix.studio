@@ -47,8 +47,8 @@ import com.aurix.studio.ui.components.Artwork
 import com.aurix.studio.ui.components.frostFill
 import com.aurix.studio.ui.theme.LocalArtworkColor
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTokens
 import com.aurix.studio.ui.theme.ThemeColors
 import com.aurix.studio.ui.theme.dynamicSchemes
 import com.aurix.studio.ui.theme.seedFor
@@ -191,7 +191,7 @@ fun ColorStage(c: ThemeColors, song: Song?, modifier: Modifier = Modifier, compa
                         if (accentMarks) PartMark(ColorPart.ACCENT, c, Modifier.padding(start = 6.dp))
                     }
                 }
-                Icon(PrismIcons.StarFilled, null, Modifier.padding(start = 8.dp, end = if (marks) 14.dp else 0.dp).size(18.dp), tint = accent)
+                Icon(AurixIcons.StarFilled, null, Modifier.padding(start = 8.dp, end = if (marks) 14.dp else 0.dp).size(18.dp), tint = accent)
             }
             // Its songs: the one playing is written in the light, beside its bars.
             Column(
@@ -259,7 +259,7 @@ private fun StagePlay(c: ThemeColors, size: Dp) {
         Modifier.size(size).clip(CircleShape).background(c.scheme.onBackground.copy(alpha = 0.06f))
             .border(if (size > 40.dp) 2.dp else 1.5.dp, Brush.sweepGradient(c.ring), CircleShape),
         contentAlignment = Alignment.Center,
-    ) { Icon(PrismIcons.Play, null, Modifier.size(size * 0.42f), tint = c.scheme.onBackground) }
+    ) { Icon(AurixIcons.Play, null, Modifier.size(size * 0.42f), tint = c.scheme.onBackground) }
 }
 
 /** A progress line lit by the light up to [fraction]. */
@@ -307,7 +307,7 @@ fun ColorSample(c: ThemeColors, modifier: Modifier = Modifier, marks: Boolean = 
                         if (marks) PartMark(ColorPart.ACCENT, c, Modifier.padding(start = 5.dp))
                     }
                 }
-                Icon(PrismIcons.StarFilled, null, Modifier.padding(end = if (marks) 16.dp else 0.dp).size(13.dp), tint = accent)
+                Icon(AurixIcons.StarFilled, null, Modifier.padding(end = if (marks) 16.dp else 0.dp).size(13.dp), tint = accent)
             }
             // A card of songs: the playing one written in the light, as lists write it.
             Column(
@@ -332,7 +332,7 @@ fun ColorSample(c: ThemeColors, modifier: Modifier = Modifier, marks: Boolean = 
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(22.dp).clip(CircleShape).border(1.5.dp, Brush.sweepGradient(c.ring), CircleShape), contentAlignment = Alignment.Center) {
-                    Icon(PrismIcons.Play, null, Modifier.size(11.dp), tint = s.onBackground)
+                    Icon(AurixIcons.Play, null, Modifier.size(11.dp), tint = s.onBackground)
                 }
                 Spacer(Modifier.width(8.dp))
                 Box(Modifier.width(26.dp).height(15.dp).clip(CircleShape).background(Brush.horizontalGradient(*run.toTypedArray())), contentAlignment = Alignment.CenterEnd) {
@@ -356,7 +356,7 @@ fun ChoiceCard(title: String, detail: String?, selected: Boolean, modifier: Modi
     Column(
         modifier.clip(ui.tile)
             .background(frostFill(if (selected) 2.6f else 1f))
-            .then(if (selected) Modifier.border(2.dp, PrismTokens.spectrum, ui.tile) else Modifier.border(1.dp, scheme.onSurface.copy(alpha = 0.08f), ui.tile))
+            .then(if (selected) Modifier.border(2.dp, AurixTokens.spectrum, ui.tile) else Modifier.border(1.dp, scheme.onSurface.copy(alpha = 0.08f), ui.tile))
             .semantics { role = Role.RadioButton; this.selected = selected }
             .clickable(onClick = onClick).padding(8.dp),
     ) {
@@ -364,7 +364,7 @@ fun ChoiceCard(title: String, detail: String?, selected: Boolean, modifier: Modi
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(title, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface)
-            if (selected) Icon(PrismIcons.CheckCircle, tr(R.string.picked), Modifier.size(18.dp), tint = scheme.onSurface)
+            if (selected) Icon(AurixIcons.CheckCircle, tr(R.string.picked), Modifier.size(18.dp), tint = scheme.onSurface)
         }
         if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, minLines = 2, maxLines = 3)
     }

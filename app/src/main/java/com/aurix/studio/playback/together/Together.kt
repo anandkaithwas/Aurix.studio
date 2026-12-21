@@ -139,7 +139,7 @@ class Together(private val app: Application, private val c: AppContainer) {
         socket.soTimeout = 0
         when {
             hello == null -> { link.close(); return }
-            hello.version != Msg.VERSION -> { link.send(Msg.Denied(tr(R.string.both_phones_need_the_latest_prism))); link.close(); return }
+            hello.version != Msg.VERSION -> { link.send(Msg.Denied(tr(R.string.both_phones_need_the_latest_aurix))); link.close(); return }
             hello.code.trim() != code -> {
                 delay(700) // makes guessing codes slow
                 link.send(Msg.Denied(tr(R.string.that_code_doesn_t_match_check)))
@@ -561,7 +561,7 @@ class Together(private val app: Application, private val c: AppContainer) {
     }.getOrNull()
 
     companion object {
-        private const val TAG = "PrismTogether"
+        private const val TAG = "AurixTogether"
         const val PORT = 47312
         private const val SERVICE_LABEL = "_prismlisten"
         private const val SERVICE = "$SERVICE_LABEL._tcp"

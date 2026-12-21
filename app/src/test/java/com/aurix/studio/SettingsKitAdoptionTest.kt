@@ -45,7 +45,7 @@ import com.aurix.studio.ui.screens.settings.SettingsPageId
 import com.aurix.studio.ui.screens.settings.SettingsTags
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -90,7 +90,7 @@ class SettingsKitAdoptionTest {
             val stored by container.settings.stored.collectAsState()
             val s = over(stored)
             CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav) {
-                PrismTheme(s, artworkColor = null) {
+                AurixTheme(s, artworkColor = null) {
                     CompositionLocalProvider(LocalAppSettings provides s, LocalFrosted provides false) {
                         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                             NavHost(controller, "page") { composable("page") { SettingsPageContent(page, 0.dp, onSearch = {}) } }
@@ -182,7 +182,7 @@ class SettingsKitAdoptionTest {
         )
         val dir = File("src/main/java/com/aurix/studio/ui/screens/settings")
         val kit = setOf("PickSheet.kt", "SettingsRows.kt", "SettingsPageScaffold.kt", "SettingsGroup.kt")
-        val withSheets = dir.listFiles()!!.filter { it.name !in kit && "PrismSheet(" in it.readText() }.map { it.name }.toSet()
+        val withSheets = dir.listFiles()!!.filter { it.name !in kit && "AurixSheet(" in it.readText() }.map { it.name }.toSet()
         assertEquals("pages that draw a sheet of their own (move it to RowsSheet, or list it here with why)", own.keys, withSheets)
         // And none keeps a copy of the kit's sheet or of its "None" for an empty Show row.
         for (f in dir.listFiles()!! + File("src/main/java/com/aurix/studio/ui/screens/CatalogueScreen.kt")) {
@@ -248,7 +248,7 @@ class SettingsKitAdoptionTest {
             tr(R.string.when_the_queue_ends) to QueueEnd.entries.map { it.label },
         )
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 Box(Modifier.width(360.dp).background(MaterialTheme.colorScheme.background)) {
                     Box(Modifier.padding(horizontal = 16.dp)) {
                         SettingsGroup(null) { choices.forEach { (title, words) -> ChoiceRow(title, words, words.first(), { it }) {} } }

@@ -283,7 +283,7 @@ class CustomizeHomePageTest : HomePagesHarness() {
                 com.aurix.studio.ui.theme.LocalContainer provides container,
                 com.aurix.studio.ui.LocalNavigator provides com.aurix.studio.ui.Navigator(controller, openPlayer = {}),
             ) {
-                com.aurix.studio.ui.theme.PrismTheme(AppSettings(), artworkColor = null) { com.aurix.studio.ui.screens.CatalogueScreen(0.dp, find = t(R.string.options)) }
+                com.aurix.studio.ui.theme.AurixTheme(AppSettings(), artworkColor = null) { com.aurix.studio.ui.screens.CatalogueScreen(0.dp, find = t(R.string.options)) }
             }
         }
         compose.waitForIdle()

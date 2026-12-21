@@ -44,7 +44,7 @@ import com.aurix.studio.ui.theme.Backdrop
 import com.aurix.studio.ui.theme.BackdropLayer
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalWindowLayout
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import com.aurix.studio.ui.theme.WindowLayout
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
@@ -111,7 +111,7 @@ abstract class TextTabsPageHarness(private val page: SettingsPageId) {
                 LocalContainer provides container, LocalNavigator provides nav, LocalDensity provides Density(d.density, fontScale),
                 LocalWindowLayout provides window,
             ) {
-                PrismTheme(s, artworkColor = null) {
+                AurixTheme(s, artworkColor = null) {
                     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                         if (glass) BackdropLayer(Backdrop.SPECTRUM, null, 0.35f, motion = false, modifier = Modifier.fillMaxSize())
                         CompositionLocalProvider(LocalFrosted provides glass) { StoredSettings { SettingsPageContent(page, 0.dp, onSearch = {}) } }

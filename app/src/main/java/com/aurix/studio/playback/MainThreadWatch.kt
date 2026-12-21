@@ -43,7 +43,7 @@ object MainThreadWatch {
         if (enabled == on) return
         on = enabled
         Looper.getMainLooper().setMessageLogging(if (enabled) printer else null)
-        if (enabled && sampler == null) sampler = Thread(::sample, "PrismStallWatch").apply { isDaemon = true; priority = Thread.MIN_PRIORITY + 1; start() }
+        if (enabled && sampler == null) sampler = Thread(::sample, "AurixStallWatch").apply { isDaemon = true; priority = Thread.MIN_PRIORITY + 1; start() }
         else if (enabled) sampler?.let { java.util.concurrent.locks.LockSupport.unpark(it) }
     }
 

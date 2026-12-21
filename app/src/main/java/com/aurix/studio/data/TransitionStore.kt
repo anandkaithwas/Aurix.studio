@@ -89,7 +89,7 @@ class TransitionStore(
     suspend fun readPending(file: File) {
         if (!file.isFile) return
         runCatching { writes.withLock { dao.replaceAll(InnerTube.json.decodeFromString(TransitionsFile.serializer(), file.readText()).rows) } }
-            .onFailure { android.util.Log.w("PrismTransitions", "the restored transitions didn't read", it) }
+            .onFailure { android.util.Log.w("AurixTransitions", "the restored transitions didn't read", it) }
         file.delete()
     }
 

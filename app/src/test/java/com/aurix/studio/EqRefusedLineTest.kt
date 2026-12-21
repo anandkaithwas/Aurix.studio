@@ -14,7 +14,7 @@ import com.aurix.studio.ui.screens.EQ_REFUSED_TAG
 import com.aurix.studio.ui.screens.EqRefusedLine
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -58,7 +58,7 @@ class EqRefusedLineTest {
             var on by androidx.compose.runtime.remember { mutableStateOf(enabled) }
             setEnabled = { on = it }
             CompositionLocalProvider(LocalContainer provides container) {
-                PrismTheme(s, artworkColor = null) {
+                AurixTheme(s, artworkColor = null) {
                     CompositionLocalProvider(LocalAppSettings provides s) { Column { EqRefusedLine(on) } }
                 }
             }

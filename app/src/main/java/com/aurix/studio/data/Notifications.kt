@@ -12,7 +12,7 @@ import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import com.aurix.studio.PrismActivity
+import com.aurix.studio.AurixActivity
 import com.aurix.studio.R
 
 /**
@@ -35,7 +35,7 @@ object Notifications {
         // Pairing codes are wanted on screen at once (the other device is waiting for them).
         nm.createNotificationChannel(
             NotificationChannelCompat.Builder(CONNECT, NotificationManagerCompat.IMPORTANCE_HIGH)
-                .setName(tr(R.string.prism_connect)).setDescription(tr(R.string.pairing_codes_when_another_device_wants)).build()
+                .setName(tr(R.string.aurix_connect)).setDescription(tr(R.string.pairing_codes_when_another_device_wants)).build()
         )
         listOf(
             Triple(NEW_RELEASES, tr(R.string.new_releases), tr(R.string.new_music_from_artists_you_follow)),
@@ -58,7 +58,7 @@ object Notifications {
 
     /** Opens Prism at [link] (a deep link MainActivity understands, e.g. "prism://releases"), or just Prism. */
     fun openIntent(context: Context, link: String?, requestCode: Int): PendingIntent {
-        val intent = Intent(context, PrismActivity::class.java)
+        val intent = Intent(context, AurixActivity::class.java)
             .setAction(Intent.ACTION_VIEW)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         if (link != null) intent.data = Uri.parse(link)

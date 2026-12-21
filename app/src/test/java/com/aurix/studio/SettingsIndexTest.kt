@@ -52,9 +52,9 @@ class SettingsIndexTest {
         assertTrue("the pages' rows were read (${rows.size})", rows.size > 250)
         // Rows written in the pages but not offered until Aurix.Studio has its own support page and Downloader code.
         val notOffered = buildList {
-            if (com.aurix.studio.ui.support.SupportAsks.KOFI_URL.isBlank()) addAll(listOf(R.string.support_prism, R.string.i_ve_supported_prism, R.string.supporters))
+            if (com.aurix.studio.ui.support.SupportAsks.KOFI_URL.isBlank()) addAll(listOf(R.string.support_aurix, R.string.i_ve_supported_aurix, R.string.supporters))
             // Shown only to who made one before: there is no server, so it isn't offered.
-            add(R.string.prism_account)
+            add(R.string.aurix_account)
             if (com.aurix.studio.connect.TvInstall.DOWNLOADER_CODE.isBlank()) add(R.string.downloader_code)
         }.map { com.aurix.studio.tr(it) }
         for (title in notOffered) assertTrue("$title is found but not offered", SettingsIndex.entries.none { it.title == title })

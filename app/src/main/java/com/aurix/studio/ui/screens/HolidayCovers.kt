@@ -42,7 +42,7 @@ import com.aurix.studio.data.seasonal.Holiday
 import com.aurix.studio.data.seasonal.HolidayMix
 import com.aurix.studio.data.seasonal.Motif
 import com.aurix.studio.tr
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixTokens
 import java.io.File
 import kotlin.math.PI
 import kotlin.math.cos
@@ -95,7 +95,7 @@ fun DrawScope.drawHolidayCover(mix: HolidayMix, name: String?, text: TextMeasure
         drawText(layout, topLeft = Offset(pad, h - pad - layout.size.height - w * 0.02f))
     }
     // Made by Prism: the split light along the foot, as on Made for you's covers.
-    drawRect(Brush.horizontalGradient(*PrismTokens.spectrumColors(true).toTypedArray(), startX = 0f, endX = w), topLeft = Offset(0f, h - w * 0.022f), size = Size(w, w * 0.022f))
+    drawRect(Brush.horizontalGradient(*AurixTokens.spectrumColors(true).toTypedArray(), startX = 0f, endX = w), topLeft = Offset(0f, h - w * 0.022f), size = Size(w, w * 0.022f))
 }
 
 /**

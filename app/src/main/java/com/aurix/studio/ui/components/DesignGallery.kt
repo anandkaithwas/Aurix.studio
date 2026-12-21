@@ -32,8 +32,8 @@ import com.aurix.studio.ui.screens.NavRow
 import com.aurix.studio.ui.screens.Note
 import com.aurix.studio.ui.screens.SliderSetting
 import com.aurix.studio.ui.screens.Toggle
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTokens
 
 /**
  * The Design gallery (debug builds: Settings → About → Design gallery): every shared component of the 1.7 redesign in
@@ -65,7 +65,7 @@ fun DesignGalleryContent(modifier: Modifier = Modifier) {
         }
         Section("The split light") {
             Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Spacer(Modifier.width(120.dp).height(2.dp).background(PrismTokens.spectrum))
+                Spacer(Modifier.width(120.dp).height(2.dp).background(AurixTokens.spectrum))
                 Spacer(Modifier.width(20.dp))
                 PlayingBars(Modifier.size(13.dp, 14.dp), spectrum = true)
             }
@@ -73,16 +73,16 @@ fun DesignGalleryContent(modifier: Modifier = Modifier) {
         Section("Buttons") {
             Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    PrismButton({}) { Text("Play") }
-                    PrismOutlinedButton({}) { Text("Shuffle") }
-                    PrismFilledTonalButton({}) { Text("Save") }
-                    PrismTextButton({}) { Text("Cancel") }
+                    AurixButton({}) { Text("Play") }
+                    AurixOutlinedButton({}) { Text("Shuffle") }
+                    AurixFilledTonalButton({}) { Text("Save") }
+                    AurixTextButton({}) { Text("Cancel") }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    PrismButton({}, enabled = false) { Text("Play") }
-                    PrismOutlinedButton({}, enabled = false) { Text("Shuffle") }
-                    RoundAction(PrismIcons.Search, "Search") {}
-                    RoundAction(PrismIcons.More, "More") {}
+                    AurixButton({}, enabled = false) { Text("Play") }
+                    AurixOutlinedButton({}, enabled = false) { Text("Shuffle") }
+                    RoundAction(AurixIcons.Search, "Search") {}
+                    RoundAction(AurixIcons.More, "More") {}
                 }
             }
         }
@@ -94,21 +94,21 @@ fun DesignGalleryContent(modifier: Modifier = Modifier) {
             Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 var a by remember { mutableStateOf(true) }
                 var b by remember { mutableStateOf(false) }
-                PrismSwitch(a, { a = it })
-                PrismSwitch(b, { b = it })
-                PrismSwitch(true, null, enabled = false)
+                AurixSwitch(a, { a = it })
+                AurixSwitch(b, { b = it })
+                AurixSwitch(true, null, enabled = false)
             }
             var v by remember { mutableFloatStateOf(0.4f) }
-            PrismSlider(v, { v = it }, Modifier.padding(horizontal = 16.dp))
+            AurixSlider(v, { v = it }, Modifier.padding(horizontal = 16.dp))
             var s by remember { mutableFloatStateOf(10f) }
-            PrismSlider(s, { s = it }, Modifier.padding(horizontal = 16.dp), valueRange = 0f..20f, steps = 3)
+            AurixSlider(s, { s = it }, Modifier.padding(horizontal = 16.dp), valueRange = 0f..20f, steps = 3)
         }
         Section("Settings") {
             Group("Playback") {
                 var on by remember { mutableStateOf(true) }
                 Toggle("Crossfade", "Songs blend into each other", on) { on = it }
                 Item("Audio quality", "High · Opus 160 kbps", onClick = {})
-                NavRow(PrismIcons.Equalizer, "Playback & sound", "Lossless · Crossfade · Normalized") {}
+                NavRow(AurixIcons.Equalizer, "Playback & sound", "Lossless · Crossfade · Normalized") {}
                 SliderSetting("Crossfade length", 6f, 0f..12f, { "${it.toInt()} s" }) {}
                 Note("The equalizer and Crossfade are the phone's own, so they're off while casting.")
             }
@@ -123,35 +123,35 @@ fun DesignGalleryContent(modifier: Modifier = Modifier) {
         }
         Section("Menus") {
             ActionHeader(null, "Blinding Lights", "The Weeknd · After Hours") {
-                SheetIconButton(PrismIcons.HeartFilled, "Liked", active = true) {}
-                SheetIconButton(PrismIcons.Share, "Share") {}
+                SheetIconButton(AurixIcons.HeartFilled, "Liked", active = true) {}
+                SheetIconButton(AurixIcons.Share, "Share") {}
             }
             QuickActions(
                 listOf(
-                    ActionItem(PrismIcons.PlaylistPlay, "Play next") {}, ActionItem(PrismIcons.QueueMusic, "Add to queue") {},
-                    ActionItem(PrismIcons.Radio, "Radio") {}, ActionItem(PrismIcons.Download, "Download", active = true) {},
+                    ActionItem(AurixIcons.PlaylistPlay, "Play next") {}, ActionItem(AurixIcons.QueueMusic, "Add to queue") {},
+                    ActionItem(AurixIcons.Radio, "Radio") {}, ActionItem(AurixIcons.Download, "Download", active = true) {},
                 ),
             ) {}
             ActionGroup(
                 "Go to",
-                listOf(ActionItem(PrismIcons.Album, "Album") {}, ActionItem(PrismIcons.Person, "Artist") {}, ActionItem(PrismIcons.Delete, "Remove from playlist", danger = true) {}),
+                listOf(ActionItem(AurixIcons.Album, "Album") {}, ActionItem(AurixIcons.Person, "Artist") {}, ActionItem(AurixIcons.Delete, "Remove from playlist", danger = true) {}),
             ) {}
         }
         Section("Play on") {
             com.aurix.studio.ui.player.OutputGroup("This phone") {
-                com.aurix.studio.ui.player.DeviceRow(PrismIcons.Phone, "Pixel 10 Pro XL", "Phone speaker") {}
-                com.aurix.studio.ui.player.DeviceRow(PrismIcons.Headphones, "AirPods Pro", "Bluetooth") {}
+                com.aurix.studio.ui.player.DeviceRow(AurixIcons.Phone, "Pixel 10 Pro XL", "Phone speaker") {}
+                com.aurix.studio.ui.player.DeviceRow(AurixIcons.Headphones, "AirPods Pro", "Bluetooth") {}
             }
             com.aurix.studio.ui.player.OutputGroup("Speakers & TVs") {
-                com.aurix.studio.ui.player.DeviceRow(PrismIcons.Speaker, "Kitchen speaker", "Google Cast", selected = true) {}
-                com.aurix.studio.ui.player.DeviceRow(PrismIcons.Tv, "Living Room TV", "DLNA · Connecting…", busy = true) {}
-                com.aurix.studio.ui.player.DeviceRow(PrismIcons.Close, "Stop casting", "The music pauses; pick this phone to carry on here") {}
+                com.aurix.studio.ui.player.DeviceRow(AurixIcons.Speaker, "Kitchen speaker", "Google Cast", selected = true) {}
+                com.aurix.studio.ui.player.DeviceRow(AurixIcons.Tv, "Living Room TV", "DLNA · Connecting…", busy = true) {}
+                com.aurix.studio.ui.player.DeviceRow(AurixIcons.Close, "Stop casting", "The music pauses; pick this phone to carry on here") {}
             }
         }
         Section("Fields and states") {
             var q by remember { mutableStateOf("") }
             SearchField(q, "Search in playlist", { q = it }, Modifier.padding(horizontal = 16.dp))
-            EmptyState(PrismIcons.Download, "Nothing downloaded yet", "Songs you download play without a connection.")
+            EmptyState(AurixIcons.Download, "Nothing downloaded yet", "Songs you download play without a connection.")
             ErrorState("Couldn't reach Aurix.Studio Music. Check your connection.", onRetry = {})
             LoadingState()
         }

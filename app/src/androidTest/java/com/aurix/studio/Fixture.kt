@@ -155,5 +155,5 @@ object Fixture {
     }
 
     /** Opens Prism as its launcher icon does. */
-    fun launch(): ActivityScenario<PrismActivity> = ActivityScenario.launch(PrismActivity::class.java)
+    fun launch(): ActivityScenario<AurixActivity> = ActivityScenario.launch(AurixActivity::class.java)
 }

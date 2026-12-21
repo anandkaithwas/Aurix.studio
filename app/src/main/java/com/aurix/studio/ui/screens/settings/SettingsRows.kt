@@ -58,8 +58,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.ui.components.PrismSlider
-import com.aurix.studio.ui.components.PrismSwitch
+import com.aurix.studio.ui.components.AurixSlider
+import com.aurix.studio.ui.components.AurixSwitch
 import com.aurix.studio.ui.components.Segmented
 import com.aurix.studio.ui.components.glassEdge
 import com.aurix.studio.ui.components.glassFill
@@ -68,8 +68,8 @@ import com.aurix.studio.ui.screens.InfoMark
 import com.aurix.studio.ui.screens.InfoText
 import com.aurix.studio.ui.screens.ShowOption
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTokens
 import com.aurix.studio.ui.theme.hairline
 
 /**
@@ -138,7 +138,7 @@ internal data class HairlineInset(val start: Dp) : ParentDataModifier {
 @Composable
 fun ChangedDot(modifier: Modifier = Modifier) {
     Box(
-        modifier.padding(start = 6.dp).size(6.dp).clip(CircleShape).background(PrismTokens.spectrumRing())
+        modifier.padding(start = 6.dp).size(6.dp).clip(CircleShape).background(AurixTokens.spectrumRing())
             .testTag(SettingsTags.CHANGED_DOT).semantics { contentDescription = tr(R.string.changed) },
     )
 }
@@ -219,7 +219,7 @@ fun SwitchRow(
     RowFrame(
         SettingsTags.ROW_SWITCH, title, value, value.orEmpty(), info, changed, enabled, modifier,
         interaction = Modifier.toggleable(checked, enabled = enabled, role = Role.Switch, onValueChange = onChange), icon = icon,
-        trailing = { PrismSwitch(checked, null, enabled = enabled) },
+        trailing = { AurixSwitch(checked, null, enabled = enabled) },
     )
 }
 
@@ -251,7 +251,7 @@ fun PickRow(
                 Box(Modifier.size(44.dp, 30.dp).clip(frame).border(1.dp, scheme.hairline, frame), contentAlignment = Alignment.Center) { thumbnail() }
                 Spacer(Modifier.width(8.dp))
             }
-            Icon(PrismIcons.ChevronRight, null, Modifier.size(18.dp), tint = scheme.onSurfaceVariant)
+            Icon(AurixIcons.ChevronRight, null, Modifier.size(18.dp), tint = scheme.onSurfaceVariant)
         },
     )
 }
@@ -296,7 +296,7 @@ fun SliderRow(
             if (changed) ChangedDot()
         },
         below = {
-            PrismSlider(
+            AurixSlider(
                 v, { v = it; dragging = true },
                 // TalkBack reads the row's name and its value as the row writes it ("Overlap, 8 s"), not a bare
                 // percentage (1.8.8 check).
@@ -359,7 +359,7 @@ private fun KitChips(modifier: Modifier = Modifier, chips: @Composable () -> Uni
 }
 
 /**
- * A chip of [ChoiceRow] and [ShowChipsRow]: the app's chip (`PrismChip`: a glass pill, lifted and ringed in split light
+ * A chip of [ChoiceRow] and [ShowChipsRow]: the app's chip (`AurixChip`: a glass pill, lifted and ringed in split light
  * when picked), but never cut off: 36 dp tall on one line, and where the words don't fit the row's width (large text, a
  * long translation) it wraps them and grows.
  */
@@ -409,7 +409,7 @@ fun ShowChipsRow(
                 options.forEach { o ->
                     KitChip(
                         o.on, o.label, Modifier.semantics { role = Role.Checkbox; stateDescription = if (o.on) on else off },
-                        icon = if (o.on) PrismIcons.Check else null,
+                        icon = if (o.on) AurixIcons.Check else null,
                     ) { o.onChange(!o.on) }
                 }
             }
@@ -439,7 +439,7 @@ fun LinkRow(
     onClick: () -> Unit,
 ) {
     val mark: (@Composable RowScope.() -> Unit)? = if (action) null else ({
-        Icon(if (external) PrismIcons.OpenInNew else PrismIcons.ChevronRight, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(if (external) AurixIcons.OpenInNew else AurixIcons.ChevronRight, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
     })
     RowFrame(
         SettingsTags.ROW_LINK, title, value, value.orEmpty(), info, changed, enabled, modifier,

@@ -2,7 +2,7 @@ package com.aurix.studio
 
 import android.app.Service
 import android.content.Intent
-import com.aurix.studio.download.PrismDownloadService
+import com.aurix.studio.download.AurixDownloadService
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -17,13 +17,13 @@ import org.robolectric.Shadows
 import org.robolectric.annotation.Config
 
 /**
- * #631 (1.8.9): starting [PrismDownloadService] with a null intent (system restart) or while Prism isn't visible must
+ * #631 (1.8.9): starting [AurixDownloadService] with a null intent (system restart) or while Prism isn't visible must
  * hold downloads, stop cleanly without calling `startForeground`, and return [Service.START_NOT_STICKY].
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], application = PrismApp::class)
-class PrismDownloadServiceBackgroundTest {
-    private val app get() = RuntimeEnvironment.getApplication() as PrismApp
+@Config(sdk = [34], application = AurixApp::class)
+class AurixDownloadServiceBackgroundTest {
+    private val app get() = RuntimeEnvironment.getApplication() as AurixApp
 
     @Before fun setBackground() {
         app.container.visible.value = false
@@ -34,7 +34,7 @@ class PrismDownloadServiceBackgroundTest {
     }
 
     @Test fun nullIntentWhileNotVisibleStopsWithoutForeground() {
-        val controller = Robolectric.buildService(PrismDownloadService::class.java)
+        val controller = Robolectric.buildService(AurixDownloadService::class.java)
         val service = controller.create().get()
         val result = service.onStartCommand(null, 0, 1)
         assertEquals(Service.START_NOT_STICKY, result)
@@ -55,12 +55,12 @@ class PrismDownloadServiceBackgroundTest {
         assertNull("out of sight: no service start (it would drop the removal)", shadowApp.nextStartedService)
         app.container.visible.value = true
         app.container.downloads.remove("abcdefghijk", byListener = false)
-        assertEquals(PrismDownloadService::class.java.name, shadowApp.nextStartedService?.component?.className)
+        assertEquals(AurixDownloadService::class.java.name, shadowApp.nextStartedService?.component?.className)
     }
 
     @Test fun nonNullIntentWhileNotVisibleStopsWithoutForeground() {
-        val intent = Intent(app, PrismDownloadService::class.java)
-        val controller = Robolectric.buildService(PrismDownloadService::class.java, intent)
+        val intent = Intent(app, AurixDownloadService::class.java)
+        val controller = Robolectric.buildService(AurixDownloadService::class.java, intent)
         val service = controller.create().get()
         val result = service.onStartCommand(intent, 0, 2)
         assertEquals(Service.START_NOT_STICKY, result)
@@ -73,8 +73,8 @@ class PrismDownloadServiceBackgroundTest {
     /** N3: an add sent while Prism was on screen, reaching the service after it left, still gets to the manager. */
     @Test fun anAddIntentAfterLeavingTheScreenStillReachesTheManager() {
         val request = androidx.media3.exoplayer.offline.DownloadRequest.Builder("n3-add", android.net.Uri.parse("https://example.invalid/n3.mp3")).build()
-        val intent = androidx.media3.exoplayer.offline.DownloadService.buildAddDownloadIntent(app, PrismDownloadService::class.java, request, false)
-        val controller = Robolectric.buildService(PrismDownloadService::class.java, intent)
+        val intent = androidx.media3.exoplayer.offline.DownloadService.buildAddDownloadIntent(app, AurixDownloadService::class.java, request, false)
+        val controller = Robolectric.buildService(AurixDownloadService::class.java, intent)
         val service = controller.create().get()
         try {
             service.onStartCommand(intent, 0, 3)

@@ -186,7 +186,7 @@ class RssPodcastTest {
         // The player as for any podcast: its skips and its speed, nothing a feed's episode can't do.
         Fixture.context.startActivity(
             android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("prism://player"))
-                .setClass(Fixture.context, PrismActivity::class.java)
+                .setClass(Fixture.context, AurixActivity::class.java)
                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP),
         )
         compose.waitUntil(15_000) { present(hasTestTag("playerDeck")) }
@@ -290,7 +290,7 @@ class RssPodcastTest {
         val show = runBlocking { c.rssPodcasts.add(REAL_FEED) }
         assertTrue(show.episodes.isNotEmpty())
         val first = show.episodes[0]
-        android.util.Log.i("PrismRssTest", "${show.title}: ${show.episodes.size} episodes, first ${first.title} at ${first.audioUrl}")
+        android.util.Log.i("AurixRssTest", "${show.title}: ${show.episodes.size} episodes, first ${first.title} at ${first.audioUrl}")
         instrumentation.runOnMainSync { player.playQueue(listOf(first.song(show)), 0, QueueSource(QueueKind.OTHER, "RSS test")) }
         waitFor("a real episode plays", 60_000) { player.currentSong.value?.id == first.id && position() > 3_000 }
         Fixture.screenshot("rss-real-feed")

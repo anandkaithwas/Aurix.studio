@@ -51,7 +51,7 @@ import com.aurix.studio.ui.screens.SettingNeeds
 import com.aurix.studio.ui.screens.SettingsSection
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -94,7 +94,7 @@ fun SpeakersTvsBrowserPage(bottomPadding: Dp, find: String? = null, showBack: Bo
     val tv = rememberTvShare()
 
     SettingsPageScaffold(page.title, bottomPadding, showBack = showBack, onSearch = onSearch, find = find, reset = reset.pageReset()) {
-        group(tr(R.string.prism_on_a_tv)) { TvRows(tv) }
+        group(tr(R.string.aurix_on_a_tv)) { TvRows(tv) }
         group(tr(R.string.cn_browser_remote)) {
             SwitchRow(
                 tr(R.string.control_from_a_browser), s.webRemote, info = tr(R.string.play_search_and_see_the_queue), changed = remoteChanged,
@@ -103,7 +103,7 @@ fun SpeakersTvsBrowserPage(bottomPadding: Dp, find: String? = null, showBack: Bo
         }
         group(tr(R.string.handoff)) {
             SwitchRow(
-                tr(R.string.available_for_handoff), s.handoffAvailable, info = tr(R.string.other_devices_with_prism_on_this), changed = handoffChanged,
+                tr(R.string.available_for_handoff), s.handoffAvailable, info = tr(R.string.other_devices_with_aurix_on_this), changed = handoffChanged,
             ) { c.settings.setHandoffAvailable(it) }
             val shown by c.handoff.shownCode.collectAsState()
             val paired by c.handoff.pairedDevices.collectAsState()
@@ -176,7 +176,7 @@ private fun TvRows(tv: TvShare) {
     val copy = copier()
     val sent by tv.share.sent.collectAsState()
     SwitchRow(
-        tr(R.string.share_prism_with_a_tv), tv.on,
+        tr(R.string.share_aurix_with_a_tv), tv.on,
         value = when {
             tv.failed -> tr(R.string.this_copy_can_t_be_shared)
             tv.on && sent > 0 -> tr(R.string.sent_finish_installing_on_the_tv)
@@ -227,14 +227,14 @@ private fun BrowserRemoteRow() {
         // Content with its own button: a tap on the code gives a new one (the ⟳ says so).
         ConnectSheetLine(
             tr(R.string.pairing_code), tr(R.string.one_browser_per_code, code.take(3), code.drop(3)),
-            onClick = { remote.auth.newCode(); tick++ }, icon = PrismIcons.Refresh, iconLabel = tr(R.string.new_code),
+            onClick = { remote.auth.newCode(); tick++ }, icon = AurixIcons.Refresh, iconLabel = tr(R.string.new_code),
         )
         ConnectSheetHeader(tr(R.string.cn_paired_browsers))
         if (browsers.isEmpty()) ConnectSheetText(tr(R.string.cn_no_browsers))
         browsers.forEach { b ->
             ConnectSheetLine(
                 b.name, tr(R.string.paired_last_used, day(b.pairedAt), day(b.lastSeen)),
-                icon = PrismIcons.Close, iconLabel = tr(R.string.unpair, b.name), onIcon = { remote.auth.forget(b.id); tick++ },
+                icon = AurixIcons.Close, iconLabel = tr(R.string.unpair, b.name), onIcon = { remote.auth.forget(b.id); tick++ },
             )
         }
         if (browsers.size > 1) LinkRow(tr(R.string.unpair_all_browsers), value = tr(R.string.they_ll_need_a_new_code), action = true) {
@@ -272,7 +272,7 @@ private fun PairedDevicesRow(shown: ShownCode?, paired: List<Pair<String, String
     if (open) RowsSheet(title, { open = false }) {
         shown?.let { ConnectSheetLine(tr(R.string.pairing_code), tr(R.string.type_it_on, it.code.take(3), it.code.drop(3), it.from)) }
         paired.forEach { (id, name) ->
-            ConnectSheetLine(name, tr(R.string.paired), icon = PrismIcons.Close, iconLabel = tr(R.string.forget, name), onIcon = { forget(id) })
+            ConnectSheetLine(name, tr(R.string.paired), icon = AurixIcons.Close, iconLabel = tr(R.string.forget, name), onIcon = { forget(id) })
         }
     }
 }
@@ -352,12 +352,12 @@ val speakersTvsBrowserOldGroups: Map<String, String> by lazy { mapOf(tr(R.string
 
 /** The page's lines in Settings' search (each names the group it is drawn in). */
 val speakersTvsBrowserIndex: List<SettingEntry> by lazy {
-    val tvGroup = tr(R.string.prism_on_a_tv)
+    val tvGroup = tr(R.string.aurix_on_a_tv)
     val browser = tr(R.string.cn_browser_remote)
     val handoff = tr(R.string.handoff)
     with(SettingNeeds) {
         listOfNotNull(
-            SettingEntry(page, tvGroup, tr(R.string.share_prism_with_a_tv), tr(R.string.tv_install_keywords) + " " + tr(R.string.from_this_phone_over_your_wi_fi)),
+            SettingEntry(page, tvGroup, tr(R.string.share_aurix_with_a_tv), tr(R.string.tv_install_keywords) + " " + tr(R.string.from_this_phone_over_your_wi_fi)),
             SettingEntry(page, tvGroup, tr(R.string.downloader_code), tr(R.string.tv_install_keywords)).takeIf { TvInstall.DOWNLOADER_CODE.isNotBlank() },
             // "From a computer or tablet on this Wi-Fi" was the switch's second line.
             SettingEntry(
@@ -373,7 +373,7 @@ val speakersTvsBrowserIndex: List<SettingEntry> by lazy {
             // "Move music between your Prism devices" was the switch's second line.
             SettingEntry(
                 page, handoff, tr(R.string.available_for_handoff),
-                tr(R.string.move_playback_another_device_tablet_phone) + " " + tr(R.string.move_music_between_your_prism_devices),
+                tr(R.string.move_playback_another_device_tablet_phone) + " " + tr(R.string.move_music_between_your_aurix_devices),
             ),
             SettingEntry(page, handoff, tr(R.string.pairing_code), tr(R.string.handoff_pair_code), shown = tr(R.string.handoff_pairing_code)),
             SettingEntry(page, handoff, tr(R.string.cn_paired_devices), tr(R.string.cn_paired_keywords)),

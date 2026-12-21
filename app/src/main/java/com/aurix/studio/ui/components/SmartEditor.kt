@@ -51,7 +51,7 @@ import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.screens.InfoMark
 import com.aurix.studio.ui.screens.InfoText
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 
 /** A smart playlist to start from (1.8.3): its name and rules. */
 data class SmartStarter(val name: String, val rules: SmartRules)
@@ -142,7 +142,7 @@ internal fun RuleHeader(field: SmartField, onRemove: () -> Unit) {
             Text(label, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f, fill = false))
             InfoMark(open, label) { open = !open }
             Spacer(Modifier.weight(1f))
-            IconButton(onClick = onRemove) { Icon(PrismIcons.Close, tr(R.string.remove), Modifier.size(18.dp)) }
+            IconButton(onClick = onRemove) { Icon(AurixIcons.Close, tr(R.string.remove), Modifier.size(18.dp)) }
         }
         InfoText(open, smartFieldInfo(field), Modifier.padding(end = 10.dp, bottom = 6.dp))
     }
@@ -196,11 +196,11 @@ fun SmartEditorSheet(listId: String?, onDismiss: () -> Unit) {
         kotlinx.coroutines.delay(250)
         value = if (rules.rules.isEmpty()) null else runCatching { c.smart.run(rules).songs.size }.getOrNull()
     }
-    PrismSheet(onDismiss = onDismiss) { close ->
+    AurixSheet(onDismiss = onDismiss) { close ->
         Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp).verticalScroll(rememberScrollState()).testTag("smartEditor")) {
             SmartEditorTitle(if (existing == null) tr(R.string.new_smart_playlist) else tr(R.string.edit_rules))
             Spacer(Modifier.height(12.dp))
-            PrismTextField(name, { name = it.take(150) }, Modifier.fillMaxWidth().testTag("smartName"), label = { Text(tr(R.string.name)) }, singleLine = true)
+            AurixTextField(name, { name = it.take(150) }, Modifier.fillMaxWidth().testTag("smartName"), label = { Text(tr(R.string.name)) }, singleLine = true)
             if (existing == null) {
                 Spacer(Modifier.height(12.dp))
                 Text(tr(R.string.start_from), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -208,18 +208,18 @@ fun SmartEditorSheet(listId: String?, onDismiss: () -> Unit) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     val goes = SmartStarters.goesWith(playingTraits)
                     listOfNotNull(SmartStarters.fastAndLiked(), SmartStarters.notPlayedInAWhile()).forEach { s ->
-                        PrismChip(false, { name = s.name; rules = s.rules; starts++ }, s.name, icon = PrismIcons.Add)
+                        AurixChip(false, { name = s.name; rules = s.rules; starts++ }, s.name, icon = AurixIcons.Add)
                     }
-                    PrismChip(false, {
+                    AurixChip(false, {
                         if (goes == null) android.widget.Toast.makeText(context, tr(R.string.the_song_playing_isn_t_measured_yet), android.widget.Toast.LENGTH_SHORT).show()
                         else { name = goes.name; rules = goes.rules; starts++ }
-                    }, tr(R.string.smart_goes_with_what_s_playing), icon = PrismIcons.Add)
+                    }, tr(R.string.smart_goes_with_what_s_playing), icon = AurixIcons.Add)
                 }
             }
             Spacer(Modifier.height(14.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                PrismChip(rules.match == SmartMatch.ALL, { rules = rules.copy(match = SmartMatch.ALL) }, tr(R.string.match_all_rules))
-                PrismChip(rules.match == SmartMatch.ANY, { rules = rules.copy(match = SmartMatch.ANY) }, tr(R.string.match_any_rule))
+                AurixChip(rules.match == SmartMatch.ALL, { rules = rules.copy(match = SmartMatch.ALL) }, tr(R.string.match_all_rules))
+                AurixChip(rules.match == SmartMatch.ANY, { rules = rules.copy(match = SmartMatch.ANY) }, tr(R.string.match_any_rule))
             }
             Spacer(Modifier.height(10.dp))
             rules.rules.forEachIndexed { i, r ->
@@ -238,10 +238,10 @@ fun SmartEditorSheet(listId: String?, onDismiss: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(tr(R.string.sort_by), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
                 Box {
-                    PrismChip(true, { sortMenu = true }, smartSortLabel(rules.sort), icon = PrismIcons.Sort)
+                    AurixChip(true, { sortMenu = true }, smartSortLabel(rules.sort), icon = AurixIcons.Sort)
                     DropdownMenu(sortMenu, { sortMenu = false }) {
                         SmartSort.entries.forEach { s ->
-                            DropdownMenuItem({ Text(smartSortLabel(s)) }, { rules = rules.copy(sort = s); sortMenu = false }, trailingIcon = { if (s == rules.sort) Icon(PrismIcons.Check, null) })
+                            DropdownMenuItem({ Text(smartSortLabel(s)) }, { rules = rules.copy(sort = s); sortMenu = false }, trailingIcon = { if (s == rules.sort) Icon(AurixIcons.Check, null) })
                         }
                     }
                 }
@@ -250,7 +250,7 @@ fun SmartEditorSheet(listId: String?, onDismiss: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(tr(R.string.up_to), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
                 listOf(25, 50, 100, null).forEach { n ->
-                    PrismChip(rules.limit == n, { rules = rules.copy(limit = n) }, n?.toString() ?: tr(R.string.all), Modifier.padding(start = 6.dp))
+                    AurixChip(rules.limit == n, { rules = rules.copy(limit = n) }, n?.toString() ?: tr(R.string.all), Modifier.padding(start = 6.dp))
                 }
             }
             Spacer(Modifier.height(14.dp))
@@ -264,8 +264,8 @@ fun SmartEditorSheet(listId: String?, onDismiss: () -> Unit) {
             )
             Spacer(Modifier.height(8.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                PrismTextButton(onClick = { close {} }) { Text(tr(R.string.cancel)) }
-                PrismTextButton(onClick = {
+                AurixTextButton(onClick = { close {} }) { Text(tr(R.string.cancel)) }
+                AurixTextButton(onClick = {
                     val title = name.ifBlank { tr(R.string.smart_playlist) }
                     close {
                         if (existing != null) c.prismLibrary.setSmart(existing.id, title, rules)
@@ -282,7 +282,7 @@ fun SmartEditorSheet(listId: String?, onDismiss: () -> Unit) {
 private fun AddRuleButton(onAdd: (SmartField) -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
-        PrismChip(false, { open = true }, tr(R.string.add_a_rule), Modifier.testTag("addRule"), icon = PrismIcons.Add)
+        AurixChip(false, { open = true }, tr(R.string.add_a_rule), Modifier.testTag("addRule"), icon = AurixIcons.Add)
         DropdownMenu(open, { open = false }) {
             val groups = listOf(
                 tr(R.string.sound) to SmartField.entries.filter { it.sound },
@@ -310,8 +310,8 @@ private fun RuleCard(r: SmartRule, index: Int, onChange: (SmartRule) -> Unit, on
         RuleHeader(r.field, onRemove)
         @Composable
         fun isOrNot() = Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PrismChip(!r.not, { onChange(r.copy(not = false)) }, tr(R.string.rule_is))
-            PrismChip(r.not, { onChange(r.copy(not = true)) }, tr(R.string.rule_isn_t))
+            AurixChip(!r.not, { onChange(r.copy(not = false)) }, tr(R.string.rule_is))
+            AurixChip(r.not, { onChange(r.copy(not = true)) }, tr(R.string.rule_isn_t))
         }
         Column(Modifier.padding(end = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             when (r.field) {
@@ -324,7 +324,7 @@ private fun RuleCard(r: SmartRule, index: Int, onChange: (SmartRule) -> Unit, on
                     if (r.field == SmartField.KEY) isOrNot()
                     var open by remember { mutableStateOf(false) }
                     Box {
-                        PrismChip(true, { open = true }, CAMELOT.firstOrNull { it.first == r.text }?.let { "${it.first} · ${it.second}" } ?: r.text.orEmpty(), icon = PrismIcons.ChevronDown)
+                        AurixChip(true, { open = true }, CAMELOT.firstOrNull { it.first == r.text }?.let { "${it.first} · ${it.second}" } ?: r.text.orEmpty(), icon = AurixIcons.ChevronDown)
                         DropdownMenu(open, { open = false }) {
                             CAMELOT.forEach { (code, keyName) -> DropdownMenuItem({ Text("$code · $keyName") }, { onChange(r.copy(text = code)); open = false }) }
                         }
@@ -335,20 +335,20 @@ private fun RuleCard(r: SmartRule, index: Int, onChange: (SmartRule) -> Unit, on
                     val tags by c.tags.summaries.collectAsState()
                     if (tags.isEmpty()) Text(tr(R.string.tags_are_your_own_labels), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        tags.forEach { t -> PrismChip(r.text == t.tag, { onChange(r.copy(text = t.tag)) }, t.tag, icon = PrismIcons.Tag) }
+                        tags.forEach { t -> AurixChip(r.text == t.tag, { onChange(r.copy(text = t.tag)) }, t.tag, icon = AurixIcons.Tag) }
                     }
                 }
                 SmartField.GENRE, SmartField.ARTIST, SmartField.ALBUM -> {
                     isOrNot()
                     var text by remember(index, r.field) { mutableStateOf(r.text.orEmpty()) }
-                    PrismTextField(text, { text = it.take(100); onChange(r.copy(text = it.take(100))) }, Modifier.fillMaxWidth().testTag("ruleText:$index"), singleLine = true,
+                    AurixTextField(text, { text = it.take(100); onChange(r.copy(text = it.take(100))) }, Modifier.fillMaxWidth().testTag("ruleText:$index"), singleLine = true,
                         placeholder = { Text(if (r.field == SmartField.GENRE) tr(R.string.genre_example) else smartFieldLabel(r.field)) })
                 }
                 SmartField.LIKED, SmartField.DOWNLOADED, SmartField.ON_PHONE, SmartField.NEVER_PLAYED -> isOrNot()
                 SmartField.LAST_PLAYED, SmartField.ADDED -> {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        PrismChip(!r.not, { onChange(r.copy(not = false)) }, tr(R.string.rule_within))
-                        PrismChip(r.not, { onChange(r.copy(not = true)) }, tr(R.string.rule_not_within))
+                        AurixChip(!r.not, { onChange(r.copy(not = false)) }, tr(R.string.rule_within))
+                        AurixChip(r.not, { onChange(r.copy(not = true)) }, tr(R.string.rule_not_within))
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         NumberField(r.min, { onChange(r.copy(min = it)) }, Modifier.width(110.dp).testTag("ruleDays:$index"), whole = true)
@@ -375,7 +375,7 @@ private fun Range(r: SmartRule, from: String, to: String, onChange: (SmartRule) 
 private fun NumberField(value: Double?, onValue: (Double?) -> Unit, modifier: Modifier, label: String? = null, whole: Boolean = false, signed: Boolean = false) {
     fun shown(v: Double?) = v?.let { if (whole || it == Math.rint(it)) Math.round(it).toString() else "%.1f".format(java.util.Locale.ROOT, it) }.orEmpty()
     var text by remember { mutableStateOf(shown(value)) }
-    PrismTextField(
+    AurixTextField(
         text, { t ->
             text = t.take(8)
             onValue(text.replace(',', '.').toDoubleOrNull())

@@ -176,7 +176,7 @@ object BuiltInLooks {
     private fun everywhere(style: String) = Backgrounds.tag(listOf("HOME", "SEARCH", "LIBRARY", "SETTINGS").associateWith { style })
 
     val all: List<Look> = listOf(
-        Look("prism", tr(R.string.app_name), builtIn = true, note = tr(R.string.how_prism_comes_outfit_the_split)),
+        Look("prism", tr(R.string.app_name), builtIn = true, note = tr(R.string.how_aurix_comes_outfit_the_split)),
         Look(
             "paper", tr(R.string.paper), builtIn = true, note = tr(R.string.light_serif_type_ink_instead_of),
             values = mapOf(
@@ -235,7 +235,7 @@ object BuiltInLooks {
         // Prism 1.6 (#155): its icons, type, controls and plain color on today's screens, with every 1.7 feature.
         // White light with the accent puts the accent where the split light would be (progress, play, the tab).
         Look(
-            "classic", tr(R.string.classic), builtIn = true, note = tr(R.string.prism_1_6_s_look_its),
+            "classic", tr(R.string.classic), builtIn = true, note = tr(R.string.aurix_1_6_s_look_its),
             values = mapOf(
                 "font_choice" to "s:SYSTEM", "type_classic" to "b:1", "controls_classic" to "b:1", "corners" to "s:ROUND",
                 "light_style" to "s:WHITE", "liquid_glass" to "b:0", "frosted_glass" to "b:0", "frosted_pages" to "b:0",

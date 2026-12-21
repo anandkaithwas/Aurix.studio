@@ -14,7 +14,7 @@ import com.aurix.studio.connect.Lan
 import com.aurix.studio.connect.PairingCode
 import com.aurix.studio.ui.components.HandoffDialogs
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -86,7 +86,7 @@ class PhoneLinkPairTest {
 
     private fun show() {
         val c = Fixture.container
-        compose.setContent { CompositionLocalProvider(LocalContainer provides c) { PrismTheme(c.settings.current, null) { HandoffDialogs() } } }
+        compose.setContent { CompositionLocalProvider(LocalContainer provides c) { AurixTheme(c.settings.current, null) { HandoffDialogs() } } }
     }
 
     @Test fun aScannedLinkAsksFirstThenPairsAndOffersTheNextStep() {

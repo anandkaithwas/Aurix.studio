@@ -3,7 +3,7 @@ package com.aurix.studio.ui.screens
 import com.aurix.studio.R
 import com.aurix.studio.tr
 import androidx.compose.foundation.horizontalScroll
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixTextButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -55,13 +55,13 @@ import com.aurix.studio.data.prefs.HomeSectionConfig
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.Artwork
-import com.aurix.studio.ui.components.PrismChip
+import com.aurix.studio.ui.components.AurixChip
 import com.aurix.studio.ui.components.RoundAction
 import com.aurix.studio.ui.components.SectionHeader
 import com.aurix.studio.ui.components.SubPage
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -85,7 +85,7 @@ fun MixCover(mix: Mix, modifier: Modifier = Modifier, showTitle: Boolean = true)
         } else if (covers.isNotEmpty()) AsyncImage(hiRes(covers[0], 544), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.25f to Color.Transparent, 1f to tint.copy(alpha = 0.95f))))
         // Made by Prism: the split light along the bottom edge (Aura × Spectrum), as Prism signs its own covers.
-        Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(4.dp).background(com.aurix.studio.ui.theme.PrismTokens.spectrum))
+        Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(4.dp).background(com.aurix.studio.ui.theme.AurixTokens.spectrum))
         if (showTitle) Text(
             mix.title, color = Color.White, style = MaterialTheme.typography.titleMedium,
             maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.BottomStart).padding(start = 12.dp, end = 12.dp, bottom = 14.dp),
@@ -222,11 +222,11 @@ fun NewReleasesScreen(bottomPadding: Dp) {
     }
     SubPage(
         tr(R.string.section_new_from_your_artists), bottomPadding, subtitle = tr(R.string.new_albums_singles_and_eps_from),
-        actions = { RoundAction(PrismIcons.Refresh, tr(R.string.look_now), glass = true, enabled = !running) { scope.launch { c.releaseRadar.refresh() } } },
+        actions = { RoundAction(AurixIcons.Refresh, tr(R.string.look_now), glass = true, enabled = !running) { scope.launch { c.releaseRadar.refresh() } } },
     ) {
         if (running) item("running") {
             Row(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                com.aurix.studio.ui.components.PrismSpinner(Modifier.size(18.dp), stroke = 2.dp)
+                com.aurix.studio.ui.components.AurixSpinner(Modifier.size(18.dp), stroke = 2.dp)
                 Spacer(Modifier.width(12.dp))
                 Text(tr(R.string.looking_round_your_artists), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -311,12 +311,12 @@ private fun ReleaseFilters(
             Modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            ReleaseKind.entries.forEach { k -> com.aurix.studio.ui.components.PrismChip(k == kind, { onKind(k) }, k.label) }
-            com.aurix.studio.ui.components.PrismChip(hideSaved, { onHideSaved(!hideSaved) }, tr(R.string.not_in_my_library), icon = if (hideSaved) PrismIcons.Check else null)
+            ReleaseKind.entries.forEach { k -> com.aurix.studio.ui.components.AurixChip(k == kind, { onKind(k) }, k.label) }
+            com.aurix.studio.ui.components.AurixChip(hideSaved, { onHideSaved(!hideSaved) }, tr(R.string.not_in_my_library), icon = if (hideSaved) AurixIcons.Check else null)
             // #311: just the artists you've starred.
-            com.aurix.studio.ui.components.PrismChip(
+            com.aurix.studio.ui.components.AurixChip(
                 starredOnly, { onStarredOnly(!starredOnly) }, tr(R.string.favorite_artists_only),
-                icon = if (starredOnly) PrismIcons.Check else PrismIcons.Star,
+                icon = if (starredOnly) AurixIcons.Check else AurixIcons.Star,
             )
         }
         // #311: one artist at a time, the ones you play most first.
@@ -324,12 +324,12 @@ private fun ReleaseFilters(
             Modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            com.aurix.studio.ui.components.PrismChip(oneArtist == null, { onArtist(null) }, tr(R.string.every_artist))
-            artists.forEach { (id, name) -> com.aurix.studio.ui.components.PrismChip(oneArtist == id, { onArtist(if (oneArtist == id) null else id) }, name) }
+            com.aurix.studio.ui.components.AurixChip(oneArtist == null, { onArtist(null) }, tr(R.string.every_artist))
+            artists.forEach { (id, name) -> com.aurix.studio.ui.components.AurixChip(oneArtist == id, { onArtist(if (oneArtist == id) null else id) }, name) }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(tr(R.string.sort_by), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            ReleaseOrder.entries.forEach { o -> com.aurix.studio.ui.components.PrismChip(o == order, { onOrder(o) }, o.label) }
+            ReleaseOrder.entries.forEach { o -> com.aurix.studio.ui.components.AurixChip(o == order, { onOrder(o) }, o.label) }
         }
     }
 }
@@ -340,7 +340,7 @@ private fun ReleaseRow(r: ReleaseEntity, today: LocalDate, onClick: () -> Unit) 
         Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Artwork(r.thumbnail, Modifier.size(60.dp), LocalUi.current.albumArt, placeholderIcon = PrismIcons.Album)
+        Artwork(r.thumbnail, Modifier.size(60.dp), LocalUi.current.albumArt, placeholderIcon = AurixIcons.Album)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(r.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -359,7 +359,7 @@ fun ExclusionsScreen(bottomPadding: Dp) {
     val artists by c.exclusions.artists.collectAsState()
     val playlists by c.exclusions.playlists.collectAsState()
     val songs by c.exclusions.songs.collectAsState()
-    SubPage(tr(R.string.exclusions), bottomPadding, subtitle = tr(R.string.what_prism_leaves_out_of_your)) {
+    SubPage(tr(R.string.exclusions), bottomPadding, subtitle = tr(R.string.what_aurix_leaves_out_of_your)) {
         fun section(title: String, note: String, list: List<Excluded>, artists: Boolean = false, bring: (Excluded) -> Unit) {
             item("h:$title") {
                 Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 6.dp)) {
@@ -372,10 +372,10 @@ fun ExclusionsScreen(bottomPadding: Dp) {
             }
             items(list, key = { "$title:${it.id}" }) { e ->
                 Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Artwork(e.thumbnail, Modifier.size(44.dp), if (artists) LocalUi.current.artistArt else LocalUi.current.songArt, placeholderIcon = PrismIcons.Song)
+                    Artwork(e.thumbnail, Modifier.size(44.dp), if (artists) LocalUi.current.artistArt else LocalUi.current.songArt, placeholderIcon = AurixIcons.Song)
                     Spacer(Modifier.width(12.dp))
                     Text(e.name, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    PrismTextButton({ bring(e) }) { Text(tr(R.string.bring_back)) }
+                    AurixTextButton({ bring(e) }) { Text(tr(R.string.bring_back)) }
                 }
             }
         }

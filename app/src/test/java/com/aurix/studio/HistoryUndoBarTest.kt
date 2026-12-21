@@ -16,7 +16,7 @@ import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.ui.components.undoBarMillis
 import com.aurix.studio.ui.screens.HISTORY_UNDO_TAG
 import com.aurix.studio.ui.screens.HistoryUndoBar
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -44,7 +44,7 @@ class HistoryUndoBarTest {
         var removed by mutableStateOf<HistoryRemoval.Removed?>(null)
         compose.mainClock.autoAdvance = false
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 HistoryUndoBar(removed, Modifier, onGone = { gone++; removed = null }, onUndo = {})
             }
         }

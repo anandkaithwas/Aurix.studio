@@ -14,7 +14,7 @@ import com.aurix.studio.data.prefs.PerformancePart
 import com.aurix.studio.data.prefs.VisualizerStyle
 import com.aurix.studio.ui.lockscreen.LockScreenRules
 import com.aurix.studio.ui.screens.settings.SettingsRootContent
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -135,7 +135,7 @@ class PerformanceKeepsTest {
     @Test fun theRootOffersTheChoiceWhileItsOn() {
         val changes = ArrayList<Pair<PerformancePart, Boolean>>()
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 SettingsRootContent(
                     0.dp, chosen, dark = true, showBack = false, selected = null, account = {}, onPerformance = {},
                     onOpen = { _, _ -> }, onRoute = {}, onPerformanceKeep = { p, k -> changes += p to k },

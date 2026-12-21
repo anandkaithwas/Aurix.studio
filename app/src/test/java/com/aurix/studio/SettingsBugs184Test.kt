@@ -34,7 +34,7 @@ import com.aurix.studio.ui.screens.settings.SettingsGroup
 import com.aurix.studio.ui.screens.settings.SettingsTags
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -74,7 +74,7 @@ class SettingsBugs184Test {
     private fun pageWith(marker: String) = settingsPages().map { src -> src.lines().filterNot { "SettingEntry(" in it }.joinToString("\n") }.single { marker in it }
 
     private fun show(settings: AppSettings = AppSettings(), content: @Composable () -> Unit) {
-        compose.setContent { PrismTheme(settings, artworkColor = null) { Column(Modifier.width(412.dp)) { content() } } }
+        compose.setContent { AurixTheme(settings, artworkColor = null) { Column(Modifier.width(412.dp)) { content() } } }
         compose.waitForIdle()
     }
 
@@ -86,7 +86,7 @@ class SettingsBugs184Test {
             val s = settings()
             val nav = Navigator(rememberNavController(), openPlayer = {})
             CompositionLocalProvider(LocalContainer provides made.value, LocalNavigator provides nav) {
-                PrismTheme(s, artworkColor = null) {
+                AurixTheme(s, artworkColor = null) {
                     CompositionLocalProvider(LocalAppSettings provides s) { Column(Modifier.width(412.dp)) { SettingsGroup(null) { rows() } } }
                 }
             }

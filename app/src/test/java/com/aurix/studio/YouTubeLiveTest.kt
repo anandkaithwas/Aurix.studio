@@ -14,7 +14,7 @@ import com.aurix.studio.data.imports.ImportKeys
 import com.aurix.studio.data.imports.ImportSource
 import com.aurix.studio.data.imports.LiveGuard
 import com.aurix.studio.data.imports.ParsedPlay
-import com.aurix.studio.data.imports.PrismPlays
+import com.aurix.studio.data.imports.AurixPlays
 import com.aurix.studio.data.imports.YouTubeLive
 import com.aurix.studio.data.model.ArtistRef
 import com.aurix.studio.data.model.Song
@@ -265,7 +265,7 @@ class YouTubeLiveTest {
         assertNull(live.run())
         assertEquals("no request at all", 0, reads)
 
-        // Sign-out (PrismApp watches it): the job stops and the next read starts over.
+        // Sign-out (AurixApp watches it): the job stops and the next read starts over.
         account = "0|sam@example.com"
         page = historyPage("Today" to listOf("a"))
         live.sync()
@@ -314,7 +314,7 @@ class YouTubeLiveTest {
         val s = Song("p", "Song p", listOf(ArtistRef("Artist p")), durationSec = 180)
         db.songs().upsert(s.toEntity())
         db.plays().insert(PlayEventEntity(songId = "p", timestamp = at("2026-11-02T12:00:00Z"), playedMs = 180_000))
-        val prism = PrismPlays(db.plays())
+        val prism = AurixPlays(db.plays())
         val before = prism.totalMs(0, Long.MAX_VALUE) to prism.count(0, Long.MAX_VALUE)
 
         val live = live()

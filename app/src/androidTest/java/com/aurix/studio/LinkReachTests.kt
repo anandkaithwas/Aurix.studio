@@ -8,7 +8,7 @@ import com.aurix.studio.connect.HandoffRequest
 import com.aurix.studio.connect.HandoffResult
 import com.aurix.studio.connect.HandoffSnapshot
 import com.aurix.studio.connect.LinkKeys
-import com.aurix.studio.connect.PrismDevice
+import com.aurix.studio.connect.AurixDevice
 import com.aurix.studio.connect.RemoteNow
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -73,7 +73,7 @@ class LinkReachTests {
         pair()
         val server = serve()
         // Its first address answers nothing on the port (another loopback address, which Prism doesn't listen on).
-        val device = PrismDevice(tv.name, "127.0.0.2", server.localPort, tv.device, "test:reach", paired = true, tv = true, hosts = listOf("127.0.0.2", "127.0.0.1"))
+        val device = AurixDevice(tv.name, "127.0.0.2", server.localPort, tv.device, "test:reach", paired = true, tv = true, hosts = listOf("127.0.0.2", "127.0.0.1"))
         val r = runBlocking { c.handoff.ask(device, HandoffRequest.Now) }
         assertTrue("answered: $r", r is HandoffResult.Playing)
         assertEquals("A tone", (r as HandoffResult.Playing).now?.title)
@@ -85,7 +85,7 @@ class LinkReachTests {
         pair()
         // A port nothing listens on now: the TV answers (this device), Prism there doesn't.
         val port = ServerSocket(0, 1, InetAddress.getByName("127.0.0.1")).use { it.localPort }
-        val device = PrismDevice(tv.name, "127.0.0.1", port, tv.device, "test:reach", paired = true, tv = true)
+        val device = AurixDevice(tv.name, "127.0.0.1", port, tv.device, "test:reach", paired = true, tv = true)
         val failed = runBlocking { c.handoff.ask(device, HandoffRequest.Now) }
         assertTrue("failed: $failed", failed is HandoffResult.Failed)
         assertEquals(tr(R.string.link_refused, tv.name), (failed as HandoffResult.Failed).reason)

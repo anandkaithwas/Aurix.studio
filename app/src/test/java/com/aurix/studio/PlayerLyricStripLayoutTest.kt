@@ -23,7 +23,7 @@ import com.aurix.studio.ui.player.STRIP_ROW_PAD
 import com.aurix.studio.ui.player.StripRow
 import com.aurix.studio.ui.player.coverBox
 import com.aurix.studio.ui.theme.LocalAppSettings
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -47,7 +47,7 @@ class PlayerLyricStripLayoutTest {
         val settings = AppSettings(themeMode = ThemeMode.DARK)
         compose.setContent {
             CompositionLocalProvider(LocalAppSettings provides settings) {
-                PrismTheme(settings, artworkColor = null) {
+                AurixTheme(settings, artworkColor = null) {
                     Column(Modifier.width(360.dp)) {
                         Box(Modifier.fillMaxWidth().testTag("stripSlot")) {
                             val style = MaterialTheme.typography.titleMedium.let {

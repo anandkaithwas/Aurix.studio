@@ -40,7 +40,7 @@ class Requests181Test {
         compose.setContent {
             val settings = AppSettings()
             androidx.compose.runtime.CompositionLocalProvider(com.aurix.studio.ui.theme.LocalAppSettings provides settings) {
-                com.aurix.studio.ui.theme.PrismTheme(settings, artworkColor = null) {
+                com.aurix.studio.ui.theme.AurixTheme(settings, artworkColor = null) {
                     com.aurix.studio.ui.components.SongRowLayout(song, showAlbum = showAlbum)
                 }
             }

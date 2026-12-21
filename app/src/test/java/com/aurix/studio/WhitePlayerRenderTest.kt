@@ -34,8 +34,8 @@ import com.aurix.studio.ui.player.PlayerInk
 import com.aurix.studio.ui.player.PlayerInk.inked
 import com.aurix.studio.ui.player.PlayerWhiteBackdrop
 import com.aurix.studio.ui.theme.LocalAppSettings
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -79,16 +79,16 @@ class WhitePlayerRenderTest {
                 Box(Modifier.fillMaxWidth(0.4f).height(4.dp).background(Brush.horizontalGradient(listOf(Color(0xFFFF4D5E), Color(0xFF3DDC97), Color(0xFF7C5CFF)))))
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-                Icon(PrismIcons.Previous, null, Modifier.size(30.dp), tint = Color.White)
+                Icon(AurixIcons.Previous, null, Modifier.size(30.dp), tint = Color.White)
                 Box(Modifier.size(58.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
-                    Icon(PrismIcons.Play, null, Modifier.size(28.dp), tint = Color.Black)
+                    Icon(AurixIcons.Play, null, Modifier.size(28.dp), tint = Color.Black)
                 }
-                Icon(PrismIcons.Next, null, Modifier.size(30.dp), tint = Color.White)
+                Icon(AurixIcons.Next, null, Modifier.size(30.dp), tint = Color.White)
             }
             Row(
                 Modifier.clip(CircleShape).background(Color.White.copy(alpha = 0.10f)).border(1.dp, Color.White.copy(alpha = 0.16f), CircleShape).padding(8.dp),
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
-            ) { listOf(PrismIcons.Lyrics, PrismIcons.Queue, PrismIcons.Heart).forEach { Icon(it, null, Modifier.size(22.dp), tint = Color.White.copy(alpha = 0.8f)) } }
+            ) { listOf(AurixIcons.Lyrics, AurixIcons.Queue, AurixIcons.Heart).forEach { Icon(it, null, Modifier.size(22.dp), tint = Color.White.copy(alpha = 0.8f)) } }
         }
     }
 
@@ -96,7 +96,7 @@ class WhitePlayerRenderTest {
         val settings = AppSettings(themeMode = ThemeMode.LIGHT, reduceMotion = true)
         compose.setContent {
             CompositionLocalProvider(LocalAppSettings provides settings) {
-                PrismTheme(settings, artworkColor = null) {
+                AurixTheme(settings, artworkColor = null) {
                     Row(Modifier.testTag("sheet")) {
                         Box(Modifier.width(260.dp).background(Color(0xFF241B33))) { Controls() }
                         Box(Modifier.width(260.dp).background(PlayerWhiteBackdrop)) { Box(Modifier.testTag("white").inked { true }) { Controls() } }

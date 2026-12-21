@@ -9,9 +9,9 @@ import androidx.test.runner.AndroidJUnitRunner
  * answers the tests need instead (live), into /sdcard/prism-tests/recorded/ for tools/record.ps1 to pull into
  * src/androidTest/assets/recorded/.
  */
-class PrismTestRunner : AndroidJUnitRunner() {
+class AurixTestRunner : AndroidJUnitRunner() {
     override fun onCreate(arguments: Bundle?) {
-        // Android calls this before PrismApp.onCreate, which builds Prism's network client with it.
+        // Android calls this before AurixApp.onCreate, which builds Prism's network client with it.
         TestHooks.network = RecordedNetwork(record = arguments?.getString("record") == "true")
         // Prism TV's tests (@TvTest) run on the TV emulators, which ask for them (.claude/tv-1.8/tvsuite.ps1); any other
         // run leaves them out. A filter, not a second notAnnotation name: the orchestrator only keeps the first.
@@ -39,7 +39,7 @@ class PrismTestRunner : AndroidJUnitRunner() {
                 val id = Regex("previousThreadId=(\\d+)").find(e.message.orEmpty())?.groupValues?.get(1)?.toLong()
                 if (id != null) {
                     val other = Thread.getAllStackTraces().entries.firstOrNull { it.key.id == id }
-                    android.util.Log.e("PrismCompose", "previousThreadId=$id is ${other?.key?.name ?: "gone"}:\n" + other?.value?.joinToString("\n") { "  at $it" })
+                    android.util.Log.e("AurixCompose", "previousThreadId=$id is ${other?.key?.name ?: "gone"}:\n" + other?.value?.joinToString("\n") { "  at $it" })
                 }
             }
             before?.uncaughtException(thread, e)

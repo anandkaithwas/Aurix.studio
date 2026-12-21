@@ -59,8 +59,8 @@ import com.aurix.studio.ui.player.LyricsLook
 import com.aurix.studio.ui.player.coverGradientOf
 import com.aurix.studio.ui.player.scrubberFill
 import com.aurix.studio.ui.player.withWords
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTheme
 import com.aurix.studio.ui.theme.boxBlur
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -121,7 +121,7 @@ class LockScreenPlayerLookTest {
             cover = { m, shape -> Image(art.asImageBitmap(), null, m.clip(shape), contentScale = ContentScale.Crop) },
             coverShape = RoundedCornerShape(14.dp),
             playing = true, liked = liked, showLike = showLike,
-            output = LockOutput(PrismIcons.Headphones, "Test headphones"),
+            output = LockOutput(AurixIcons.Headphones, "Test headphones"),
             position = { 84_000L }, durationMs = 202_000L, volume = { 0.6f }, time = "9:41", date = "WEDNESDAY, NOVEMBER 4",
             lyrics = if (layout == LockLayout.LYRICS) { m -> LockLyricLines(lines, clock, LyricsLook.Classic, null, m) } else null,
             repeat = repeat,
@@ -133,9 +133,9 @@ class LockScreenPlayerLookTest {
 
     private fun show(settings: AppSettings = dark, screen: @Composable () -> Unit) {
         compose.setContent {
-            PrismTheme(settings, artworkColor = null) {
+            AurixTheme(settings, artworkColor = null) {
                 // The kept pictures are from before the redesign: its light and type, so only a real change shows.
-                com.aurix.studio.ui.theme.PrismTokens.light = OldLook.light
+                com.aurix.studio.ui.theme.AurixTokens.light = OldLook.light
                 androidx.compose.material3.MaterialTheme(typography = OldLook.type) {
                     Box(Modifier.fillMaxSize().background(Color.Black).padding(top = 28.dp, bottom = 20.dp)) { screen() }
                 }

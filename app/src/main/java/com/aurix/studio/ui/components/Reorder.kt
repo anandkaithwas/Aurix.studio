@@ -367,7 +367,7 @@ fun <T> ReorderList(
 /** The carried row's card: a shade lighter than the page, edged in the split light, both fading in as it lifts. */
 @Composable
 private fun Modifier.liftedCard(lift: Float): Modifier {
-    val light = com.aurix.studio.ui.theme.PrismTokens.spectrum(com.aurix.studio.ui.theme.LocalIsDark.current)
+    val light = com.aurix.studio.ui.theme.AurixTokens.spectrum(com.aurix.studio.ui.theme.LocalIsDark.current)
     val card = MaterialTheme.colorScheme.surfaceContainerHighest
     return this.drawBehind {
         // Kept in from the sides, so it never runs into a sheet's or the screen's edge.
@@ -390,7 +390,7 @@ private const val MAX_STEP_DP = 18f
 @Composable
 fun DragGrip(modifier: Modifier = Modifier, description: String? = tr(R.string.drag_to_move)) {
     Icon(
-        com.aurix.studio.ui.theme.PrismIcons.DragHandle, description,
+        com.aurix.studio.ui.theme.AurixIcons.DragHandle, description,
         modifier.size(22.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
     )
 }

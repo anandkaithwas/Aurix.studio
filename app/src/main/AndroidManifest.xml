@@ -54,7 +54,7 @@
     </queries>
 
     <application
-        android:name=".PrismApp"
+        android:name=".AurixApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -75,7 +75,7 @@
 
          The app's one screen. Its launcher entries are the aliases below, one per app icon (#20). 
         <activity
-            android:name=".PrismActivity"
+            android:name=".AurixActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
             android:exported="true"
             android:launchMode="singleTask"
@@ -106,20 +106,20 @@
                 <data android:host="music.youtube.com" />
             </intent-filter>
              YouTube / YouTube Music links shared from other apps ("Play in Aurix"). 
-            <intent-filter android:label="@string/open_in_prism">
+            <intent-filter android:label="@string/open_in_aurix">
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
              Looks (1.7.3): a .aurixlook file (a zip) sent to Aurix or opened with it. 
-            <intent-filter android:label="@string/open_in_prism">
+            <intent-filter android:label="@string/open_in_aurix">
                 <action android:name="android.intent.action.SEND" />
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="application/zip" />
             </intent-filter>
              An audio file opened from a file manager ("Open with Aurix", 1.8.5): it plays from the file (OpenedAudio). 
-            <intent-filter android:label="@string/open_in_prism">
+            <intent-filter android:label="@string/open_in_aurix">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:scheme="content" />
@@ -142,51 +142,51 @@
          App icons (Settings → Appearance → App icon, #20): exactly one of these launcher entries is enabled
              (`AppIcons`). The classic one keeps the old ".MainActivity" name, so home-screen icons from before
              1.6.7 still point at it. 
-        <activity-alias android:name=".MainActivity" android:targetActivity=".PrismActivity" android:exported="true"
+        <activity-alias android:name=".MainActivity" android:targetActivity=".AurixActivity" android:exported="true"
             android:enabled="true" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name=".IconSpectrum" android:targetActivity=".PrismActivity" android:exported="true"
+        <activity-alias android:name=".IconSpectrum" android:targetActivity=".AurixActivity" android:exported="true"
             android:enabled="false" android:icon="@mipmap/ic_launcher_spectrum" android:roundIcon="@mipmap/ic_launcher_spectrum">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name=".IconSolid" android:targetActivity=".PrismActivity" android:exported="true"
+        <activity-alias android:name=".IconSolid" android:targetActivity=".AurixActivity" android:exported="true"
             android:enabled="false" android:icon="@mipmap/ic_launcher_solid" android:roundIcon="@mipmap/ic_launcher_solid">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name=".IconLight" android:targetActivity=".PrismActivity" android:exported="true"
+        <activity-alias android:name=".IconLight" android:targetActivity=".AurixActivity" android:exported="true"
             android:enabled="false" android:icon="@mipmap/ic_launcher_light" android:roundIcon="@mipmap/ic_launcher_light">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name=".IconWave" android:targetActivity=".PrismActivity" android:exported="true"
+        <activity-alias android:name=".IconWave" android:targetActivity=".AurixActivity" android:exported="true"
             android:enabled="false" android:icon="@mipmap/ic_launcher_wave" android:roundIcon="@mipmap/ic_launcher_wave">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name=".IconMidnight" android:targetActivity=".PrismActivity" android:exported="true"
+        <activity-alias android:name=".IconMidnight" android:targetActivity=".AurixActivity" android:exported="true"
             android:enabled="false" android:icon="@mipmap/ic_launcher_midnight" android:roundIcon="@mipmap/ic_launcher_midnight">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name=".IconDusk" android:targetActivity=".PrismActivity" android:exported="true"
+        <activity-alias android:name=".IconDusk" android:targetActivity=".AurixActivity" android:exported="true"
             android:enabled="false" android:icon="@mipmap/ic_launcher_dusk" android:roundIcon="@mipmap/ic_launcher_dusk">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name=".IconPaper" android:targetActivity=".PrismActivity" android:exported="true"
+        <activity-alias android:name=".IconPaper" android:targetActivity=".AurixActivity" android:exported="true"
             android:enabled="false" android:icon="@mipmap/ic_launcher_paper" android:roundIcon="@mipmap/ic_launcher_paper">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name=".IconNeon" android:targetActivity=".PrismActivity" android:exported="true"
+        <activity-alias android:name=".IconNeon" android:targetActivity=".AurixActivity" android:exported="true"
             android:enabled="false" android:icon="@mipmap/ic_launcher_neon" android:roundIcon="@mipmap/ic_launcher_neon">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name=".IconPastel" android:targetActivity=".PrismActivity" android:exported="true"
+        <activity-alias android:name=".IconPastel" android:targetActivity=".AurixActivity" android:exported="true"
             android:enabled="false" android:icon="@mipmap/ic_launcher_pastel" android:roundIcon="@mipmap/ic_launcher_pastel">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name=".IconLine" android:targetActivity=".PrismActivity" android:exported="true"
+        <activity-alias android:name=".IconLine" android:targetActivity=".AurixActivity" android:exported="true"
             android:enabled="false" android:icon="@mipmap/ic_launcher_line" android:roundIcon="@mipmap/ic_launcher_line">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name=".IconGold" android:targetActivity=".PrismActivity" android:exported="true"
+        <activity-alias android:name=".IconGold" android:targetActivity=".AurixActivity" android:exported="true"
             android:enabled="false" android:icon="@mipmap/ic_launcher_gold" android:roundIcon="@mipmap/ic_launcher_gold">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
@@ -208,7 +208,7 @@
 
          Aurix's screensaver (1.8.0), where the TV or phone lets you pick one: the ambient screen. 
         <service
-            android:name=".ui.tv.PrismDream"
+            android:name=".ui.tv.AurixDream"
             android:exported="true"
             android:label="@string/app_name"
             android:permission="android.permission.BIND_DREAM_SERVICE">
@@ -432,11 +432,11 @@
 
          Home screen widgets: one per look, so each shows up in the launcher's list. 
         <receiver
-            android:name=".widget.PrismWidget"
+            android:name=".widget.AurixWidget"
             android:exported="false"
-            android:label="@string/widget_prism_name">
+            android:label="@string/widget_aurix_name">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_prism_info" />
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_aurix_info" />
         </receiver>
         <receiver
             android:name=".widget.GreenBarWidget"
@@ -518,7 +518,7 @@
             android:resource="@drawable/ic_notification" />
 
         <service
-            android:name=".download.PrismDownloadService"
+            android:name=".download.AurixDownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync">
             <intent-filter>

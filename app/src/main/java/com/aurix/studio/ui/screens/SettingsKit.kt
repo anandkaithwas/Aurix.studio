@@ -2,9 +2,9 @@ package com.aurix.studio.ui.screens
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.ui.components.PrismSlider
-import com.aurix.studio.ui.components.PrismSwitch
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.components.AurixSlider
+import com.aurix.studio.ui.components.AurixSwitch
+import com.aurix.studio.ui.theme.AurixIcons
 import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.indication
@@ -84,7 +84,7 @@ fun Group(title: String, info: String? = null, content: @Composable ColumnScope.
         Column(
             Modifier.fillMaxWidth().pane(ui.card)
                 // A search result's group: ringed in split light for a moment.
-                .then(if (glow.value > 0.02f) Modifier.border((2.5f * glow.value).dp, com.aurix.studio.ui.theme.PrismTokens.spectrum, ui.card) else Modifier)
+                .then(if (glow.value > 0.02f) Modifier.border((2.5f * glow.value).dp, com.aurix.studio.ui.theme.AurixTokens.spectrum, ui.card) else Modifier)
                 .padding(vertical = ui.gap(6.dp)),
         ) {
             InfoText(open && info != null, info, Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
@@ -141,7 +141,7 @@ fun InfoMark(open: Boolean, about: String, onClick: () -> Unit) {
         contentAlignment = Alignment.BottomCenter,
     ) {
         Icon(
-            PrismIcons.Info, null,
+            AurixIcons.Info, null,
             Modifier.size(28.dp).clip(androidx.compose.foundation.shape.CircleShape)
                 .indication(press, androidx.compose.material3.ripple()).padding(6.dp),
             tint = if (open) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.ink3,
@@ -184,7 +184,7 @@ fun Toggle(title: String, subtitle: String?, checked: Boolean, icon: ImageVector
         if (icon != null) { Icon(icon, null, tint = MaterialTheme.colorScheme.onSurfaceVariant); Spacer(Modifier.width(16.dp)) }
         Column(Modifier.weight(1f)) { SettingText(title, subtitle, info) }
         Spacer(Modifier.width(12.dp))
-        PrismSwitch(checked, null, enabled = enabled)
+        AurixSwitch(checked, null, enabled = enabled)
     }
 }
 
@@ -217,9 +217,9 @@ fun ShowChips(options: List<ShowOption>) {
         verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
     ) {
         options.forEach { o ->
-            com.aurix.studio.ui.components.PrismChip(
+            com.aurix.studio.ui.components.AurixChip(
                 o.on, { o.onChange(!o.on) }, o.label,
-                icon = if (o.on) PrismIcons.Check else null,
+                icon = if (o.on) AurixIcons.Check else null,
                 modifier = androidx.compose.ui.Modifier.semantics { role = androidx.compose.ui.semantics.Role.Checkbox; stateDescription = if (o.on) tr(R.string.shown) else tr(R.string.hidden) },
             )
         }
@@ -251,7 +251,7 @@ fun NavRow(icon: ImageVector, title: String, subtitle: String?, selected: Boolea
             // What to do first (a search result hidden behind another switch).
             if (!hint.isNullOrBlank()) Text(hint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
         }
-        Icon(PrismIcons.ChevronRight, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.ink3)
+        Icon(AurixIcons.ChevronRight, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.ink3)
     }
 }
 
@@ -289,7 +289,7 @@ fun SliderSetting(
             Text(valueText(v), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         InfoText(open && info != null, info, Modifier.padding(top = 2.dp, bottom = 2.dp))
-        PrismSlider(v, { v = it }, enabled = enabled, valueRange = range, steps = steps, onValueChangeFinished = { onSave(v) })
+        AurixSlider(v, { v = it }, enabled = enabled, valueRange = range, steps = steps, onValueChangeFinished = { onSave(v) })
     }
 }
 
@@ -304,7 +304,7 @@ fun worded(word: String, v: Float) = "$word · ${kotlin.math.round(v * 100).toIn
  * around it is the target.
  */
 @Composable
-fun PrismCheck(checked: Boolean, enabled: Boolean = true, label: String, onChange: (Boolean) -> Unit) {
+fun AurixCheck(checked: Boolean, enabled: Boolean = true, label: String, onChange: (Boolean) -> Unit) {
     val scheme = MaterialTheme.colorScheme
     androidx.compose.foundation.layout.Box(
         // Named on and off alike (off, it used to have no name for a screen reader).
@@ -320,7 +320,7 @@ fun PrismCheck(checked: Boolean, enabled: Boolean = true, label: String, onChang
                 ),
             contentAlignment = Alignment.Center,
         ) {
-            if (checked) Icon(PrismIcons.Check, null, Modifier.size(14.dp), tint = scheme.surface)
+            if (checked) Icon(AurixIcons.Check, null, Modifier.size(14.dp), tint = scheme.surface)
         }
     }
 }

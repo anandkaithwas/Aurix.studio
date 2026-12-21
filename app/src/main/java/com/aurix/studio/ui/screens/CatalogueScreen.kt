@@ -4,7 +4,7 @@ import com.aurix.studio.R
 import com.aurix.studio.tr
 import androidx.compose.ui.platform.testTag
 import com.aurix.studio.data.model.quickPicks
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
@@ -68,7 +68,7 @@ import com.aurix.studio.data.prefs.HomeSections
 import com.aurix.studio.data.prefs.HomeShortcut
 import com.aurix.studio.data.prefs.PinnedPlaylist
 import com.aurix.studio.data.prefs.SectionStyle
-import com.aurix.studio.ui.components.PrismChip
+import com.aurix.studio.ui.components.AurixChip
 import com.aurix.studio.ui.components.RoundAction
 import com.aurix.studio.ui.components.SubPage
 import com.aurix.studio.ui.theme.LocalAppSettings
@@ -92,10 +92,10 @@ import com.aurix.studio.ui.screens.settings.settingsRowChanged
 import com.aurix.studio.ui.screens.settings.settingsRowValue
 import kotlin.math.roundToInt
 private fun SectionStyle.icon(): ImageVector = when (this) {
-    SectionStyle.CAROUSEL -> PrismIcons.Carousel
-    SectionStyle.GRID, SectionStyle.DIAL -> PrismIcons.Customize
-    SectionStyle.LIST -> PrismIcons.Queue
-    SectionStyle.HERO -> PrismIcons.Rows
+    SectionStyle.CAROUSEL -> AurixIcons.Carousel
+    SectionStyle.GRID, SectionStyle.DIAL -> AurixIcons.Customize
+    SectionStyle.LIST -> AurixIcons.Queue
+    SectionStyle.HERO -> AurixIcons.Rows
 }
 
 /**
@@ -317,7 +317,7 @@ private fun SectionsList(layout: List<HomeSectionConfig>, changed: Boolean, save
             Modifier.fillMaxWidth().clickable(onClick = onAdd).padding(horizontal = 16.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(PrismIcons.Add, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
+            Icon(AurixIcons.Add, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.width(14.dp))
             Text(tr(R.string.add_a_section), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Medium)
         }
@@ -340,7 +340,7 @@ private fun HeadlineRow(changed: Boolean) {
         val scheme = MaterialTheme.colorScheme
         var text by remember { mutableStateOf(settings.greetingText) }
         var explained by remember { mutableStateOf(false) }
-        com.aurix.studio.ui.components.PrismSheet({ editing = false }, containerColor = scheme.surfaceContainerLow, contentColor = scheme.onSurface, dragHandle = null) { close ->
+        com.aurix.studio.ui.components.AurixSheet({ editing = false }, containerColor = scheme.surfaceContainerLow, contentColor = scheme.onSurface, dragHandle = null) { close ->
             Box(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 12.dp), contentAlignment = Alignment.Center) {
                 Box(Modifier.size(40.dp, 4.dp).clip(androidx.compose.foundation.shape.CircleShape).background(scheme.onSurface.copy(alpha = 0.3f)))
             }
@@ -351,13 +351,13 @@ private fun HeadlineRow(changed: Boolean) {
                 }
                 InfoText(explained, info, Modifier.padding(top = 4.dp))
                 Spacer(Modifier.height(10.dp))
-                com.aurix.studio.ui.components.PrismTextField(
+                com.aurix.studio.ui.components.AurixTextField(
                     text, { text = it.replace('\n', ' ') }, Modifier.fillMaxWidth(), singleLine = true,
                     placeholder = { Text(tr(R.string.good_morning_afternoon_evening)) },
                 )
                 Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.End) {
-                    com.aurix.studio.ui.components.PrismTextButton(onClick = { close {} }) { Text(tr(R.string.cancel)) }
-                    com.aurix.studio.ui.components.PrismTextButton(onClick = { c.settings.setGreetingText(text.trim()); close {} }) { Text(tr(R.string.save)) }
+                    com.aurix.studio.ui.components.AurixTextButton(onClick = { close {} }) { Text(tr(R.string.cancel)) }
+                    com.aurix.studio.ui.components.AurixTextButton(onClick = { c.settings.setGreetingText(text.trim()); close {} }) { Text(tr(R.string.save)) }
                 }
             }
         }
@@ -431,7 +431,7 @@ private fun SectionRow(
             .padding(start = 16.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(if (cfg.visible) cfg.style.icon() else PrismIcons.Hidden, null, Modifier.size(22.dp), tint = if (cfg.visible) scheme.primary else fg)
+        Icon(if (cfg.visible) cfg.style.icon() else AurixIcons.Hidden, null, Modifier.size(22.dp), tint = if (cfg.visible) scheme.primary else fg)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             // No line limit: at large text a long name wraps and the row grows (1.8.4).
@@ -447,31 +447,31 @@ private fun SectionRow(
         }
         com.aurix.studio.ui.components.DragGrip(grip, tr(R.string.drag, cfg.titled()))
         IconButton(onClick = { menu = true }) {
-            Icon(PrismIcons.MoreVertical, tr(R.string.options_for, cfg.title), tint = scheme.onSurfaceVariant)
+            Icon(AurixIcons.MoreVertical, tr(R.string.options_for, cfg.title), tint = scheme.onSurfaceVariant)
             DropdownMenu(menu, { menu = false }) {
                 SectionStyle.entries.forEach { st ->
                     DropdownMenuItem(
                         { Text(st.label) }, { onChange(cfg.copy(style = st, visible = true, tile = false)); menu = false },
                         leadingIcon = { Icon(st.icon(), null) },
-                        trailingIcon = { if (st == cfg.style && !cfg.tile) Icon(PrismIcons.Check, null) },
+                        trailingIcon = { if (st == cfg.style && !cfg.tile) Icon(AurixIcons.Check, null) },
                     )
                 }
                 // A pinned album or playlist as one tile (1.8.3, D48).
                 if (OwnSections.canTile(cfg.key)) DropdownMenuItem(
                     { Text(tr(R.string.one_tile)) }, { onChange(cfg.copy(tile = true, visible = true)); menu = false },
-                    leadingIcon = { Icon(PrismIcons.Album, null) },
-                    trailingIcon = { if (cfg.tile) Icon(PrismIcons.Check, null) },
+                    leadingIcon = { Icon(AurixIcons.Album, null) },
+                    trailingIcon = { if (cfg.tile) Icon(AurixIcons.Check, null) },
                     modifier = Modifier.testTag("oneTile"),
                 )
                 HorizontalDivider()
-                DropdownMenuItem({ Text(tr(R.string.rename)) }, { renaming = true; menu = false }, leadingIcon = { Icon(PrismIcons.Edit, null) })
-                if (canUp) DropdownMenuItem({ Text(tr(R.string.move_up)) }, { onMove(-1); menu = false }, leadingIcon = { Icon(PrismIcons.ChevronUp, null) })
-                if (canDown) DropdownMenuItem({ Text(tr(R.string.move_down)) }, { onMove(1); menu = false }, leadingIcon = { Icon(PrismIcons.ChevronDown, null) })
+                DropdownMenuItem({ Text(tr(R.string.rename)) }, { renaming = true; menu = false }, leadingIcon = { Icon(AurixIcons.Edit, null) })
+                if (canUp) DropdownMenuItem({ Text(tr(R.string.move_up)) }, { onMove(-1); menu = false }, leadingIcon = { Icon(AurixIcons.ChevronUp, null) })
+                if (canDown) DropdownMenuItem({ Text(tr(R.string.move_down)) }, { onMove(1); menu = false }, leadingIcon = { Icon(AurixIcons.ChevronDown, null) })
                 DropdownMenuItem(
                     { Text(if (cfg.visible) tr(R.string.hide) else tr(R.string.show)) }, { onChange(cfg.copy(visible = !cfg.visible)); menu = false },
-                    leadingIcon = { Icon(if (cfg.visible) PrismIcons.Hidden else PrismIcons.Visible, null) },
+                    leadingIcon = { Icon(if (cfg.visible) AurixIcons.Hidden else AurixIcons.Visible, null) },
                 )
-                DropdownMenuItem({ Text(tr(R.string.remove)) }, { onRemove(); menu = false }, leadingIcon = { Icon(PrismIcons.Delete, null) })
+                DropdownMenuItem({ Text(tr(R.string.remove)) }, { onRemove(); menu = false }, leadingIcon = { Icon(AurixIcons.Delete, null) })
             }
         }
     }
@@ -512,17 +512,17 @@ private fun SectionNameDialog(cfg: HomeSectionConfig, onDismiss: () -> Unit, onS
         onDismissRequest = onDismiss,
         title = { Text(tr(R.string.rename_section)) },
         text = {
-            com.aurix.studio.ui.components.PrismTextField(
+            com.aurix.studio.ui.components.AurixTextField(
                 text, { text = it.replace('\n', ' ').take(40) }, Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(cfg.title) },
             )
         },
         confirmButton = {
-            com.aurix.studio.ui.components.PrismTextButton(onClick = { onSave(text.trim().takeIf { it.isNotEmpty() && it != cfg.title }) }) { Text(tr(R.string.save)) }
+            com.aurix.studio.ui.components.AurixTextButton(onClick = { onSave(text.trim().takeIf { it.isNotEmpty() && it != cfg.title }) }) { Text(tr(R.string.save)) }
         },
         dismissButton = {
             Row {
-                if (cfg.name != null) com.aurix.studio.ui.components.PrismTextButton(onClick = { onSave(null) }) { Text(tr(R.string.use_2, cfg.title)) }
-                com.aurix.studio.ui.components.PrismTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) }
+                if (cfg.name != null) com.aurix.studio.ui.components.AurixTextButton(onClick = { onSave(null) }) { Text(tr(R.string.use_2, cfg.title)) }
+                com.aurix.studio.ui.components.AurixTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) }
             }
         },
     )
@@ -550,7 +550,7 @@ private fun AddSectionSheet(available: List<HomeSectionConfig>, notLoaded: Boole
                     modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
                 )
             }
-            if (prism.isNotEmpty()) item { SheetLabel(tr(R.string.from_prism)) }
+            if (prism.isNotEmpty()) item { SheetLabel(tr(R.string.from_aurix)) }
             items(prism, key = { it.key }) { cfg -> SheetRow(cfg.title) { onAdd(cfg); onDismiss() } }
             item { SheetLabel(tr(R.string.from_youtube_music)) }
             if (youtube.isEmpty()) item {
@@ -604,7 +604,7 @@ private fun PinPlaylistsSheet(onDismiss: () -> Unit) {
                 }
             }
             if (pinned.isNotEmpty()) { item { SheetLabel(tr(R.string.pinned)) }; row(this, pinned) }
-            if (prismOptions.isNotEmpty()) { item { SheetLabel(tr(R.string.prism_playlists)) }; row(this, prismOptions) }
+            if (prismOptions.isNotEmpty()) { item { SheetLabel(tr(R.string.aurix_playlists)) }; row(this, prismOptions) }
             if (youtubeOptions.isNotEmpty()) { item { SheetLabel(tr(R.string.youtube_music_playlists)) }; row(this, youtubeOptions) }
         }
     }
@@ -621,8 +621,8 @@ private fun SheetRow(title: String, checked: Boolean? = null, onClick: () -> Uni
     ) {
         Text(title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
         when (checked) {
-            null -> Icon(PrismIcons.Add, tr(R.string.add), tint = MaterialTheme.colorScheme.primary)
-            true -> Icon(PrismIcons.Check, tr(R.string.pinned), tint = MaterialTheme.colorScheme.primary)
+            null -> Icon(AurixIcons.Add, tr(R.string.add), tint = MaterialTheme.colorScheme.primary)
+            true -> Icon(AurixIcons.Check, tr(R.string.pinned), tint = MaterialTheme.colorScheme.primary)
             false -> {}
         }
     }

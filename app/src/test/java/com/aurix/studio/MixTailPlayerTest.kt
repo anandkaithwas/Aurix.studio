@@ -30,7 +30,7 @@ import java.lang.reflect.Proxy
  */
 @RunWith(RobolectricTestRunner::class)
 class MixTailPlayerTest {
-    private val context = ApplicationProvider.getApplicationContext<PrismApp>()
+    private val context = ApplicationProvider.getApplicationContext<AurixApp>()
 
     private fun trackTypes(factory: DefaultRenderersFactory): List<Int> = factory.createRenderers(
         Handler(Looper.getMainLooper()),

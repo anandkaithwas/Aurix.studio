@@ -84,7 +84,7 @@ import com.aurix.studio.ui.components.ActionItem
 import com.aurix.studio.ui.components.ActionSheet
 import com.aurix.studio.ui.components.RoundAction
 import com.aurix.studio.ui.components.runAction
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.delay
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
@@ -337,7 +337,7 @@ fun ImmersivePlayer(
                 val duration = c.player.duration.coerceAtLeast(1L)
                 drawRect(Color.White.copy(alpha = 0.12f))
                 drawRect(
-                    com.aurix.studio.ui.theme.PrismTokens.spectrum(dark, 0f, size.width),
+                    com.aurix.studio.ui.theme.AurixTokens.spectrum(dark, 0f, size.width),
                     size = size.copy(width = size.width * (position.value.toFloat() / duration).coerceIn(0f, 1f)), alpha = 0.85f,
                 )
             },
@@ -372,14 +372,14 @@ fun ImmersivePlayer(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                ImmersiveGlyph(PrismIcons.Previous, tr(R.string.widget_previous)) { haptics.tick(); poke++; c.player.previous() }
+                ImmersiveGlyph(AurixIcons.Previous, tr(R.string.widget_previous)) { haptics.tick(); poke++; c.player.previous() }
                 Box(
                     Modifier.size(56.dp).clip(CircleShape).background(Color.White)
-                        .border(2.dp, com.aurix.studio.ui.theme.PrismTokens.spectrumRing(), CircleShape)
+                        .border(2.dp, com.aurix.studio.ui.theme.AurixTokens.spectrumRing(), CircleShape)
                         .clickable(onClickLabel = if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play)) { haptics.click(); poke++; c.player.togglePlay() },
                     contentAlignment = Alignment.Center,
-                ) { Icon(if (isPlaying) PrismIcons.Pause else PrismIcons.Play, if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play), Modifier.size(26.dp), tint = Color.Black) }
-                ImmersiveGlyph(PrismIcons.Next, tr(R.string.widget_next)) { haptics.tick(); poke++; c.player.next() }
+                ) { Icon(if (isPlaying) AurixIcons.Pause else AurixIcons.Play, if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play), Modifier.size(26.dp), tint = Color.Black) }
+                ImmersiveGlyph(AurixIcons.Next, tr(R.string.widget_next)) { haptics.tick(); poke++; c.player.next() }
                 HoldToLeaveButton(
                     onTap = { menu = true },
                     onPressing = { pressing = it },
@@ -394,37 +394,37 @@ fun ImmersivePlayer(
         ActionGroup(
             tr(R.string.immersive_mode),
             listOf(
-                ActionItem(PrismIcons.FullscreenExit, tr(R.string.show_the_player), onClick = onExit),
+                ActionItem(AurixIcons.FullscreenExit, tr(R.string.show_the_player), onClick = onExit),
                 // Fill the screen → zoomed out → the whole cover, round again.
-                ActionItem(PrismIcons.AspectRatio, tr(R.string.artwork), value = art.label, keepOpen = true) {
+                ActionItem(AurixIcons.AspectRatio, tr(R.string.artwork), value = art.label, keepOpen = true) {
                     c.settings.setImmersiveArt(ImmersiveArt.entries[(art.ordinal + 1) % ImmersiveArt.entries.size])
                 },
-                ActionItem(PrismIcons.Play, tr(R.string.keep_controls_on_screen), value = if (settings.immersiveControls) tr(R.string.on_2) else tr(R.string.off), active = settings.immersiveControls, keepOpen = true) {
+                ActionItem(AurixIcons.Play, tr(R.string.keep_controls_on_screen), value = if (settings.immersiveControls) tr(R.string.on_2) else tr(R.string.off), active = settings.immersiveControls, keepOpen = true) {
                     c.settings.setImmersiveControls(!settings.immersiveControls)
                 },
-                ActionItem(PrismIcons.More, tr(R.string.song_options), onClick = onSongOptions),
+                ActionItem(AurixIcons.More, tr(R.string.song_options), onClick = onSongOptions),
             ),
         ) { runAction(it, close) }
         ActionGroup(
             tr(R.string.lyrics),
             listOfNotNull(
                 // High → middle → low → over the whole screen, round again.
-                ActionItem(PrismIcons.Lyrics, tr(R.string.lyrics_position), value = place.label, keepOpen = true) {
+                ActionItem(AurixIcons.Lyrics, tr(R.string.lyrics_position), value = place.label, keepOpen = true) {
                     c.settings.setImmersiveLyrics(ImmersiveLyrics.entries[(place.ordinal + 1) % ImmersiveLyrics.entries.size])
                 },
-                ActionItem(PrismIcons.Timer, tr(R.string.lyrics_timing), onClick = onLyricsTiming),
-                ActionItem(PrismIcons.Lyrics, tr(R.string.lyrics_source), onClick = onLyricsSource),
+                ActionItem(AurixIcons.Timer, tr(R.string.lyrics_timing), onClick = onLyricsTiming),
+                ActionItem(AurixIcons.Lyrics, tr(R.string.lyrics_source), onClick = onLyricsSource),
                 onSyncLyrics?.takeIf { lyricsState.lines.any { l -> !l.isGap && l.text.isNotBlank() } }?.let { sync ->
-                    ActionItem(PrismIcons.Sync, tr(R.string.sync_these_lyrics), onClick = sync)
+                    ActionItem(AurixIcons.Sync, tr(R.string.sync_these_lyrics), onClick = sync)
                 },
                 onShareLrclib?.takeIf {
                     lyricsState.source == com.aurix.studio.data.prefs.LyricsSource.USER &&
                         lyricsState.lines.any { l -> !l.isGap && l.timeMs >= 0L && l.text.isNotBlank() }
                 }?.let { share ->
-                    ActionItem(PrismIcons.Upload, tr(R.string.share_to_lrclib), onClick = share)
+                    ActionItem(AurixIcons.Upload, tr(R.string.share_to_lrclib), onClick = share)
                 },
                 onReportWrongLyrics?.takeIf { lyricsState.lines.any { l -> !l.isGap && l.text.isNotBlank() } }?.let { report ->
-                    ActionItem(PrismIcons.Edit, tr(R.string.report_wrong_lyrics), onClick = report)
+                    ActionItem(AurixIcons.Edit, tr(R.string.report_wrong_lyrics), onClick = report)
                 },
             ) + translateMenuItems(
                 translating = settings.lyrics.translate,
@@ -609,7 +609,7 @@ private fun HoldToLeaveButton(onTap: () -> Unit, onPressing: (Boolean) -> Unit, 
                 },
             contentAlignment = Alignment.Center,
         ) {
-            FloatingDisc { ink -> Icon(PrismIcons.SettingsFilled, tr(R.string.immersive_mode_settings_hold_to_leave), Modifier.size(22.dp), tint = ink) }
+            FloatingDisc { ink -> Icon(AurixIcons.SettingsFilled, tr(R.string.immersive_mode_settings_hold_to_leave), Modifier.size(22.dp), tint = ink) }
         }
     }
 }

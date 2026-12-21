@@ -51,8 +51,8 @@ fun HandoffDialogs() {
             onDismissRequest = { handoff.answerLinkPair(false) },
             title = { Text(tr(R.string.pair_with_2, ask.name)) },
             text = { Text(tr(R.string.tv_link_pair_note, ask.name, ask.shownAddress)) },
-            confirmButton = { PrismTextButton(onClick = { handoff.answerLinkPair(true) }, Modifier.testTag("linkPair/yes")) { Text(tr(R.string.pair)) } },
-            dismissButton = { PrismTextButton(onClick = { handoff.answerLinkPair(false) }) { Text(tr(R.string.cancel)) } },
+            confirmButton = { AurixTextButton(onClick = { handoff.answerLinkPair(true) }, Modifier.testTag("linkPair/yes")) { Text(tr(R.string.pair)) } },
+            dismissButton = { AurixTextButton(onClick = { handoff.answerLinkPair(false) }) { Text(tr(R.string.cancel)) } },
         )
     }
     asking?.let { them ->
@@ -63,7 +63,7 @@ fun HandoffDialogs() {
             text = {
                 Column {
                     Text(tr(R.string.is_showing_a_six_digit_code, them), style = MaterialTheme.typography.bodyMedium)
-                    com.aurix.studio.ui.components.PrismTextField(
+                    com.aurix.studio.ui.components.AurixTextField(
                         value = code,
                         onValueChange = { v -> code = v.filter { it.isDigit() }.take(6) },
                         singleLine = true,
@@ -74,8 +74,8 @@ fun HandoffDialogs() {
                     )
                 }
             },
-            confirmButton = { PrismTextButton(onClick = { handoff.submitCode(code) }, enabled = code.length == 6) { Text(tr(R.string.pair)) } },
-            dismissButton = { PrismTextButton(onClick = { handoff.submitCode(null) }) { Text(tr(R.string.cancel)) } },
+            confirmButton = { AurixTextButton(onClick = { handoff.submitCode(code) }, enabled = code.length == 6) { Text(tr(R.string.pair)) } },
+            dismissButton = { AurixTextButton(onClick = { handoff.submitCode(null) }) { Text(tr(R.string.cancel)) } },
         )
     }
     shown?.let { s ->
@@ -94,7 +94,7 @@ fun HandoffDialogs() {
                         color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 14.dp))
                 }
             },
-            confirmButton = { PrismTextButton(onClick = { handoff.hideCode() }) { Text(tr(R.string.not_now)) } },
+            confirmButton = { AurixTextButton(onClick = { handoff.hideCode() }) { Text(tr(R.string.not_now)) } },
         )
     }
 }

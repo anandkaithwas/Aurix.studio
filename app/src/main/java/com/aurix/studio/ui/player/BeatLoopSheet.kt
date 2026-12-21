@@ -31,9 +31,9 @@ import com.aurix.studio.playback.SongLoop
 import com.aurix.studio.tr
 import com.aurix.studio.ui.components.ActionHeader
 import com.aurix.studio.ui.components.ActionSheet
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismChip
-import com.aurix.studio.ui.components.PrismOutlinedButton
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixChip
+import com.aurix.studio.ui.components.AurixOutlinedButton
 import com.aurix.studio.ui.theme.LocalContainer
 import kotlinx.coroutines.launch
 
@@ -80,15 +80,15 @@ internal fun BeatLoopContent(
         if (beats == false) Text(tr(R.string.loop_no_beat), Modifier.testTag("loopNoBeat"), style = MaterialTheme.typography.bodyMedium, color = faint)
         else if (beats == null) Text(tr(R.string.loop_listening), Modifier.testTag("loopListening"), style = MaterialTheme.typography.bodyMedium, color = faint)
         else FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            for (n in BeatLoop.BEATS) PrismChip(loop?.beats == n, { onBeats(n) }, n.toString(), Modifier.testTag("loop-$n"))
+            for (n in BeatLoop.BEATS) AurixChip(loop?.beats == n, { onBeats(n) }, n.toString(), Modifier.testTag("loop-$n"))
         }
         Text(tr(R.string.loop_by_ear), style = MaterialTheme.typography.titleSmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            PrismOutlinedButton(onStart, Modifier.testTag("loopStart")) { Text(tr(R.string.loop_start_here)) }
-            PrismOutlinedButton(onEnd, Modifier.testTag("loopEnd"), enabled = loop != null && loop.toMs == null) { Text(tr(R.string.loop_end_here)) }
+            AurixOutlinedButton(onStart, Modifier.testTag("loopStart")) { Text(tr(R.string.loop_start_here)) }
+            AurixOutlinedButton(onEnd, Modifier.testTag("loopEnd"), enabled = loop != null && loop.toMs == null) { Text(tr(R.string.loop_end_here)) }
         }
         failed?.let { Text(tr(it), Modifier.testTag("loopFailed").semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error) }
-        if (loop != null) PrismButton(onStop, Modifier.fillMaxWidth().testTag("loopStop")) { Text(tr(R.string.loop_stop)) }
+        if (loop != null) AurixButton(onStop, Modifier.fillMaxWidth().testTag("loopStop")) { Text(tr(R.string.loop_stop)) }
         Spacer(Modifier.height(16.dp))
     }
 }

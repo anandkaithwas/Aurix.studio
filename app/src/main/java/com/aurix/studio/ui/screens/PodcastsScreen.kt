@@ -4,8 +4,8 @@ import com.aurix.studio.R
 import com.aurix.studio.tr
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.border
-import com.aurix.studio.ui.components.PrismTextButton
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.components.AurixTextButton
+import com.aurix.studio.ui.theme.AurixIcons
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -136,7 +136,7 @@ fun PodcastsScreen(bottomPadding: Dp) {
             when {
                 f.shows == null || f.episodes == null -> item(key = "searching") { LoadingState() }
                 f.shows.isEmpty() && f.episodes.isEmpty() -> item(key = "none") {
-                    EmptyState(PrismIcons.Podcasts, tr(R.string.nothing_found), tr(R.string.no_shows_or_episodes_for_try, f.query))
+                    EmptyState(AurixIcons.Podcasts, tr(R.string.nothing_found), tr(R.string.no_shows_or_episodes_for_try, f.query))
                 }
                 else -> {
                     if (f.shows.isNotEmpty()) item(key = "found-shows") {
@@ -197,7 +197,7 @@ fun PodcastsScreen(bottomPadding: Dp) {
                 }
                 home.shelves.forEachIndexed { place, shelf -> shelfItems(shelf, place = place) { nav.open(it, onSong) } }
                 if (home.shelves.isEmpty() && home.yourShows.isEmpty()) item {
-                    EmptyState(PrismIcons.Podcasts, tr(R.string.no_podcasts_page_here), tr(R.string.prism_music_s_podcasts_page_isn))
+                    EmptyState(AurixIcons.Podcasts, tr(R.string.no_podcasts_page_here), tr(R.string.aurix_music_s_podcasts_page_isn))
                 }
             }
         }
@@ -261,7 +261,7 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
     }
 
     SubPage(page?.title ?: tr(R.string.podcast), bottomPadding, actions = {
-        if (show != null) RoundAction(PrismIcons.Share, tr(R.string.share)) { sharing = true }
+        if (show != null) RoundAction(AurixIcons.Share, tr(R.string.share)) { sharing = true }
     }) {
         when (val st = load.state) {
             Load.Loading -> item { LoadingState() }
@@ -273,7 +273,7 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
                     val ui = LocalUi.current
                     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Artwork(p.thumbnail, Modifier.size(132.dp), ui.art, size = 544, placeholderIcon = PrismIcons.Podcasts)
+                            Artwork(p.thumbnail, Modifier.size(132.dp), ui.art, size = 544, placeholderIcon = AurixIcons.Podcasts)
                             Spacer(Modifier.width(16.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(p.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, maxLines = 3, overflow = TextOverflow.Ellipsis)
@@ -296,13 +296,13 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
                                     .padding(horizontal = 18.dp, vertical = 10.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                Icon(PrismIcons.Play, null, tint = MaterialTheme.colorScheme.surface)
+                                Icon(AurixIcons.Play, null, tint = MaterialTheme.colorScheme.surface)
                                 Spacer(Modifier.width(6.dp))
                                 Text(tr(R.string.latest_episode), color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.labelLarge)
                             }
                             if (s.isLoggedIn && saved != null) {
                                 val on = saved == true
-                                RoundAction(if (on) PrismIcons.BookmarkFilled else PrismIcons.Bookmark, if (on) tr(R.string.remove_from_library) else tr(R.string.save_to_library)) {
+                                RoundAction(if (on) AurixIcons.BookmarkFilled else AurixIcons.Bookmark, if (on) tr(R.string.remove_from_library) else tr(R.string.save_to_library)) {
                                     saved = !on
                                     scope.launch {
                                         runCatching { c.ytm.setLibrarySaved(p.playlistId, !on) }.onFailure {
@@ -331,7 +331,7 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
                 }
                 val shown = EpisodeSearch.filter(episodes, query)
                 if (shown.isEmpty() && query.isNotBlank() && !loadingMore && next == null) item(key = "eps-none") {
-                    EmptyState(PrismIcons.Podcasts, tr(R.string.nothing_found), tr(R.string.no_episodes_of_this_show_for, query.trim()))
+                    EmptyState(AurixIcons.Podcasts, tr(R.string.nothing_found), tr(R.string.no_episodes_of_this_show_for, query.trim()))
                 }
                 items(shown, key = { "e:" + it.song.id }) { e ->
                     val local = resume.firstOrNull { it.song.id == e.song.id }
@@ -349,9 +349,9 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
                     Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
                         if (loadingMore) LoadingState()
                         // Searching: the next pages load until that many more are found.
-                        else if (query.isNotBlank()) PrismTextButton(onClick = { want = shown.size + EpisodeSearch.AT_ONCE }) { Text(tr(R.string.more_episodes)) }
-                        else PrismTextButton(onClick = {
-                            val token = next ?: return@PrismTextButton
+                        else if (query.isNotBlank()) AurixTextButton(onClick = { want = shown.size + EpisodeSearch.AT_ONCE }) { Text(tr(R.string.more_episodes)) }
+                        else AurixTextButton(onClick = {
+                            val token = next ?: return@AurixTextButton
                             loadingMore = true
                             scope.launch {
                                 runCatching { c.ytm.podcastEpisodes(token, show) }
@@ -382,7 +382,7 @@ private fun RssShowsSection(shows: List<com.aurix.studio.data.podcast.RssShow>, 
             ) {
                 items(shows, key = { it.id }) { show ->
                     Column(Modifier.width(ui.cardWidth).clip(ui.shape(8.dp)).clickable { nav.go(Routes.podcast(show.id)) }.padding(6.dp)) {
-                        Artwork(show.image, Modifier.fillMaxWidth().aspectRatio(1f), ui.art, size = 544, placeholderIcon = PrismIcons.Podcasts)
+                        Artwork(show.image, Modifier.fillMaxWidth().aspectRatio(1f), ui.art, size = 544, placeholderIcon = AurixIcons.Podcasts)
                         Text(
                             show.title, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 6.dp),
@@ -395,7 +395,7 @@ private fun RssShowsSection(shows: List<com.aurix.studio.data.podcast.RssShow>, 
             Modifier.fillMaxWidth().clickable(onClick = onAdd).padding(horizontal = 20.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(PrismIcons.Add, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(AurixIcons.Add, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.width(14.dp))
             Text(tr(R.string.rss_add_a_podcast), style = MaterialTheme.typography.bodyLarge)
         }
@@ -438,7 +438,7 @@ private fun AddRssShowDialog(onDismiss: () -> Unit, onAdded: (com.aurix.studio.d
         text = {
             Column {
                 InfoText(info, tr(R.string.rss_add_info), Modifier.padding(bottom = 10.dp))
-                com.aurix.studio.ui.components.PrismTextField(
+                com.aurix.studio.ui.components.AurixTextField(
                     address, { address = it; problem = null },
                     Modifier.fillMaxWidth().testTag("rssAddress"), enabled = !busy, singleLine = true,
                     placeholder = { Text(tr(R.string.rss_feed_address)) },
@@ -450,11 +450,11 @@ private fun AddRssShowDialog(onDismiss: () -> Unit, onAdded: (com.aurix.studio.d
                     ),
                     keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { add() }),
                 )
-                if (busy) com.aurix.studio.ui.components.PrismProgressBar(null, Modifier.fillMaxWidth().padding(top = 10.dp))
+                if (busy) com.aurix.studio.ui.components.AurixProgressBar(null, Modifier.fillMaxWidth().padding(top = 10.dp))
             }
         },
-        confirmButton = { PrismTextButton(onClick = { add() }, enabled = address.isNotBlank() && !busy) { Text(tr(R.string.add)) } },
-        dismissButton = { PrismTextButton(onClick = onDismiss, enabled = !busy) { Text(tr(R.string.cancel)) } },
+        confirmButton = { AurixTextButton(onClick = { add() }, enabled = address.isNotBlank() && !busy) { Text(tr(R.string.add)) } },
+        dismissButton = { AurixTextButton(onClick = onDismiss, enabled = !busy) { Text(tr(R.string.cancel)) } },
     )
 }
 
@@ -493,12 +493,12 @@ private fun RssShowScreen(id: String, bottomPadding: Dp) {
     }
 
     SubPage(show?.title ?: tr(R.string.podcast), bottomPadding, actions = {
-        if (show != null) RoundAction(PrismIcons.Delete, tr(R.string.rss_remove_show)) { removing = true }
+        if (show != null) RoundAction(AurixIcons.Delete, tr(R.string.rss_remove_show)) { removing = true }
     }) {
         // Still being read: not "gone" yet.
         if (shows == null) return@SubPage
         if (show == null) {
-            item { EmptyState(PrismIcons.Podcasts, tr(R.string.rss_show_gone), tr(R.string.rss_show_gone_detail)) }
+            item { EmptyState(AurixIcons.Podcasts, tr(R.string.rss_show_gone), tr(R.string.rss_show_gone_detail)) }
             return@SubPage
         }
         val dates = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM)
@@ -508,7 +508,7 @@ private fun RssShowScreen(id: String, bottomPadding: Dp) {
         item(key = "header") {
             Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Artwork(show.image, Modifier.size(132.dp), ui.art, size = 544, placeholderIcon = PrismIcons.Podcasts)
+                    Artwork(show.image, Modifier.size(132.dp), ui.art, size = 544, placeholderIcon = AurixIcons.Podcasts)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f)) {
                         Text(show.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, maxLines = 3, overflow = TextOverflow.Ellipsis)
@@ -526,7 +526,7 @@ private fun RssShowScreen(id: String, bottomPadding: Dp) {
                         .padding(horizontal = 18.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(PrismIcons.Play, null, tint = MaterialTheme.colorScheme.surface)
+                    Icon(AurixIcons.Play, null, tint = MaterialTheme.colorScheme.surface)
                     Spacer(Modifier.width(6.dp))
                     Text(tr(R.string.latest_episode), color = MaterialTheme.colorScheme.surface, style = MaterialTheme.typography.labelLarge)
                 }
@@ -552,7 +552,7 @@ private fun RssShowScreen(id: String, bottomPadding: Dp) {
         }
         val shown = EpisodeSearch.filter(episodes, query)
         if (shown.isEmpty() && query.isNotBlank()) item(key = "eps-none") {
-            EmptyState(PrismIcons.Podcasts, tr(R.string.nothing_found), tr(R.string.no_episodes_of_this_show_for, query.trim()))
+            EmptyState(AurixIcons.Podcasts, tr(R.string.nothing_found), tr(R.string.no_episodes_of_this_show_for, query.trim()))
         }
         items(shown, key = { "e:" + it.song.id }) { e ->
             val local = resume.firstOrNull { it.song.id == e.song.id }
@@ -569,7 +569,7 @@ private fun RssShowScreen(id: String, bottomPadding: Dp) {
         title = { Text(tr(R.string.rss_remove_show_title, show.title)) },
         text = { Text(tr(R.string.rss_remove_show_detail)) },
         confirmButton = {
-            PrismTextButton(onClick = {
+            AurixTextButton(onClick = {
                 removing = false
                 // Your place in its episodes goes with it (a place in an episode that can't be played would stay on the list).
                 // Written whole off the main thread, and on c.scope: leaving the page doesn't stop it.
@@ -579,7 +579,7 @@ private fun RssShowScreen(id: String, bottomPadding: Dp) {
                 nav.back()
             }) { Text(tr(R.string.remove)) }
         },
-        dismissButton = { PrismTextButton(onClick = { removing = false }) { Text(tr(R.string.cancel)) } },
+        dismissButton = { AurixTextButton(onClick = { removing = false }) { Text(tr(R.string.cancel)) } },
     )
 }
 
@@ -612,7 +612,7 @@ fun EpisodeRow(
         Box {
             // YouTube's episode pictures are wide, a feed's are square covers.
             val picture = if (song.isRss) Modifier.size(58.dp) else Modifier.size(width = 104.dp, height = 58.dp)
-            Artwork(song.thumbnail, picture, ui.shape(8.dp), size = 480, placeholderIcon = PrismIcons.Podcasts)
+            Artwork(song.thumbnail, picture, ui.shape(8.dp), size = 480, placeholderIcon = AurixIcons.Podcasts)
             if (playing) Box(picture.clip(ui.shape(8.dp)).background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
                 PlayingBars(Modifier.size(20.dp))
             }
@@ -631,14 +631,14 @@ fun EpisodeRow(
                 else -> null
             }
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
-                if (e.played) Icon(PrismIcons.CheckCircle, null, Modifier.size(14.dp).padding(end = 3.dp), tint = scheme.primary)
+                if (e.played) Icon(AurixIcons.CheckCircle, null, Modifier.size(14.dp).padding(end = 3.dp), tint = scheme.primary)
                 Text(
                     listOfNotNull(if (showShow) song.artistText.takeIf { song.artists.isNotEmpty() } else null, e.date, length).joinToString(" • "),
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant,
                 )
             }
-            if (e.progress > 0.01f && !e.played) com.aurix.studio.ui.components.PrismProgressBar({ e.progress }, Modifier.padding(top = 6.dp).fillMaxWidth(0.6f))
+            if (e.progress > 0.01f && !e.played) com.aurix.studio.ui.components.AurixProgressBar({ e.progress }, Modifier.padding(top = 6.dp).fillMaxWidth(0.6f))
             e.description?.let {
                 // Tapping the start of the description opens all of it.
                 Text(
@@ -648,9 +648,9 @@ fun EpisodeRow(
                 )
             }
         }
-        IconButton(onClick = { menu = true }) { Icon(PrismIcons.More, tr(R.string.more), tint = scheme.onSurfaceVariant.copy(alpha = 0.8f)) }
+        IconButton(onClick = { menu = true }) { Icon(AurixIcons.More, tr(R.string.more), tint = scheme.onSurfaceVariant.copy(alpha = 0.8f)) }
     }
-    if (menu) SongActionsSheet(song, extra = listOf(com.aurix.studio.ui.components.SheetItem(PrismIcons.Info, tr(R.string.episode_details)) { details = true })) { menu = false }
+    if (menu) SongActionsSheet(song, extra = listOf(com.aurix.studio.ui.components.SheetItem(AurixIcons.Info, tr(R.string.episode_details)) { details = true })) { menu = false }
     if (details) EpisodeDetailsSheet(e, about, leftMs) { details = false }
 }
 
@@ -674,7 +674,7 @@ private fun EpisodeDetailsSheet(e: Episode, about: ShowAbout?, leftMs: Long?, on
                 leftMs?.takeIf { it > 0 && !e.played }?.let { tr(R.string.left_2, formatLength(it / 1000)) },
                 tr(R.string.played).takeIf { e.played },
             ).joinToString(" • ").ifEmpty { null },
-            shape = LocalUi.current.shape(8.dp), placeholderIcon = PrismIcons.Podcasts,
+            shape = LocalUi.current.shape(8.dp), placeholderIcon = AurixIcons.Podcasts,
         )
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 24.dp)) {
             Text(

@@ -82,7 +82,7 @@ class TvShellTests {
     }
 
     @Test fun thePhoneScreenOpensTheTvs() {
-        val phone = ActivityScenario.launch(PrismActivity::class.java)
+        val phone = ActivityScenario.launch(AurixActivity::class.java)
         placeShown(TvSection.HOME)
         compose.awaitFocus(10_000)
         assertEquals(Lifecycle.State.DESTROYED, phone.state)
@@ -90,8 +90,8 @@ class TvShellTests {
 
     /** The review (1.8.0): a link opened on a TV (it comes to the phone's screen first) opens its page there. */
     @Test fun aLinkOpensItsPageOnTheTv() {
-        val link = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://music.youtube.com/channel/UCprismTvTest"), Fixture.context, PrismActivity::class.java)
-        ActivityScenario.launch<PrismActivity>(link)
+        val link = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://music.youtube.com/channel/UCprismTvTest"), Fixture.context, AurixActivity::class.java)
+        ActivityScenario.launch<AurixActivity>(link)
         compose.waitUntil(15_000) { compose.onAllNodes(hasTestTag(com.aurix.studio.ui.tv.TAG_ARTIST), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
         compose.awaitFocus(10_000)
     }

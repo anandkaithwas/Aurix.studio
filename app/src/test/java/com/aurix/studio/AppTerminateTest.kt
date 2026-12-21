@@ -16,7 +16,7 @@ import org.robolectric.RobolectricTestRunner
 class AppTerminateTest {
     @Test
     fun terminateStopsTheAppsWorkAndClosesItsDatabase() {
-        val app = ApplicationProvider.getApplicationContext<PrismApp>()
+        val app = ApplicationProvider.getApplicationContext<AurixApp>()
         val c = app.container
         c.library.liked.value // the library's lists are reading the database
         assertTrue(c.scope.isActive)

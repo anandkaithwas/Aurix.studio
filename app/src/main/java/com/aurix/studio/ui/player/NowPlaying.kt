@@ -2,7 +2,7 @@ package com.aurix.studio.ui.player
 
 import com.aurix.studio.tr
 import com.aurix.studio.data.prefs.CanvasPrefs
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.data.prefs.PlayerPart
 import com.aurix.studio.data.prefs.shows
 import com.aurix.studio.data.prefs.showsMenuButton
@@ -684,8 +684,8 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
             onDismissRequest = { c.settings.setCanvasUseVideos(false) },
             title = { Text(tr(R.string.canvas_ask_title)) },
             text = { Text(tr(R.string.canvas_ask_text)) },
-            confirmButton = { com.aurix.studio.ui.components.PrismTextButton(onClick = { c.settings.setCanvasUseVideos(true) }) { Text(tr(R.string.canvas_use_videos)) } },
-            dismissButton = { com.aurix.studio.ui.components.PrismTextButton(onClick = { c.settings.setCanvasUseVideos(false) }) { Text(tr(R.string.not_now)) } },
+            confirmButton = { com.aurix.studio.ui.components.AurixTextButton(onClick = { c.settings.setCanvasUseVideos(true) }) { Text(tr(R.string.canvas_use_videos)) } },
+            dismissButton = { com.aurix.studio.ui.components.AurixTextButton(onClick = { c.settings.setCanvasUseVideos(false) }) { Text(tr(R.string.not_now)) } },
         )
     }
     // How much of the full-screen canvas is up (0 while it loads, or under a sheet): the album cover goes as it comes.
@@ -781,9 +781,9 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
     )
     val vizBrush: Brush = if (viz == null) androidx.compose.ui.graphics.SolidColor(Color.White) else
         scrubberFill(settings.visualizerColor, songArt)
-            ?: Brush.horizontalGradient(*com.aurix.studio.ui.theme.PrismTokens.spectrumColors(true).toTypedArray())
+            ?: Brush.horizontalGradient(*com.aurix.studio.ui.theme.AurixTokens.spectrumColors(true).toTypedArray())
     val vizColor: Color = (vizBrush as? androidx.compose.ui.graphics.SolidColor)?.value
-        ?: com.aurix.studio.ui.theme.PrismTokens.spectrumColors(true).let { it[it.size / 2].second }
+        ?: com.aurix.studio.ui.theme.AurixTokens.spectrumColors(true).let { it[it.size / 2].second }
 
     // Only ever the song's album (tapping it opens the album); nothing for songs without one.
     val originAlbum = song.album?.takeIf { it.id != null && it.title.isNotBlank() }
@@ -1271,16 +1271,16 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                             val chipsShown = !settings.view.videoButtonsHide || (if (videoHidesDeck) coverDeck else videoChips)
                             val chipsAlpha by animateFloatAsState(if (chipsShown) 1f else 0f, tween(180), label = "videoChips")
                             if (chipsShown || chipsAlpha > 0f) Row(Modifier.align(Alignment.BottomEnd).graphicsLayer { alpha = chipsAlpha }.padding(10.dp).testTag("videoChips"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                if (!videoBehind) VideoChip(PrismIcons.AspectRatio, if (videoFill) tr(R.string.fit_video) else tr(R.string.fill)) { videoFill = !videoFill }
-                                if (!wide) VideoChip(PrismIcons.FillIn, if (videoBehind) tr(R.string.video_in_a_box) else tr(R.string.full_bleed_video)) {
+                                if (!videoBehind) VideoChip(AurixIcons.AspectRatio, if (videoFill) tr(R.string.fit_video) else tr(R.string.fill)) { videoFill = !videoFill }
+                                if (!wide) VideoChip(AurixIcons.FillIn, if (videoBehind) tr(R.string.video_in_a_box) else tr(R.string.full_bleed_video)) {
                                     c.settings.setVideoFullBleed(!settings.videoFullBleed)
                                 }
-                                if (activity != null) VideoChip(PrismIcons.PictureInPicture, tr(R.string.picture_in_picture)) {
+                                if (activity != null) VideoChip(AurixIcons.PictureInPicture, tr(R.string.picture_in_picture)) {
                                     if (!activity.enterPip()) android.widget.Toast.makeText(
                                         context, tr(R.string.picture_in_picture_is_off_for), android.widget.Toast.LENGTH_SHORT,
                                     ).show()
                                 }
-                                VideoChip(PrismIcons.Fullscreen, tr(R.string.full_screen)) { fullscreenVideo = true }
+                                VideoChip(AurixIcons.Fullscreen, tr(R.string.full_screen)) { fullscreenVideo = true }
                             }
                         }
                     }
@@ -1355,7 +1355,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                             // A file on the phone with no artwork gets a cover of its own rather than a bare note.
                             if (!artLoaded) {
                                 if (song.isLocal) com.aurix.studio.ui.components.LocalCoverFill(song)
-                                else Icon(PrismIcons.Song, null, tint = Color.White.copy(alpha = 0.35f), modifier = Modifier.size(40.dp))
+                                else Icon(AurixIcons.Song, null, tint = Color.White.copy(alpha = 0.35f), modifier = Modifier.size(40.dp))
                             }
                             AsyncImage(
                                 artRequest, null, contentScale = ContentScale.Crop,
@@ -1458,7 +1458,7 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                                     linked.forEach { a ->
                                         androidx.compose.material3.DropdownMenuItem(
                                             { Text(a.name) }, { pickArtist = false; onCollapse(); nav.go(Routes.artist(a)) },
-                                            leadingIcon = { androidx.compose.material3.Icon(PrismIcons.Person, null) },
+                                            leadingIcon = { androidx.compose.material3.Icon(AurixIcons.Person, null) },
                                         )
                                     }
                                 }
@@ -1475,12 +1475,12 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                         }
                         val isLiked = song.id in liked
                         if (!heartBelow && inHeader(PlayerPart.LIKE) && !song.isRss) {
-                            CircleGlyph(if (isLiked) PrismIcons.HeartFilled else PrismIcons.Heart, if (isLiked) tr(R.string.remove_from_liked) else tr(R.string.widget_like), isLiked, com.aurix.studio.ui.tour.TourAnchor.PLAYER_LIKE.mark) {
+                            CircleGlyph(if (isLiked) AurixIcons.HeartFilled else AurixIcons.Heart, if (isLiked) tr(R.string.remove_from_liked) else tr(R.string.widget_like), isLiked, com.aurix.studio.ui.tour.TourAnchor.PLAYER_LIKE.mark) {
                                 c.library.toggleLike(song)
                             }
                             Spacer(Modifier.width(8.dp))
                         }
-                        if (settings.showsMenuButton() || collapsePastHalf) CircleGlyph(PrismIcons.More, tr(R.string.song_options)) { showActions = true }
+                        if (settings.showsMenuButton() || collapsePastHalf) CircleGlyph(AurixIcons.More, tr(R.string.song_options)) { showActions = true }
                         }
                     }
                     // The thin progress line kept under the title while the controls are away.
@@ -1817,12 +1817,12 @@ private fun FullscreenVideo(song: Song, forceLandscape: Boolean, pip: Boolean = 
                 Box(
                     Modifier.align(Alignment.TopEnd).padding(16.dp).size(44.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.4f)).clickable(onClick = onExit),
                     contentAlignment = Alignment.Center,
-                ) { Icon(PrismIcons.FullscreenExit, tr(R.string.exit_full_screen), tint = Color.White) }
+                ) { Icon(AurixIcons.FullscreenExit, tr(R.string.exit_full_screen), tint = Color.White) }
                 Box(
                     Modifier.align(Alignment.Center).size(72.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.4f))
                         .clickable(remember { MutableInteractionSource() }, indication = null) { pc.togglePlay() },
                     contentAlignment = Alignment.Center,
-                ) { Icon(if (isPlaying) PrismIcons.Pause else PrismIcons.Play, tr(R.string.play_pause), tint = Color.White, modifier = Modifier.size(44.dp)) }
+                ) { Icon(if (isPlaying) AurixIcons.Pause else AurixIcons.Play, tr(R.string.play_pause), tint = Color.White, modifier = Modifier.size(44.dp)) }
                 Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 32.dp, vertical = 16.dp)) {
                     PlayheadScrubber(position, pc.shownDuration)
                 }
@@ -1842,12 +1842,12 @@ internal fun SeekLabel(f: SeekFlash, modifier: Modifier) {
         modifier.clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.45f)).padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (!f.ahead) Icon(PrismIcons.Previous, null, tint = Color.White, modifier = Modifier.size(16.dp))
+        if (!f.ahead) Icon(AurixIcons.Previous, null, tint = Color.White, modifier = Modifier.size(16.dp))
         Text(
             (if (f.ahead) "+" else "−") + "${f.steps * f.step} s",
             color = Color.White, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(horizontal = 6.dp),
         )
-        if (f.ahead) Icon(PrismIcons.Next, null, tint = Color.White, modifier = Modifier.size(16.dp))
+        if (f.ahead) Icon(AurixIcons.Next, null, tint = Color.White, modifier = Modifier.size(16.dp))
     }
 }
 
@@ -1930,7 +1930,7 @@ internal fun playFlashAfterTap(wasPlaying: Boolean, at: Long = System.nanoTime()
 internal fun PlayFlashSign(flash: PlayFlash, shape: androidx.compose.ui.graphics.Shape, modifier: Modifier = Modifier) {
     Box(modifier.clip(shape).background(Color.Black.copy(alpha = 0.35f)), contentAlignment = Alignment.Center) {
         Icon(
-            if (flash.pausing) PrismIcons.Pause else PrismIcons.Play, null, tint = Color.White,
+            if (flash.pausing) AurixIcons.Pause else AurixIcons.Play, null, tint = Color.White,
             modifier = Modifier.size(22.dp).testTag(if (flash.pausing) "playFlashPause" else "playFlashPlay"),
         )
     }

@@ -53,7 +53,7 @@ import com.aurix.studio.data.model.MoodItem
 import com.aurix.studio.tr
 import com.aurix.studio.ui.theme.GlassSurface
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.theme.Studio
 import com.aurix.studio.ui.theme.lit
 import kotlin.math.abs
@@ -152,7 +152,7 @@ internal fun MoodTuner(moods: List<MoodItem>, onMood: (MoodItem) -> Unit, modifi
                 drawLine(if (moods.isEmpty()) Studio.LED_OFF else needle, Offset(middle, 2.dp.toPx()), Offset(middle, size.height - 2.dp.toPx()), 3.dp.toPx(), StrokeCap.Round)
             }
             Row(Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                TunerKey(PrismIcons.Previous, tr(R.string.widget_previous), moods.size > 1, Modifier.width(60.dp)) { tune(dial.currentPage - 1) }
+                TunerKey(AurixIcons.Previous, tr(R.string.widget_previous), moods.size > 1, Modifier.width(60.dp)) { tune(dial.currentPage - 1) }
                 val mood = moods.getOrNull(dial.currentPage)
                 val name = mood?.title.orEmpty()
                 val on = mood != null
@@ -162,7 +162,7 @@ internal fun MoodTuner(moods: List<MoodItem>, onMood: (MoodItem) -> Unit, modifi
                         .semantics { contentDescription = name }.padding(horizontal = 10.dp, vertical = 8.dp),
                     contentAlignment = Alignment.Center,
                 ) { Text(tr(R.string.open), style = MaterialTheme.typography.titleMedium, color = if (on) Studio.inkOn(lamp) else Studio.QUIET) }
-                TunerKey(PrismIcons.Next, tr(R.string.widget_next), moods.size > 1, Modifier.width(60.dp)) { tune(dial.currentPage + 1) }
+                TunerKey(AurixIcons.Next, tr(R.string.widget_next), moods.size > 1, Modifier.width(60.dp)) { tune(dial.currentPage + 1) }
             }
         }
     }

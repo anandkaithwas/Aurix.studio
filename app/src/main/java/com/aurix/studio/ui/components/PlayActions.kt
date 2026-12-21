@@ -2,7 +2,7 @@ package com.aurix.studio.ui.components
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import android.widget.Toast
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -173,14 +173,14 @@ fun PlayActionsSheet(target: Playable, extra: List<SheetItem> = emptyList(), ext
     /** The whole list after the current song ([next]) or at the end of the queue. */
     fun queue(next: Boolean) = queuePlayable(c, context, target, title, next)
     val quick = if (item is ArtistItem) listOfNotNull(
-        ActionItem(PrismIcons.Shuffle, tr(R.string.shuffle)) { play(shuffle = true) },
+        ActionItem(AurixIcons.Shuffle, tr(R.string.shuffle)) { play(shuffle = true) },
         // YouTube makes no mix of what's only yours.
-        ActionItem(PrismIcons.Radio, tr(R.string.mix_2)) { play(shuffle = false, mix = true) }.takeUnless { com.aurix.studio.data.innertube.Parser.isUploadArtist(item.id) },
+        ActionItem(AurixIcons.Radio, tr(R.string.mix_2)) { play(shuffle = false, mix = true) }.takeUnless { com.aurix.studio.data.innertube.Parser.isUploadArtist(item.id) },
     ) else listOf(
-        ActionItem(PrismIcons.Play, tr(R.string.widget_play)) { play(shuffle = false) },
-        ActionItem(PrismIcons.Shuffle, tr(R.string.shuffle)) { play(shuffle = true) },
-        ActionItem(PrismIcons.PlaylistPlay, tr(R.string.play_next)) { queue(next = true) },
-        ActionItem(PrismIcons.QueueMusic, tr(R.string.add_to_queue)) { queue(next = false) },
+        ActionItem(AurixIcons.Play, tr(R.string.widget_play)) { play(shuffle = false) },
+        ActionItem(AurixIcons.Shuffle, tr(R.string.shuffle)) { play(shuffle = true) },
+        ActionItem(AurixIcons.PlaylistPlay, tr(R.string.play_next)) { queue(next = true) },
+        ActionItem(AurixIcons.QueueMusic, tr(R.string.add_to_queue)) { queue(next = false) },
     )
 
     ActionSheet(art, onDismiss) { close ->
@@ -188,16 +188,16 @@ fun PlayActionsSheet(target: Playable, extra: List<SheetItem> = emptyList(), ext
             art, title, subtitle,
             shape = if (item is ArtistItem) ui.artistArt else ui.albumArt,
             placeholderIcon = when {
-                target == Playable.Liked -> PrismIcons.HeartFilled
-                target == Playable.Downloads -> PrismIcons.DownloadDone
-                item is ArtistItem -> PrismIcons.Person
-                item is AlbumItem || (target as? Playable.Page)?.album == true -> PrismIcons.Album
-                else -> PrismIcons.QueueMusic
+                target == Playable.Liked -> AurixIcons.HeartFilled
+                target == Playable.Downloads -> AurixIcons.DownloadDone
+                item is ArtistItem -> AurixIcons.Person
+                item is AlbumItem || (target as? Playable.Page)?.album == true -> AurixIcons.Album
+                else -> AurixIcons.QueueMusic
             },
         ) {
             // Save to (or take out of) the library, or star an artist, right from the cover's long press (Reddit 1.7).
             LibraryToggle(item)
-            SheetIconButton(PrismIcons.Share, tr(R.string.share)) {
+            SheetIconButton(AurixIcons.Share, tr(R.string.share)) {
                 sharing = when (target) {
                     Playable.Liked -> ShareTarget(tr(R.string.liked_songs), com.aurix.studio.data.model.songCount(liked.size), tr(R.string.playlist), art, null, songs = liked)
                     Playable.Downloads -> c.downloads.completedSongs().let { ShareTarget(tr(R.string.downloads), com.aurix.studio.data.model.songCount(it.size), tr(R.string.playlist), art, null, songs = it) }
@@ -219,17 +219,17 @@ fun PlayActionsSheet(target: Playable, extra: List<SheetItem> = emptyList(), ext
             is PlaylistItem -> c.prismLibrary.isPlaylistSaved(item.id)
             else -> false
         }
-        val remove = if (savedHere) listOf(ActionItem(PrismIcons.Delete, tr(R.string.remove_from_library)) {
+        val remove = if (savedHere) listOf(ActionItem(AurixIcons.Delete, tr(R.string.remove_from_library)) {
             if (item is AlbumItem) c.prismLibrary.unsaveAlbum(item.id) else if (item != null) c.prismLibrary.unsavePlaylist(item.id)
             Toast.makeText(context, tr(R.string.removed_from_your_library), Toast.LENGTH_SHORT).show()
-        }) else if (inLibrary) listOf(ActionItem(PrismIcons.Delete, tr(R.string.remove_from_library)) {
+        }) else if (inLibrary) listOf(ActionItem(AurixIcons.Delete, tr(R.string.remove_from_library)) {
             c.scope.launch(Dispatchers.Main) {
                 val ok = c.library.removeAlbum(item.id, (item as AlbumItem).playlistId)
                 Toast.makeText(context, if (ok) tr(R.string.removed_from_your_library) else tr(R.string.couldn_t_update_your_library), Toast.LENGTH_SHORT).show()
             }
         }) else emptyList()
         // Played in the order that blends best, mixed and beat-matched (DJ mode).
-        val djSet = if (item is ArtistItem) emptyList() else listOf(ActionItem(PrismIcons.Album, tr(R.string.play_as_a_dj_set)) {
+        val djSet = if (item is ArtistItem) emptyList() else listOf(ActionItem(AurixIcons.Album, tr(R.string.play_as_a_dj_set)) {
             c.scope.launch(Dispatchers.Main) {
                 val loaded = runCatching { whileLoading(context, title) { songsFor(c, target, shuffle = false, mix = false) } }.getOrNull()
                 if (loaded == null || loaded.first.size < 2) {
@@ -240,7 +240,7 @@ fun PlayActionsSheet(target: Playable, extra: List<SheetItem> = emptyList(), ext
             }
         })
         // Every song of it into one of your playlists, as a song's menu does for one (Reddit R8).
-        val addTo = if (item is ArtistItem) emptyList() else listOf(ActionItem(PrismIcons.PlaylistAdd, tr(R.string.add_to_playlist), keepOpen = true) {
+        val addTo = if (item is ArtistItem) emptyList() else listOf(ActionItem(AurixIcons.PlaylistAdd, tr(R.string.add_to_playlist), keepOpen = true) {
             c.scope.launch(Dispatchers.Main) {
                 val loaded = runCatching { whileLoading(context, title) { songsFor(c, target, shuffle = false, mix = false) } }.getOrNull()
                 if (loaded == null || loaded.first.isEmpty()) {
@@ -255,30 +255,30 @@ fun PlayActionsSheet(target: Playable, extra: List<SheetItem> = emptyList(), ext
             item is PlaylistItem && !item.isMix -> item.id to item.title
             target is Playable.Page && !target.album -> target.share.url?.let { PLAYLIST_IN_LINK.find(it)?.groupValues?.get(1) }?.let { it to target.title }
             else -> null
-        }?.takeIf { (id, _) -> !com.aurix.studio.data.PrismLibrary.isMix(id) && !com.aurix.studio.data.PrismLibrary.isPrismList(id) }
+        }?.takeIf { (id, _) -> !com.aurix.studio.data.AurixLibrary.isMix(id) && !com.aurix.studio.data.AurixLibrary.isPrismList(id) }
         val copy = copyable?.let { (id, name) ->
-            listOf(ActionItem(PrismIcons.PlaylistAdd, tr(R.string.save_a_copy_as_a_prism)) { copyToPrism(c, context, id, name) })
+            listOf(ActionItem(AurixIcons.PlaylistAdd, tr(R.string.save_a_copy_as_a_aurix)) { copyToPrism(c, context, id, name) })
         }.orEmpty()
         // A section of its own on Home (1.7.6): its songs, under its name.
         val pin = item?.let { com.aurix.studio.ui.screens.OwnSections.pinOf(it) }?.let { cfg ->
             val layout = c.settings.current.home.layout
             val on = layout.any { it.key == cfg.key }
-            listOf(ActionItem(if (on) PrismIcons.PinFilled else PrismIcons.Pin, if (on) tr(R.string.unpin_from_home) else tr(R.string.pin_to_home)) {
+            listOf(ActionItem(if (on) AurixIcons.PinFilled else AurixIcons.Pin, if (on) tr(R.string.unpin_from_home) else tr(R.string.pin_to_home)) {
                 c.settings.setHomeLayout(if (on) layout.filterNot { it.key == cfg.key } else listOf(cfg) + layout)
                 Toast.makeText(context, if (on) tr(R.string.taken_off_home) else tr(R.string.pinned_to_the_top_of_home), Toast.LENGTH_SHORT).show()
             }) + (
                 // Or as one tile: its cover, name and a play button (1.8.3, D48); the songs stay the default.
-                if (!on && com.aurix.studio.ui.screens.OwnSections.canTile(cfg.key)) listOf(ActionItem(PrismIcons.Album, tr(R.string.pin_to_home_as_one_tile)) {
+                if (!on && com.aurix.studio.ui.screens.OwnSections.canTile(cfg.key)) listOf(ActionItem(AurixIcons.Album, tr(R.string.pin_to_home_as_one_tile)) {
                     c.settings.setHomeLayout(listOf(cfg.copy(tile = true)) + layout)
                     Toast.makeText(context, tr(R.string.pinned_to_the_top_of_home), Toast.LENGTH_SHORT).show()
                 }) else emptyList()
             )
         }.orEmpty()
         // #407: an icon on the Home screen that starts it playing (Samsung Routines can run it too).
-        val home = if (item is PlaylistItem && com.aurix.studio.AppShortcuts.canPin(context)) listOf(ActionItem(PrismIcons.Play, tr(R.string.add_to_home_screen)) {
+        val home = if (item is PlaylistItem && com.aurix.studio.AppShortcuts.canPin(context)) listOf(ActionItem(AurixIcons.Play, tr(R.string.add_to_home_screen)) {
             com.aurix.studio.AppShortcuts.pin(context, item)
         }) else emptyList()
-        val cover = if (item is AlbumItem) listOf(ActionItem(PrismIcons.Photo, tr(R.string.change_cover), active = c.covers.custom(c.covers.albumKey(item.id)) != null, keepOpen = true) {
+        val cover = if (item is AlbumItem) listOf(ActionItem(AurixIcons.Photo, tr(R.string.change_cover), active = c.covers.custom(c.covers.albumKey(item.id)) != null, keepOpen = true) {
             coverFor = CoverFor.OfAlbum(item.id, item.title, item.thumbnail, c.covers.albumKey(item.id))
         }) else emptyList()
         if (extraTitle != null) {
@@ -302,7 +302,7 @@ private fun LibraryToggle(item: BrowseItem?) {
             val albums by c.library.albums.collectAsState()
             val here by c.prismLibrary.albums.collectAsState()
             val saved = if (signedIn) albums.any { it.id == item.id } else here.any { it.id == item.id }
-            SheetIconButton(if (saved) PrismIcons.LibraryAdded else PrismIcons.LibraryAdd, if (saved) tr(R.string.remove_from_library) else tr(R.string.add_to_library)) {
+            SheetIconButton(if (saved) AurixIcons.LibraryAdded else AurixIcons.LibraryAdd, if (saved) tr(R.string.remove_from_library) else tr(R.string.add_to_library)) {
                 if (!signedIn) {
                     if (saved) c.prismLibrary.unsaveAlbum(item.id)
                     else c.prismLibrary.saveAlbum(com.aurix.studio.data.SavedAlbum(item.id, item.title, item.subtitle, item.thumbnail, item.playlistId, System.currentTimeMillis()))
@@ -316,12 +316,12 @@ private fun LibraryToggle(item: BrowseItem?) {
             }
         }
         is PlaylistItem -> {
-            if (item.isMix || com.aurix.studio.data.PrismLibrary.isMix(item.id) || com.aurix.studio.data.PrismLibrary.isPrismList(item.id)) return
+            if (item.isMix || com.aurix.studio.data.AurixLibrary.isMix(item.id) || com.aurix.studio.data.AurixLibrary.isPrismList(item.id)) return
             if (!signedIn) {
                 // Without an account, kept on the phone as a bookmark (H7).
                 val here by c.prismLibrary.playlists.collectAsState()
-                val saved = here.any { com.aurix.studio.data.PrismLibrary.samePlaylist(it.id, item.id) }
-                SheetIconButton(if (saved) PrismIcons.LibraryAdded else PrismIcons.LibraryAdd, if (saved) tr(R.string.remove_from_library) else tr(R.string.add_to_library)) {
+                val saved = here.any { com.aurix.studio.data.AurixLibrary.samePlaylist(it.id, item.id) }
+                SheetIconButton(if (saved) AurixIcons.LibraryAdded else AurixIcons.LibraryAdd, if (saved) tr(R.string.remove_from_library) else tr(R.string.add_to_library)) {
                     if (saved) c.prismLibrary.unsavePlaylist(item.id)
                     else c.prismLibrary.savePlaylist(com.aurix.studio.data.SavedPlaylist(item.id, item.title, item.subtitle, item.thumbnail, System.currentTimeMillis()))
                     Toast.makeText(context, if (saved) tr(R.string.removed_from_your_library) else tr(R.string.added_to_your_library), Toast.LENGTH_SHORT).show()
@@ -330,7 +330,7 @@ private fun LibraryToggle(item: BrowseItem?) {
             }
             val playlists by c.library.playlists.collectAsState()
             val saved = playlists.any { it.id.removePrefix("VL") == item.id.removePrefix("VL") }
-            SheetIconButton(if (saved) PrismIcons.LibraryAdded else PrismIcons.LibraryAdd, if (saved) tr(R.string.remove_from_library) else tr(R.string.add_to_library)) {
+            SheetIconButton(if (saved) AurixIcons.LibraryAdded else AurixIcons.LibraryAdd, if (saved) tr(R.string.remove_from_library) else tr(R.string.add_to_library)) {
                 c.scope.launch(Dispatchers.Main) {
                     val ok = c.library.setSaved(item.id, !saved)
                     Toast.makeText(context, if (!ok) tr(R.string.couldn_t_update_your_library) else if (saved) tr(R.string.removed_from_your_library) else tr(R.string.added_to_your_library), Toast.LENGTH_SHORT).show()
@@ -340,7 +340,7 @@ private fun LibraryToggle(item: BrowseItem?) {
         is ArtistItem -> {
             val favorites by c.artistPrefs.favorites.collectAsState()
             val starred = favorites.any { it.id == item.id }
-            SheetIconButton(if (starred) PrismIcons.StarFilled else PrismIcons.Star, if (starred) tr(R.string.remove_from_favorites) else tr(R.string.add_to_favorites)) {
+            SheetIconButton(if (starred) AurixIcons.StarFilled else AurixIcons.Star, if (starred) tr(R.string.remove_from_favorites) else tr(R.string.add_to_favorites)) {
                 c.library.setFavoriteArtist(com.aurix.studio.data.FavoriteArtist(item.id, item.title, item.thumbnail), null, !starred)
             }
         }
@@ -363,7 +363,7 @@ fun copyToPrism(c: AppContainer, context: android.content.Context, id: String, t
             return@launch
         }
         c.prismLibrary.create(title, songs)
-        Toast.makeText(context, tr(R.string.saved_as_a_prism_playlist, title, com.aurix.studio.data.model.songCount(songs.size)), Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, tr(R.string.saved_as_a_aurix_playlist, title, com.aurix.studio.data.model.songCount(songs.size)), Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -371,7 +371,7 @@ fun copyToPrism(c: AppContainer, context: android.content.Context, id: String, t
 private class ListStart(val songs: List<Song>, val source: QueueSource, val rest: (suspend () -> List<Song>?)? = null)
 
 /** A playlist as YouTube pages it: not one of Prism's own, nor a mix or radio, which only exist as a watch queue. */
-private fun PlaylistItem.pagedOnYouTube() = !com.aurix.studio.data.PrismLibrary.isPrismList(id) &&
+private fun PlaylistItem.pagedOnYouTube() = !com.aurix.studio.data.AurixLibrary.isPrismList(id) &&
     !(isMix || (id.startsWith("RD") && !com.aurix.studio.data.innertube.YouTubeMusic.isEpisodeList(id)))
 
 /** As many songs of a playlist as a queue takes. */
@@ -412,7 +412,7 @@ private suspend fun songsFor(c: AppContainer, target: Playable, shuffle: Boolean
         is AlbumItem -> orKept(c, item.id) { c.ytm.album(item.id) }.songs to QueueSource(QueueKind.ALBUM, item.title, page = item)
         is PlaylistItem ->
             // A Prism playlist is on the phone; mixes and radios only exist as a watch queue.
-            if (com.aurix.studio.data.PrismLibrary.isPrismList(item.id))
+            if (com.aurix.studio.data.AurixLibrary.isPrismList(item.id))
                 (c.prismLibrary.list(item.id)?.songs ?: emptyList()) to QueueSource(QueueKind.PLAYLIST, item.title, originId = item.id, page = item)
             // The account's "New episodes" (RDPN) is a list of episodes, not a radio.
             else if (!item.pagedOnYouTube()) radio(c, item.seedVideoId, item.id, item.params, item.title)

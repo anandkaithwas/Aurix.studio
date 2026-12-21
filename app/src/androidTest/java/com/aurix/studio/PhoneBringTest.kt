@@ -10,12 +10,12 @@ import com.aurix.studio.connect.HandoffLocal
 import com.aurix.studio.connect.HandoffPeer
 import com.aurix.studio.connect.HandoffSnapshot
 import com.aurix.studio.connect.LinkKeys
-import com.aurix.studio.connect.PrismDevice
+import com.aurix.studio.connect.AurixDevice
 import com.aurix.studio.data.Backup
 import com.aurix.studio.data.BringContent
 import com.aurix.studio.ui.components.TvRemoteSheet
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -87,10 +87,10 @@ class PhoneBringTest {
         runBlocking { c.settings.fromBackup(mapOf("cookie" to "s:SAPISID=phone-sapisid-bring; SID=phone-sid", "account_name" to "s:Phone Listener"), settings = false, accounts = true) }
         val likes = runBlocking { c.db.songs().liked().count { !it.id.startsWith("local:") } }
         val plays = runBlocking { c.db.plays().events(0, Long.MAX_VALUE).count { !it.songId.startsWith("local:") } }
-        val device = PrismDevice(tv.name, "127.0.0.1", server.localPort, tv.device, "test-bring", paired = true, tv = true)
+        val device = AurixDevice(tv.name, "127.0.0.1", server.localPort, tv.device, "test-bring", paired = true, tv = true)
         compose.setContent {
             CompositionLocalProvider(LocalContainer provides c) {
-                PrismTheme(c.settings.current, null) { TvRemoteSheet(device) {} }
+                AurixTheme(c.settings.current, null) { TvRemoteSheet(device) {} }
             }
         }
         compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("tvRemote/bring")).fetchSemanticsNodes().isNotEmpty() }

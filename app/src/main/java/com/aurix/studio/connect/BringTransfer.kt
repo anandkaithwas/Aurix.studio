@@ -92,7 +92,7 @@ object BringTransfer {
         if (fromTv) { link.send(HMsg.Denied(tr(R.string.bring_from_a_phone))); return }
         if (begin.size > MAX_BYTES) { link.send(HMsg.Denied(tr(R.string.bring_too_big))); return }
         if (begin.size <= 0 || begin.chunks != chunksFor(begin.size) || LinkKeys.unhex(begin.sha256)?.size != 32) {
-            link.send(HMsg.Denied(tr(R.string.both_devices_need_the_latest_prism))); return
+            link.send(HMsg.Denied(tr(R.string.both_devices_need_the_latest_aurix))); return
         }
         local.bringStarting(them, begin.size)?.let { link.send(HMsg.Denied(it)); return }
         var ok = false

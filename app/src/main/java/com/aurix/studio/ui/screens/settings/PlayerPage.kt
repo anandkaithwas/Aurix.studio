@@ -45,7 +45,7 @@ import com.aurix.studio.data.prefs.shows
 import com.aurix.studio.tr
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.screens.ArtistLinksSample
 import com.aurix.studio.ui.screens.KnobSample
 import com.aurix.studio.ui.screens.LayoutSample
@@ -72,7 +72,7 @@ import com.aurix.studio.ui.screens.meshHeldBy
 import com.aurix.studio.ui.screens.meshMovement
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlin.math.roundToInt
 
 private val page = SettingsPageId.PLAYER
@@ -270,7 +270,7 @@ internal fun PlayerTitleRows() {
     ) { TitleSample(it) }
     ChoiceRow(tr(R.string.size), PlayerTitleSize.entries, s.player.titleSize, { it.label }, changed = ch("player_title_size")) { prefs.setPlayerTitleSize(it) }
     PickCardsRow(
-        tr(R.string.weight), PlayerTitleWeight.entries, s.type.playerTitleWeight, { it.label }, info = tr(R.string.light_is_prism_s_own_and),
+        tr(R.string.weight), PlayerTitleWeight.entries, s.type.playerTitleWeight, { it.label }, info = tr(R.string.light_is_aurix_s_own_and),
         changed = ch("player_title_weight"), columns = 3, onPick = { prefs.setPlayerTitleWeight(it) },
     ) { TitleSample(s.player.titleAlign, it) }
     SwitchRow(
@@ -413,7 +413,7 @@ internal fun PlayerOnItRows() {
     ) { RowButtons() }
     // The ⋯ menu's tiles and actions: its one row in Settings (the menu itself has the same editor).
     LinkRow(
-        tr(R.string.settings_player_edit_menu), value = tr(R.string.the_player_s_menu_its_tiles_and_actions), icon = PrismIcons.More, changed = ch("player_menu_hidden"),
+        tr(R.string.settings_player_edit_menu), value = tr(R.string.the_player_s_menu_its_tiles_and_actions), icon = AurixIcons.More, changed = ch("player_menu_hidden"),
     ) { editMenu = true }
     if (editMenu) com.aurix.studio.ui.player.MenuEditorSheet { editMenu = false }
     PickCardsRow(
@@ -454,7 +454,7 @@ internal fun PlayerOnItRows() {
     // GitHub #116: a volume just for Prism; only while the volume bar is on the player.
     if (s.shows(PlayerPart.VOLUME)) ChoiceRow(
         tr(R.string.the_volume_slider_changes), VolumeControl.entries, s.volumeControl, { it.label },
-        info = words(tr(R.string.like_the_phone_s_volume_buttons), tr(R.string.only_prism_gets_quieter_or_louder)), changed = ch("volume_control"),
+        info = words(tr(R.string.like_the_phone_s_volume_buttons), tr(R.string.only_aurix_gets_quieter_or_louder)), changed = ch("volume_control"),
     ) { prefs.setVolumeControl(it) }
 }
 
@@ -472,8 +472,8 @@ private fun DeckOrder() {
             modifier = mod, grip = Modifier.dragHandle(),
         )
     }
-    if (order != DeckPart.entries) com.aurix.studio.ui.components.PrismTextButton({ prefs.setPlayerDeck(DeckPart.entries) }, Modifier.padding(start = 12.dp)) {
-        Text(tr(R.string.back_to_prism_s_order))
+    if (order != DeckPart.entries) com.aurix.studio.ui.components.AurixTextButton({ prefs.setPlayerDeck(DeckPart.entries) }, Modifier.padding(start = 12.dp)) {
+        Text(tr(R.string.back_to_aurix_s_order))
     }
 }
 
@@ -560,7 +560,7 @@ internal fun PlayerVisualizerRows() {
     PickCardsRow(
         tr(R.string.visualizer), VisualizerStyle.entries, s.visualizer, { it.label },
         // Why it doesn't move is a state: it's said with the explanation.
-        info = words(tr(R.string.it_listens_to_prism_s_own), if (visualizerOn && s.reduceMotion) tr(R.string.reduce_motion_is_on_so_it) else null),
+        info = words(tr(R.string.it_listens_to_aurix_s_own), if (visualizerOn && s.reduceMotion) tr(R.string.reduce_motion_is_on_so_it) else null),
         changed = ch("visualizer"), onPick = { prefs.setVisualizer(it) },
     ) { VisualizerSample(it, s.visualizerColor) }
     if (visualizerOn) ChoiceRow(tr(R.string.visualizer_color), ScrubberColor.entries, s.visualizerColor, { it.label }, changed = ch("visualizer_color")) { prefs.setVisualizerColor(it) }
@@ -809,7 +809,7 @@ val playerIndex: List<SettingEntry> by lazy {
                     R.string.song_lengths_in_the_queue_keywords, R.string.move_songs_you_have_played, R.string.move_songs_you_have_played_keywords, R.string.tidier_queue, R.string.tidier_queue_keywords,
                 ).joinToString(" ") { tr(it) },
             ),
-            SettingEntry(page, g.onIt, tr(R.string.the_volume_slider_changes), tr(R.string.volume_independent_app_volume_prism_s), needs = volumeShown),
+            SettingEntry(page, g.onIt, tr(R.string.the_volume_slider_changes), tr(R.string.volume_independent_app_volume_aurix_s), needs = volumeShown),
             // Modes
             SettingEntry(page, g.modes, tr(R.string.visualizer), tr(R.string.visualiser_bars_wave_ring_pulse_glow)),
             SettingEntry(page, g.modes, tr(R.string.visualizer_color), tr(R.string.visualiser_colour_accent_white_cover), needs = turnOn(tr(R.string.visualizer)) { it.visualizer != VisualizerStyle.OFF }),

@@ -113,7 +113,7 @@ import com.aurix.studio.data.prefs.TransportStyle
 import com.aurix.studio.playback.AudioEffects
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.theme.rememberHaptics
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -249,7 +249,7 @@ fun ThinSlider(
             val r = CornerRadius(size.height / 2f)
             val filled = size.width * value.coerceIn(0f, 1f)
             // The player is always dark: White light's white (not its mid grey) on it (Reddit: "white is giving gray").
-            val brush = fill ?: if (spectrum) Brush.horizontalGradient(*com.aurix.studio.ui.theme.PrismTokens.spectrumColors(true).toTypedArray(), startX = 0f, endX = size.width) else null
+            val brush = fill ?: if (spectrum) Brush.horizontalGradient(*com.aurix.studio.ui.theme.AurixTokens.spectrumColors(true).toTypedArray(), startX = 0f, endX = size.width) else null
             if (wave != null && wave.isNotEmpty()) {
                 // The waveform: a bar per point, its height the song's loudness there; the played part in the fill.
                 val step = size.width / wave.size
@@ -585,7 +585,7 @@ fun BoxScope.BestPartChip(): Boolean {
     val tag = CircleShape
     Row(
         Modifier.align(Alignment.Center).clip(tag).background(Color.White.copy(alpha = 0.08f))
-            .border(1.dp, com.aurix.studio.ui.theme.PrismTokens.spectrumRing(), tag)
+            .border(1.dp, com.aurix.studio.ui.theme.AurixTokens.spectrumRing(), tag)
             .combinedClickable(
                 onClickLabel = tr(R.string.skip_to_the_best_part), onLongClickLabel = tr(R.string.set_your_own_best_part),
                 onLongClick = { haptics.tick(); BestPartEditor.open = true },
@@ -593,7 +593,7 @@ fun BoxScope.BestPartChip(): Boolean {
             .padding(horizontal = 10.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(if (now.mine) PrismIcons.FlameFilled else PrismIcons.Flame, null, tint = Color.White.copy(alpha = 0.92f), modifier = Modifier.size(12.dp))
+        Icon(if (now.mine) AurixIcons.FlameFilled else AurixIcons.Flame, null, tint = Color.White.copy(alpha = 0.92f), modifier = Modifier.size(12.dp))
         Spacer(Modifier.width(5.dp))
         Text(if (now.mine) tr(R.string.your_best_part) else tr(R.string.best_part), style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.92f))
     }
@@ -639,8 +639,8 @@ fun TransportRow(
     val repeat by pc.repeatMode.collectAsState()
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround, verticalAlignment = Alignment.CenterVertically) {
         if (modes) ShuffleGlyph(shuffle, smart) { pc.toggleShuffle() }
-        val prevIcon = if (style == TransportStyle.GLYPHS) PrismIcons.Backward else PrismIcons.Previous
-        val nextIcon = if (style == TransportStyle.GLYPHS) PrismIcons.Forward else PrismIcons.Next
+        val prevIcon = if (style == TransportStyle.GLYPHS) AurixIcons.Backward else AurixIcons.Previous
+        val nextIcon = if (style == TransportStyle.GLYPHS) AurixIcons.Forward else AurixIcons.Next
         val skip = if (style == TransportStyle.GLYPHS) skipSize else skipSize * 0.82f
         // Settings → Player → "Hold to seek": holding previous / next jumps back / forward.
         val holdMs = LocalAppSettings.current.holdSeekSeconds * 1000L
@@ -657,7 +657,7 @@ fun TransportRow(
                     CircularProgressIndicator(color = Color.White, strokeWidth = 3.dp, modifier = Modifier.size(if (compact) 30.dp else 38.dp))
                 }
             } else {
-                TransportGlyph(if (isPlaying) PrismIcons.Pause else PrismIcons.Play, if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play), playSize, playTouch) { pc.togglePlay() }
+                TransportGlyph(if (isPlaying) AurixIcons.Pause else AurixIcons.Play, if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play), playSize, playTouch) { pc.togglePlay() }
             }
         } else {
             PlayDisc(isPlaying, isLoading, filled = style == TransportStyle.BUTTON, size = if (compact) 64.dp else 78.dp) { pc.togglePlay() }
@@ -667,7 +667,7 @@ fun TransportRow(
             else TransportGlyph(nextIcon, tr(R.string.widget_next), skip, 53.dp, if (style == TransportStyle.GLYPHS) 0.85f else 1f, nextEnabled, onHold = ahead) { pc.next() }
         }
         if (modes) ModeGlyph(
-            PrismIcons.Repeat,
+            AurixIcons.Repeat,
             when (repeat) { Player.REPEAT_MODE_ALL -> tr(R.string.repeat_all); Player.REPEAT_MODE_ONE -> tr(R.string.repeat_one); else -> tr(R.string.repeat_off) },
             repeat != Player.REPEAT_MODE_OFF,
             badge = if (repeat == Player.REPEAT_MODE_ONE) "1" else null,
@@ -683,7 +683,7 @@ fun MinimalPlay(isPlaying: Boolean, isLoading: Boolean) {
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         if (style == TransportStyle.GLYPHS) {
             if (isLoading) CircularProgressIndicator(color = Color.White, strokeWidth = 3.dp, modifier = Modifier.padding(26.dp).size(40.dp))
-            else TransportGlyph(if (isPlaying) PrismIcons.Pause else PrismIcons.Play, if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play), 84.dp, 100.dp) { pc.togglePlay() }
+            else TransportGlyph(if (isPlaying) AurixIcons.Pause else AurixIcons.Play, if (isPlaying) tr(R.string.widget_pause) else tr(R.string.widget_play), 84.dp, 100.dp) { pc.togglePlay() }
         } else PlayDisc(isPlaying, isLoading, filled = style == TransportStyle.BUTTON, size = 88.dp) { pc.togglePlay() }
     }
 }
@@ -701,7 +701,7 @@ internal fun shuffleState(shuffle: Boolean, smart: Boolean): String = when {
 /** Shuffle beside the transport, named "Shuffle" with its state ([shuffleState]) and selected while on. */
 @Composable
 internal fun ShuffleGlyph(shuffle: Boolean, smart: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) = ModeGlyph(
-    if (smart) PrismIcons.SmartShuffle else PrismIcons.Shuffle, tr(R.string.shuffle), shuffle,
+    if (smart) AurixIcons.SmartShuffle else AurixIcons.Shuffle, tr(R.string.shuffle), shuffle,
     state = shuffleState(shuffle, smart), modifier = modifier, onClick = onClick,
 )
 
@@ -743,13 +743,13 @@ private fun PlayDisc(isPlaying: Boolean, isLoading: Boolean, filled: Boolean, si
         Box(
             Modifier.size(size).clip(CircleShape)
                 .background(if (filled) Color.White else Color.White.copy(alpha = 0.10f))
-                .then(if (com.aurix.studio.ui.theme.LocalAppSettings.current.view.playRing) Modifier.border(2.dp, com.aurix.studio.ui.theme.PrismTokens.spectrumRing(), CircleShape) else Modifier),
+                .then(if (com.aurix.studio.ui.theme.LocalAppSettings.current.view.playRing) Modifier.border(2.dp, com.aurix.studio.ui.theme.AurixTokens.spectrumRing(), CircleShape) else Modifier),
             contentAlignment = Alignment.Center,
         ) {
             val tint = if (filled) Color.Black else Color.White
             if (isLoading) CircularProgressIndicator(color = tint, strokeWidth = 1.5.dp, modifier = Modifier.size(size * 0.42f))
             else Crossfade(isPlaying, animationSpec = tween(160), label = "playDisc") { p ->
-                Icon(if (p) PrismIcons.Pause else PrismIcons.Play, if (p) tr(R.string.widget_pause) else tr(R.string.widget_play), tint = tint, modifier = Modifier.size(size * (if (filled) 0.56f else 0.46f)))
+                Icon(if (p) AurixIcons.Pause else AurixIcons.Play, if (p) tr(R.string.widget_pause) else tr(R.string.widget_play), tint = tint, modifier = Modifier.size(size * (if (filled) 0.56f else 0.46f)))
             }
         }
     }
@@ -842,7 +842,7 @@ private fun SkipGlyph(seconds: Int, ahead: Boolean, touch: Dp, onClick: () -> Un
         contentAlignment = Alignment.Center,
     ) {
         // Refresh turns clockwise (ahead); mirrored it turns back.
-        Icon(PrismIcons.Refresh, null, tint = Color.White, modifier = Modifier.size(40.dp).graphicsLayer { if (!ahead) scaleX = -1f })
+        Icon(AurixIcons.Refresh, null, tint = Color.White, modifier = Modifier.size(40.dp).graphicsLayer { if (!ahead) scaleX = -1f })
         Text("$seconds", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 2.dp))
     }
 }
@@ -942,11 +942,11 @@ fun VolumeRow(volume: PlayerVolume) {
         current?.let { com.aurix.studio.data.PlaylistCovers.artOf(it) }
     } else null
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Icon(PrismIcons.VolumeDown, null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(20.dp))
+        Icon(AurixIcons.VolumeDown, null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(10.dp))
         VolumeSlider(volume.level, volume::drag, volume::release, cover, Modifier.weight(1f).testTag("volumeBar"))
         Spacer(Modifier.width(10.dp))
-        Icon(PrismIcons.VolumeUp, null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(20.dp))
+        Icon(AurixIcons.VolumeUp, null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(20.dp))
     }
 }
 
@@ -1012,22 +1012,22 @@ fun PlayerActionRow(
                 label = "pill",
             ) { modes ->
                 if (modes) Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (PlayerButton.LYRICS in chosen) BottomGlyph(PrismIcons.Lyrics, tr(R.string.lyrics), false, onToggleLyrics)
+                    if (PlayerButton.LYRICS in chosen) BottomGlyph(AurixIcons.Lyrics, tr(R.string.lyrics), false, onToggleLyrics)
                     Pill {
                         PillSegment(
-                            if (smart) PrismIcons.SmartShuffle else PrismIcons.Shuffle, tr(R.string.shuffle), shuffle,
+                            if (smart) AurixIcons.SmartShuffle else AurixIcons.Shuffle, tr(R.string.shuffle), shuffle,
                             width = PILL_SEGMENT_WIDTH_TRIPLE, state = shuffleState(shuffle, smart),
                         ) { pc.toggleShuffle() }
                         PillDivider()
                         PillSegment(
-                            if (repeat == Player.REPEAT_MODE_ONE) null else PrismIcons.Repeat, tr(R.string.repeat),
+                            if (repeat == Player.REPEAT_MODE_ONE) null else AurixIcons.Repeat, tr(R.string.repeat),
                             repeat != Player.REPEAT_MODE_OFF, label = if (repeat == Player.REPEAT_MODE_ONE) "1" else null, width = PILL_SEGMENT_WIDTH_TRIPLE,
                         ) { pc.cycleRepeat() }
                         PillDivider()
-                        PillSegment(PrismIcons.Autoplay, tr(R.string.autoplay), settings.autoplay, width = PILL_SEGMENT_WIDTH_TRIPLE) { c.settings.setAutoplay(!settings.autoplay) }
+                        PillSegment(AurixIcons.Autoplay, tr(R.string.autoplay), settings.autoplay, width = PILL_SEGMENT_WIDTH_TRIPLE) { c.settings.setAutoplay(!settings.autoplay) }
                     }
                     // #294: "Tidier queue": Back or pulling its title down closes it.
-                    if (!settings.view.queueTidy) BottomGlyph(PrismIcons.Queue, tr(R.string.up_next), true, onToggleQueue)
+                    if (!settings.view.queueTidy) BottomGlyph(AurixIcons.Queue, tr(R.string.up_next), true, onToggleQueue)
                 } else Row(
                     if (pill) Modifier else Modifier.fillMaxWidth(),
                     horizontalArrangement = if (pill) Arrangement.spacedBy(4.dp) else Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically,
@@ -1058,10 +1058,10 @@ private fun PlayerButtonGlyph(
     val song by pc.currentSong.collectAsState()
     val s = song ?: return
     when (b) {
-        PlayerButton.LYRICS -> BottomGlyph(if (lyricsOpen) PrismIcons.LyricsFilled else PrismIcons.Lyrics, if (lyricsOpen) tr(R.string.close_lyrics) else tr(R.string.lyrics), lyricsOpen, onToggleLyrics, width, modifier = com.aurix.studio.ui.tour.TourAnchor.PLAYER_LYRICS.mark)
+        PlayerButton.LYRICS -> BottomGlyph(if (lyricsOpen) AurixIcons.LyricsFilled else AurixIcons.Lyrics, if (lyricsOpen) tr(R.string.close_lyrics) else tr(R.string.lyrics), lyricsOpen, onToggleLyrics, width, modifier = com.aurix.studio.ui.tour.TourAnchor.PLAYER_LYRICS.mark)
         // One Video toggle: on (marked) plays the music video; tapping again goes back to the song.
         PlayerButton.VIDEO -> PillSegment(
-            PrismIcons.Video,
+            AurixIcons.Video,
             when {
                 videoMode -> tr(R.string.back_to_the_song)
                 videoAvailable -> tr(R.string.music_video_3)
@@ -1070,16 +1070,16 @@ private fun PlayerButtonGlyph(
             },
             videoMode || videoLoading, enabled = videoAvailable || videoMode, loading = videoLoading, width = width,
         ) { onVideoMode(!(videoMode || videoLoading)) }
-        PlayerButton.QUEUE -> BottomGlyph(PrismIcons.Queue, tr(R.string.up_next), false, onToggleQueue, width)
+        PlayerButton.QUEUE -> BottomGlyph(AurixIcons.Queue, tr(R.string.up_next), false, onToggleQueue, width)
         PlayerButton.LIKE -> {
             val liked by c.library.likedIds.collectAsState()
             val on = s.id in liked
-            BottomGlyph(if (on) PrismIcons.HeartFilled else PrismIcons.Heart, if (on) tr(R.string.remove_from_liked) else tr(R.string.widget_like), on, { c.library.toggleLike(s) }, width)
+            BottomGlyph(if (on) AurixIcons.HeartFilled else AurixIcons.Heart, if (on) tr(R.string.remove_from_liked) else tr(R.string.widget_like), on, { c.library.toggleLike(s) }, width)
         }
         PlayerButton.DISLIKE -> {
             val disliked by c.library.dislikedIds.collectAsState()
             val on = s.id in disliked
-            BottomGlyph(if (on) PrismIcons.ThumbDownFilled else PrismIcons.ThumbDown, tr(R.string.not_for_me), on, {
+            BottomGlyph(if (on) AurixIcons.ThumbDownFilled else AurixIcons.ThumbDown, tr(R.string.not_for_me), on, {
                 c.library.setDisliked(s, !on)
                 if (!on && pc.hasNext.value) pc.next()
             }, width)
@@ -1089,18 +1089,18 @@ private fun PlayerButtonGlyph(
             val d = downloads[s.id]
             val done = d?.state == androidx.media3.exoplayer.offline.Download.STATE_COMPLETED
             BottomGlyph(
-                if (done) PrismIcons.DownloadDone else PrismIcons.Download,
+                if (done) AurixIcons.DownloadDone else AurixIcons.Download,
                 when { done -> tr(R.string.downloaded); d != null -> tr(R.string.downloading_2); else -> tr(R.string.download) }, done || d != null,
                 { if (d != null) c.downloads.remove(s.id) else c.downloads.download(s) }, width, enabled = !s.isLocal && !s.isLive,
             )
         }
-        PlayerButton.RADIO -> BottomGlyph(PrismIcons.Radio, tr(R.string.start_radio), false, { pc.playRadio(s, announce = true) }, width, enabled = !s.isLocal)
+        PlayerButton.RADIO -> BottomGlyph(AurixIcons.Radio, tr(R.string.start_radio), false, { pc.playRadio(s, announce = true) }, width, enabled = !s.isLocal)
         // Songs faster or slower (1.7.4), and higher or lower (1.7.8): a tap opens Speed & pitch; the speed shows while it isn't 1×.
         PlayerButton.SPEED -> {
             val speed by pc.musicSpeed.collectAsState()
             val pitch by pc.musicPitch.collectAsState()
             val haptics = rememberHaptics()
-            if (speed == 1f) BottomGlyph(PrismIcons.Speed, if (pitch == 0) tr(R.string.speed_pitch_2) else tr(R.string.speed_pitch_pitch_moved), pitch != 0, { onButton(b) }, width, enabled = !s.isLive)
+            if (speed == 1f) BottomGlyph(AurixIcons.Speed, if (pitch == 0) tr(R.string.speed_pitch_2) else tr(R.string.speed_pitch_pitch_moved), pitch != 0, { onButton(b) }, width, enabled = !s.isLive)
             else Box(
                 Modifier.size(width = width, height = BOTTOM_ACTION_SIZE).clip(CircleShape).background(Color.White.copy(alpha = 0.16f))
                     .clickable(onClickLabel = tr(R.string.speed_pitch, speedText(speed))) { haptics.tick(); onButton(b) },
@@ -1113,16 +1113,16 @@ private fun PlayerButtonGlyph(
         PlayerButton.SLEEP -> {
             val at by pc.sleepAt.collectAsState()
             val end by pc.sleepEndOfSong.collectAsState()
-            BottomGlyph(PrismIcons.Moon, tr(R.string.sleep_timer), at > 0 || end, { onButton(b) }, width)
+            BottomGlyph(AurixIcons.Moon, tr(R.string.sleep_timer), at > 0 || end, { onButton(b) }, width)
         }
         PlayerButton.SING -> {
             val on by c.sing.on.collectAsState()
-            BottomGlyph(PrismIcons.Mic, tr(R.string.sing), on, { onButton(b) }, width, enabled = !s.isEpisode)
+            BottomGlyph(AurixIcons.Mic, tr(R.string.sing), on, { onButton(b) }, width, enabled = !s.isEpisode)
         }
-        PlayerButton.OUTPUT -> BottomGlyph(PrismIcons.Cast, tr(R.string.play_on), false, { onButton(b) }, width)
-        PlayerButton.ADD_TO_PLAYLIST -> BottomGlyph(PrismIcons.PlaylistAdd, tr(R.string.add_to_playlist), false, { onButton(b) }, width)
-        PlayerButton.SHARE -> BottomGlyph(PrismIcons.Share, tr(R.string.share), false, { onButton(b) }, width, enabled = !s.isLocal)
-        PlayerButton.EQUALIZER -> BottomGlyph(PrismIcons.Equalizer, tr(R.string.equalizer), false, { onButton(b) }, width)
+        PlayerButton.OUTPUT -> BottomGlyph(AurixIcons.Cast, tr(R.string.play_on), false, { onButton(b) }, width)
+        PlayerButton.ADD_TO_PLAYLIST -> BottomGlyph(AurixIcons.PlaylistAdd, tr(R.string.add_to_playlist), false, { onButton(b) }, width)
+        PlayerButton.SHARE -> BottomGlyph(AurixIcons.Share, tr(R.string.share), false, { onButton(b) }, width, enabled = !s.isLocal)
+        PlayerButton.EQUALIZER -> BottomGlyph(AurixIcons.Equalizer, tr(R.string.equalizer), false, { onButton(b) }, width)
     }
 }
 
@@ -1153,7 +1153,7 @@ private fun EpisodeActionRow(queueOpen: Boolean, onToggleQueue: () -> Unit) {
             ) {
                 Text(label, color = Color.White, style = MaterialTheme.typography.labelLarge)
             }
-            BottomGlyph(PrismIcons.Queue, tr(R.string.up_next), queueOpen, onToggleQueue)
+            BottomGlyph(AurixIcons.Queue, tr(R.string.up_next), queueOpen, onToggleQueue)
         }
     }
 }
@@ -1183,10 +1183,10 @@ private fun PillDivider() {
 /** The mark under a bottom-row glyph that's on (lyrics open, video playing, shuffle on): a short line of split light. */
 @Composable
 private fun BoxScope.OnMark(on: Boolean) {
-    val shown by animateFloatAsState(if (on) 1f else 0f, tween(com.aurix.studio.ui.theme.PrismTokens.Motion.STANDARD), label = "onMark")
+    val shown by animateFloatAsState(if (on) 1f else 0f, tween(com.aurix.studio.ui.theme.AurixTokens.Motion.STANDARD), label = "onMark")
     if (shown > 0f) Box(
         Modifier.align(Alignment.BottomCenter).padding(bottom = 3.dp).size(width = 14.dp * shown, height = 2.dp)
-            .clip(CircleShape).background(com.aurix.studio.ui.theme.PrismTokens.spectrum),
+            .clip(CircleShape).background(com.aurix.studio.ui.theme.AurixTokens.spectrum),
     )
 }
 
@@ -1276,12 +1276,12 @@ fun OutputCaption() {
     val away = castLabel != null
     Row(
         Modifier.clip(CircleShape)
-            .then(if (away) Modifier.background(Color.White.copy(alpha = 0.12f)).border(1.dp, com.aurix.studio.ui.theme.PrismTokens.spectrum, CircleShape) else Modifier)
+            .then(if (away) Modifier.background(Color.White.copy(alpha = 0.12f)).border(1.dp, com.aurix.studio.ui.theme.AurixTokens.spectrum, CircleShape) else Modifier)
             .clickable { picking = true }.padding(horizontal = if (away) 12.dp else 4.dp, vertical = if (away) 5.dp else 2.dp),
         horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (away) Icon(PrismIcons.Cast, null, Modifier.size(14.dp), tint = Color.White)
-        else Box(Modifier.size(6.dp).clip(CircleShape).background(com.aurix.studio.ui.theme.PrismTokens.spectrumRing()))
+        if (away) Icon(AurixIcons.Cast, null, Modifier.size(14.dp), tint = Color.White)
+        else Box(Modifier.size(6.dp).clip(CircleShape).background(com.aurix.studio.ui.theme.AurixTokens.spectrumRing()))
         Spacer(Modifier.width(7.dp))
         Text(
             castLabel ?: current?.let { outputLabel(it, phoneName) } ?: phoneName,
@@ -1295,7 +1295,7 @@ fun OutputCaption() {
         // choice of its own (#149's switch is gone): the line itself can be hidden in What's on the player.
         if (!away) {
             Spacer(Modifier.width(7.dp))
-            Icon(PrismIcons.Cast, tr(R.string.play_on_a_speaker_or_tv), Modifier.size(14.dp), tint = Color.White.copy(alpha = 0.62f))
+            Icon(AurixIcons.Cast, tr(R.string.play_on_a_speaker_or_tv), Modifier.size(14.dp), tint = Color.White.copy(alpha = 0.62f))
         }
     }
     if (picking) OutputPickerSheet(phoneName) { picking = false }
@@ -1322,7 +1322,7 @@ fun SleepBadge(modifier: Modifier = Modifier) {
             .semantics(mergeDescendants = true) { contentDescription = tr(R.string.sleep_timer_tap_to_change_it, left) },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(PrismIcons.Moon, null, Modifier.size(13.dp), tint = Color.White.copy(alpha = 0.85f))
+        Icon(AurixIcons.Moon, null, Modifier.size(13.dp), tint = Color.White.copy(alpha = 0.85f))
         Spacer(Modifier.width(5.dp))
         Text(left, style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.85f), maxLines = 1)
     }
@@ -1375,11 +1375,11 @@ fun outputLabel(d: AudioDeviceInfo, phoneName: String): String = when (d.type) {
 }
 
 private fun outputIcon(d: AudioDeviceInfo): ImageVector = when {
-    d.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> PrismIcons.Phone
-    d.type == AudioDeviceInfo.TYPE_BLE_SPEAKER || d.type == AudioDeviceInfo.TYPE_HDMI || d.type == AudioDeviceInfo.TYPE_DOCK -> PrismIcons.Speaker
-    isBluetooth(d.type) -> PrismIcons.Headphones
-    d.type == AudioDeviceInfo.TYPE_USB_DEVICE || d.type == AudioDeviceInfo.TYPE_USB_HEADSET -> PrismIcons.Usb
-    else -> PrismIcons.Headphones
+    d.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> AurixIcons.Phone
+    d.type == AudioDeviceInfo.TYPE_BLE_SPEAKER || d.type == AudioDeviceInfo.TYPE_HDMI || d.type == AudioDeviceInfo.TYPE_DOCK -> AurixIcons.Speaker
+    isBluetooth(d.type) -> AurixIcons.Headphones
+    d.type == AudioDeviceInfo.TYPE_USB_DEVICE || d.type == AudioDeviceInfo.TYPE_USB_HEADSET -> AurixIcons.Usb
+    else -> AurixIcons.Headphones
 }
 
 /**
@@ -1433,12 +1433,12 @@ fun OutputPickerSheet(phoneName: String, onDismiss: () -> Unit) {
                         selected = selected,
                     ) { pc.setOutput(d) }
                 }
-                if (android.os.Build.VERSION.SDK_INT >= 34) DeviceRow(PrismIcons.Headphones, tr(R.string.other_bluetooth_devices), tr(R.string.ones_that_aren_t_connected_yet)) {
+                if (android.os.Build.VERSION.SDK_INT >= 34) DeviceRow(AurixIcons.Headphones, tr(R.string.other_bluetooth_devices), tr(R.string.ones_that_aren_t_connected_yet)) {
                     if (MediaRouter2.getInstance(context).showSystemOutputSwitcher()) onDismiss()
                 }
             }
             // Prism devices first: a TV with Prism on it plays there in the app, rather than in its own Cast player.
-            PrismDevices()
+            AurixDevices()
             SpeakersAndTvs(castState, castingTo)
         }
     }
@@ -1477,10 +1477,10 @@ internal fun DeviceRow(
         Box(
             Modifier.size(42.dp).clip(CircleShape)
                 .background(if (selected) scheme.onSurface else com.aurix.studio.ui.components.glassFill(1.8f))
-                .then(if (selected) Modifier.border(1.5.dp, com.aurix.studio.ui.theme.PrismTokens.spectrumRing(), CircleShape) else Modifier),
+                .then(if (selected) Modifier.border(1.5.dp, com.aurix.studio.ui.theme.AurixTokens.spectrumRing(), CircleShape) else Modifier),
             contentAlignment = Alignment.Center,
         ) {
-            if (busy) com.aurix.studio.ui.components.PrismSpinner(Modifier.size(20.dp), stroke = 2.dp)
+            if (busy) com.aurix.studio.ui.components.AurixSpinner(Modifier.size(20.dp), stroke = 2.dp)
             else Icon(icon, null, tint = if (selected) scheme.surface else scheme.onSurface, modifier = Modifier.size(21.dp))
         }
         Spacer(Modifier.width(14.dp))
@@ -1497,7 +1497,7 @@ internal fun DeviceRow(
 
 /** Prism Connect handoff in the output picker: other Prism devices on this Wi-Fi to move the music to (or bring it from). */
 @Composable
-private fun PrismDevices() {
+private fun AurixDevices() {
     val handoff = LocalContainer.current.handoff
     val cast = LocalContainer.current.cast
     val devices by handoff.devices.collectAsState()
@@ -1512,17 +1512,17 @@ private fun PrismDevices() {
         onDispose { handoff.stopDiscovery() }
     }
     // A TV running Prism (1.8.0) gets its remote here (with its sign-in and the look), beside moving the music there.
-    var remoteFor by remember { mutableStateOf<com.aurix.studio.connect.PrismDevice?>(null) }
+    var remoteFor by remember { mutableStateOf<com.aurix.studio.connect.AurixDevice?>(null) }
     remoteFor?.let { tv -> com.aurix.studio.ui.components.TvRemoteSheet(tv) { remoteFor = null } }
     if (devices.isEmpty() && busy == null) return
-    OutputGroup(tr(R.string.prism_devices)) {
-        busy?.let { label -> DeviceRow(PrismIcons.Handoff, label, tr(R.string.one_moment), busy = true, enabled = false) {} }
+    OutputGroup(tr(R.string.aurix_devices)) {
+        busy?.let { label -> DeviceRow(AurixIcons.Handoff, label, tr(R.string.one_moment), busy = true, enabled = false) {} }
         devices.forEach { d ->
             // A TV plays along with this phone (1.8.0), the phone staying its remote; another phone takes the music over.
             val thisTv = d.tv && tvNow != null && tvNow.id == "prism:${d.id ?: d.key}"
             val connecting = thisTv && castState is com.aurix.studio.connect.CastState.Connecting
             DeviceRow(
-                if (d.tv) PrismIcons.Tv else PrismIcons.Handoff, d.name,
+                if (d.tv) AurixIcons.Tv else AurixIcons.Handoff, d.name,
                 when {
                     connecting -> tvNow!!.detail + tr(R.string.connecting)
                     thisTv -> tvNow!!.detail
@@ -1533,8 +1533,8 @@ private fun PrismDevices() {
                 },
                 selected = thisTv && !connecting, busy = connecting, enabled = busy == null,
                 trailing = {
-                    if (d.tv) com.aurix.studio.ui.components.PrismTextButton(onClick = { remoteFor = d }, enabled = busy == null) { Text(tr(R.string.tv_remote)) }
-                    else com.aurix.studio.ui.components.PrismTextButton(onClick = { handoff.bringFrom(d) }, enabled = busy == null) { Text(tr(R.string.bring_here)) }
+                    if (d.tv) com.aurix.studio.ui.components.AurixTextButton(onClick = { remoteFor = d }, enabled = busy == null) { Text(tr(R.string.tv_remote)) }
+                    else com.aurix.studio.ui.components.AurixTextButton(onClick = { handoff.bringFrom(d) }, enabled = busy == null) { Text(tr(R.string.bring_here)) }
                 },
             ) { if (d.tv) { if (!thisTv) cast.connectTv(d) } else handoff.moveTo(d) }
         }
@@ -1571,17 +1571,17 @@ private fun SpeakersAndTvs(castState: com.aurix.studio.connect.CastState, castin
             val connecting = castState is com.aurix.studio.connect.CastState.Connecting && selected
             val speaker = speakerWords.any { w -> "${r.name} ${r.manufacturer} ${r.model}".lowercase().contains(w) }
             DeviceRow(
-                if (speaker) PrismIcons.Speaker else PrismIcons.Tv, r.name,
+                if (speaker) AurixIcons.Speaker else AurixIcons.Tv, r.name,
                 r.detail + if (connecting) tr(R.string.connecting) else "",
                 selected = selected && !connecting, busy = connecting,
             ) { if (!selected) cast.connect(r) }
         }
         // A Prism TV's music comes back to this phone, playing; a speaker's pauses.
-        if (castingTo != null) DeviceRow(PrismIcons.Close, tr(R.string.stop_casting), tr(if (cast.toPrismTv) R.string.tv_stop_comes_back else R.string.the_music_pauses_pick_this_phone)) {
+        if (castingTo != null) DeviceRow(AurixIcons.Close, tr(R.string.stop_casting), tr(if (cast.toPrismTv) R.string.tv_stop_comes_back else R.string.the_music_pauses_pick_this_phone)) {
             cast.disconnect(keepPlaying = false)
         }
         if (shown.isEmpty()) {
-            if (!lookedLong) DeviceRow(PrismIcons.Cast, tr(R.string.looking_on_this_wi_fi), tr(R.string.speakers_tvs_and_receivers), busy = true, enabled = false) {}
+            if (!lookedLong) DeviceRow(AurixIcons.Cast, tr(R.string.looking_on_this_wi_fi), tr(R.string.speakers_tvs_and_receivers), busy = true, enabled = false) {}
             else Text(
                 tr(R.string.none_found_they_show_here_when),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1590,7 +1590,7 @@ private fun SpeakersAndTvs(castState: com.aurix.studio.connect.CastState, castin
         }
         closedPrismTv?.let { name ->
             Text(
-                tr(R.string.open_prism_on_first_android_only, name),
+                tr(R.string.open_aurix_on_first_android_only, name),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp).testTag("output/open_prism_on_tv"),
             )

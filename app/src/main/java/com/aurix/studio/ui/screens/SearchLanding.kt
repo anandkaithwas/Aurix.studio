@@ -48,11 +48,11 @@ import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Load
 import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.ItemCard
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.components.SectionHeader
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 
@@ -97,7 +97,7 @@ object SearchMemory {
 
     fun remember(context: Context, item: BrowseItem) {
         // #296: not while history is paused.
-        if (com.aurix.studio.data.HistoryPause.paused((context.applicationContext as com.aurix.studio.PrismApp).container.settings.current.behavior)) return
+        if (com.aurix.studio.data.HistoryPause.paused((context.applicationContext as com.aurix.studio.AurixApp).container.settings.current.behavior)) return
         val o = OpenedItem.of(item) ?: return
         val now = (listOf(o) + opened(context).filterNot { it.kind == o.kind && it.id == o.id }).take(MAX)
         prefs(context).edit().putString("opened", InnerTube.json.encodeToString(ListSerializer(OpenedItem.serializer()), now)).apply()
@@ -120,10 +120,10 @@ internal const val RECENT_ROWS = 5
 internal fun RecentSearchRows(recents: List<String>, onPick: (String) -> Unit, onFill: (String) -> Unit, onRemove: (String) -> Unit, onClearAll: () -> Unit) {
     var all by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     Column {
-        (if (all) recents else recents.take(RECENT_ROWS)).forEach { r -> SuggestionRow(PrismIcons.History, r, onFill, onLongClick = { onRemove(r) }) { onPick(r) } }
+        (if (all) recents else recents.take(RECENT_ROWS)).forEach { r -> SuggestionRow(AurixIcons.History, r, onFill, onLongClick = { onRemove(r) }) { onPick(r) } }
         Row(Modifier.padding(horizontal = 8.dp)) {
-            if (!all && recents.size > RECENT_ROWS) PrismTextButton({ all = true }) { Text(tr(R.string.show_all)) }
-            PrismTextButton(onClearAll) { Text(tr(R.string.clear_all)) }
+            if (!all && recents.size > RECENT_ROWS) AurixTextButton({ all = true }) { Text(tr(R.string.show_all)) }
+            AurixTextButton(onClearAll) { Text(tr(R.string.clear_all)) }
         }
     }
 }
@@ -203,8 +203,8 @@ internal fun SearchLanding(
         }
         item(key = "arrange") {
             Box(Modifier.fillMaxWidth().padding(top = 18.dp), contentAlignment = Alignment.Center) {
-                PrismTextButton(onClick = { arranging = true }) {
-                    Icon(PrismIcons.SwapVertical, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.arrange_this_page))
+                AurixTextButton(onClick = { arranging = true }) {
+                    Icon(AurixIcons.SwapVertical, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.arrange_this_page))
                 }
             }
         }
@@ -268,7 +268,7 @@ private fun rememberYourArtists(): List<ArtistItem> {
 
 /** A mood or genre on Search and Explore: a record in its sleeve ([com.aurix.studio.ui.components.MoodTile]). */
 @Composable
-internal fun PrismMoodTile(mood: MoodItem, modifier: Modifier = Modifier, onClick: () -> Unit) =
+internal fun AurixMoodTile(mood: MoodItem, modifier: Modifier = Modifier, onClick: () -> Unit) =
     com.aurix.studio.ui.components.MoodTile(mood, modifier.height(92.dp), onClick)
 
 /** Show, hide and order Search's sections. */
@@ -283,14 +283,14 @@ internal fun ArrangeSearchSheet(onDismiss: () -> Unit) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(top = 8.dp, bottom = 28.dp)) {
             com.aurix.studio.ui.components.ReorderList(shown, { it }, { c.settings.setSearchSections(it) }) { s, _, _, mod ->
                 Row(mod.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    PrismCheck(true, enabled = shown.size > 1, label = s.label) { c.settings.setSearchSections(shown - s) }
+                    AurixCheck(true, enabled = shown.size > 1, label = s.label) { c.settings.setSearchSections(shown - s) }
                     Text(s.label, Modifier.weight(1f).padding(start = 8.dp), style = MaterialTheme.typography.bodyLarge)
                     com.aurix.studio.ui.components.DragGrip(Modifier.dragHandle(), tr(R.string.drag, s.label))
                 }
             }
             SearchSection.entries.filter { it !in shown }.forEach { s ->
                 Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    PrismCheck(false, label = s.label) { c.settings.setSearchSections(shown + s) }
+                    AurixCheck(false, label = s.label) { c.settings.setSearchSections(shown + s) }
                     Text(s.label, Modifier.weight(1f).padding(start = 8.dp), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }

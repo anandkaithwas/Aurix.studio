@@ -11,7 +11,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.core.view.WindowCompat
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.data.prefs.ThemeMode
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import com.aurix.studio.ui.theme.SolidInk
 import com.aurix.studio.ui.theme.StatusBarIcons
 import org.junit.Assert.assertEquals
@@ -47,7 +47,7 @@ class StatusBarAsksTest {
         var artist by mutableStateOf(false)
         var overPhoto by mutableStateOf(true)
         compose.setContent {
-            PrismTheme(AppSettings(themeMode = ThemeMode.LIGHT), artworkColor = null) {
+            AurixTheme(AppSettings(themeMode = ThemeMode.LIGHT), artworkColor = null) {
                 Box {
                     if (home) SolidInk(Color(0xFF000080), bars = true) {}
                     if (artist) ArtistAsks(overPhoto)

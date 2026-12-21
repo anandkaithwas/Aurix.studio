@@ -40,7 +40,7 @@ import java.util.Date
  * Prism's system screensaver (1.8.0, plan §2), where the TV (or phone) lets the listener pick one: the ambient screen
  * while music plays, and otherwise the Prism mark and the time, drifting (burn-in safe).
  */
-class PrismDream : DreamService(), LifecycleOwner, SavedStateRegistryOwner {
+class AurixDream : DreamService(), LifecycleOwner, SavedStateRegistryOwner {
     private val registry = LifecycleRegistry(this)
     private val saved = SavedStateRegistryController.create(this)
     override val lifecycle: Lifecycle get() = registry
@@ -58,8 +58,8 @@ class PrismDream : DreamService(), LifecycleOwner, SavedStateRegistryOwner {
         isFullscreen = true
         val c = applicationContext.container
         setContentView(ComposeView(this).apply {
-            setViewTreeLifecycleOwner(this@PrismDream)
-            setViewTreeSavedStateRegistryOwner(this@PrismDream)
+            setViewTreeLifecycleOwner(this@AurixDream)
+            setViewTreeSavedStateRegistryOwner(this@AurixDream)
             setContent { CompositionLocalProvider(LocalContainer provides c) { TvTheme { DreamContent() } } }
         })
     }

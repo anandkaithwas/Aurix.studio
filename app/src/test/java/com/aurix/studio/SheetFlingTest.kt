@@ -29,9 +29,9 @@ import com.aurix.studio.data.prefs.ThemeMode
 import com.aurix.studio.ui.components.ActionGroup
 import com.aurix.studio.ui.components.ActionItem
 import com.aurix.studio.ui.components.ActionSheet
-import com.aurix.studio.ui.components.PrismSheet
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.components.AurixSheet
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.junit.Assert.assertTrue
@@ -72,20 +72,20 @@ class SheetFlingTest {
     private fun showMenu() = show {
         if (open) ActionSheet(null, { open = false }) { _ ->
             ListStandIn()
-            ActionGroup("Playing", (1..40).map { ActionItem(PrismIcons.Song, "Action $it") {} }) {}
+            ActionGroup("Playing", (1..40).map { ActionItem(AurixIcons.Song, "Action $it") {} }) {}
         }
     }
 
-    /** Any other sheet: a plain [PrismSheet] with a list of its own and no #147 guard on it. */
+    /** Any other sheet: a plain [AurixSheet] with a list of its own and no #147 guard on it. */
     private fun showList() = show {
-        if (open) PrismSheet({ open = false }) { _ ->
+        if (open) AurixSheet({ open = false }) { _ ->
             ListStandIn()
             LazyColumn(Modifier.fillMaxWidth().heightIn(max = 600.dp)) { items(60) { Text("Row $it", Modifier.padding(16.dp)) } }
         }
     }
 
     private fun show(content: @Composable () -> Unit) {
-        compose.setContent { PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) { content() } }
+        compose.setContent { AurixTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) { content() } }
         compose.waitForIdle()
     }
 

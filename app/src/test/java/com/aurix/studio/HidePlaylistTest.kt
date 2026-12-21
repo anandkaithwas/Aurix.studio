@@ -19,7 +19,7 @@ class HidePlaylistTest {
     private fun item(id: String) = PlaylistItem(id, id, "", null)
 
     @Test fun hiddenIsKeptThroughASync() {
-        val app = ApplicationProvider.getApplicationContext<PrismApp>()
+        val app = ApplicationProvider.getApplicationContext<AurixApp>()
         val lib = app.container.library
         lib.fetchPlaylists = { listOf<BrowseItem>(item("VLPLsecret"), item("VLPLother")) }
         runBlocking { lib.reloadPlaylists() }

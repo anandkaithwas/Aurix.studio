@@ -68,7 +68,7 @@ import com.aurix.studio.ui.components.SwipeToQueue
 import com.aurix.studio.ui.components.pageTitleStyle
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.launch
 
 private enum class UploadTab { SONGS, ALBUMS, ARTISTS }
@@ -186,7 +186,7 @@ fun UploadsScreen(bottomPadding: Dp) {
             title = { Text(tr(R.string.delete_s_from_youtube_music, s.title)) },
             text = { Text(tr(R.string.it_goes_from_your_uploads_for_good)) },
             confirmButton = {
-                com.aurix.studio.ui.components.PrismTextButton(onClick = {
+                com.aurix.studio.ui.components.AurixTextButton(onClick = {
                     deleting = null
                     val app = context.applicationContext
                     c.scope.launch(kotlinx.coroutines.Dispatchers.Main) {
@@ -196,25 +196,25 @@ fun UploadsScreen(bottomPadding: Dp) {
                     }
                 }, modifier = Modifier.testTag("confirmDeleteUpload")) { Text(tr(R.string.delete), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { com.aurix.studio.ui.components.PrismTextButton(onClick = { deleting = null }) { Text(tr(R.string.cancel)) } },
+            dismissButton = { com.aurix.studio.ui.components.AurixTextButton(onClick = { deleting = null }) { Text(tr(R.string.cancel)) } },
         )
     }
 
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().statusBarsPadding().height(60.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            RoundAction(PrismIcons.ArrowBack, tr(R.string.back)) { nav.back() }
+            RoundAction(AurixIcons.ArrowBack, tr(R.string.back)) { nav.back() }
             Spacer(Modifier.weight(1f))
             if (settings.isLoggedIn) {
-                RoundAction(PrismIcons.Upload, tr(R.string.upload_a_song), Modifier.testTag("uploadSong")) {
+                RoundAction(AurixIcons.Upload, tr(R.string.upload_a_song), Modifier.testTag("uploadSong")) {
                     if (uploading == null) pickFile.launch(Uploads.PICK_TYPES)
                 }
                 Spacer(Modifier.width(8.dp))
-                RoundAction(PrismIcons.Sync, tr(R.string.refresh_uploads)) { scope.launch { c.uploads.load(force = true) } }
+                RoundAction(AurixIcons.Sync, tr(R.string.refresh_uploads)) { scope.launch { c.uploads.load(force = true) } }
                 if (lists.songs.isNotEmpty()) {
                     Spacer(Modifier.width(8.dp))
-                    RoundAction(PrismIcons.Shuffle, tr(R.string.shuffle)) { play(songs, shuffle = true) }
+                    RoundAction(AurixIcons.Shuffle, tr(R.string.shuffle)) { play(songs, shuffle = true) }
                     Spacer(Modifier.width(8.dp))
-                    RoundAction(PrismIcons.Play, tr(R.string.widget_play)) { play(songs, shuffle = false) }
+                    RoundAction(AurixIcons.Play, tr(R.string.widget_play)) { play(songs, shuffle = false) }
                 }
             }
         }
@@ -226,7 +226,7 @@ fun UploadsScreen(bottomPadding: Dp) {
             )
             uploading?.let { name ->
                 Row(Modifier.padding(top = 6.dp).testTag("uploadingLine"), verticalAlignment = Alignment.CenterVertically) {
-                    com.aurix.studio.ui.components.PrismSpinner(Modifier.size(14.dp), stroke = 1.5.dp)
+                    com.aurix.studio.ui.components.AurixSpinner(Modifier.size(14.dp), stroke = 1.5.dp)
                     Spacer(Modifier.width(8.dp))
                     Text(tr(R.string.uploading_s, name), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
@@ -234,10 +234,10 @@ fun UploadsScreen(bottomPadding: Dp) {
         }
         val empty = lists.songs.isEmpty() && lists.albums.isEmpty() && lists.artists.isEmpty()
         when {
-            !settings.isLoggedIn -> EmptyState(PrismIcons.Upload, tr(R.string.uploads), tr(R.string.uploads_sign_in_body))
+            !settings.isLoggedIn -> EmptyState(AurixIcons.Upload, tr(R.string.uploads), tr(R.string.uploads_sign_in_body))
             empty && (state is Uploads.State.Idle || state is Uploads.State.Loading) -> LoadingState()
             empty && state is Uploads.State.Failed -> ErrorState(tr(R.string.uploads_couldn_t_load) + ": " + (state as Uploads.State.Failed).message) { scope.launch { c.uploads.load(force = true) } }
-            empty -> EmptyState(PrismIcons.Upload, tr(R.string.uploads_none_title), tr(R.string.uploads_none_body))
+            empty -> EmptyState(AurixIcons.Upload, tr(R.string.uploads_none_title), tr(R.string.uploads_none_body))
             else -> {
                 SearchField(query, tr(R.string.uploads_search), { query = it }, Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 4.dp))
                 val pager = rememberPagerState { UploadTab.entries.size }
@@ -252,7 +252,7 @@ fun UploadsScreen(bottomPadding: Dp) {
                                 SwipeToQueue(s) {
                                     SongRow(
                                         s, if (ready != null && s.id !in ready) Modifier.alpha(0.4f) else Modifier,
-                                        extraActions = listOf(com.aurix.studio.ui.components.SheetItem(PrismIcons.Delete, tr(R.string.delete_from_your_uploads), danger = true) { deleting = s }),
+                                        extraActions = listOf(com.aurix.studio.ui.components.SheetItem(AurixIcons.Delete, tr(R.string.delete_from_your_uploads), danger = true) { deleting = s }),
                                     ) {
                                         if (ready != null && s.id !in ready) Toast.makeText(context, tr(R.string.you_re_offline_and_this_song), Toast.LENGTH_SHORT).show()
                                         else playable(songs).let { q -> c.player.playTapped(q, q.indexOfFirst { it.id == s.id }.coerceAtLeast(0), source) }
@@ -285,6 +285,6 @@ fun UploadsScreen(bottomPadding: Dp) {
 
 @Composable
 private fun NoUploadMatches(query: String) {
-    if (query.isBlank()) EmptyState(PrismIcons.Upload, tr(R.string.uploads_none_title), tr(R.string.uploads_none_body))
-    else EmptyState(PrismIcons.Search, tr(R.string.no_matches), tr(R.string.nothing_in_matches, tr(R.string.uploads), query.trim()) + ".")
+    if (query.isBlank()) EmptyState(AurixIcons.Upload, tr(R.string.uploads_none_title), tr(R.string.uploads_none_body))
+    else EmptyState(AurixIcons.Search, tr(R.string.no_matches), tr(R.string.nothing_in_matches, tr(R.string.uploads), query.trim()) + ".")
 }

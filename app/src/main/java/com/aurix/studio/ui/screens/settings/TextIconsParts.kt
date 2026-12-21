@@ -67,9 +67,9 @@ import com.aurix.studio.data.prefs.FontChoice
 import com.aurix.studio.data.prefs.TypeLook
 import com.aurix.studio.tr
 import com.aurix.studio.ui.components.KeepUpwardScroll
-import com.aurix.studio.ui.components.PrismSheet
-import com.aurix.studio.ui.components.PrismSlider
-import com.aurix.studio.ui.components.PrismSwitch
+import com.aurix.studio.ui.components.AurixSheet
+import com.aurix.studio.ui.components.AurixSlider
+import com.aurix.studio.ui.components.AurixSwitch
 import com.aurix.studio.ui.components.frostFill
 import com.aurix.studio.ui.screens.WholeWords
 import com.aurix.studio.ui.theme.AppFonts
@@ -82,9 +82,9 @@ import com.aurix.studio.ui.theme.IconStyle
 import com.aurix.studio.ui.theme.IconWeight
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTokens
-import com.aurix.studio.ui.theme.PrismUi
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTokens
+import com.aurix.studio.ui.theme.AurixUi
 import com.aurix.studio.ui.theme.appTypography
 import com.aurix.studio.ui.theme.hairline
 
@@ -123,7 +123,7 @@ internal class IconChoices(private val context: Context) {
     /** Back to how Prism comes (the launcher icon is left alone, as the old page's reset left it). */
     fun reset() {
         saveLine(IconWeight.REGULAR to true)
-        savePack(IconPack.PRISM)
+        savePack(IconPack.AURIX)
         saveLikeStar(false)
         saveFill(IconFill.OUTLINE)
     }
@@ -137,9 +137,9 @@ internal class IconChoices(private val context: Context) {
 internal fun rememberIconSamples(fill: IconFill, pack: IconPack, fills: Boolean = false) = remember(fill, pack, fills) {
     when {
         // Cupertino is drawn by hand for its own icons; the others come from the drawings.
-        pack == IconPack.CUPERTINO -> PrismIcons.cupertinoPreview()
-        fills -> listOf("Home", "Library", "Heart").map { PrismIcons.preview(it, fill, pack) }
-        else -> listOf("Home", "Search", "Heart", "Play").map { PrismIcons.preview(it, fill, pack) }
+        pack == IconPack.CUPERTINO -> AurixIcons.cupertinoPreview()
+        fills -> listOf("Home", "Library", "Heart").map { AurixIcons.preview(it, fill, pack) }
+        else -> listOf("Home", "Search", "Heart", "Play").map { AurixIcons.preview(it, fill, pack) }
     }
 }
 
@@ -182,9 +182,9 @@ internal fun CoverShapeExample(shape: CoverShape, round: Boolean) {
     Box(Modifier.fillMaxWidth().padding(8.dp), contentAlignment = Alignment.Center) {
         Box(
             Modifier.fillMaxWidth(0.82f).aspectRatio(1f).clip(CoverShapes.of(shape, ui.r(14.dp)))
-                .background(Brush.linearGradient(listOf(scheme.primary, PrismTokens.spectrumAt(if (round) 0.75f else 0.3f)))),
+                .background(Brush.linearGradient(listOf(scheme.primary, AurixTokens.spectrumAt(if (round) 0.75f else 0.3f)))),
             contentAlignment = Alignment.Center,
-        ) { Icon(if (round) PrismIcons.Person else PrismIcons.Song, null, tint = Color.White.copy(alpha = 0.85f)) }
+        ) { Icon(if (round) AurixIcons.Person else AurixIcons.Song, null, tint = Color.White.copy(alpha = 0.85f)) }
     }
 }
 
@@ -209,7 +209,7 @@ internal fun PlayButtonSample(outlined: Boolean) {
                 .then(if (outlined) Modifier.border(1.5.dp, scheme.onSurface, shape) else Modifier.background(scheme.onSurface)),
             horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(PrismIcons.Play, null, Modifier.size(16.dp), tint = if (outlined) scheme.onSurface else scheme.surface)
+            Icon(AurixIcons.Play, null, Modifier.size(16.dp), tint = if (outlined) scheme.onSurface else scheme.surface)
             Spacer(Modifier.width(4.dp))
             Text(tr(R.string.widget_play), style = MaterialTheme.typography.labelMedium, color = if (outlined) scheme.onSurface else scheme.surface)
         }
@@ -222,9 +222,9 @@ internal fun ControlsSample(classic: Boolean) {
     CompositionLocalProvider(LocalUi provides LocalUi.current.copy(classicControls = classic)) {
         Box {
             Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                PrismSlider(0.6f, {}, Modifier.weight(1f))
+                AurixSlider(0.6f, {}, Modifier.weight(1f))
                 Spacer(Modifier.width(8.dp))
-                PrismSwitch(true, null)
+                AurixSwitch(true, null)
             }
             // A picture of the controls, not controls: a tap on the slider is a tap on the card it's drawn in (the
             // slider would keep the tap, and the choice wouldn't be picked).
@@ -243,7 +243,7 @@ internal fun ControlsSample(classic: Boolean) {
 internal fun TextIconsPreview(s: AppSettings, icons: IconChoices, strip: Boolean) {
     val scheme = MaterialTheme.colorScheme
     val type = remember(s.fontChoice, s.fontStamp, s.type) { appTypography(s) }
-    val ui = remember(s.shapes, s.corners) { PrismUi.from(s) }
+    val ui = remember(s.shapes, s.corners) { AurixUi.from(s) }
     val drawn = rememberIconSamples(icons.fill, icons.pack)
     if (strip) {
         Row(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -268,16 +268,16 @@ internal fun TextIconsPreview(s: AppSettings, icons: IconChoices, strip: Boolean
                     .padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(PrismIcons.Play, null, Modifier.size(14.dp), tint = if (outlined) scheme.onSurface else scheme.surface)
+                Icon(AurixIcons.Play, null, Modifier.size(14.dp), tint = if (outlined) scheme.onSurface else scheme.surface)
                 Spacer(Modifier.width(4.dp))
                 Text(tr(R.string.widget_play), style = type.labelMedium, color = if (outlined) scheme.onSurface else scheme.surface, maxLines = 1)
             }
         }
         Spacer(Modifier.width(16.dp))
         Box(
-            Modifier.size(88.dp).clip(ui.albumArt).background(Brush.linearGradient(listOf(scheme.primary, PrismTokens.spectrumAt(0.3f)))),
+            Modifier.size(88.dp).clip(ui.albumArt).background(Brush.linearGradient(listOf(scheme.primary, AurixTokens.spectrumAt(0.3f)))),
             contentAlignment = Alignment.Center,
-        ) { Icon(PrismIcons.Song, null, tint = Color.White.copy(alpha = 0.85f)) }
+        ) { Icon(AurixIcons.Song, null, tint = Color.White.copy(alpha = 0.85f)) }
     }
 }
 
@@ -307,7 +307,7 @@ internal fun FontSheet(
     val tall = LocalConfiguration.current.screenHeightDp.dp * 0.62f
     val haptics = LocalHapticFeedback.current
     val tick = LocalAppSettings.current.haptics
-    PrismSheet(onDismiss, containerColor = scheme.surfaceContainerLow, contentColor = scheme.onSurface, dragHandle = null) { close ->
+    AurixSheet(onDismiss, containerColor = scheme.surfaceContainerLow, contentColor = scheme.onSurface, dragHandle = null) { close ->
         Box(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 12.dp), contentAlignment = Alignment.Center) {
             Box(Modifier.size(40.dp, 4.dp).clip(CircleShape).background(scheme.onSurface.copy(alpha = 0.3f)))
         }
@@ -357,7 +357,7 @@ private fun FontCards(current: FontChoice, customName: String?, stamp: Long, onP
                         val usable = f !in missing
                         Column(
                             Modifier.weight(1f).fillMaxHeight().clip(ui.tile).background(frostFill(if (on) 2.6f else 1f))
-                                .then(if (on) Modifier.border(2.dp, PrismTokens.spectrumRing(), ui.tile) else Modifier.border(1.dp, scheme.hairline, ui.tile))
+                                .then(if (on) Modifier.border(2.dp, AurixTokens.spectrumRing(), ui.tile) else Modifier.border(1.dp, scheme.hairline, ui.tile))
                                 .testTag(SettingsTags.SHEET_OPTION).semantics { role = Role.RadioButton; selected = on }
                                 .clickable(enabled = usable) { onPick(f) }
                                 .then(if (usable) Modifier else Modifier.alpha(0.38f))

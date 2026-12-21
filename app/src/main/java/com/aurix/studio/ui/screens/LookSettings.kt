@@ -61,16 +61,16 @@ import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.ActionGroup
 import com.aurix.studio.ui.components.ActionItem
 import com.aurix.studio.ui.components.ActionSheet
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismOutlinedButton
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixOutlinedButton
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.components.frostFill
 import com.aurix.studio.ui.components.runAction
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTokens
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -104,7 +104,7 @@ fun LookCard(look: Look, selected: Boolean, modifier: Modifier = Modifier, onCli
     val song by c.player.currentSong.collectAsState()
     Column(
         modifier.clip(ui.tile).background(frostFill(if (selected) 2.6f else 1f))
-            .then(if (selected) Modifier.border(2.dp, PrismTokens.spectrum, ui.tile) else Modifier.border(1.dp, scheme.onSurface.copy(alpha = 0.08f), ui.tile))
+            .then(if (selected) Modifier.border(2.dp, AurixTokens.spectrum, ui.tile) else Modifier.border(1.dp, scheme.onSurface.copy(alpha = 0.08f), ui.tile))
             .semantics { role = Role.RadioButton; this.selected = selected }
             // A long press opens the card's ⋯ too, as every other card in Prism does.
             .combinedClickable(onClickLabel = tr(R.string.use, look.name), onLongClickLabel = onMore?.let { tr(R.string.more_for, look.name) }, onLongClick = onMore, onClick = onClick)
@@ -121,11 +121,11 @@ fun LookCard(look: Look, selected: Boolean, modifier: Modifier = Modifier, onCli
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(look.name, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (selected) Icon(PrismIcons.CheckCircle, tr(R.string.in_use), Modifier.size(18.dp))
+            if (selected) Icon(AurixIcons.CheckCircle, tr(R.string.in_use), Modifier.size(18.dp))
             // Yours, in use with changes not saved into it yet.
-            if (changed) Icon(PrismIcons.Edit, tr(R.string.in_use_changed_since_saved), Modifier.size(16.dp), tint = scheme.onSurfaceVariant)
+            if (changed) Icon(AurixIcons.Edit, tr(R.string.in_use_changed_since_saved), Modifier.size(16.dp), tint = scheme.onSurfaceVariant)
             if (onMore != null) Icon(
-                PrismIcons.More, tr(R.string.more_for, look.name),
+                AurixIcons.More, tr(R.string.more_for, look.name),
                 Modifier.padding(start = 2.dp).size(32.dp).clip(RoundedCornerShape(50)).clickable(onClick = onMore).padding(6.dp),
                 tint = scheme.onSurfaceVariant,
             )
@@ -152,16 +152,16 @@ internal fun LookActions(look: Look, onDismiss: () -> Unit, onApply: () -> Unit,
         val items = listOfNotNull(
             // Yours: save the app's look as it is now into it (your changes since, or any settings you've made since).
             if (!look.builtIn && changes != null) ActionItem(
-                PrismIcons.Update, if (changed) tr(R.string.update_with_your_changes) else tr(R.string.update_to_your_settings_now),
+                AurixIcons.Update, if (changed) tr(R.string.update_with_your_changes) else tr(R.string.update_to_your_settings_now),
                 onClick = { scope.launch { c.looks.update(look) } },
             ) else null,
-            ActionItem(PrismIcons.Check, if (changed) tr(R.string.go_back_to_it_as_saved) else tr(R.string.use_this_look), onClick = onApply),
-            ActionItem(PrismIcons.Share, tr(R.string.share), onClick = onShare),
-            if (!look.builtIn) ActionItem(PrismIcons.Edit, tr(R.string.rename), onClick = onRename) else null,
-            ActionItem(PrismIcons.Copy, if (look.builtIn) tr(R.string.save_a_copy_to_change) else tr(R.string.duplicate), onClick = {
+            ActionItem(AurixIcons.Check, if (changed) tr(R.string.go_back_to_it_as_saved) else tr(R.string.use_this_look), onClick = onApply),
+            ActionItem(AurixIcons.Share, tr(R.string.share), onClick = onShare),
+            if (!look.builtIn) ActionItem(AurixIcons.Edit, tr(R.string.rename), onClick = onRename) else null,
+            ActionItem(AurixIcons.Copy, if (look.builtIn) tr(R.string.save_a_copy_to_change) else tr(R.string.duplicate), onClick = {
                 scope.launch { c.looks.keep(look, if (look.builtIn) look.name else tr(R.string.copy_2, look.name)) }
             }),
-            if (!look.builtIn) ActionItem(PrismIcons.Delete, tr(R.string.delete), danger = true, onClick = { c.looks.delete(look.id) }) else null,
+            if (!look.builtIn) ActionItem(AurixIcons.Delete, tr(R.string.delete), danger = true, onClick = { c.looks.delete(look.id) }) else null,
         )
         ActionGroup(null, items) { runAction(it, close) }
     }
@@ -175,12 +175,12 @@ internal fun NameDialog(title: String, label: String, initial: String, onDismiss
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
-            com.aurix.studio.ui.components.PrismTextField(
+            com.aurix.studio.ui.components.AurixTextField(
                 name, { name = it.take(Look.MAX_NAME) }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(label) },
             )
         },
-        confirmButton = { PrismTextButton({ onDone(name) }, enabled = name.isNotBlank()) { Text(tr(R.string.save)) } },
-        dismissButton = { PrismTextButton(onDismiss) { Text(tr(R.string.cancel)) } },
+        confirmButton = { AurixTextButton({ onDone(name) }, enabled = name.isNotBlank()) { Text(tr(R.string.save)) } },
+        dismissButton = { AurixTextButton(onDismiss) { Text(tr(R.string.cancel)) } },
     )
 }
 
@@ -207,7 +207,7 @@ internal fun ShareLookSheet(look: Look, onDismiss: () -> Unit) {
                     QrCode(code, Modifier.fillMaxSize())
                 }
                 Spacer(Modifier.height(8.dp))
-                Text(tr(R.string.scan_it_in_prism_settings_customize), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                Text(tr(R.string.scan_it_in_aurix_settings_customize), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
             } else Text(tr(R.string.too_much_for_a_qr_code), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (hasPhotos || hasFont) Text(
                 tr(R.string.codes_leave_out_photos_and_your),
@@ -215,11 +215,11 @@ internal fun ShareLookSheet(look: Look, onDismiss: () -> Unit) {
             )
             Spacer(Modifier.height(14.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                PrismButton({
-                    val text = tr(R.string.here_s_my_prism_look_share, look.name, code)
+                AurixButton({
+                    val text = tr(R.string.here_s_my_aurix_look_share, look.name, code)
                     context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), tr(R.string.send, look.name)))
                 }) { Text(tr(R.string.send_as_text)) }
-                PrismOutlinedButton({
+                AurixOutlinedButton({
                     scope.launch {
                         val r = runCatching {
                             withContext(Dispatchers.IO) {
@@ -264,21 +264,21 @@ internal fun PendingLookDialog(look: Look) {
                 LookPhones(s, 72.dp, gap = 8.dp)
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    (changes?.let { "$it. " } ?: tr(R.string.it_looks_just_like_yours_now)) + tr(R.string.a_look_only_changes_how_prism),
+                    (changes?.let { "$it. " } ?: tr(R.string.it_looks_just_like_yours_now)) + tr(R.string.a_look_only_changes_how_aurix),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
         },
         confirmButton = {
             Row {
-                PrismTextButton({
+                AurixTextButton({
                     done()
                     scope.launch { c.looks.keep(look); Toast.makeText(context, tr(R.string.saved_to_your_looks), Toast.LENGTH_SHORT).show() }
                 }) { Text(tr(R.string.save)) }
-                PrismTextButton({ done(); scope.launch { c.looks.apply(look) } }) { Text(tr(R.string.use_it)) }
+                AurixTextButton({ done(); scope.launch { c.looks.apply(look) } }) { Text(tr(R.string.use_it)) }
             }
         },
-        dismissButton = { PrismTextButton(::done) { Text(tr(R.string.not_now)) } },
+        dismissButton = { AurixTextButton(::done) { Text(tr(R.string.not_now)) } },
     )
 }
 
@@ -309,7 +309,7 @@ internal fun SeasonCard(look: Look, onUse: () -> Unit) {
             }
             Text(look.note, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
             InfoText(info, tr(R.string.season_info))
-            PrismButton(onUse) { Text(tr(R.string.use_it)) }
+            AurixButton(onUse) { Text(tr(R.string.use_it)) }
         }
     }
 }

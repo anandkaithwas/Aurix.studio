@@ -19,7 +19,7 @@ import org.junit.runner.RunWith
  * 1.8.6, a new install's motion (the cover flying between the mini player and the player, the player's background fading
  * into the next cover): what they cost in frames on this phone, off / on / on / off (both orders), from `dumpsys gfxinfo`
  * over the same openings, closings and skips. Real songs with real covers, paused and muted. Numbers to logcat
- * (PrismMotion). Run with record=true.
+ * (AurixMotion). Run with record=true.
  */
 @RunWith(AndroidJUnit4::class)
 class PlayerMotionFramesProbe {
@@ -35,7 +35,7 @@ class PlayerMotionFramesProbe {
 
     private fun open() = Fixture.context.startActivity(
         android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("prism://player"))
-            .setClass(Fixture.context, PrismActivity::class.java)
+            .setClass(Fixture.context, AurixActivity::class.java)
             .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP),
     )
 
@@ -81,7 +81,7 @@ class PlayerMotionFramesProbe {
         // A round to warm everything (covers in memory, the player composed once), not counted.
         round("warm", on = false)
         for ((label, on) in listOf("off-1" to false, "on-1" to true, "on-2" to true, "off-2" to false)) {
-            android.util.Log.i("PrismMotion", round(label, on))
+            android.util.Log.i("AurixMotion", round(label, on))
         }
     }
 }

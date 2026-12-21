@@ -54,7 +54,7 @@ import com.aurix.studio.data.prefs.HomeSectionConfig
 import com.aurix.studio.data.prefs.HomeSections
 import com.aurix.studio.tr
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.launch
 
 /** One row of Home in the editor: its name and whether it shows. */
@@ -122,7 +122,7 @@ fun TvHomeEditorScreen(
                 )
             }
             Spacer(Modifier.width(24.dp))
-            TvButton(tr(R.string.tv_home_back_to_default), onReset, Modifier.onFocusChanged { resetFocused = it.isFocused }.tvItem("$TAG_HOME_EDITOR/reset"), icon = PrismIcons.Undo)
+            TvButton(tr(R.string.tv_home_back_to_default), onReset, Modifier.onFocusChanged { resetFocused = it.isFocused }.tvItem("$TAG_HOME_EDITOR/reset"), icon = AurixIcons.Undo)
         }
         Spacer(Modifier.height(20.dp))
         LazyColumn(
@@ -189,7 +189,7 @@ fun TvHomeEditorScreen(
                         }.then(if (r.key == rows.firstOrNull()?.key) Modifier.focusRequester(firstRow) else Modifier)
                             .focusRequester(rowFocus).onFocusChanged { if (it.isFocused) { onButton = false; focused = true } else if (!onButton) focused = false }
                             .tvItem("$TAG_HOME_EDITOR/row/${r.key}", entry = r.key == firstKey),
-                        leadingContent = { Icon(if (isMoving) PrismIcons.SwapVertical else if (r.shown) PrismIcons.Visible else PrismIcons.Hidden, null, Modifier.size(22.dp)) },
+                        leadingContent = { Icon(if (isMoving) AurixIcons.SwapVertical else if (r.shown) AurixIcons.Visible else AurixIcons.Hidden, null, Modifier.size(22.dp)) },
                         headlineContent = { Text(r.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         supportingContent = { Text(tr(if (r.shown) R.string.shown else R.string.hidden), maxLines = 1) },
                         trailingContent = { Switch(checked = r.shown, onCheckedChange = null) },
@@ -204,7 +204,7 @@ fun TvHomeEditorScreen(
                     )
                     Spacer(Modifier.width(8.dp))
                     TvIconButton(
-                        if (isMoving) PrismIcons.Check else PrismIcons.SwapVertical,
+                        if (isMoving) AurixIcons.Check else AurixIcons.SwapVertical,
                         if (isMoving) tr(R.string.done) else tr(R.string.tv_home_move, r.title),
                         hold,
                         Modifier.focusRequester(buttonFocus).onFocusChanged { if (it.isFocused) { onButton = true; focused = true } else if (onButton) focused = false }
@@ -301,7 +301,7 @@ internal fun tvHomeAvailable(shelves: List<Shelf>, owner: String?, phone: List<H
 
 const val TAG_HOME_EDITOR = "tv_home_editor"
 /** Customize Home's moves in logcat (pick up, each step, put down), for a failure on a TV. */
-private const val EDITOR_LOG = "PrismTvEditor"
+private const val EDITOR_LOG = "AurixTvEditor"
 
 /** How long OK is held to pick a row up (Android's own long press). */
 private const val HOLD_MS = 500L

@@ -39,7 +39,7 @@ import com.aurix.studio.data.TagStore
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.tr
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.launch
 
 /** A song's tags beside "Add a tag" in its menus: "gym, rainy day", shortened when long. */
@@ -70,7 +70,7 @@ fun TagPicker(songs: List<Song>, what: String?, onDismiss: () -> Unit) {
         if ((holds[tag] ?: 0) >= ids.size) c.tags.remove(tag, ids) else c.tags.add(tag, list)
         changed++
     }
-    PrismSheet(onDismiss = onDismiss) { _ ->
+    AurixSheet(onDismiss = onDismiss) { _ ->
         Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp).testTag("tagPicker")) {
             Text(tr(R.string.tags), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium)
             Text(
@@ -79,14 +79,14 @@ fun TagPicker(songs: List<Song>, what: String?, onDismiss: () -> Unit) {
             )
             Spacer(Modifier.height(12.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                PrismTextField(
+                AurixTextField(
                     typed, { typed = it.take(TagStore.MAX_LENGTH) }, Modifier.weight(1f).testTag("newTag"),
                     placeholder = { Text(tr(R.string.new_tag)) }, singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { addTyped() }),
                 )
                 IconButton(onClick = { addTyped() }, enabled = TagStore.clean(typed) != null, modifier = Modifier.testTag("addTag")) {
-                    Icon(PrismIcons.Add, tr(R.string.add_a_tag))
+                    Icon(AurixIcons.Add, tr(R.string.add_a_tag))
                 }
             }
             Spacer(Modifier.height(12.dp))
@@ -98,11 +98,11 @@ fun TagPicker(songs: List<Song>, what: String?, onDismiss: () -> Unit) {
                 all.forEach { t ->
                     val has = holds[t.tag] ?: 0
                     val on = ids.isNotEmpty() && has >= ids.size
-                    PrismChip(
+                    AurixChip(
                         on, { toggle(t.tag) },
                         // Several songs, some of them tagged: how many.
                         if (has in 1 until ids.size) "${t.tag} · $has/${ids.size}" else t.tag,
-                        Modifier.testTag("tag:${t.tag}"), icon = if (on) PrismIcons.Check else PrismIcons.Tag,
+                        Modifier.testTag("tag:${t.tag}"), icon = if (on) AurixIcons.Check else AurixIcons.Tag,
                     )
                 }
             }

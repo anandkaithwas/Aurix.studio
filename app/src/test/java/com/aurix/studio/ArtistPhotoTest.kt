@@ -7,7 +7,7 @@ import com.aurix.studio.data.db.PrismDatabase
 import com.aurix.studio.data.db.toEntity
 import com.aurix.studio.data.imports.CountedPlays
 import com.aurix.studio.data.imports.PlayStats
-import com.aurix.studio.data.imports.PrismPlays
+import com.aurix.studio.data.imports.AurixPlays
 import com.aurix.studio.data.model.ArtistRef
 import com.aurix.studio.data.model.Song
 import kotlinx.coroutines.runBlocking
@@ -58,7 +58,7 @@ class ArtistPhotoTest {
     }
 
     private fun stats(): List<Pair<String, PlayStats>> = listOf(
-        "Aurix.Studio's plays" to PrismPlays(db.plays()),
+        "Aurix.Studio's plays" to AurixPlays(db.plays()),
         "counted plays" to CountedPlays(emptyList(), db.counted(), db.plays()),
     )
 

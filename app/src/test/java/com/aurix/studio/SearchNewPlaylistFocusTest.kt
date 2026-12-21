@@ -16,7 +16,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import com.aurix.studio.ui.components.CountsAsOpenWindow
 import com.aurix.studio.ui.components.OpenWindows
-import com.aurix.studio.ui.components.PrismSheet
+import com.aurix.studio.ui.components.AurixSheet
 import com.aurix.studio.ui.screens.KeyboardShowsResults
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -81,7 +81,7 @@ class SearchNewPlaylistFocusTest {
 
     @Test fun aSheetCountsAsAnOpenWindowWhileItIsUp() {
         var up by mutableStateOf(true)
-        compose.setContent { MaterialTheme { if (up) PrismSheet(onDismiss = { up = false }) { Text("sheet") } } }
+        compose.setContent { MaterialTheme { if (up) AurixSheet(onDismiss = { up = false }) { Text("sheet") } } }
         compose.waitForIdle()
         assertEquals(1, OpenWindows.count)
         compose.runOnIdle { up = false }

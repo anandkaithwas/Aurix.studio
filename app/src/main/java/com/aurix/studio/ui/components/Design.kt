@@ -3,7 +3,7 @@ package com.aurix.studio.ui.components
 import androidx.compose.ui.unit.sp
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -225,7 +225,7 @@ fun SubPage(
                 .statusBarsPadding()
                 .height(60.dp),
         ) {
-            if (showBack) RoundAction(PrismIcons.ArrowBack, tr(R.string.back), Modifier.align(Alignment.CenterStart).padding(start = 12.dp), glass = true) { nav.back() }
+            if (showBack) RoundAction(AurixIcons.ArrowBack, tr(R.string.back), Modifier.align(Alignment.CenterStart).padding(start = 12.dp), glass = true) { nav.back() }
             Text(
                 title, Modifier.align(Alignment.Center).padding(horizontal = 72.dp).graphicsLayer { alpha = bar },
                 style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -240,7 +240,7 @@ fun SubPage(
 
 /** A choice: a key, filled with ink when picked ([idle] fills an unpicked one, where asked). */
 @Composable
-fun PrismChip(
+fun AurixChip(
     selected: Boolean, onClick: () -> Unit, label: String, modifier: Modifier = Modifier, icon: ImageVector? = null,
     idle: Color = Color.Unspecified, onLongClick: (() -> Unit)? = null, onLongClickLabel: String? = null,
 ) {
@@ -262,7 +262,7 @@ fun PrismChip(
     }
 }
 
-/** A sideways-scrolling row of [PrismChip]s. */
+/** A sideways-scrolling row of [AurixChip]s. */
 @Composable
 fun <T> ChipRow(
     options: List<T>,
@@ -273,7 +273,7 @@ fun <T> ChipRow(
     onSelect: (T) -> Unit,
 ) {
     LazyRow(modifier, contentPadding = contentPadding, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(options.size) { i -> val o = options[i]; PrismChip(selected(o), { onSelect(o) }, label(o)) }
+        items(options.size) { i -> val o = options[i]; AurixChip(selected(o), { onSelect(o) }, label(o)) }
     }
 }
 
@@ -309,7 +309,7 @@ fun <T> Segmented(options: List<T>, selected: T, label: (T) -> String, modifier:
 @Composable
 fun <T> ChoiceFlow(options: List<T>, selected: (T) -> Boolean, label: (T) -> String, modifier: Modifier = Modifier, onSelect: (T) -> Unit) {
     FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        options.forEach { o -> PrismChip(selected(o), { onSelect(o) }, label(o)) }
+        options.forEach { o -> AurixChip(selected(o), { onSelect(o) }, label(o)) }
     }
 }
 

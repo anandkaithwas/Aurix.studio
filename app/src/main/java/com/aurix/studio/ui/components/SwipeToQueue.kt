@@ -39,7 +39,7 @@ import androidx.compose.ui.unit.dp
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.theme.rememberHaptics
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -113,7 +113,7 @@ fun SwipeToQueue(onQueue: (next: Boolean) -> Unit, modifier: Modifier = Modifier
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     val ink = if (armed) scheme.onPrimary else scheme.onSurfaceVariant
-                    if (next) Icon(PrismIcons.PlaylistPlay, null, Modifier.size(22.dp), tint = ink)
+                    if (next) Icon(AurixIcons.PlaylistPlay, null, Modifier.size(22.dp), tint = ink)
                     if (abs(x) > mark * 0.7f) {
                         if (next) Spacer(Modifier.width(8.dp))
                         Text(
@@ -122,7 +122,7 @@ fun SwipeToQueue(onQueue: (next: Boolean) -> Unit, modifier: Modifier = Modifier
                         )
                         if (!next) Spacer(Modifier.width(8.dp))
                     }
-                    if (!next) Icon(PrismIcons.QueueMusic, null, Modifier.size(22.dp), tint = ink)
+                    if (!next) Icon(AurixIcons.QueueMusic, null, Modifier.size(22.dp), tint = ink)
                 }
             }
         }

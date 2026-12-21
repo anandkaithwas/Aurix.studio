@@ -26,11 +26,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.components.pane
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -74,7 +74,7 @@ fun SupportHomeCard(otherOffer: Boolean) {
             .testTag(SupportTags.HOME_CARD).padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(PrismIcons.Heart, null, tint = MaterialTheme.colorScheme.onSurface)
+            Icon(AurixIcons.Heart, null, tint = MaterialTheme.colorScheme.onSurface)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(tr(R.string.support_hours_title), style = MaterialTheme.typography.titleSmall)
@@ -85,8 +85,8 @@ fun SupportHomeCard(otherOffer: Boolean) {
             }
         }
         Row(Modifier.align(Alignment.End)) {
-            PrismTextButton(onClick = end) { Text(tr(R.string.don_t_show_again)) }
-            PrismTextButton(onClick = { end(); SupportAsks.openKofi(uri) }) { Text(tr(R.string.support_on_kofi)) }
+            AurixTextButton(onClick = end) { Text(tr(R.string.don_t_show_again)) }
+            AurixTextButton(onClick = { end(); SupportAsks.openKofi(uri) }) { Text(tr(R.string.support_on_kofi)) }
         }
     }
 }
@@ -119,6 +119,6 @@ fun SupportWhatsNewLine(version: Int, current: Boolean, modifier: Modifier = Mod
 private fun QuietLine(text: String, color: Color, modifier: Modifier, onClick: () -> Unit) {
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(text, color = color, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
-        PrismTextButton(onClick = onClick) { Text(tr(R.string.support_prism), color = Color.White) }
+        AurixTextButton(onClick = onClick) { Text(tr(R.string.support_aurix), color = Color.White) }
     }
 }

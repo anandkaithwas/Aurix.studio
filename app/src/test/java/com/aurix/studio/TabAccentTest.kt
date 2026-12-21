@@ -21,8 +21,8 @@ import com.aurix.studio.data.prefs.NavLabels
 import com.aurix.studio.data.prefs.TabTint
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -42,9 +42,9 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [34], qualifiers = "w400dp-h800dp-xhdpi")
 class TabAccentTest {
     @get:Rule val compose = createComposeRule()
-    private val c get() = androidx.test.core.app.ApplicationProvider.getApplicationContext<PrismApp>().container
+    private val c get() = androidx.test.core.app.ApplicationProvider.getApplicationContext<AurixApp>().container
     private val red = Color(0xFFFF0000)
-    private val tab = Tab(Routes.HOME, "Home", PrismIcons.Home, PrismIcons.Home)
+    private val tab = Tab(Routes.HOME, "Home", AurixIcons.Home, AurixIcons.Home)
 
     /** What's drawn: a tint and a tab (one setContent a test, so each drawing swaps this). */
     private var shown by androidx.compose.runtime.mutableStateOf<Pair<TabTint, @Composable () -> Unit>?>(null)
@@ -59,7 +59,7 @@ class TabAccentTest {
                 val base = AppSettings()
                 val s = base.copy(shapes = base.shapes.copy(tabTint = t))
                 CompositionLocalProvider(LocalContainer provides c) {
-                    PrismTheme(s, artworkColor = null) {
+                    AurixTheme(s, artworkColor = null) {
                         MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(primary = red, onPrimary = Color.White)) {
                             CompositionLocalProvider(LocalAppSettings provides s) { Box(Modifier.size(96.dp, 64.dp).testTag("tab")) { draw() } }
                         }

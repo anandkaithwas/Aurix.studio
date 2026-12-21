@@ -115,7 +115,7 @@ class TourTest {
     fun theTwoCardRuleFrom188() {
         assertEquals(emptyList<String>(), twoCardRuleBreaks(Tour.allSteps))
         // The rule catches a release that breaks it.
-        val icon = com.aurix.studio.ui.theme.PrismIcons.Heart
+        val icon = com.aurix.studio.ui.theme.AurixIcons.Heart
         val coach = com.aurix.studio.ui.tour.ShowMeCoach(com.aurix.studio.ui.tour.TourAnchor.CROSSFADE, "Here.")
         val good = TourStep(80, icon, "a", "b", listOf("1", "2", "3", "4"), showMe = "settings/playback", coach = coach)
         assertEquals(emptyList<String>(), twoCardRuleBreaks(listOf(good, TourStep(80, icon, tr(R.string.also_new), "d"))))
@@ -233,7 +233,7 @@ class TourTest {
     fun theSupportLineOnlyEndsARelease() {
         assertEquals(emptyList<String>(), supportMisplaced(Tour.steps))
         // The rule catches a line put on an earlier card of a release.
-        val icon = com.aurix.studio.ui.theme.PrismIcons.Heart
+        val icon = com.aurix.studio.ui.theme.AurixIcons.Heart
         val wrong = listOf(TourStep(70, icon, "a", "b", support = true), TourStep(70, icon, "c", "d"))
         assertEquals(listOf("70: a"), supportMisplaced(wrong))
         assertEquals(emptyList<String>(), supportMisplaced(listOf(TourStep(70, icon, "a", "b"), TourStep(70, icon, "c", "d", support = true), TourStep(71, icon, "e", "f", support = true))))

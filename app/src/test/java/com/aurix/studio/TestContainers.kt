@@ -7,7 +7,7 @@ import kotlinx.coroutines.cancel
 import org.robolectric.Shadows.shadowOf
 
 /**
- * A container a test made for itself is closed as [PrismApp.onTerminate] closes the app's: its work is cancelled and
+ * A container a test made for itself is closed as [AurixApp.onTerminate] closes the app's: its work is cancelled and
  * waited for, then its database closes. Without it the library's lists keep reading a database Robolectric has already
  * let go of, and the error ("Illegal connection pointer", from Room's invalidation tracker or a read on Dispatchers.IO)
  * lands in whichever Compose test runs next as "uncaught exceptions before the test started" (1.8.4: SettingsMapTest, then

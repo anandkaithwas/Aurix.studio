@@ -12,7 +12,7 @@ import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Navigator
 import com.aurix.studio.ui.components.PlaylistPicker
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
@@ -51,7 +51,7 @@ class PlaylistPickManyTest {
         compose.setContent {
             val nav = Navigator(rememberNavController(), openPlayer = {})
             CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav) {
-                PrismTheme(AppSettings(), artworkColor = null) { PlaylistPicker(song) {} }
+                AurixTheme(AppSettings(), artworkColor = null) { PlaylistPicker(song) {} }
             }
         }
         compose.waitForIdle()

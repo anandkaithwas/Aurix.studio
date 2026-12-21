@@ -29,7 +29,7 @@ import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.screens.settings.SettingsPageId
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import com.aurix.studio.ui.tour.GuideContent
 import com.aurix.studio.ui.tour.GuideTags
 import com.aurix.studio.ui.tour.GuideTopicContent
@@ -70,7 +70,7 @@ class GuidePageTest {
             val nav = Navigator(controller, openPlayer = {})
             val s by container.settings.stored.collectAsState()
             CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav) {
-                PrismTheme(s, artworkColor = null) {
+                AurixTheme(s, artworkColor = null) {
                     CompositionLocalProvider(LocalAppSettings provides s) {
                         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                             NavHost(controller, "page") { composable("page") { content() } }

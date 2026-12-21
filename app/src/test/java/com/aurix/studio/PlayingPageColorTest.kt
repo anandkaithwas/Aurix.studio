@@ -10,7 +10,7 @@ import com.aurix.studio.data.prefs.ViewLook
 import com.aurix.studio.ui.components.ArtPalette
 import com.aurix.studio.ui.components.ArtworkAccent
 import com.aurix.studio.ui.components.SongRowLayout
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -33,7 +33,7 @@ class PlayingPageColorTest {
 
     @Test fun theBarsTakeThePagesColorOnlyWhenAsked() {
         compose.setContent {
-            PrismTheme(AppSettings(view = ViewLook(playingInPageColor = on.value)), artworkColor = null) {
+            AurixTheme(AppSettings(view = ViewLook(playingInPageColor = on.value)), artworkColor = null) {
                 ArtworkAccent(ArtPalette(vibrant = Color(0xFFE8731E), dominant = Color(0xFF3A2410))) {
                     SongRowLayout(Song(id = "s1", title = "A song"), playing = true)
                 }

@@ -9,10 +9,10 @@ import androidx.compose.ui.unit.dp
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.data.prefs.ThemeMode
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 
 /**
- * Prism TV's theme (1.8.0): the phone's own [PrismTheme] (accent, Look colors, fonts) in its dark form, since TVs are
+ * Prism TV's theme (1.8.0): the phone's own [AurixTheme] (accent, Look colors, fonts) in its dark form, since TVs are
  * watched in dim rooms, with Compose for TV's theme laid over it in the same colors. Shared drawing (artwork, lyrics,
  * backgrounds) keeps reading Material 3; the TV's focus cards and side navigation read Compose for TV's.
  */
@@ -26,7 +26,7 @@ fun TvTheme(content: @Composable () -> Unit) {
 @Composable
 fun TvTheme(settings: AppSettings, content: @Composable () -> Unit) {
     val dark = remember(settings) { if (settings.themeMode == ThemeMode.DARK) settings else settings.copy(themeMode = ThemeMode.DARK) }
-    PrismTheme(dark, artworkColor = null) {
+    AurixTheme(dark, artworkColor = null) {
         val m3 = androidx.compose.material3.MaterialTheme.colorScheme
         val type = androidx.compose.material3.MaterialTheme.typography
         val scheme = remember(m3) { tvScheme(m3) }

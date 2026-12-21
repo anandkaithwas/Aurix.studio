@@ -257,15 +257,15 @@ class YouTubeLive(
         if (plays.isEmpty()) return plays
         val ids = HashSet<String>()
         val keys = HashSet<String>()
-        db.imports().prismPlays(from - PrismIndex.BEFORE_MS, to).forEach { r ->
+        db.imports().prismPlays(from - AurixIndex.BEFORE_MS, to).forEach { r ->
             ids += r.songId
             keys += ImportKeys.songKey(r.title, r.primaryArtist)
             keys += ImportKeys.songKey(r.title, r.artistName)
         }
-        sent(from - PrismIndex.BEFORE_MS).forEach { (id, key) -> ids += id; keys += key }
+        sent(from - AurixIndex.BEFORE_MS).forEach { (id, key) -> ids += id; keys += key }
         return plays.filter { (s, _) ->
             val key = keyOf(s)
-            s.id !in ids && key !in keys && db.imports().takeoutTimes(key, from - PrismIndex.AFTER_MS, to).isEmpty()
+            s.id !in ids && key !in keys && db.imports().takeoutTimes(key, from - AurixIndex.AFTER_MS, to).isEmpty()
         }
     }
 
@@ -354,7 +354,7 @@ class YouTubeLive(
         }
 
         /**
-         * Sign-in changed (PrismApp watches it): signed out, the job stops and the next read after signing in again is a
+         * Sign-in changed (AurixApp watches it): signed out, the job stops and the next read after signing in again is a
          * new starting point; signed in, the job is set up again if the source is on. Read from the preferences, so
          * nothing else is built for the many who never turn it on.
          */

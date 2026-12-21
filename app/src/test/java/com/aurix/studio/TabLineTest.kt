@@ -22,8 +22,8 @@ import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.screens.settings.TabsMiniPlayerPage
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -44,8 +44,8 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [34], qualifiers = "w400dp-h2000dp-xhdpi")
 class TabLineTest {
     @get:Rule val compose = createComposeRule()
-    private val c get() = androidx.test.core.app.ApplicationProvider.getApplicationContext<PrismApp>().container
-    private val tab = Tab(Routes.HOME, "Home", PrismIcons.Home, PrismIcons.Home)
+    private val c get() = androidx.test.core.app.ApplicationProvider.getApplicationContext<AurixApp>().container
+    private val tab = Tab(Routes.HOME, "Home", AurixIcons.Home, AurixIcons.Home)
 
     private var hidden by androidx.compose.runtime.mutableStateOf<Boolean?>(null)
     private var started = false
@@ -60,7 +60,7 @@ class TabLineTest {
                 val base = AppSettings()
                 val s = base.copy(shapes = base.shapes.copy(tabLineHidden = h))
                 CompositionLocalProvider(LocalContainer provides c) {
-                    PrismTheme(s, artworkColor = null) {
+                    AurixTheme(s, artworkColor = null) {
                         CompositionLocalProvider(LocalAppSettings provides s) { Box(Modifier.size(96.dp, 64.dp).testTag("tab")) { content() } }
                     }
                 }
@@ -90,7 +90,7 @@ class TabLineTest {
         compose.setContent {
             val s = AppSettings().copy(navStyle = NavBarStyle.entries.first { it != NavBarStyle.MINIMAL }, navLabels = NavLabels.ALWAYS)
             CompositionLocalProvider(LocalContainer provides c) {
-                PrismTheme(s, artworkColor = null) { CompositionLocalProvider(LocalAppSettings provides s) { TabsMiniPlayerPage(0.dp, showBack = false) } }
+                AurixTheme(s, artworkColor = null) { CompositionLocalProvider(LocalAppSettings provides s) { TabsMiniPlayerPage(0.dp, showBack = false) } }
             }
         }
         // The row's own tap (a click at its middle can land on the ⓘ after a short title).

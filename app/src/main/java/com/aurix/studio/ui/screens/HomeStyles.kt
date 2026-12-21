@@ -41,7 +41,7 @@ import com.aurix.studio.ui.components.ItemCard
 import com.aurix.studio.ui.components.ItemCarousel
 import com.aurix.studio.ui.components.rowKeys
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 
 /**
  * One thing in a Home section that isn't a YouTube item (a Prism mix, a Blend, a genre, a shortcut): its picture is
@@ -189,7 +189,7 @@ private fun EntryHero(e: HomeEntry) {
                 e.subtitle?.let { Text(it, color = Color.White.copy(alpha = 0.78f), style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis) }
             }
             Box(Modifier.size(44.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
-                Icon(PrismIcons.ChevronRight, null, tint = Color.Black)
+                Icon(AurixIcons.ChevronRight, null, tint = Color.Black)
             }
         }
     }

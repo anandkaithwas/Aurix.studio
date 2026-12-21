@@ -48,7 +48,7 @@ import com.aurix.studio.ui.screens.settings.SettingsRowValue
 import com.aurix.studio.ui.screens.settings.SettingsTags
 import com.aurix.studio.ui.screens.settings.index
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -93,7 +93,7 @@ class LyricsSingPageTest {
             val d = LocalDensity.current
             CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav, LocalDensity provides Density(d.density, fontScale)) {
                 StoredSettings {
-                    PrismTheme(com.aurix.studio.ui.theme.LocalAppSettings.current, artworkColor = null) {
+                    AurixTheme(com.aurix.studio.ui.theme.LocalAppSettings.current, artworkColor = null) {
                         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                             CompositionLocalProvider(LocalFrosted provides frosted) { LyricsSingPage(0.dp, onSearch = {}) }
                         }

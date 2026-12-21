@@ -42,14 +42,14 @@ import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.ErrorState
 import com.aurix.studio.ui.components.ItemCarousel
 import com.aurix.studio.ui.components.LoadingState
-import com.aurix.studio.ui.components.PrismChip
-import com.aurix.studio.ui.components.PrismSheet
+import com.aurix.studio.ui.components.AurixChip
+import com.aurix.studio.ui.components.AurixSheet
 import com.aurix.studio.ui.components.SectionHeader
 import com.aurix.studio.ui.components.SongRow
 import com.aurix.studio.ui.components.SubPage
 import com.aurix.studio.ui.rememberLoad
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 
 /** How many mood and genre tiles the page shows before "See all". */
 private const val MOOD_TILES = 12
@@ -84,7 +84,7 @@ fun ExploreScreen(bottomPadding: Dp) {
                 item("chartsHeader") {
                     SectionHeader(tr(R.string.explore_charts))
                     if (page.countries.size > 1) Box(Modifier.padding(horizontal = 16.dp).padding(bottom = 4.dp)) {
-                        PrismChip(false, { picking = true }, page.selected?.name ?: tr(R.string.explore_pick_country), icon = PrismIcons.ChevronDown)
+                        AurixChip(false, { picking = true }, page.selected?.name ?: tr(R.string.explore_pick_country), icon = AurixIcons.ChevronDown)
                     }
                 }
                 exploreShelves(page.shelves, "chart", open)
@@ -122,7 +122,7 @@ private fun LazyListScope.exploreShelves(shelves: List<Shelf>, name: String, ope
             tiles.take(MOOD_TILES).chunked(2).forEachIndexed { r, pair ->
                 item(key = "$name:$place:$r") {
                     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        pair.forEach { mood -> PrismMoodTile(mood, Modifier.weight(1f)) { open(mood) } }
+                        pair.forEach { mood -> AurixMoodTile(mood, Modifier.weight(1f)) { open(mood) } }
                         if (pair.size == 1) Spacer(Modifier.weight(1f))
                     }
                 }
@@ -149,7 +149,7 @@ private fun LazyListScope.exploreShelves(shelves: List<Shelf>, name: String, ope
 
 @Composable
 private fun CountrySheet(countries: List<ChartCountry>, selected: String?, onDismiss: () -> Unit, onPick: (ChartCountry) -> Unit) {
-    PrismSheet(onDismiss = onDismiss) {
+    AurixSheet(onDismiss = onDismiss) {
         Text(tr(R.string.explore_pick_country), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 22.dp))
         LazyColumn(Modifier.heightIn(max = 560.dp), contentPadding = PaddingValues(top = 8.dp, bottom = 28.dp)) {
             items(countries, key = { it.code }) { country ->
@@ -158,7 +158,7 @@ private fun CountrySheet(countries: List<ChartCountry>, selected: String?, onDis
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(country.name, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                    if (country.code == selected) Icon(PrismIcons.Check, tr(R.string.chosen), tint = MaterialTheme.colorScheme.primary)
+                    if (country.code == selected) Icon(AurixIcons.Check, tr(R.string.chosen), tint = MaterialTheme.colorScheme.primary)
                 }
             }
         }

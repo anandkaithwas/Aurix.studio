@@ -25,7 +25,7 @@ class SettingsWords1885Test {
         assertEquals("Always shown", VideoControls.ALWAYS.label)
         assertEquals("YouTube Music (LyricFind)", LyricsSource.YTMUSIC.label)
         // "Prism Music" stays for Autoplay and the end of the queue.
-        assertEquals("Aurix.Studio Music", tr(R.string.prism_music))
+        assertEquals("Aurix.Studio Music", tr(R.string.aurix_music))
         assertEquals("Same loudness", tr(R.string.normalized))
         assertEquals("Halo", tr(R.string.the_light))
         assertTrue(tr(R.string.crossfade_choice_info).startsWith("Off: songs play one after another, except the transitions you made yourself."))

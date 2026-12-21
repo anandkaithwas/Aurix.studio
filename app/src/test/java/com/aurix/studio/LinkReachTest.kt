@@ -90,6 +90,6 @@ class LinkReachTest {
         // Only addresses of networks this phone isn't on.
         assertEquals(tr(R.string.link_other_network, tv), LinkReach.why(tv, listOf(Failure.NO_NETWORK, Failure.NO_NETWORK)))
         // Nothing to try at all.
-        assertEquals(tr(R.string.couldn_t_reach_is_prism_open, tv), LinkReach.why(tv, emptyList()))
+        assertEquals(tr(R.string.couldn_t_reach_is_aurix_open, tv), LinkReach.why(tv, emptyList()))
     }
 }

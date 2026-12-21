@@ -41,7 +41,7 @@ import kotlin.random.Random
 @Live
 class MashupAppTest {
     private val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext
-    private val c get() = (app as PrismApp).container
+    private val c get() = (app as AurixApp).container
 
     private fun mashup(a: Song, b: Song, length: MashupLength): Mashup {
         val before = c.mashups.made.value.size

@@ -12,7 +12,7 @@ import androidx.navigation.compose.rememberNavController
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Navigator
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import com.aurix.studio.ui.tour.TourOverlay
 import com.aurix.studio.ui.tour.TourPlan
 import org.junit.Assert.assertEquals
@@ -37,7 +37,7 @@ class WhatsNewSkipGuardTest {
     private fun show() {
         compose.mainClock.autoAdvance = false
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 val nav = rememberNavController()
                 CompositionLocalProvider(LocalNavigator provides remember(nav) { Navigator(nav, {}) }) {
                     if (closed == 0) TourOverlay(TourPlan(welcome = false, steps = emptyList()), onOpen = {}, onDone = { closed++ })

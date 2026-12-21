@@ -1,7 +1,7 @@
 package com.aurix.studio
 
 import com.aurix.studio.data.PlaylistFolder
-import com.aurix.studio.data.PrismList
+import com.aurix.studio.data.AurixList
 import com.aurix.studio.data.looks.Backgrounds
 import com.aurix.studio.data.looks.Look
 import com.aurix.studio.data.looks.LookCode
@@ -150,9 +150,9 @@ class ReleaseCheckSeed {
         sql.append("COMMIT;\n")
         File(out!!).writeText(sql.toString())
         // The long playlist to scroll (1,000+ songs, a Prism playlist so it works signed out) and a folder holding it.
-        val long = PrismList("prism:releasecheck1", "Everything I like", "Release check: a long playlist", likes.values.take(1_100), now - 30 * day, now - day)
-        val short = PrismList("prism:releasecheck2", "Road trip", "", byArtist.values.flatten().take(18), now - 20 * day, now - 2 * day)
-        val lists = InnerTube.json.encodeToString(ListSerializer(PrismList.serializer()), listOf(long, short))
+        val long = AurixList("prism:releasecheck1", "Everything I like", "Release check: a long playlist", likes.values.take(1_100), now - 30 * day, now - day)
+        val short = AurixList("prism:releasecheck2", "Road trip", "", byArtist.values.flatten().take(18), now - 20 * day, now - 2 * day)
+        val lists = InnerTube.json.encodeToString(ListSerializer(AurixList.serializer()), listOf(long, short))
         val folders = InnerTube.json.encodeToString(ListSerializer(PlaylistFolder.serializer()),
             listOf(PlaylistFolder("folder-releasecheck", "Weekend", listOf(short.id), now - 10 * day)))
         File(File(out).parentFile, "prism.json").writeText("""{"lists":$lists,"folders":$folders}""")

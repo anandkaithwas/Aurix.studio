@@ -14,7 +14,7 @@ import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Navigator
 import com.aurix.studio.ui.components.SongActionsSheet
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Rule
@@ -48,7 +48,7 @@ class SongMenuDownloadTest {
         compose.setContent {
             val nav = Navigator(rememberNavController(), openPlayer = {})
             CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav) {
-                PrismTheme(AppSettings(), artworkColor = null) { SongActionsSheet(song) {} }
+                AurixTheme(AppSettings(), artworkColor = null) { SongActionsSheet(song) {} }
             }
         }
         compose.waitForIdle()
@@ -62,7 +62,7 @@ class SongMenuDownloadTest {
 
     @Test fun tappingRemoveDownloadRemovesIt() {
         // The menu is on screen, so Prism is in sight: the removal goes through the download service (#631 keeps
-        // out-of-sight removals away from it; PrismDownloadServiceBackgroundTest).
+        // out-of-sight removals away from it; AurixDownloadServiceBackgroundTest).
         container.visible.value = true
         showMenu(Download.STATE_COMPLETED)
         val app = shadowOf(RuntimeEnvironment.getApplication())

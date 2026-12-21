@@ -89,7 +89,7 @@ internal class EffectQueue(private val executor: ExecutorService) {
     fun run(task: () -> Unit) {
         try {
             executor.execute {
-                try { task() } catch (e: Throwable) { android.util.Log.w("PrismEffects", "effect work failed", e) }
+                try { task() } catch (e: Throwable) { android.util.Log.w("AurixEffects", "effect work failed", e) }
             }
         } catch (_: java.util.concurrent.RejectedExecutionException) {
             // Closed: the service is gone, so there's nothing left to change.
@@ -107,7 +107,7 @@ internal class EffectQueue(private val executor: ExecutorService) {
 
     companion object {
         fun thread(): ExecutorService = Executors.newSingleThreadExecutor { r ->
-            Thread(r, "PrismEffects").apply { isDaemon = true }
+            Thread(r, "AurixEffects").apply { isDaemon = true }
         }
     }
 }
@@ -260,7 +260,7 @@ class AudioEffects(
         }.onFailure { e ->
             if (!refusedLogged) {
                 refusedLogged = true
-                android.util.Log.w("PrismEffects", "Android refused the $kind effect on session $sessionId", e)
+                android.util.Log.w("AurixEffects", "Android refused the $kind effect on session $sessionId", e)
                 AudioDiagnostics.log(
                     "effects",
                     "Android refused the $kind effect on session $sessionId (${e.message}). When every effect is refused, " +

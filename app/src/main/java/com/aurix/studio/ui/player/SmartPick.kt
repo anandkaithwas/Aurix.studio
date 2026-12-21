@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.playback.QueueKind
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -47,7 +47,7 @@ fun SmartPickButton(song: Song) {
     val source by c.queue.source.collectAsState()
     val playlist = source.originId?.takeIf { source.kind == QueueKind.PLAYLIST && c.settings.current.isLoggedIn && it.startsWith("PL") }
     Box {
-        CircleGlyph(PrismIcons.SmartShuffle, tr(R.string.smart_shuffle_pick), active = true) { open = true }
+        CircleGlyph(AurixIcons.SmartShuffle, tr(R.string.smart_shuffle_pick), active = true) { open = true }
         DropdownMenu(open, { open = false }) {
             Text(
                 tr(R.string.picked_for_this_queue_by_smart), style = MaterialTheme.typography.labelMedium,
@@ -70,12 +70,12 @@ fun SmartPickButton(song: Song) {
                         Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                     }
                 },
-                leadingIcon = { Icon(PrismIcons.PlaylistAdd, null) },
+                leadingIcon = { Icon(AurixIcons.PlaylistAdd, null) },
             )
             DropdownMenuItem(
                 { Text(tr(R.string.not_for_me)) },
                 { open = false; c.library.setDisliked(song, true); c.player.next() },
-                leadingIcon = { Icon(PrismIcons.ThumbDown, null) },
+                leadingIcon = { Icon(AurixIcons.ThumbDown, null) },
             )
         }
     }

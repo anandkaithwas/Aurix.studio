@@ -88,12 +88,12 @@ object LinkReach {
 
     /** What the listener is told when none of a Prism's addresses ([failures], one each) answered: what went wrong. */
     fun why(name: String, failures: List<Failure>): String = when {
-        failures.isEmpty() -> tr(R.string.couldn_t_reach_is_prism_open, name)
+        failures.isEmpty() -> tr(R.string.couldn_t_reach_is_aurix_open, name)
         // Something there said no: the TV's own system answered, Prism didn't.
         Failure.REFUSED in failures -> tr(R.string.link_refused, name)
         failures.all { it == Failure.NO_NETWORK } -> tr(R.string.link_other_network, name)
         // Found on this Wi-Fi a moment ago, yet nothing answers: asleep or closed, or a Wi-Fi that keeps devices apart.
         failures.any { it == Failure.TIMEOUT || it == Failure.NO_HOST } -> tr(R.string.link_no_answer, name)
-        else -> tr(R.string.couldn_t_reach_is_prism_open, name)
+        else -> tr(R.string.couldn_t_reach_is_aurix_open, name)
     }
 }

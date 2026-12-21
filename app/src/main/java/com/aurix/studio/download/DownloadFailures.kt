@@ -27,7 +27,7 @@ object DownloadFailures {
                 403 -> tr(R.string.youtube_refused_the_download_link_403)
                 404, 410 -> tr(R.string.youtube_no_longer_has_this_song, http.responseCode)
                 416 -> tr(R.string.the_saved_part_didn_t_match)
-                429 -> tr(R.string.youtube_asked_prism_to_slow_down)
+                429 -> tr(R.string.youtube_asked_aurix_to_slow_down)
                 in 500..599 -> tr(R.string.youtube_had_trouble_answering_try_again, http.responseCode)
                 else -> tr(R.string.youtube_answered_with_an_error, http.responseCode)
             }

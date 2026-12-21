@@ -43,8 +43,8 @@ import com.aurix.studio.ui.lockscreen.LockScreenSample
 import com.aurix.studio.ui.lockscreen.LockTags
 import com.aurix.studio.ui.player.LyricsLook
 import com.aurix.studio.ui.player.withWords
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTheme
 import com.aurix.studio.ui.theme.boxBlur
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -96,7 +96,7 @@ class LockScreenRenderTest {
         },
         coverShape = RoundedCornerShape(14.dp),
         playing = true, liked = true, showLike = showLike, showVolume = showVolume,
-        output = LockOutput(PrismIcons.Headphones, "Test headphones"),
+        output = LockOutput(AurixIcons.Headphones, "Test headphones"),
         position = { 84_000L }, durationMs = 202_000L, volume = { 0.6f }, time = "9:41", date = "WEDNESDAY, NOVEMBER 4",
         lyrics = lyrics,
     )
@@ -107,7 +107,7 @@ class LockScreenRenderTest {
 
     private fun show(layout: LockLayout, content: LockScreenContent, settings: AppSettings = AppSettings(themeMode = ThemeMode.DARK)) {
         compose.setContent {
-            PrismTheme(settings, artworkColor = null) {
+            AurixTheme(settings, artworkColor = null) {
                 // The phone's system bars aren't here: leave their room.
                 Box(Modifier.fillMaxSize().background(Color.Black).padding(top = 28.dp, bottom = 20.dp)) {
                     LockScreenLayout(layout, content, noActions)
@@ -189,7 +189,7 @@ class LockScreenRenderTest {
     @Test fun settingsCards() {
         val s = AppSettings(themeMode = ThemeMode.DARK, behavior = BehaviorPrefs())
         compose.setContent {
-            PrismTheme(s, artworkColor = null) {
+            AurixTheme(s, artworkColor = null) {
                 androidx.compose.foundation.layout.Row(Modifier.background(Color.Black).padding(8.dp)) {
                     LockLayout.entries.forEach { LockScreenSample(it, null, width = 90.dp, modifier = Modifier.padding(4.dp)) }
                 }

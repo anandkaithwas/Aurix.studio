@@ -32,8 +32,8 @@ import com.aurix.studio.ui.player.cardColor
 import com.aurix.studio.ui.player.lyricsLookOf
 import com.aurix.studio.ui.theme.AppFonts
 import com.aurix.studio.ui.theme.LocalAppSettings
-import com.aurix.studio.ui.theme.PrismTheme
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixTheme
+import com.aurix.studio.ui.theme.AurixTokens
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -69,7 +69,7 @@ class LyricsFrameCostTest {
         var look by androidx.compose.runtime.mutableStateOf(LyricsLook())
         compose.setContent {
             CompositionLocalProvider(LocalAppSettings provides dark) {
-                PrismTheme(dark, artworkColor = null) {
+                AurixTheme(dark, artworkColor = null) {
                     Box(Modifier.width(412.dp).background(Color(0xFF0A0A0D)).padding(12.dp)) {
                         SungLine(line, clock, style, look, axis, Modifier.fillMaxWidth())
                     }
@@ -93,7 +93,7 @@ class LyricsFrameCostTest {
             val p = LyricsLookPrefs().startFrom(st)
             st.name to lyricsLookOf(p, null, Color.White, Color.White, if (p.onCard) card else null)
         } + listOf(
-            "SWEEP_LIGHT" to lyricsLookOf(LyricsLookPrefs(motion = LyricsMotion.SWEEP, sungColor = LyricsColor.SPECTRUM), PrismTokens.spectrum(true), Color.White, Color.White, null),
+            "SWEEP_LIGHT" to lyricsLookOf(LyricsLookPrefs(motion = LyricsMotion.SWEEP, sungColor = LyricsColor.SPECTRUM), AurixTokens.spectrum(true), Color.White, Color.White, null),
             "GROW_GLOW" to lyricsLookOf(LyricsLookPrefs(halo = true), null, Color.White, Color.White, null),
         )
         val medians = LinkedHashMap<String, Double>()

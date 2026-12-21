@@ -122,7 +122,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         assertFalse("YouTube Music's history only waits when there is an account", hasRow(account))
         assertFalse("nothing brought in yet", hasRow(shapeMixes))
         assertEquals(SettingsTags.ROW_PICK, typeOf(countFrom))
-        assertEquals(t(R.string.imp_prism_plays), valueOf(countFrom))
+        assertEquals(t(R.string.imp_aurix_plays), valueOf(countFrom))
         // "A song and its video as one" is Home & Library's; "Plays in Prism · Always counted" only explained (§2.7).
         assertFalse(hasRow(t(R.string.a_song_and_its_video_as)))
         assertTrue(compose.onAllNodes(androidx.compose.ui.test.hasText(t(R.string.imp_always_counted))).fetchSemanticsNodes().isEmpty())
@@ -201,7 +201,7 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         compose.waitUntil(5_000) { hasRow(shapeMixes) }
         assertEquals("with a history brought in, its switch shows", listOf(4, 3, 4), groupSizes())
         assertEquals(SettingsTags.ROW_SWITCH, typeOf(shapeMixes))
-        assertEquals(t(R.string.imp_prism_plays), valueOf(countFrom))
+        assertEquals(t(R.string.imp_aurix_plays), valueOf(countFrom))
 
         tap(countFrom)
         assertEquals(1, sheets())
@@ -221,14 +221,14 @@ class RecommendationsHistoryPageTest : ListeningPageHarness(SettingsPageId.RECOM
         compose.waitUntil(5_000) { ImportSource.LASTFM in container.imports.counted.value }
         compose.waitForIdle()
         swipeSheetAway()
-        assertEquals(t(R.string.imp_prism_plays) + " · " + ImportSource.LASTFM.label, valueOf(countFrom))
+        assertEquals(t(R.string.imp_aurix_plays) + " · " + ImportSource.LASTFM.label, valueOf(countFrom))
         assertTrue(row(countFrom).fetchSemanticsNode().config[SettingsRowChanged])
         // Reset this page: Prism's own plays alone count again.
         val lines = resetLines(confirm = true)
         assertEquals(lines.toString(), 1, lines.size)
         compose.waitUntil(5_000) { container.imports.counted.value.isEmpty() }
         compose.waitForIdle()
-        assertEquals(t(R.string.imp_prism_plays), valueOf(countFrom))
+        assertEquals(t(R.string.imp_aurix_plays), valueOf(countFrom))
         // A source that isn't here yet leads to where it is brought in.
         tap(countFrom)
         inSheet(ImportSource.TAKEOUT.label).performSemanticsAction(SemanticsActions.OnClick)

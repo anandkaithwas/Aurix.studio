@@ -35,7 +35,7 @@ import coil3.request.SuccessResult
 import com.aurix.studio.data.lyrics.LyricLine
 import com.aurix.studio.data.lyrics.LyricWord
 import com.aurix.studio.data.prefs.AppSettings
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.tv.TvAmbientScreen
 import com.aurix.studio.ui.tv.TvArtistScreen
 import com.aurix.studio.ui.tv.TvCollectionScreen
@@ -367,14 +367,14 @@ class TvDesignTest {
         ) { TvAmbientScreen(now, "Every wave a little closer now", "21:47", drift = DpOffset(6.dp, -4.dp), accent = Color(0xFFFF4D5E)) }
 
         val groups = listOf(
-            TvSettingGroup("Account", PrismIcons.Person, listOf(TvSetting("Signed in as Alex", "alex@example.com"), TvSetting("Sign in with your phone", "Send your account from Aurix.Studio on your phone"), TvSetting("Use your phone as a remote", "Pair a phone"), TvSetting("Sign out"))),
-            TvSettingGroup("Language", PrismIcons.Translate, emptyList()),
-            TvSettingGroup("Sound", PrismIcons.Equalizer, listOf(TvSetting("Sound quality", "High"), TvSetting("Same loudness for every song", on = true, info = "Songs play at about the same loudness, so a quiet one doesn't make you reach for the remote."))),
-            TvSettingGroup("Lyrics", PrismIcons.Lyrics, emptyList()),
-            TvSettingGroup("Sing", PrismIcons.Mic, emptyList()),
-            TvSettingGroup("Ambient screen", PrismIcons.Moon, emptyList()),
-            TvSettingGroup("Text size", PrismIcons.Visible, emptyList()),
-            TvSettingGroup("About and updates", PrismIcons.Info, emptyList()),
+            TvSettingGroup("Account", AurixIcons.Person, listOf(TvSetting("Signed in as Alex", "alex@example.com"), TvSetting("Sign in with your phone", "Send your account from Aurix.Studio on your phone"), TvSetting("Use your phone as a remote", "Pair a phone"), TvSetting("Sign out"))),
+            TvSettingGroup("Language", AurixIcons.Translate, emptyList()),
+            TvSettingGroup("Sound", AurixIcons.Equalizer, listOf(TvSetting("Sound quality", "High"), TvSetting("Same loudness for every song", on = true, info = "Songs play at about the same loudness, so a quiet one doesn't make you reach for the remote."))),
+            TvSettingGroup("Lyrics", AurixIcons.Lyrics, emptyList()),
+            TvSettingGroup("Sing", AurixIcons.Mic, emptyList()),
+            TvSettingGroup("Ambient screen", AurixIcons.Moon, emptyList()),
+            TvSettingGroup("Text size", AurixIcons.Visible, emptyList()),
+            TvSettingGroup("About and updates", AurixIcons.Info, emptyList()),
         )
         shoot(
             "settings", "Settings",

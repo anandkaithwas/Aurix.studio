@@ -46,10 +46,10 @@ import com.aurix.studio.trp
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.Artwork
-import com.aurix.studio.ui.components.PrismSheet
+import com.aurix.studio.ui.components.AurixSheet
 import com.aurix.studio.ui.components.SearchField
 import com.aurix.studio.ui.screens.LocalFoldersSheet
-import com.aurix.studio.ui.screens.PrismCheck
+import com.aurix.studio.ui.screens.AurixCheck
 import com.aurix.studio.ui.screens.SectionsEditor
 import com.aurix.studio.ui.screens.SettingEntry
 import com.aurix.studio.ui.screens.SettingNeeds
@@ -58,7 +58,7 @@ import com.aurix.studio.ui.screens.ShowOption
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -155,14 +155,14 @@ internal fun mobileUsesShown(s: AppSettings): List<MobileUse> = MobileUse.entrie
 private fun usesText(uses: Set<MobileUse>): String = MobileUse.entries.filter { it in uses }.joinToString(" · ") { it.label }.ifEmpty { tr(R.string.nothing) }
 
 /** What the ⓘ says for each chip shown: the explanations of the switches the chips took over. */
-private fun usesInfo(shown: List<MobileUse>): String = tr(R.string.what_prism_may_use_mobile_data) + "\n" + shown.joinToString("\n") { use ->
+private fun usesInfo(shown: List<MobileUse>): String = tr(R.string.what_aurix_may_use_mobile_data) + "\n" + shown.joinToString("\n") { use ->
     tr(
         R.string.settings_player_chip_info, use.label,
         when (use) {
             MobileUse.VIDEOS -> tr(R.string.dd_use_videos_info)
             MobileUse.LOAD_AHEAD -> tr(R.string.off_songs_are_only_loaded_ahead_here)
             MobileUse.SMART_DOWNLOADS -> tr(R.string.about_3_8_mb_a_song)
-            MobileUse.LYRICS -> tr(R.string.off_prism_doesn_t_look_up)
+            MobileUse.LYRICS -> tr(R.string.off_aurix_doesn_t_look_up)
             MobileUse.ANIMATED_COVERS -> tr(R.string.saved_covers_play_either_way)
             MobileUse.SAVING_COVERS -> tr(R.string.otherwise_they_wait_for_wi_fi)
             MobileUse.MEASURING -> tr(R.string.normalize_volume_and_crossfade_measure_each)
@@ -434,7 +434,7 @@ private fun DdKeptPlaylistsSheet(onDismiss: () -> Unit) {
     }
     var query by remember { mutableStateOf("") }
     val shown = remember(mine, query) { if (query.isBlank()) mine else mine.filter { it.title.contains(query.trim(), ignoreCase = true) } }
-    PrismSheet(onDismiss = onDismiss) {
+    AurixSheet(onDismiss = onDismiss) {
         Text(tr(R.string.keep_playlists_downloaded), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 20.dp))
         if (mine.size > 8) SearchField(query, tr(R.string.find_a_playlist), { query = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp))
         if (mine.isEmpty()) Text(tr(R.string.no_playlists_yet), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(20.dp))
@@ -443,13 +443,13 @@ private fun DdKeptPlaylistsSheet(onDismiss: () -> Unit) {
                 val p = shown[i]
                 val on = PlaylistDownloads.keepKey(p.id) in s.behavior.keptPlaylists
                 Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Artwork(c.covers.art(p), Modifier.size(46.dp), LocalUi.current.smallArt, size = 120, placeholderIcon = PrismIcons.QueueMusic)
+                    Artwork(c.covers.art(p), Modifier.size(46.dp), LocalUi.current.smallArt, size = 120, placeholderIcon = AurixIcons.QueueMusic)
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         Text(p.title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         if (p.subtitle.isNotBlank()) Text(p.subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                    PrismCheck(on, label = p.title) { c.keptPlaylists.set(p.id, it) }
+                    AurixCheck(on, label = p.title) { c.keptPlaylists.set(p.id, it) }
                 }
             }
         }

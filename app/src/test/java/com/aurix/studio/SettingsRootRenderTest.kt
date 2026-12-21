@@ -32,7 +32,7 @@ import com.aurix.studio.ui.screens.settings.SettingsTags
 import com.aurix.studio.ui.theme.Backdrop
 import com.aurix.studio.ui.theme.BackdropLayer
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -64,7 +64,7 @@ class SettingsRootRenderTest {
         compose.setContent {
             val nav = Navigator(rememberNavController(), openPlayer = {})
             CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav) {
-                PrismTheme(settings, artworkColor = null) {
+                AurixTheme(settings, artworkColor = null) {
                     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                         if (glass) BackdropLayer(Backdrop.SPECTRUM, null, 0.35f, motion = false, modifier = Modifier.fillMaxSize())
                         CompositionLocalProvider(LocalFrosted provides glass) {

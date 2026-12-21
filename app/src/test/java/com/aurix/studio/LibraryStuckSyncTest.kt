@@ -20,7 +20,7 @@ import com.aurix.studio.ui.screens.CollectionType
 import com.aurix.studio.ui.screens.LiveCollection
 import com.aurix.studio.ui.screens.orSaved
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -88,7 +88,7 @@ class LibraryStuckSyncTest {
             compose.setContent {
                 val nav = Navigator(rememberNavController(), openPlayer = {})
                 CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav) {
-                    PrismTheme(AppSettings(), artworkColor = null) {
+                    AurixTheme(AppSettings(), artworkColor = null) {
                         CollectionContent(CollectionType.PLAYLIST, live, initialGenre = null, bottomPadding = 0.dp) { reloads++ }
                     }
                 }

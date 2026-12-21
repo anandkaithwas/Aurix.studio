@@ -2,8 +2,8 @@ package com.aurix.studio.ui.screens
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.ui.components.PrismSlider
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixSlider
+import com.aurix.studio.ui.components.AurixTextButton
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -54,10 +54,10 @@ import com.aurix.studio.data.HeadphoneEq
 import com.aurix.studio.data.friendlyMessage
 import com.aurix.studio.playback.EqProfile
 import com.aurix.studio.playback.responseDb
-import com.aurix.studio.ui.components.PrismSheet
+import com.aurix.studio.ui.components.AurixSheet
 import com.aurix.studio.ui.components.SearchField
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -105,12 +105,12 @@ fun HeadphoneCorrection() {
             out == null || !out.headphones -> Note(tr(R.string.plug_in_or_connect_your_headphones))
             binding == null -> {
                 Item(tr(R.string.not_corrected, out.name), tr(R.string.pick_these_headphones_from_thousands_measured), onClick = { picking = true }) {
-                    Icon(PrismIcons.Search, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(AurixIcons.Search, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             else -> {
                 Item(binding.profile.name, "${out.name} · ${binding.profile.source.ifBlank { "AutoEq" }}", onClick = { picking = true }) {
-                    PrismTextButton(onClick = { hq.unbind(out.key) }) { Text(tr(R.string.remove)) }
+                    AurixTextButton(onClick = { hq.unbind(out.key) }) { Text(tr(R.string.remove)) }
                 }
                 CorrectionCurve(binding.profile, binding.strength, Modifier.fillMaxWidth().height(150.dp).padding(horizontal = 16.dp, vertical = 6.dp))
                 var strength by remember(out.key) { mutableFloatStateOf(binding.strength) }
@@ -119,7 +119,7 @@ fun HeadphoneCorrection() {
                         Text(tr(R.string.strength), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                         Text("${(strength * 100).toInt()}%", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                     }
-                    PrismSlider(strength, { strength = it }, valueRange = 0f..1f, onValueChangeFinished = { hq.setStrength(out.key, strength) })
+                    AurixSlider(strength, { strength = it }, valueRange = 0f..1f, onValueChangeFinished = { hq.setStrength(out.key, strength) })
                 }
             }
         }
@@ -128,7 +128,7 @@ fun HeadphoneCorrection() {
         })
         // Corrections picked for other headphones, so they can be removed while those aren't connected.
         bindings.filterKeys { it != out?.key }.forEach { (key, b) ->
-            Item(b.deviceName, b.profile.name, onClick = {}) { PrismTextButton(onClick = { hq.unbind(key) }) { Text(tr(R.string.remove)) } }
+            Item(b.deviceName, b.profile.name, onClick = {}) { AurixTextButton(onClick = { hq.unbind(key) }) { Text(tr(R.string.remove)) } }
         }
     }
 
@@ -168,13 +168,13 @@ private fun HeadphonePicker(initial: String, onDismiss: () -> Unit, onPick: (Hea
             .onFailure { error = tr(R.string.couldn_t_load_autoeq_s_list, it.friendlyMessage()) }
         loading = false
     }
-    PrismSheet(onDismiss) { _ ->
+    AurixSheet(onDismiss) { _ ->
         Column(Modifier.padding(horizontal = 16.dp).padding(bottom = 24.dp)) {
             Text(tr(R.string.your_headphones), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, modifier = Modifier.padding(bottom = 10.dp))
             SearchField(query, tr(R.string.search_headphones_e_g_sony_wh), { query = it })
             Spacer(Modifier.height(8.dp))
             when {
-                loading -> Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) { com.aurix.studio.ui.components.PrismSpinner(Modifier.size(30.dp)) }
+                loading -> Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) { com.aurix.studio.ui.components.AurixSpinner(Modifier.size(30.dp)) }
                 error != null -> Note(error!!)
                 query.isNotBlank() && results.isEmpty() -> Note(tr(R.string.no_headphones_match_autoeq_only_has, query.trim()))
             }
@@ -185,13 +185,13 @@ private fun HeadphonePicker(initial: String, onDismiss: () -> Unit, onPick: (Hea
                             .padding(horizontal = 8.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(PrismIcons.Headphones, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Icon(AurixIcons.Headphones, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
                             Text(e.name, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Text(tr(R.string.measured_by, e.by), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                         }
-                        if (fetching == e) com.aurix.studio.ui.components.PrismSpinner(Modifier.size(20.dp), stroke = 2.dp)
+                        if (fetching == e) com.aurix.studio.ui.components.AurixSpinner(Modifier.size(20.dp), stroke = 2.dp)
                     }
                 }
             }

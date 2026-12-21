@@ -12,7 +12,7 @@ import com.aurix.studio.data.imports.MatchResult
 import com.aurix.studio.data.imports.MatchStatus
 import com.aurix.studio.data.imports.ParsedPlay
 import com.aurix.studio.data.imports.PlayStats
-import com.aurix.studio.data.imports.PrismPlays
+import com.aurix.studio.data.imports.AurixPlays
 import com.aurix.studio.data.imports.TakeoutHistory
 import com.aurix.studio.data.imports.TasteHistory
 import com.aurix.studio.data.model.AlbumRef
@@ -101,18 +101,18 @@ class ImportedHistoryTest {
 
     @Test fun replayWithImportsOffIsExactlyPrismOnly() = runBlocking {
         prismHistory()
-        val before = numbers(PrismPlays(db.plays()))
+        val before = numbers(AurixPlays(db.plays()))
         bringScrobbles()
         bringTakeout()
         matchAs("Blinding Lights", "The Weeknd", song("fHI8X4OXluQ", "Blinding Lights", "The Weeknd", 201, "After Hours"))
         matchAs("Anti-Hero", "Taylor Swift", song("ah", "Anti-Hero", "Taylor Swift", 200, "Midnights"))
-        assertEquals("Replay counting Aurix.Studio only: the same numbers as before the import", before, numbers(PrismPlays(db.plays())))
+        assertEquals("Replay counting Aurix.Studio only: the same numbers as before the import", before, numbers(AurixPlays(db.plays())))
         assertEquals("…and asked of the combined view with no source counted", before, numbers(CountedPlays(emptyList(), db.counted(), db.plays())))
     }
 
     @Test fun countingASourceAddsJustItsPlays() = runBlocking {
         prismHistory()
-        val prism = PrismPlays(db.plays())
+        val prism = AurixPlays(db.plays())
         val prismMs = prism.totalMs(0, Long.MAX_VALUE)
         bringScrobbles()
         matchAs("Blinding Lights", "The Weeknd", song("fHI8X4OXluQ", "Blinding Lights", "The Weeknd", 201, "After Hours"))
@@ -162,7 +162,7 @@ class ImportedHistoryTest {
         assertEquals("Blinding Lights at 10:10 is Aurix.Studio's play that ended 10:13", 1, stats.prismsOwn)
         assertEquals(2, stats.stored)
         val takeout = CountedPlays(listOf(ImportSource.TAKEOUT), db.counted(), db.plays())
-        val prismMs = PrismPlays(db.plays()).totalMs(0, Long.MAX_VALUE)
+        val prismMs = AurixPlays(db.plays()).totalMs(0, Long.MAX_VALUE)
         assertEquals("estimated plays count once their song is known", prismMs, takeout.totalMs(0, Long.MAX_VALUE))
         matchAs("Africa", "TOTO", song("qDLJ3pUZm9A", "Africa", "TOTO", 295, "Toto IV"))
         assertEquals("held to the song's length (it was the 10-minute cap)", prismMs + 295_000, takeout.totalMs(0, Long.MAX_VALUE))

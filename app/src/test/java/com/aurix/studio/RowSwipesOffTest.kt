@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.ui.components.SwipeToQueue
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -46,7 +46,7 @@ class RowSwipesOffTest {
         // The page's own measure of a dp (Prism's themes can scale it).
         var density = Density(1f)
         compose.setContent {
-            PrismTheme(settings(rowSwipes), artworkColor = null) {
+            AurixTheme(settings(rowSwipes), artworkColor = null) {
                 density = LocalDensity.current
                 SwipeToQueue({ got += it }) { Box(Modifier.fillMaxWidth().height(64.dp).testTag("row")) }
             }

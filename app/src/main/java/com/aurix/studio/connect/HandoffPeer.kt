@@ -38,27 +38,27 @@ interface HandoffLocal {
     /** The other device has it now: fade out and pause. */
     fun stepAside()
     /** A remote's button; null when done, else why not. */
-    fun remote(key: RemoteKey, value: Long): String? = tr(R.string.both_devices_need_the_latest_prism)
+    fun remote(key: RemoteKey, value: Long): String? = tr(R.string.both_devices_need_the_latest_aurix)
     /** What's playing here, for a remote. */
     fun nowPlaying(): RemoteNow? = null
     /** Songs from [from] for this queue; null when added, else why not. */
-    fun addSongs(songs: List<Song>, next: Boolean, from: String): String? = tr(R.string.both_devices_need_the_latest_prism)
+    fun addSongs(songs: List<Song>, next: Boolean, from: String): String? = tr(R.string.both_devices_need_the_latest_aurix)
     /** [from]'s YouTube Music sign-in, to use here; null when signed in. */
-    fun signIn(values: Map<String, String>, account: String, from: String): String? = tr(R.string.both_devices_need_the_latest_prism)
+    fun signIn(values: Map<String, String>, account: String, from: String): String? = tr(R.string.both_devices_need_the_latest_aurix)
     /** A Look from [from] to use here; null when it's on. */
-    fun useLook(code: String, from: String): String? = tr(R.string.both_devices_need_the_latest_prism)
+    fun useLook(code: String, from: String): String? = tr(R.string.both_devices_need_the_latest_aurix)
 
     /**
      * "Bring your Prism" ([BringTransfer]): [from] (a paired phone) wants to bring [size] bytes here. Null to take it,
      * else why not (only a TV takes one, one at a time).
      */
-    fun bringStarting(from: String, size: Long): String? = tr(R.string.both_devices_need_the_latest_prism)
+    fun bringStarting(from: String, size: Long): String? = tr(R.string.both_devices_need_the_latest_aurix)
     /** [got] of [total] bytes have come. */
     fun bringProgress(from: String, got: Long, total: Long) = Unit
     /** Where what comes is written while it comes (deleted after, whatever happens). */
     fun bringScratch(): java.io.File = java.io.File.createTempFile("bring", ".zip")
     /** Everything came and checked out: [file] is merged in here. Null once it is, else why not. */
-    fun bringArrived(file: java.io.File, from: String): String? = tr(R.string.both_devices_need_the_latest_prism)
+    fun bringArrived(file: java.io.File, from: String): String? = tr(R.string.both_devices_need_the_latest_aurix)
     /** The transfer is over: [ok] when it was merged in; otherwise nothing here changed. */
     fun bringEnded(from: String, ok: Boolean) = Unit
 
@@ -66,7 +66,7 @@ interface HandoffLocal {
      * Playing along with [from] (a paired phone, 1.8.0): null to start, else why not (only a TV does). Then [follow]
      * runs for as long as the connection lasts.
      */
-    fun followStart(from: String): String? = tr(R.string.both_devices_need_the_latest_prism)
+    fun followStart(from: String): String? = tr(R.string.both_devices_need_the_latest_aurix)
     /** Plays along with [from] over [link], from [first] on ([TvFollower]); blocking. */
     fun follow(link: HLink, first: FollowState, from: String) = Unit
 }
@@ -107,7 +107,7 @@ sealed interface HandoffRequest {
 
 /** What a caller expects of the device it reaches. */
 data class HandoffExpect(
-    /** Its device id ([PrismDevice.id]): anyone else answering at that address is refused. */
+    /** Its device id ([AurixDevice.id]): anyone else answering at that address is refused. */
     val device: String? = null,
     /** Pair again even though a key is kept (the other side refused it); the kept key goes only once a new one works. */
     val repair: Boolean = false,
@@ -162,7 +162,7 @@ class HandoffPeer(
         val hello = link.read() as? HMsg.Hello ?: return
         val theirKey = LinkKeys.unhex(hello.key)
         if (hello.version != Handoff.VERSION || theirKey?.size != 32 || hello.nonce.length != 32) {
-            link.send(HMsg.Denied(tr(R.string.both_devices_need_the_latest_prism))); return
+            link.send(HMsg.Denied(tr(R.string.both_devices_need_the_latest_aurix))); return
         }
         val them = hello.name.trim().take(60).ifBlank { tr(R.string.another_device) }
         val mine = X25519.newPrivateKey()
@@ -281,7 +281,7 @@ class HandoffPeer(
             else -> return HandoffResult.Failed(tr(R.string.it_didn_t_answer))
         }
         val them = ch.name.trim().take(60).ifBlank { tr(R.string.the_other_device) }
-        val theirKey = LinkKeys.unhex(ch.key)?.takeIf { it.size == 32 } ?: return HandoffResult.Failed(tr(R.string.both_devices_need_the_latest_prism))
+        val theirKey = LinkKeys.unhex(ch.key)?.takeIf { it.size == 32 } ?: return HandoffResult.Failed(tr(R.string.both_devices_need_the_latest_aurix))
         val shared = X25519.shared(mine, theirKey) ?: return HandoffResult.Failed(tr(R.string.it_didn_t_answer))
         // Someone else answering where the expected device was (another device, or one pretending).
         if (expect.device != null && ch.device != expect.device) return HandoffResult.Failed(tr(R.string.didn_t_answer, them))

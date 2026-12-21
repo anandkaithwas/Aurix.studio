@@ -84,7 +84,7 @@ class HomeCache(dir: File) {
     private data class KeptPicks(val day: String, val account: String, val songs: List<Song>)
 
     private companion object {
-        const val TAG = "PrismHome"
+        const val TAG = "AurixHome"
     }
 }
 

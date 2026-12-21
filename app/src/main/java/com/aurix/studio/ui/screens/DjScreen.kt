@@ -48,16 +48,16 @@ import com.aurix.studio.tr
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.Artwork
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismChip
-import com.aurix.studio.ui.components.PrismOutlinedButton
-import com.aurix.studio.ui.components.PrismProgressBar
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixChip
+import com.aurix.studio.ui.components.AurixOutlinedButton
+import com.aurix.studio.ui.components.AurixProgressBar
 import com.aurix.studio.ui.components.SubPage
 import com.aurix.studio.ui.player.rememberPositionState
 import com.aurix.studio.ui.player.rememberVisualizer
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.theme.Studio
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -248,11 +248,11 @@ private fun SetControls(s: DjScreenState, act: DjScreenActions, modifier: Modifi
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error,
         ) else if (!s.on) Quiet(tr(R.string.dj_start_info))
         // Something is playing without it: the same key, under the console, whose transport is in use.
-        if (!s.on && !s.idle) PrismButton(onClick = act.start, Modifier.testTag("aiDjStart")) { Label(PrismIcons.Play, tr(R.string.dj_start)) }
+        if (!s.on && !s.idle) AurixButton(onClick = act.start, Modifier.testTag("aiDjStart")) { Label(AurixIcons.Play, tr(R.string.dj_start)) }
         if (s.on) {
             if (s.progress != null && s.progress.all > 0) Text(DjStatus.of(s.progress), Modifier.testTag("aiDjStatus"), style = MaterialTheme.typography.bodyMedium)
-            if (s.progress != null && s.progress.looked < s.progress.all) PrismProgressBar({ (s.progress.looked.toFloat() / s.progress.all).coerceIn(0f, 1f) }, Modifier.fillMaxWidth())
-            if (s.upcoming.size >= MIN_SET) PrismOutlinedButton(onClick = act.newSet) { Label(PrismIcons.Shuffle, tr(R.string.dj_screen_new_set)) }
+            if (s.progress != null && s.progress.looked < s.progress.all) AurixProgressBar({ (s.progress.looked.toFloat() / s.progress.all).coerceIn(0f, 1f) }, Modifier.fillMaxWidth())
+            if (s.upcoming.size >= MIN_SET) AurixOutlinedButton(onClick = act.newSet) { Label(AurixIcons.Shuffle, tr(R.string.dj_screen_new_set)) }
         }
         ReadOver(s.mobileData, act.setMobileData)
     }
@@ -265,8 +265,8 @@ internal fun ReadOver(mobileData: Boolean, set: (Boolean) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(tr(R.string.dj_data_title), style = MaterialTheme.typography.titleSmall)
         androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            PrismChip(mobileData, { set(true) }, tr(R.string.dj_data_any), Modifier.testTag("aiDjAnyData"))
-            PrismChip(!mobileData, { set(false) }, tr(R.string.dj_data_wifi), Modifier.testTag("aiDjWifiOnly"))
+            AurixChip(mobileData, { set(true) }, tr(R.string.dj_data_any), Modifier.testTag("aiDjAnyData"))
+            AurixChip(!mobileData, { set(false) }, tr(R.string.dj_data_wifi), Modifier.testTag("aiDjWifiOnly"))
         }
         Quiet(tr(R.string.dj_data_info))
     }
@@ -276,8 +276,8 @@ internal fun ReadOver(mobileData: Boolean, set: (Boolean) -> Unit) {
 @Composable
 private fun MakeKeys(act: DjScreenActions, modifier: Modifier) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        MakeKey(PrismIcons.Blend, tr(R.string.mashup_title), tr(R.string.mashup_info), "aiDjMashup", act.mashup)
-        MakeKey(PrismIcons.Video, tr(R.string.video_dj), tr(R.string.video_dj_info), "aiDjVideo", act.video)
+        MakeKey(AurixIcons.Blend, tr(R.string.mashup_title), tr(R.string.mashup_info), "aiDjMashup", act.mashup)
+        MakeKey(AurixIcons.Video, tr(R.string.video_dj), tr(R.string.video_dj_info), "aiDjVideo", act.video)
     }
 }
 
@@ -294,7 +294,7 @@ private fun MakeKey(icon: ImageVector, title: String, info: String, tag: String,
             Text(title, style = MaterialTheme.typography.titleMedium, color = Studio.INK)
             Text(info, style = MaterialTheme.typography.bodySmall, color = Studio.QUIET)
         }
-        Icon(PrismIcons.ChevronRight, null, Modifier.size(22.dp), tint = Studio.QUIET)
+        Icon(AurixIcons.ChevronRight, null, Modifier.size(22.dp), tint = Studio.QUIET)
     }
 }
 

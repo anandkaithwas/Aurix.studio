@@ -33,7 +33,7 @@ import com.aurix.studio.ui.components.LocatePlayingRow
 import com.aurix.studio.ui.components.LocateState
 import com.aurix.studio.ui.components.SongRowPlaces
 import com.aurix.studio.ui.components.locatePulse
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -66,7 +66,7 @@ class LocatePlayingTest {
     /** A page as a playlist's is built: a header and Play above the songs, the rows counted as the list is made. */
     private fun show(playingId: String?, button: Boolean, still: Boolean = false, shown: List<Song> = songs, playingVideoId: String? = null) {
         compose.setContent {
-            PrismTheme(settings(button, still), artworkColor = null) {
+            AurixTheme(settings(button, still), artworkColor = null) {
                 val state = remember { LocateState() }.also { locate = it }
                 val lazy = rememberLazyListState().also { list = it }
                 val places = remember { SongRowPlaces() }
@@ -121,7 +121,7 @@ class LocatePlayingTest {
     @Test fun aPageLeavingAfterTheNextOneCameLeavesItsWayThere() {
         var pages by mutableStateOf(listOf("songs"))
         compose.setContent {
-            PrismTheme(settings(button = false, still = false), artworkColor = null) {
+            AurixTheme(settings(button = false, still = false), artworkColor = null) {
                 val state = remember { LocateState() }.also { locate = it }
                 Box(Modifier.fillMaxSize()) {
                     for (p in pages) key(p) {

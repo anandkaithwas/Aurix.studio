@@ -4,9 +4,9 @@ import com.aurix.studio.R
 import com.aurix.studio.tr
 import com.aurix.studio.trp
 import androidx.compose.foundation.border
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismTextButton
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixTextButton
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.data.friendlyMessage
 import com.aurix.studio.data.prefs.LibraryTile
 import androidx.compose.foundation.verticalScroll
@@ -152,8 +152,8 @@ internal fun HistoryUndoBar(
             ) {
                 Text(tr(R.string.removed_from_history), Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodyMedium, color = ink, maxLines = 1)
                 Spacer(Modifier.width(8.dp))
-                PrismTextButton({ onUndo(r) }) {
-                    androidx.compose.material3.Icon(PrismIcons.Undo, null, Modifier.size(16.dp), tint = action)
+                AurixTextButton({ onUndo(r) }) {
+                    androidx.compose.material3.Icon(AurixIcons.Undo, null, Modifier.size(16.dp), tint = action)
                     Spacer(Modifier.width(6.dp))
                     Text(tr(R.string.undo), color = action)
                 }
@@ -316,11 +316,11 @@ fun LibraryScreen(bottomPadding: Dp) {
     // lists are read as they are now; YouTube's are loaded whole once per session.
     var songsFrom by remember { mutableStateOf(com.aurix.studio.data.SongsFrom.decode(c.library.sortOf(com.aurix.studio.data.SongsFrom.KEY))) }
     val fromLoaded by androidx.compose.runtime.produceState(emptyMap<String, List<com.aurix.studio.data.model.Song>>(), songsFrom.playlists) {
-        songsFrom.playlists.filter { !com.aurix.studio.data.PrismLibrary.isPrismList(it) }.forEach { id ->
+        songsFrom.playlists.filter { !com.aurix.studio.data.AurixLibrary.isPrismList(it) }.forEach { id ->
             c.playlistSongs.songs(id)?.let { value = value + (id to it) }
         }
     }
-    val fromLoading = songsFrom.playlists.any { !com.aurix.studio.data.PrismLibrary.isPrismList(it) && it !in fromLoaded }
+    val fromLoading = songsFrom.playlists.any { !com.aurix.studio.data.AurixLibrary.isPrismList(it) && it !in fromLoaded }
     val songsBase = remember(liked, songsFrom, prismLists, fromLoaded) {
         if (songsFrom.isDefault) liked
         else com.aurix.studio.data.SongsFrom.merge(liked, songsFrom.playlists.map { id -> prismLists.firstOrNull { it.id == id }?.songs ?: fromLoaded[id].orEmpty() }, songsFrom)
@@ -392,7 +392,7 @@ fun LibraryScreen(bottomPadding: Dp) {
     // #653: kept copies brought over from YouTube Music stay hidden while the original is in the signed-in account.
     val accountProfile by c.account.profile.collectAsState()
     val shadowedCopies = remember(accountProfile, playlists, settings.isLoggedIn) {
-        com.aurix.studio.data.PrismAccount.shadowedCopies(
+        com.aurix.studio.data.AurixAccount.shadowedCopies(
             accountProfile?.brought.orEmpty(),
             playlists.mapTo(HashSet()) { it.id },
             settings.isLoggedIn,
@@ -506,19 +506,19 @@ fun LibraryScreen(bottomPadding: Dp) {
     Column(Modifier.fillMaxSize()) {
         com.aurix.studio.ui.components.ScreenHeader(tr(R.string.library)) {
             // All of the library at once, with filters (1.8.3).
-            com.aurix.studio.ui.components.RoundAction(PrismIcons.Search, tr(R.string.search_your_library), Modifier.testTag("librarySearch")) { nav.go(Routes.librarySearch()) }
+            com.aurix.studio.ui.components.RoundAction(AurixIcons.Search, tr(R.string.search_your_library), Modifier.testTag("librarySearch")) { nav.go(Routes.librarySearch()) }
             if (settings.isLoggedIn) {
-                if (sync == SyncState.SYNCING) Box(Modifier.size(42.dp), contentAlignment = Alignment.Center) { com.aurix.studio.ui.components.PrismSpinner(Modifier.size(22.dp), stroke = 2.dp) }
-                else com.aurix.studio.ui.components.RoundAction(PrismIcons.Sync, tr(R.string.sync_with_youtube_music)) { scope.launch { c.library.sync() } }
+                if (sync == SyncState.SYNCING) Box(Modifier.size(42.dp), contentAlignment = Alignment.Center) { com.aurix.studio.ui.components.AurixSpinner(Modifier.size(22.dp), stroke = 2.dp) }
+                else com.aurix.studio.ui.components.RoundAction(AurixIcons.Sync, tr(R.string.sync_with_youtube_music)) { scope.launch { c.library.sync() } }
             }
             // Pick and order the Playlists tab's tiles (it was a tile of its own at the end of them until 1.7.5).
-            com.aurix.studio.ui.components.RoundAction(PrismIcons.Edit, tr(R.string.edit_tiles)) { editingTiles = true }
+            com.aurix.studio.ui.components.RoundAction(AurixIcons.Edit, tr(R.string.edit_tiles)) { editingTiles = true }
             // This tab's own view (1.7.6); the others keep theirs.
             if (viewTab != null) com.aurix.studio.ui.components.RoundAction(
-                if (asList) PrismIcons.Customize else PrismIcons.Queue,
+                if (asList) AurixIcons.Customize else AurixIcons.Queue,
                 if (asList) tr(R.string.show_as_grid) else tr(R.string.show_as_list),
             ) { c.settings.setLibraryTabView(viewTab.name, if (asList) com.aurix.studio.data.prefs.LibraryView.GRID else com.aurix.studio.data.prefs.LibraryView.LIST) }
-            if (com.aurix.studio.data.prefs.NavTab.SETTINGS !in settings.navTabs) com.aurix.studio.ui.components.RoundAction(PrismIcons.SettingsFilled, tr(R.string.settings)) { nav.go(Routes.SETTINGS) }
+            if (com.aurix.studio.data.prefs.NavTab.SETTINGS !in settings.navTabs) com.aurix.studio.ui.components.RoundAction(AurixIcons.SettingsFilled, tr(R.string.settings)) { nav.go(Routes.SETTINGS) }
         }
         PagerChips(tabs.map { it.label }, pager)
 
@@ -569,7 +569,7 @@ fun LibraryScreen(bottomPadding: Dp) {
             }
             fun androidx.compose.foundation.lazy.grid.LazyGridScope.nothingFound(tabName: String, query: String) {
                 item(key = "none", span = { GridItemSpan(maxLineSpan) }) {
-                    EmptyState(PrismIcons.Search, tr(R.string.no_matches), tr(R.string.nothing_in_matches, tabName, query.trim()) + ".")
+                    EmptyState(AurixIcons.Search, tr(R.string.no_matches), tr(R.string.nothing_in_matches, tabName, query.trim()) + ".")
                 }
             }
             // What the slider's bubble says for each row (#376): the letter when the list goes by name, else its place.
@@ -628,13 +628,13 @@ fun LibraryScreen(bottomPadding: Dp) {
                         if (!settings.isLoggedIn) {
                             // Without an account the library is still the listener's own, kept on the phone.
                             when (tab) {
-                                LibTab.SONGS -> EmptyState(PrismIcons.HeartFilled, tr(R.string.no_liked_songs_yet), tr(R.string.tap_the_heart_on_the_player))
-                                LibTab.ALBUMS -> EmptyState(PrismIcons.Album, tr(R.string.no_albums_yet), tr(R.string.tap_the_bookmark_on_an_album))
-                                else -> EmptyState(PrismIcons.Person, tr(R.string.no_artists_yet), tr(R.string.star_an_artist_on_their_page))
+                                LibTab.SONGS -> EmptyState(AurixIcons.HeartFilled, tr(R.string.no_liked_songs_yet), tr(R.string.tap_the_heart_on_the_player))
+                                LibTab.ALBUMS -> EmptyState(AurixIcons.Album, tr(R.string.no_albums_yet), tr(R.string.tap_the_bookmark_on_an_album))
+                                else -> EmptyState(AurixIcons.Person, tr(R.string.no_artists_yet), tr(R.string.star_an_artist_on_their_page))
                             }
-                            PrismTextButton(onClick = { nav.go(Routes.LOGIN) }) { Text(tr(R.string.or_sign_in_to_sync_your)) }
+                            AurixTextButton(onClick = { nav.go(Routes.LOGIN) }) { Text(tr(R.string.or_sign_in_to_sync_your)) }
                         } else {
-                            EmptyState(PrismIcons.LibraryFilled, tr(R.string.nothing_here_yet), tr(R.string.like_or_download_songs_or_star))
+                            EmptyState(AurixIcons.LibraryFilled, tr(R.string.nothing_here_yet), tr(R.string.like_or_download_songs_or_star))
                         }
                     }
                 }
@@ -646,39 +646,39 @@ fun LibraryScreen(bottomPadding: Dp) {
                         fun tile(key: String, body: @Composable () -> Unit) { tiles += key to body }
                         settings.library.tiles.forEach { t ->
                             when (t) {
-                                LibraryTile.LIKED -> tile("tile-liked") { Crate(tr(R.string.liked_songs), com.aurix.studio.data.model.songCount(liked.size), PrismIcons.HeartFilled, art = c.covers.custom("liked"), onLongClick = { menu(com.aurix.studio.ui.components.Playable.Liked) }) { nav.go(Routes.liked()) } }
-                                LibraryTile.DOWNLOADS -> tile("tile-downloads") { Crate(tr(R.string.downloads), com.aurix.studio.data.model.songCount(dls.values.count { it.state == androidx.media3.exoplayer.offline.Download.STATE_COMPLETED }), PrismIcons.DownloadDone, onLongClick = { menu(com.aurix.studio.ui.components.Playable.Downloads) }) { nav.go(Routes.DOWNLOADS) } }
+                                LibraryTile.LIKED -> tile("tile-liked") { Crate(tr(R.string.liked_songs), com.aurix.studio.data.model.songCount(liked.size), AurixIcons.HeartFilled, art = c.covers.custom("liked"), onLongClick = { menu(com.aurix.studio.ui.components.Playable.Liked) }) { nav.go(Routes.liked()) } }
+                                LibraryTile.DOWNLOADS -> tile("tile-downloads") { Crate(tr(R.string.downloads), com.aurix.studio.data.model.songCount(dls.values.count { it.state == androidx.media3.exoplayer.offline.Download.STATE_COMPLETED }), AurixIcons.DownloadDone, onLongClick = { menu(com.aurix.studio.ui.components.Playable.Downloads) }) { nav.go(Routes.DOWNLOADS) } }
                                 LibraryTile.LOCAL -> tile("tile-local") {
                                     Crate(
                                         tr(R.string.local_files), if (localTracks.isEmpty()) tr(R.string.music_files_on_this_phone) else com.aurix.studio.data.model.songCount(localTracks.size),
-                                        PrismIcons.Phone,
+                                        AurixIcons.Phone,
                                     ) { nav.go(Routes.LOCAL) }
                                 }
-                                LibraryTile.DJ -> tile("tile-dj") { Crate(tr(R.string.dj_screen_title), tr(R.string.dj_screen_subtitle), PrismIcons.Turntable) { nav.go(Routes.DJ) } }
+                                LibraryTile.DJ -> tile("tile-dj") { Crate(tr(R.string.dj_screen_title), tr(R.string.dj_screen_subtitle), AurixIcons.Turntable) { nav.go(Routes.DJ) } }
                                 LibraryTile.HISTORY -> tile("tile-history") {
-                                    Crate(tr(R.string.history), tr(R.string.everything_you_ve_played), PrismIcons.History) {
+                                    Crate(tr(R.string.history), tr(R.string.everything_you_ve_played), AurixIcons.History) {
                                         scope.launch { pager.animateScrollToPage(LibTab.HISTORY.ordinal) }
                                     }
                                 }
                                 // No Podcasts tile for now (to revisit in a later update); the tile stays in stored layouts.
                                 LibraryTile.PODCASTS -> Unit
-                                LibraryTile.TOGETHER -> tile("tile-together") { Crate(tr(R.string.listen_together), tr(R.string.with_friends_on_the_same_wi), PrismIcons.Groups) { nav.go(Routes.TOGETHER) } }
-                                LibraryTile.BLEND -> tile("tile-blend") { Crate(tr(R.string.blend), tr(R.string.a_playlist_of_two_tastes), PrismIcons.Blend) { nav.go(Routes.BLENDS) } }
-                                LibraryTile.RECOGNIZED -> tile("tile-recognized") { Crate(tr(R.string.recognized), tr(R.string.songs_found_by_listening), PrismIcons.Recognize) { nav.go(Routes.RECOGNIZED) } }
-                                LibraryTile.NEW_PLAYLIST -> tile("tile-new") { Crate(tr(R.string.new_playlist), if (settings.isLoggedIn) tr(R.string.make_one_on_youtube_music) else tr(R.string.kept_on_this_phone), PrismIcons.Add) { creating = true } }
-                                LibraryTile.IMPORT -> if (settings.isLoggedIn) tile("tile-import") { Crate(tr(R.string.import_playlists), tr(R.string.from_apple_music_short), PrismIcons.PlaylistAdd) { nav.go(Routes.IMPORT) } }
+                                LibraryTile.TOGETHER -> tile("tile-together") { Crate(tr(R.string.listen_together), tr(R.string.with_friends_on_the_same_wi), AurixIcons.Groups) { nav.go(Routes.TOGETHER) } }
+                                LibraryTile.BLEND -> tile("tile-blend") { Crate(tr(R.string.blend), tr(R.string.a_playlist_of_two_tastes), AurixIcons.Blend) { nav.go(Routes.BLENDS) } }
+                                LibraryTile.RECOGNIZED -> tile("tile-recognized") { Crate(tr(R.string.recognized), tr(R.string.songs_found_by_listening), AurixIcons.Recognize) { nav.go(Routes.RECOGNIZED) } }
+                                LibraryTile.NEW_PLAYLIST -> tile("tile-new") { Crate(tr(R.string.new_playlist), if (settings.isLoggedIn) tr(R.string.make_one_on_youtube_music) else tr(R.string.kept_on_this_phone), AurixIcons.Add) { creating = true } }
+                                LibraryTile.IMPORT -> if (settings.isLoggedIn) tile("tile-import") { Crate(tr(R.string.import_playlists), tr(R.string.from_apple_music_short), AurixIcons.PlaylistAdd) { nav.go(Routes.IMPORT) } }
                                 // Only for an account with uploads (#332): for anyone else there's nothing behind it.
-                                LibraryTile.UPLOADS -> if (settings.isLoggedIn && hasUploads) tile("tile-uploads") { Crate(tr(R.string.uploads), tr(R.string.uploads_tile_subtitle), PrismIcons.Upload) { nav.go(Routes.UPLOADS) } }
+                                LibraryTile.UPLOADS -> if (settings.isLoggedIn && hasUploads) tile("tile-uploads") { Crate(tr(R.string.uploads), tr(R.string.uploads_tile_subtitle), AurixIcons.Upload) { nav.go(Routes.UPLOADS) } }
                                 // #565: the Artists tab from the top of Library, only while there are artists.
                                 LibraryTile.ARTISTS -> if (artists.isNotEmpty()) tile("tile-artists") {
                                     Box(Modifier.testTag("tile-artists"), propagateMinConstraints = true) {
                                         Crate(
                                             tr(R.string.your_artists), if (settings.library.subtitles) trp(R.plurals.n_artists, artists.size) else "",
-                                            PrismIcons.Person,
+                                            AurixIcons.Person,
                                         ) { scope.launch { pager.animateScrollToPage(LibTab.ARTISTS.ordinal) } }
                                     }
                                 }
-                                LibraryTile.SAVED -> tile("tile-saved") { Crate(tr(R.string.saved_while_playing), tr(R.string.saved_while_playing_tile), PrismIcons.DownloadDone) { nav.go(Routes.SAVED) } }
+                                LibraryTile.SAVED -> tile("tile-saved") { Crate(tr(R.string.saved_while_playing), tr(R.string.saved_while_playing_tile), AurixIcons.DownloadDone) { nav.go(Routes.SAVED) } }
                             }
                         }
                         // As a list the crates still stand two by two; as a grid they take the grid's own columns.
@@ -693,11 +693,11 @@ fun LibraryScreen(bottomPadding: Dp) {
                         }
                       }
                       val folderTile: @Composable (com.aurix.studio.data.PlaylistFolder) -> Unit = { f ->
-                            val first = f.playlists.firstNotNullOfOrNull { id -> myPlaylists.firstOrNull { com.aurix.studio.data.PrismLibrary.samePlaylist(it.id, id) } }
+                            val first = f.playlists.firstNotNullOfOrNull { id -> myPlaylists.firstOrNull { com.aurix.studio.data.AurixLibrary.samePlaylist(it.id, id) } }
                             Box(Modifier.testTag("folder:${f.id}")) {
                                 ShortcutTile(
                                     f.name, if (!settings.library.subtitles) "" else trp(R.plurals.folder_n_playlists, f.playlists.size),
-                                    PrismIcons.Folder, asList, art = first?.let { c.covers.art(it) }, onLongClick = { folderMenu = f },
+                                    AurixIcons.Folder, asList, art = first?.let { c.covers.art(it) }, onLongClick = { folderMenu = f },
                                 ) { nav.go(Routes.folder(f.id)) }
                             }
                       }
@@ -712,8 +712,8 @@ fun LibraryScreen(bottomPadding: Dp) {
                         // Signed out: playlists made here are kept on the phone; signing in brings YouTube Music's too.
                         if (!settings.isLoggedIn && myPlaylists.isEmpty() ) item(span = { GridItemSpan(maxLineSpan) }) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                EmptyState(PrismIcons.QueueMusic, tr(R.string.your_playlists), tr(R.string.make_one_with_new_playlist_or))
-                                PrismTextButton(onClick = { nav.go(Routes.LOGIN) }) { Text(tr(R.string.or_sign_in_to_bring_your)) }
+                                EmptyState(AurixIcons.QueueMusic, tr(R.string.your_playlists), tr(R.string.make_one_with_new_playlist_or))
+                                AurixTextButton(onClick = { nav.go(Routes.LOGIN) }) { Text(tr(R.string.or_sign_in_to_bring_your)) }
                             }
                         }
                         item(span = { GridItemSpan(maxLineSpan) }) {
@@ -728,34 +728,34 @@ fun LibraryScreen(bottomPadding: Dp) {
                             }
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.keepsTouchRoom().horizontalScroll(androidx.compose.foundation.rememberScrollState()).padding(start = 8.dp, top = 4.dp, bottom = 4.dp)) {
                                 // A playlist from a link (H7), without YouTube's share menu.
-                                if (!rearranging) com.aurix.studio.ui.components.PrismChip(false, { openingLink = true }, tr(R.string.open_a_link), icon = PrismIcons.Link)
+                                if (!rearranging) com.aurix.studio.ui.components.AurixChip(false, { openingLink = true }, tr(R.string.open_a_link), icon = AurixIcons.Link)
                                 // A folder with nothing in it yet: until now one could only be made while moving a playlist.
-                                if (!rearranging) com.aurix.studio.ui.components.PrismChip(false, { newFolder = true }, tr(R.string.new_folder), icon = PrismIcons.Folder)
+                                if (!rearranging) com.aurix.studio.ui.components.AurixChip(false, { newFolder = true }, tr(R.string.new_folder), icon = AurixIcons.Folder)
                                 // 1.8.3: a playlist made of rules, kept up to date by itself.
-                                if (!rearranging) com.aurix.studio.ui.components.PrismChip(false, { newSmart = true }, tr(R.string.smart_playlist), Modifier.testTag("newSmart"), icon = PrismIcons.SmartShuffle)
-                                if (LibraryViews.mayRearrange(myPlaylists.size, onlyHidden, onlyFolders, onlyDownloadedLists)) com.aurix.studio.ui.components.PrismChip(
+                                if (!rearranging) com.aurix.studio.ui.components.AurixChip(false, { newSmart = true }, tr(R.string.smart_playlist), Modifier.testTag("newSmart"), icon = AurixIcons.SmartShuffle)
+                                if (LibraryViews.mayRearrange(myPlaylists.size, onlyHidden, onlyFolders, onlyDownloadedLists)) com.aurix.studio.ui.components.AurixChip(
                                     rearranging,
                                     {
                                         if (!rearranging) saveOrder(sortedPlaylists)
                                         rearranging = !rearranging
                                     },
                                     if (rearranging) tr(R.string.done) else tr(R.string.rearrange),
-                                    icon = if (rearranging) PrismIcons.Check else PrismIcons.SwapVertical,
+                                    icon = if (rearranging) AurixIcons.Check else AurixIcons.SwapVertical,
                                 )
                                 // L4: only the folders.
-                                if (!rearranging && folders.isNotEmpty()) com.aurix.studio.ui.components.PrismChip(
+                                if (!rearranging && folders.isNotEmpty()) com.aurix.studio.ui.components.AurixChip(
                                     onlyFolders, { showingFolders = !onlyFolders; showingHidden = false; showingDownloaded = false }, tr(R.string.folders),
-                                    Modifier.testTag("onlyFolders"), icon = PrismIcons.Folder,
+                                    Modifier.testTag("onlyFolders"), icon = AurixIcons.Folder,
                                 )
                                 // #537: only the playlists with downloads.
-                                if (!rearranging && anyDownloads) com.aurix.studio.ui.components.PrismChip(
+                                if (!rearranging && anyDownloads) com.aurix.studio.ui.components.AurixChip(
                                     onlyDownloadedLists, { showingDownloaded = !onlyDownloadedLists; showingHidden = false; showingFolders = false }, tr(R.string.downloaded),
-                                    Modifier.testTag("downloadedPlaylists"), icon = PrismIcons.DownloadDone,
+                                    Modifier.testTag("downloadedPlaylists"), icon = AurixIcons.DownloadDone,
                                 )
                                 // L7: last, and only while something is hidden.
-                                if (!rearranging && hiddenCount > 0) com.aurix.studio.ui.components.PrismChip(
+                                if (!rearranging && hiddenCount > 0) com.aurix.studio.ui.components.AurixChip(
                                     onlyHidden, { showingHidden = !onlyHidden; showingFolders = false; showingDownloaded = false }, tr(R.string.hidden_n, hiddenCount),
-                                    Modifier.testTag("hiddenPlaylists"), icon = PrismIcons.Hidden,
+                                    Modifier.testTag("hiddenPlaylists"), icon = AurixIcons.Hidden,
                                 )
                             }
                             }
@@ -789,16 +789,16 @@ fun LibraryScreen(bottomPadding: Dp) {
                         // Where the songs come from (1.8.3, #382): liked songs, and playlists of the listener's choosing.
                         item(span = { GridItemSpan(maxLineSpan) }, key = "songsFrom") {
                             Row(Modifier.keepsTouchRoom().padding(horizontal = 12.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                                com.aurix.studio.ui.components.PrismChip(
+                                com.aurix.studio.ui.components.AurixChip(
                                     !activeSongsFrom.isDefault, { choosingFrom = true }, songsFromLabel(activeSongsFrom),
-                                    Modifier.testTag("songsFrom"), icon = PrismIcons.QueueMusic,
+                                    Modifier.testTag("songsFrom"), icon = AurixIcons.QueueMusic,
                                 )
                                 // #537: only the downloaded ones, in the same order.
                                 if (anyDownloads) {
                                     Spacer(Modifier.width(8.dp))
-                                    com.aurix.studio.ui.components.PrismChip(
+                                    com.aurix.studio.ui.components.AurixChip(
                                         onlyDownloadedSongs, { songsDownloaded = !onlyDownloadedSongs }, tr(R.string.downloaded),
-                                        Modifier.testTag("downloadedSongs"), icon = PrismIcons.DownloadDone,
+                                        Modifier.testTag("downloadedSongs"), icon = AurixIcons.DownloadDone,
                                     )
                                 }
                                 if (fromLoading) {
@@ -813,12 +813,12 @@ fun LibraryScreen(bottomPadding: Dp) {
                                 // D54: the tab has no ⋯ menu, so it's a button here, only while the playing song is one of the songs shown.
                                 locate.go?.let { go ->
                                     Spacer(Modifier.width(8.dp))
-                                    com.aurix.studio.ui.components.RoundAction(PrismIcons.Song, tr(R.string.go_to_the_playing_song)) { go() }
+                                    com.aurix.studio.ui.components.RoundAction(AurixIcons.Song, tr(R.string.go_to_the_playing_song)) { go() }
                                 }
                                 Spacer(Modifier.width(8.dp))
-                                com.aurix.studio.ui.components.RoundAction(PrismIcons.Shuffle, tr(R.string.shuffle)) { if (shownSongs.isNotEmpty()) c.player.playQueue(shownSongs, 0, source, shuffle = true) }
+                                com.aurix.studio.ui.components.RoundAction(AurixIcons.Shuffle, tr(R.string.shuffle)) { if (shownSongs.isNotEmpty()) c.player.playQueue(shownSongs, 0, source, shuffle = true) }
                                 Spacer(Modifier.width(8.dp))
-                                com.aurix.studio.ui.components.RoundAction(PrismIcons.Play, tr(R.string.widget_play)) { if (shownSongs.isNotEmpty()) c.player.playQueue(shownSongs, 0, source) }
+                                com.aurix.studio.ui.components.RoundAction(AurixIcons.Play, tr(R.string.widget_play)) { if (shownSongs.isNotEmpty()) c.player.playQueue(shownSongs, 0, source) }
                             }
                         }
                         if (songsBase.isNotEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {
@@ -843,11 +843,11 @@ fun LibraryScreen(bottomPadding: Dp) {
                         if (albums.isNotEmpty() && (albumKinds.size > 1 || anyDownloads)) item(span = { GridItemSpan(maxLineSpan) }) {
                             Row(Modifier.keepsTouchRoom().horizontalScroll(androidx.compose.foundation.rememberScrollState()).padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 if (albumKinds.size > 1) for ((kind, label) in listOf(AlbumKind.ALL to tr(R.string.all), AlbumKind.ALBUMS to tr(R.string.albums), AlbumKind.SINGLES to tr(R.string.singles_eps))) {
-                                    com.aurix.studio.ui.components.PrismChip(albumKind == kind, { albumKind = kind; c.library.setSort("library:albums:kind", kind.name) }, label)
+                                    com.aurix.studio.ui.components.AurixChip(albumKind == kind, { albumKind = kind; c.library.setSort("library:albums:kind", kind.name) }, label)
                                 }
-                                if (anyDownloads) com.aurix.studio.ui.components.PrismChip(
+                                if (anyDownloads) com.aurix.studio.ui.components.AurixChip(
                                     onlyDownloadedAlbums, { albumsDownloaded = !onlyDownloadedAlbums }, tr(R.string.downloaded),
-                                    Modifier.testTag("downloadedAlbums"), icon = PrismIcons.DownloadDone,
+                                    Modifier.testTag("downloadedAlbums"), icon = AurixIcons.DownloadDone,
                                 )
                             }
                         }
@@ -865,8 +865,8 @@ fun LibraryScreen(bottomPadding: Dp) {
                     LibTab.HISTORY -> {
                         if (settings.isLoggedIn) item(span = { GridItemSpan(maxLineSpan) }) {
                             Row(Modifier.keepsTouchRoom().padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                com.aurix.studio.ui.components.PrismChip(!fromAccount, { fromAccount = false }, tr(R.string.on_this_phone), icon = PrismIcons.Phone)
-                                com.aurix.studio.ui.components.PrismChip(fromAccount, { fromAccount = true }, tr(R.string.your_account), icon = PrismIcons.Person)
+                                com.aurix.studio.ui.components.AurixChip(!fromAccount, { fromAccount = false }, tr(R.string.on_this_phone), icon = AurixIcons.Phone)
+                                com.aurix.studio.ui.components.AurixChip(fromAccount, { fromAccount = true }, tr(R.string.your_account), icon = AurixIcons.Person)
                             }
                         }
                         // #469: the same search for both; the account's is only what's been read of it (no more requests).
@@ -878,7 +878,7 @@ fun LibraryScreen(bottomPadding: Dp) {
                                     com.aurix.studio.ui.components.SearchField(historyQuery, tr(R.string.search_history), { historyQuery = it }, Modifier.weight(1f))
                                     Spacer(Modifier.width(8.dp))
                                 } else Spacer(Modifier.weight(1f))
-                                com.aurix.studio.ui.components.RoundAction(PrismIcons.Shuffle, tr(R.string.shuffle), Modifier.testTag("historyShuffle")) {
+                                com.aurix.studio.ui.components.RoundAction(AurixIcons.Shuffle, tr(R.string.shuffle), Modifier.testTag("historyShuffle")) {
                                     if (pickList.isNotEmpty()) c.player.playQueue(pickList, 0, com.aurix.studio.playback.QueueSource(com.aurix.studio.playback.QueueKind.LIBRARY, tr(R.string.history)), shuffle = true)
                                 }
                             }
@@ -892,16 +892,16 @@ fun LibraryScreen(bottomPadding: Dp) {
                             when {
                                 sections != null && sections.isEmpty() && historyQuery.isNotBlank() -> nothingFound(tr(R.string.history), historyQuery)
                                 result == null -> item(span = { GridItemSpan(maxLineSpan) }) {
-                                    Box(Modifier.fillMaxWidth().padding(40.dp), contentAlignment = Alignment.Center) { com.aurix.studio.ui.components.PrismSpinner(Modifier.size(28.dp)) }
+                                    Box(Modifier.fillMaxWidth().padding(40.dp), contentAlignment = Alignment.Center) { com.aurix.studio.ui.components.AurixSpinner(Modifier.size(28.dp)) }
                                 }
                                 sections == null -> item(span = { GridItemSpan(maxLineSpan) }) {
                                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                        EmptyState(PrismIcons.History, tr(R.string.couldn_t_load_your_history), result.exceptionOrNull()?.friendlyMessage() ?: tr(R.string.try_again_in_a_moment))
-                                        PrismTextButton(onClick = { accountReload++ }) { Text(tr(R.string.try_again)) }
+                                        EmptyState(AurixIcons.History, tr(R.string.couldn_t_load_your_history), result.exceptionOrNull()?.friendlyMessage() ?: tr(R.string.try_again_in_a_moment))
+                                        AurixTextButton(onClick = { accountReload++ }) { Text(tr(R.string.try_again)) }
                                     }
                                 }
                                 sections.isEmpty() -> item(span = { GridItemSpan(maxLineSpan) }) {
-                                    EmptyState(PrismIcons.History, tr(R.string.no_history_on_your_account), tr(R.string.songs_you_play_on_youtube_music))
+                                    EmptyState(AurixIcons.History, tr(R.string.no_history_on_your_account), tr(R.string.songs_you_play_on_youtube_music))
                                 }
                                 else -> sections.forEachIndexed { si, (title, songs) ->
                                     if (title.isNotBlank()) item(key = "ah$si", span = { GridItemSpan(maxLineSpan) }) { HistoryHeading(title) }
@@ -914,7 +914,7 @@ fun LibraryScreen(bottomPadding: Dp) {
                             val (count, days) = phoneHistory ?: (0 to emptyList())
                             if (phoneHistory != null && days.isEmpty() && historyQuery.isNotBlank()) nothingFound(tr(R.string.history), historyQuery)
                             else if (phoneHistory != null && days.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {
-                                EmptyState(PrismIcons.History, tr(R.string.nothing_played_yet), tr(R.string.songs_you_play_in_prism_show))
+                                EmptyState(AurixIcons.History, tr(R.string.nothing_played_yet), tr(R.string.songs_you_play_in_aurix_show))
                             }
                             val time = java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT)
                             days.forEachIndexed { di, (title, entries) ->
@@ -927,14 +927,14 @@ fun LibraryScreen(bottomPadding: Dp) {
                                     // #469: the row's own plays out (a run of the same song is one row), not the song's others.
                                     SongRow(
                                         e.song, trailingInfo = if (e.times > 1) "$at · ${e.times}×" else at,
-                                        extraActions = listOf(com.aurix.studio.ui.components.SheetItem(PrismIcons.Delete, tr(R.string.remove_from_history)) { removePlays(e.ids) }),
+                                        extraActions = listOf(com.aurix.studio.ui.components.SheetItem(AurixIcons.Delete, tr(R.string.remove_from_history)) { removePlays(e.ids) }),
                                         position = i,
                                     ) { c.player.playTappedSingle(e.song) }
                                 }
                             }
                             if (count >= historyLimit) item(span = { GridItemSpan(maxLineSpan) }) {
                                 Box(Modifier.fillMaxWidth().padding(8.dp), contentAlignment = Alignment.Center) {
-                                    PrismTextButton(onClick = { historyLimit += 300 }) { Text(tr(R.string.show_more)) }
+                                    AurixTextButton(onClick = { historyLimit += 300 }) { Text(tr(R.string.show_more)) }
                                 }
                             }
                         }
@@ -950,7 +950,7 @@ fun LibraryScreen(bottomPadding: Dp) {
                         }
                         items(tagList, key = { "t" + it.tag }) { t ->
                             ShortcutTile(
-                                t.tag, if (settings.library.subtitles) com.aurix.studio.data.model.songCount(t.songs) else "", PrismIcons.Tag, asList, art = t.thumbnail,
+                                t.tag, if (settings.library.subtitles) com.aurix.studio.data.model.songCount(t.songs) else "", AurixIcons.Tag, asList, art = t.thumbnail,
                             ) { nav.go(Routes.tag(t.tag)) }
                         }
                     }
@@ -996,23 +996,23 @@ fun LibraryScreen(bottomPadding: Dp) {
 
     fun pinItem(p: com.aurix.studio.data.model.BrowseItem): com.aurix.studio.ui.components.SheetItem {
         val on = pinned.any { it.removePrefix("VL") == p.id.removePrefix("VL") }
-        return com.aurix.studio.ui.components.SheetItem(if (on) PrismIcons.PinFilled else PrismIcons.Pin, if (on) tr(R.string.unpin) else tr(R.string.pin_to_the_top)) {
+        return com.aurix.studio.ui.components.SheetItem(if (on) AurixIcons.PinFilled else AurixIcons.Pin, if (on) tr(R.string.unpin) else tr(R.string.pin_to_the_top)) {
             c.library.setPinned(pinned.firstOrNull { it.removePrefix("VL") == p.id.removePrefix("VL") } ?: p.id, !on)
         }
     }
     menuFor?.let { p ->
         // A playlist kept on the phone without an account is only a bookmark: it comes out of the library, not deleted.
-        val deletable = com.aurix.studio.data.PrismLibrary.isPrismList(p.id) || settings.isLoggedIn
+        val deletable = com.aurix.studio.data.AurixLibrary.isPrismList(p.id) || settings.isLoggedIn
         com.aurix.studio.ui.components.PlayActionsSheet(
             com.aurix.studio.ui.components.Playable.Of(p),
             extra = listOfNotNull(
                 pinItem(p),
-                com.aurix.studio.ui.components.SheetItem(PrismIcons.Folder, tr(R.string.move_to_a_folder)) { foldering = p },
-                if (!LibraryViews.mayRearrange(myPlaylists.size, onlyHidden, onlyFolders, onlyDownloadedLists)) null else com.aurix.studio.ui.components.SheetItem(PrismIcons.SwapVertical, tr(R.string.rearrange_playlists)) { saveOrder(sortedPlaylists); rearranging = true },
+                com.aurix.studio.ui.components.SheetItem(AurixIcons.Folder, tr(R.string.move_to_a_folder)) { foldering = p },
+                if (!LibraryViews.mayRearrange(myPlaylists.size, onlyHidden, onlyFolders, onlyDownloadedLists)) null else com.aurix.studio.ui.components.SheetItem(AurixIcons.SwapVertical, tr(R.string.rearrange_playlists)) { saveOrder(sortedPlaylists); rearranging = true },
                 // L7: out of this list without deleting it; the Hidden chip brings it back.
-                if (p.id.removePrefix("VL") in hidden) com.aurix.studio.ui.components.SheetItem(PrismIcons.Hidden, tr(R.string.show_in_library)) { c.library.setHidden(p.id, false) }
-                else com.aurix.studio.ui.components.SheetItem(PrismIcons.Hidden, tr(R.string.hide_from_library)) { c.library.setHidden(p.id, true) },
-                if (deletable) com.aurix.studio.ui.components.SheetItem(PrismIcons.Delete, tr(R.string.delete_playlist_2), danger = true) { deleting = p } else null,
+                if (p.id.removePrefix("VL") in hidden) com.aurix.studio.ui.components.SheetItem(AurixIcons.Hidden, tr(R.string.show_in_library)) { c.library.setHidden(p.id, false) }
+                else com.aurix.studio.ui.components.SheetItem(AurixIcons.Hidden, tr(R.string.hide_from_library)) { c.library.setHidden(p.id, true) },
+                if (deletable) com.aurix.studio.ui.components.SheetItem(AurixIcons.Delete, tr(R.string.delete_playlist_2), danger = true) { deleting = p } else null,
             ),
         ) { menuFor = null }
     }
@@ -1020,13 +1020,13 @@ fun LibraryScreen(bottomPadding: Dp) {
     folderMenu?.let { f ->
         val key = LibraryRepository.folderPin(f.id)
         val on = key in pinned
-        com.aurix.studio.ui.components.PrismSheet(onDismiss = { folderMenu = null }) { close ->
+        com.aurix.studio.ui.components.AurixSheet(onDismiss = { folderMenu = null }) { close ->
             Text(
                 f.name, style = MaterialTheme.typography.titleLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium,
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp),
             )
-            com.aurix.studio.ui.components.SheetAction(PrismIcons.Folder, tr(R.string.open)) { close { nav.go(Routes.folder(f.id)) } }
-            com.aurix.studio.ui.components.SheetAction(if (on) PrismIcons.PinFilled else PrismIcons.Pin, if (on) tr(R.string.unpin) else tr(R.string.pin_to_the_top)) {
+            com.aurix.studio.ui.components.SheetAction(AurixIcons.Folder, tr(R.string.open)) { close { nav.go(Routes.folder(f.id)) } }
+            com.aurix.studio.ui.components.SheetAction(if (on) AurixIcons.PinFilled else AurixIcons.Pin, if (on) tr(R.string.unpin) else tr(R.string.pin_to_the_top)) {
                 close { c.library.setPinned(key, !on) }
             }
             Spacer(Modifier.height(16.dp))
@@ -1043,14 +1043,14 @@ fun LibraryScreen(bottomPadding: Dp) {
             title = { Text(tr(R.string.delete_playlist)) },
             text = {
                 Text(
-                    if (com.aurix.studio.data.PrismLibrary.isPrismList(p.id)) tr(R.string.will_be_deleted_from_this_phone, p.title)
+                    if (com.aurix.studio.data.AurixLibrary.isPrismList(p.id)) tr(R.string.will_be_deleted_from_this_phone, p.title)
                     else tr(R.string.will_be_deleted_from_your_youtube_2, p.title),
                 )
             },
             confirmButton = {
-                PrismTextButton(onClick = {
+                AurixTextButton(onClick = {
                     deleting = null
-                    if (com.aurix.studio.data.PrismLibrary.isPrismList(p.id)) { c.prismLibrary.delete(p.id); return@PrismTextButton }
+                    if (com.aurix.studio.data.AurixLibrary.isPrismList(p.id)) { c.prismLibrary.delete(p.id); return@AurixTextButton }
                     scope.launch {
                         c.library.deletePlaylist(p).onFailure {
                             android.widget.Toast.makeText(context, tr(R.string.couldn_t_delete, p.title, it.friendlyMessage()), android.widget.Toast.LENGTH_LONG).show()
@@ -1058,7 +1058,7 @@ fun LibraryScreen(bottomPadding: Dp) {
                     }
                 }) { Text(tr(R.string.delete), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { PrismTextButton(onClick = { deleting = null }) { Text(tr(R.string.cancel)) } },
+            dismissButton = { AurixTextButton(onClick = { deleting = null }) { Text(tr(R.string.cancel)) } },
         )
     }
 }
@@ -1080,7 +1080,7 @@ private fun RearrangePlaylists(playlists: List<com.aurix.studio.data.model.Brows
         ) {
             com.aurix.studio.ui.components.Artwork(
                 c.covers.art(p), Modifier.size(44.dp), ui.albumArt, size = 226,
-                placeholderIcon = PrismIcons.QueueMusic,
+                placeholderIcon = AurixIcons.QueueMusic,
             )
             Spacer(Modifier.width(12.dp))
             Text(
@@ -1101,14 +1101,14 @@ private fun LibraryItem(item: com.aurix.studio.data.model.BrowseItem, asList: Bo
 
 /**
  * One of Library's own pages (Downloads, AI DJ, Sync Party…) as a crate on the shelf: its icon, its name and a line about it.
- * [PrismIcons.HeartFilled], Liked songs, is the dark one that leads. [art]: a picture the listener chose for it.
+ * [AurixIcons.HeartFilled], Liked songs, is the dark one that leads. [art]: a picture the listener chose for it.
  */
 @Composable
 private fun Crate(title: String, subtitle: String, icon: ImageVector, art: String? = null, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val ui = com.aurix.studio.ui.theme.LocalUi.current
     val studio = com.aurix.studio.ui.theme.Studio
-    val lead = icon == PrismIcons.HeartFilled
+    val lead = icon == AurixIcons.HeartFilled
     Column(
         Modifier.fillMaxWidth().heightIn(min = 112.dp).clip(ui.tile).background(if (lead) studio.PANEL else scheme.surfaceContainerHigh)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick).padding(14.dp),
@@ -1168,7 +1168,7 @@ fun LibraryTilesSheet(onDismiss: () -> Unit) {
     val prefs = LocalContainer.current.settings
     val tiles = s.library.tiles
     val offered = LibraryTile.offered(LocalContainer.current.uploads.has.collectAsState().value)
-    com.aurix.studio.ui.components.PrismSheet(onDismiss) { _ ->
+    com.aurix.studio.ui.components.AurixSheet(onDismiss) { _ ->
         Column(Modifier.fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(bottom = 24.dp)) {
             Text(tr(R.string.library_tiles), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 20.dp))
             Text(
@@ -1181,7 +1181,7 @@ fun LibraryTilesSheet(onDismiss: () -> Unit) {
             fun TileRow(t: LibraryTile, modifier: Modifier, grip: Modifier?) {
                 val on = t in tiles
                 Row(modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    PrismCheck(on, label = t.label) { v -> prefs.setLibraryTiles(if (v) tiles + t else tiles - t) }
+                    AurixCheck(on, label = t.label) { v -> prefs.setLibraryTiles(if (v) tiles + t else tiles - t) }
                     Text(
                         t.label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge,
                         color = if (on) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1191,7 +1191,7 @@ fun LibraryTilesSheet(onDismiss: () -> Unit) {
             }
             com.aurix.studio.ui.components.ReorderList(tiles, { it }, { prefs.setLibraryTiles(it) }) { t, _, _, mod -> TileRow(t, mod, Modifier.dragHandle()) }
             offered.filter { it !in tiles }.forEach { t -> TileRow(t, Modifier, null) }
-            PrismTextButton({ prefs.setLibraryTiles(offered) }, Modifier.padding(start = 12.dp, top = 8.dp)) { Text(tr(R.string.show_all_in_prism_s_order)) }
+            AurixTextButton({ prefs.setLibraryTiles(offered) }, Modifier.padding(start = 12.dp, top = 8.dp)) { Text(tr(R.string.show_all_in_aurix_s_order)) }
             Text(
                 tr(R.string.where_your_playlists_go), style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp),
@@ -1213,7 +1213,7 @@ private fun LibraryOrderSample(playlistsFirst: Boolean) {
     val shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
     val tiles: @Composable () -> Unit = {
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            listOf(PrismIcons.HeartFilled, PrismIcons.DownloadDone, PrismIcons.Phone).forEach { icon ->
+            listOf(AurixIcons.HeartFilled, AurixIcons.DownloadDone, AurixIcons.Phone).forEach { icon ->
                 Box(
                     Modifier.weight(1f).height(22.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(6.dp)).background(scheme.onSurface.copy(alpha = 0.1f)),
                     contentAlignment = Alignment.Center,
@@ -1298,15 +1298,15 @@ private fun OpenPlaylistLinkDialog(onDismiss: () -> Unit, onOpen: (String) -> Un
         onDismissRequest = onDismiss,
         title = { Text(tr(R.string.open_a_playlist_link)) },
         text = {
-            com.aurix.studio.ui.components.PrismTextField(
+            com.aurix.studio.ui.components.AurixTextField(
                 text, { text = it }, Modifier.fillMaxWidth(), singleLine = true,
                 placeholder = { Text(tr(R.string.youtube_com_playlist_list)) },
                 supportingText = if (text.isNotBlank() && id == null) ({ Text(tr(R.string.that_isn_t_a_playlist_s)) }) else null,
                 isError = text.isNotBlank() && id == null,
             )
         },
-        confirmButton = { PrismTextButton(onClick = { id?.let(onOpen) }, enabled = id != null) { Text(tr(R.string.open)) } },
-        dismissButton = { PrismTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) } },
+        confirmButton = { AurixTextButton(onClick = { id?.let(onOpen) }, enabled = id != null) { Text(tr(R.string.open)) } },
+        dismissButton = { AurixTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) } },
     )
 }
 
@@ -1339,7 +1339,7 @@ internal fun SongsFromSheet(
             if (!sub.isNullOrBlank()) Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         }
     }
-    com.aurix.studio.ui.components.PrismSheet(onDismiss = onDismiss) {
+    com.aurix.studio.ui.components.AurixSheet(onDismiss = onDismiss) {
         Column(Modifier.padding(bottom = 16.dp).testTag("songsFromSheet")) {
             Text(tr(R.string.songs_from), style = MaterialTheme.typography.titleLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, modifier = Modifier.padding(horizontal = 20.dp))
             Text(tr(R.string.your_likes_stay_as_they_are), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 8.dp))
@@ -1351,9 +1351,9 @@ internal fun SongsFromSheet(
                 }
             }
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.End) {
-                PrismTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) }
+                AurixTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) }
                 // Nothing ticked would be an empty tab: it needs one or the other.
-                PrismTextButton(onClick = { onDone(com.aurix.studio.data.SongsFrom(liked, picked.toList())); onDismiss() }, enabled = liked || picked.isNotEmpty(), modifier = Modifier.testTag("fromDone")) {
+                AurixTextButton(onClick = { onDone(com.aurix.studio.data.SongsFrom(liked, picked.toList())); onDismiss() }, enabled = liked || picked.isNotEmpty(), modifier = Modifier.testTag("fromDone")) {
                     Text(tr(R.string.done))
                 }
             }

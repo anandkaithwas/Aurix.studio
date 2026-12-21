@@ -67,14 +67,14 @@ import com.aurix.studio.playback.TransitionStyle
 import com.aurix.studio.playback.Transitions
 import com.aurix.studio.playback.toMediaItem
 import com.aurix.studio.tr
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.screens.settings.PickRow
 import com.aurix.studio.ui.screens.settings.PickSheet
 import com.aurix.studio.ui.screens.settings.SliderRow
 import com.aurix.studio.ui.screens.settings.SwitchRow
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -280,7 +280,7 @@ fun TransitionEditorBody(
     var styles by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onClose) { Icon(PrismIcons.ArrowBack, tr(R.string.back)) }
+            IconButton(onClick = onClose) { Icon(AurixIcons.ArrowBack, tr(R.string.back)) }
             Column(Modifier.weight(1f)) {
                 Text(tr(R.string.transition_title), style = MaterialTheme.typography.titleLarge)
                 Text(tr(R.string.transition_from_to, pair.from.title, pair.to.title), style = MaterialTheme.typography.bodySmall,
@@ -294,7 +294,7 @@ fun TransitionEditorBody(
             if (measuring) Note(tr(R.string.transition_measuring))
             if (needsData) Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(tr(R.string.transition_not_measured), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                PrismTextButton(onMeasure) { Text(tr(R.string.transition_measure_on_data)) }
+                AurixTextButton(onMeasure) { Text(tr(R.string.transition_measure_on_data)) }
             }
             // The first song: where it leaves.
             val outWindow = TransitionEditing.outRange(fromMs).first..fromMs
@@ -339,12 +339,12 @@ fun TransitionEditorBody(
             }
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            PrismButton(onListen, Modifier.weight(1f).testTag(TRANSITION_LISTEN_TAG)) {
-                Icon(if (listening) PrismIcons.Pause else PrismIcons.Play, null, Modifier.size(18.dp))
+            AurixButton(onListen, Modifier.weight(1f).testTag(TRANSITION_LISTEN_TAG)) {
+                Icon(if (listening) AurixIcons.Pause else AurixIcons.Play, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(if (listening) tr(R.string.stop) else tr(R.string.listen))
             }
-            PrismTextButton(onReset, Modifier.testTag(TRANSITION_RESET_TAG), enabled = savedRow) { Text(tr(R.string.reset)) }
+            AurixTextButton(onReset, Modifier.testTag(TRANSITION_RESET_TAG), enabled = savedRow) { Text(tr(R.string.reset)) }
         }
     }
     if (styles) t?.let { cur ->
@@ -497,7 +497,7 @@ fun TransitionRowMark(onClick: () -> Unit) {
             .padding(start = 28.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(PrismIcons.Blend, null, Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary)
+        Icon(AurixIcons.Blend, null, Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary)
         Spacer(Modifier.width(8.dp))
         Box(Modifier.width(36.dp).height(1.dp).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)))
     }

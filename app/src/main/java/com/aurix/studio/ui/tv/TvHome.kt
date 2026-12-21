@@ -37,7 +37,7 @@ import androidx.tv.material3.Text
 import com.aurix.studio.R
 import com.aurix.studio.tr
 import com.aurix.studio.ui.components.Artwork
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 
 /**
  * A screen's light behind everything (TV, 1.8.0): the cover's color glowing from the top corner into the background.
@@ -114,7 +114,7 @@ fun TvHomeScreen(
                     // Nothing to show yet (offline, or Home still loading): Search, so focus is never nowhere.
                     if (shelves.isEmpty() && onSearch != null) {
                         Spacer(Modifier.height(24.dp))
-                        TvButton(tr(R.string.search), onSearch, Modifier.tvItem("$TAG_HOME/search", entry = true), icon = PrismIcons.Search)
+                        TvButton(tr(R.string.search), onSearch, Modifier.tvItem("$TAG_HOME/search", entry = true), icon = AurixIcons.Search)
                     }
                 }
             }
@@ -145,7 +145,7 @@ fun TvHomeScreen(
         // The way to Customize Home from Home itself: at its end, after the last row.
         if (onCustomize != null && (heroShown || shelves.isNotEmpty())) item {
             Box(Modifier.padding(horizontal = 48.dp)) {
-                TvButton(tr(R.string.customize_home), onCustomize, Modifier.tvItem("$TAG_HOME/customize"), icon = PrismIcons.Customize)
+                TvButton(tr(R.string.customize_home), onCustomize, Modifier.tvItem("$TAG_HOME/customize"), icon = AurixIcons.Customize)
             }
         }
     }
@@ -171,12 +171,12 @@ private fun TvNowHero(now: TvNow, onPlayPause: () -> Unit, onOpenPlayer: () -> U
             val nav = LocalTvNavFocus.current
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 TvIconButton(
-                    if (now.playing) PrismIcons.Pause else PrismIcons.Play,
+                    if (now.playing) AurixIcons.Pause else AurixIcons.Play,
                     tr(if (now.playing) R.string.widget_pause else R.string.widget_play), onPlayPause,
                     Modifier.focusProperties { if (nav != null) left = nav }.tvItem("$TAG_HOME/playpause"),
                 )
-                TvButton(tr(R.string.now_playing), onOpenPlayer, Modifier.tvItem("$TAG_HOME/player", entry = entry), icon = PrismIcons.PlayCircle, primary = true)
-                if (now.hasLyrics) TvButton(tr(R.string.lyrics), onOpenLyrics, Modifier.tvItem("$TAG_HOME/lyrics"), icon = PrismIcons.Lyrics)
+                TvButton(tr(R.string.now_playing), onOpenPlayer, Modifier.tvItem("$TAG_HOME/player", entry = entry), icon = AurixIcons.PlayCircle, primary = true)
+                if (now.hasLyrics) TvButton(tr(R.string.lyrics), onOpenLyrics, Modifier.tvItem("$TAG_HOME/lyrics"), icon = AurixIcons.Lyrics)
             }
         }
     }
@@ -194,7 +194,7 @@ fun TvUpdateBanner(version: String, onUpdate: () -> Unit, modifier: Modifier = M
             Text(tr(R.string.tv_update_ready, version), style = MaterialTheme.typography.titleMedium, color = scheme.onSurface)
             Text(note ?: tr(R.string.tv_update_note), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
         }
-        TvButton(tr(R.string.update), onUpdate, Modifier.tvItem("$TAG_HOME/update"), icon = PrismIcons.Update, primary = true)
+        TvButton(tr(R.string.update), onUpdate, Modifier.tvItem("$TAG_HOME/update"), icon = AurixIcons.Update, primary = true)
     }
 }
 

@@ -28,13 +28,13 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.aurix.studio.data.prefs.AppSettings
-import com.aurix.studio.ui.components.PrismChip
-import com.aurix.studio.ui.components.PrismSwitch
+import com.aurix.studio.ui.components.AurixChip
+import com.aurix.studio.ui.components.AurixSwitch
 import com.aurix.studio.ui.components.coveredByPlayer
 import com.aurix.studio.ui.components.keepsTouchRoom
 import com.aurix.studio.ui.screens.InfoMark
 import com.aurix.studio.ui.screens.settings.ChoiceRow
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -61,7 +61,7 @@ class A11yTest {
         shadowOf(context.getSystemService(AccessibilityManager::class.java)).setEnabled(true)
         compose.setContent {
             view = LocalView.current
-            PrismTheme(AppSettings(), artworkColor = null) { content() }
+            AurixTheme(AppSettings(), artworkColor = null) { content() }
         }
     }
 
@@ -92,7 +92,7 @@ class A11yTest {
             Column {
                 Text("Above", Modifier.height(40.dp))
                 Row(row.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 4.dp)) {
-                    PrismChip(false, {}, "All", Modifier.testTag("chip"))
+                    AurixChip(false, {}, "All", Modifier.testTag("chip"))
                 }
                 Box(Modifier.fillMaxWidth().height(60.dp).clickable {}) { Text("A list's row") }
             }
@@ -115,7 +115,7 @@ class A11yTest {
 
     /** The lyrics sources' switches are drawn at 80 %: that mustn't shrink what can be touched (it left 38 dp). */
     @Test fun aSwitchDrawnSmallerKeepsItsTouchArea() {
-        show { Box(Modifier.padding(40.dp)) { PrismSwitch(true, {}, Modifier.testTag("switch"), drawnAt = 0.8f) } }
+        show { Box(Modifier.padding(40.dp)) { AurixSwitch(true, {}, Modifier.testTag("switch"), drawnAt = 0.8f) } }
         val (width, height) = touch(compose.onNodeWithTag("switch"))
         assertEquals(48f, width, 0.5f)
         assertEquals(48f, height, 0.5f)

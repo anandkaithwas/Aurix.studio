@@ -45,7 +45,7 @@ fun SongCreditsSheet(song: Song, onDismiss: () -> Unit) {
             }
         }
     }
-    PrismSheet(onDismiss) { _ ->
+    AurixSheet(onDismiss) { _ ->
         Column(
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp).padding(bottom = 24.dp).navigationBarsPadding(),
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -56,7 +56,7 @@ fun SongCreditsSheet(song: Song, onDismiss: () -> Unit) {
             }
             val r = credits
             when {
-                r == null -> PrismSpinner(Modifier.size(22.dp), stroke = 2.dp)
+                r == null -> AurixSpinner(Modifier.size(22.dp), stroke = 2.dp)
                 r.isFailure -> Text(tr(R.string.couldn_t_load_the_credits_check), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 r.getOrThrow().isEmpty() -> Text(
                     if (song.isVideo) tr(R.string.music_videos_don_t_come_with)

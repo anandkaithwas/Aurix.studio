@@ -40,7 +40,7 @@ import com.aurix.studio.ui.components.frostFill
 import com.aurix.studio.ui.components.pageTitleStyle
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.theme.onSignal
 import com.aurix.studio.ui.theme.signal
 import com.aurix.studio.ui.theme.ThemeColors
@@ -69,7 +69,7 @@ fun MiniHome(c: ThemeColors, song: Song?) {
                                 style = if (i == 0) MaterialTheme.typography.bodyLarge.copy(brush = light) else MaterialTheme.typography.bodyLarge,
                                 color = if (i == 0) Color.Unspecified else scheme.onBackground,
                             )
-                            Text(tr(R.string.prism_sample), style = MaterialTheme.typography.bodySmall, color = c.ink2, maxLines = 1)
+                            Text(tr(R.string.aurix_sample), style = MaterialTheme.typography.bodySmall, color = c.ink2, maxLines = 1)
                         }
                     }
                 }
@@ -110,13 +110,13 @@ private fun MiniBar(c: ThemeColors, song: Song?) {
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(song?.title ?: tr(R.string.northern_lights), style = MaterialTheme.typography.bodyMedium, color = scheme.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(song?.artistText ?: tr(R.string.prism_sample), style = MaterialTheme.typography.bodySmall, color = c.ink2, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(song?.artistText ?: tr(R.string.aurix_sample), style = MaterialTheme.typography.bodySmall, color = c.ink2, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            if (s.miniPrevButton) Icon(PrismIcons.Previous, null, Modifier.size(22.dp), tint = scheme.onBackground)
+            if (s.miniPrevButton) Icon(AurixIcons.Previous, null, Modifier.size(22.dp), tint = scheme.onBackground)
             if (s.view.miniPlayButton) Box(Modifier.padding(horizontal = 6.dp).size(36.dp), contentAlignment = Alignment.Center) {
-                Icon(PrismIcons.Play, null, Modifier.size(24.dp), tint = scheme.onBackground)
+                Icon(AurixIcons.Play, null, Modifier.size(24.dp), tint = scheme.onBackground)
             }
-            if (s.miniSkipButtons) Icon(PrismIcons.Next, null, Modifier.size(22.dp), tint = scheme.onBackground)
+            if (s.miniSkipButtons) Icon(AurixIcons.Next, null, Modifier.size(22.dp), tint = scheme.onBackground)
         }
         if (s.miniProgress == MiniProgress.LINE) if (deck) Box(Modifier.align(Alignment.TopStart).fillMaxWidth(0.42f).height(3.dp).background(light))
         else Box(Modifier.align(Alignment.BottomStart).padding(horizontal = 14.dp).fillMaxWidth(0.42f).height(2.dp).clip(CircleShape).background(light))
@@ -124,15 +124,15 @@ private fun MiniBar(c: ThemeColors, song: Song?) {
 }
 
 private fun NavTab.icon(): ImageVector = when (this) {
-    NavTab.HOME -> PrismIcons.Home
-    NavTab.SEARCH -> PrismIcons.Search
-    NavTab.LIBRARY -> PrismIcons.Library
-    NavTab.DJ -> PrismIcons.Turntable
-    NavTab.SETTINGS -> PrismIcons.Settings
-    NavTab.LOCAL -> PrismIcons.Phone
-    NavTab.DOWNLOADS -> PrismIcons.Download
-    NavTab.LIKED -> PrismIcons.Heart
-    NavTab.PODCASTS -> PrismIcons.Podcasts
+    NavTab.HOME -> AurixIcons.Home
+    NavTab.SEARCH -> AurixIcons.Search
+    NavTab.LIBRARY -> AurixIcons.Library
+    NavTab.DJ -> AurixIcons.Turntable
+    NavTab.SETTINGS -> AurixIcons.Settings
+    NavTab.LOCAL -> AurixIcons.Phone
+    NavTab.DOWNLOADS -> AurixIcons.Download
+    NavTab.LIKED -> AurixIcons.Heart
+    NavTab.PODCASTS -> AurixIcons.Podcasts
 }
 
 /** The tab bar in its style ([NavBarStyle]) with its labels, the first tab current. */

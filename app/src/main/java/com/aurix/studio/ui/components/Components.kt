@@ -10,7 +10,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.graphics.drawscope.rotate
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -108,7 +108,7 @@ fun Artwork(
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape(12.dp),
     size: Int = 544,
-    placeholderIcon: ImageVector = PrismIcons.Song,
+    placeholderIcon: ImageVector = AurixIcons.Song,
 ) {
     val scheme = MaterialTheme.colorScheme
     Box(
@@ -157,7 +157,7 @@ fun SectionHeader(title: String, modifier: Modifier = Modifier, strapline: Strin
                 title, Modifier.weight(1f), style = sectionTitleStyle(),
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
-            if (onMore != null) Icon(PrismIcons.ChevronRight, tr(R.string.see_all), Modifier.size(26.dp), tint = scheme.onSurfaceVariant)
+            if (onMore != null) Icon(AurixIcons.ChevronRight, tr(R.string.see_all), Modifier.size(26.dp), tint = scheme.onSurfaceVariant)
         }
     }
 }
@@ -181,7 +181,7 @@ fun SongRow(
     position: Int? = null,
     onClick: () -> Unit,
 ) {
-    // The likes, downloads and saved videos, collected once for the whole app (PrismRoot) rather than by each row: a
+    // The likes, downloads and saved videos, collected once for the whole app (AurixRoot) rather than by each row: a
     // row coming into view during a fling started four collectors of its own (1.8.1).
     val marks = LocalRowMarks.current ?: LocalContainer.current.let { c ->
         rememberRowMarks(c.library.likedIds, c.downloadState, c.downloadStandIns, c.videoState) { s -> c.downloads.playsFromPhone(s) }
@@ -294,7 +294,7 @@ fun SongRowLayout(
     ) {
         if (index != null) {
             Row(Modifier.width(38.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (starred) Icon(PrismIcons.StarFilled, tr(R.string.popular), Modifier.size(11.dp), tint = scheme.ink3)
+                if (starred) Icon(AurixIcons.StarFilled, tr(R.string.popular), Modifier.size(11.dp), tint = scheme.ink3)
                 else Spacer(Modifier.width(11.dp))
                 Spacer(Modifier.width(3.dp))
                 Text(
@@ -315,16 +315,16 @@ fun SongRowLayout(
                 style = when {
                     !playing -> MaterialTheme.typography.bodyLarge
                     pageMark != null -> MaterialTheme.typography.bodyLarge.copy(color = pageMark, fontWeight = FontWeight.Medium)
-                    else -> MaterialTheme.typography.bodyLarge.copy(brush = com.aurix.studio.ui.theme.PrismTokens.spectrum(dark), fontWeight = FontWeight.Medium)
+                    else -> MaterialTheme.typography.bodyLarge.copy(brush = com.aurix.studio.ui.theme.AurixTokens.spectrum(dark), fontWeight = FontWeight.Medium)
                 },
                 color = if (playing && pageMark != null) pageMark else scheme.onSurface,
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 val mark = Modifier.size(13.dp).padding(end = 3.dp)
-                if (song.explicit) Icon(PrismIcons.Explicit, tr(R.string.explicit), mark, tint = scheme.ink3)
-                if (liked) Icon(PrismIcons.HeartFilled, tr(R.string.liked), mark, tint = scheme.ink3)
-                if (downloaded) Icon(PrismIcons.DownloadDone, tr(R.string.downloaded), mark, tint = scheme.ink3)
-                if (videoSaved) Icon(PrismIcons.Video, tr(R.string.video_saved), mark, tint = scheme.ink3)
+                if (song.explicit) Icon(AurixIcons.Explicit, tr(R.string.explicit), mark, tint = scheme.ink3)
+                if (liked) Icon(AurixIcons.HeartFilled, tr(R.string.liked), mark, tint = scheme.ink3)
+                if (downloaded) Icon(AurixIcons.DownloadDone, tr(R.string.downloaded), mark, tint = scheme.ink3)
+                if (videoSaved) Icon(AurixIcons.Video, tr(R.string.video_saved), mark, tint = scheme.ink3)
                 Text(
                     listOfNotNull(song.artistText, trailingInfo ?: song.album?.title?.takeIf { showAlbum }).joinToString(" · "),
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -337,9 +337,9 @@ fun SongRowLayout(
             // I142 (#695): on a light page white bars all but vanish: dark ones, and the spectrum in deeper tones.
             color = pageMark ?: songRowBarColor(lightPage, scheme.onSurface), spectrum = pageMark == null, deep = lightPage,
         )
-        if (pick == null) IconButton(onClick = onMore) { Icon(PrismIcons.More, tr(R.string.more), Modifier.size(20.dp), tint = scheme.ink3) }
+        if (pick == null) IconButton(onClick = onMore) { Icon(AurixIcons.More, tr(R.string.more), Modifier.size(20.dp), tint = scheme.ink3) }
         else Box(Modifier.size(48.dp).testTag("pick"), contentAlignment = Alignment.Center) {
-            if (pick) Icon(PrismIcons.CheckCircle, tr(R.string.picked), Modifier.size(22.dp), tint = scheme.onSurface)
+            if (pick) Icon(AurixIcons.CheckCircle, tr(R.string.picked), Modifier.size(22.dp), tint = scheme.onSurface)
             else Box(Modifier.size(20.dp).border(1.5.dp, scheme.ink3, androidx.compose.foundation.shape.CircleShape))
         }
     }
@@ -374,7 +374,7 @@ internal const val LIST_STRIPE_ALPHA = 0.06f
 @Composable
 fun PlayingBars(modifier: Modifier = Modifier, color: Color = Color.White, spectrum: Boolean = false, playing: Boolean = LocalMusicPlaying.current(), deep: Boolean = false) {
     val still = com.aurix.studio.ui.theme.LocalUi.current.reduceMotion || !playing
-    val colors = playingBarColors(color, spectrum && !com.aurix.studio.ui.theme.PrismTokens.white, deep)
+    val colors = playingBarColors(color, spectrum && !com.aurix.studio.ui.theme.AurixTokens.white, deep)
     // With reduced motion there's no animation running at all (it used to tick every frame and just not show it); nor
     // while the full player hides the list it's in, nor while the song is paused.
     val hidden = LocalHiddenByPlayer.current()
@@ -432,11 +432,11 @@ fun ItemCard(item: BrowseItem, modifier: Modifier = Modifier, width: Dp = Dp.Uns
                         else -> ui.albumArt
                     },
                     placeholderIcon = when (item) {
-                        is ArtistItem -> PrismIcons.Person
-                        is AlbumItem -> PrismIcons.Album
-                        is PlaylistItem -> PrismIcons.QueueMusic
-                        is com.aurix.studio.data.model.PodcastItem -> PrismIcons.Podcasts
-                        else -> PrismIcons.Song
+                        is ArtistItem -> AurixIcons.Person
+                        is AlbumItem -> AurixIcons.Album
+                        is PlaylistItem -> AurixIcons.QueueMusic
+                        is com.aurix.studio.data.model.PodcastItem -> AurixIcons.Podcasts
+                        else -> AurixIcons.Song
                     },
                 )
                 Spacer(Modifier.height(8.dp))
@@ -499,12 +499,12 @@ fun ItemCarousel(items: List<BrowseItem>, onClick: (BrowseItem) -> Unit, cardWid
 
 @Composable
 fun LoadingState(modifier: Modifier = Modifier) {
-    Box(modifier.fillMaxWidth().padding(56.dp), contentAlignment = Alignment.Center) { PrismSpinner(Modifier.size(30.dp)) }
+    Box(modifier.fillMaxWidth().padding(56.dp), contentAlignment = Alignment.Center) { AurixSpinner(Modifier.size(30.dp)) }
 }
 
 /** Loading: an arc of split light going round. */
 @Composable
-fun PrismSpinner(modifier: Modifier = Modifier, stroke: androidx.compose.ui.unit.Dp = 2.5.dp) {
+fun AurixSpinner(modifier: Modifier = Modifier, stroke: androidx.compose.ui.unit.Dp = 2.5.dp) {
     val still = com.aurix.studio.ui.theme.LocalUi.current.reduceMotion
     // With reduced motion it doesn't turn, and no animation runs for it.
     val turn = if (still) null else rememberInfiniteTransition(label = "spin").animateFloat(0f, 360f, infiniteRepeatable(tween(900, easing = androidx.compose.animation.core.LinearEasing)), label = "turn")
@@ -516,7 +516,7 @@ fun PrismSpinner(modifier: Modifier = Modifier, stroke: androidx.compose.ui.unit
         drawArc(track, 0f, 360f, false, androidx.compose.ui.geometry.Offset(inset, inset), arc, style = androidx.compose.ui.graphics.drawscope.Stroke(w))
         rotate(turn?.value ?: 0f) {
             drawArc(
-                com.aurix.studio.ui.theme.PrismTokens.spectrumRing(center), -90f, 270f, false, androidx.compose.ui.geometry.Offset(inset, inset), arc,
+                com.aurix.studio.ui.theme.AurixTokens.spectrumRing(center), -90f, 270f, false, androidx.compose.ui.geometry.Offset(inset, inset), arc,
                 style = androidx.compose.ui.graphics.drawscope.Stroke(w, cap = androidx.compose.ui.graphics.StrokeCap.Round),
             )
         }
@@ -528,7 +528,7 @@ fun PrismSpinner(modifier: Modifier = Modifier, stroke: androidx.compose.ui.unit
  * run of light travels along it.
  */
 @Composable
-fun PrismProgressBar(progress: (() -> Float)?, modifier: Modifier = Modifier, height: androidx.compose.ui.unit.Dp = 3.dp) {
+fun AurixProgressBar(progress: (() -> Float)?, modifier: Modifier = Modifier, height: androidx.compose.ui.unit.Dp = 3.dp) {
     val dark = com.aurix.studio.ui.theme.LocalIsDark.current
     val still = com.aurix.studio.ui.theme.LocalUi.current.reduceMotion
     val track = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f)
@@ -538,7 +538,7 @@ fun PrismProgressBar(progress: (() -> Float)?, modifier: Modifier = Modifier, he
     } else null
     androidx.compose.foundation.Canvas(modifier.fillMaxWidth().height(height).clip(CircleShape).semantics { contentDescription = tr(R.string.loading) }) {
         drawRect(track)
-        val brush = com.aurix.studio.ui.theme.PrismTokens.spectrum(dark, 0f, size.width)
+        val brush = com.aurix.studio.ui.theme.AurixTokens.spectrum(dark, 0f, size.width)
         if (progress != null) {
             drawRect(brush, size = size.copy(width = size.width * progress().coerceIn(0f, 1f)))
         } else {
@@ -553,7 +553,7 @@ fun PrismProgressBar(progress: (() -> Float)?, modifier: Modifier = Modifier, he
 fun ErrorState(message: String, modifier: Modifier = Modifier, onRetry: (() -> Unit)? = null) {
     Column(modifier.fillMaxWidth().padding(40.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(64.dp).clip(CircleShape).background(glassFill(1.4f)).border(1.dp, glassEdge(), CircleShape), contentAlignment = Alignment.Center) {
-            Icon(PrismIcons.CloudOff, null, Modifier.size(28.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(AurixIcons.CloudOff, null, Modifier.size(28.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.height(14.dp))
         Text(
@@ -562,7 +562,7 @@ fun ErrorState(message: String, modifier: Modifier = Modifier, onRetry: (() -> U
         )
         if (onRetry != null) {
             Spacer(Modifier.height(16.dp))
-            PrismOutlinedButton(onClick = onRetry) { Text(tr(R.string.try_again)) }
+            AurixOutlinedButton(onClick = onRetry) { Text(tr(R.string.try_again)) }
         }
     }
 }
@@ -607,7 +607,7 @@ fun SearchField(query: String, hint: String, onChange: (String) -> Unit, modifie
             .padding(start = 16.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(PrismIcons.Search, null, Modifier.size(20.dp), tint = scheme.onSurfaceVariant)
+        Icon(AurixIcons.Search, null, Modifier.size(20.dp), tint = scheme.onSurfaceVariant)
         Spacer(Modifier.width(10.dp))
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
             if (query.isEmpty()) Text(hint, style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -621,7 +621,7 @@ fun SearchField(query: String, hint: String, onChange: (String) -> Unit, modifie
             )
         }
         if (query.isNotEmpty()) IconButton(onClick = { onChange(""); focus.clearFocus() }) {
-            Icon(PrismIcons.Close, tr(R.string.clear_search), Modifier.size(20.dp), tint = scheme.onSurfaceVariant)
+            Icon(AurixIcons.Close, tr(R.string.clear_search), Modifier.size(20.dp), tint = scheme.onSurfaceVariant)
         }
     }
 }
@@ -654,7 +654,7 @@ internal fun CountsAsOpenWindow() {
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PrismSheet(
+fun AurixSheet(
     onDismiss: () -> Unit,
     containerColor: Color = androidx.compose.material3.BottomSheetDefaults.ContainerColor,
     contentColor: Color = androidx.compose.material3.contentColorFor(containerColor),
@@ -731,7 +731,7 @@ fun videoDownloadAction(song: Song, video: com.aurix.studio.download.VideoDownlo
     val done = video?.state == androidx.media3.exoplayer.offline.Download.STATE_COMPLETED
     val failed = video?.state == androidx.media3.exoplayer.offline.Download.STATE_FAILED
     return ActionItem(
-        PrismIcons.Video, if (done) tr(R.string.remove_downloaded_video) else tr(R.string.download_video),
+        AurixIcons.Video, if (done) tr(R.string.remove_downloaded_video) else tr(R.string.download_video),
         value = when {
             done -> tr(R.string.saved_2)
             failed -> tr(R.string.failed_tap_to_remove)
@@ -791,51 +791,51 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onDismiss
     val shown = com.aurix.studio.data.SongVersions.shownOf(song)
     // In someone's Listen Together session, songs go into their queue.
     val quick = listOf(
-        if (guest != null) ActionItem(PrismIcons.Groups, tr(R.string.play_next)) { c.together.suggest(song, next = true); toast(tr(R.string.sent_to, guest.hostName)) }
-        else ActionItem(PrismIcons.PlaylistPlay, tr(R.string.play_next)) { c.player.playNext(song) },
-        if (guest != null) ActionItem(PrismIcons.PersonAdd, tr(R.string.add_to_queue)) { c.together.suggest(song, next = false); toast(tr(R.string.sent_to, guest.hostName)) }
-        else ActionItem(PrismIcons.QueueMusic, tr(R.string.add_to_queue)) { c.player.addToQueue(song) },
+        if (guest != null) ActionItem(AurixIcons.Groups, tr(R.string.play_next)) { c.together.suggest(song, next = true); toast(tr(R.string.sent_to, guest.hostName)) }
+        else ActionItem(AurixIcons.PlaylistPlay, tr(R.string.play_next)) { c.player.playNext(song) },
+        if (guest != null) ActionItem(AurixIcons.PersonAdd, tr(R.string.add_to_queue)) { c.together.suggest(song, next = false); toast(tr(R.string.sent_to, guest.hostName)) }
+        else ActionItem(AurixIcons.QueueMusic, tr(R.string.add_to_queue)) { c.player.addToQueue(song) },
         // A radio of a podcast episode is music radio: not offered for episodes.
-        if (song.isEpisode || local) null else ActionItem(PrismIcons.Radio, tr(R.string.radio_2)) { c.player.playRadio(song, announce = true) },
+        if (song.isEpisode || local) null else ActionItem(AurixIcons.Radio, tr(R.string.radio_2)) { c.player.playRadio(song, announce = true) },
         // #471: named for what a tap does once it's downloaded (it read "Downloaded", and nobody found how to remove one).
         if (local || rss) null else ActionItem(
-            if (downloaded) PrismIcons.DownloadDone else PrismIcons.Download, if (downloaded) tr(R.string.remove_download) else tr(R.string.download),
+            if (downloaded) AurixIcons.DownloadDone else AurixIcons.Download, if (downloaded) tr(R.string.remove_download) else tr(R.string.download),
             value = if (!downloaded && dl != null) "${dl.percent.toInt().coerceAtLeast(0)}%" else null,
             active = downloaded, keepOpen = true,
         ) { if (dl != null) c.downloads.remove(song.id) else c.downloads.download(song) },
     ).filterNotNull()
     val go = listOfNotNull(
         // Straight to its most replayed stretch (or its chorus).
-        if (song.isEpisode || song.isLive || guest != null) null else ActionItem(PrismIcons.FlameFilled, tr(R.string.play_from_the_best_part)) { c.player.playFromBestPart(song) },
-        song.podcastId?.let { id -> ActionItem(PrismIcons.Podcasts, tr(R.string.go_to_podcast)) { nav.go(Routes.podcast(id)) } },
-        if (song.isEpisode && song.id in c.episodes.played.value) ActionItem(PrismIcons.Refresh, tr(R.string.mark_as_unplayed)) { c.episodes.forget(song.id); c.episodes.unmarkPlayed(song.id) }
-        else if (song.isEpisode) ActionItem(PrismIcons.DoneAll, tr(R.string.mark_as_played)) { c.episodes.markPlayed(song.id) } else null,
-        if (rss) null else ActionItem(PrismIcons.PlaylistAdd, tr(R.string.add_to_playlist), keepOpen = true) { pickPlaylist = true },
-        if (rss) null else ActionItem(PrismIcons.Tag, tr(R.string.add_a_tag), value = tagsValue(songTags), active = songTags.isNotEmpty(), keepOpen = true) { tagging = true },
+        if (song.isEpisode || song.isLive || guest != null) null else ActionItem(AurixIcons.FlameFilled, tr(R.string.play_from_the_best_part)) { c.player.playFromBestPart(song) },
+        song.podcastId?.let { id -> ActionItem(AurixIcons.Podcasts, tr(R.string.go_to_podcast)) { nav.go(Routes.podcast(id)) } },
+        if (song.isEpisode && song.id in c.episodes.played.value) ActionItem(AurixIcons.Refresh, tr(R.string.mark_as_unplayed)) { c.episodes.forget(song.id); c.episodes.unmarkPlayed(song.id) }
+        else if (song.isEpisode) ActionItem(AurixIcons.DoneAll, tr(R.string.mark_as_played)) { c.episodes.markPlayed(song.id) } else null,
+        if (rss) null else ActionItem(AurixIcons.PlaylistAdd, tr(R.string.add_to_playlist), keepOpen = true) { pickPlaylist = true },
+        if (rss) null else ActionItem(AurixIcons.Tag, tr(R.string.add_a_tag), value = tagsValue(songTags), active = songTags.isNotEmpty(), keepOpen = true) { tagging = true },
         // A picked version's album and artists (#328): it plays as that recording.
-        shown.album?.id?.let { id -> ActionItem(PrismIcons.Album, tr(R.string.go_to_album), value = shown.album?.title?.takeIf { it.length <= 22 }) { nav.go(Routes.album(id)) } },
+        shown.album?.id?.let { id -> ActionItem(AurixIcons.Album, tr(R.string.go_to_album), value = shown.album?.title?.takeIf { it.length <= 22 }) { nav.go(Routes.album(id)) } },
     ) + goToArtists(shown) { route -> nav.go(route) } + listOfNotNull(
         // Who performed, wrote and produced it (Reddit 1.7).
-        if (song.isEpisode || local || song.isLive) null else ActionItem(PrismIcons.Info, tr(R.string.song_credits), keepOpen = true) { credits = true },
+        if (song.isEpisode || local || song.isLive) null else ActionItem(AurixIcons.Info, tr(R.string.song_credits), keepOpen = true) { credits = true },
         // Its plays and dates (#211). The listener's own uploads aren't public: YouTube has nothing to say about them.
-        if (song.isEpisode || local || song.isLive || song.isUpload) null else ActionItem(PrismIcons.Replay, tr(R.string.song_details), keepOpen = true) { details = true },
+        if (song.isEpisode || local || song.isLive || song.isUpload) null else ActionItem(AurixIcons.Replay, tr(R.string.song_details), keepOpen = true) { details = true },
     )
     val more = extra.map { it.toAction() } + listOfNotNull(
         // Your own FLAC / MP3 files (a Local file, or the lossless file played for this song) can keep its lyrics (#16).
-        if (local || dl?.lossless == true) ActionItem(PrismIcons.Lyrics, tr(R.string.save_lyrics_into_the_file)) { c.lyricsToFiles.request(listOf(song)) } else null,
+        if (local || dl?.lossless == true) ActionItem(AurixIcons.Lyrics, tr(R.string.save_lyrics_into_the_file)) { c.lyricsToFiles.request(listOf(song)) } else null,
         // Another recording of it in its place (Reddit 1.7.9: an album song played as someone's cover).
         if (song.isEpisode || local || song.isLive || guest != null) null
-        else ActionItem(PrismIcons.SwapVertical, tr(R.string.play_a_different_version), active = song.id in picks, keepOpen = true) { versions = true },
+        else ActionItem(AurixIcons.SwapVertical, tr(R.string.play_a_different_version), active = song.id in picks, keepOpen = true) { versions = true },
         // #305: a cover of your choosing (a photo, another version's, or back to its own).
         if (song.isEpisode || song.isLive) null
-        else ActionItem(PrismIcons.Photo, tr(R.string.change_cover), active = c.covers.custom(c.covers.songKey(song.id)) != null, keepOpen = true) { cover = true },
+        else ActionItem(AurixIcons.Photo, tr(R.string.change_cover), active = c.covers.custom(c.covers.songKey(song.id)) != null, keepOpen = true) { cover = true },
         if (song.isEpisode || local) null else videoDownloadAction(song, videos[song.id]),
-        if (song.isEpisode) null else if (song.id in disliked) ActionItem(PrismIcons.ThumbDownFilled, tr(R.string.not_for_me), active = true, keepOpen = true) { c.library.setDisliked(song, false) }
-        else ActionItem(PrismIcons.ThumbDown, tr(R.string.not_for_me)) { c.library.setDisliked(song, true); toast(tr(R.string.got_it_prism_will_steer_clear)) },
+        if (song.isEpisode) null else if (song.id in disliked) ActionItem(AurixIcons.ThumbDownFilled, tr(R.string.not_for_me), active = true, keepOpen = true) { c.library.setDisliked(song, false) }
+        else ActionItem(AurixIcons.ThumbDown, tr(R.string.not_for_me)) { c.library.setDisliked(song, true); toast(tr(R.string.got_it_aurix_will_steer_clear)) },
         // Plays as usual, but its plays don't shape recommendations (a song played for someone else).
         if (song.isEpisode || local) null else {
             val out = c.exclusions.isSongExcluded(song.id)
-            ActionItem(PrismIcons.Block, if (out) tr(R.string.back_in_my_taste) else tr(R.string.leave_out_of_my_taste)) {
+            ActionItem(AurixIcons.Block, if (out) tr(R.string.back_in_my_taste) else tr(R.string.leave_out_of_my_taste)) {
                 c.exclusions.setSong(com.aurix.studio.data.foryou.Excluded(song.id, "${song.title} · ${song.artistText}", song.thumbnail), !out)
                 toast(if (out) tr(R.string.it_counts_towards_your_recommendations_again) else tr(R.string.its_plays_won_t_shape_your))
             }
@@ -847,12 +847,12 @@ fun SongActionsSheet(song: Song, extra: List<SheetItem> = emptyList(), onDismiss
         ActionHeader(
             songArt, shown.title,
             listOfNotNull(shown.artistText, formatDuration(shown.durationSec).takeIf { it.isNotEmpty() }).joinToString(" · "),
-            placeholderIcon = PrismIcons.Song,
+            placeholderIcon = AurixIcons.Song,
         ) {
-            if (!rss) SheetIconButton(if (isLiked) PrismIcons.HeartFilled else PrismIcons.Heart, if (isLiked) tr(R.string.remove_from_liked_songs) else tr(R.string.add_to_liked_songs), active = isLiked) {
+            if (!rss) SheetIconButton(if (isLiked) AurixIcons.HeartFilled else AurixIcons.Heart, if (isLiked) tr(R.string.remove_from_liked_songs) else tr(R.string.add_to_liked_songs), active = isLiked) {
                 c.library.toggleLike(song)
             }
-            if (!local && !rss) SheetIconButton(PrismIcons.Share, tr(R.string.share)) { sharing = true }
+            if (!local && !rss) SheetIconButton(AurixIcons.Share, tr(R.string.share)) { sharing = true }
         }
         if (guest != null) Text(
             tr(R.string.adding_to_s_session, guest.hostName), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary,
@@ -928,7 +928,7 @@ fun PlaylistPicker(songs: List<Song>, what: String, onDismiss: () -> Unit) {
     // #653: kept copies brought over from YouTube Music aren't shown a second time while the original is in the account.
     val accountProfile by c.account.profile.collectAsState()
     val shadowedCopies = remember(accountProfile, playlists, signedIn) {
-        com.aurix.studio.data.PrismAccount.shadowedCopies(accountProfile?.brought.orEmpty(), playlists.mapTo(HashSet()) { it.id }, signedIn)
+        com.aurix.studio.data.AurixAccount.shadowedCopies(accountProfile?.brought.orEmpty(), playlists.mapTo(HashSet()) { it.id }, signedIn)
     }
     val mine = prismLists.filter { it.smart == null && it.id !in shadowedCopies }.map { it.item() } +
         (if (signedIn) playlists.filterIsInstance<PlaylistItem>().filter { !it.id.startsWith("LM") && !it.isMix } else emptyList())
@@ -942,7 +942,7 @@ fun PlaylistPicker(songs: List<Song>, what: String, onDismiss: () -> Unit) {
             com.aurix.studio.data.PlaylistMembership.counts(ids, known)
         }
     }
-    PrismSheet(onDismiss = onDismiss) { close ->
+    AurixSheet(onDismiss = onDismiss) { close ->
         Column(Modifier.padding(bottom = 20.dp).testTag("playlistPicker")) {
             Text(tr(R.string.add_to_playlist), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 20.dp))
             Text(
@@ -950,7 +950,7 @@ fun PlaylistPicker(songs: List<Song>, what: String, onDismiss: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 20.dp),
             )
             Spacer(Modifier.height(10.dp))
-            SheetAction(PrismIcons.Add, tr(R.string.new_playlist)) { creating = true }
+            SheetAction(AurixIcons.Add, tr(R.string.new_playlist)) { creating = true }
             if (mine.size > 8) SearchField(query, tr(R.string.find_a_playlist), { query = it }, Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
             if (mine.isEmpty()) Text(
                 if (signedIn) tr(R.string.your_playlists_show_up_here_once) else tr(R.string.make_your_first_playlist_it_s), style = MaterialTheme.typography.bodyMedium,
@@ -981,7 +981,7 @@ fun PlaylistPicker(songs: List<Song>, what: String, onDismiss: () -> Unit) {
                         // While some are ticked, a tap ticks too; with none, it adds at once, as before.
                         if (ticked.isNotEmpty()) { if (!full) ticked = if (p.id in ticked) ticked - p.id else ticked + p.id; return@PickerRow }
                         close {
-                            if (com.aurix.studio.data.PrismLibrary.isPrismList(p.id)) {
+                            if (com.aurix.studio.data.AurixLibrary.isPrismList(p.id)) {
                                 val added = c.prismLibrary.add(p.id, songs)
                                 toast(
                                     when {
@@ -1009,7 +1009,7 @@ fun PlaylistPicker(songs: List<Song>, what: String, onDismiss: () -> Unit) {
                     }
                 }
             }
-            if (ticked.isNotEmpty()) PrismButton(
+            if (ticked.isNotEmpty()) AurixButton(
                 {
                     val targets = mine.filter { it.id in ticked }
                     close { c.scope.launch(kotlinx.coroutines.Dispatchers.Main) { addToMany(c, targets, songs, ::toast) } }
@@ -1054,7 +1054,7 @@ internal suspend fun addToMany(c: com.aurix.studio.AppContainer, targets: List<P
     val failed = mutableListOf<String>()
     var into = 0
     for (p in targets) {
-        if (com.aurix.studio.data.PrismLibrary.isPrismList(p.id)) {
+        if (com.aurix.studio.data.AurixLibrary.isPrismList(p.id)) {
             val had = c.prismLibrary.list(p.id)?.songs?.mapTo(HashSet()) { it.id }.orEmpty()
             val fresh = ids.filterTo(HashSet()) { it !in had }
             if (c.prismLibrary.add(p.id, songs) > 0) { into++; undos += { c.prismLibrary.removeAll(p.id, fresh) } }
@@ -1094,7 +1094,7 @@ internal fun PickerRow(
             .padding(start = 20.dp, end = if (ticked != null) 8.dp else 20.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Artwork(art, Modifier.size(46.dp), com.aurix.studio.ui.theme.LocalUi.current.smallArt, size = 120, placeholderIcon = PrismIcons.QueueMusic)
+        Artwork(art, Modifier.size(46.dp), com.aurix.studio.ui.theme.LocalUi.current.smallArt, size = 120, placeholderIcon = AurixIcons.QueueMusic)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -1108,7 +1108,7 @@ internal fun PickerRow(
             )
         }
         if (mark != null) Icon(
-            PrismIcons.Check, mark,
+            AurixIcons.Check, mark,
             Modifier.padding(start = 8.dp).size(20.dp).testTag("inPlaylist:$id"), tint = MaterialTheme.colorScheme.onSurface,
         )
         // L5 (#430): ticked to be added to with others, by the sheet's button.
@@ -1123,7 +1123,7 @@ internal fun PickerRow(
                 Modifier.size(24.dp).clip(CircleShape)
                     .then(if (ticked) Modifier.background(ink) else Modifier.border(2.dp, MaterialTheme.colorScheme.onSurfaceVariant, CircleShape)),
                 contentAlignment = Alignment.Center,
-            ) { if (ticked) Icon(PrismIcons.Check, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.surface) }
+            ) { if (ticked) Icon(AurixIcons.Check, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.surface) }
         }
     }
 }
@@ -1150,7 +1150,7 @@ fun NewPlaylistDialog(onDismiss: () -> Unit, local: Boolean = false, onCreate: (
         title = { Text(tr(R.string.new_playlist)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                com.aurix.studio.ui.components.PrismTextField(name, { name = it.take(150) }, label = { Text(tr(R.string.name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                com.aurix.studio.ui.components.AurixTextField(name, { name = it.take(150) }, label = { Text(tr(R.string.name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                 if (local) {
                     Text(
                         tr(R.string.kept_on_this_phone_and_in),
@@ -1169,8 +1169,8 @@ fun NewPlaylistDialog(onDismiss: () -> Unit, local: Boolean = false, onCreate: (
                 )
             }
         },
-        confirmButton = { PrismTextButton(onClick = { onCreate(name.trim(), privacy) }, enabled = name.isNotBlank()) { Text(tr(R.string.create)) } },
-        dismissButton = { PrismTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) } },
+        confirmButton = { AurixTextButton(onClick = { onCreate(name.trim(), privacy) }, enabled = name.isNotBlank()) { Text(tr(R.string.create)) } },
+        dismissButton = { AurixTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) } },
     )
 }
 
@@ -1186,7 +1186,7 @@ fun PagerChips(labels: List<String>, pager: androidx.compose.foundation.pager.Pa
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         items(labels.size) { i ->
-            PrismChip(pager.currentPage == i, { scope.launch { pager.animateScrollToPage(i) } }, labels[i])
+            AurixChip(pager.currentPage == i, { scope.launch { pager.animateScrollToPage(i) } }, labels[i])
         }
     }
 }
@@ -1199,7 +1199,7 @@ fun <T> SortButton(options: List<T>, selected: T, label: (T) -> String, modifier
             Modifier.clip(CircleShape).clickable { open = true }.padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(PrismIcons.Sort, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(AurixIcons.Sort, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.width(6.dp))
             Text(label(selected), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
         }
@@ -1208,7 +1208,7 @@ fun <T> SortButton(options: List<T>, selected: T, label: (T) -> String, modifier
                 androidx.compose.material3.DropdownMenuItem(
                     text = { Text(label(o), fontWeight = if (o == selected) FontWeight.Medium else FontWeight.Normal) },
                     onClick = { onSelect(o); open = false },
-                    trailingIcon = if (o == selected) ({ Icon(PrismIcons.Check, null, tint = MaterialTheme.colorScheme.primary) }) else null,
+                    trailingIcon = if (o == selected) ({ Icon(AurixIcons.Check, null, tint = MaterialTheme.colorScheme.primary) }) else null,
                 )
             }
         }
@@ -1239,7 +1239,7 @@ fun artistSpans(text: String, artists: List<com.aurix.studio.data.model.ArtistRe
 
 /** "Go to …" for each of a song's artists (#42): a song with features lists every one, not only the first. */
 fun goToArtists(song: Song, go: (String) -> Unit): List<ActionItem> =
-    openableArtists(song).take(5).map { a -> ActionItem(PrismIcons.Person, tr(R.string.go_to, a.name)) { go(com.aurix.studio.ui.Routes.artist(a)) } }
+    openableArtists(song).take(5).map { a -> ActionItem(AurixIcons.Person, tr(R.string.go_to, a.name)) { go(com.aurix.studio.ui.Routes.artist(a)) } }
 
 /** A list's count on the left and its [SortButton] on the right. */
 @Composable

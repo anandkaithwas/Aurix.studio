@@ -21,7 +21,7 @@ import com.aurix.studio.ui.support.SupportTags
 import com.aurix.studio.ui.support.SupportWhatsNewLine
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -81,7 +81,7 @@ class SupportLinesTest {
             swap = { what = it }
             val links = object : UriHandler { override fun openUri(uri: String) { opened += uri } }
             CompositionLocalProvider(LocalContainer provides container, LocalUriHandler provides links) {
-                PrismTheme(s, artworkColor = null) {
+                AurixTheme(s, artworkColor = null) {
                     CompositionLocalProvider(LocalAppSettings provides s) {
                         Column {
                             when (what) {

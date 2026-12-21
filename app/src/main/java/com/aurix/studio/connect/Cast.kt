@@ -460,7 +460,7 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
      * the music in sync"): the phone stays connected, its player and controls the TV's, and what's done on the TV shows
      * here ([TvCast]). Pairs first if they aren't yet.
      */
-    fun connectTv(d: PrismDevice) {
+    fun connectTv(d: AurixDevice) {
         val r = Renderer("prism:${d.id ?: d.key}", d.name, "Aurix.Studio", "", "prism://${d.host}:${d.port}", null, kind = RendererKind.PRISM_TV)
         when (val now = state.value) {
             is CastState.Casting -> if (now.renderer.id == r.id) return
@@ -809,7 +809,7 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
                     publish(s, loading = false)
                     return@launch
                 }
-                disconnect(tr(R.string.couldn_t_play_the_music_prism, s.renderer.name), keepPlaying = false)
+                disconnect(tr(R.string.couldn_t_play_the_music_aurix, s.renderer.name), keepPlaying = false)
             }
             return
         }
@@ -1104,7 +1104,7 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
     }
 
     companion object {
-        private const val TAG = "PrismCast"
+        private const val TAG = "AurixCast"
         private const val SEARCH_EVERY_MS = 10_000L
         private const val REDESCRIBE_MS = 60_000L
         private const val FORGET_MS = 3 * 60_000L

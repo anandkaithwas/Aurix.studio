@@ -94,16 +94,16 @@ import com.aurix.studio.tr
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.Artwork
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismChip
-import com.aurix.studio.ui.components.PrismProgressBar
-import com.aurix.studio.ui.components.PrismSheet
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixChip
+import com.aurix.studio.ui.components.AurixProgressBar
+import com.aurix.studio.ui.components.AurixSheet
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.components.SearchField
 import com.aurix.studio.ui.components.SubPage
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.theme.Studio
 import java.io.File
 import kotlinx.coroutines.CancellationException
@@ -237,7 +237,7 @@ private fun Slot(song: Song?, name: String, lamp: Color, enabled: Boolean, modif
     ) {
         Box(Modifier.fillMaxWidth().widthIn(max = 260.dp).aspectRatio(1f).clip(ui.key).background(Studio.WELL).border(2.dp, if (song != null) lamp else Studio.EDGE, ui.key), contentAlignment = Alignment.Center) {
             if (song != null) Artwork(LocalContainer.current.covers.art(song), Modifier.fillMaxSize(), shape = ui.key)
-            else Icon(PrismIcons.Add, null, Modifier.size(34.dp), tint = lamp)
+            else Icon(AurixIcons.Add, null, Modifier.size(34.dp), tint = lamp)
         }
         Text(song?.title ?: name, style = MaterialTheme.typography.titleSmall, color = Studio.INK, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(song?.artistText ?: "", style = MaterialTheme.typography.bodySmall, color = Studio.QUIET, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -252,12 +252,12 @@ private fun Ask(s: MashupScreenState, act: MashupScreenActions) {
     Column(verticalArrangement = Arrangement.spacedBy(ui.gap(12.dp))) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             for ((l, words) in listOf(MashupLength.REEL to R.string.mashup_reel, MashupLength.SONG to R.string.mashup_song, MashupLength.LONG to R.string.mashup_long))
-                PrismChip(s.length == l, { act.setLength(l) }, tr(words))
+                AurixChip(s.length == l, { act.setLength(l) }, tr(words))
         }
         (s.state as? MashupState.Failed)?.let { f ->
             Text(f.message, Modifier.testTag("mashupFailed").semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
         }
-        PrismButton(act.make, Modifier.fillMaxWidth().testTag("mashupMake"), enabled = s.ready) { Named(PrismIcons.Blend, tr(R.string.mashup_make)) }
+        AurixButton(act.make, Modifier.fillMaxWidth().testTag("mashupMake"), enabled = s.ready) { Named(AurixIcons.Blend, tr(R.string.mashup_make)) }
         s.download?.let { Faint(tr(R.string.mashup_download, it)) }
         Faint(tr(R.string.mashup_keep_open))
     }
@@ -275,16 +275,16 @@ private fun Work(w: MashupState.Working, stop: () -> Unit) {
             Column(if (now) Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite } else Modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) {
-                        if (past) Icon(PrismIcons.Check, null, Modifier.size(18.dp), tint = scheme.onSurface)
+                        if (past) Icon(AurixIcons.Check, null, Modifier.size(18.dp), tint = scheme.onSurface)
                         else Canvas(Modifier.size(8.dp)) { drawCircle(scheme.onSurface.copy(alpha = if (now) 1f else 0.3f)) }
                     }
                     Text(tr(stage.words), style = if (now) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyMedium, color = if (now || past) scheme.onSurface else scheme.onSurfaceVariant)
                 }
-                if (now) PrismProgressBar({ w.done }, Modifier.padding(start = 30.dp), height = 6.dp)
+                if (now) AurixProgressBar({ w.done }, Modifier.padding(start = 30.dp), height = 6.dp)
             }
         }
         Faint(tr(R.string.mashup_keep_open))
-        PrismTextButton(stop, Modifier.testTag("mashupStop")) { Text(tr(R.string.cancel)) }
+        AurixTextButton(stop, Modifier.testTag("mashupStop")) { Text(tr(R.string.cancel)) }
     }
 }
 
@@ -310,7 +310,7 @@ private fun MadeCard(m: Mashup, act: MashupScreenActions, here: Boolean, playing
                 Modifier.size(52.dp).clip(ui.key).background(lamp).clickable(role = Role.Button) { act.play(m) }
                     .semantics { contentDescription = tr(if (playing) R.string.widget_pause else R.string.widget_play) },
                 contentAlignment = Alignment.Center,
-            ) { Icon(if (playing) PrismIcons.Pause else PrismIcons.Play, null, Modifier.size(26.dp), tint = Studio.inkOn(lamp)) }
+            ) { Icon(if (playing) AurixIcons.Pause else AurixIcons.Play, null, Modifier.size(26.dp), tint = Studio.inkOn(lamp)) }
             Column(Modifier.weight(1f)) {
                 Text(m.title, style = MaterialTheme.typography.titleMedium, color = Studio.INK, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(formatDuration(m.seconds.toInt()), style = MaterialTheme.typography.bodySmall, color = Studio.QUIET)
@@ -320,10 +320,10 @@ private fun MadeCard(m: Mashup, act: MashupScreenActions, here: Boolean, playing
         if (m.turns) Text(tr(R.string.mashup_turns), style = MaterialTheme.typography.bodySmall, color = Studio.QUIET)
         if (m.rough) Text(tr(R.string.mashup_rough), style = MaterialTheme.typography.bodySmall, color = Studio.QUIET)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            PanelKey(PrismIcons.Video, tr(R.string.video_dj)) { act.video(m) }
-            if (android.os.Build.VERSION.SDK_INT >= 29) PanelKey(PrismIcons.Download, tr(R.string.save)) { act.save(m) }
-            PanelKey(PrismIcons.Share, tr(R.string.share)) { act.share(m) }
-            PanelKey(PrismIcons.Delete, tr(R.string.delete)) { act.delete(m) }
+            PanelKey(AurixIcons.Video, tr(R.string.video_dj)) { act.video(m) }
+            if (android.os.Build.VERSION.SDK_INT >= 29) PanelKey(AurixIcons.Download, tr(R.string.save)) { act.save(m) }
+            PanelKey(AurixIcons.Share, tr(R.string.share)) { act.share(m) }
+            PanelKey(AurixIcons.Delete, tr(R.string.delete)) { act.delete(m) }
         }
     }
 }
@@ -446,7 +446,7 @@ private fun SongPickSheet(goesWith: Song?, onPick: (Song) -> Unit, onDismiss: ()
         (recent + liked + files.map { it.song }).distinctBy { it.id }.filter(c.sing::canSing)
             .filter { words.isEmpty() || it.title.contains(words, true) || it.artistText.contains(words, true) }.take(if (words.isEmpty()) 60 else 5)
     }
-    PrismSheet(onDismiss) { _ ->
+    AurixSheet(onDismiss) { _ ->
         SongPickContent(
             SongPickState(goesWith, query, current?.takeIf { c.sing.canSing(it) && it.id != goesWith?.id }, own, found, picks, considering, comparison),
             SongPickActions({ query = it }, { again++ }, { s -> if (goesWith == null) onPick(s) else considering = s }, onPick, { considering = null }),
@@ -473,7 +473,7 @@ internal fun SongPickContent(s: SongPickState, act: SongPickActions, modifier: M
                 items(all, key = { it.id }) { PickRow(it) { act.tap(it) } }
                 when {
                     s.found == null -> item { Looking() }
-                    s.found.isFailure -> item { PrismTextButton(act.again) { Text(tr(R.string.try_again)) } }
+                    s.found.isFailure -> item { AurixTextButton(act.again) { Text(tr(R.string.try_again)) } }
                     all.isEmpty() -> item { Box(Modifier.padding(vertical = 24.dp)) { Faint(tr(R.string.nothing_found)) } }
                 }
                 return@LazyColumn
@@ -524,8 +524,8 @@ private fun Consider(first: Song, second: Song, comparison: MashupComparison?, a
             }
             if (comparison == null) Looking() else MatchPanel(comparison)
         }
-        PrismButton({ act.use(second) }, Modifier.fillMaxWidth().testTag("mashupUse")) { Named(PrismIcons.Check, tr(R.string.mashup_use)) }
-        PrismTextButton(act.back, Modifier.fillMaxWidth().testTag("mashupOther")) { Text(tr(R.string.mashup_other)) }
+        AurixButton({ act.use(second) }, Modifier.fillMaxWidth().testTag("mashupUse")) { Named(AurixIcons.Check, tr(R.string.mashup_use)) }
+        AurixTextButton(act.back, Modifier.fillMaxWidth().testTag("mashupOther")) { Text(tr(R.string.mashup_other)) }
     }
 }
 

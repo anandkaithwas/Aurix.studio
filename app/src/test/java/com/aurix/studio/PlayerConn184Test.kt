@@ -36,7 +36,7 @@ import org.robolectric.Shadows.shadowOf
  */
 @RunWith(RobolectricTestRunner::class)
 class PlayerConn184Test {
-    private val app get() = ApplicationProvider.getApplicationContext<PrismApp>()
+    private val app get() = ApplicationProvider.getApplicationContext<AurixApp>()
     private val c get() = app.container
     private lateinit var player: ExoPlayer
 

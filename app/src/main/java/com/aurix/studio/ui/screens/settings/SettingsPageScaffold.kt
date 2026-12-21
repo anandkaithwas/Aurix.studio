@@ -74,16 +74,16 @@ import com.aurix.studio.tr
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.components.LocalFrosted
 import com.aurix.studio.ui.components.LocalPageBackdrop
-import com.aurix.studio.ui.components.PrismChip
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixChip
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.components.RoundAction
 import com.aurix.studio.ui.components.SUBPAGE_MAX_WIDTH
 import com.aurix.studio.ui.components.TopScrollEdge
 import com.aurix.studio.ui.components.keepsTouchRoom
 import com.aurix.studio.ui.components.pageTitleStyle
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTokens
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -299,7 +299,7 @@ fun SettingsPageScaffold(
                 ) {
                     jump.forEach { e ->
                         val at = entries.indexOf(e)
-                        PrismChip(current.value == at, { goTo(at) }, e.title.orEmpty())
+                        AurixChip(current.value == at, { goTo(at) }, e.title.orEmpty())
                     }
                 }
             }
@@ -322,7 +322,7 @@ fun SettingsPageScaffold(
                 .drawBehind { if (pinned) drawRect(barColor) else if (!melts) drawRect(barColor.copy(alpha = 0.92f * bar)) }
                 .statusBarsPadding().height(BAR),
         ) {
-            if (showBack) RoundAction(PrismIcons.ArrowBack, tr(R.string.back), Modifier.align(Alignment.CenterStart).padding(start = 12.dp), glass = true) {
+            if (showBack) RoundAction(AurixIcons.ArrowBack, tr(R.string.back), Modifier.align(Alignment.CenterStart).padding(start = 12.dp), glass = true) {
                 if (onBack != null) onBack() else nav?.back()
             }
             // The small title gets all the room the bar's buttons leave (not twice the wider side's).
@@ -334,9 +334,9 @@ fun SettingsPageScaffold(
                 modifier = Modifier.align(Alignment.CenterStart).graphicsLayer { alpha = bar },
             )
             Row(Modifier.align(Alignment.CenterEnd).padding(end = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (onSearch != null) RoundAction(PrismIcons.Search, tr(R.string.search_settings), Modifier.testTag(SettingsTags.PAGE_SEARCH), glass = true, onClick = onSearch)
+                if (onSearch != null) RoundAction(AurixIcons.Search, tr(R.string.search_settings), Modifier.testTag(SettingsTags.PAGE_SEARCH), glass = true, onClick = onSearch)
                 if (reset != null || menu.isNotEmpty()) Box {
-                    RoundAction(PrismIcons.More, tr(R.string.more), Modifier.testTag(SettingsTags.PAGE_MORE), glass = true) { menuOpen = true }
+                    RoundAction(AurixIcons.More, tr(R.string.more), Modifier.testTag(SettingsTags.PAGE_MORE), glass = true) { menuOpen = true }
                     DropdownMenu(menuOpen, { menuOpen = false }) {
                         if (reset != null) DropdownMenuItem(
                             text = { Text(tr(R.string.reset_this_page)) }, enabled = reset.changes.isNotEmpty(),
@@ -411,9 +411,9 @@ fun ResetPageDialog(pageTitle: String, reset: PageReset, onDismiss: () -> Unit) 
         },
         confirmButton = {
             // Its Undo bar counts the lines listed here, not the stored values under them.
-            PrismTextButton(onClick = { onDismiss(); com.aurix.studio.data.looks.LookStore.pageReset(reset.changes.size); reset.onReset() }, Modifier.testTag(SettingsTags.RESET_CONFIRM)) { Text(tr(R.string.reset)) }
+            AurixTextButton(onClick = { onDismiss(); com.aurix.studio.data.looks.LookStore.pageReset(reset.changes.size); reset.onReset() }, Modifier.testTag(SettingsTags.RESET_CONFIRM)) { Text(tr(R.string.reset)) }
         },
-        dismissButton = { PrismTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) } },
+        dismissButton = { AurixTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) } },
     )
 }
 
@@ -439,7 +439,7 @@ private fun PinnedPreview(
     // Opened again by a tap on the strip, until the page is scrolled.
     var expanded by remember { mutableStateOf(false) }
     LaunchedEffect(listState) { snapshotFlow { listState.isScrollInProgress }.collect { if (it) expanded = false } }
-    val grow by animateFloatAsState(if (expanded) 1f else 0f, if (ui.reduceMotion) snap() else tween(PrismTokens.Motion.STANDARD), label = "preview")
+    val grow by animateFloatAsState(if (expanded) 1f else 0f, if (ui.reduceMotion) snap() else tween(AurixTokens.Motion.STANDARD), label = "preview")
     val strip by remember(offset, fullPx, stripPx) { derivedStateOf { offset.value.let { it != null && -it >= (fullPx - stripPx) / 2 } } }
     val laidOut by remember(offset) { derivedStateOf { offset.value != null } }
     if (!laidOut) return

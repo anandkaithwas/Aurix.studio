@@ -36,7 +36,7 @@ import com.aurix.studio.ui.player.ArtworkMeshBackdrop
 import com.aurix.studio.ui.player.rememberArtworkMesh
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixTokens
 
 /*
  * Prism TV's look (1.8.0, after the owner's TV): the phone's Aura × Spectrum on a TV. The frost of what's playing (or
@@ -48,13 +48,13 @@ import com.aurix.studio.ui.theme.PrismTokens
  * TV that took about 9 ms of every frame); nothing moves on its own while the remote is down.
  */
 
-/** Soft corners, as the phone's ([PrismTokens.Radius]). */
+/** Soft corners, as the phone's ([AurixTokens.Radius]). */
 object TvShapes {
-    val card = RoundedCornerShape(PrismTokens.Radius.art)
-    val panel = RoundedCornerShape(PrismTokens.Radius.large)
+    val card = RoundedCornerShape(AurixTokens.Radius.art)
+    val panel = RoundedCornerShape(AurixTokens.Radius.large)
     val art = RoundedCornerShape(18.dp)
     /** A side panel's (the queue, a menu): soft on its leading edge, against the screen's edge on the other. */
-    val panelStart = RoundedCornerShape(topStart = PrismTokens.Radius.large, bottomStart = PrismTokens.Radius.large)
+    val panelStart = RoundedCornerShape(topStart = AurixTokens.Radius.large, bottomStart = AurixTokens.Radius.large)
 }
 
 /** The focus mark's width on cards and on buttons. */
@@ -63,11 +63,11 @@ val TV_RING_THIN = 2.dp
 
 /** The split light round what has focus (the phone's play ring, round any shape). */
 @Composable
-fun tvRing(): Brush = PrismTokens.spectrumRing()
+fun tvRing(): Brush = AurixTokens.spectrumRing()
 
 /** The split light along a line (progress, the playing title, the current place's mark). */
 @Composable
-fun tvLight(): Brush = PrismTokens.spectrum(dark = true)
+fun tvLight(): Brush = AurixTokens.spectrum(dark = true)
 
 /** A focused card's or button's border: the split light round it. */
 @Composable
@@ -98,7 +98,7 @@ fun Modifier.tvCurrentMark(on: Boolean, light: Brush? = null): Modifier = if (!o
     drawContent()
     val h = size.height * 0.5f
     val top = (size.height - h) / 2
-    val run = Brush.verticalGradient(*PrismTokens.spectrumColors(dark = true).toTypedArray(), startY = top, endY = top + h)
+    val run = Brush.verticalGradient(*AurixTokens.spectrumColors(dark = true).toTypedArray(), startY = top, endY = top + h)
     drawRoundRect(run, topLeft = Offset(4.dp.toPx(), top), size = Size(4.dp.toPx(), h), cornerRadius = CornerRadius(2.dp.toPx()))
 }
 
@@ -218,7 +218,7 @@ fun androidx.compose.foundation.layout.BoxScope.TvLightChoice(
                         TvLightExample(white)
                         androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                             androidx.tv.material3.Text(style.label, style = androidx.tv.material3.MaterialTheme.typography.titleMedium, color = scheme.onSurface, modifier = Modifier.weight(1f))
-                            if (style == current) androidx.tv.material3.Icon(com.aurix.studio.ui.theme.PrismIcons.Check, null, Modifier.size(22.dp), tint = scheme.onSurface)
+                            if (style == current) androidx.tv.material3.Icon(com.aurix.studio.ui.theme.AurixIcons.Check, null, Modifier.size(22.dp), tint = scheme.onSurface)
                         }
                     }
                 }
@@ -230,8 +230,8 @@ fun androidx.compose.foundation.layout.BoxScope.TvLightChoice(
 /** A focused card and a progress line in the split light ([white] false) or White light, whichever is in use now. */
 @Composable
 private fun TvLightExample(white: Boolean) {
-    val ring = Brush.sweepGradient(PrismTokens.ringOf(white, PrismTokens.whiteAccent, PrismTokens.light))
-    val line = Brush.horizontalGradient(*PrismTokens.runOf(white, PrismTokens.whiteAccent, PrismTokens.light, dark = true).toTypedArray())
+    val ring = Brush.sweepGradient(AurixTokens.ringOf(white, AurixTokens.whiteAccent, AurixTokens.light))
+    val line = Brush.horizontalGradient(*AurixTokens.runOf(white, AurixTokens.whiteAccent, AurixTokens.light, dark = true).toTypedArray())
     androidx.compose.foundation.layout.Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
         androidx.compose.foundation.layout.Box(
             Modifier.size(96.dp).border(TV_RING, ring, TvShapes.card).padding(6.dp)

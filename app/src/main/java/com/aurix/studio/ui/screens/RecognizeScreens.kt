@@ -3,10 +3,10 @@ package com.aurix.studio.ui.screens
 import com.aurix.studio.R
 import com.aurix.studio.tr
 import androidx.compose.foundation.border
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismOutlinedButton
-import com.aurix.studio.ui.components.PrismSwitch
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixOutlinedButton
+import com.aurix.studio.ui.components.AurixSwitch
+import com.aurix.studio.ui.components.AurixTextButton
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -68,7 +68,7 @@ import com.aurix.studio.ui.components.SubPage
 import com.aurix.studio.ui.player.PlayerAsks
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Date
@@ -112,9 +112,9 @@ fun RecognizeScreen(autoStart: Boolean, bottomPadding: Dp) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                RoundAction(PrismIcons.ArrowBack, tr(R.string.back), glass = true) { nav.back() }
+                RoundAction(AurixIcons.ArrowBack, tr(R.string.back), glass = true) { nav.back() }
                 Spacer(Modifier.weight(1f))
-                PrismTextButton({ nav.go(Routes.RECOGNIZED) }) { Text(tr(R.string.widget_recognize_open)) }
+                AurixTextButton({ nav.go(Routes.RECOGNIZED) }) { Text(tr(R.string.widget_recognize_open)) }
             }
             Spacer(Modifier.weight(0.6f))
             when (val s = state) {
@@ -127,7 +127,7 @@ fun RecognizeScreen(autoStart: Boolean, bottomPadding: Dp) {
                         when (s) {
                             is Recognizer.State.Listening -> tr(R.string.listening_s, s.heardMs / 1000)
                             Recognizer.State.NotFound -> tr(R.string.couldn_t_recognize_that_one)
-                            Recognizer.State.Saved -> tr(R.string.you_re_offline_so_prism_kept)
+                            Recognizer.State.Saved -> tr(R.string.you_re_offline_so_aurix_kept)
                             Recognizer.State.RateLimited -> tr(R.string.shazam_asks_to_wait_a_little)
                             is Recognizer.State.Failed -> s.message
                             else -> tr(R.string.tap_to_find_out_what_s)
@@ -141,7 +141,7 @@ fun RecognizeScreen(autoStart: Boolean, bottomPadding: Dp) {
                             Recognizer.State.NotFound -> tr(R.string.try_again_closer_to_the_music)
                             Recognizer.State.Saved -> tr(R.string.it_ll_be_looked_up_when)
                             Recognizer.State.RateLimited -> tr(R.string.try_again_in_a_minute)
-                            else -> tr(R.string.prism_listens_for_up_to_12_2)
+                            else -> tr(R.string.aurix_listens_for_up_to_12_2)
                         },
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
                     )
@@ -149,10 +149,10 @@ fun RecognizeScreen(autoStart: Boolean, bottomPadding: Dp) {
                         Spacer(Modifier.height(20.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
-                                Text(tr(R.string.pause_prism_while_listening), style = MaterialTheme.typography.bodyLarge)
-                                Text(tr(R.string.off_it_can_recognize_what_prism), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(tr(R.string.pause_aurix_while_listening), style = MaterialTheme.typography.bodyLarge)
+                                Text(tr(R.string.off_it_can_recognize_what_aurix), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            PrismSwitch(pausePrism, { pausePrism = it })
+                            AurixSwitch(pausePrism, { pausePrism = it })
                         }
                     }
                 }
@@ -180,7 +180,7 @@ internal fun ListenButton(listening: Boolean, level: Float, size: Dp = 260.dp, o
             Modifier.size(size * 0.58f).clip(CircleShape).background(primary).clickable(onClick = onClick),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(if (listening) PrismIcons.Close else PrismIcons.Recognize, if (listening) tr(R.string.stop_listening) else tr(R.string.listen), tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(size * 0.25f))
+            Icon(if (listening) AurixIcons.Close else AurixIcons.Recognize, if (listening) tr(R.string.stop_listening) else tr(R.string.listen), tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(size * 0.25f))
         }
     }
 }
@@ -195,7 +195,7 @@ private fun FoundCard(found: Recognizer.State.Found) {
     // #215: it plays on from the moment that was heard, with its lyrics open.
     val play = { s: Song -> playHeard(c, found, s); nav.openPlayer() }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Artwork(r.cover ?: song?.thumbnail, Modifier.size(240.dp), LocalUi.current.art, placeholderIcon = PrismIcons.Song)
+        Artwork(r.cover ?: song?.thumbnail, Modifier.size(240.dp), LocalUi.current.art, placeholderIcon = AurixIcons.Song)
         Spacer(Modifier.height(20.dp))
         Text(r.title ?: "", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(r.artist ?: "", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
@@ -203,22 +203,22 @@ private fun FoundCard(found: Recognizer.State.Found) {
         Spacer(Modifier.height(20.dp))
         if (song != null) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                PrismButton({ play(song) }) { Icon(PrismIcons.Play, null); Spacer(Modifier.width(6.dp)); Text(tr(R.string.widget_play)) }
+                AurixButton({ play(song) }) { Icon(AurixIcons.Play, null); Spacer(Modifier.width(6.dp)); Text(tr(R.string.widget_play)) }
                 val isLiked = song.id in liked
-                PrismOutlinedButton({ c.library.toggleLike(song) }) {
-                    Icon(if (isLiked) PrismIcons.HeartFilled else PrismIcons.Heart, null); Spacer(Modifier.width(6.dp)); Text(if (isLiked) tr(R.string.liked) else tr(R.string.widget_like))
+                AurixOutlinedButton({ c.library.toggleLike(song) }) {
+                    Icon(if (isLiked) AurixIcons.HeartFilled else AurixIcons.Heart, null); Spacer(Modifier.width(6.dp)); Text(if (isLiked) tr(R.string.liked) else tr(R.string.widget_like))
                 }
             }
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                song.album?.id?.let { album -> PrismTextButton({ nav.go(Routes.album(album)) }) { Text(tr(R.string.album)) } }
-                PrismTextButton({ play(song) }) { Text(tr(R.string.lyrics)) }
-                PrismTextButton({ c.recognizer.reset() }) { Text(tr(R.string.again)) }
+                song.album?.id?.let { album -> AurixTextButton({ nav.go(Routes.album(album)) }) { Text(tr(R.string.album)) } }
+                AurixTextButton({ play(song) }) { Text(tr(R.string.lyrics)) }
+                AurixTextButton({ c.recognizer.reset() }) { Text(tr(R.string.again)) }
             }
         } else {
-            Text(tr(R.string.not_found_in_prism_music), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            PrismTextButton({ nav.go(Routes.SEARCH) }) { Text(tr(R.string.search_for_it)) }
-            PrismTextButton({ c.recognizer.reset() }) { Text(tr(R.string.again)) }
+            Text(tr(R.string.not_found_in_aurix_music), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            AurixTextButton({ nav.go(Routes.SEARCH) }) { Text(tr(R.string.search_for_it)) }
+            AurixTextButton({ c.recognizer.reset() }) { Text(tr(R.string.again)) }
         }
     }
 }
@@ -246,8 +246,8 @@ fun RecognizedScreen(bottomPadding: Dp) {
     val provider = remember { android.content.ComponentName(context, com.aurix.studio.widget.RecognizeWidget::class.java) }
     var placed by remember { mutableStateOf(widgets?.getAppWidgetIds(provider)?.isNotEmpty() == true) }
     SubPage(
-        tr(R.string.recognized), bottomPadding, subtitle = tr(R.string.songs_prism_found_by_listening),
-        actions = { RoundAction(PrismIcons.Recognize, tr(R.string.widget_recognize_empty), glass = true) { nav.go(Routes.RECOGNIZE) } },
+        tr(R.string.recognized), bottomPadding, subtitle = tr(R.string.songs_aurix_found_by_listening),
+        actions = { RoundAction(AurixIcons.Recognize, tr(R.string.widget_recognize_empty), glass = true) { nav.go(Routes.RECOGNIZE) } },
     ) {
         if (widgets?.isRequestPinAppWidgetSupported == true && !placed) item("widget") {
             Row(
@@ -256,8 +256,8 @@ fun RecognizedScreen(bottomPadding: Dp) {
                 }.padding(horizontal = 20.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(Modifier.size(52.dp).clip(CircleShape).background(com.aurix.studio.ui.theme.PrismTokens.spectrumRing()), contentAlignment = Alignment.Center) {
-                    Icon(PrismIcons.Recognize, null, tint = Color.White)
+                Box(Modifier.size(52.dp).clip(CircleShape).background(com.aurix.studio.ui.theme.AurixTokens.spectrumRing()), contentAlignment = Alignment.Center) {
+                    Icon(AurixIcons.Recognize, null, tint = Color.White)
                 }
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
@@ -272,11 +272,11 @@ fun RecognizedScreen(bottomPadding: Dp) {
         if (history.isEmpty()) item("empty") {
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                 com.aurix.studio.ui.components.EmptyState(
-                    PrismIcons.Recognize, tr(R.string.nothing_recognized_yet),
+                    AurixIcons.Recognize, tr(R.string.nothing_recognized_yet),
                     tr(R.string.hear_a_song_you_like_let),
                 )
-                PrismButton({ nav.go(Routes.RECOGNIZE + "?start=true") }) {
-                    Icon(PrismIcons.Recognize, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.widget_recognize_empty))
+                AurixButton({ nav.go(Routes.RECOGNIZE + "?start=true") }) {
+                    Icon(AurixIcons.Recognize, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr(R.string.widget_recognize_empty))
                 }
             }
         }
@@ -287,7 +287,7 @@ fun RecognizedScreen(bottomPadding: Dp) {
                     Modifier.fillMaxWidth().clickable(enabled = song != null) { song?.let { c.player.playTappedSingle(it) } }.padding(horizontal = 20.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Artwork(r.cover, Modifier.size(52.dp), LocalUi.current.art, placeholderIcon = if (r.status == "pending") PrismIcons.Recognize else PrismIcons.Song)
+                    Artwork(r.cover, Modifier.size(52.dp), LocalUi.current.art, placeholderIcon = if (r.status == "pending") AurixIcons.Recognize else AurixIcons.Song)
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         Text(if (r.status == "pending") tr(R.string.waiting_for_a_network) else r.title ?: "", style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -302,7 +302,7 @@ fun RecognizedScreen(bottomPadding: Dp) {
                             com.aurix.studio.widget.RecognizeWidgets.refresh(c.app)
                         }
                     }) {
-                        Icon(PrismIcons.Close, tr(R.string.remove), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Icon(AurixIcons.Close, tr(R.string.remove), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }

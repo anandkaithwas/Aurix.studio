@@ -550,7 +550,7 @@ class ArtworkProvider : ContentProvider() {
         val parsed = Uri.parse(url)
         val host = parsed.host ?: return null
         if (!url.startsWith("https://") || (allowedHosts.none { host.endsWith(it) } && !youTubeImage(host, parsed.path))) return null
-        val container = runCatching { (ctx.applicationContext as? com.aurix.studio.PrismApp)?.container }.getOrNull()
+        val container = runCatching { (ctx.applicationContext as? com.aurix.studio.AurixApp)?.container }.getOrNull()
         return cached(ctx, url) {
             // A cover already kept on the phone (what the app itself shows, offline too), else from the network.
             container?.artwork?.fileFor(url)?.takeIf { it.exists() }?.readBytes()

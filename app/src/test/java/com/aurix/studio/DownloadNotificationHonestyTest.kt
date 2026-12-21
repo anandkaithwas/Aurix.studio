@@ -11,7 +11,7 @@ import androidx.media3.exoplayer.offline.DownloadService
 import androidx.media3.session.DefaultMediaNotificationProvider
 import com.aurix.studio.data.innertube.InnerTube
 import com.aurix.studio.data.model.Song
-import com.aurix.studio.download.PrismDownloadService
+import com.aurix.studio.download.AurixDownloadService
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -33,16 +33,16 @@ import org.robolectric.annotation.Config
  * down when there were only removals, a music video's parts, or nothing.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], application = PrismApp::class)
+@Config(sdk = [34], application = AurixApp::class)
 class DownloadNotificationHonestyTest {
-    private val app get() = RuntimeEnvironment.getApplication() as PrismApp
-    private lateinit var controller: ServiceController<PrismDownloadService>
+    private val app get() = RuntimeEnvironment.getApplication() as AurixApp
+    private lateinit var controller: ServiceController<AurixDownloadService>
     private val service get() = controller.get()
 
     @Before fun start() {
         DownloadService.clearDownloadManagerHelpers()
         app.container.visible.value = true
-        controller = Robolectric.buildService(PrismDownloadService::class.java).create()
+        controller = Robolectric.buildService(AurixDownloadService::class.java).create()
     }
 
     @After fun stop() {
@@ -64,7 +64,7 @@ class DownloadNotificationHonestyTest {
         download(prefix + songId, """{"song":${song(songId, title)},"videoId":"vid$songId"}""", state, percent)
 
     private fun notification(vararg downloads: Download): Notification {
-        val m = PrismDownloadService::class.java.getDeclaredMethod("getForegroundNotification", MutableList::class.java, Int::class.javaPrimitiveType)
+        val m = AurixDownloadService::class.java.getDeclaredMethod("getForegroundNotification", MutableList::class.java, Int::class.javaPrimitiveType)
         m.isAccessible = true
         return m.invoke(service, downloads.toMutableList(), 0) as Notification
     }
@@ -77,7 +77,7 @@ class DownloadNotificationHonestyTest {
 
     /** The real path: the id the service goes to the foreground with. Media3's media notification holds 1001. */
     @Test fun theDownloadsNotificationHasItsOwnId() {
-        val intent = Intent(app, PrismDownloadService::class.java)
+        val intent = Intent(app, AurixDownloadService::class.java)
             .setAction(DownloadService.ACTION_INIT).putExtra(DownloadService.KEY_FOREGROUND, true)
         service.onStartCommand(intent, 0, 1)
         val id = Shadows.shadowOf(service).lastForegroundNotificationId
@@ -90,7 +90,7 @@ class DownloadNotificationHonestyTest {
         val manager = app.getSystemService(NotificationManager::class.java)
         val media = Notification.Builder(app, "media").setContentTitle("Playing").setSmallIcon(R.drawable.ic_notification).build()
         manager.notify(DefaultMediaNotificationProvider.DEFAULT_NOTIFICATION_ID, media)
-        val intent = Intent(app, PrismDownloadService::class.java)
+        val intent = Intent(app, AurixDownloadService::class.java)
             .setAction(DownloadService.ACTION_INIT).putExtra(DownloadService.KEY_FOREGROUND, true)
         service.onStartCommand(intent, 0, 1)
         val shadow = Shadows.shadowOf(manager)

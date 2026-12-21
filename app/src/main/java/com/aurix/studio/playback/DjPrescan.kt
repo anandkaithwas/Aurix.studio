@@ -44,7 +44,7 @@ class DjPrescanWorker(context: Context, params: WorkerParameters) : CoroutineWor
                 if (c.mixTempo.quickScan(id, network = true, priority = android.os.Process.THREAD_PRIORITY_LOWEST, scheduled = true) == MixTempo.QuickResult.KEYED) done++
             }
         }
-        Log.i("PrismDj", "pre-scanned $done of ${ids.size} songs in ${(System.currentTimeMillis() - started) / 1000} s" + if (interrupted) " (the phone's in use: later)" else "")
+        Log.i("AurixDj", "pre-scanned $done of ${ids.size} songs in ${(System.currentTimeMillis() - started) / 1000} s" + if (interrupted) " (the phone's in use: later)" else "")
         return if (interrupted) Result.retry() else Result.success()
     }
 

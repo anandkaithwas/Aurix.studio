@@ -1,6 +1,6 @@
 package com.aurix.studio
 
-import com.aurix.studio.data.PrismLibrary
+import com.aurix.studio.data.AurixLibrary
 import com.aurix.studio.data.SavedAlbum
 import com.aurix.studio.data.SmartField
 import com.aurix.studio.data.SmartMatch
@@ -17,15 +17,15 @@ import org.junit.Test
 import java.nio.file.Files
 
 /** Playlists and saved albums kept on the phone (no account): edits, and that they're still there next time. */
-class PrismLibraryTest {
+class AurixLibraryTest {
     private fun song(id: String) = Song(id, "Song $id", listOf(ArtistRef("Artist")), durationSec = 200)
 
     @Test
     fun playlistsAreMadeEditedAndKept() {
         val dir = Files.createTempDirectory("prismlib").toFile()
-        val lib = PrismLibrary(dir)
+        val lib = AurixLibrary(dir)
         val id = lib.create("Road trip", listOf(song("a"), song("b"), song("a")))
-        assertTrue(PrismLibrary.isPrismList(id))
+        assertTrue(AurixLibrary.isPrismList(id))
         assertEquals(listOf("a", "b"), lib.list(id)!!.songs.map { it.id })
 
         assertEquals("only the new one is added", 1, lib.add(id, listOf(song("b"), song("c"))))
@@ -35,7 +35,7 @@ class PrismLibraryTest {
         lib.create("Second")
 
         // A fresh store reads what the first one wrote.
-        val again = PrismLibrary(dir)
+        val again = AurixLibrary(dir)
         val l = again.list(id)!!
         assertEquals("Summer", l.title)
         assertEquals("Windows down", l.description)
@@ -44,21 +44,21 @@ class PrismLibraryTest {
         assertEquals("the last one changed comes first", "Second", again.lists.value.first().title)
 
         again.delete(id)
-        assertNull(PrismLibrary(dir).list(id))
+        assertNull(AurixLibrary(dir).list(id))
         dir.deleteRecursively()
     }
 
     @Test
     fun albumsAreSavedOnThePhone() {
         val dir = Files.createTempDirectory("prismlib").toFile()
-        val lib = PrismLibrary(dir)
+        val lib = AurixLibrary(dir)
         lib.saveAlbum(SavedAlbum("MPREb_1", "Hot Fuss", "Album • The Killers • 2004", null, "OLAK5uy_1", 1L))
         lib.saveAlbum(SavedAlbum("MPREb_2", "Sam's Town", "Album • The Killers • 2006", null, null, 2L))
         lib.saveAlbum(SavedAlbum("MPREb_1", "Hot Fuss", "Album • The Killers • 2004", null, "OLAK5uy_1", 3L))
-        assertEquals(listOf("MPREb_1", "MPREb_2"), PrismLibrary(dir).albums.value.map { it.id })
+        assertEquals(listOf("MPREb_1", "MPREb_2"), AurixLibrary(dir).albums.value.map { it.id })
         lib.unsaveAlbum("MPREb_1")
-        assertFalse(PrismLibrary(dir).isSaved("MPREb_1"))
-        assertTrue(PrismLibrary(dir).isSaved("MPREb_2"))
+        assertFalse(AurixLibrary(dir).isSaved("MPREb_1"))
+        assertTrue(AurixLibrary(dir).isSaved("MPREb_2"))
         dir.deleteRecursively()
     }
 
@@ -69,7 +69,7 @@ class PrismLibraryTest {
     @Test
     fun smartPlaylistsKeepTheirRules() {
         val dir = Files.createTempDirectory("prismlib").toFile()
-        val lib = PrismLibrary(dir)
+        val lib = AurixLibrary(dir)
         val rules = SmartRules(
             listOf(SmartRule(SmartField.BPM, min = 120.0, max = 140.0), SmartRule(SmartField.TAG, not = true, text = "gym")),
             SmartMatch.ANY, SmartSort.ENERGY, null,
@@ -80,14 +80,14 @@ class PrismLibraryTest {
         lib.keepFound(id, listOf(song("b"), song("c")))
         assertEquals("finding songs doesn't move it up", plain, lib.lists.value.first().id)
 
-        val again = PrismLibrary(dir).list(id)!!
+        val again = AurixLibrary(dir).list(id)!!
         assertEquals(rules, again.smart)
         assertEquals(listOf("b", "c"), again.songs.map { it.id })
-        assertNull("a plain playlist has no rules", PrismLibrary(dir).list(plain)!!.smart)
+        assertNull("a plain playlist has no rules", AurixLibrary(dir).list(plain)!!.smart)
 
         lib.setSmart(id, "Faster", rules.copy(limit = 25))
-        assertEquals(25, PrismLibrary(dir).list(id)!!.smart!!.limit)
-        assertEquals("Faster", PrismLibrary(dir).list(id)!!.title)
+        assertEquals(25, AurixLibrary(dir).list(id)!!.smart!!.limit)
+        assertEquals("Faster", AurixLibrary(dir).list(id)!!.title)
         dir.deleteRecursively()
     }
 
@@ -95,11 +95,11 @@ class PrismLibraryTest {
     @Test
     fun aCopiedPlaylistIsReplacedNotAddedTo() {
         val dir = Files.createTempDirectory("prismlib").toFile()
-        val lib = PrismLibrary(dir)
+        val lib = AurixLibrary(dir)
         val id = lib.create("Road trip", listOf(song("a"), song("b")), "From YouTube Music")
         lib.replace(id, listOf(song("b"), song("c"), song("c")))
-        assertEquals(listOf("b", "c"), PrismLibrary(dir).list(id)!!.songs.map { it.id })
-        assertEquals("From YouTube Music", PrismLibrary(dir).list(id)!!.description)
+        assertEquals(listOf("b", "c"), AurixLibrary(dir).list(id)!!.songs.map { it.id })
+        assertEquals("From YouTube Music", AurixLibrary(dir).list(id)!!.description)
         dir.deleteRecursively()
     }
 }

@@ -1,7 +1,7 @@
 package com.aurix.studio
 
 /**
- * What Prism's in-app tests (app/src/androidTest, `PrismTestRunner`) set before Prism starts. Nothing sets them in a
+ * What Prism's in-app tests (app/src/androidTest, `AurixTestRunner`) set before Prism starts. Nothing sets them in a
  * real run, where they stay null.
  */
 object TestHooks {

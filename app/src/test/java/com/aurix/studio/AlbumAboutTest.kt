@@ -24,7 +24,7 @@ import com.aurix.studio.data.prefs.ThemeMode
 import com.aurix.studio.ui.screens.AboutBox
 import com.aurix.studio.ui.screens.CreditPart
 import com.aurix.studio.ui.screens.splitCredit
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -97,7 +97,7 @@ class AlbumAboutTest {
 
     @Test fun theBoxOpensAndCloses() {
         compose.setContent {
-            PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) { Column(Modifier.width(320.dp)) { AboutBox(en) } }
+            AurixTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) { Column(Modifier.width(320.dp)) { AboutBox(en) } }
         }
         compose.onNodeWithText("Show more").performClick()
         compose.onNodeWithText("Show less").performClick()
@@ -109,14 +109,14 @@ class AlbumAboutTest {
 
     @Test fun aShortOneHasNothingToOpen() {
         compose.setContent {
-            PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) { Column(Modifier.width(320.dp)) { AboutBox(short) } }
+            AurixTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) { Column(Modifier.width(320.dp)) { AboutBox(short) } }
         }
         compose.onAllNodesWithText("Show more").assertCountEquals(0)
     }
 
     private fun shoot(name: String, settings: AppSettings) {
         compose.setContent {
-            PrismTheme(settings, artworkColor = null) {
+            AurixTheme(settings, artworkColor = null) {
                 val scheme = MaterialTheme.colorScheme
                 Row(Modifier.background(scheme.background).padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Column(Modifier.width(420.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {

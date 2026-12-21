@@ -31,7 +31,7 @@ import com.aurix.studio.ui.components.FitAutoSize
 import com.aurix.studio.ui.components.LocalFrosted
 import com.aurix.studio.ui.screens.settings.SettingsPageScaffold
 import com.aurix.studio.ui.screens.settings.SwitchRow
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -57,7 +57,7 @@ class SettingsSpeedTest {
 
     private fun show(content: @Composable () -> Unit) {
         compose.setContent {
-            PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
+            AurixTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
                 CompositionLocalProvider(LocalFrosted provides false) {
                     Box(Modifier.width(360.dp).background(MaterialTheme.colorScheme.background)) { content() }
                 }

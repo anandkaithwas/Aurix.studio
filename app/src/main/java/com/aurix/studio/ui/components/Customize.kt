@@ -48,8 +48,8 @@ import com.aurix.studio.data.looks.UndoNote
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalIsDark
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTokens
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -77,7 +77,7 @@ fun Modifier.customizable(target: CustomizeTarget, key: String? = null): Modifie
             drawContent()
             val inset = 1.5.dp.toPx()
             drawRoundRect(
-                PrismTokens.spectrum(dark, 0f, size.width), Offset(inset, inset),
+                AurixTokens.spectrum(dark, 0f, size.width), Offset(inset, inset),
                 androidx.compose.ui.geometry.Size(size.width - 2 * inset, size.height - 2 * inset), CornerRadius(14.dp.toPx()),
                 style = Stroke(2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(10.dp.toPx(), 6.dp.toPx()))),
             )
@@ -116,10 +116,10 @@ fun CustomizingPill(modifier: Modifier = Modifier) {
             Modifier.clip(CircleShape).background(scheme.inverseSurface).padding(start = 18.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(PrismIcons.Customize, null, Modifier.size(18.dp), tint = scheme.inverseOnSurface)
+            Icon(AurixIcons.Customize, null, Modifier.size(18.dp), tint = scheme.inverseOnSurface)
             Spacer(Modifier.width(10.dp))
             Text(tr(R.string.tap_anything_outlined_to_change_it), style = MaterialTheme.typography.bodyMedium, color = scheme.inverseOnSurface)
-            PrismTextButton({ c.customizing.value = false }) { Text(tr(R.string.done), color = scheme.inversePrimary) }
+            AurixTextButton({ c.customizing.value = false }) { Text(tr(R.string.done), color = scheme.inversePrimary) }
         }
     }
 }
@@ -145,8 +145,8 @@ fun ScheduleKeptBar(modifier: Modifier = Modifier) {
                     style = MaterialTheme.typography.bodyMedium, color = ink,
                 )
                 Row(Modifier.align(Alignment.End)) {
-                    PrismTextButton({ c.looks.dismissKept() }) { Text("OK", color = action) }
-                    PrismTextButton({ scope.launch { c.looks.bringBackKept() } }) { Text(tr(R.string.bring_them_back), color = action) }
+                    AurixTextButton({ c.looks.dismissKept() }) { Text("OK", color = action) }
+                    AurixTextButton({ scope.launch { c.looks.bringBackKept() } }) { Text(tr(R.string.bring_them_back), color = action) }
                 }
             }
         }
@@ -214,8 +214,8 @@ fun LookUndoBar(modifier: Modifier = Modifier, overPlayer: Boolean = false) {
             ) {
                 Text(n.label, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodyMedium, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Spacer(Modifier.width(8.dp))
-                PrismTextButton({ note = null; n.undo?.invoke() ?: c.looks.undo() }) {
-                    Icon(PrismIcons.Undo, null, Modifier.size(16.dp), tint = action)
+                AurixTextButton({ note = null; n.undo?.invoke() ?: c.looks.undo() }) {
+                    Icon(AurixIcons.Undo, null, Modifier.size(16.dp), tint = action)
                     Spacer(Modifier.width(6.dp))
                     Text(tr(R.string.undo), color = action)
                 }

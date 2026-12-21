@@ -21,7 +21,7 @@ import com.aurix.studio.ui.player.CanvasStats
 import com.aurix.studio.ui.player.WrapGaps
 import com.aurix.studio.ui.player.wrapGaps
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -78,7 +78,7 @@ class CanvasWrapAppTest {
         CanvasFrames.on = true
         compose.setContent {
             // Reduce motion off (it would hold the picture), as AppSettings has it by default.
-            PrismTheme(AppSettings(themeMode = ThemeMode.DARK, reduceMotion = false), artworkColor = null) {
+            AurixTheme(AppSettings(themeMode = ThemeMode.DARK, reduceMotion = false), artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides c) {
                     Box(Modifier.fillMaxSize().background(Color.Black)) {
                         CanvasPlayer(canvas, saved = false, isPlaying = true, modifier = Modifier.fillMaxSize())

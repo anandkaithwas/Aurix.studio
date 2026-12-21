@@ -18,7 +18,7 @@ import com.aurix.studio.ui.player.lyricsLookOf
 import com.aurix.studio.ui.player.solid
 import com.aurix.studio.ui.player.sungPlan
 import com.aurix.studio.ui.player.timesWords
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixTokens
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -44,7 +44,7 @@ class LyricsPartsTest {
     /** Stand-ins for each lyrics color's fill (the real ones need a composition: the accent, the cover). */
     private fun fill(c: LyricsColor): Brush? = when (c) {
         LyricsColor.WHITE -> null
-        LyricsColor.SPECTRUM -> PrismTokens.spectrum(true)
+        LyricsColor.SPECTRUM -> AurixTokens.spectrum(true)
         LyricsColor.ACCENT -> SolidColor(Color(0xFFFF7A59))
         LyricsColor.COVER -> SolidColor(Color(0xFF59C3FF))
         LyricsColor.CUSTOM -> SolidColor(Color(0xFFFFD166))
@@ -61,7 +61,7 @@ class LyricsPartsTest {
             val onGround = p.style == LyricsStyle.CARD && pageBackground(p) == LyricsBackground.COVER_COLOR
             val card = if (onGround) ground else null
             val weight = if (p.style == LyricsStyle.CARD) maxOf(p.weight.weight, 700) else p.weight.weight
-            val lit = sung ?: if (p.style == LyricsStyle.KARAOKE) PrismTokens.spectrum(true) else null
+            val lit = sung ?: if (p.style == LyricsStyle.KARAOKE) AurixTokens.spectrum(true) else null
             return Old(
                 p.style, LyricsLook(
                     sung = lit, sungSolid = lit.solid(),

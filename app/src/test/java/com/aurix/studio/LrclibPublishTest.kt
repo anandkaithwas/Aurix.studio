@@ -28,7 +28,7 @@ import com.aurix.studio.ui.player.formatLrclibPreview
 import com.aurix.studio.ui.player.menuIcon
 import com.aurix.studio.ui.player.menuLabel
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -161,7 +161,7 @@ class LrclibPublishTest {
         var closed = false
 
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 ShareToLrclibContent(
                     payload = payload,
                     justSaved = true,
@@ -195,7 +195,7 @@ class LrclibPublishTest {
         val publishCalls = AtomicInteger(0)
 
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 ShareToLrclibContent(
                     payload = payload,
                     justSaved = false,
@@ -233,7 +233,7 @@ class LrclibPublishTest {
         assertEquals("Saved lyrics must remain intact after a failed send", syncedLrc, store.get(song.id))
 
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 ShareToLrclibContent(
                     payload = payload,
                     justSaved = true,
@@ -292,7 +292,7 @@ class LrclibPublishTest {
         var shareLabel = ""
         var reportLabel = ""
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 shareLabel = menuLabel(MenuAction.SHARE_LYRICS_LRCLIB)
                 reportLabel = menuLabel(MenuAction.REPORT_WRONG_LYRICS)
                 CompositionLocalProvider(LocalContainer provides c) {
@@ -311,7 +311,7 @@ class LrclibPublishTest {
             lyrics = Lyrics(LyricsSource.LRCLIB, false, listOf(LyricLine(-1, "First line"), LyricLine(-1, "Second line")))
         }
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides c) { LyricsSyncDialog(song, state, startOnAdjust = true) {} }
             }
         }

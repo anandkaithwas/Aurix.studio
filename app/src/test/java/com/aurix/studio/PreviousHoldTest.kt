@@ -11,7 +11,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.ui.player.PreviousGlyph
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -37,7 +37,7 @@ class PreviousHoldTest {
 
     private fun show(holdSeek: Boolean) = compose.setContent {
         PreviousGlyph(
-            PrismIcons.Previous, 44.dp, 1f, enabled = true,
+            AurixIcons.Previous, 44.dp, 1f, enabled = true,
             holdSeek = if (holdSeek) ({ seeks++ }) else null,
             onPrevious = { taps++ }, onPreviousSong = { songs++ },
             modifier = Modifier.testTag("prev"),

@@ -59,7 +59,7 @@ class BlendExchange(
         val k = key ?: ByteArray(12).also { SecureRandom().nextBytes(it) }
             .let { java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(it) }.also { key = it }
         // Debug builds say where, so a test on a computer can play the scanning phone (BlendExchangeTest.sendToAPhone).
-        if (com.aurix.studio.BuildConfig.DEBUG) runCatching { android.util.Log.d("PrismBlend", "listening on ${s.localPort} key $k") }
+        if (com.aurix.studio.BuildConfig.DEBUG) runCatching { android.util.Log.d("AurixBlend", "listening on ${s.localPort} key $k") }
         return myCode + "\n" + HINT + addresses.joinToString(",") + ":" + s.localPort + ":" + k
     }
 
@@ -100,7 +100,7 @@ class BlendExchange(
         }
         when (val r = receive(code, shown)) {
             is Blends.Import.Added -> {
-                writer.write("OK\t" + myName().ifBlank { tr(R.string.a_prism_listener) }.replace('\t', ' ').replace('\n', ' ') + "\n"); writer.flush()
+                writer.write("OK\t" + myName().ifBlank { tr(R.string.a_aurix_listener) }.replace('\t', ' ').replace('\n', ' ') + "\n"); writer.flush()
                 _made.tryEmit(r)
             }
             else -> { writer.write("NO\n"); writer.flush() }

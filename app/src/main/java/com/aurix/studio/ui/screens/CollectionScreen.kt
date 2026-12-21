@@ -7,10 +7,10 @@ import com.aurix.studio.trp
 import com.aurix.studio.ui.theme.lit
 import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.border
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.theme.onSignal
 import com.aurix.studio.ui.theme.signal
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.data.friendlyMessage
 import com.aurix.studio.data.albumFromPhone
 import android.widget.Toast
@@ -143,7 +143,7 @@ import com.aurix.studio.ui.theme.LocalIsDark
 import com.aurix.studio.ui.theme.LocalUi
 import kotlinx.coroutines.launch
 
-/** [PRISM]: a playlist made in Prism and kept on the phone ([com.aurix.studio.data.PrismLibrary]). */
+/** [PRISM]: a playlist made in Prism and kept on the phone ([com.aurix.studio.data.AurixLibrary]). */
 enum class CollectionType {
     ALBUM, PLAYLIST, LIKED, DOWNLOADS, MIX, PRISM,
     /** One of the listener's tags (1.8.3): its songs, newest tagged first; renamed or deleted from its ⋯. */
@@ -236,7 +236,7 @@ fun CollectionScreen(type: CollectionType, id: String, initialGenre: String?, bo
             }.collectAsState(0)
             val downloadsNow = if (rules != null) downloads.size else 0
             val found by androidx.compose.runtime.produceState<com.aurix.studio.data.SmartResult?>(null, rules, changes, downloadsNow) {
-                if (rules != null) value = runCatching { c.smart.run(rules) }.onFailure { android.util.Log.w("PrismSmart", "smart playlist didn't run", it) }.getOrNull() ?: value
+                if (rules != null) value = runCatching { c.smart.run(rules) }.onFailure { android.util.Log.w("AurixSmart", "smart playlist didn't run", it) }.getOrNull() ?: value
             }
             LaunchedEffect(found) { found?.let { c.prismLibrary.keepFound(id, it.songs) } }
             if (list == null) Load.Err(tr(R.string.this_playlist_isn_t_on_this))
@@ -249,7 +249,7 @@ fun CollectionScreen(type: CollectionType, id: String, initialGenre: String?, bo
             })
             else Load.Ok(remember(list) {
                 LiveCollection(
-                    CollectionPage(list.id, CollectionKind.PLAYLIST, list.title, tr(R.string.prism_playlist_on_this_phone), description = list.description.ifBlank { null },
+                    CollectionPage(list.id, CollectionKind.PLAYLIST, list.title, tr(R.string.aurix_playlist_on_this_phone), description = list.description.ifBlank { null },
                         thumbnail = list.songs.firstOrNull()?.thumbnail, songs = list.songs),
                     c.scope, null,
                 )
@@ -596,9 +596,9 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     // Albums / Playlists; playlists since 1.7.6, H7). Mixes change every time, so they're not kept.
     val savedAlbums by c.prismLibrary.albums.collectAsState()
     val savedPlaylists by c.prismLibrary.playlists.collectAsState()
-    val localPlaylist = type == CollectionType.PLAYLIST && !settings.isLoggedIn && !com.aurix.studio.data.PrismLibrary.isMix(page.id)
+    val localPlaylist = type == CollectionType.PLAYLIST && !settings.isLoggedIn && !com.aurix.studio.data.AurixLibrary.isMix(page.id)
     val localAlbum = (type == CollectionType.ALBUM || localPlaylist) && !settings.isLoggedIn
-    val savedHere = if (localPlaylist) savedPlaylists.any { com.aurix.studio.data.PrismLibrary.samePlaylist(it.id, page.id) }
+    val savedHere = if (localPlaylist) savedPlaylists.any { com.aurix.studio.data.AurixLibrary.samePlaylist(it.id, page.id) }
         else localAlbum && savedAlbums.any { it.id == page.id }
     val toggleSavedHere: () -> Unit = {
         if (localPlaylist) {
@@ -672,7 +672,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     fun skipAction(s: Song): List<SheetItem> {
         if (s.isLocal || s.isRss || (type != CollectionType.PLAYLIST && type != CollectionType.PRISM && type != CollectionType.ALBUM)) return emptyList()
         val out = com.aurix.studio.download.PlaylistDownloads.isSkipped(s.id, skipped, standIns)
-        return listOf(SheetItem(if (out) PrismIcons.Download else PrismIcons.Block, if (out) tr(R.string.include_in_downloads) else tr(R.string.skip_in_downloads)) {
+        return listOf(SheetItem(if (out) AurixIcons.Download else AurixIcons.Block, if (out) tr(R.string.include_in_downloads) else tr(R.string.skip_in_downloads)) {
             // Taken back from the id it was marked by, the row's or its song's.
             if (out) { c.downloads.setSkipped(s.id, false); standIns[s.id]?.let { c.downloads.setSkipped(it, false) } }
             else c.downloads.setSkipped(s.id, true)
@@ -688,7 +688,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     }
     /** "Transition to the next song" (1.8.8, Mix it yourself). */
     fun transitionAction(i: Int): List<SheetItem> =
-        transitionPairAt(i)?.let { p -> listOf(SheetItem(PrismIcons.Blend, tr(R.string.transition_to_the_next_song)) { transitionOpen = p }) }.orEmpty()
+        transitionPairAt(i)?.let { p -> listOf(SheetItem(AurixIcons.Blend, tr(R.string.transition_to_the_next_song)) { transitionOpen = p }) }.orEmpty()
 
     // A smart playlist (1.8.3): its songs are what its rules find, so none is taken out or moved by hand.
     val smartRules = if (type == CollectionType.PRISM) c.prismLibrary.lists.collectAsState().value.firstOrNull { it.id == page.id }?.smart else null
@@ -704,16 +704,16 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     }
     fun removeAction(s: Song): List<SheetItem> {
         if (smartRules != null) return emptyList()
-        if (type == CollectionType.TAG) return listOf(SheetItem(PrismIcons.PlaylistRemove, tr(R.string.remove_this_tag)) {
+        if (type == CollectionType.TAG) return listOf(SheetItem(AurixIcons.PlaylistRemove, tr(R.string.remove_this_tag)) {
             scope.launch { c.tags.remove(page.title, listOf(s.id)) }
         })
-        if (type == CollectionType.PRISM) return listOf(SheetItem(PrismIcons.PlaylistRemove, tr(R.string.remove_from_this_playlist)) {
+        if (type == CollectionType.PRISM) return listOf(SheetItem(AurixIcons.PlaylistRemove, tr(R.string.remove_from_this_playlist)) {
             c.prismLibrary.remove(page.id, s.id)
             Toast.makeText(context, tr(R.string.removed_from, page.title), Toast.LENGTH_SHORT).show()
         })
         val slot = slots[s.id]
         if (!canEditPlaylistItems || (!isEpisodesForLater && slot == null)) return emptyList()
-        return listOf(SheetItem(PrismIcons.PlaylistRemove, tr(R.string.remove_from_this_playlist)) {
+        return listOf(SheetItem(AurixIcons.PlaylistRemove, tr(R.string.remove_from_this_playlist)) {
             removeSongsFromPlaylist(
                 appScope = c.scope,
                 songs = live.songs,
@@ -755,8 +755,8 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             onDismissRequest = { confirm = null },
             title = { Text(tr(R.string.delete_downloads)) },
             text = { Text(text) },
-            confirmButton = { PrismTextButton(onClick = { action(); confirm = null }) { Text(tr(R.string.delete)) } },
-            dismissButton = { PrismTextButton(onClick = { confirm = null }) { Text(tr(R.string.cancel)) } },
+            confirmButton = { AurixTextButton(onClick = { action(); confirm = null }) { Text(tr(R.string.delete)) } },
+            dismissButton = { AurixTextButton(onClick = { confirm = null }) { Text(tr(R.string.cancel)) } },
         )
     }
     var coverSheet by remember { mutableStateOf(false) }
@@ -967,7 +967,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.weight(1f),
                         )
-                        PrismTextButton(onClick = reload) { Text(tr(R.string.try_again)) }
+                        AurixTextButton(onClick = reload) { Text(tr(R.string.try_again)) }
                     }
                 }
                 if (!sideBySide && !emptyDownloads) item("play") { playRow() }
@@ -1001,21 +1001,21 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                         if (sortable) Box {
                             IconButton(onClick = { sortMenu = true }) {
                                 Icon(
-                                    PrismIcons.Sort, tr(R.string.sort),
+                                    AurixIcons.Sort, tr(R.string.sort),
                                     tint = if (sort != SortMode.DEFAULT || groupByGenre) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
                             DropdownMenu(sortMenu, { sortMenu = false }) {
                                 SortMode.entries.filter { (it != SortMode.OLDEST || type in REVERSIBLE) && (it != SortMode.GENRE || showGenres) }.forEach { m ->
-                                    DropdownMenuItem({ Text(sortLabel(m, type, page.owned)) }, { pickSort(m); sortMenu = false }, trailingIcon = { if (m == sort) Icon(PrismIcons.Check, null) })
+                                    DropdownMenuItem({ Text(sortLabel(m, type, page.owned)) }, { pickSort(m); sortMenu = false }, trailingIcon = { if (m == sort) Icon(AurixIcons.Check, null) })
                                 }
                                 HorizontalDivider()
-                                if (showGenres) DropdownMenuItem({ Text(tr(R.string.group_by_genre)) }, { toggleGenreGroups(); sortMenu = false }, trailingIcon = { if (groupByGenre) Icon(PrismIcons.Check, null) })
-                                DropdownMenuItem({ Text(tr(R.string.show_genres)) }, { c.settings.setPlaylistGenres(!showGenres); sortMenu = false }, trailingIcon = { if (showGenres) Icon(PrismIcons.Check, null) })
+                                if (showGenres) DropdownMenuItem({ Text(tr(R.string.group_by_genre)) }, { toggleGenreGroups(); sortMenu = false }, trailingIcon = { if (groupByGenre) Icon(AurixIcons.Check, null) })
+                                DropdownMenuItem({ Text(tr(R.string.show_genres)) }, { c.settings.setPlaylistGenres(!showGenres); sortMenu = false }, trailingIcon = { if (showGenres) Icon(AurixIcons.Check, null) })
                                 // #310: the album's name under each download, or just the artist.
                                 if (type == CollectionType.DOWNLOADS) DropdownMenuItem(
                                     { Text(tr(R.string.show_album_names)) }, { c.settings.setDownloadsAlbums(!showAlbums); sortMenu = false },
-                                    Modifier.testTag("downloadsAlbumsMenu"), trailingIcon = { if (showAlbums) Icon(PrismIcons.Check, null) },
+                                    Modifier.testTag("downloadsAlbumsMenu"), trailingIcon = { if (showAlbums) Icon(AurixIcons.Check, null) },
                                 )
                             }
                         }
@@ -1025,21 +1025,21 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                 if (kindChips) item(key = "downloadKinds") {
                     Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         for ((kind, label) in listOf(DownloadKind.ALL to tr(R.string.all), DownloadKind.SONGS to tr(R.string.songs), DownloadKind.VIDEOS to tr(R.string.videos))) {
-                            com.aurix.studio.ui.components.PrismChip(downloadKind == kind, { downloadKind = kind }, label, Modifier.testTag("downloadKind:${kind.name}"), idle = frosted)
+                            com.aurix.studio.ui.components.AurixChip(downloadKind == kind, { downloadKind = kind }, label, Modifier.testTag("downloadKind:${kind.name}"), idle = frosted)
                         }
                     }
                 }
                 if (showGenres && genreCounts.isNotEmpty()) item(key = "genres") {
                     LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        item { com.aurix.studio.ui.components.PrismChip(genreFilter == null, { genreFilter = null }, tr(R.string.all), idle = frosted) }
+                        item { com.aurix.studio.ui.components.AurixChip(genreFilter == null, { genreFilter = null }, tr(R.string.all), idle = frosted) }
                         items(genreCounts) { (g, n) ->
-                            com.aurix.studio.ui.components.PrismChip(genreFilter == g, { genreFilter = if (genreFilter == g) null else g }, "${com.aurix.studio.data.meta.Genres.shown(g)} · $n", idle = frosted)
+                            com.aurix.studio.ui.components.AurixChip(genreFilter == g, { genreFilter = if (genreFilter == g) null else g }, "${com.aurix.studio.data.meta.Genres.shown(g)} · $n", idle = frosted)
                         }
                     }
                 }
                 if (visible.isEmpty()) item {
-                    if (query.isNotBlank()) EmptyState(PrismIcons.Search, tr(R.string.no_matches), tr(R.string.nothing_in_matches, title, query.trim()) + if (loadingMore) tr(R.string.yet_more_songs_are_still_loading) else ".")
-                    else EmptyState(when (type) { CollectionType.LIKED -> PrismIcons.HeartFilled; CollectionType.DOWNLOADS -> PrismIcons.DownloadDone; else -> PrismIcons.Song }, genreFilter?.let { tr(R.string.no_songs, com.aurix.studio.data.meta.Genres.shown(it)) } ?: tr(R.string.nothing_here_yet),
+                    if (query.isNotBlank()) EmptyState(AurixIcons.Search, tr(R.string.no_matches), tr(R.string.nothing_in_matches, title, query.trim()) + if (loadingMore) tr(R.string.yet_more_songs_are_still_loading) else ".")
+                    else EmptyState(when (type) { CollectionType.LIKED -> AurixIcons.HeartFilled; CollectionType.DOWNLOADS -> AurixIcons.DownloadDone; else -> AurixIcons.Song }, genreFilter?.let { tr(R.string.no_songs, com.aurix.studio.data.meta.Genres.shown(it)) } ?: tr(R.string.nothing_here_yet),
                         when (type) {
                             CollectionType.LIKED -> tr(R.string.like_songs_from_the_player_and)
                             CollectionType.PRISM -> if (smartRules != null) tr(R.string.no_song_meets_these_rules) else tr(R.string.add_songs_from_any_song_s)
@@ -1145,8 +1145,8 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                 title, { solid },
                 downloadIcon = when {
                     type == CollectionType.DOWNLOADS -> null
-                    allDownloaded -> PrismIcons.DownloadDone
-                    else -> PrismIcons.Download
+                    allDownloaded -> AurixIcons.DownloadDone
+                    else -> AurixIcons.Download
                 },
                 downloading = downloadingCount > 0,
                 onDownload = toggleDownloads,
@@ -1162,67 +1162,67 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
             val downloadsItems = if (type == CollectionType.DOWNLOADS) downloadsSheetItems { text, action -> confirm = text to action } else emptyList()
             val items = buildList {
                 // D54: always here while the playing song is one of the songs shown.
-                locate.go?.let { go -> add(SheetItem(PrismIcons.Song, tr(R.string.go_to_the_playing_song)) { go() }) }
-                if (radioId != null) add(SheetItem(PrismIcons.Radio, tr(R.string.start_radio)) { startRadio() })
+                locate.go?.let { go -> add(SheetItem(AurixIcons.Song, tr(R.string.go_to_the_playing_song)) { go() }) }
+                if (radioId != null) add(SheetItem(AurixIcons.Radio, tr(R.string.start_radio)) { startRadio() })
                 if (savableId != null && saved != null) add(
-                    SheetItem(if (saved == true) PrismIcons.LibraryAdded else PrismIcons.LibraryAdd, if (saved == true) tr(R.string.remove_from_library) else tr(R.string.add_to_library)) { toggleSaved() },
+                    SheetItem(if (saved == true) AurixIcons.LibraryAdded else AurixIcons.LibraryAdd, if (saved == true) tr(R.string.remove_from_library) else tr(R.string.add_to_library)) { toggleSaved() },
                 )
                 if (localAlbum) add(
-                    SheetItem(if (savedHere) PrismIcons.LibraryAdded else PrismIcons.LibraryAdd, if (savedHere) tr(R.string.remove_from_library) else tr(R.string.add_to_library)) { toggleSavedHere() },
+                    SheetItem(if (savedHere) AurixIcons.LibraryAdded else AurixIcons.LibraryAdd, if (savedHere) tr(R.string.remove_from_library) else tr(R.string.add_to_library)) { toggleSavedHere() },
                 )
                 if (type != CollectionType.DOWNLOADS) add(
-                    SheetItem(if (allDownloaded) PrismIcons.Delete else PrismIcons.Download, if (allDownloaded) tr(R.string.remove_downloads) else tr(R.string.download_all)) { toggleDownloads() },
+                    SheetItem(if (allDownloaded) AurixIcons.Delete else AurixIcons.Download, if (allDownloaded) tr(R.string.remove_downloads) else tr(R.string.download_all)) { toggleDownloads() },
                 )
                 if (keepable) add(
-                    SheetItem(if (keptNow) PrismIcons.SyncOff else PrismIcons.Sync, if (keptNow) tr(R.string.stop_keeping_downloaded) else tr(R.string.keep_downloaded)) {
+                    SheetItem(if (keptNow) AurixIcons.SyncOff else AurixIcons.Sync, if (keptNow) tr(R.string.stop_keeping_downloaded) else tr(R.string.keep_downloaded)) {
                         c.keptPlaylists.set(page.id, !keptNow)
                         Toast.makeText(context, if (keptNow) tr(R.string.new_songs_here_won_t_download) else tr(R.string.new_songs_here_will_download), Toast.LENGTH_SHORT).show()
                     },
                 )
-                live.page.artists.firstOrNull { it.id != null }?.let { a -> add(SheetItem(PrismIcons.Person, tr(R.string.go_to, a.name)) { nav.go(Routes.artist(a.id!!)) }) }
+                live.page.artists.firstOrNull { it.id != null }?.let { a -> add(SheetItem(AurixIcons.Person, tr(R.string.go_to, a.name)) { nav.go(Routes.artist(a.id!!)) }) }
                 if (type == CollectionType.LIKED) add(
-                    SheetItem(PrismIcons.PlaylistAdd, if (likedPlaylistId != null) tr(R.string.playlist_kept_up_to_date) else tr(R.string.make_it_a_playlist)) { likedPlaylistSheet = true },
+                    SheetItem(AurixIcons.PlaylistAdd, if (likedPlaylistId != null) tr(R.string.playlist_kept_up_to_date) else tr(R.string.make_it_a_playlist)) { likedPlaylistSheet = true },
                 )
-                if (coverKey != null) add(SheetItem(PrismIcons.Photo, tr(R.string.change_picture)) { coverSheet = true })
+                if (coverKey != null) add(SheetItem(AurixIcons.Photo, tr(R.string.change_picture)) { coverSheet = true })
                 // #305: an album's own cover, kept on the phone, on its songs everywhere too.
-                if (type == CollectionType.ALBUM) add(SheetItem(PrismIcons.Photo, tr(R.string.change_cover)) { albumCover = true })
+                if (type == CollectionType.ALBUM) add(SheetItem(AurixIcons.Photo, tr(R.string.change_cover)) { albumCover = true })
                 // A holiday mix: pinned to Home on its own, or kept as a Prism playlist (1.8.0).
                 if (type == CollectionType.MIX) com.aurix.studio.data.seasonal.HolidayMixes.byId(page.id)?.let { addAll(holidayActions(c, context, it)) }
                 if (smartRules != null) {
-                    add(SheetItem(PrismIcons.Edit, tr(R.string.edit_rules)) { editing = true })
-                    add(SheetItem(PrismIcons.PlaylistAdd, tr(R.string.save_a_copy_as_a_playlist)) {
+                    add(SheetItem(AurixIcons.Edit, tr(R.string.edit_rules)) { editing = true })
+                    add(SheetItem(AurixIcons.PlaylistAdd, tr(R.string.save_a_copy_as_a_playlist)) {
                         val copy = c.prismLibrary.create(title, songs)
                         Toast.makeText(context, tr(R.string.saved_as_a_playlist, title), Toast.LENGTH_SHORT).show()
                         nav.go(com.aurix.studio.ui.Routes.playlist(copy))
                     })
-                } else if ((type == CollectionType.PLAYLIST && live.page.owned) || type == CollectionType.PRISM) add(SheetItem(PrismIcons.Edit, tr(R.string.edit_details)) { editing = true })
-                if (canRearrange) add(SheetItem(PrismIcons.SwapVertical, tr(R.string.rearrange_songs)) { startRearranging() })
+                } else if ((type == CollectionType.PLAYLIST && live.page.owned) || type == CollectionType.PRISM) add(SheetItem(AurixIcons.Edit, tr(R.string.edit_details)) { editing = true })
+                if (canRearrange) add(SheetItem(AurixIcons.SwapVertical, tr(R.string.rearrange_songs)) { startRearranging() })
                 // A sleep or kids' playlist: plays as usual, but doesn't shape recommendations.
                 if (type == CollectionType.PLAYLIST) {
                     val listId = page.playlistId ?: page.id.removePrefix("VL")
                     val out = excludedLists.any { it.id == listId }
-                    add(SheetItem(PrismIcons.Block, if (out) tr(R.string.back_in_my_taste) else tr(R.string.leave_out_of_my_taste)) {
+                    add(SheetItem(AurixIcons.Block, if (out) tr(R.string.back_in_my_taste) else tr(R.string.leave_out_of_my_taste)) {
                         c.exclusions.setPlaylist(com.aurix.studio.data.foryou.Excluded(listId, title, art), !out)
                         Toast.makeText(context, if (out) tr(R.string.its_plays_count_towards_your_recommendations) else tr(R.string.its_plays_won_t_shape_your), Toast.LENGTH_SHORT).show()
                     })
                 }
                 // #407: an icon on the Home screen that starts this playlist playing (Samsung Routines can run it too).
                 if ((type == CollectionType.PLAYLIST || type == CollectionType.PRISM) && com.aurix.studio.AppShortcuts.canPin(context)) add(
-                    SheetItem(PrismIcons.Play, tr(R.string.add_to_home_screen)) {
+                    SheetItem(AurixIcons.Play, tr(R.string.add_to_home_screen)) {
                         com.aurix.studio.AppShortcuts.pin(context, com.aurix.studio.data.model.PlaylistItem(page.id, title, "", art))
                     },
                 )
                 addAll(downloadsItems)
                 if (type == CollectionType.TAG) {
-                    add(SheetItem(PrismIcons.Edit, tr(R.string.rename_tag)) { editing = true })
-                    add(SheetItem(PrismIcons.Delete, tr(R.string.delete_tag), danger = true) { deleting = true })
+                    add(SheetItem(AurixIcons.Edit, tr(R.string.rename_tag)) { editing = true })
+                    add(SheetItem(AurixIcons.Delete, tr(R.string.delete_tag), danger = true) { deleting = true })
                 }
                 // 1.8.3: the same song twice (a video and its song, two uploads), from a list one can take songs out of.
-                if (selectRemover != null && type != CollectionType.TAG) add(SheetItem(PrismIcons.Copy, tr(R.string.find_duplicates)) {
+                if (selectRemover != null && type != CollectionType.TAG) add(SheetItem(AurixIcons.Copy, tr(R.string.find_duplicates)) {
                     val found = com.aurix.studio.data.Duplicates.find(songs)
                     if (found.isEmpty()) Toast.makeText(context, tr(R.string.no_song_is_here_twice), Toast.LENGTH_SHORT).show() else dupes = found
                 })
-                if ((type == CollectionType.PLAYLIST && live.page.owned) || type == CollectionType.PRISM) add(SheetItem(PrismIcons.Delete, tr(R.string.delete_playlist_2), danger = true) { deleting = true })
+                if ((type == CollectionType.PLAYLIST && live.page.owned) || type == CollectionType.PRISM) add(SheetItem(AurixIcons.Delete, tr(R.string.delete_playlist_2), danger = true) { deleting = true })
             }
             // The songs as the page shows them (filtered, sorted; offline only those on the phone).
             val queue = playable
@@ -1279,22 +1279,22 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
         title = { Text(tr(R.string.delete_tag)) },
         text = { Text(tr(R.string.delete_the_tag_its_songs_stay, page.title)) },
         confirmButton = {
-            PrismTextButton(onClick = {
+            AurixTextButton(onClick = {
                 deleting = false
                 scope.launch { c.tags.delete(page.title) }
                 nav.back()
             }) { Text(tr(R.string.delete), color = MaterialTheme.colorScheme.error) }
         },
-        dismissButton = { PrismTextButton(onClick = { deleting = false }) { Text(tr(R.string.cancel)) } },
+        dismissButton = { AurixTextButton(onClick = { deleting = false }) { Text(tr(R.string.cancel)) } },
     ) else if (deleting) AlertDialog(
         onDismissRequest = { deleting = false },
         title = { Text(tr(R.string.delete_playlist)) },
         text = { Text(if (type == CollectionType.PRISM) tr(R.string.will_be_deleted_from_this_phone, title) else tr(R.string.will_be_deleted_from_your_youtube, title)) },
         confirmButton = {
-            PrismTextButton(onClick = {
+            AurixTextButton(onClick = {
                 deleting = false
                 if (keptNow) c.keptPlaylists.set(page.id, false)
-                if (type == CollectionType.PRISM) { c.prismLibrary.delete(page.id); nav.back(); return@PrismTextButton }
+                if (type == CollectionType.PRISM) { c.prismLibrary.delete(page.id); nav.back(); return@AurixTextButton }
                 scope.launch {
                     c.library.deletePlaylist(PlaylistItem(page.id, title, "", page.thumbnail))
                         .onSuccess { nav.back() }
@@ -1302,7 +1302,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
                 }
             }) { Text(tr(R.string.delete), color = MaterialTheme.colorScheme.error) }
         },
-        dismissButton = { PrismTextButton(onClick = { deleting = false }) { Text(tr(R.string.cancel)) } },
+        dismissButton = { AurixTextButton(onClick = { deleting = false }) { Text(tr(R.string.cancel)) } },
     )
     if (sharing) ShareSheet(shareTarget()) { sharing = false }
 }
@@ -1350,8 +1350,8 @@ private fun rememberTellApart(items: List<com.aurix.studio.data.model.BrowseItem
 @Composable
 private fun PlayShufflePills(enabled: Boolean, onPlay: () -> Unit, onShuffle: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Pill(PrismIcons.Play, tr(R.string.widget_play), primary = true, enabled = enabled, modifier = Modifier.weight(1f).testTag("collectionPlay"), onClick = onPlay)
-        Pill(PrismIcons.Shuffle, tr(R.string.shuffle), primary = false, enabled = enabled, modifier = Modifier.weight(1f), onClick = onShuffle)
+        Pill(AurixIcons.Play, tr(R.string.widget_play), primary = true, enabled = enabled, modifier = Modifier.weight(1f).testTag("collectionPlay"), onClick = onPlay)
+        Pill(AurixIcons.Shuffle, tr(R.string.shuffle), primary = false, enabled = enabled, modifier = Modifier.weight(1f), onClick = onShuffle)
     }
 }
 
@@ -1399,7 +1399,7 @@ private fun CollectionTopBar(
     val nav = LocalNavigator.current
     Box(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().statusBarsPadding().height(60.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            com.aurix.studio.ui.components.RoundAction(PrismIcons.ArrowBack, tr(R.string.back), glass = true) { nav.back() }
+            com.aurix.studio.ui.components.RoundAction(AurixIcons.ArrowBack, tr(R.string.back), glass = true) { nav.back() }
             Text(
                 title, Modifier.weight(1f).padding(horizontal = 12.dp).graphicsLayer { alpha = solid() },
                 style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -1411,10 +1411,10 @@ private fun CollectionTopBar(
                             CircularProgressIndicator(Modifier.size(20.dp), color = ink, strokeWidth = 2.dp)
                         }
                     // Named for what a tap does (it removes once everything's downloaded, #212), not for the state it shows.
-                    } else com.aurix.studio.ui.components.RoundAction(downloadIcon, if (downloadIcon == PrismIcons.DownloadDone) tr(R.string.remove_downloads) else tr(R.string.download_all), glass = true, onClick = onDownload)
+                    } else com.aurix.studio.ui.components.RoundAction(downloadIcon, if (downloadIcon == AurixIcons.DownloadDone) tr(R.string.remove_downloads) else tr(R.string.download_all), glass = true, onClick = onDownload)
                 }
-                com.aurix.studio.ui.components.RoundAction(PrismIcons.Share, tr(R.string.share), glass = true, onClick = onShare)
-                com.aurix.studio.ui.components.RoundAction(PrismIcons.More, tr(R.string.more), glass = true, onClick = onMore)
+                com.aurix.studio.ui.components.RoundAction(AurixIcons.Share, tr(R.string.share), glass = true, onClick = onShare)
+                com.aurix.studio.ui.components.RoundAction(AurixIcons.More, tr(R.string.more), glass = true, onClick = onMore)
             }
         }
     }
@@ -1435,14 +1435,14 @@ private fun Header(type: CollectionType, page: CollectionPage, art: String?, cov
             } else {
                 Box(
                     Modifier.size(248.dp).shadow(30.dp, cover)
-                        .background(com.aurix.studio.ui.theme.PrismTokens.spectrumRing(), cover),
+                        .background(com.aurix.studio.ui.theme.AurixTokens.spectrumRing(), cover),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(when (type) { CollectionType.DOWNLOADS -> PrismIcons.DownloadDone; CollectionType.LIKED -> PrismIcons.HeartFilled; else -> PrismIcons.QueueMusic }, null, Modifier.size(96.dp), tint = scheme.onPrimary)
+                    Icon(when (type) { CollectionType.DOWNLOADS -> AurixIcons.DownloadDone; CollectionType.LIKED -> AurixIcons.HeartFilled; else -> AurixIcons.QueueMusic }, null, Modifier.size(96.dp), tint = scheme.onPrimary)
                 }
             }
             if (coverKey != null) GlassSurface(Modifier.align(Alignment.BottomEnd).padding(10.dp).size(40.dp), shape = RoundedCornerShape(50), onMedia = true, inPage = true) {
-                Box(contentAlignment = Alignment.Center) { Icon(PrismIcons.Edit, tr(R.string.change_picture), Modifier.size(20.dp)) }
+                Box(contentAlignment = Alignment.Center) { Icon(AurixIcons.Edit, tr(R.string.change_picture), Modifier.size(20.dp)) }
             }
         }
         Spacer(Modifier.height(20.dp))
@@ -1471,7 +1471,7 @@ private fun HeaderDetails(page: CollectionPage, centred: Boolean, privacy: Strin
         if (linked.isNotEmpty()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 page.artistThumbnail?.let {
-                    Artwork(it, Modifier.size(22.dp), CircleShape, size = 120, placeholderIcon = PrismIcons.Person)
+                    Artwork(it, Modifier.size(22.dp), CircleShape, size = 120, placeholderIcon = AurixIcons.Person)
                     Spacer(Modifier.width(6.dp))
                 }
                 linked.forEachIndexed { i, a ->
@@ -1501,7 +1501,7 @@ private fun HeaderDetails(page: CollectionPage, centred: Boolean, privacy: Strin
         }
         if (facts.isNotEmpty() || privacyLabel != null) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
             if (privacyLabel != null) {
-                Icon(if (privacy == "PUBLIC") PrismIcons.Globe else if (privacy == "UNLISTED") PrismIcons.Link else PrismIcons.Lock, null, Modifier.size(14.dp), tint = scheme.onSurfaceVariant)
+                Icon(if (privacy == "PUBLIC") AurixIcons.Globe else if (privacy == "UNLISTED") AurixIcons.Link else AurixIcons.Lock, null, Modifier.size(14.dp), tint = scheme.onSurfaceVariant)
                 Spacer(Modifier.width(4.dp))
             }
             Text(
@@ -1515,7 +1515,7 @@ private fun HeaderDetails(page: CollectionPage, centred: Boolean, privacy: Strin
                     .padding(horizontal = 14.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(if (saved) PrismIcons.LibraryAdded else PrismIcons.LibraryAdd, null, Modifier.size(18.dp), tint = scheme.primary)
+                Icon(if (saved) AurixIcons.LibraryAdded else AurixIcons.LibraryAdd, null, Modifier.size(18.dp), tint = scheme.primary)
                 Spacer(Modifier.width(6.dp))
                 Text(if (saved) tr(R.string.in_your_library) else tr(R.string.add_to_library), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface)
             }
@@ -1539,16 +1539,16 @@ private fun HeroHeader(type: CollectionType, page: CollectionPage, art: String?,
                 // Liked songs and Downloads have no cover of their own: a soft wash of the split light over the page,
                 // corner to corner, with their icon on a round of glass.
                 Modifier.fillMaxSize().background(scheme.background).background(
-                    Brush.linearGradient(com.aurix.studio.ui.theme.PrismTokens.spectrumColors.map { (_, c) -> c.copy(alpha = 0.42f) }),
+                    Brush.linearGradient(com.aurix.studio.ui.theme.AurixTokens.spectrumColors.map { (_, c) -> c.copy(alpha = 0.42f) }),
                 ),
                 contentAlignment = Alignment.Center,
             ) {
                 Box(
                     Modifier.size(150.dp).clip(CircleShape).background(com.aurix.studio.ui.components.glassFill(1.6f))
-                        .border(1.5.dp, com.aurix.studio.ui.theme.PrismTokens.spectrum, CircleShape),
+                        .border(1.5.dp, com.aurix.studio.ui.theme.AurixTokens.spectrum, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(when (type) { CollectionType.DOWNLOADS -> PrismIcons.DownloadDone; CollectionType.LIKED -> PrismIcons.HeartFilled; CollectionType.ALBUM -> PrismIcons.Album; else -> PrismIcons.QueueMusic }, null, Modifier.size(64.dp), tint = scheme.onSurface)
+                    Icon(when (type) { CollectionType.DOWNLOADS -> AurixIcons.DownloadDone; CollectionType.LIKED -> AurixIcons.HeartFilled; CollectionType.ALBUM -> AurixIcons.Album; else -> AurixIcons.QueueMusic }, null, Modifier.size(64.dp), tint = scheme.onSurface)
                 }
             }
         }
@@ -1661,8 +1661,8 @@ private fun EditPlaylistDialog(title: String, description: String, privacy: Stri
         title = { Text(tr(R.string.edit_playlist)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                com.aurix.studio.ui.components.PrismTextField(t, { t = it.take(150) }, label = { Text(tr(R.string.name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                com.aurix.studio.ui.components.PrismTextField(d, { d = it.take(5000) }, label = { Text(tr(R.string.description)) }, minLines = 2, maxLines = 5, modifier = Modifier.fillMaxWidth())
+                com.aurix.studio.ui.components.AurixTextField(t, { t = it.take(150) }, label = { Text(tr(R.string.name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                com.aurix.studio.ui.components.AurixTextField(d, { d = it.take(5000) }, label = { Text(tr(R.string.description)) }, minLines = 2, maxLines = 5, modifier = Modifier.fillMaxWidth())
                 // A Prism playlist (no [privacy]) is only on this phone: nobody else can open it anyway.
                 if (privacy == null) return@Column
                 Text(tr(R.string.who_can_open_it), style = MaterialTheme.typography.labelLarge)
@@ -1677,8 +1677,8 @@ private fun EditPlaylistDialog(title: String, description: String, privacy: Stri
                 )
             }
         },
-        confirmButton = { PrismTextButton(onClick = { onSave(t.trim().ifBlank { title }, d.trim(), p) }) { Text(tr(R.string.save)) } },
-        dismissButton = { PrismTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) } },
+        confirmButton = { AurixTextButton(onClick = { onSave(t.trim().ifBlank { title }, d.trim(), p) }) { Text(tr(R.string.save)) } },
+        dismissButton = { AurixTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) } },
     )
 }
 
@@ -1705,7 +1705,7 @@ private fun CoverSheet(key: String, title: String, songs: List<Song>, onDismiss:
             androidx.compose.material3.ListItem(
                 headlineContent = { Text(tr(R.string.choose_a_photo)) },
                 supportingContent = { Text(tr(R.string.from_your_phone_s_photos)) },
-                leadingContent = { Icon(PrismIcons.Photo, null) },
+                leadingContent = { Icon(AurixIcons.Photo, null) },
                 colors = androidx.compose.material3.ListItemDefaults.colors(containerColor = Color.Transparent),
                 modifier = Modifier.clickable {
                     picker.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly))
@@ -1715,7 +1715,7 @@ private fun CoverSheet(key: String, title: String, songs: List<Song>, onDismiss:
             androidx.compose.material3.ListItem(
                 headlineContent = { Text(tr(R.string.make_a_cover)) },
                 supportingContent = { Text(tr(R.string.its_name_on_your_colors_and)) },
-                leadingContent = { Icon(PrismIcons.Palette, null) },
+                leadingContent = { Icon(AurixIcons.Palette, null) },
                 colors = androidx.compose.material3.ListItemDefaults.colors(containerColor = Color.Transparent),
                 modifier = Modifier.clickable { making = true },
             )
@@ -1735,12 +1735,12 @@ private fun CoverSheet(key: String, title: String, songs: List<Song>, onDismiss:
             }
             if (c.covers.custom(key) != null) androidx.compose.material3.ListItem(
                 headlineContent = { Text(tr(R.string.use_the_original_picture)) },
-                leadingContent = { Icon(PrismIcons.History, null) },
+                leadingContent = { Icon(AurixIcons.History, null) },
                 colors = androidx.compose.material3.ListItemDefaults.colors(containerColor = Color.Transparent),
                 modifier = Modifier.padding(top = 8.dp).clickable { c.covers.reset(key); onDismiss() },
             )
             Text(
-                tr(R.string.the_picture_shows_everywhere_in_prism),
+                tr(R.string.the_picture_shows_everywhere_in_aurix),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 12.dp),
             )
@@ -1852,7 +1852,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.rearrangeSongs(r: Laz
                 tr(R.string.hold_a_song_or_drag_its), Modifier.weight(1f),
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            com.aurix.studio.ui.components.PrismChip(true, onDone, tr(R.string.done), icon = PrismIcons.Check)
+            com.aurix.studio.ui.components.AurixChip(true, onDone, tr(R.string.done), icon = AurixIcons.Check)
         }
     }
     itemsIndexed(r.order, key = { _, s -> LazyReorder.rowKey(s.id) }) { i, s ->
@@ -1917,8 +1917,8 @@ private fun SmartMeasureRow(rules: com.aurix.studio.data.SmartRules, unmeasured:
             if (progress != null) tr(R.string.measuring_n_of_n, progress.first, progress.second) else trp(R.plurals.n_songs_aren_t_measured_yet, unmeasured, unmeasured),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f),
         )
-        if (progress != null) PrismTextButton(onClick = { c.smartMeasure.stop() }) { Text(tr(R.string.stop)) }
-        else PrismTextButton(onClick = {
+        if (progress != null) AurixTextButton(onClick = { c.smartMeasure.stop() }) { Text(tr(R.string.stop)) }
+        else AurixTextButton(onClick = {
             scope.launch {
                 val ids = c.smart.unmeasuredIds(rules, com.aurix.studio.data.SmartMeasure.AT_ONCE)
                 val streams = c.smartMeasure.start(ids)
@@ -1936,15 +1936,15 @@ private fun RenameTagDialog(tag: String, onDismiss: () -> Unit, onRename: (Strin
         onDismissRequest = onDismiss,
         title = { Text(tr(R.string.rename_tag)) },
         text = {
-            com.aurix.studio.ui.components.PrismTextField(
+            com.aurix.studio.ui.components.AurixTextField(
                 name, { name = it.take(com.aurix.studio.data.TagStore.MAX_LENGTH) }, Modifier.fillMaxWidth().testTag("tagName"),
                 label = { Text(tr(R.string.name)) }, singleLine = true,
             )
         },
         confirmButton = {
-            PrismTextButton(onClick = { onRename(name) }, enabled = com.aurix.studio.data.TagStore.clean(name).let { it != null && it != tag }) { Text(tr(R.string.rename)) }
+            AurixTextButton(onClick = { onRename(name) }, enabled = com.aurix.studio.data.TagStore.clean(name).let { it != null && it != tag }) { Text(tr(R.string.rename)) }
         },
-        dismissButton = { PrismTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) } },
+        dismissButton = { AurixTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) } },
     )
 }
 
@@ -2012,7 +2012,7 @@ private fun DownloadsInfo(songs: List<Song>, ask: (String, () -> Unit) -> Unit) 
         }
         if (active.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
             Text(tr(R.string.downloading_4, active.size), style = MaterialTheme.typography.labelMedium, color = scheme.primary)
-            PrismTextButton(onClick = { ask(trp(R.plurals.cancel_n_downloads, active.size)) { c.downloads.removeMany(active.keys) } }) { Text(tr(R.string.cancel)) }
+            AurixTextButton(onClick = { ask(trp(R.plurals.cancel_n_downloads, active.size)) { c.downloads.removeMany(active.keys) } }) { Text(tr(R.string.cancel)) }
         }
         val unfinished = remember(all) { all.values.filter { it.state != Download.STATE_COMPLETED } }
         if (unfinished.isNotEmpty()) DownloadQueueStatus(unfinished)
@@ -2043,14 +2043,14 @@ fun DownloadQueueStatus(unfinished: Collection<com.aurix.studio.download.Downloa
     if (waiting && queued > 0) Row(verticalAlignment = Alignment.CenterVertically) {
         Text(tr(R.string.waiting_for_wi_fi_2, queued), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
         // It switches the setting off for good (Settings → Downloads & storage), so it says so.
-        PrismTextButton(onClick = { c.settings.setDownloadWifiOnly(false) }) { Text(tr(R.string.turn_off_wi_fi_only)) }
+        AurixTextButton(onClick = { c.settings.setDownloadWifiOnly(false) }) { Text(tr(R.string.turn_off_wi_fi_only)) }
     }
     var showFailed by remember { mutableStateOf(false) }
     if (failed > 0) Row(verticalAlignment = Alignment.CenterVertically) {
         Text(trp(R.plurals.n_downloads_failed, failed), style = MaterialTheme.typography.labelMedium, color = scheme.error)
         // Which ones, and why (#98).
-        PrismTextButton(onClick = { showFailed = true }) { Text(tr(R.string.see_which)) }
-        PrismTextButton(onClick = { c.downloads.retryFailed() }) { Text(tr(R.string.try_again)) }
+        AurixTextButton(onClick = { showFailed = true }) { Text(tr(R.string.see_which)) }
+        AurixTextButton(onClick = { c.downloads.retryFailed() }) { Text(tr(R.string.try_again)) }
     }
     if (showFailed) FailedDownloadsSheet { showFailed = false }
 }
@@ -2073,7 +2073,7 @@ fun FailedDownloadsSheet(onDismiss: () -> Unit) {
         Column(Modifier.padding(start = 24.dp, end = 24.dp, bottom = 12.dp)) {
             Text(trp(R.plurals.n_downloads_failed, failed.size), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Light)
             Text(
-                tr(R.string.prism_also_tries_them_again_by),
+                tr(R.string.aurix_also_tries_them_again_by),
                 style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant,
             )
         }
@@ -2087,14 +2087,14 @@ fun FailedDownloadsSheet(onDismiss: () -> Unit) {
                         Text(d.song?.title ?: tr(R.string.unknown_song), style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         d.song?.let { Text(it.artistText, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                         Text(
-                            why[id] ?: tr(R.string.failed_before_prism_kept_the_reason),
+                            why[id] ?: tr(R.string.failed_before_aurix_kept_the_reason),
                             style = MaterialTheme.typography.bodySmall, color = scheme.error, maxLines = 3,
                         )
                     }
-                    IconButton(onClick = { c.downloads.retryFailed(setOf(id)) }) { Icon(PrismIcons.Refresh, tr(R.string.try_again)) }
+                    IconButton(onClick = { c.downloads.retryFailed(setOf(id)) }) { Icon(AurixIcons.Refresh, tr(R.string.try_again)) }
                     // #221: gone from here, and left out the next time a list it's on downloads.
-                    IconButton(onClick = { c.downloads.setSkipped(id, true) }) { Icon(PrismIcons.Block, tr(R.string.skip_in_downloads)) }
-                    IconButton(onClick = { c.downloads.removeMany(setOf(id)) }) { Icon(PrismIcons.Delete, tr(R.string.remove)) }
+                    IconButton(onClick = { c.downloads.setSkipped(id, true) }) { Icon(AurixIcons.Block, tr(R.string.skip_in_downloads)) }
+                    IconButton(onClick = { c.downloads.removeMany(setOf(id)) }) { Icon(AurixIcons.Delete, tr(R.string.remove)) }
                 }
             }
         }
@@ -2103,8 +2103,8 @@ fun FailedDownloadsSheet(onDismiss: () -> Unit) {
             Modifier.padding(start = 28.dp, top = 8.dp), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant,
         )
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
-            PrismTextButton(onClick = { close { c.downloads.removeMany(failed.map { it.first }) } }) { Text(tr(R.string.remove_all)) }
-            com.aurix.studio.ui.components.PrismButton(onClick = { close { c.downloads.retryFailed() } }) { Text(tr(R.string.try_all_again)) }
+            AurixTextButton(onClick = { close { c.downloads.removeMany(failed.map { it.first }) } }) { Text(tr(R.string.remove_all)) }
+            com.aurix.studio.ui.components.AurixButton(onClick = { close { c.downloads.retryFailed() } }) { Text(tr(R.string.try_all_again)) }
         }
     }
 }
@@ -2133,20 +2133,20 @@ private fun downloadsSheetItems(ask: (String, () -> Unit) -> Unit): List<SheetIt
     val nav = LocalNavigator.current
     return buildList {
         // What's on the phone without having been downloaded (#159).
-        add(SheetItem(PrismIcons.DownloadDone, tr(R.string.saved_while_playing)) { nav.go(Routes.SAVED) })
-        add(SheetItem(PrismIcons.Lyrics, tr(R.string.get_missing_lyrics)) { c.downloads.backfillLyrics(force = true) })
-        if (below.isNotEmpty()) add(SheetItem(PrismIcons.Download, tr(R.string.download_again_in_premium_quality, below.size)) {
+        add(SheetItem(AurixIcons.DownloadDone, tr(R.string.saved_while_playing)) { nav.go(Routes.SAVED) })
+        add(SheetItem(AurixIcons.Lyrics, tr(R.string.get_missing_lyrics)) { c.downloads.backfillLyrics(force = true) })
+        if (below.isNotEmpty()) add(SheetItem(AurixIcons.Download, tr(R.string.download_again_in_premium_quality, below.size)) {
             ask(
                 tr(R.string.download_again_in_premium_quality_256_all, com.aurix.studio.data.model.songCount(below.size))
             ) { c.downloads.downloadAgain(below) }
         })
-        if (smart.isNotEmpty()) add(SheetItem(PrismIcons.Delete, tr(R.string.delete_smart_downloads, smart.size), danger = true) {
+        if (smart.isNotEmpty()) add(SheetItem(AurixIcons.Delete, tr(R.string.delete_smart_downloads, smart.size), danger = true) {
             ask(tr(R.string.delete_the_smart_downloads_added_they, com.aurix.studio.data.model.songCount(smart.size))) { c.downloads.removeMany(smart) }
         })
-        if (videos.isNotEmpty()) add(SheetItem(PrismIcons.Delete, tr(R.string.delete_music_videos, sizeText(videos.values.sumOf { it.bytes })), danger = true) {
+        if (videos.isNotEmpty()) add(SheetItem(AurixIcons.Delete, tr(R.string.delete_music_videos, sizeText(videos.values.sumOf { it.bytes })), danger = true) {
             ask(tr(R.string.delete_the_saved_music_videos_the, videos.size)) { videos.keys.forEach(c.downloads::removeVideo) }
         })
-        add(SheetItem(PrismIcons.Delete, tr(R.string.delete_all_downloads), danger = true) {
+        add(SheetItem(AurixIcons.Delete, tr(R.string.delete_all_downloads), danger = true) {
             val lossless = all.count { it.value.lossless && it.value.ownFile == null }
             val ownFiles = all.count { it.value.ownFile != null }
             ask(

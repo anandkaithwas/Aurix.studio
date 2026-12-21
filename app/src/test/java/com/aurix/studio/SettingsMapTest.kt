@@ -42,7 +42,7 @@ import com.aurix.studio.ui.screens.settings.oldGroups
 import com.aurix.studio.ui.screens.settings.stylePages
 import com.aurix.studio.ui.screens.settings.value
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import com.aurix.studio.ui.tour.Tour
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -335,7 +335,7 @@ class SettingsMapTest {
         val opened = ArrayList<Pair<SettingsPageId, String?>>()
         var studio by mutableStateOf(false)
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 if (studio) StyleStudioContent(0.dp, AppSettings(), dark = true, showBack = false) { p -> opened += p to null }
                 else SettingsRootContent(
                     0.dp, AppSettings(), dark = true, showBack = false, selected = null,
@@ -383,7 +383,7 @@ class SettingsMapTest {
         var s by mutableStateOf(fresh)
         var studio by mutableStateOf(false)
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 if (studio) StyleStudioContent(0.dp, s, dark = true, showBack = false) {}
                 else SettingsRootContent(0.dp, s, dark = true, showBack = false, selected = null, account = {}, onPerformance = {}, onOpen = { _, _ -> }, onRoute = {})
             }
@@ -434,7 +434,7 @@ class SettingsMapTest {
         compose.setContent {
             val nav = Navigator(rememberNavController(), openPlayer = {})
             CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav) {
-                PrismTheme(AppSettings(), artworkColor = null) {
+                AurixTheme(AppSettings(), artworkColor = null) {
                     StoredSettings { shown?.let { p -> key(p) { SettingsPageContent(p, 0.dp, onSearch = {}) } } }
                 }
             }

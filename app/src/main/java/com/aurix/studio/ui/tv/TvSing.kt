@@ -22,7 +22,7 @@ import com.aurix.studio.tr
 import com.aurix.studio.ui.player.rememberLyricClock
 import com.aurix.studio.ui.player.rememberLyricsState
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -169,10 +169,10 @@ fun TvSingPage(nav: TvNav) {
         status = status,
         buttons = {
             // What Sing has for the song, honestly: the voice being taken out, the quick way standing in, or out.
-            disk.status?.let { TvChip(it.words(), PrismIcons.Mic, scheme.primary, scheme.onPrimary) }
-            TvIconButton(PrismIcons.Remove, tr(R.string.tv_key_line, "−"), { c.sing.setSemitones(c.sing.semitones.value - 1) }, Modifier.tvItem("$TAG_SING/keydown"))
+            disk.status?.let { TvChip(it.words(), AurixIcons.Mic, scheme.primary, scheme.onPrimary) }
+            TvIconButton(AurixIcons.Remove, tr(R.string.tv_key_line, "−"), { c.sing.setSemitones(c.sing.semitones.value - 1) }, Modifier.tvItem("$TAG_SING/keydown"))
             TvChip(tr(R.string.tv_key_line, if (semitones > 0) "+$semitones" else "$semitones"), null, scheme.surfaceVariant, scheme.onSurface)
-            TvIconButton(PrismIcons.Add, tr(R.string.tv_key_line, "+"), { c.sing.setSemitones(c.sing.semitones.value + 1) }, Modifier.tvItem("$TAG_SING/keyup"))
+            TvIconButton(AurixIcons.Add, tr(R.string.tv_key_line, "+"), { c.sing.setSemitones(c.sing.semitones.value + 1) }, Modifier.tvItem("$TAG_SING/keyup"))
         },
     ) { ms -> c.player.seekToLyric(ms) }
 }

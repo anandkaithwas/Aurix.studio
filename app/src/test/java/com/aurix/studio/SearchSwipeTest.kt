@@ -24,7 +24,7 @@ import com.aurix.studio.playback.QueueSource
 import com.aurix.studio.ui.screens.ResultRow
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -42,7 +42,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34], qualifiers = "w400dp-h800dp")
 class SearchSwipeTest {
     @get:Rule val compose = createComposeRule()
-    private val app get() = androidx.test.core.app.ApplicationProvider.getApplicationContext<PrismApp>()
+    private val app get() = androidx.test.core.app.ApplicationProvider.getApplicationContext<AurixApp>()
     private val c get() = app.container
     private lateinit var player: ExoPlayer
 
@@ -64,7 +64,7 @@ class SearchSwipeTest {
         compose.setContent {
             val s by c.settings.flow.collectAsState()
             CompositionLocalProvider(LocalContainer provides c) {
-                PrismTheme(s, artworkColor = null) {
+                AurixTheme(s, artworkColor = null) {
                     CompositionLocalProvider(LocalAppSettings provides s) {
                         density = LocalDensity.current
                         Box(Modifier.width(400.dp).testTag("row")) { ResultRow(item, swipe = true) {} }

@@ -111,7 +111,7 @@ object RecognizeWidgets {
             R.id.rw_open,
             PendingIntent.getActivity(
                 context, 21,
-                Intent(context, com.aurix.studio.PrismActivity::class.java).setAction(Intent.ACTION_VIEW).setData(Uri.parse("prism://recognized"))
+                Intent(context, com.aurix.studio.AurixActivity::class.java).setAction(Intent.ACTION_VIEW).setData(Uri.parse("prism://recognized"))
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             ),

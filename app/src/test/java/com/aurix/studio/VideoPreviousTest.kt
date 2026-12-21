@@ -24,7 +24,7 @@ import org.robolectric.RobolectricTestRunner
  */
 @RunWith(RobolectricTestRunner::class)
 class VideoPreviousTest {
-    private val app get() = ApplicationProvider.getApplicationContext<PrismApp>()
+    private val app get() = ApplicationProvider.getApplicationContext<AurixApp>()
     private lateinit var player: ExoPlayer
     private val songs = (0 until 5).map { Song("s$it", "Song $it") }
 

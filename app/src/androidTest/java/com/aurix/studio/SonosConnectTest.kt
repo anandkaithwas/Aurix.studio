@@ -147,7 +147,7 @@ class SonosConnectTest {
 
     /**
      * The control, and the cause of #239: OkHttp on its own, as Prism used to ask, on a phone that refuses plain HTTP.
-     * Logged either way (tag PrismSonosTest), since it's the finding.
+     * Logged either way (tag AurixSonosTest), since it's the finding.
      */
     @Test fun whyItFailedBefore() {
         val a = lanAddress
@@ -166,5 +166,5 @@ class SonosConnectTest {
         }
     }
 
-    private companion object { const val TAG = "PrismSonosTest" }
+    private companion object { const val TAG = "AurixSonosTest" }
 }

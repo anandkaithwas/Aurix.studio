@@ -32,10 +32,10 @@ class HistoryImporter(private val db: PrismDatabase) {
 
     /** Counts what of a download is new, as a [Session] of [source] would store it (nothing is written). */
     suspend fun novelty(source: ImportSource): NoveltyCounter = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-        NoveltyCounter(ImportedIndex.of(db, source), PrismIndex.of(db))
+        NoveltyCounter(ImportedIndex.of(db, source), AurixIndex.of(db))
     }
 
-    class NoveltyCounter internal constructor(private val stored: ImportedIndex, private val prism: PrismIndex?) {
+    class NoveltyCounter internal constructor(private val stored: ImportedIndex, private val prism: AurixIndex?) {
         private var plays = 0
         private var dropped = 0
         private var first = Long.MAX_VALUE
@@ -66,7 +66,7 @@ class HistoryImporter(private val db: PrismDatabase) {
         private val seeds = HashMap<String, Seed>()
         /** Songs seen since their match lines were last written ([writeSeeds]). */
         private val unwritten = HashSet<String>()
-        private var prism: PrismIndex? = null
+        private var prism: AurixIndex? = null
         private var earlier: ImportedIndex? = null
         private val upgrades = ArrayList<Pair<Long, ParsedPlay>>()
         private var read = 0
@@ -82,7 +82,7 @@ class HistoryImporter(private val db: PrismDatabase) {
             // Prism's plays go to YouTube's history and Last.fm too. YouTube Music (live) leaves Prism's
             // out itself, over the whole time between its two reads (its times are only estimates).
             if (source != ImportSource.YOUTUBE_LIVE) {
-                val index = prism ?: PrismIndex.of(db).also { prism = it }
+                val index = prism ?: AurixIndex.of(db).also { prism = it }
                 if (index.absorbs(p, key)) { dropped++; return }
             }
             // Brought in by an earlier import: passed over (an account-data play takes the extended one's details).
@@ -292,7 +292,7 @@ class HistoryImporter(private val db: PrismDatabase) {
  * Prism's own plays, to know a Takeout or Last.fm play that is one of them: the same song (by its YouTube id, or its
  * name) at about the same time. Prism notes a play when it ends; the others, when it starts.
  */
-internal class PrismIndex private constructor(
+internal class AurixIndex private constructor(
     private val byId: Map<String, MutableList<Long>>,
     private val byKey: Map<String, MutableList<Long>>,
 ) {
@@ -310,7 +310,7 @@ internal class PrismIndex private constructor(
         const val BEFORE_MS = 3 * 60_000L
         const val AFTER_MS = 15 * 60_000L
 
-        suspend fun of(db: PrismDatabase): PrismIndex {
+        suspend fun of(db: PrismDatabase): AurixIndex {
             val byId = HashMap<String, MutableList<Long>>()
             val byKey = HashMap<String, MutableList<Long>>()
             db.imports().prismPlays(0, Long.MAX_VALUE).forEach { r ->
@@ -319,7 +319,7 @@ internal class PrismIndex private constructor(
                 val keys = setOf(ImportKeys.songKey(r.title, r.primaryArtist), ImportKeys.songKey(r.title, r.artistName))
                 keys.forEach { k -> byKey.getOrPut(k) { ArrayList(2) } += r.timestamp }
             }
-            return PrismIndex(byId, byKey)
+            return AurixIndex(byId, byKey)
         }
     }
 }

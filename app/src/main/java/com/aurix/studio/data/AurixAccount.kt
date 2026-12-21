@@ -25,14 +25,14 @@ import java.io.File
  * With YouTube Music signed in as well, [bringOver] copies that account's playlists, saved albums and artists into
  * Prism, so they stay on the phone after signing out (liked songs are on the phone already).
  */
-class PrismAccount(private val c: AppContainer) {
+class AurixAccount(private val c: AppContainer) {
     @Serializable
     data class Profile(
         val name: String,
         val createdAt: Long,
         /** Moves on when the picture changes (so pictures showing it reload); 0 when there's none. */
         val picture: Long = 0,
-        /** One of Prism's own pictures ([com.aurix.studio.ui.theme.PrismAvatar] id), when no photo is picked. */
+        /** One of Prism's own pictures ([com.aurix.studio.ui.theme.AurixAvatar] id), when no photo is picked. */
         val avatar: String? = null,
         /** YouTube Music playlist id → the Prism playlist it was copied into. */
         val brought: Map<String, String> = emptyMap(),
@@ -108,7 +108,7 @@ class PrismAccount(private val c: AppContainer) {
         if (!c.settings.current.isLoggedIn) return@withContext Brought(0, 0, 0, 0)
         runCatching { c.library.sync() }
         val lists = c.library.playlists.value.filterIsInstance<PlaylistItem>()
-            .filter { !it.isMix && !it.id.startsWith("LM") && !it.id.startsWith("SE") && !PrismLibrary.isPrismList(it.id) }
+            .filter { !it.isMix && !it.id.startsWith("LM") && !it.id.startsWith("SE") && !AurixLibrary.isPrismList(it.id) }
         val brought = (_profile.value?.brought ?: emptyMap()).toMutableMap()
         var copied = 0
         var failed = 0

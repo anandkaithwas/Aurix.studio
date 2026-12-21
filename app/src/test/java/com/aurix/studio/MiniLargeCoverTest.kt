@@ -23,7 +23,7 @@ import com.aurix.studio.ui.player.MiniPlayer
 import com.aurix.studio.ui.player.miniArtSize
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -42,7 +42,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34], qualifiers = "w400dp-h800dp-xhdpi")
 class MiniLargeCoverTest {
     @get:Rule val compose = createComposeRule()
-    private val c get() = ApplicationProvider.getApplicationContext<PrismApp>().container
+    private val c get() = ApplicationProvider.getApplicationContext<AurixApp>().container
 
     @Suppress("UNCHECKED_CAST")
     private fun setPlaying() {
@@ -71,7 +71,7 @@ class MiniLargeCoverTest {
                 view = base.view.copy(miniLargeCover = large),
             )
             CompositionLocalProvider(LocalContainer provides c) {
-                PrismTheme(s, artworkColor = null) {
+                AurixTheme(s, artworkColor = null) {
                     CompositionLocalProvider(LocalAppSettings provides s) {
                         Box(Modifier.width(400.dp).padding(8.dp)) { MiniPlayer(onOpen = {}) }
                     }

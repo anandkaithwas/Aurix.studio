@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.data.prefs.ThemeMode
 import com.aurix.studio.ui.components.DesignGalleryContent
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -40,7 +40,7 @@ class DesignGalleryTest {
     /** [glass]: as the app draws it, on a background (the Spectrum fields here, standing in for the ambient frost). */
     private fun shoot(name: String, settings: AppSettings, glass: Boolean = true) {
         compose.setContent {
-            PrismTheme(settings, artworkColor = null) {
+            AurixTheme(settings, artworkColor = null) {
                 Box(Modifier.width(412.dp).background(MaterialTheme.colorScheme.background)) {
                     if (glass) com.aurix.studio.ui.theme.BackdropLayer(
                         com.aurix.studio.ui.theme.Backdrop.SPECTRUM, null, 0.35f, motion = false, modifier = Modifier.matchParentSize(),
@@ -87,7 +87,7 @@ class DesignGalleryTest {
             kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default),
         )
         compose.setContent {
-            PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
+            AurixTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
                 androidx.compose.foundation.layout.Column(
                     Modifier.width(412.dp).background(MaterialTheme.colorScheme.background).padding(8.dp),
                     verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp),
@@ -122,7 +122,7 @@ class DesignGalleryTest {
             kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default),
         )
         compose.setContent {
-            PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
+            AurixTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
                 androidx.compose.foundation.layout.Column(
                     Modifier.width(820.dp).background(MaterialTheme.colorScheme.background).padding(8.dp),
                     verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp),
@@ -184,7 +184,7 @@ class DesignGalleryTest {
             ),
         )
         compose.setContent {
-            PrismTheme(base, artworkColor = null) {
+            AurixTheme(base, artworkColor = null) {
                 androidx.compose.foundation.layout.Column(
                     Modifier.width(412.dp).background(MaterialTheme.colorScheme.background).padding(8.dp),
                     verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
@@ -215,7 +215,7 @@ class DesignGalleryTest {
     private fun colorPicker(dark: Boolean) {
         run {
             compose.setContent {
-                PrismTheme(AppSettings(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT), artworkColor = null) {
+                AurixTheme(AppSettings(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT), artworkColor = null) {
                     androidx.compose.foundation.layout.Column(
                         Modifier.width(412.dp).background(MaterialTheme.colorScheme.background),
                         verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp),

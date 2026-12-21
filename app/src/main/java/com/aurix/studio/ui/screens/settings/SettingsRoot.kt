@@ -64,8 +64,8 @@ import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalIsDark
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTokens
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -196,7 +196,7 @@ internal fun SettingsRootContent(
         group(null, key = performanceKey) {
             SwitchRow(
                 tr(R.string.performance_mode), settings.performanceMode,
-                value = if (settings.performanceMode) tr(R.string.on_prism_is_drawn_lightly) else tr(R.string.for_slower_phones_lighter_fewer_effects),
+                value = if (settings.performanceMode) tr(R.string.on_aurix_is_drawn_lightly) else tr(R.string.for_slower_phones_lighter_fewer_effects),
                 info = tr(R.string.pauses_every_feature_still_works_and, PERFORMANCE_PAUSES.lowercase()),
                 onChange = onPerformance,
             )
@@ -225,10 +225,10 @@ internal fun SettingsRootContent(
         SettingsMap.groups.forEachIndexed { i, (group, pages) ->
             item("group:" + group.name) {
                 // Each group's tiles are one stop of the listener's light, red at the top to violet at the foot.
-                val tile = PrismTokens.spectrumAt(i / (groupCount - 1).coerceAtLeast(1).toFloat())
+                val tile = AurixTokens.spectrumAt(i / (groupCount - 1).coerceAtLeast(1).toFloat())
                 // Style Studio's pages are inside it; its one row needs no heading of the same name.
                 if (group == SettingsRootGroup.MAKE_IT_YOURS) SettingsGroup(null) {
-                    RootRow(STYLE_STUDIO, PrismIcons.Palette, tile, group.title, listOf(SettingsPageId.LOOKS, SettingsPageId.THEME_COLORS, SettingsPageId.PLAYER).joinToString(" · ") { it.title }, selected = inStudio, onClick = onStudio)
+                    RootRow(STYLE_STUDIO, AurixIcons.Palette, tile, group.title, listOf(SettingsPageId.LOOKS, SettingsPageId.THEME_COLORS, SettingsPageId.PLAYER).joinToString(" · ") { it.title }, selected = inStudio, onClick = onStudio)
                 } else SettingsGroup(group.title) {
                     pages.forEach { p ->
                         RootRow(p.key, p.icon, tile, p.title, p.value(settings, dark), selected = p == selected) { onOpen(p, null) }
@@ -276,7 +276,7 @@ internal fun RootRow(pageKey: String, icon: ImageVector, tile: Color, title: Str
             )
         }
         Spacer(Modifier.width(12.dp))
-        Icon(PrismIcons.ChevronRight, null, Modifier.size(18.dp), tint = scheme.onSurfaceVariant)
+        Icon(AurixIcons.ChevronRight, null, Modifier.size(18.dp), tint = scheme.onSurfaceVariant)
     }
 }
 
@@ -303,7 +303,7 @@ internal fun SettingsSearchResults(query: String, results: List<SettingEntry>, s
                 // A page's own line says which of the root's groups it's in.
                 val where = if (e.isPage) e.page?.group?.title.orEmpty()
                 else listOf(e.pageTitle, e.group).filter { it.isNotBlank() && it != e.title }.joinToString(" › ")
-                NavRow(e.page?.icon ?: PrismIcons.Settings, e.shown, where, hint = hidden?.hint) { onOpen(e) }
+                NavRow(e.page?.icon ?: AurixIcons.Settings, e.shown, where, hint = hidden?.hint) { onOpen(e) }
             }
         }
     }
@@ -333,7 +333,7 @@ internal fun SettingsSearchOverlay(bottomPadding: Dp, onClose: () -> Unit) {
             .statusBarsPadding().padding(horizontal = 12.dp),
     ) {
         Row(Modifier.fillMaxWidth().height(60.dp), verticalAlignment = Alignment.CenterVertically) {
-            RoundAction(PrismIcons.ArrowBack, tr(R.string.root_close_search), glass = true, onClick = onClose)
+            RoundAction(AurixIcons.ArrowBack, tr(R.string.root_close_search), glass = true, onClick = onClose)
             Spacer(Modifier.width(8.dp))
             SearchField(query, tr(R.string.search_settings), { query = it }, Modifier.weight(1f).testTag(SettingsRootTags.SEARCH).focusRequester(focus))
         }

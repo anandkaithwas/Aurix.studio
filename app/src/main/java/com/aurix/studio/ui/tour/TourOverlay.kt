@@ -60,12 +60,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.BuildConfig
 import com.aurix.studio.data.Notifications
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismOutlinedButton
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixOutlinedButton
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTokens
 import kotlin.math.absoluteValue
 import kotlinx.coroutines.launch
 
@@ -173,7 +173,7 @@ fun BackToWhatsNew(modifier: Modifier = Modifier, onReturn: (TourPlan) -> Unit) 
                 .padding(start = 10.dp, end = 14.dp, top = 8.dp, bottom = 8.dp).testTag(WHATS_NEW_BACK_TAG),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(PrismIcons.ArrowBack, null, tint = scheme.onPrimaryContainer, modifier = Modifier.size(18.dp))
+            Icon(AurixIcons.ArrowBack, null, tint = scheme.onPrimaryContainer, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
             Text(tr(R.string.back_to_whats_new), color = scheme.onPrimaryContainer, style = MaterialTheme.typography.labelLarge)
         }
@@ -189,7 +189,7 @@ const val SKIP_GUARD_MS = 800L
 /** #539: what the tours did, in the diagnostics (when they're on) and in the system log a diagnostics file carries. */
 internal object TourLog {
     fun log(line: String) {
-        android.util.Log.i("PrismTour", line)
+        android.util.Log.i("AurixTour", line)
         com.aurix.studio.playback.AudioDiagnostics.log("tour", line)
     }
 }
@@ -238,7 +238,7 @@ fun TourOverlay(plan: TourPlan, onOpen: (String) -> Unit, onDone: () -> Unit) {
         // The split light, faint, behind the cards.
         Box(
             Modifier.fillMaxSize().background(
-                Brush.radialGradient(PrismTokens.spectrumColors.map { (_, c) -> c.copy(alpha = 0.10f) }, radius = 1400f),
+                Brush.radialGradient(AurixTokens.spectrumColors.map { (_, c) -> c.copy(alpha = 0.10f) }, radius = 1400f),
             ),
         )
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
@@ -247,7 +247,7 @@ fun TourOverlay(plan: TourPlan, onOpen: (String) -> Unit, onDone: () -> Unit) {
                     if (pager.currentPage == 0) "" else tr(R.string.of_2, pager.currentPage, pages - 1),
                     color = Color.White.copy(alpha = 0.6f), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f).padding(start = 12.dp),
                 )
-                PrismTextButton(onClick = ::skip) { Text(tr(R.string.skip_tour), color = Color.White.copy(alpha = 0.8f)) }
+                AurixTextButton(onClick = ::skip) { Text(tr(R.string.skip_tour), color = Color.White.copy(alpha = 0.8f)) }
             }
             HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth()) { page ->
                 val offset = ((pager.currentPage - page) + pager.currentPageOffsetFraction).absoluteValue.coerceIn(0f, 1f)
@@ -271,14 +271,14 @@ fun TourOverlay(plan: TourPlan, onOpen: (String) -> Unit, onDone: () -> Unit) {
             }
             Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f)) {
-                    if (pager.currentPage > 0) PrismTextButton(onClick = { scope.launch { pager.animateScrollToPage(pager.currentPage - 1) } }) {
+                    if (pager.currentPage > 0) AurixTextButton(onClick = { scope.launch { pager.animateScrollToPage(pager.currentPage - 1) } }) {
                         Text(tr(R.string.back), color = Color.White.copy(alpha = 0.8f))
                     }
                 }
                 Dots(pages, pager.currentPage)
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
                     val last = pager.currentPage == pages - 1
-                    PrismButton(onClick = { if (last) finish(WhatsNewClose.DONE) else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } }) {
+                    AurixButton(onClick = { if (last) finish(WhatsNewClose.DONE) else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } }) {
                         Text(if (last) tr(R.string.done) else if (pager.currentPage == 0) tr(R.string.start) else tr(R.string.widget_next))
                     }
                 }
@@ -291,12 +291,12 @@ fun TourOverlay(plan: TourPlan, onOpen: (String) -> Unit, onDone: () -> Unit) {
 private fun Opening(plan: TourPlan) {
     // A new install gets First steps, never this pager (plan-tour.md §3 B).
     val (title, body) = when {
-        !plan.welcome -> tr(R.string.what_s_new_in_prism, BuildConfig.VERSION_NAME) to
+        !plan.welcome -> tr(R.string.what_s_new_in_aurix, BuildConfig.VERSION_NAME) to
             trp(R.plurals.n_things_to_know, plan.steps.size)
-        else -> tr(R.string.welcome_to_the_new_prism) to tr(R.string.prism_is_redrawn_from_the_ground, BuildConfig.VERSION_NAME)
+        else -> tr(R.string.welcome_to_the_new_aurix) to tr(R.string.aurix_is_redrawn_from_the_ground, BuildConfig.VERSION_NAME)
     }
     PageColumn {
-        Halo(PrismIcons.Spatial, big = true)
+        Halo(AurixIcons.Spatial, big = true)
         Spacer(Modifier.height(30.dp))
         Text(title, color = Color.White, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
         Spacer(Modifier.height(12.dp))
@@ -330,7 +330,7 @@ private fun StepPage(step: TourStep, current: Boolean, more: Int, onShowMe: () -
             ) {
                 step.points.forEachIndexed { i, p ->
                     Row(verticalAlignment = Alignment.Top) {
-                        Box(Modifier.padding(top = 7.dp).size(7.dp).clip(CircleShape).background(PrismTokens.hue(i % 7)))
+                        Box(Modifier.padding(top = 7.dp).size(7.dp).clip(CircleShape).background(AurixTokens.hue(i % 7)))
                         Spacer(Modifier.width(12.dp))
                         Text(p, color = Color.White.copy(alpha = 0.9f), style = MaterialTheme.typography.bodyMedium)
                     }
@@ -344,7 +344,7 @@ private fun StepPage(step: TourStep, current: Boolean, more: Int, onShowMe: () -
             val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
             LaunchedEffect(lifecycle) { lifecycle.tickWhileShown(700) { allowed = Notifications.allowed(context) } }
             if (allowed) Text(tr(R.string.notifications_are_on), color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.bodyMedium)
-            else if (Build.VERSION.SDK_INT >= 33) PrismOutlinedButton(onClick = {
+            else if (Build.VERSION.SDK_INT >= 33) AurixOutlinedButton(onClick = {
                 context.getSharedPreferences("prompts", Context.MODE_PRIVATE).edit().putBoolean("notifications_asked", true).apply()
                 c.notificationPrompt?.invoke()
             }) { Text(tr(R.string.allow_notifications), color = Color.White) }
@@ -352,7 +352,7 @@ private fun StepPage(step: TourStep, current: Boolean, more: Int, onShowMe: () -
         }
         if (step.showMe != null) {
             Spacer(Modifier.height(18.dp))
-            PrismOutlinedButton(onClick = onShowMe, modifier = Modifier.testTag(WHATS_NEW_SHOW_ME_TAG)) { Text(tr(R.string.show_me), color = Color.White) }
+            AurixOutlinedButton(onClick = onShowMe, modifier = Modifier.testTag(WHATS_NEW_SHOW_ME_TAG)) { Text(tr(R.string.show_me), color = Color.White) }
         }
         // 1.8.7.6: the release's last card may end with one quiet line to support Prism (once per release).
         if (step.support) {
@@ -362,7 +362,7 @@ private fun StepPage(step: TourStep, current: Boolean, more: Int, onShowMe: () -
         // 1.8.8: the older releases skipped, folded into one line that opens the Guide (plan-tour.md D7).
         if (more > 0) {
             Spacer(Modifier.height(14.dp))
-            PrismTextButton(onClick = onMore, modifier = Modifier.testTag(WHATS_NEW_MORE_TAG)) {
+            AurixTextButton(onClick = onMore, modifier = Modifier.testTag(WHATS_NEW_MORE_TAG)) {
                 Text(trp(R.plurals.n_more_things_since, more), color = Color.White.copy(alpha = 0.85f), textAlign = TextAlign.Center)
             }
         }
@@ -384,7 +384,7 @@ private fun Halo(icon: ImageVector, big: Boolean) {
     val size = if (big) 112.dp else 46.dp
     Box(
         Modifier.size(size).clip(CircleShape).background(Color.White.copy(alpha = 0.08f))
-            .border(if (big) 2.dp else 1.5.dp, PrismTokens.spectrumRing(), CircleShape),
+            .border(if (big) 2.dp else 1.5.dp, AurixTokens.spectrumRing(), CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, null, tint = Color.White, modifier = Modifier.size(if (big) 48.dp else 22.dp))

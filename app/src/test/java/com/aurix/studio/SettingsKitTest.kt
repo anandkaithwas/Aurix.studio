@@ -74,7 +74,7 @@ import com.aurix.studio.ui.screens.settings.ShowChipsRow
 import com.aurix.studio.ui.screens.settings.SliderRow
 import com.aurix.studio.ui.screens.settings.SwitchRow
 import com.aurix.studio.ui.screens.settings.resetLine
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -101,7 +101,7 @@ class SettingsKitTest {
         compose.setContent {
             val d = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale)) {
-                PrismTheme(settings, artworkColor = null) {
+                AurixTheme(settings, artworkColor = null) {
                     CompositionLocalProvider(LocalFrosted provides frosted) {
                         Box(Modifier.width(360.dp).background(MaterialTheme.colorScheme.background)) { content() }
                     }
@@ -561,7 +561,7 @@ class SettingsKitTest {
         compose.setContent {
             val d = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(d.density, scale)) {
-                PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
+                AurixTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
                     Box(Modifier.width(360.dp)) {
                         SettingsPageScaffold(title, 0.dp, onBack = {}, onSearch = {}, reset = PageReset(emptyList()) {}) {
                             group(null, key = "g") { SwitchRow("Row", true) {} }
@@ -668,7 +668,7 @@ class SettingsKitTest {
         show {
             OnAPage {
                 LinkRow("Licenses") {}
-                LinkRow("Back up now", value = "Last: yesterday", icon = com.aurix.studio.ui.theme.PrismIcons.Settings, action = true) { taps++ }
+                LinkRow("Back up now", value = "Last: yesterday", icon = com.aurix.studio.ui.theme.AurixIcons.Settings, action = true) { taps++ }
             }
         }
         val rows = tagged(SettingsTags.ROW_LINK)

@@ -122,7 +122,7 @@ class CanvasAhead(
     /** A failure here is only a loop not ready: the player asks again when the song plays. */
     private suspend fun quietly(block: suspend () -> Unit) {
         try { block() } catch (e: CancellationException) { throw e } catch (e: Exception) {
-            android.util.Log.w("PrismCanvas", "Couldn't get a loop ready: $e")
+            android.util.Log.w("AurixCanvas", "Couldn't get a loop ready: $e")
         }
     }
 

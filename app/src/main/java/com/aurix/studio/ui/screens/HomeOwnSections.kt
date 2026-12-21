@@ -25,12 +25,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.ui.components.Artwork
 import com.aurix.studio.ui.components.pane
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.produceState
 import com.aurix.studio.AppContainer
-import com.aurix.studio.data.PrismLibrary
+import com.aurix.studio.data.AurixLibrary
 import com.aurix.studio.data.model.AlbumItem
 import com.aurix.studio.data.model.ArtistItem
 import com.aurix.studio.data.model.BrowseItem
@@ -138,7 +138,7 @@ object OwnSections {
                     val (kind, id) = key.removePrefix(HomeSections.PIN_PREFIX).split(':', limit = 2)
                     when (kind) {
                         "album" -> c.ytm.album(id).songs
-                        "playlist" -> c.prismLibrary.list(id)?.songs ?: if (PrismLibrary.isPrismList(id)) emptyList() else c.ytm.playlistAll(id, 100).songs
+                        "playlist" -> c.prismLibrary.list(id)?.songs ?: if (AurixLibrary.isPrismList(id)) emptyList() else c.ytm.playlistAll(id, 100).songs
                         "artist" -> c.ytm.artist(id).shelves.firstOrNull { s -> s.items.any { it is SongItem } }
                             ?.items?.filterIsInstance<SongItem>()?.map { it.song }.orEmpty()
                         "mix" -> c.radio(null, id).songs
@@ -201,12 +201,12 @@ fun PinnedTile(
             Box(
                 Modifier.size(44.dp).clip(CircleShape).background(scheme.secondaryContainer).clickable(onClick = onShuffle).testTag("pinTileShuffle"),
                 contentAlignment = Alignment.Center,
-            ) { Icon(PrismIcons.Shuffle, tr(R.string.shuffle_2, title), Modifier.size(20.dp), tint = scheme.onSecondaryContainer) }
+            ) { Icon(AurixIcons.Shuffle, tr(R.string.shuffle_2, title), Modifier.size(20.dp), tint = scheme.onSecondaryContainer) }
             Spacer(Modifier.width(8.dp))
         }
         Box(
             Modifier.size(48.dp).clip(CircleShape).background(scheme.primary).clickable(onClick = onPlay).testTag("pinTilePlay"),
             contentAlignment = Alignment.Center,
-        ) { Icon(PrismIcons.Play, tr(R.string.play, title), Modifier.size(24.dp), tint = scheme.onPrimary) }
+        ) { Icon(AurixIcons.Play, tr(R.string.play, title), Modifier.size(24.dp), tint = scheme.onPrimary) }
     }
 }

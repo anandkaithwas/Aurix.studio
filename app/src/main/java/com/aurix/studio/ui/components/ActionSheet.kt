@@ -1,6 +1,6 @@
 package com.aurix.studio.ui.components
 
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -93,7 +93,7 @@ fun ActionSheet(
     val frost = rememberFrost(art)
     val scheme = MaterialTheme.colorScheme
     ArtworkAccent(palette) {
-        PrismSheet(
+        AurixSheet(
             onDismiss,
             containerColor = if (frosted) palette?.settle(dark) ?: scheme.surfaceContainerLow else scheme.surfaceContainerLow,
             contentColor = scheme.onSurface,
@@ -141,7 +141,7 @@ fun ActionHeader(
     title: String,
     subtitle: String?,
     shape: Shape = LocalUi.current.art,
-    placeholderIcon: ImageVector = PrismIcons.Song,
+    placeholderIcon: ImageVector = AurixIcons.Song,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -181,7 +181,7 @@ fun QuickActions(items: List<ActionItem>, onPick: (ActionItem) -> Unit) {
     val step = if (items.size <= 4) 2 else 1
     Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp)) {
         items.forEachIndexed { i, a ->
-            val hue = com.aurix.studio.ui.theme.PrismTokens.hue(i * step)
+            val hue = com.aurix.studio.ui.theme.AurixTokens.hue(i * step)
             Column(
                 Modifier.weight(1f).clip(LocalUi.current.tile).actionTap(a) { onPick(a) }
                     .padding(horizontal = 4.dp, vertical = 10.dp),
@@ -244,6 +244,6 @@ private fun ActionRow(a: ActionItem, onClick: () -> Unit) {
         if (a.value != null) Text(
             a.value, style = MaterialTheme.typography.bodyMedium, maxLines = 1,
             color = if (a.active) scheme.onSurface else scheme.onSurfaceVariant, modifier = Modifier.padding(start = 8.dp),
-        ) else if (a.active) Icon(PrismIcons.Check, null, Modifier.size(20.dp), tint = scheme.onSurface)
+        ) else if (a.active) Icon(AurixIcons.Check, null, Modifier.size(20.dp), tint = scheme.onSurface)
     }
 }

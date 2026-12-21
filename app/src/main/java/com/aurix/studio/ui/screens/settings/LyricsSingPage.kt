@@ -115,7 +115,7 @@ val lyricsSingIndex: List<SettingEntry> by lazy {
         val g = LsGroups
         listOf(
             // Style
-            SettingEntry(page, g.style, tr(R.string.start_from), tr(R.string.lyrics_style) + " " + tr(R.string.prism_classic_karaoke_bold_card_glow) + " " + tr(R.string.lyrics_start_from_keywords)),
+            SettingEntry(page, g.style, tr(R.string.start_from), tr(R.string.lyrics_style) + " " + tr(R.string.aurix_classic_karaoke_bold_card_glow) + " " + tr(R.string.lyrics_start_from_keywords)),
             SettingEntry(page, g.style, tr(R.string.animation), tr(R.string.lyrics_animation_keywords)),
             SettingEntry(page, g.style, tr(R.string.word_by_word_on_every_line), tr(R.string.lyrics_word_by_word_keywords), needs = needsAnimation),
             SettingEntry(page, g.style, tr(R.string.background), tr(R.string.behind_the_lyrics) + " " + tr(R.string.lyrics_background_dark_blurred_animated_cover) + " " + tr(R.string.bold_card)),

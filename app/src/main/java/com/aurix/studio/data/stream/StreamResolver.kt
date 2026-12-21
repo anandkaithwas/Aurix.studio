@@ -601,7 +601,7 @@ class StreamResolver(
         if (refused && was?.via?.startsWith("account") == true) {
             if (accountRefused.add(videoId)) {
                 needsAccount -= videoId
-                Log.i("PrismStream", "$videoId: the account's link was refused (${was.via}); trying the other ways first")
+                Log.i("AurixStream", "$videoId: the account's link was refused (${was.via}); trying the other ways first")
                 runCatching { com.aurix.studio.playback.AudioDiagnostics.log("stream", "$videoId: the account's link was refused (${was.via}); trying the other ways first") }
             }
             return
@@ -610,7 +610,7 @@ class StreamResolver(
         // music the listener uploaded themselves (GitHub #101, "response code: 403"). Asked for as the account from then on.
         if (refused && !directRefused.add(videoId) && settings.current.isLoggedIn && videoId !in accountRefused) {
             needsAccount += videoId
-            Log.i("PrismStream", "$videoId refused twice: asking as the signed-in account from now on")
+            Log.i("AurixStream", "$videoId refused twice: asking as the signed-in account from now on")
         }
     }
 
@@ -630,7 +630,7 @@ class StreamResolver(
     private val links = LinkBook()
 
     private fun diag(line: String) {
-        Log.i("PrismStream", line)
+        Log.i("AurixStream", line)
         runCatching { com.aurix.studio.playback.AudioDiagnostics.log("stream", line) }
     }
 
@@ -700,7 +700,7 @@ class StreamResolver(
 
     /** [videoId] is the listener's own upload (#101): asked for as the signed-in account from the start. */
     fun forAccount(videoId: String) {
-        if (settings.current.isLoggedIn && needsAccount.add(videoId)) Log.i("PrismStream", "$videoId is an upload: asking as the account")
+        if (settings.current.isLoggedIn && needsAccount.add(videoId)) Log.i("AurixStream", "$videoId is an upload: asking as the account")
     }
 
     /** Songs whose direct ([directFormats]) links were turned away: looked up through NewPipe from then on. */
@@ -758,7 +758,7 @@ class StreamResolver(
             NetFamily.clearLast()
             refusedNow -= videoId
             val took = (System.nanoTime() - started) / 1_000_000
-            Log.i("PrismStream", "$videoId resolved via ${f.via} in $took ms")
+            Log.i("AurixStream", "$videoId resolved via ${f.via} in $took ms")
             runCatching { com.aurix.studio.playback.AudioDiagnostics.log("stream", "$videoId resolved via ${f.via} in $took ms (audio ${f.audio.joinToString(",") { it.itag.toString() }})") }
             cache[videoId] = f
             mine.complete(f)
@@ -860,7 +860,7 @@ class StreamResolver(
     }
 
     private fun premiumLog(line: String) {
-        Log.i("PrismStream", "Premium quality: $line")
+        Log.i("AurixStream", "Premium quality: $line")
         runCatching { com.aurix.studio.playback.AudioDiagnostics.log("premium", line) }
     }
 
@@ -1058,7 +1058,7 @@ class StreamResolver(
         if (adaptive.any { o -> o.str("url").let { it == null || Regex("[?&]n=").containsMatchIn(it) } }) return null
         val f = parsePlayer(res, null)
         if (f.live) return f.takeIf { it.hlsUrl != null }
-        return f.takeIf { it.audio.isNotEmpty() }?.also { Log.i("PrismStream", "$videoId resolved directly (visionOS)") }
+        return f.takeIf { it.audio.isNotEmpty() }?.also { Log.i("AurixStream", "$videoId resolved directly (visionOS)") }
     }
 
     private fun anonymousFormats(videoId: String, ipv4: Boolean = false): Formats {
@@ -1198,7 +1198,7 @@ class StreamResolver(
     private fun noteClient(videoId: String, client: InnerTube.PlayerClient, what: String) {
         val line = "$videoId, ${client.name}: ${what.take(160)}"
         if (clientNotes.add(line)) {
-            Log.i("PrismStream", "account client $line")
+            Log.i("AurixStream", "account client $line")
             runCatching { com.aurix.studio.playback.AudioDiagnostics.log("stream", "account client $line") }
         }
     }
@@ -1461,7 +1461,7 @@ class StreamResolver(
         } catch (e: StreamException) {
             if (!f.via.startsWith("account") || videoId in needsAccount || !accountRefused.add(videoId)) throw e
             cache.remove(videoId)
-            Log.i("PrismStream", "$videoId: the account's link couldn't be unlocked (${e.message}); playing the usual stream")
+            Log.i("AurixStream", "$videoId: the account's link couldn't be unlocked (${e.message}); playing the usual stream")
             runCatching { com.aurix.studio.playback.AudioDiagnostics.log("stream", "$videoId: the account's link couldn't be unlocked; playing the usual stream instead") }
             return resolve(videoId, withVideo)
         }

@@ -17,7 +17,7 @@ import java.util.UUID
 
 /** A playlist kept on the phone, made in Prism without a YouTube Music account. */
 @Serializable
-data class PrismList(
+data class AurixList(
     val id: String,
     val title: String,
     val description: String = "",
@@ -32,7 +32,7 @@ data class PrismList(
 ) {
     fun item() = PlaylistItem(
         id, title,
-        if (smart != null) tr(R.string.smart_playlist_n, songCount(songs.size)) else tr(R.string.prism_playlist, songCount(songs.size)),
+        if (smart != null) tr(R.string.smart_playlist_n, songCount(songs.size)) else tr(R.string.aurix_playlist, songCount(songs.size)),
         songs.firstOrNull()?.thumbnail,
     )
 }
@@ -70,8 +70,8 @@ data class SavedPlaylist(
 data class PlaylistFolder(val id: String, val name: String, val playlists: List<String> = emptyList(), val createdAt: Long)
 
 @Serializable
-private data class PrismLibraryFile(
-    val lists: List<PrismList> = emptyList(),
+private data class AurixLibraryFile(
+    val lists: List<AurixList> = emptyList(),
     val albums: List<SavedAlbum> = emptyList(),
     val playlists: List<SavedPlaylist> = emptyList(),
     val folders: List<PlaylistFolder> = emptyList(),
@@ -82,7 +82,7 @@ private data class PrismLibraryFile(
  * Prism's). One JSON file in `files/library/` (so it's in backups), written whole on every change, through a temporary file.
  * Playlists' ids start with [PREFIX], which is how the playlist page knows one.
  */
-class PrismLibrary(private val dir: File) {
+class AurixLibrary(private val dir: File) {
     private val file = File(dir, "prism.json")
     private val data = MutableStateFlow(read())
     private val _lists = MutableStateFlow(data.value.lists)
@@ -121,13 +121,13 @@ class PrismLibrary(private val dir: File) {
     }
 
     /** Newest change first. */
-    val lists: StateFlow<List<PrismList>> = _lists
+    val lists: StateFlow<List<AurixList>> = _lists
     /** Newest saved first. */
     val albums: StateFlow<List<SavedAlbum>> = _albums
     /** YouTube playlists saved on the phone, newest saved first. */
     val playlists: StateFlow<List<SavedPlaylist>> = _playlists
 
-    fun list(id: String): PrismList? = _lists.value.firstOrNull { it.id == id }
+    fun list(id: String): AurixList? = _lists.value.firstOrNull { it.id == id }
     fun isSaved(albumId: String) = _albums.value.any { it.id == albumId }
     fun isPlaylistSaved(id: String) = _playlists.value.any { samePlaylist(it.id, id) }
 
@@ -135,7 +135,7 @@ class PrismLibrary(private val dir: File) {
     fun create(title: String, songs: List<Song> = emptyList(), description: String = ""): String {
         val now = System.currentTimeMillis()
         val id = PREFIX + UUID.randomUUID().toString().replace("-", "").take(12)
-        change { it.copy(lists = listOf(PrismList(id, title.trim().ifBlank { tr(R.string.my_playlist) }, description, songs.distinctBy { s -> s.id }, now, now)) + it.lists) }
+        change { it.copy(lists = listOf(AurixList(id, title.trim().ifBlank { tr(R.string.my_playlist) }, description, songs.distinctBy { s -> s.id }, now, now)) + it.lists) }
         return id
     }
 
@@ -143,7 +143,7 @@ class PrismLibrary(private val dir: File) {
     fun createSmart(title: String, rules: SmartRules): String {
         val now = System.currentTimeMillis()
         val id = PREFIX + UUID.randomUUID().toString().replace("-", "").take(12)
-        change { it.copy(lists = listOf(PrismList(id, title.trim().ifBlank { tr(R.string.smart_playlist) }, "", emptyList(), now, now, smart = rules)) + it.lists) }
+        change { it.copy(lists = listOf(AurixList(id, title.trim().ifBlank { tr(R.string.smart_playlist) }, "", emptyList(), now, now, smart = rules)) + it.lists) }
         return id
     }
 
@@ -211,7 +211,7 @@ class PrismLibrary(private val dir: File) {
     fun forBringing(): String {
         val lib = data.value
         val out = lib.copy(lists = lib.lists.map { l -> l.copy(songs = l.songs.filterNot { it.isLocal }) })
-        return InnerTube.json.encodeToString(PrismLibraryFile.serializer(), out)
+        return InnerTube.json.encodeToString(AurixLibraryFile.serializer(), out)
     }
 
     /**
@@ -220,7 +220,7 @@ class PrismLibrary(private val dir: File) {
      * Songs only from YouTube ([com.aurix.studio.playback.together.fromPeer]). How many playlists and albums came.
      */
     fun mergeFrom(text: String): Pair<Int, Int> {
-        val theirs = runCatching { InnerTube.json.decodeFromString(PrismLibraryFile.serializer(), text) }.getOrNull() ?: return 0 to 0
+        val theirs = runCatching { InnerTube.json.decodeFromString(AurixLibraryFile.serializer(), text) }.getOrNull() ?: return 0 to 0
         var lists = 0
         var albums = 0
         change { mine ->
@@ -263,14 +263,14 @@ class PrismLibrary(private val dir: File) {
         return lists to albums
     }
 
-    private fun edit(id: String, f: (PrismList) -> PrismList) = change { lib ->
+    private fun edit(id: String, f: (AurixList) -> AurixList) = change { lib ->
         val l = lib.lists.firstOrNull { it.id == id } ?: return@change lib
         val changed = f(l).copy(updatedAt = System.currentTimeMillis())
         lib.copy(lists = listOf(changed) + lib.lists.filterNot { it.id == id })
     }
 
     @Synchronized
-    private fun change(f: (PrismLibraryFile) -> PrismLibraryFile) {
+    private fun change(f: (AurixLibraryFile) -> AurixLibraryFile) {
         data.update(f)
         _lists.value = data.value.lists
         _albums.value = data.value.albums
@@ -279,16 +279,16 @@ class PrismLibrary(private val dir: File) {
         write(data.value)
     }
 
-    private fun read(): PrismLibraryFile = runCatching {
-        if (!file.isFile) PrismLibraryFile()
-        else InnerTube.json.decodeFromString(PrismLibraryFile.serializer(), file.readText())
-    }.getOrElse { PrismLibraryFile() }
+    private fun read(): AurixLibraryFile = runCatching {
+        if (!file.isFile) AurixLibraryFile()
+        else InnerTube.json.decodeFromString(AurixLibraryFile.serializer(), file.readText())
+    }.getOrElse { AurixLibraryFile() }
 
-    private fun write(lib: PrismLibraryFile) {
+    private fun write(lib: AurixLibraryFile) {
         runCatching {
             dir.mkdirs()
             val tmp = File(dir, "prism.json.tmp")
-            tmp.writeText(InnerTube.json.encodeToString(PrismLibraryFile.serializer(), lib))
+            tmp.writeText(InnerTube.json.encodeToString(AurixLibraryFile.serializer(), lib))
             if (!tmp.renameTo(file)) { file.delete(); tmp.renameTo(file) }
         }
     }

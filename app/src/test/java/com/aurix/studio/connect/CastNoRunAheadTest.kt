@@ -19,9 +19,9 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.RendererCapabilities
 import androidx.media3.exoplayer.RenderersFactory
 import androidx.test.core.app.ApplicationProvider
-import com.aurix.studio.PrismApp
+import com.aurix.studio.AurixApp
 import com.aurix.studio.playback.PrepareGate
-import com.aurix.studio.playback.PrismMediaSourceFactory
+import com.aurix.studio.playback.AurixMediaSourceFactory
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -45,7 +45,7 @@ import java.util.concurrent.TimeUnit
 @OptIn(UnstableApi::class)
 @RunWith(RobolectricTestRunner::class)
 class CastNoRunAheadTest {
-    private val app get() = ApplicationProvider.getApplicationContext<PrismApp>()
+    private val app get() = ApplicationProvider.getApplicationContext<AurixApp>()
     private val c get() = app.container
     private val opened = ConcurrentHashMap.newKeySet<String>()
     private var player: ExoPlayer? = null
@@ -91,7 +91,7 @@ class CastNoRunAheadTest {
             .build()
         return ExoPlayer.Builder(app, renderers)
             .setLoadControl(loadControl)
-            .setMediaSourceFactory(PrismMediaSourceFactory(dsf, dsf, prepareGate = gate))
+            .setMediaSourceFactory(AurixMediaSourceFactory(dsf, dsf, prepareGate = gate))
             .build()
     }
 

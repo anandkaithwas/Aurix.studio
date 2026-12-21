@@ -44,7 +44,7 @@ import com.aurix.studio.data.model.Song
 import com.aurix.studio.tr
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.launch
 
 /**
@@ -239,9 +239,9 @@ private fun BoxScope.LocatePlayingRow(
             .padding(start = 12.dp, end = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(PrismIcons.Song, label, Modifier.size(18.dp), tint = scheme.primary)
+        Icon(AurixIcons.Song, label, Modifier.size(18.dp), tint = scheme.primary)
         Spacer(Modifier.width(2.dp))
         // Which way the song is: up the list or down it.
-        Icon(if (away < 0) PrismIcons.ChevronUp else PrismIcons.ChevronDown, null, Modifier.size(18.dp), tint = scheme.onSurface)
+        Icon(if (away < 0) AurixIcons.ChevronUp else AurixIcons.ChevronDown, null, Modifier.size(18.dp), tint = scheme.onSurface)
     }
 }

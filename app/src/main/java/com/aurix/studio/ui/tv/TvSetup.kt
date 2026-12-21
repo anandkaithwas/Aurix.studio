@@ -29,7 +29,7 @@ import androidx.tv.material3.Text
 import com.aurix.studio.R
 import com.aurix.studio.tr
 import com.aurix.studio.ui.screens.QrCode
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 
 /**
  * First run (TV): welcome, then "Sign in with your phone" (the phone's Prism sends the account over the encrypted
@@ -42,12 +42,12 @@ fun TvWelcomeScreen(onPhone: () -> Unit, onSkip: () -> Unit, modifier: Modifier 
     Box(modifier.fillMaxSize().testTag(TAG_WELCOME), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.size(180.dp))
-            Text(tr(R.string.welcome_to_prism), style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.SemiBold), color = scheme.onBackground)
+            Text(tr(R.string.welcome_to_aurix), style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.SemiBold), color = scheme.onBackground)
             Spacer(Modifier.height(10.dp))
             Text(tr(R.string.tv_welcome_line), style = MaterialTheme.typography.titleLarge, color = scheme.onSurfaceVariant, textAlign = TextAlign.Center)
             Spacer(Modifier.height(40.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                TvButton(tr(R.string.tv_sign_in_with_phone), onPhone, Modifier.tvItem("$TAG_WELCOME/phone", entry = true), icon = PrismIcons.Phone, primary = true)
+                TvButton(tr(R.string.tv_sign_in_with_phone), onPhone, Modifier.tvItem("$TAG_WELCOME/phone", entry = true), icon = AurixIcons.Phone, primary = true)
                 TvButton(tr(R.string.tv_continue_without_account), onSkip, Modifier.tvItem("$TAG_WELCOME/skip"))
             }
         }

@@ -50,7 +50,7 @@ import com.aurix.studio.ui.components.ActionSheet
 import com.aurix.studio.ui.components.Eyebrow
 import com.aurix.studio.ui.components.spectrumRing
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -70,8 +70,8 @@ import okhttp3.Request
  */
 internal fun canvasToggleItem(
     on: Boolean,
-    label: String = tr(R.string.prism_canvas),
-    icon: androidx.compose.ui.graphics.vector.ImageVector = PrismIcons.Video,
+    label: String = tr(R.string.aurix_canvas),
+    icon: androidx.compose.ui.graphics.vector.ImageVector = AurixIcons.Video,
     onToggle: () -> Unit,
 ): ActionItem = ActionItem(icon, label, active = on, keepOpen = true, toggle = on, onClick = onToggle)
 
@@ -91,7 +91,7 @@ fun CanvasUseSheet(song: Song, now: CanvasSource, onDismiss: () -> Unit) {
     val c = LocalContainer.current
     ActionSheet(com.aurix.studio.data.PlaylistCovers.artOf(song), onDismiss) { close ->
         val items = CanvasSource.entries.map { s ->
-            ActionItem(if (s == CanvasSource.VIDEO) PrismIcons.Video else PrismIcons.AnimatedCover, canvasSourceName(s), active = s == now) {
+            ActionItem(if (s == CanvasSource.VIDEO) AurixIcons.Video else AurixIcons.AnimatedCover, canvasSourceName(s), active = s == now) {
                 c.scope.launch { c.canvasClips.setChoice(song.id, s) }
             }
         }

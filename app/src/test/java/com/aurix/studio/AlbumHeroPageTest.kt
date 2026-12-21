@@ -22,7 +22,7 @@ import com.aurix.studio.ui.screens.CollectionContent
 import com.aurix.studio.ui.screens.CollectionType
 import com.aurix.studio.ui.screens.LiveCollection
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -65,7 +65,7 @@ class AlbumHeroPageTest {
         val live = LiveCollection(album, c.scope, null)
         compose.setContent {
             val nav = Navigator(androidx.navigation.compose.rememberNavController(), openPlayer = {})
-            PrismTheme(s, artworkColor = null) {
+            AurixTheme(s, artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav) {
                     CollectionContent(CollectionType.ALBUM, live, null, bottomPadding = mini) {}
                 }

@@ -58,7 +58,7 @@ import com.aurix.studio.data.prefs.SING_ROOM_UNLIMITED
 import com.aurix.studio.tr
 import com.aurix.studio.ui.components.ColorPickerSheet
 import com.aurix.studio.ui.components.DragGrip
-import com.aurix.studio.ui.components.PrismSwitch
+import com.aurix.studio.ui.components.AurixSwitch
 import com.aurix.studio.ui.components.ReorderList
 import com.aurix.studio.ui.player.LyricsLook
 import com.aurix.studio.ui.player.cardColor
@@ -77,7 +77,7 @@ import com.aurix.studio.ui.screens.lookFor
 import com.aurix.studio.ui.theme.AppFonts
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -491,7 +491,7 @@ private fun LsSourceOrder(d: AppSettings) {
                     Text(src.detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 // Turned off, a source is never asked (#51); at least one stays on.
-                PrismSwitch(
+                AurixSwitch(
                     on, { v -> if (src == LyricsSource.EMBEDDED) prefs.setEmbeddedLyrics(v) else prefs.setLyricsOff(if (v) s.lyrics.off - src else s.lyrics.off + src) },
                     enabled = !on || s.lyrics.order.count(s::lyricsSourceOn) > 1,
                     drawnAt = 0.8f, modifier = Modifier.testTag("lyricsSing:source:" + src.name),

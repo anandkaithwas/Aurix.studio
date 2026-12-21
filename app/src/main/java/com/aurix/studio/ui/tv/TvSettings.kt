@@ -31,7 +31,7 @@ import androidx.tv.material3.ListItemDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Switch
 import androidx.tv.material3.Text
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 
 /** One setting on the TV: a title, its value (a choice) or a switch, and an explanation behind ⓘ (never shown as a note). */
 data class TvSetting(val title: String, val value: String? = null, val on: Boolean? = null, val info: String? = null)
@@ -100,7 +100,7 @@ fun TvSettingsScreen(
                     )
                     if (s.info != null) {
                         Spacer(Modifier.width(8.dp))
-                        TvIconButton(PrismIcons.Info, s.info, { onInfo(i) }, Modifier.tvItem("$TAG_SETTINGS/info/$i"))
+                        TvIconButton(AurixIcons.Info, s.info, { onInfo(i) }, Modifier.tvItem("$TAG_SETTINGS/info/$i"))
                     }
                 }
             }

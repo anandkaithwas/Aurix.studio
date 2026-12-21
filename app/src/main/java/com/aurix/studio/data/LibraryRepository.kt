@@ -35,14 +35,14 @@ enum class SyncState { IDLE, SYNCING, DONE, ERROR }
 internal fun <T> kotlinx.coroutines.flow.Flow<T>.resilient(what: String, stepMs: Long = 1_000L): kotlinx.coroutines.flow.Flow<T> =
     retryWhen { cause, attempt ->
         if (cause is kotlinx.coroutines.CancellationException || attempt >= MAX_READ_TRIES) return@retryWhen false
-        runCatching { android.util.Log.w("PrismLibrary", "Reading $what failed (try ${attempt + 1}), reading it again: $cause") }
+        runCatching { android.util.Log.w("AurixLibrary", "Reading $what failed (try ${attempt + 1}), reading it again: $cause") }
         com.aurix.studio.playback.AudioDiagnostics.log("library", "reading $what failed, read again: ${cause.javaClass.simpleName}")
         kotlinx.coroutines.delay(stepMs * (attempt + 1).coerceAtMost(10))
         true
     }.catch { cause ->
         // Still failing after every try: the list keeps what it had (Prism keeps running) until it's next opened.
         if (cause is kotlinx.coroutines.CancellationException) throw cause
-        runCatching { android.util.Log.e("PrismLibrary", "Gave up reading $what: $cause") }
+        runCatching { android.util.Log.e("AurixLibrary", "Gave up reading $what: $cause") }
         com.aurix.studio.playback.AudioDiagnostics.log("library", "gave up reading $what: ${cause.javaClass.simpleName}")
     }
 
@@ -517,7 +517,7 @@ class LibraryRepository(private val c: AppContainer) {
      */
     suspend fun setSaved(playlistId: String, saved: Boolean, orElse: String? = null): Boolean = withContext(Dispatchers.IO) {
         listOfNotNull(playlistId, orElse).distinct().any { id ->
-            runCatching { c.ytm.setLibrarySaved(id, saved) }.onFailure { android.util.Log.w("PrismLibrary", "library ${if (saved) "save" else "removal"} of $id refused: $it") }.isSuccess
+            runCatching { c.ytm.setLibrarySaved(id, saved) }.onFailure { android.util.Log.w("AurixLibrary", "library ${if (saved) "save" else "removal"} of $id refused: $it") }.isSuccess
         }.also { ok -> if (ok) refreshCollections() }
     }
 

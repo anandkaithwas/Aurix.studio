@@ -56,7 +56,7 @@ import java.util.concurrent.TimeUnit
 private const val PREBUFFER_BYTES = 320L * 1024
 private const val YIELD_MS = 8_000L
 
-class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
+class AurixApp : Application(), coil3.SingletonImageLoader.Factory {
     lateinit var container: AppContainer
         private set
 
@@ -166,19 +166,19 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
         runCatching { com.aurix.studio.data.Notifications.createChannels(this) }
         // Long-press the app icon: Search, Recognize a song, Liked songs, Downloads (Reddit 1.7).
         // Off the main thread: it talks to the launcher's service and loads their icons, and start-up shouldn't wait.
-        Thread({ runCatching { com.aurix.studio.AppShortcuts.publish(this) } }, "PrismShortcuts").start()
+        Thread({ runCatching { com.aurix.studio.AppShortcuts.publish(this) } }, "AurixShortcuts").start()
         // For you (1.7): Home gets its sections once, and Release Radar looks round every few days.
         container.settings.addNewHomeSections()
         // The scheduled jobs are set up off the main thread: WorkManager opens its own database the first time, and on a
         // slow phone start-up shouldn't wait for it (GitHub #103: a budget phone's Prism kept restarting).
         container.scope.launch(kotlinx.coroutines.Dispatchers.IO) {
-            runCatching { com.aurix.studio.data.foryou.ReleaseRadar.schedule(this@PrismApp) }
-            runCatching { com.aurix.studio.data.RetiredReplay.clear(this@PrismApp) }
+            runCatching { com.aurix.studio.data.foryou.ReleaseRadar.schedule(this@AurixApp) }
+            runCatching { com.aurix.studio.data.RetiredReplay.clear(this@AurixApp) }
             // DJ mode: the songs played most and liked get their key read once a day, on Wi-Fi while charging.
-            runCatching { com.aurix.studio.playback.DjPrescanWorker.schedule(this@PrismApp) }
+            runCatching { com.aurix.studio.playback.DjPrescanWorker.schedule(this@AurixApp) }
             // Bring your history: the daily look at whether a fresh Takeout download is due (only once one
             // was imported; a restored backup brings the dates with it).
-            runCatching { com.aurix.studio.data.imports.ImportReminders.schedule(this@PrismApp) }
+            runCatching { com.aurix.studio.data.imports.ImportReminders.schedule(this@AurixApp) }
         }
         // YouTube Music (live), 1.8.1: its job only while signed in and turned on; signing out stops it (read from its
         // preferences, so nothing is built for the many who never turn it on).
@@ -187,7 +187,7 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
             container.settings.flow.map { it.isLoggedIn }.distinctUntilChanged().collect { signedIn ->
                 runCatching {
                     com.aurix.studio.data.imports.YouTubeLive.signInChanged(
-                        this@PrismApp, signedIn, was, com.aurix.studio.data.imports.YouTubeLiveWorker.Jobs(this@PrismApp),
+                        this@AurixApp, signedIn, was, com.aurix.studio.data.imports.YouTubeLiveWorker.Jobs(this@AurixApp),
                     )
                 }
                 was = signedIn
@@ -215,7 +215,7 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
         com.aurix.studio.playback.AudioDiagnostics.init(this)
         // How the last run ended, when it wasn't a Java crash (killed for memory, ANR, native crash: #103), off the
         // main thread (an ANR's trace can be large).
-        container.scope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { CrashLog.recordExits(this@PrismApp) } }
+        container.scope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { CrashLog.recordExits(this@AurixApp) } }
         com.aurix.studio.playback.MainThreadWatch.toLogcat = BuildConfig.APPLICATION_ID.endsWith(".dev")
         container.scope.launch {
             container.settings.flow.map { it.audioDiagnostics }.distinctUntilChanged().collectLatest { on ->
@@ -254,7 +254,7 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
     }
 }
 
-val Context.container: AppContainer get() = (applicationContext as PrismApp).container
+val Context.container: AppContainer get() = (applicationContext as AurixApp).container
 
 /** One line of what this process's memory is made of, for diagnostics (in MB, as Android's own meminfo counts it). */
 internal object MemoryLine {
@@ -287,7 +287,7 @@ internal object MemoryLine {
 class AppContainer(val app: Application) {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    /** One of Prism's screens is showing (an activity is started); set by [PrismApp]. */
+    /** One of Prism's screens is showing (an activity is started); set by [AurixApp]. */
     val visible = MutableStateFlow(false)
 
     /**
@@ -531,7 +531,7 @@ class AppContainer(val app: Application) {
     /** Big data files downloaded on first use (the Japanese reading dictionary, Sing's model). */
     val models = com.aurix.studio.data.ModelStore(app, http)
     /** Playlists and saved albums kept on the phone (no account needed). */
-    val prismLibrary = com.aurix.studio.data.PrismLibrary(java.io.File(app.filesDir, "library")).also { lib ->
+    val prismLibrary = com.aurix.studio.data.AurixLibrary(java.io.File(app.filesDir, "library")).also { lib ->
         lib.onDeleted = { id -> scope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { transitions.forgetPlaylist(id) } } }
     }
     /**
@@ -572,8 +572,8 @@ class AppContainer(val app: Application) {
             app.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered == false
         }
     }
-    /** The listener's Prism Account: a name and picture kept on this phone ([com.aurix.studio.data.PrismAccount]). */
-    val account by lazy { com.aurix.studio.data.PrismAccount(this) }
+    /** The listener's Prism Account: a name and picture kept on this phone ([com.aurix.studio.data.AurixAccount]). */
+    val account by lazy { com.aurix.studio.data.AurixAccount(this) }
 
     /**
      * What Prism calls the listener: their Prism Account's name, else their YouTube Music account's, else "".
@@ -625,7 +625,7 @@ class AppContainer(val app: Application) {
             runCatching {
                 val m = mixTempo
                 val copied = traits.copyMissing(m.measuredIds(), m::traitsFromPrefs)
-                if (copied > 0) android.util.Log.i("PrismTraits", "copied $copied songs' measurements into song_traits")
+                if (copied > 0) android.util.Log.i("AurixTraits", "copied $copied songs' measurements into song_traits")
             }
         }
         // 1.8.3: a restored backup's tags, read in once (a file check otherwise).
@@ -1090,7 +1090,7 @@ class AppContainer(val app: Application) {
                 // Saved whole: say so, so it plays from here offline too (#213).
                 if (whole) markWhole(playerCache, key, s.contentLength)
             }
-            .onFailure { android.util.Log.w("PrismStream", "Couldn't save the start of $id ahead: $it") }
+            .onFailure { android.util.Log.w("AurixStream", "Couldn't save the start of $id ahead: $it") }
     }
 
     /**

@@ -51,7 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.aurix.studio.PrismActivity
+import com.aurix.studio.AurixActivity
 import com.aurix.studio.container
 import com.aurix.studio.data.PlaylistCovers
 import com.aurix.studio.data.model.Song
@@ -72,8 +72,8 @@ import com.aurix.studio.ui.theme.AppFonts
 import com.aurix.studio.ui.theme.CoverShapes
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTheme
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -232,7 +232,7 @@ class LockScreenActivity : ComponentActivity() {
  */
 @Composable
 internal fun LockTheme(settings: AppSettings, artworkColor: Color? = null, content: @Composable () -> Unit) {
-    PrismTheme(settings, artworkColor) { LookTheme(settings, true) { content() } }
+    AurixTheme(settings, artworkColor) { LookTheme(settings, true) { content() } }
 }
 
 /** The real thing: the player's state made into a [LockScreenContent], inside the swipe that unlocks. */
@@ -306,7 +306,7 @@ private fun LockScreenHost(settings: AppSettings, close: () -> Unit, unlock: (((
     )
     val actions = remember(current.id, duration) {
         LockScreenActions(
-            onCover = { unlock { context.startActivity(Intent(context, PrismActivity::class.java).setAction(Intent.ACTION_VIEW).setData(Uri.parse("prism://player")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } },
+            onCover = { unlock { context.startActivity(Intent(context, AurixActivity::class.java).setAction(Intent.ACTION_VIEW).setData(Uri.parse("prism://player")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } },
             onLike = { c.library.toggleLike(current) },
             onPrevious = { pc.previous() },
             onPlayPause = { pc.togglePlay() },
@@ -365,7 +365,7 @@ private fun SwipeToUnlock(onUnlock: () -> Unit, content: @Composable () -> Unit)
 @Composable
 internal fun HiddenCover(modifier: Modifier, shape: Shape) {
     Box(modifier.clip(shape).background(Color.White.copy(alpha = 0.08f)), contentAlignment = Alignment.Center) {
-        Icon(PrismIcons.Song, null, Modifier.size(40.dp).padding(2.dp), tint = Color.White.copy(alpha = 0.6f))
+        Icon(AurixIcons.Song, null, Modifier.size(40.dp).padding(2.dp), tint = Color.White.copy(alpha = 0.6f))
     }
 }
 
@@ -415,19 +415,19 @@ private fun lockOutput(settings: AppSettings): LockOutput? {
         }
     }
     when (val cs = castState) {
-        is com.aurix.studio.connect.CastState.Casting -> return LockOutput(PrismIcons.Cast, tr(R.string.playing_on, cs.renderer.name))
-        is com.aurix.studio.connect.CastState.Connecting -> return LockOutput(PrismIcons.Cast, tr(R.string.connecting_to, cs.renderer.name))
+        is com.aurix.studio.connect.CastState.Casting -> return LockOutput(AurixIcons.Cast, tr(R.string.playing_on, cs.renderer.name))
+        is com.aurix.studio.connect.CastState.Connecting -> return LockOutput(AurixIcons.Cast, tr(R.string.connecting_to, cs.renderer.name))
         else -> {}
     }
-    val device = current ?: return LockOutput(PrismIcons.Phone, phoneName)
+    val device = current ?: return LockOutput(AurixIcons.Phone, phoneName)
     return LockOutput(outputIconOf(device), outputLabel(device, phoneName))
 }
 
 private fun outputIconOf(d: AudioDeviceInfo) = when (d.type) {
-    AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> PrismIcons.Phone
-    AudioDeviceInfo.TYPE_BLE_SPEAKER, AudioDeviceInfo.TYPE_HDMI, AudioDeviceInfo.TYPE_DOCK -> PrismIcons.Speaker
-    AudioDeviceInfo.TYPE_USB_DEVICE, AudioDeviceInfo.TYPE_USB_HEADSET -> PrismIcons.Usb
-    else -> PrismIcons.Headphones
+    AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> AurixIcons.Phone
+    AudioDeviceInfo.TYPE_BLE_SPEAKER, AudioDeviceInfo.TYPE_HDMI, AudioDeviceInfo.TYPE_DOCK -> AurixIcons.Speaker
+    AudioDeviceInfo.TYPE_USB_DEVICE, AudioDeviceInfo.TYPE_USB_HEADSET -> AurixIcons.Usb
+    else -> AurixIcons.Headphones
 }
 
 /** The song's synced lyrics as the Lyrics layout's slot; null while there are none (the cover takes their place). */

@@ -35,7 +35,7 @@ import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.data.prefs.LyricsBackground
 import com.aurix.studio.data.prefs.LyricsColor
 import com.aurix.studio.data.prefs.LyricsMotion
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixTokens
 import kotlin.math.roundToInt
 
 /*
@@ -101,7 +101,7 @@ val LyricsShadow = Shadow(Color.Black.copy(alpha = 0.55f), Offset(0f, 2f), 14f)
 @Composable
 internal fun lyricsFill(color: LyricsColor, custom: Int, cover: String?): Brush? = when (color) {
     LyricsColor.WHITE -> null
-    LyricsColor.SPECTRUM -> PrismTokens.spectrum(true)
+    LyricsColor.SPECTRUM -> AurixTokens.spectrum(true)
     LyricsColor.ACCENT -> scrubberFill(com.aurix.studio.data.prefs.ScrubberColor.ACCENT, cover)
     LyricsColor.COVER -> scrubberFill(com.aurix.studio.data.prefs.ScrubberColor.COVER, cover)
     LyricsColor.CUSTOM -> SolidColor(readableOnDark(Color(custom)))
@@ -111,7 +111,7 @@ internal fun lyricsFill(color: LyricsColor, custom: Int, cover: String?): Brush?
 internal fun Brush?.solid(): Color = when (this) {
     null -> Color.White
     is SolidColor -> value
-    else -> PrismTokens.spectrumColors(true).let { it[it.size / 2].second }
+    else -> AurixTokens.spectrumColors(true).let { it[it.size / 2].second }
 }
 
 /** [c] lightened until it reads on the lyrics' dark backgrounds. */
@@ -138,7 +138,7 @@ fun rememberLyricsLook(s: AppSettings, cover: String?): LyricsLook {
     val p = s.lyricsLook
     // Resolve Color fills' spectrum fallback outside remember so a new song's cover spectrum updates the look (I60).
     val sung = lyricsFill(p.sungColor, p.sungCustom, cover)
-        ?: if (p.motionNow == LyricsMotion.FILL) PrismTokens.spectrum(true) else null
+        ?: if (p.motionNow == LyricsMotion.FILL) AurixTokens.spectrum(true) else null
     val sungSolid = sung.solid()
     val others = lyricsFill(p.otherColor, p.otherCustom, cover).solid()
     val extra = lyricsFill(p.extraColor, p.otherCustom, cover).solid()
@@ -155,7 +155,7 @@ fun rememberLyricsLook(s: AppSettings, cover: String?): LyricsLook {
 fun lyricsLookOf(p: com.aurix.studio.data.prefs.LyricsLookPrefs, sung: Brush?, others: Color, extra: Color, card: Color?): LyricsLook {
     val motion = p.motionNow
     // Color fills needs a color to fill with: white fills with your light.
-    val fill = sung ?: if (motion == LyricsMotion.FILL) PrismTokens.spectrum(true) else null
+    val fill = sung ?: if (motion == LyricsMotion.FILL) AurixTokens.spectrum(true) else null
     val weight = p.weightNow.weight
     return LyricsLook(
         motion = motion,

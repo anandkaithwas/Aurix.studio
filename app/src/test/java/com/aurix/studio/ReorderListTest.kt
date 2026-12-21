@@ -27,7 +27,7 @@ import com.aurix.studio.ui.components.DragGrip
 import com.aurix.studio.ui.components.LocalReorderAnnouncer
 import com.aurix.studio.ui.components.ReorderList
 import com.aurix.studio.ui.components.reorderPosition
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -70,7 +70,7 @@ class ReorderListTest {
 
     private fun show() {
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 CompositionLocalProvider(LocalReorderAnnouncer provides { heard += it }) {
                     Column {
                         ReorderList(stored, { it }, { stored = it; writes++ }) { s, _, _, mod ->

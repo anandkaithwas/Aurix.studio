@@ -39,7 +39,7 @@ import com.aurix.studio.data.prefs.showsMenuButton
 import com.aurix.studio.ui.player.MenuEditorContent
 import com.aurix.studio.ui.screens.Group
 import com.aurix.studio.ui.screens.PlayerPartsPreview
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -301,7 +301,7 @@ class PlayerEditorTest {
         )
         val menu = PlayerParts(menuHidden = setOf(MenuAction.STATS, MenuAction.NOT_FOR_ME), menuTiles = listOf(MenuAction.RADIO, MenuAction.SING, MenuAction.OUTPUT))
         compose.setContent {
-            PrismTheme(plain, artworkColor = null) {
+            AurixTheme(plain, artworkColor = null) {
                 Column(
                     Modifier.testTag("shot").width(412.dp).background(MaterialTheme.colorScheme.background).padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp),

@@ -29,7 +29,7 @@ import com.aurix.studio.data.prefs.ThemeMode
 import com.aurix.studio.ui.player.rememberLyricsLook
 import com.aurix.studio.ui.screens.LyricsSample
 import com.aurix.studio.ui.theme.LocalAppSettings
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -61,7 +61,7 @@ class LyricsBeforeAfterTest {
         )
         compose.setContent {
             CompositionLocalProvider(LocalAppSettings provides base) {
-                PrismTheme(base, artworkColor = null) {
+                AurixTheme(base, artworkColor = null) {
                     Column(Modifier.width(412.dp).background(Color(0xFF0A0A0D)).padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         for (style in LyricsStyle.entries) for ((name, change) in details) {
                             val s = base.copy(lyricsLook = change(LyricsLookPrefs(style = style)), lyrics = base.lyrics.copy(align = if (name.startsWith("caps")) LyricsAlign.CENTER else LyricsAlign.START))

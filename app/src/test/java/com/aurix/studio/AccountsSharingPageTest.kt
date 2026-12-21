@@ -47,11 +47,11 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
 
     private val accounts = t(R.string.accounts)
     private val sharing = t(R.string.sharing_and_links)
-    private val prismAccount = t(R.string.prism_account)
+    private val prismAccount = t(R.string.aurix_account)
     private val youtubeMusic = t(R.string.youtube_music_2)
     private val history = t(R.string.cn_youtube_history)
     private val links = t(R.string.links_you_share)
-    private val openLinks = t(R.string.open_youtube_music_links_in_prism)
+    private val openLinks = t(R.string.open_youtube_music_links_in_aurix)
     private val notConnected = t(R.string.cn_not_connected)
 
     /** `ConnectTags`: a line and a paragraph of a sheet's content, the Client ID's field and Connect. */
@@ -98,7 +98,7 @@ class AccountsSharingPageTest : ListeningPageHarness(SettingsPageId.ACCOUNTS_SHA
             assertEquals(SettingsTags.ROW_LINK, type("Last.fm"))
             assertEquals(notConnected, value("Last.fm"))
         } else {
-            assertEquals(t(R.string.this_copy_of_prism_was_built), value("Last.fm"))
+            assertEquals(t(R.string.this_copy_of_aurix_was_built), value("Last.fm"))
         }
         assertEquals(SettingsTags.ROW_PICK, type(links))
         assertEquals(youtubeMusic, value(links))

@@ -33,7 +33,7 @@ import kotlin.random.Random
  * thread count, nospin and noarena (Sing's own session options), w1…w4 (threads for the transforms), bg (on a
  * background-priority thread, as Sing runs), prof (a profile), or quick (the quick way) and none (the transforms
  * alone); the first is the one the others are compared with. Build with `-PsingBench` (not debuggable: a debuggable
- * app's Kotlin times several times slower). Results go to logcat (PrismSingBench) and `singbench.txt` in this app's
+ * app's Kotlin times several times slower). Results go to logcat (AurixSingBench) and `singbench.txt` in this app's
  * external files. [quality] is the same against songs with their parts known.
  */
 @Measurement
@@ -43,7 +43,7 @@ class SingSpeedTest {
     private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
     private val lines = ArrayList<String>()
 
-    private fun say(s: String) { Log.i("PrismSingBench", s); lines += s }
+    private fun say(s: String) { Log.i("AurixSingBench", s); lines += s }
 
     private class Variant(val name: String) {
         val parts = name.split('-')

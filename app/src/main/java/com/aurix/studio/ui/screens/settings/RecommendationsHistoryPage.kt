@@ -48,7 +48,7 @@ private fun pauseText(until: Long): String = if (HistoryPause.isPaused(until)) t
 
 /** What the listening counts go by, in words: Prism's own plays always, then each imported history that is switched on. */
 private fun countedText(sources: Set<ImportSource>): String =
-    (listOf(tr(R.string.imp_prism_plays)) + ImportSource.entries.filter { it in sources }.map { it.label }).joinToString(" · ")
+    (listOf(tr(R.string.imp_aurix_plays)) + ImportSource.entries.filter { it in sources }.map { it.label }).joinToString(" · ")
 
 /**
  * Settings → Recommendations & history (1.8.4's map, plan §2.3), built with the kit: what shapes your mixes, the three
@@ -255,7 +255,7 @@ val recommendationsHistoryIndex: List<SettingEntry> by lazy {
         SettingEntry(page, history, tr(R.string.hist_count_account), tr(R.string.hist_count_keywords), needs = signedIn),
         // 1.8.1: Bring your history (its row is on Accounts & sharing since 1.8.7.6).
         SettingEntry(page, history, tr(R.string.imp_shape_mixes), tr(R.string.imp_shape_mixes_keywords)),
-        SettingEntry(page, history, tr(R.string.imp_count_history_from), tr(R.string.imp_count_keywords) + " " + tr(R.string.imp_prism_plays)),
+        SettingEntry(page, history, tr(R.string.imp_count_history_from), tr(R.string.imp_count_keywords) + " " + tr(R.string.imp_aurix_plays)),
         // On the Bring your history screen (opened from this group): the fresh-download reminder.
         SettingEntry(page, history, tr(R.string.imp_remind), tr(R.string.imp_remind_keywords)),
         // And YouTube Music (live): the account's History page every few hours (signed in).

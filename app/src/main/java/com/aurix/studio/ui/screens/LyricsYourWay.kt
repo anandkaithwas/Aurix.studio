@@ -209,7 +209,7 @@ private fun SampleProgress(clock: State<Long>, centred: Boolean) {
         val w = full * f
         val x = if (centred) (size.width - w) / 2 else 0f
         drawRoundRect(
-            com.aurix.studio.ui.theme.PrismTokens.spectrum(true, x, x + full), Offset(x, 0f), androidx.compose.ui.geometry.Size(w, size.height),
+            com.aurix.studio.ui.theme.AurixTokens.spectrum(true, x, x + full), Offset(x, 0f), androidx.compose.ui.geometry.Size(w, size.height),
             androidx.compose.ui.geometry.CornerRadius(size.height / 2),
         )
     }
@@ -220,7 +220,7 @@ private fun SampleProgress(clock: State<Long>, centred: Boolean) {
 /** A tall dark screen of lyrics as bars: the sung one bright at [fraction] of the way down, then [ahead] lines to come. */
 @Composable
 internal fun PositionSample(fraction: Float, ahead: Int) {
-    val light = Brush.horizontalGradient(*com.aurix.studio.ui.theme.PrismTokens.spectrumColors(true).toTypedArray())
+    val light = Brush.horizontalGradient(*com.aurix.studio.ui.theme.AurixTokens.spectrumColors(true).toTypedArray())
     Box(Modifier.fillMaxWidth().height(112.dp).clip(RoundedCornerShape(12.dp)).background(Brush.verticalGradient(listOf(Color(0xFF2A2140), SampleDark)))) {
         androidx.compose.foundation.Canvas(Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 8.dp)) {
             val row = 9.dp.toPx()
@@ -286,7 +286,7 @@ internal fun GapSample(note: Boolean, centered: Boolean) {
 /** The player's foot as bars: the lyric line ([rows] lines, left or [centered]) over the progress bar. */
 @Composable
 internal fun StripSample(centered: Boolean, rows: Int) {
-    val light = Brush.horizontalGradient(*com.aurix.studio.ui.theme.PrismTokens.spectrumColors(true).toTypedArray())
+    val light = Brush.horizontalGradient(*com.aurix.studio.ui.theme.AurixTokens.spectrumColors(true).toTypedArray())
     Box(Modifier.fillMaxWidth().height(64.dp).clip(RoundedCornerShape(12.dp)).background(Brush.verticalGradient(listOf(Color(0xFF2A2140), SampleDark)))) {
         androidx.compose.foundation.Canvas(Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 10.dp)) {
             val h = 4.dp.toPx()

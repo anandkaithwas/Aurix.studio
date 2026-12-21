@@ -28,7 +28,7 @@ import com.aurix.studio.ui.components.SongRowLayout
 import com.aurix.studio.ui.player.QueueRow
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -49,7 +49,7 @@ import java.io.File
 @Config(sdk = [34], qualifiers = "w400dp-h2000dp-xhdpi")
 class ListRowsTest {
     @get:Rule val compose = createComposeRule()
-    private val c get() = androidx.test.core.app.ApplicationProvider.getApplicationContext<PrismApp>().container
+    private val c get() = androidx.test.core.app.ApplicationProvider.getApplicationContext<AurixApp>().container
     private val songs = (1..4).map { Song(id = "row0000000$it", title = "Song $it", artists = listOf(ArtistRef("Someone", null)), durationSec = 200) }
 
     private var rows by androidx.compose.runtime.mutableStateOf(ListRows.PLAIN)
@@ -67,7 +67,7 @@ class ListRowsTest {
         val base = AppSettings()
         val s = base.copy(view = base.view.copy(listRows = rows))
         CompositionLocalProvider(LocalContainer provides c) {
-            PrismTheme(s, artworkColor = null) {
+            AurixTheme(s, artworkColor = null) {
                 CompositionLocalProvider(LocalAppSettings provides s) {
                     Column(Modifier.width(400.dp).testTag("list").then(if (queue) Modifier.background(Color(0xFF202028)) else Modifier.background(androidx.compose.material3.MaterialTheme.colorScheme.surface))) {
                         songs.forEachIndexed { i, song ->

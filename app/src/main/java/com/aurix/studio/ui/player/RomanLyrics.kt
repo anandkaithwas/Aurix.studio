@@ -53,7 +53,7 @@ fun rememberRomanized(state: LyricsState): List<LyricLine?>? {
         // Only the lyrics' text goes to Google (a few KB), so data saver doesn't hold it back.
         value = runCatching { c.romanizer.romanize(state.song.id, lines, skip, network = c.network.online.value, title = state.song.title,
             artist = state.song.artists.joinToString(" ") { it.name }, album = state.song.album?.title.orEmpty()) }
-            .onFailure { android.util.Log.w("PrismRoman", "Couldn't romanize the lyrics: $it") }.getOrNull()
+            .onFailure { android.util.Log.w("AurixRoman", "Couldn't romanize the lyrics: $it") }.getOrNull()
             ?.takeIf { r -> r.any { it != null } }
     }
     return roman

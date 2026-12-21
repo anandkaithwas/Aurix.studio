@@ -4,7 +4,7 @@ import android.content.Context
 import android.os.Looper
 import androidx.media3.common.C
 import androidx.test.core.app.ApplicationProvider
-import com.aurix.studio.PrismApp
+import com.aurix.studio.AurixApp
 import com.aurix.studio.data.model.ArtistRef
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.playback.PlaybackService
@@ -35,7 +35,7 @@ import kotlin.concurrent.thread
  */
 @RunWith(RobolectricTestRunner::class)
 class CastVideoHandoffTest {
-    private val app get() = ApplicationProvider.getApplicationContext<PrismApp>()
+    private val app get() = ApplicationProvider.getApplicationContext<AurixApp>()
     private val c get() = app.container
     private var service: ServiceController<PlaybackService>? = null
     private var server: ServerSocket? = null
@@ -124,7 +124,7 @@ class CastVideoHandoffTest {
         shadowOf(Looper.getMainLooper()).idle()
         assertEquals(videoId1, svc.player.currentMediaItem?.videoModeId)
 
-        val device = PrismDevice(
+        val device = AurixDevice(
             name = "Bedroom TV",
             host = "127.0.0.1",
             port = srv.localPort,

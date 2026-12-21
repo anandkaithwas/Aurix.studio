@@ -21,7 +21,7 @@ import com.aurix.studio.ui.screens.CollectionType
 import com.aurix.studio.ui.screens.DownloadKind
 import com.aurix.studio.ui.screens.LiveCollection
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -66,7 +66,7 @@ class DownloadKindsTest {
         val live = LiveCollection(page, c.scope, null)
         compose.setContent {
             val nav = Navigator(androidx.navigation.compose.rememberNavController(), openPlayer = {})
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav) {
                     CollectionContent(CollectionType.DOWNLOADS, live, null, bottomPadding = 0.dp) {}
                 }

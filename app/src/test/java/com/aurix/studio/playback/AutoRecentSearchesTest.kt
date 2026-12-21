@@ -2,7 +2,7 @@ package com.aurix.studio.playback
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
-import com.aurix.studio.PrismApp
+import com.aurix.studio.AurixApp
 import com.aurix.studio.R
 import com.aurix.studio.data.HistoryPause
 import com.aurix.studio.tr
@@ -21,7 +21,7 @@ import org.robolectric.RobolectricTestRunner
  */
 @RunWith(RobolectricTestRunner::class)
 class AutoRecentSearchesTest {
-    private val app get() = ApplicationProvider.getApplicationContext<PrismApp>()
+    private val app get() = ApplicationProvider.getApplicationContext<AurixApp>()
 
     private fun searched(vararg q: String) =
         app.getSharedPreferences("search", Context.MODE_PRIVATE).edit().putString("q", q.joinToString("\n")).commit()

@@ -29,7 +29,7 @@ class PlaylistShortcutTest {
         val item = PlaylistItem("VLPLabc_123-x", "Morning run", "", null)
         val intent = AppShortcuts.playIntent(context, item)
         assertEquals(Intent.ACTION_VIEW, intent.action)
-        assertEquals(PrismActivity::class.java.name, intent.component?.className)
+        assertEquals(AurixActivity::class.java.name, intent.component?.className)
         val uri = intent.data!!
         assertEquals("prism", uri.scheme)
         assertEquals(AppShortcuts.PLAY_HOST, uri.host)
@@ -43,7 +43,7 @@ class PlaylistShortcutTest {
         val info = AppShortcuts.pinShortcut(context, item)
         assertEquals("Mine", info.shortLabel.toString())
         assertEquals(AppShortcuts.playLink(item), info.intent.data)
-        assertEquals(PrismActivity::class.java.name, info.intent.component?.className)
+        assertEquals(AurixActivity::class.java.name, info.intent.component?.className)
     }
 
     @Test

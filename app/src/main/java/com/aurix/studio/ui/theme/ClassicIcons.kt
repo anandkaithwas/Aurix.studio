@@ -16,7 +16,7 @@ import kotlin.math.sin
 
 /**
  * The Classic icon pack (1.7.8, #155): Prism 1.6.9's hand-drawn icons, as they were (1.8-unit lines, their solid
- * shapes; Weight and Rounded apply as they did then), copied from `v1.6.9.1`. [PrismIcons] asks [find] for an icon by
+ * shapes; Weight and Rounded apply as they did then), copied from `v1.6.9.1`. [AurixIcons] asks [find] for an icon by
  * name when the pack is in use; icons added since 1.6.9 aren't here and keep today's drawing at Classic's line width.
  * Built only when the pack is picked.
  */

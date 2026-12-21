@@ -99,7 +99,7 @@ class LyricsToFiles(private val context: Context, private val c: AppContainer) {
                 if (ok) done++ else restore(item.target.uri, backup)
                 backup.delete(); File(work, "backup-$n.uri").delete()
             } catch (e: Exception) {
-                Log.w("PrismLyricsTags", "Couldn't save lyrics into ${item.target.uri}: $e")
+                Log.w("AurixLyricsTags", "Couldn't save lyrics into ${item.target.uri}: $e")
             } finally {
                 src.delete(); out.delete()
             }
@@ -113,7 +113,7 @@ class LyricsToFiles(private val context: Context, private val c: AppContainer) {
 
     private fun restore(uri: Uri, backup: File) {
         runCatching { context.contentResolver.openOutputStream(uri, "wt")?.use { o -> backup.inputStream().use { it.copyTo(o) } } }
-            .onFailure { Log.w("PrismLyricsTags", "Couldn't put $uri back: $it") }
+            .onFailure { Log.w("AurixLyricsTags", "Couldn't put $uri back: $it") }
     }
 
     /**

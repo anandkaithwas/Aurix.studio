@@ -91,8 +91,8 @@ import com.aurix.studio.data.prefs.LockLayout
 import com.aurix.studio.ui.player.LyricsLook
 import com.aurix.studio.ui.player.SungLine
 import com.aurix.studio.ui.player.withWords
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTokens
 import com.aurix.studio.ui.theme.rememberHaptics
 import com.aurix.studio.ui.theme.withLyricsFont
 
@@ -279,11 +279,11 @@ private fun LyricsLayout(c: LockScreenContent, compact: Boolean) {
                         Text(c.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         if (c.artist.isNotEmpty()) Text(c.artist, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.7f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                    Glyph(PrismIcons.Previous, tr(R.string.widget_previous), 26.dp, 1f, LockTags.PREVIOUS) { it.onPrevious() }
+                    Glyph(AurixIcons.Previous, tr(R.string.widget_previous), 26.dp, 1f, LockTags.PREVIOUS) { it.onPrevious() }
                     Spacer(Modifier.width(2.dp))
                     Disc(c, 52.dp)
                     Spacer(Modifier.width(2.dp))
-                    Glyph(PrismIcons.Next, tr(R.string.widget_next), 26.dp, 1f, LockTags.NEXT) { it.onNext() }
+                    Glyph(AurixIcons.Next, tr(R.string.widget_next), 26.dp, 1f, LockTags.NEXT) { it.onNext() }
                 }
                 Spacer(Modifier.height(12.dp))
                 // Repeat sits at the line's end here, so the title keeps its room on a narrow phone; so does the heart
@@ -327,11 +327,11 @@ private fun QuietLayout(c: LockScreenContent, compact: Boolean) {
                 // With repeat, the same room on the left keeps Play in the middle, and it all fits a 360 dp phone.
                 val inner = if (c.repeat != null) 16.dp else 24.dp
                 if (c.repeat != null) { Spacer(Modifier.width(22.dp + 20.dp)); Spacer(Modifier.width(8.dp)) }
-                Glyph(PrismIcons.Previous, tr(R.string.widget_previous), 30.dp, 0.85f, LockTags.PREVIOUS) { it.onPrevious() }
+                Glyph(AurixIcons.Previous, tr(R.string.widget_previous), 30.dp, 0.85f, LockTags.PREVIOUS) { it.onPrevious() }
                 Spacer(Modifier.width(inner))
                 QuietPlay(c)
                 Spacer(Modifier.width(inner))
-                Glyph(PrismIcons.Next, tr(R.string.widget_next), 30.dp, 0.85f, LockTags.NEXT) { it.onNext() }
+                Glyph(AurixIcons.Next, tr(R.string.widget_next), 30.dp, 0.85f, LockTags.NEXT) { it.onNext() }
                 if (c.repeat != null) { Spacer(Modifier.width(8.dp)); RepeatGlyph(c, 22.dp) }
             }
             UpNext(c, 3, Modifier.padding(top = if (compact) 14.dp else 24.dp))
@@ -428,7 +428,7 @@ private fun TitleRow(c: LockScreenContent, heart: Boolean) {
 @Composable
 private fun Heart(c: LockScreenContent, size: Dp) {
     Glyph(
-        if (c.liked) PrismIcons.HeartFilled else PrismIcons.Heart,
+        if (c.liked) AurixIcons.HeartFilled else AurixIcons.Heart,
         tr(if (c.liked) R.string.lock_screen_unlike else R.string.widget_like), size, 0.9f, LockTags.LIKE,
     ) { it.onLike() }
 }
@@ -440,7 +440,7 @@ private fun Progress(c: LockScreenContent, thickness: Dp, times: Boolean) {
     LockBar(
         fraction = { if (duration > 0) (c.position().toFloat() / duration).coerceIn(0f, 1f) else 0f },
         thickness = thickness,
-        fill = PrismTokens.spectrum(true),
+        fill = AurixTokens.spectrum(true),
         tag = LockTags.SEEK,
         description = tr(R.string.lock_screen_position),
         onChange = null,
@@ -540,20 +540,20 @@ private fun Transport(c: LockScreenContent, disc: Dp, gap: Dp) {
                 horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
             ) {
                 Spacer(Modifier.width(REPEAT_ROOM))
-                Glyph(PrismIcons.Previous, tr(R.string.widget_previous), 34.dp, 1f, LockTags.PREVIOUS) { it.onPrevious() }
+                Glyph(AurixIcons.Previous, tr(R.string.widget_previous), 34.dp, 1f, LockTags.PREVIOUS) { it.onPrevious() }
                 Disc(c, disc)
-                Glyph(PrismIcons.Next, tr(R.string.widget_next), 34.dp, 1f, LockTags.NEXT) { it.onNext() }
+                Glyph(AurixIcons.Next, tr(R.string.widget_next), 34.dp, 1f, LockTags.NEXT) { it.onNext() }
                 RepeatGlyph(c, 24.dp)
             }
         }
         return
     }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-        Glyph(PrismIcons.Previous, tr(R.string.widget_previous), 34.dp, 1f, LockTags.PREVIOUS) { it.onPrevious() }
+        Glyph(AurixIcons.Previous, tr(R.string.widget_previous), 34.dp, 1f, LockTags.PREVIOUS) { it.onPrevious() }
         Spacer(Modifier.width(gap - 10.dp))
         Disc(c, disc)
         Spacer(Modifier.width(gap - 10.dp))
-        Glyph(PrismIcons.Next, tr(R.string.widget_next), 34.dp, 1f, LockTags.NEXT) { it.onNext() }
+        Glyph(AurixIcons.Next, tr(R.string.widget_next), 34.dp, 1f, LockTags.NEXT) { it.onNext() }
     }
 }
 
@@ -581,7 +581,7 @@ private fun RepeatGlyph(c: LockScreenContent, size: Dp) {
         contentAlignment = Alignment.Center,
     ) {
         val on = mode != androidx.media3.common.Player.REPEAT_MODE_OFF
-        Icon(PrismIcons.Repeat, label, Modifier.size(size), tint = Color.White.copy(alpha = if (on) 1f else 0.45f))
+        Icon(AurixIcons.Repeat, label, Modifier.size(size), tint = Color.White.copy(alpha = if (on) 1f else 0.45f))
         if (mode == androidx.media3.common.Player.REPEAT_MODE_ONE) Text(
             "1", Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = 4.dp).clip(CircleShape).background(Color.White).padding(horizontal = 4.dp),
             style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, lineHeight = 11.sp), fontWeight = FontWeight.Bold, color = Color.Black,
@@ -624,7 +624,7 @@ private fun Disc(c: LockScreenContent, size: Dp) {
     val ring = com.aurix.studio.ui.theme.LocalAppSettings.current.view.playRing
     Box(
         Modifier.size(size).clip(CircleShape).background(Color.White)
-            .then(if (ring) Modifier.border(2.dp, PrismTokens.spectrumRing(), CircleShape) else Modifier)
+            .then(if (ring) Modifier.border(2.dp, AurixTokens.spectrumRing(), CircleShape) else Modifier)
             .then(playClick(actions, c.playing, haptics::click)),
         contentAlignment = Alignment.Center,
     ) { PlayGlyph(c, size * 0.42f, Color.Black) }
@@ -649,14 +649,14 @@ private fun playClick(actions: LockScreenActions?, playing: Boolean, tick: () ->
 @Composable
 private fun PlayGlyph(c: LockScreenContent, size: Dp, tint: Color) {
     if (c.loading) CircularProgressIndicator(color = tint, strokeWidth = 1.5.dp, modifier = Modifier.size(size))
-    else Icon(if (c.playing) PrismIcons.Pause else PrismIcons.Play, tr(if (c.playing) R.string.widget_pause else R.string.widget_play), Modifier.size(size), tint = tint)
+    else Icon(if (c.playing) AurixIcons.Pause else AurixIcons.Play, tr(if (c.playing) R.string.widget_pause else R.string.widget_play), Modifier.size(size), tint = tint)
 }
 
 @Composable
 private fun Volume(c: LockScreenContent) {
     val actions = LocalLockActions.current
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Icon(PrismIcons.VolumeDown, null, Modifier.size(18.dp), tint = Color.White.copy(alpha = 0.75f))
+        Icon(AurixIcons.VolumeDown, null, Modifier.size(18.dp), tint = Color.White.copy(alpha = 0.75f))
         Spacer(Modifier.width(10.dp))
         LockBar(
             fraction = c.volume,
@@ -669,7 +669,7 @@ private fun Volume(c: LockScreenContent) {
             modifier = Modifier.weight(1f),
         )
         Spacer(Modifier.width(10.dp))
-        Icon(PrismIcons.VolumeUp, null, Modifier.size(18.dp), tint = Color.White.copy(alpha = 0.75f))
+        Icon(AurixIcons.VolumeUp, null, Modifier.size(18.dp), tint = Color.White.copy(alpha = 0.75f))
     }
 }
 
@@ -685,7 +685,7 @@ private fun Output(o: LockOutput) {
 @Composable
 private fun Unlock() {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-        Icon(PrismIcons.Lock, null, Modifier.size(18.dp), tint = Color.White.copy(alpha = 0.7f))
+        Icon(AurixIcons.Lock, null, Modifier.size(18.dp), tint = Color.White.copy(alpha = 0.7f))
         Spacer(Modifier.width(4.dp))
         Text(tr(R.string.lock_screen_swipe), style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.65f), maxLines = 1)
     }
@@ -755,14 +755,14 @@ internal fun LockScreenSample(layout: LockLayout, song: com.aurix.studio.data.mo
     val clock = remember { mutableStateOf(SAMPLE_CLOCK_MS) }
     val content = LockScreenContent(
         title = if (hide) tr(R.string.lock_screen_hidden_title) else song?.title ?: tr(R.string.northern_lights),
-        artist = if (hide) "" else song?.artistText ?: tr(R.string.prism_sample),
+        artist = if (hide) "" else song?.artistText ?: tr(R.string.aurix_sample),
         frost = frost,
         cover = { m, sh -> if (hide) HiddenCover(m, sh) else com.aurix.studio.ui.screens.StandIn(song, m, sh, hues) },
         coverShape = shape,
         playing = true,
         showLike = s.behavior.lockScreenLike && !hide,
         showVolume = s.behavior.lockScreenVolume,
-        output = if (s.behavior.lockScreenOutput) LockOutput(PrismIcons.Headphones, tr(R.string.this_phone)) else null,
+        output = if (s.behavior.lockScreenOutput) LockOutput(AurixIcons.Headphones, tr(R.string.this_phone)) else null,
         position = { 84_000L },
         durationMs = 202_000L,
         volume = { 0.6f },
@@ -772,7 +772,7 @@ internal fun LockScreenSample(layout: LockLayout, song: com.aurix.studio.data.mo
         repeat = if (s.behavior.lockScreenRepeat) androidx.media3.common.Player.REPEAT_MODE_ALL else null,
         // Prism's own example words stand in for the songs ahead.
         upNext = if (s.behavior.lockScreenUpNext && !hide) {
-            listOf(R.string.every_color_finds_its_way, R.string.we_follow_the_line_of_the, R.string.into_the_bright_of_the_day).map { tr(it) + " · " + tr(R.string.prism_sample) }
+            listOf(R.string.every_color_finds_its_way, R.string.we_follow_the_line_of_the, R.string.into_the_bright_of_the_day).map { tr(it) + " · " + tr(R.string.aurix_sample) }
         } else emptyList(),
         look = look,
     )

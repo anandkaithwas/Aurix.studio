@@ -96,7 +96,7 @@ class TagStore(private val db: PrismDatabase, scope: CoroutineScope, private val
         val f = File(libraryDir, PENDING)
         if (!f.isFile) return@withContext
         runCatching { replaceWith(InnerTube.json.decodeFromString(TagsFile.serializer(), f.readText())) }
-            .onFailure { android.util.Log.w("PrismTags", "the restored tags didn't read", it) }
+            .onFailure { android.util.Log.w("AurixTags", "the restored tags didn't read", it) }
         f.delete()
     }
 

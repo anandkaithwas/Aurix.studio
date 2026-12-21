@@ -3,7 +3,7 @@ package com.aurix.studio.ui.screens
 import com.aurix.studio.R
 import com.aurix.studio.tr
 import com.aurix.studio.trp
-import com.aurix.studio.ui.components.PrismButton
+import com.aurix.studio.ui.components.AurixButton
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -64,7 +64,7 @@ import com.aurix.studio.ui.components.LocatePlayingRow
 import com.aurix.studio.ui.components.LocateState
 import com.aurix.studio.ui.components.locatePulse
 import com.aurix.studio.ui.components.PagerChips
-import com.aurix.studio.ui.components.PrismChip
+import com.aurix.studio.ui.components.AurixChip
 import com.aurix.studio.ui.components.RoundAction
 import com.aurix.studio.ui.components.SongRow
 import com.aurix.studio.ui.components.SortBar
@@ -72,7 +72,7 @@ import com.aurix.studio.ui.components.SwipeToQueue
 import com.aurix.studio.ui.components.pageTitleStyle
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import kotlinx.coroutines.launch
 
 /**
@@ -307,7 +307,7 @@ fun LocalMusicScreen(bottomPadding: Dp) {
                 Text(title, style = pageTitleStyle(), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(end = 8.dp))
             }
             if (!isTab || inside) {
-                RoundAction(PrismIcons.ArrowBack, tr(R.string.back)) {
+                RoundAction(AurixIcons.ArrowBack, tr(R.string.back)) {
                     when {
                         openAlbum != null -> openAlbum = null
                         openArtist != null -> openArtist = null
@@ -320,20 +320,20 @@ fun LocalMusicScreen(bottomPadding: Dp) {
             // Recently played, Shuffle and Play at the top (#29), for whatever the page is showing.
             if (allowed && tracks.isNotEmpty()) {
                 if (!inside) {
-                    RoundAction(PrismIcons.History, tr(R.string.recently_played)) { openRecent = true }
+                    RoundAction(AurixIcons.History, tr(R.string.recently_played)) { openRecent = true }
                     Spacer(Modifier.width(8.dp))
                 }
                 // D54: the page has no ⋯ menu, so it's a button here, only while the playing song is in the list shown.
                 locate.go?.let { go ->
-                    RoundAction(PrismIcons.Song, tr(R.string.go_to_the_playing_song)) { go() }
+                    RoundAction(AurixIcons.Song, tr(R.string.go_to_the_playing_song)) { go() }
                     Spacer(Modifier.width(8.dp))
                 }
-                RoundAction(PrismIcons.Shuffle, tr(R.string.shuffle)) {
+                RoundAction(AurixIcons.Shuffle, tr(R.string.shuffle)) {
                     val (list, title) = playable()
                     if (list.isNotEmpty()) c.player.playQueue(list, 0, source(title), shuffle = true)
                 }
                 Spacer(Modifier.width(8.dp))
-                RoundAction(PrismIcons.Play, tr(R.string.widget_play)) {
+                RoundAction(AurixIcons.Play, tr(R.string.widget_play)) {
                     val (list, title) = playable()
                     if (list.isNotEmpty()) c.player.playQueue(list, 0, source(title))
                 }
@@ -354,20 +354,20 @@ fun LocalMusicScreen(bottomPadding: Dp) {
 
         when {
             !allowed -> Column(Modifier.fillMaxWidth().padding(top = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                EmptyState(PrismIcons.Phone, tr(R.string.your_music_files), tr(R.string.play_the_songs_on_your_phone))
-                PrismButton(onClick = { allow.launch(LocalLossless.permission) }) { Text(tr(R.string.allow_access_to_music_files)) }
+                EmptyState(AurixIcons.Phone, tr(R.string.your_music_files), tr(R.string.play_the_songs_on_your_phone))
+                AurixButton(onClick = { allow.launch(LocalLossless.permission) }) { Text(tr(R.string.allow_access_to_music_files)) }
             }
             tracks.isEmpty() -> Column(Modifier.fillMaxWidth().padding(top = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (scanned) EmptyState(PrismIcons.Phone, tr(R.string.no_music_files_found), tr(R.string.songs_you_copy_onto_your_phone))
-                else com.aurix.studio.ui.components.PrismSpinner(Modifier.padding(32.dp).size(30.dp))
+                if (scanned) EmptyState(AurixIcons.Phone, tr(R.string.no_music_files_found), tr(R.string.songs_you_copy_onto_your_phone))
+                else com.aurix.studio.ui.components.AurixSpinner(Modifier.padding(32.dp).size(30.dp))
                 // Every folder left out: the way back can't be behind the chips, which aren't shown now.
                 if (scanned && settings.behavior.localSkipFolders.isNotEmpty()) {
-                    PrismButton(onClick = { choosingFolders = true }) { Text(tr(R.string.choose_folders)) }
+                    AurixButton(onClick = { choosingFolders = true }) { Text(tr(R.string.choose_folders)) }
                 }
             }
             album != null -> TrackList(album.tracks.map { it.song }, album.title, bottomPadding, locate, numbered = true)
             artist != null -> ArtistPage(artist, bottomPadding) { openAlbum = it.id }
-            openRecent -> if (recent.isEmpty()) EmptyState(PrismIcons.History, tr(R.string.nothing_played_yet), tr(R.string.songs_from_your_phone_that_you))
+            openRecent -> if (recent.isEmpty()) EmptyState(AurixIcons.History, tr(R.string.nothing_played_yet), tr(R.string.songs_from_your_phone_that_you))
                 else TrackList(recent, tr(R.string.recently_played), bottomPadding, locate)
             else -> {
                 com.aurix.studio.ui.components.SearchField(
@@ -375,7 +375,7 @@ fun LocalMusicScreen(bottomPadding: Dp) {
                     Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 4.dp),
                 )
                 if (query.isNotBlank()) {
-                    if (found.isEmpty()) EmptyState(PrismIcons.Search, tr(R.string.no_matches), tr(R.string.nothing_in_matches, tr(R.string.local_files), query.trim()) + ".")
+                    if (found.isEmpty()) EmptyState(AurixIcons.Search, tr(R.string.no_matches), tr(R.string.nothing_in_matches, tr(R.string.local_files), query.trim()) + ".")
                     else TrackList(found, tr(R.string.local_files), bottomPadding, locate)
                 } else {
                     SectionChips(sections, pager) { editing = true }
@@ -383,13 +383,13 @@ fun LocalMusicScreen(bottomPadding: Dp) {
                     HorizontalPager(pager, Modifier.weight(1f), userScrollEnabled = false) { page ->
                         when (sections.getOrNull(page)) {
                             LocalSection.SONGS -> SongsPage(songsSorted, sort, { saveOrders(orders.copy(songs = it)) }, tr(R.string.local_files), bottomPadding, locate)
-                            LocalSection.FAVOURITES -> if (favourites.isEmpty()) EmptyState(PrismIcons.Heart, tr(R.string.no_favorites_yet), tr(R.string.like_songs_from_your_phone_on))
+                            LocalSection.FAVOURITES -> if (favourites.isEmpty()) EmptyState(AurixIcons.Heart, tr(R.string.no_favorites_yet), tr(R.string.like_songs_from_your_phone_on))
                                 else SongsPage(favourites, sort, { saveOrders(orders.copy(songs = it)) }, tr(R.string.favorites), bottomPadding, locate)
                             LocalSection.ARTISTS -> ArtistsPage(sortedArtists(artists, orders.artists), bottomPadding, orders.artists, { saveOrders(orders.copy(artists = it)) }) { openArtist = it.key }
                             LocalSection.ALBUMS -> AlbumsPage(sortedAlbums(albums, orders.albums), bottomPadding, orders.albums, { saveOrders(orders.copy(albums = it)) }) { openAlbum = it.id }
                             LocalSection.ADDED_SONGS -> TrackList(addedSongs, tr(R.string.recently_added), bottomPadding, locate)
                             LocalSection.ADDED_ALBUMS -> AlbumsPage(addedAlbums, bottomPadding) { openAlbum = it.id }
-                            LocalSection.DOWNLOADS -> if (downloads.isEmpty()) EmptyState(PrismIcons.DownloadDone, tr(R.string.no_downloads_yet), tr(R.string.songs_you_download_in_prism_show))
+                            LocalSection.DOWNLOADS -> if (downloads.isEmpty()) EmptyState(AurixIcons.DownloadDone, tr(R.string.no_downloads_yet), tr(R.string.songs_you_download_in_aurix_show))
                                 else TrackList(downloads, tr(R.string.downloads), bottomPadding, locate)
                             null -> {}
                         }
@@ -412,7 +412,7 @@ fun LocalFoldersSheet(onDismiss: () -> Unit) {
     val skips = com.aurix.studio.ui.theme.LocalAppSettings.current.behavior.localSkipFolders
     val counts by c.localMusic.folders.collectAsState()
     val rows = remember(counts, skips) { LocalMusic.folderRows(counts, skips) }
-    com.aurix.studio.ui.components.PrismSheet(onDismiss = onDismiss) {
+    com.aurix.studio.ui.components.AurixSheet(onDismiss = onDismiss) {
         Text(tr(R.string.folders_in_local_files), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 20.dp))
         Text(
             tr(R.string.untick_a_folder_to_leave_it_out), style = MaterialTheme.typography.bodyMedium,
@@ -424,7 +424,7 @@ fun LocalFoldersSheet(onDismiss: () -> Unit) {
         LazyColumn(Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
             itemsIndexed(rows, key = { _, r -> r.path }) { _, r ->
                 Row(Modifier.fillMaxWidth().padding(start = 8.dp + 16.dp * r.depth.coerceAtMost(4), end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    PrismCheck(!r.skipped, enabled = !r.parentSkipped, label = r.name) { show ->
+                    AurixCheck(!r.skipped, enabled = !r.parentSkipped, label = r.name) { show ->
                         c.settings.setLocalSkipFolders(
                             // A folder given back brings back those below it that were only out because of it, not ones left out by name.
                             if (show) skips.filterNot { it.equals(r.path, ignoreCase = true) }.toSet() else skips + r.path,
@@ -452,9 +452,9 @@ private fun SectionChips(sections: List<LocalSection>, pager: androidx.compose.f
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         items(sections.size) { i ->
-            PrismChip(pager.currentPage == i, { scope.launch { pager.animateScrollToPage(i) } }, sections[i].label)
+            AurixChip(pager.currentPage == i, { scope.launch { pager.animateScrollToPage(i) } }, sections[i].label)
         }
-        item { PrismChip(false, onEdit, tr(R.string.edit), icon = PrismIcons.Customize) }
+        item { AurixChip(false, onEdit, tr(R.string.edit), icon = AurixIcons.Customize) }
     }
 }
 
@@ -462,7 +462,7 @@ private fun SectionChips(sections: List<LocalSection>, pager: androidx.compose.f
 @Composable
 internal fun SectionsEditor(sections: List<LocalSection>, onFolders: () -> Unit, onDismiss: () -> Unit) {
     val prefs = LocalContainer.current.settings
-    com.aurix.studio.ui.components.PrismSheet(onDismiss = onDismiss) { close ->
+    com.aurix.studio.ui.components.AurixSheet(onDismiss = onDismiss) { close ->
         Text(tr(R.string.sections), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 20.dp))
         Text(
             tr(R.string.tick_the_sections_you_want_hold), style = MaterialTheme.typography.bodyMedium,
@@ -473,7 +473,7 @@ internal fun SectionsEditor(sections: List<LocalSection>, onFolders: () -> Unit,
         fun SectionRow(s: LocalSection, modifier: Modifier, grip: Modifier?) {
             val on = s in sections
             Row(modifier.fillMaxWidth().padding(start = 8.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                PrismCheck(on, enabled = !on || sections.size > 1, label = s.label) { v -> prefs.setLocalSections(if (v) sections + s else sections - s) }
+                AurixCheck(on, enabled = !on || sections.size > 1, label = s.label) { v -> prefs.setLocalSections(if (v) sections + s else sections - s) }
                 Text(s.label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium,
                     color = if (on) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
                 if (grip != null) com.aurix.studio.ui.components.DragGrip(grip.padding(start = 4.dp), tr(R.string.drag, s.label))
@@ -485,7 +485,7 @@ internal fun SectionsEditor(sections: List<LocalSection>, onFolders: () -> Unit,
             Modifier.fillMaxWidth().padding(top = 8.dp).clickable { close(onFolders) }.padding(horizontal = 20.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            androidx.compose.material3.Icon(PrismIcons.Folder, null)
+            androidx.compose.material3.Icon(AurixIcons.Folder, null)
             Spacer(Modifier.width(16.dp))
             Text(tr(R.string.choose_folders), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
         }
@@ -550,7 +550,7 @@ private fun ArtistsPage(artists: List<LocalArtist>, bottomPadding: Dp, sort: Ord
                 Modifier.fillMaxWidth().clickable { onOpen(a) }.padding(horizontal = 16.dp, vertical = ui.gap(7.dp)),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Artwork(a.art, Modifier.size(56.dp), CircleShape, size = 226, placeholderIcon = PrismIcons.Person)
+                Artwork(a.art, Modifier.size(56.dp), CircleShape, size = 226, placeholderIcon = AurixIcons.Person)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     Text(a.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -598,12 +598,12 @@ private fun <K> SortRow(
                 .padding(start = 12.dp, end = 10.dp, top = 7.dp, bottom = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            androidx.compose.material3.Icon(PrismIcons.Sort, null, Modifier.size(17.dp), tint = scheme.onSurfaceVariant)
+            androidx.compose.material3.Icon(AurixIcons.Sort, null, Modifier.size(17.dp), tint = scheme.onSurfaceVariant)
             Spacer(Modifier.width(6.dp))
             Text(label(order.key), style = MaterialTheme.typography.labelLarge, color = scheme.onSurface)
             Spacer(Modifier.width(4.dp))
             androidx.compose.material3.Icon(
-                if (order.reversed) PrismIcons.ChevronUp else PrismIcons.ChevronDown,
+                if (order.reversed) AurixIcons.ChevronUp else AurixIcons.ChevronDown,
                 if (order.reversed) dirs(order.key).second else dirs(order.key).first, Modifier.size(16.dp), tint = scheme.primary,
             )
         }
@@ -622,12 +622,12 @@ private fun <K> SortSheet(
 ) {
     val scheme = MaterialTheme.colorScheme
     var shown by remember { mutableStateOf(order) }
-    com.aurix.studio.ui.components.PrismSheet(onDismiss = onDismiss) { close ->
+    com.aurix.studio.ui.components.AurixSheet(onDismiss = onDismiss) { close ->
         Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 20.dp))
         val (usual, other) = dirs(shown.key)
         Row(Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PrismChip(!shown.reversed, { shown = shown.copy(reversed = false); onSort(shown) }, usual, icon = PrismIcons.ChevronDown)
-            PrismChip(shown.reversed, { shown = shown.copy(reversed = true); onSort(shown) }, other, icon = PrismIcons.ChevronUp)
+            AurixChip(!shown.reversed, { shown = shown.copy(reversed = false); onSort(shown) }, usual, icon = AurixIcons.ChevronDown)
+            AurixChip(shown.reversed, { shown = shown.copy(reversed = true); onSort(shown) }, other, icon = AurixIcons.ChevronUp)
         }
         keys.forEach { k ->
             val on = k == shown.key
@@ -644,7 +644,7 @@ private fun <K> SortSheet(
                     label(k), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge,
                     fontWeight = if (on) FontWeight.Medium else FontWeight.Normal, color = if (on) scheme.primary else scheme.onSurface,
                 )
-                if (on) androidx.compose.material3.Icon(PrismIcons.Check, null, tint = scheme.primary)
+                if (on) androidx.compose.material3.Icon(AurixIcons.Check, null, tint = scheme.primary)
             }
         }
         Spacer(Modifier.height(20.dp))
@@ -655,7 +655,7 @@ private fun <K> SortSheet(
 private fun AlbumTile(a: LocalAlbum, onClick: () -> Unit) {
     val ui = LocalUi.current
     Column(Modifier.padding(4.dp).clip(ui.tile).clickable(onClick = onClick).padding(4.dp)) {
-        Artwork(a.art, Modifier.fillMaxWidth().aspectRatio(1f), ui.albumArt, size = 544, placeholderIcon = PrismIcons.Album)
+        Artwork(a.art, Modifier.fillMaxWidth().aspectRatio(1f), ui.albumArt, size = 544, placeholderIcon = AurixIcons.Album)
         Spacer(Modifier.height(8.dp))
         Text(a.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(
@@ -683,13 +683,13 @@ private fun ArtistPage(artist: LocalArtist, bottomPadding: Dp, onOpenAlbum: (Loc
                     Modifier.fillMaxWidth().clickable { onOpenAlbum(album) }.padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Artwork(album.art, Modifier.size(44.dp), LocalUi.current.albumArt, size = 226, placeholderIcon = PrismIcons.Album)
+                    Artwork(album.art, Modifier.size(44.dp), LocalUi.current.albumArt, size = 226, placeholderIcon = AurixIcons.Album)
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(album.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         album.year.takeIf { it > 0 }?.let { Text("$it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     }
-                    androidx.compose.material3.Icon(PrismIcons.ChevronRight, tr(R.string.open_album), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    androidx.compose.material3.Icon(AurixIcons.ChevronRight, tr(R.string.open_album), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             itemsIndexed(songs, key = { i, s -> "s" + album.id + ":" + s.id + ":" + i }) { _, s ->

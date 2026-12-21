@@ -9,7 +9,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaLibraryService
 import androidx.media3.session.MediaSession
 import androidx.test.core.app.ApplicationProvider
-import com.aurix.studio.PrismApp
+import com.aurix.studio.AurixApp
 import com.aurix.studio.data.meta.PairSource
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.data.prefs.AddToQueue
@@ -34,7 +34,7 @@ import org.robolectric.android.controller.ServiceController
  */
 @RunWith(RobolectricTestRunner::class)
 class QueueAddRunTest {
-    private val app get() = ApplicationProvider.getApplicationContext<PrismApp>()
+    private val app get() = ApplicationProvider.getApplicationContext<AurixApp>()
     private val c get() = app.container
     private var service: ServiceController<PlaybackService>? = null
     private var own: ExoPlayer? = null

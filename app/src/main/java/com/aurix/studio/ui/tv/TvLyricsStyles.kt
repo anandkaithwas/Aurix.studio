@@ -52,7 +52,7 @@ import com.aurix.studio.ui.player.rememberLyricsLook
 import com.aurix.studio.ui.theme.AppFonts
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalLyricsFont
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 
 /**
  * Settings → Lyrics → Lyrics style (TV, 1.8.0, the owner's pick): the phone's lyrics styles (Prism, Classic karaoke,
@@ -90,7 +90,7 @@ fun BoxScope.TvLyricsStyleChoice(current: LyricsStyle, onPick: (LyricsStyle) -> 
                             Text(style.label, style = MaterialTheme.typography.titleMedium, color = scheme.onSurface)
                             Text(style.note, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 2)
                         }
-                        if (style == current) Icon(PrismIcons.Check, null, Modifier.size(22.dp), tint = scheme.onSurface)
+                        if (style == current) Icon(AurixIcons.Check, null, Modifier.size(22.dp), tint = scheme.onSurface)
                     }
                 }
             }

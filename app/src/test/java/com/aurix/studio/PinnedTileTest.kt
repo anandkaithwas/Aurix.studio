@@ -20,7 +20,7 @@ import com.aurix.studio.data.prefs.HomeSections
 import com.aurix.studio.data.prefs.ThemeMode
 import com.aurix.studio.ui.screens.OwnSections
 import com.aurix.studio.ui.screens.PinnedTile
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -74,7 +74,7 @@ class PinnedTileTest {
         var played = 0
         var shuffled = 0
         compose.setContent {
-            PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
+            AurixTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
                 Column(Modifier.width(400.dp)) {
                     PinnedTile("My Mix", "Playlist", null, onOpen = { opened++ }, onPlay = { played++ }, onShuffle = { shuffled++ })
                 }
@@ -93,7 +93,7 @@ class PinnedTileTest {
 
     private fun shoot(name: String, settings: AppSettings) {
         compose.setContent {
-            PrismTheme(settings, artworkColor = null) {
+            AurixTheme(settings, artworkColor = null) {
                 Column(Modifier.width(400.dp).background(MaterialTheme.colorScheme.background)) {
                     PinnedTile("Random Access Memories", "Album", null, onOpen = {}, onPlay = {}, onShuffle = {})
                     PinnedTile("A very long playlist name that has to wrap onto a second line somewhere", "Playlist", null, onOpen = {}, onPlay = {}, onShuffle = {})

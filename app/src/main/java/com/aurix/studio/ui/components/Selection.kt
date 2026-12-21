@@ -43,7 +43,7 @@ import com.aurix.studio.tr
 import com.aurix.studio.trp
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 
 /**
  * Select many (1.8.3, G141 / #381): long-press a song in a list to start picking, tap more, "All" for the whole list, and
@@ -172,8 +172,8 @@ fun SelectionBar(selection: SongSelection, modifier: Modifier = Modifier) {
         AlertDialog(
             onDismissRequest = { asking = null },
             text = { Text(text) },
-            confirmButton = { PrismTextButton(onClick = { go(); asking = null; selection.clear() }) { Text(tr(R.string.remove)) } },
-            dismissButton = { PrismTextButton(onClick = { asking = null }) { Text(tr(R.string.cancel)) } },
+            confirmButton = { AurixTextButton(onClick = { go(); asking = null; selection.clear() }) { Text(tr(R.string.remove)) } },
+            dismissButton = { AurixTextButton(onClick = { asking = null }) { Text(tr(R.string.cancel)) } },
         )
     }
 
@@ -185,32 +185,32 @@ fun SelectionBar(selection: SongSelection, modifier: Modifier = Modifier) {
             Modifier.holdsTouches().padding(vertical = 4.dp),
         ) {
             Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { selection.clear() }) { Icon(PrismIcons.Close, tr(R.string.close), tint = ink) }
+                IconButton(onClick = { selection.clear() }) { Icon(AurixIcons.Close, tr(R.string.close), tint = ink) }
                 Text(
                     trp(R.plurals.n_songs_picked, picked.size), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall,
                     color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
-                if (selection.scope?.songs.orEmpty().size > 1) PrismTextButton({ selection.all() }) { Text(tr(R.string.all), color = action) }
+                if (selection.scope?.songs.orEmpty().size > 1) AurixTextButton({ selection.all() }) { Text(tr(R.string.all), color = action) }
             }
             val none = songs.isEmpty()
             val actions = ArrayList<BarAction>()
-            actions += BarAction(PrismIcons.PlaylistPlay, tr(R.string.play_next), enabled = !none) {
+            actions += BarAction(AurixIcons.PlaylistPlay, tr(R.string.play_next), enabled = !none) {
                 if (guest != null) songs.filter { !it.isLocal && !it.isRss }.forEach { c.together.suggest(it, next = true) }
                 else c.player.playNext(songs, null)
                 toast(tr(R.string.playing_next)); selection.clear()
             }
-            actions += BarAction(PrismIcons.QueueMusic, tr(R.string.add_to_queue), enabled = !none) {
+            actions += BarAction(AurixIcons.QueueMusic, tr(R.string.add_to_queue), enabled = !none) {
                 if (guest != null) songs.filter { !it.isLocal && !it.isRss }.forEach { c.together.suggest(it, next = false) }
                 else c.player.addToQueue(songs, null)
                 toast(tr(R.string.added_to_queue)); selection.clear()
             }
             val forList = SelectionPlan.forPlaylist(songs)
-            actions += BarAction(PrismIcons.PlaylistAdd, tr(R.string.add_to_playlist), enabled = forList.isNotEmpty()) { addingTo = forList }
+            actions += BarAction(AurixIcons.PlaylistAdd, tr(R.string.add_to_playlist), enabled = forList.isNotEmpty()) { addingTo = forList }
             val forTags = songs.filter(com.aurix.studio.data.TagStore::taggable)
-            actions += BarAction(PrismIcons.Tag, tr(R.string.add_a_tag), enabled = forTags.isNotEmpty()) { tagging = forTags }
+            actions += BarAction(AurixIcons.Tag, tr(R.string.add_a_tag), enabled = forTags.isNotEmpty()) { tagging = forTags }
             val (likeThem, likeWhich) = SelectionPlan.like(songs, liked)
             actions += BarAction(
-                if (likeThem) PrismIcons.Heart else PrismIcons.HeartFilled, if (likeThem) tr(R.string.like) else tr(R.string.unlike),
+                if (likeThem) AurixIcons.Heart else AurixIcons.HeartFilled, if (likeThem) tr(R.string.like) else tr(R.string.unlike),
                 enabled = likeWhich.isNotEmpty(),
             ) {
                 // One after another (each also tells YouTube Music when signed in).
@@ -219,7 +219,7 @@ fun SelectionBar(selection: SongSelection, modifier: Modifier = Modifier) {
             }
             val (getThem, loadWhich) = SelectionPlan.download(songs, ::downloaded)
             actions += BarAction(
-                if (getThem) PrismIcons.Download else PrismIcons.Delete, if (getThem) tr(R.string.download) else tr(R.string.remove_downloads),
+                if (getThem) AurixIcons.Download else AurixIcons.Delete, if (getThem) tr(R.string.download) else tr(R.string.remove_downloads),
                 enabled = loadWhich.isNotEmpty(),
             ) {
                 if (getThem) {
@@ -231,7 +231,7 @@ fun SelectionBar(selection: SongSelection, modifier: Modifier = Modifier) {
                 }
             }
             selection.scope?.remover?.let { r ->
-                actions += BarAction(PrismIcons.PlaylistRemove, r.label ?: tr(R.string.remove_from_this_playlist), enabled = !none) {
+                actions += BarAction(AurixIcons.PlaylistRemove, r.label ?: tr(R.string.remove_from_this_playlist), enabled = !none) {
                     if (r.asks) asking = trp(R.plurals.remove_n_from_youtube_playlist_q, songs.size, songs.size, r.listName) to { r.remove(songs) }
                     else { r.remove(songs); selection.clear() }
                 }
@@ -289,7 +289,7 @@ internal fun BarActions(actions: List<BarAction>, ink: androidx.compose.ui.graph
 private fun MoreButton(ink: androidx.compose.ui.graphics.Color, hidden: List<BarAction>, probe: Boolean = false) {
     var open by remember { mutableStateOf(false) }
     Box {
-        IconButton(onClick = { open = true }, if (probe) Modifier.clearAndSetSemantics {} else Modifier.testTag(SelectionTags.MORE)) { Icon(PrismIcons.More, tr(R.string.more), tint = ink) }
+        IconButton(onClick = { open = true }, if (probe) Modifier.clearAndSetSemantics {} else Modifier.testTag(SelectionTags.MORE)) { Icon(AurixIcons.More, tr(R.string.more), tint = ink) }
         DropdownMenu(open, { open = false }, Modifier.testTag(SelectionTags.MORE_MENU)) {
             hidden.forEach { a ->
                 DropdownMenuItem(
@@ -305,7 +305,7 @@ private fun MoreButton(ink: androidx.compose.ui.graphics.Color, hidden: List<Bar
 
 @Composable
 private fun BarButton(icon: ImageVector, label: String, ink: androidx.compose.ui.graphics.Color, enabled: Boolean = true, onClick: () -> Unit) {
-    PrismTextButton(onClick, enabled = enabled) {
+    AurixTextButton(onClick, enabled = enabled) {
         Icon(icon, null, Modifier.size(18.dp), tint = if (enabled) ink else ink.copy(alpha = 0.38f))
         Spacer(Modifier.width(6.dp))
         Text(label, color = if (enabled) ink else ink.copy(alpha = 0.38f), maxLines = 1)

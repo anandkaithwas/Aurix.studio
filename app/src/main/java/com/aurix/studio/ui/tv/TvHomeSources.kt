@@ -220,7 +220,7 @@ internal fun rememberTvOwnRows(
                 val dlList = TvPlayList(tr(R.string.downloads), downloads).takeIf { HomeShortcut.DOWNLOADS in settings.home.shortcuts }
                 // A Prism playlist shows its current name and cover; a deleted one's pin has nothing to open.
                 val pinned: List<BrowseItem> = settings.home.playlists.mapNotNull { pin ->
-                    val prism = pin.id.startsWith(com.aurix.studio.data.PrismLibrary.PREFIX)
+                    val prism = pin.id.startsWith(com.aurix.studio.data.AurixLibrary.PREFIX)
                     val live = prismLists.firstOrNull { it.id == pin.id }?.item()
                     if (prism && live == null) null
                     else PlaylistItem(pin.id, live?.title ?: pin.title, tr(R.string.playlist), c.covers.art(pin.id, live?.thumbnail ?: pin.thumbnail))

@@ -22,7 +22,7 @@ import androidx.media3.extractor.DefaultExtractorsFactory
  * so the timeline keeps the song's metadata.
  */
 @OptIn(UnstableApi::class)
-class PrismMediaSourceFactory(
+class AurixMediaSourceFactory(
     audioDsf: DataSource.Factory,
     videoDsf: DataSource.Factory,
     localDsf: DataSource.Factory? = null,

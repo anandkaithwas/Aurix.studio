@@ -2,7 +2,7 @@ package com.aurix.studio.ui.components
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -113,7 +113,7 @@ fun ShareSheet(target: ShareTarget, onDismiss: () -> Unit) {
         }
     }
 
-    PrismSheet(onDismiss = onDismiss) { close ->
+    AurixSheet(onDismiss = onDismiss) { close ->
         Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(tr(R.string.share_2, target.kind.lowercase()), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(14.dp))
@@ -141,25 +141,25 @@ fun ShareSheet(target: ShareTarget, onDismiss: () -> Unit) {
             Spacer(Modifier.height(18.dp))
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
                 if (target.url != null) {
-                    ShareAction(PrismIcons.Copy, tr(R.string.copy_link)) {
+                    ShareAction(AurixIcons.Copy, tr(R.string.copy_link)) {
                         copy(context, link!!)
                         close {}
                     }
-                    ShareAction(PrismIcons.Link, tr(R.string.send_link)) {
+                    ShareAction(AurixIcons.Link, tr(R.string.send_link)) {
                         close { sendText(context, "$message\n$link", tr(R.string.share_2, target.kind.lowercase())) }
                     }
                 } else if (target.songs.isNotEmpty()) {
-                    ShareAction(PrismIcons.Queue, tr(R.string.track_list)) {
+                    ShareAction(AurixIcons.Queue, tr(R.string.track_list)) {
                         close { sendText(context, trackList(target), tr(R.string.share_2, target.title)) }
                     }
                 }
-                ShareAction(PrismIcons.Photo, if (busy) tr(R.string.preparing) else tr(R.string.share_image)) { shareImage(tr(R.string.share_2, target.kind.lowercase())) }
-                ShareAction(PrismIcons.More, tr(R.string.more)) {
+                ShareAction(AurixIcons.Photo, if (busy) tr(R.string.preparing) else tr(R.string.share_image)) { shareImage(tr(R.string.share_2, target.kind.lowercase())) }
+                ShareAction(AurixIcons.More, tr(R.string.more)) {
                     close { sendText(context, link?.let { "$message\n$it" } ?: trackList(target), tr(R.string.share_2, target.kind.lowercase())) }
                 }
             }
             if (target.url == null) Text(
-                tr(R.string.lives_in_prism_so_there_s, target.title),
+                tr(R.string.lives_in_aurix_so_there_s, target.title),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
                 modifier = Modifier.padding(start = 28.dp, end = 28.dp, top = 14.dp),
             )
@@ -175,14 +175,14 @@ private fun PrivateNotice(changing: Boolean, onMakeShareable: () -> Unit) {
             .background(scheme.surfaceContainerHighest).padding(start = 14.dp, top = 10.dp, bottom = 10.dp, end = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(PrismIcons.Lock, null, Modifier.size(20.dp), tint = scheme.onSurfaceVariant)
+        Icon(AurixIcons.Lock, null, Modifier.size(20.dp), tint = scheme.onSurfaceVariant)
         Spacer(Modifier.width(12.dp))
         Text(
             tr(R.string.this_playlist_is_private_so_its),
             Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant,
         )
-        if (changing) com.aurix.studio.ui.components.PrismSpinner(Modifier.padding(horizontal = 14.dp).size(18.dp), stroke = 2.dp)
-        else PrismTextButton(onClick = onMakeShareable) { Text(tr(R.string.make_unlisted)) }
+        if (changing) com.aurix.studio.ui.components.AurixSpinner(Modifier.padding(horizontal = 14.dp).size(18.dp), stroke = 2.dp)
+        else AurixTextButton(onClick = onMakeShareable) { Text(tr(R.string.make_unlisted)) }
     }
 }
 

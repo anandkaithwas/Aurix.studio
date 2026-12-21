@@ -112,7 +112,7 @@ class ThemeColorsPageTest : ThemeLooksPageHarness() {
         page()
         val drawn = textsOf(compose.onNodeWithTag(SettingsTags.PAGE_LIST, useUnmergedTree = true).fetchSemanticsNode())
         for (gone in listOf(
-            R.string.three_parts_numbered_in_the_preview, R.string.tl_colors_intro, R.string.changes_the_moment_you_pick, R.string.your_prism,
+            R.string.three_parts_numbered_in_the_preview, R.string.tl_colors_intro, R.string.changes_the_moment_you_pick, R.string.your_aurix,
             R.string.the_whole_look, R.string.each_part, R.string.customize_by_tapping, R.string.reset_colors_to_defaults, R.string.reset_look_layout_to_defaults,
             R.string.reset_this_page, R.string.pure_black, R.string.artist_album_pages, R.string.frosted_pages,
         )) assertFalse("\"${tr(gone)}\" is on the page", tr(gone) in drawn)

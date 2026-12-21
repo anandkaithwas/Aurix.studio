@@ -51,10 +51,10 @@ class SpeakersTvsBrowserPageTest : ListeningPageHarness(SettingsPageId.SPEAKERS_
     private fun t(id: Int, vararg args: Any) = tr(id, *args)
     private val me = SettingsPageId.SPEAKERS_TVS_BROWSER
 
-    private val tvGroup = t(R.string.prism_on_a_tv)
+    private val tvGroup = t(R.string.aurix_on_a_tv)
     private val browserGroup = t(R.string.cn_browser_remote)
     private val handoffGroup = t(R.string.handoff)
-    private val share = t(R.string.share_prism_with_a_tv)
+    private val share = t(R.string.share_aurix_with_a_tv)
     private val downloader = t(R.string.downloader_code)
     /** Aurix.Studio has no Downloader code of its own yet: then nothing offers one. */
     private val hasCode = TvInstall.DOWNLOADER_CODE.isNotBlank()
@@ -107,7 +107,7 @@ class SpeakersTvsBrowserPageTest : ListeningPageHarness(SettingsPageId.SPEAKERS_
         assertFalse(t(R.string.speakers_tvs) in groupTitles())
         assertTrue(SettingsIndex.entries.none { it.title == cast })
         // ...and so are the sentences under the old switches (they're words for search, and behind the ⓘ).
-        for (id in listOf(R.string.from_a_computer_or_tablet_on, R.string.move_music_between_your_prism_devices, R.string.from_this_phone_over_your_wi_fi, R.string.pick_it_from_the_device_line)) {
+        for (id in listOf(R.string.from_a_computer_or_tablet_on, R.string.move_music_between_your_aurix_devices, R.string.from_this_phone_over_your_wi_fi, R.string.pick_it_from_the_device_line)) {
             assertEquals(t(id), 0, compose.onAllNodes(hasText(t(id))).fetchSemanticsNodes().size)
         }
         // Rows that follow a switch aren't there while it's off.

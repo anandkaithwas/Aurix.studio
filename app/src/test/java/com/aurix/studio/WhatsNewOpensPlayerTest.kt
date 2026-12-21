@@ -10,7 +10,7 @@ import com.aurix.studio.ui.tour.TourState
 import com.aurix.studio.ui.tour.TourStep
 import com.aurix.studio.ui.tour.WhatsNewReturn
 import com.aurix.studio.ui.tour.whatsNewShowMe
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -43,13 +43,13 @@ class WhatsNewOpensPlayerTest {
     }
 
     @Test fun aCardInThePlayerGoesThereThenOpensThePlayer() {
-        val step = TourStep(since = 71, icon = PrismIcons.Lyrics, title = "t", body = "b", showMe = "home",
+        val step = TourStep(since = 71, icon = AurixIcons.Lyrics, title = "t", body = "b", showMe = "home",
             coach = ShowMeCoach(TourAnchor.PLAYER_LYRICS, "c", openPlayer = true))
         assertEquals(listOf("close player", "go home", "open player"), prepOf(step))
     }
 
     @Test fun aCardOnAPageLeavesThePlayerClosed() {
-        val step = TourStep(since = 71, icon = PrismIcons.Settings, title = "t", body = "b", showMe = "settings",
+        val step = TourStep(since = 71, icon = AurixIcons.Settings, title = "t", body = "b", showMe = "settings",
             coach = ShowMeCoach(TourAnchor.CROSSFADE, "c"))
         assertEquals(listOf("close player", "go settings"), prepOf(step))
     }

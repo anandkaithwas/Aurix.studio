@@ -17,7 +17,7 @@ import com.aurix.studio.ui.screens.settings.SettingsPageContent
 import com.aurix.studio.ui.screens.settings.SettingsPageId
 import com.aurix.studio.ui.screens.settings.SettingsTags
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -60,7 +60,7 @@ class ResetUndoCountTest {
         compose.setContent {
             val nav = Navigator(rememberNavController(), openPlayer = {})
             CompositionLocalProvider(LocalContainer provides container, LocalNavigator provides nav) {
-                PrismTheme(AppSettings(), artworkColor = null) { StoredSettings { SettingsPageContent(SettingsPageId.THEME_COLORS, 0.dp, onSearch = {}) } }
+                AurixTheme(AppSettings(), artworkColor = null) { StoredSettings { SettingsPageContent(SettingsPageId.THEME_COLORS, 0.dp, onSearch = {}) } }
             }
         }
         until("changed") { stored.themeMode == ThemeMode.DARK && stored.pureBlack && stored.reduceMotion }

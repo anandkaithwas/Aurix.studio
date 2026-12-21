@@ -18,7 +18,7 @@ import com.aurix.studio.ui.Navigator
 import com.aurix.studio.ui.screens.SpeedDialPages
 import com.aurix.studio.ui.screens.speedDialTiles
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Rule
@@ -60,7 +60,7 @@ class SpeedDialRemoveTest {
         var removed: BrowseItem? = null
         compose.setContent {
             val nav = Navigator(androidx.navigation.compose.rememberNavController(), openPlayer = {})
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides c, LocalNavigator provides nav) {
                     SpeedDialPages(youtube, open = {}, onRemove = { removed = it })
                 }

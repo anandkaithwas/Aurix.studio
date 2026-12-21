@@ -13,7 +13,7 @@ import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.ui.components.SwipeToQueue
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -33,7 +33,7 @@ class SwipeToQueueTest {
     @Test fun rightPlaysNextLeftQueuesShortDoesNothing() {
         val got = mutableListOf<Boolean>()
         compose.setContent {
-            PrismTheme(AppSettings(), artworkColor = null) {
+            AurixTheme(AppSettings(), artworkColor = null) {
                 SwipeToQueue({ got += it }) { Box(Modifier.fillMaxWidth().height(64.dp).testTag("row")) }
             }
         }

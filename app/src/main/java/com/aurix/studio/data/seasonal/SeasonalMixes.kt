@@ -191,7 +191,7 @@ class SeasonalMixes internal constructor(
     }
 
     companion object {
-        private const val TAG = "PrismHoliday"
+        private const val TAG = "AurixHoliday"
         internal const val WEEK_MS = 7 * 86_400_000L
         /** Fewer than this and the mix isn't kept (YouTube answered badly): the last one stays. */
         private const val MIN_SONGS = 20

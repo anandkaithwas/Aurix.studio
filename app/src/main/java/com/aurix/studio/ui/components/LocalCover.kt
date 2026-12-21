@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.ColorUtils
 import com.aurix.studio.data.model.Song
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixTokens
 
 /**
  * A cover for a music file on the phone that has none: the song's initial, large and light, on a deep color of its own
@@ -46,7 +46,7 @@ fun LocalCover(song: Song, modifier: Modifier = Modifier) {
             maxLines = 1, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.align(Alignment.BottomStart).padding(start = size * 0.07f, end = size * 0.07f, bottom = size * 0.07f),
         )
-        Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height((size.value * 0.012f).coerceIn(2f, 5f).dp).background(PrismTokens.spectrum))
+        Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height((size.value * 0.012f).coerceIn(2f, 5f).dp).background(AurixTokens.spectrum))
     }
 }
 

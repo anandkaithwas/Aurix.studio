@@ -93,7 +93,7 @@ private val partlyOutOfView = object : TypeSafeMatcher<AccessibilityViewCheckRes
             val words = (control.config.getOrElseNullable(SemanticsProperties.Text) { null }?.joinToString()
                 ?: control.config.getOrElseNullable(SemanticsProperties.ContentDescription) { null }?.joinToString()
                 ?: control.children.firstNotNullOfOrNull { ch -> ch.config.getOrElseNullable(SemanticsProperties.Text) { null }?.joinToString() })
-            android.util.Log.d("PrismA11y", "${if (out) "left out" else "kept"}: ${result.sourceCheckClass.simpleName} showing $shown of $drawn \"${words ?: "?"}\" list ${list?.drawn()}")
+            android.util.Log.d("AurixA11y", "${if (out) "left out" else "kept"}: ${result.sourceCheckClass.simpleName} showing $shown of $drawn \"${words ?: "?"}\" list ${list?.drawn()}")
         }
         return out
     }

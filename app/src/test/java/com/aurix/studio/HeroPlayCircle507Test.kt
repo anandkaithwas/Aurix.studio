@@ -20,7 +20,7 @@ import com.aurix.studio.data.prefs.ThemeMode
 import com.aurix.studio.playback.HistoryShuffleOrder
 import com.aurix.studio.ui.screens.HeroRow
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -39,7 +39,7 @@ import org.robolectric.annotation.Config
 class HeroPlayCircle507Test {
     @get:Rule val compose = createComposeRule()
 
-    private val app get() = ApplicationProvider.getApplicationContext<PrismApp>()
+    private val app get() = ApplicationProvider.getApplicationContext<AurixApp>()
     private val c get() = app.container
     private lateinit var player: ExoPlayer
 
@@ -61,7 +61,7 @@ class HeroPlayCircle507Test {
         val mix = PlaylistItem(id, "My mix", "Made for you", null)
         val opened = mutableListOf<BrowseItem>()
         compose.setContent {
-            PrismTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
+            AurixTheme(AppSettings(themeMode = ThemeMode.DARK), artworkColor = null) {
                 CompositionLocalProvider(LocalContainer provides c) {
                     Column(Modifier.width(400.dp)) { HeroRow(listOf(mix)) { opened += it } }
                 }

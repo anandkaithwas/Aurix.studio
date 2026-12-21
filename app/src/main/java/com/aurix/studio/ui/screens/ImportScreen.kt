@@ -2,10 +2,10 @@ package com.aurix.studio.ui.screens
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismOutlinedButton
-import com.aurix.studio.ui.components.PrismTextButton
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixOutlinedButton
+import com.aurix.studio.ui.components.AurixTextButton
+import com.aurix.studio.ui.theme.AurixIcons
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -74,8 +74,8 @@ fun ImportScreen(bottomPadding: Dp) {
         if (!settings.isLoggedIn) {
             item {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    EmptyState(PrismIcons.PlaylistAdd, tr(R.string.sign_in_to_import_playlists), tr(R.string.imported_playlists_go_to_your_youtube))
-                    PrismButton(onClick = { nav.go(Routes.LOGIN) }) { Icon(PrismIcons.Login, null); Spacer(Modifier.width(8.dp)); Text(tr(R.string.sign_in)) }
+                    EmptyState(AurixIcons.PlaylistAdd, tr(R.string.sign_in_to_import_playlists), tr(R.string.imported_playlists_go_to_your_youtube))
+                    AurixButton(onClick = { nav.go(Routes.LOGIN) }) { Icon(AurixIcons.Login, null); Spacer(Modifier.width(8.dp)); Text(tr(R.string.sign_in)) }
                 }
             }
             return@SubPage
@@ -86,9 +86,9 @@ fun ImportScreen(bottomPadding: Dp) {
                     tr(R.string.tunemymusic_copies_your_playlists_liked_songs_all),
                     style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant,
                 )
-                PrismButton(onClick = { open("/apple-music-to-youtube-music") }, Modifier.fillMaxWidth()) { Text(tr(R.string.from_apple_music)) }
-                PrismOutlinedButton(onClick = { open("") }, Modifier.fillMaxWidth()) {
-                    Text(tr(R.string.from_another_service_or_a_file)); Spacer(Modifier.width(8.dp)); Icon(PrismIcons.OpenInNew, null, Modifier.size(18.dp))
+                AurixButton(onClick = { open("/apple-music-to-youtube-music") }, Modifier.fillMaxWidth()) { Text(tr(R.string.from_apple_music)) }
+                AurixOutlinedButton(onClick = { open("") }, Modifier.fillMaxWidth()) {
+                    Text(tr(R.string.from_another_service_or_a_file)); Spacer(Modifier.width(8.dp)); Icon(AurixIcons.OpenInNew, null, Modifier.size(18.dp))
                 }
                 Spacer(Modifier.size(4.dp))
                 Text(tr(R.string.how_it_works), style = MaterialTheme.typography.titleSmall)
@@ -97,9 +97,9 @@ fun ImportScreen(bottomPadding: Dp) {
                         tr(R.string.t_3_when_the_transfer_finishes_come),
                     style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant,
                 )
-                PrismTextButton(onClick = { scope.launch { c.library.sync() } }, enabled = sync != SyncState.SYNCING) {
-                    if (sync == SyncState.SYNCING) com.aurix.studio.ui.components.PrismSpinner(Modifier.size(16.dp), stroke = 2.dp)
-                    else Icon(PrismIcons.Sync, null, Modifier.size(18.dp))
+                AurixTextButton(onClick = { scope.launch { c.library.sync() } }, enabled = sync != SyncState.SYNCING) {
+                    if (sync == SyncState.SYNCING) com.aurix.studio.ui.components.AurixSpinner(Modifier.size(16.dp), stroke = 2.dp)
+                    else Icon(AurixIcons.Sync, null, Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(if (sync == SyncState.SYNCING) tr(R.string.syncing) else tr(R.string.sync_library_now))
                 }

@@ -2,9 +2,9 @@ package com.aurix.studio.ui.screens
 
 import com.aurix.studio.R
 import com.aurix.studio.tr
-import com.aurix.studio.ui.components.PrismButton
-import com.aurix.studio.ui.components.PrismOutlinedButton
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixButton
+import com.aurix.studio.ui.components.AurixOutlinedButton
+import com.aurix.studio.ui.components.AurixTextButton
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -38,15 +38,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import com.aurix.studio.PrismActivity
+import com.aurix.studio.AurixActivity
 import com.aurix.studio.container
 import com.aurix.studio.data.recognize.Recognizer
 import com.aurix.studio.ui.components.ActionSheet
 import com.aurix.studio.ui.components.Artwork
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTheme
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTheme
 
 /**
  * Song recognition as a card over whatever is on screen, for the Recognize widget and the Quick Settings tile: it
@@ -78,12 +78,12 @@ class RecognizeActivity : ComponentActivity() {
         setContent {
             val settings by c.settings.flow.collectAsState()
             CompositionLocalProvider(LocalContainer provides c) {
-                PrismTheme(settings, null) {
+                AurixTheme(settings, null) {
                     RecognizeCard(
                         denied = denied.value,
                         onListen = ::listen,
                         onOpen = { uri ->
-                            startActivity(Intent(this, PrismActivity::class.java).setAction(Intent.ACTION_VIEW).setData(Uri.parse(uri)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                            startActivity(Intent(this, AurixActivity::class.java).setAction(Intent.ACTION_VIEW).setData(Uri.parse(uri)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                         },
                         onDone = ::finish,
                     )
@@ -123,7 +123,7 @@ private fun RecognizeCard(denied: Boolean, onListen: () -> Unit, onOpen: (String
                     val r = s.recognition
                     val song = s.song
                     Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Artwork(r.cover ?: song?.thumbnail, Modifier.size(88.dp), LocalUi.current.art, placeholderIcon = PrismIcons.Song)
+                        Artwork(r.cover ?: song?.thumbnail, Modifier.size(88.dp), LocalUi.current.art, placeholderIcon = AurixIcons.Song)
                         Spacer(Modifier.width(16.dp))
                         Column(Modifier.weight(1f)) {
                             Text(tr(R.string.found_it), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
@@ -134,24 +134,24 @@ private fun RecognizeCard(denied: Boolean, onListen: () -> Unit, onOpen: (String
                     Spacer(Modifier.height(20.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         // #215: from the moment that was heard (the lyrics open with "Open", which shows the player).
-                        if (song != null) PrismButton({ close { playHeard(c, s, song, lyrics = false) } }, Modifier.weight(1f)) {
-                            Icon(PrismIcons.Play, null); Spacer(Modifier.width(6.dp)); Text(tr(R.string.widget_play))
+                        if (song != null) AurixButton({ close { playHeard(c, s, song, lyrics = false) } }, Modifier.weight(1f)) {
+                            Icon(AurixIcons.Play, null); Spacer(Modifier.width(6.dp)); Text(tr(R.string.widget_play))
                         }
                         // With a song: it plays and Prism opens on the player; without one, on the Recognized list.
-                        PrismOutlinedButton({
+                        AurixOutlinedButton({
                             close {
                                 if (song != null) playHeard(c, s, song)
                                 onOpen(if (song != null) "prism://player" else "prism://recognized")
                             }
                         }, Modifier.weight(1f)) {
-                            Text(if (song != null) tr(R.string.open_in_prism_2) else tr(R.string.see_in_prism))
+                            Text(if (song != null) tr(R.string.open_in_aurix_2) else tr(R.string.see_in_aurix))
                         }
                     }
                     if (song == null) Text(
-                        tr(R.string.not_found_in_prism_music), Modifier.padding(top = 8.dp),
+                        tr(R.string.not_found_in_aurix_music), Modifier.padding(top = 8.dp),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    PrismTextButton({ c.recognizer.reset(); onListen() }) { Text(tr(R.string.listen_again)) }
+                    AurixTextButton({ c.recognizer.reset(); onListen() }) { Text(tr(R.string.listen_again)) }
                 }
                 else -> {
                     val listening = s as? Recognizer.State.Listening
@@ -162,7 +162,7 @@ private fun RecognizeCard(denied: Boolean, onListen: () -> Unit, onOpen: (String
                     Text(
                         when {
                             listening != null -> tr(R.string.listening_s, listening.heardMs / 1000)
-                            denied -> tr(R.string.prism_needs_the_microphone_to_listen)
+                            denied -> tr(R.string.aurix_needs_the_microphone_to_listen)
                             s == Recognizer.State.NotFound -> tr(R.string.couldn_t_recognize_that_one)
                             s == Recognizer.State.Saved -> tr(R.string.widget_recognize_waiting)
                             s == Recognizer.State.RateLimited -> tr(R.string.shazam_asks_to_wait_a_little)
@@ -178,7 +178,7 @@ private fun RecognizeCard(denied: Boolean, onListen: () -> Unit, onOpen: (String
                             s == Recognizer.State.NotFound -> tr(R.string.try_again_closer_to_the_music)
                             s == Recognizer.State.Saved -> tr(R.string.you_ll_get_a_notification_when)
                             s == Recognizer.State.RateLimited -> tr(R.string.try_again_in_a_minute)
-                            else -> tr(R.string.prism_listens_for_up_to_12)
+                            else -> tr(R.string.aurix_listens_for_up_to_12)
                         },
                         Modifier.padding(top = 4.dp),
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,

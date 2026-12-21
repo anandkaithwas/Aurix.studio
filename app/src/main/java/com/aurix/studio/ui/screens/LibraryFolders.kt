@@ -27,16 +27,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.aurix.studio.data.PrismLibrary
+import com.aurix.studio.data.AurixLibrary
 import com.aurix.studio.data.model.BrowseItem
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.components.EmptyState
-import com.aurix.studio.ui.components.PrismTextButton
+import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.components.RoundAction
 import com.aurix.studio.ui.components.SubPage
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 
 /**
  * Every playlist Library lists (Prism's own, saved ones signed out, the account's), by id: what a folder's ids point at.
@@ -51,7 +51,7 @@ internal fun rememberLibraryPlaylists(): List<BrowseItem> {
     val saved by c.prismLibrary.playlists.collectAsState()
     val profile by c.account.profile.collectAsState()
     val shadowed = remember(profile, playlists, settings.isLoggedIn) {
-        com.aurix.studio.data.PrismAccount.shadowedCopies(profile?.brought.orEmpty(), playlists.mapTo(HashSet()) { it.id }, settings.isLoggedIn)
+        com.aurix.studio.data.AurixAccount.shadowedCopies(profile?.brought.orEmpty(), playlists.mapTo(HashSet()) { it.id }, settings.isLoggedIn)
     }
     return remember(playlists, prismLists, saved, shadowed, settings.isLoggedIn) {
         prismLists.filterNot { it.id in shadowed }.map { it.item() } + (if (settings.isLoggedIn) emptyList() else saved.map { it.item() }) + playlists.filter { it.id != "LM" }
@@ -69,16 +69,16 @@ fun FolderScreen(id: String, bottomPadding: Dp) {
     var renaming by remember { mutableStateOf(false) }
     var menuFor by remember { mutableStateOf<BrowseItem?>(null) }
     if (folder == null) {
-        SubPage(tr(R.string.folder), bottomPadding) { item { EmptyState(PrismIcons.Folder, tr(R.string.this_folder_is_gone), tr(R.string.its_playlists_are_back_in_library)) } }
+        SubPage(tr(R.string.folder), bottomPadding) { item { EmptyState(AurixIcons.Folder, tr(R.string.this_folder_is_gone), tr(R.string.its_playlists_are_back_in_library)) } }
         return
     }
-    val inside = folder.playlists.mapNotNull { pid -> all.firstOrNull { PrismLibrary.samePlaylist(it.id, pid) } }
+    val inside = folder.playlists.mapNotNull { pid -> all.firstOrNull { AurixLibrary.samePlaylist(it.id, pid) } }
     SubPage(folder.name, bottomPadding, subtitle = trp(R.plurals.n_playlists, inside.size), actions = {
-        RoundAction(PrismIcons.Edit, tr(R.string.rename_folder)) { renaming = true }
-        RoundAction(PrismIcons.Delete, tr(R.string.take_the_folder_apart)) { c.prismLibrary.deleteFolder(id); nav.back() }
+        RoundAction(AurixIcons.Edit, tr(R.string.rename_folder)) { renaming = true }
+        RoundAction(AurixIcons.Delete, tr(R.string.take_the_folder_apart)) { c.prismLibrary.deleteFolder(id); nav.back() }
     }) {
         if (inside.isEmpty()) item {
-            EmptyState(PrismIcons.Folder, tr(R.string.nothing_in_here_yet), tr(R.string.hold_a_playlist_in_library_playlists))
+            EmptyState(AurixIcons.Folder, tr(R.string.nothing_in_here_yet), tr(R.string.hold_a_playlist_in_library_playlists))
         }
         items(inside, key = { it.id }) { p -> ResultRow(p, onLongClick = { menuFor = p }) { nav.open(p) {} } }
     }
@@ -86,7 +86,7 @@ fun FolderScreen(id: String, bottomPadding: Dp) {
     menuFor?.let { p ->
         com.aurix.studio.ui.components.PlayActionsSheet(
             com.aurix.studio.ui.components.Playable.Of(p),
-            extra = listOf(com.aurix.studio.ui.components.SheetItem(PrismIcons.Folder, tr(R.string.take_out_of, folder.name)) { c.prismLibrary.moveToFolder(p.id, null) }),
+            extra = listOf(com.aurix.studio.ui.components.SheetItem(AurixIcons.Folder, tr(R.string.take_out_of, folder.name)) { c.prismLibrary.moveToFolder(p.id, null) }),
         ) { menuFor = null }
     }
 }
@@ -96,22 +96,22 @@ fun FolderScreen(id: String, bottomPadding: Dp) {
 internal fun MoveToFolderSheet(playlist: BrowseItem, onDismiss: () -> Unit) {
     val c = LocalContainer.current
     val folders by c.prismLibrary.folders.collectAsState()
-    val current = folders.firstOrNull { f -> f.playlists.any { PrismLibrary.samePlaylist(it, playlist.id) } }
+    val current = folders.firstOrNull { f -> f.playlists.any { AurixLibrary.samePlaylist(it, playlist.id) } }
     var naming by remember { mutableStateOf(false) }
     if (naming) {
         FolderNameDialog(tr(R.string.new_folder), "", { naming = false }) { c.prismLibrary.createFolder(it, playlist.id); naming = false; onDismiss() }
         return
     }
     com.aurix.studio.ui.components.ActionSheet(c.covers.art(playlist), onDismiss) { close ->
-        com.aurix.studio.ui.components.ActionHeader(c.covers.art(playlist), playlist.title, current?.let { tr(R.string.in_text, it.name) } ?: tr(R.string.move_to_a_folder), placeholderIcon = PrismIcons.QueueMusic)
+        com.aurix.studio.ui.components.ActionHeader(c.covers.art(playlist), playlist.title, current?.let { tr(R.string.in_text, it.name) } ?: tr(R.string.move_to_a_folder), placeholderIcon = AurixIcons.QueueMusic)
         Column(Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
             folders.filter { it.id != current?.id }.forEach { f ->
-                FolderRow(PrismIcons.Folder, f.name, trp(R.plurals.n_playlists, f.playlists.size)) {
+                FolderRow(AurixIcons.Folder, f.name, trp(R.plurals.n_playlists, f.playlists.size)) {
                     c.prismLibrary.moveToFolder(playlist.id, f.id); close {}
                 }
             }
-            FolderRow(PrismIcons.Add, tr(R.string.new_folder), null) { naming = true }
-            if (current != null) FolderRow(PrismIcons.Remove, tr(R.string.take_out_of, current.name), null) {
+            FolderRow(AurixIcons.Add, tr(R.string.new_folder), null) { naming = true }
+            if (current != null) FolderRow(AurixIcons.Remove, tr(R.string.take_out_of, current.name), null) {
                 c.prismLibrary.moveToFolder(playlist.id, null); close {}
             }
         }
@@ -140,11 +140,11 @@ internal fun FolderNameDialog(title: String, current: String, onDismiss: () -> U
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
-            com.aurix.studio.ui.components.PrismTextField(
+            com.aurix.studio.ui.components.AurixTextField(
                 text, { text = it.take(60) }, Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(tr(R.string.folder_name)) },
             )
         },
-        confirmButton = { PrismTextButton(onClick = { onSave(text) }, enabled = text.isNotBlank()) { Text(tr(R.string.save)) } },
-        dismissButton = { PrismTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) } },
+        confirmButton = { AurixTextButton(onClick = { onSave(text) }, enabled = text.isNotBlank()) { Text(tr(R.string.save)) } },
+        dismissButton = { AurixTextButton(onClick = onDismiss) { Text(tr(R.string.cancel)) } },
     )
 }

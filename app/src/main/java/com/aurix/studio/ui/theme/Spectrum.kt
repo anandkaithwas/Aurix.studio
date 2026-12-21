@@ -25,11 +25,11 @@ import kotlin.math.min
  * Screens read these tokens instead of literal values; the approved proposal is `.claude/redesign-aura-spectrum.html`.
  */
 @Stable
-object PrismTokens {
+object AurixTokens {
     /**
      * Appearance → Color → Spectrum: "White light" (true) is the light before the prism splits it. Everything below that
      * would be the spectrum (lines, rings, the hue tiles) is then neutral grey and ink instead, and the accent goes
-     * neutral too ([PrismTheme]). Set by [PrismTheme] from the settings; snapshot state, so what reads it redraws.
+     * neutral too ([AurixTheme]). Set by [AurixTheme] from the settings; snapshot state, so what reads it redraws.
      */
     var white by mutableStateOf(false)
 
@@ -42,14 +42,14 @@ object PrismTokens {
     private fun solid(c: Color) = listOf(0f to c, 1f to c)
 
     /**
-     * Appearance → Color → "Your light" (1.7.2): the split light's own colors, Prism's by default. Set by [PrismTheme]
+     * Appearance → Color → "Your light" (1.7.2): the split light's own colors, Prism's by default. Set by [AurixTheme]
      * from the settings ([SpectrumPresets.light]); snapshot state, so everything drawn with it follows.
      */
     var light by mutableStateOf(SpectrumPresets.PRISM_LIGHT)
 
     /**
      * Appearance → Color → Contrast (1.7.2): secondary text, quiet icons and hairlines are this much firmer
-     * (0 standard, 1 medium, 2 high). Set by [PrismTheme].
+     * (0 standard, 1 medium, 2 high). Set by [AurixTheme].
      */
     var contrast by mutableStateOf(0)
 
@@ -130,7 +130,7 @@ object PrismTokens {
  * Spectrum; in White light a grey of about its weight, kept dark enough for white text on it.
  */
 fun Color.lit(): Color {
-    if (!PrismTokens.white) return this
+    if (!AurixTokens.white) return this
     val l = toHsl().third
     return Color.hsl(0f, 0f, (0.16f + l * 0.30f).coerceIn(0.16f, 0.40f), alpha)
 }
@@ -143,11 +143,11 @@ object InkLevels {
 }
 
 /** Secondary text: 66% ink (firmer with more contrast). */
-val ColorScheme.ink2: Color get() = onBackground.copy(alpha = InkLevels.secondary[PrismTokens.contrast.coerceIn(0, 2)])
+val ColorScheme.ink2: Color get() = onBackground.copy(alpha = InkLevels.secondary[AurixTokens.contrast.coerceIn(0, 2)])
 /** Tertiary text and quiet icons: 44% ink (firmer with more contrast). */
-val ColorScheme.ink3: Color get() = onBackground.copy(alpha = InkLevels.quiet[PrismTokens.contrast.coerceIn(0, 2)])
+val ColorScheme.ink3: Color get() = onBackground.copy(alpha = InkLevels.quiet[AurixTokens.contrast.coerceIn(0, 2)])
 /** Hairlines. */
-val ColorScheme.hairline: Color get() = onBackground.copy(alpha = InkLevels.line[PrismTokens.contrast.coerceIn(0, 2)])
+val ColorScheme.hairline: Color get() = onBackground.copy(alpha = InkLevels.line[AurixTokens.contrast.coerceIn(0, 2)])
 
 /**
  * The split light's colors (1.7.2): Prism's own, a preset, or the listener's. [Light] holds every form the tokens use:

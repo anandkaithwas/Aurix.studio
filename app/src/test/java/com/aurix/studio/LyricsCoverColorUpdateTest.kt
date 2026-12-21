@@ -27,8 +27,8 @@ import com.aurix.studio.ui.player.LyricsLook
 import com.aurix.studio.ui.player.SungLine
 import com.aurix.studio.ui.player.rememberLyricsLook
 import com.aurix.studio.ui.theme.LocalAppSettings
-import com.aurix.studio.ui.theme.PrismTheme
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixTheme
+import com.aurix.studio.ui.theme.AurixTokens
 import com.aurix.studio.ui.theme.SpectrumPresets
 import org.junit.After
 import org.junit.Assert.assertNotEquals
@@ -51,12 +51,12 @@ import org.robolectric.annotation.GraphicsMode
 class LyricsCoverColorUpdateTest {
     @get:Rule val compose = createComposeRule()
 
-    private val originalLight = PrismTokens.light
+    private val originalLight = AurixTokens.light
     private val originalCoverStops = SpectrumPresets.coverStops
 
     @After
     fun tearDown() {
-        PrismTokens.light = originalLight
+        AurixTokens.light = originalLight
         SpectrumPresets.coverStops = originalCoverStops
     }
 
@@ -65,7 +65,7 @@ class LyricsCoverColorUpdateTest {
         val redStops = listOf(0xFFFF2222.toInt(), 0xFFFF6600.toInt())
         val blueStops = listOf(0xFF0055FF.toInt(), 0xFF00CCFF.toInt())
         SpectrumPresets.coverStops = redStops
-        PrismTokens.light = SpectrumPresets.light(SpectrumPresets.COVER, emptyList(), false)
+        AurixTokens.light = SpectrumPresets.light(SpectrumPresets.COVER, emptyList(), false)
 
         val settings = AppSettings(
             themeMode = ThemeMode.DARK,
@@ -77,7 +77,7 @@ class LyricsCoverColorUpdateTest {
 
         compose.setContent {
             CompositionLocalProvider(LocalAppSettings provides settings) {
-                PrismTheme(settings, artworkColor = null) {
+                AurixTheme(settings, artworkColor = null) {
                     observedLook = rememberLyricsLook(settings, coverUrl)
                     Text("line")
                 }
@@ -90,7 +90,7 @@ class LyricsCoverColorUpdateTest {
         // Song changes while player stays open: cover spectrum updates to blue.
         compose.runOnUiThread {
             SpectrumPresets.coverStops = blueStops
-            PrismTokens.light = SpectrumPresets.light(SpectrumPresets.COVER, emptyList(), false)
+            AurixTokens.light = SpectrumPresets.light(SpectrumPresets.COVER, emptyList(), false)
             coverUrl = "cover://song-2"
         }
         compose.waitForIdle()
@@ -109,7 +109,7 @@ class LyricsCoverColorUpdateTest {
 
         compose.setContent {
             CompositionLocalProvider(LocalAppSettings provides settings) {
-                PrismTheme(settings, artworkColor = null) {
+                AurixTheme(settings, artworkColor = null) {
                     val look = LyricsLook(
                         motion = com.aurix.studio.data.prefs.LyricsMotion.NONE,
                         halo = true,

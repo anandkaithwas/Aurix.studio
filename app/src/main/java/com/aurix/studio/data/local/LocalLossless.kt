@@ -148,7 +148,7 @@ class LocalLossless(private val context: Context) {
                     own(c, uri, c.getString(4) ?: continue)?.let { tracks += it }
                 }
             }
-        }.onFailure { android.util.Log.w("PrismLossless", "the MP3/AAC/Ogg pass failed", it) }
+        }.onFailure { android.util.Log.w("AurixLossless", "the MP3/AAC/Ogg pass failed", it) }
         // ALAC (#135): .m4a files whose track is Apple Lossless, looked at once each (a few hundred a scan at most; the
         // rest on the next scans). The others are AAC: your own files when [lossy].
         runCatching {
@@ -167,7 +167,7 @@ class LocalLossless(private val context: Context) {
                     }
                 }
             }
-        }.onFailure { android.util.Log.w("PrismLossless", "the .m4a pass failed", it) }
+        }.onFailure { android.util.Log.w("AurixLossless", "the .m4a pass failed", it) }
         use(tracks)
         found.value = tracks.count { !it.lossy }
         ownFound.value = if (lossy) tracks.count { it.lossy } else -1

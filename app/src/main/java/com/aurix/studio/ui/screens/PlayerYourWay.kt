@@ -70,8 +70,8 @@ import com.aurix.studio.data.prefs.ScrubberColor
 import com.aurix.studio.data.prefs.SessionButton
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
-import com.aurix.studio.ui.theme.PrismIcons
-import com.aurix.studio.ui.theme.PrismTokens
+import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.AurixTokens
 import kotlin.math.roundToInt
 
 /*
@@ -89,7 +89,7 @@ private val Faint = Color.White.copy(alpha = 0.28f)
 /** A tiny dark phone showing where things sit in [layout]. */
 @Composable
 internal fun LayoutSample(layout: PlayerLayout) {
-    val light = Brush.horizontalGradient(*PrismTokens.spectrumColors(true).toTypedArray())
+    val light = Brush.horizontalGradient(*AurixTokens.spectrumColors(true).toTypedArray())
     SampleScreen(Modifier.fillMaxWidth().height(150.dp)) {
         Column(Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             when (layout) {
@@ -210,14 +210,14 @@ internal fun RowButtons() {
             horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             rest.forEach { b ->
-                com.aurix.studio.ui.components.PrismChip(false, {
+                com.aurix.studio.ui.components.AurixChip(false, {
                     prefs.setPlayerButtons(chosen + b)
                     if (b == PlayerButton.VIDEO) prefs.setShowVideoSwitch(true)
                 }, b.label, icon = buttonIcon(b))
             }
         }
     }
-    if (chosen != PlayerButton.DEFAULT) com.aurix.studio.ui.components.PrismTextButton({ prefs.setPlayerButtons(PlayerButton.DEFAULT) }, Modifier.padding(start = 12.dp)) {
+    if (chosen != PlayerButton.DEFAULT) com.aurix.studio.ui.components.AurixTextButton({ prefs.setPlayerButtons(PlayerButton.DEFAULT) }, Modifier.padding(start = 12.dp)) {
         Text(tr(R.string.back_to_lyrics_video_and_up))
     }
 }
@@ -237,7 +237,7 @@ internal fun deckPart(d: DeckPart): PlayerPart? = when (d) {
  */
 @Composable
 fun PlayerPartsPreview(s: com.aurix.studio.data.prefs.AppSettings, modifier: Modifier = Modifier, onToggle: (PlayerPart) -> Unit) {
-    val light = Brush.horizontalGradient(*PrismTokens.spectrumColors(true).toTypedArray())
+    val light = Brush.horizontalGradient(*AurixTokens.spectrumColors(true).toTypedArray())
     @Composable
     fun Spot(part: PlayerPart, m: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
         val shown = s.shows(part)
@@ -251,7 +251,7 @@ fun PlayerPartsPreview(s: com.aurix.studio.data.prefs.AppSettings, modifier: Mod
             contentAlignment = Alignment.Center,
         ) {
             Box(Modifier.graphicsLayer { alpha = if (shown) 1f else 0.22f }, contentAlignment = Alignment.Center, content = content)
-            if (!shown) Icon(PrismIcons.Hidden, null, Modifier.align(Alignment.TopEnd).size(12.dp), tint = Color.White.copy(alpha = 0.7f))
+            if (!shown) Icon(AurixIcons.Hidden, null, Modifier.align(Alignment.TopEnd).size(12.dp), tint = Color.White.copy(alpha = 0.7f))
         }
     }
     val tiny = 11.sp
@@ -274,10 +274,10 @@ fun PlayerPartsPreview(s: com.aurix.studio.data.prefs.AppSettings, modifier: Mod
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.Start) {
                         Spot(PlayerPart.TITLE) { Text(tr(R.string.northern_lights), color = Color.White, fontSize = 16.sp, maxLines = 1) }
-                        Spot(PlayerPart.ARTIST) { Text(tr(R.string.prism_sample), color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp, maxLines = 1) }
+                        Spot(PlayerPart.ARTIST) { Text(tr(R.string.aurix_sample), color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp, maxLines = 1) }
                     }
-                    Spot(PlayerPart.LIKE) { Icon(PrismIcons.Heart, null, Modifier.padding(4.dp).size(18.dp), tint = Color.White) }
-                    Spot(PlayerPart.MENU) { Icon(PrismIcons.More, null, Modifier.padding(4.dp).size(18.dp), tint = Color.White) }
+                    Spot(PlayerPart.LIKE) { Icon(AurixIcons.Heart, null, Modifier.padding(4.dp).size(18.dp), tint = Color.White) }
+                    Spot(PlayerPart.MENU) { Icon(AurixIcons.More, null, Modifier.padding(4.dp).size(18.dp), tint = Color.White) }
                 }
                 s.player.deck.forEach { deck ->
                     Spacer(Modifier.height(6.dp))
@@ -296,7 +296,7 @@ fun PlayerPartsPreview(s: com.aurix.studio.data.prefs.AppSettings, modifier: Mod
                                 Spacer(Modifier.weight(1f))
                                 Spot(PlayerPart.BEST_PART) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Icon(PrismIcons.Flame, null, Modifier.size(11.dp), tint = Color.White.copy(alpha = 0.8f))
+                                        Icon(AurixIcons.Flame, null, Modifier.size(11.dp), tint = Color.White.copy(alpha = 0.8f))
                                         Text(" " + tr(R.string.best_part), color = Color.White.copy(alpha = 0.8f), fontSize = tiny, maxLines = 1)
                                     }
                                 }
@@ -317,23 +317,23 @@ fun PlayerPartsPreview(s: com.aurix.studio.data.prefs.AppSettings, modifier: Mod
                             }
                         }
                         DeckPart.TRANSPORT -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-                            Spot(PlayerPart.SHUFFLE_REPEAT) { Icon(PrismIcons.Shuffle, null, Modifier.size(16.dp), tint = Ink) }
-                            Spot(PlayerPart.PREV_NEXT) { Icon(PrismIcons.Previous, null, Modifier.size(22.dp), tint = Color.White) }
+                            Spot(PlayerPart.SHUFFLE_REPEAT) { Icon(AurixIcons.Shuffle, null, Modifier.size(16.dp), tint = Ink) }
+                            Spot(PlayerPart.PREV_NEXT) { Icon(AurixIcons.Previous, null, Modifier.size(22.dp), tint = Color.White) }
                             // Play / pause always stays.
                             Box(
                                 Modifier.size(40.dp).clip(CircleShape).background(Color.White).semantics { contentDescription = tr(R.string.play_pause_always_stays) },
                                 contentAlignment = Alignment.Center,
-                            ) { Icon(PrismIcons.Pause, null, Modifier.size(20.dp), tint = Color.Black) }
-                            Spot(PlayerPart.PREV_NEXT) { Icon(PrismIcons.Next, null, Modifier.size(22.dp), tint = Color.White) }
-                            Spot(PlayerPart.SHUFFLE_REPEAT) { Icon(PrismIcons.Repeat, null, Modifier.size(16.dp), tint = Ink) }
+                            ) { Icon(AurixIcons.Pause, null, Modifier.size(20.dp), tint = Color.Black) }
+                            Spot(PlayerPart.PREV_NEXT) { Icon(AurixIcons.Next, null, Modifier.size(22.dp), tint = Color.White) }
+                            Spot(PlayerPart.SHUFFLE_REPEAT) { Icon(AurixIcons.Repeat, null, Modifier.size(16.dp), tint = Ink) }
                         }
                         DeckPart.VOLUME -> Spot(PlayerPart.VOLUME, Modifier.fillMaxWidth()) {
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                Icon(PrismIcons.VolumeDown, null, Modifier.size(12.dp), tint = Faint)
+                                Icon(AurixIcons.VolumeDown, null, Modifier.size(12.dp), tint = Faint)
                                 Box(Modifier.padding(horizontal = 6.dp).weight(1f).height(3.dp).clip(CircleShape).background(Faint)) {
                                     Box(Modifier.fillMaxWidth(0.7f).height(3.dp).background(Color.White.copy(alpha = 0.7f)))
                                 }
-                                Icon(PrismIcons.VolumeUp, null, Modifier.size(12.dp), tint = Faint)
+                                Icon(AurixIcons.VolumeUp, null, Modifier.size(12.dp), tint = Faint)
                             }
                         }
                         DeckPart.BUTTONS -> Spot(PlayerPart.BUTTONS) {
@@ -351,7 +351,7 @@ fun PlayerPartsPreview(s: com.aurix.studio.data.prefs.AppSettings, modifier: Mod
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(5.dp).clip(CircleShape).background(light))
                         Text("  " + tr(R.string.this_phone) + "  ", color = Color.White.copy(alpha = 0.6f), fontSize = tiny, maxLines = 1)
-                        Icon(PrismIcons.Cast, null, Modifier.size(10.dp), tint = Color.White.copy(alpha = 0.6f))
+                        Icon(AurixIcons.Cast, null, Modifier.size(10.dp), tint = Color.White.copy(alpha = 0.6f))
                     }
                 }
                 // Three-button navigation only: the band behind its buttons (#250).
@@ -388,7 +388,7 @@ internal fun OrderRow(
 ) {
     val scheme = MaterialTheme.colorScheme
     Row(modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        PrismCheck(on, enabled = canCheck, label = label, onChange = onCheck)
+        AurixCheck(on, enabled = canCheck, label = label, onChange = onCheck)
         Icon(icon, null, Modifier.size(20.dp), tint = if (on) scheme.onSurface else scheme.onSurfaceVariant)
         Spacer(Modifier.width(12.dp))
         Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = if (on) scheme.onSurface else scheme.onSurfaceVariant)
@@ -397,46 +397,46 @@ internal fun OrderRow(
 }
 
 fun buttonIcon(b: PlayerButton): ImageVector = when (b) {
-    PlayerButton.LYRICS -> PrismIcons.Lyrics
-    PlayerButton.VIDEO -> PrismIcons.Video
-    PlayerButton.QUEUE -> PrismIcons.Queue
-    PlayerButton.OUTPUT -> PrismIcons.Cast
-    PlayerButton.SLEEP -> PrismIcons.Moon
-    PlayerButton.LIKE -> PrismIcons.Heart
-    PlayerButton.DISLIKE -> PrismIcons.ThumbDown
-    PlayerButton.ADD_TO_PLAYLIST -> PrismIcons.PlaylistAdd
-    PlayerButton.SHARE -> PrismIcons.Share
-    PlayerButton.SING -> PrismIcons.Mic
-    PlayerButton.EQUALIZER -> PrismIcons.Equalizer
-    PlayerButton.DOWNLOAD -> PrismIcons.Download
-    PlayerButton.RADIO -> PrismIcons.Radio
-    PlayerButton.SPEED -> PrismIcons.Speed
+    PlayerButton.LYRICS -> AurixIcons.Lyrics
+    PlayerButton.VIDEO -> AurixIcons.Video
+    PlayerButton.QUEUE -> AurixIcons.Queue
+    PlayerButton.OUTPUT -> AurixIcons.Cast
+    PlayerButton.SLEEP -> AurixIcons.Moon
+    PlayerButton.LIKE -> AurixIcons.Heart
+    PlayerButton.DISLIKE -> AurixIcons.ThumbDown
+    PlayerButton.ADD_TO_PLAYLIST -> AurixIcons.PlaylistAdd
+    PlayerButton.SHARE -> AurixIcons.Share
+    PlayerButton.SING -> AurixIcons.Mic
+    PlayerButton.EQUALIZER -> AurixIcons.Equalizer
+    PlayerButton.DOWNLOAD -> AurixIcons.Download
+    PlayerButton.RADIO -> AurixIcons.Radio
+    PlayerButton.SPEED -> AurixIcons.Speed
 }
 
 internal fun sessionIcon(b: SessionButton): ImageVector = when (b) {
-    SessionButton.LIKE -> PrismIcons.Heart
-    SessionButton.SHUFFLE -> PrismIcons.Shuffle
-    SessionButton.REPEAT -> PrismIcons.Repeat
-    SessionButton.CAR_LYRICS -> PrismIcons.Lyrics
-    SessionButton.RADIO -> PrismIcons.Radio
-    SessionButton.DISLIKE -> PrismIcons.ThumbDown
-    SessionButton.BACK_10 -> PrismIcons.Backward
-    SessionButton.AHEAD_30 -> PrismIcons.Forward
+    SessionButton.LIKE -> AurixIcons.Heart
+    SessionButton.SHUFFLE -> AurixIcons.Shuffle
+    SessionButton.REPEAT -> AurixIcons.Repeat
+    SessionButton.CAR_LYRICS -> AurixIcons.Lyrics
+    SessionButton.RADIO -> AurixIcons.Radio
+    SessionButton.DISLIKE -> AurixIcons.ThumbDown
+    SessionButton.BACK_10 -> AurixIcons.Backward
+    SessionButton.AHEAD_30 -> AurixIcons.Forward
 }
 
 internal fun deckIcon(p: DeckPart): ImageVector = when (p) {
-    DeckPart.STRIP -> PrismIcons.Lyrics
-    DeckPart.SCRUBBER -> PrismIcons.Timer
-    DeckPart.TRANSPORT -> PrismIcons.PlayCircle
-    DeckPart.VOLUME -> PrismIcons.VolumeUp
-    DeckPart.BUTTONS -> PrismIcons.More
+    DeckPart.STRIP -> AurixIcons.Lyrics
+    DeckPart.SCRUBBER -> AurixIcons.Timer
+    DeckPart.TRANSPORT -> AurixIcons.PlayCircle
+    DeckPart.VOLUME -> AurixIcons.VolumeUp
+    DeckPart.BUTTONS -> AurixIcons.More
 }
 
 // ---------------------------------------------------------------------------- Title, times and the progress bar's color
 
 @Composable
 internal fun KnobSample(knob: com.aurix.studio.data.prefs.ScrubberThumb, thickness: Float) {
-    val light = Brush.horizontalGradient(*PrismTokens.spectrumColors(true).toTypedArray())
+    val light = Brush.horizontalGradient(*AurixTokens.spectrumColors(true).toTypedArray())
     SampleScreen(Modifier.fillMaxWidth().height(40.dp)) {
         androidx.compose.foundation.Canvas(Modifier.align(Alignment.Center).padding(horizontal = 14.dp).fillMaxWidth().height(16.dp)) {
             val h = 4.dp.toPx() * thickness
@@ -464,7 +464,7 @@ internal fun KnobSample(knob: com.aurix.studio.data.prefs.ScrubberThumb, thickne
 @Composable
 internal fun VisualizerSample(style: com.aurix.studio.data.prefs.VisualizerStyle, color: ScrubberColor) {
     val fill = com.aurix.studio.ui.player.scrubberFill(color, LocalContainer.current.player.currentSong.value?.thumbnail)
-        ?: Brush.horizontalGradient(*PrismTokens.spectrumColors(true).toTypedArray())
+        ?: Brush.horizontalGradient(*AurixTokens.spectrumColors(true).toTypedArray())
     // A still frame of each, from a made-up spectrum.
     val bands = remember { FloatArray(20) { i -> (0.85f - i * 0.025f) * (0.55f + 0.45f * kotlin.math.abs(kotlin.math.sin(i * 1.7f))) } }
     SampleScreen(Modifier.fillMaxWidth().height(96.dp)) {
@@ -532,7 +532,7 @@ internal fun TitleSample(align: PlayerTitleAlign, weight: com.aurix.studio.data.
                     // Prism's own big titles are light; at this size their own weight wouldn't show it.
                     fontWeight = weight.title ?: androidx.compose.ui.text.font.FontWeight.Light,
                 )
-                Text(tr(R.string.prism_sample), color = Color.White.copy(alpha = 0.6f), fontSize = 10.sp, maxLines = 1, fontWeight = weight.artist)
+                Text(tr(R.string.aurix_sample), color = Color.White.copy(alpha = 0.6f), fontSize = 10.sp, maxLines = 1, fontWeight = weight.artist)
             }
             Box(Modifier.size(9.dp).clip(CircleShape).background(Faint))
             Spacer(Modifier.width(4.dp))
@@ -575,7 +575,7 @@ internal fun TimesSample(times: PlayerTimes) {
     SampleScreen(Modifier.fillMaxWidth().height(44.dp)) {
         Column(Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 9.dp)) {
             Box(Modifier.fillMaxWidth().height(3.dp).clip(CircleShape).background(Faint)) {
-                Box(Modifier.fillMaxWidth(0.35f).height(3.dp).background(Brush.horizontalGradient(*PrismTokens.spectrumColors(true).toTypedArray())))
+                Box(Modifier.fillMaxWidth(0.35f).height(3.dp).background(Brush.horizontalGradient(*AurixTokens.spectrumColors(true).toTypedArray())))
             }
             Spacer(Modifier.height(4.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -589,7 +589,7 @@ internal fun TimesSample(times: PlayerTimes) {
 @Composable
 internal fun ScrubberStyleSample(style: com.aurix.studio.data.prefs.ScrubberStyle, color: ScrubberColor) {
     val fill = com.aurix.studio.ui.player.scrubberFill(color, LocalContainer.current.player.currentSong.value?.thumbnail)
-        ?: Brush.horizontalGradient(*PrismTokens.spectrumColors(true).toTypedArray())
+        ?: Brush.horizontalGradient(*AurixTokens.spectrumColors(true).toTypedArray())
     val paths = remember { List(3) { androidx.compose.ui.graphics.Path() } }
     SampleScreen(Modifier.fillMaxWidth().height(44.dp)) {
         androidx.compose.foundation.Canvas(Modifier.align(Alignment.BottomCenter).padding(start = 12.dp, end = 12.dp, bottom = 12.dp).fillMaxWidth().height(8.dp)) {

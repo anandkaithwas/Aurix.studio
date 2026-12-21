@@ -93,7 +93,7 @@ class WhatsNewShowMeAppTest {
         if (head.coach?.openPlayer == true) playLocalFixture()
 
         // The opening page, then the headline.
-        waitForText(tr(R.string.what_s_new_in_prism, BuildConfig.VERSION_NAME))
+        waitForText(tr(R.string.what_s_new_in_aurix, BuildConfig.VERSION_NAME))
         tap(tr(R.string.start))
         waitForText(head.title)
         compose.onAllNodes(hasTestTag(WHATS_NEW_SHOW_ME_TAG)).onFirst().performClick()
@@ -135,7 +135,7 @@ class WhatsNewShowMeAppTest {
         if (coach == null || !coach.openPlayer) return
         Fixture.launch()
 
-        waitForText(tr(R.string.what_s_new_in_prism, BuildConfig.VERSION_NAME))
+        waitForText(tr(R.string.what_s_new_in_aurix, BuildConfig.VERSION_NAME))
         tap(tr(R.string.start))
         waitForText(head.title)
         compose.onAllNodes(hasTestTag(WHATS_NEW_SHOW_ME_TAG)).onFirst().performClick()
@@ -158,7 +158,7 @@ class WhatsNewShowMeAppTest {
         val plan = whatsNewPlan(54, returning = true)!!
         assertTrue(plan.more > 0)
         Fixture.launch()
-        waitForText(tr(R.string.what_s_new_in_prism, BuildConfig.VERSION_NAME))
+        waitForText(tr(R.string.what_s_new_in_aurix, BuildConfig.VERSION_NAME))
         tap(tr(R.string.start))
         // To the last card, where the line is.
         repeat(plan.steps.size - 1) { tap(tr(R.string.widget_next)) }

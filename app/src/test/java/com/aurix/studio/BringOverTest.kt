@@ -14,7 +14,7 @@ import com.aurix.studio.connect.HandoffSnapshot
 import com.aurix.studio.data.Backup
 import com.aurix.studio.data.BringOver
 import com.aurix.studio.data.FavoriteArtist
-import com.aurix.studio.data.PrismLibrary
+import com.aurix.studio.data.AurixLibrary
 import com.aurix.studio.data.SavedAlbum
 import com.aurix.studio.data.db.GenreEntity
 import com.aurix.studio.data.db.PlayEventEntity
@@ -68,7 +68,7 @@ class BringOverTest {
     private val localSong = Song("local:42", "My Demo Tape", listOf(ArtistRef("Me")))
 
     /** The release check's seeded phone: 1,253 likes, 1,426 plays, a local file played and liked. */
-    private fun seedPhone(): PrismLibrary = runBlocking {
+    private fun seedPhone(): AurixLibrary = runBlocking {
         val songs = phoneDb.songs()
         (0 until 1_253).forEach { i -> songs.upsert(song(i).toEntity().copy(liked = true, likedAt = base + i * 1_000L, lastPlayed = base + i)) }
         (1_253 until 1_600).forEach { i -> songs.upsert(song(i).toEntity().copy(lastPlayed = base + i)) }
@@ -89,7 +89,7 @@ class BringOverTest {
         phonePrefs("exclusions").edit().putString("artists", InnerTube.json.encodeToString(ListSerializer(Excluded.serializer()), listOf(Excluded("UCkids", "Kids Songs")))).commit()
         phonePrefs("dislikes").edit().putStringSet("ids", setOf(id(1_590), id(1_591))).commit()
         // Prism's own playlists: "Everything I like" (1,100 songs and a file), "Road trip" in the folder "Weekend".
-        PrismLibrary(dir()).apply {
+        AurixLibrary(dir()).apply {
             create("Everything I like", (0 until 1_100).map(::song) + localSong)
             val road = create("Road trip", (1_200 until 1_230).map(::song))
             createFolder("Weekend", road)
@@ -98,7 +98,7 @@ class BringOverTest {
     }
 
     /** A TV with some listening of its own (5 of its likes and 5 of its plays are the phone's too). */
-    private fun seedTv(): PrismLibrary = runBlocking {
+    private fun seedTv(): AurixLibrary = runBlocking {
         (1_248 until 1_258).forEach { i -> tvDb.songs().upsert(song(i).toEntity().copy(liked = true, likedAt = base - 10_000)) }
         (0 until 20).forEach { i ->
             val phoneOne = i < 5
@@ -108,7 +108,7 @@ class BringOverTest {
         (0 until 5).forEach { i -> tvDb.songs().upsert(song((i * 7) % 1_600).toEntity()) }
         tvPrefs("lyric_offsets").edit().putLong(id(1), -1_000).commit()
         tvPrefs("dislikes").edit().putStringSet("ids", setOf(id(1_590), id(7))).commit()
-        PrismLibrary(dir()).apply { create("TV mix", (1_248 until 1_253).map(::song)) }
+        AurixLibrary(dir()).apply { create("TV mix", (1_248 until 1_253).map(::song)) }
     }
 
     /** The TV's side of the link, merging with the real code into the TV's database, preferences and library. */

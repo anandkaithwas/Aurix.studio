@@ -5,7 +5,7 @@ import com.aurix.studio.tr
 import com.aurix.studio.ui.theme.withLyricsFont
 import kotlin.math.roundToInt
 import androidx.compose.ui.unit.em
-import com.aurix.studio.ui.theme.PrismIcons
+import com.aurix.studio.ui.theme.AurixIcons
 import android.os.Build
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
@@ -199,7 +199,7 @@ private object TranslateNotice {
         val now = android.os.SystemClock.elapsedRealtime()
         if (shownAt != 0L && now - shownAt < 10 * 60_000L) return
         shownAt = now
-        android.widget.Toast.makeText(context, tr(R.string.translation_unavailable_right_now_prism_will), android.widget.Toast.LENGTH_LONG).show()
+        android.widget.Toast.makeText(context, tr(R.string.translation_unavailable_right_now_aurix_will), android.widget.Toast.LENGTH_LONG).show()
     }
 }
 
@@ -707,12 +707,12 @@ internal fun StripRow(onClick: () -> Unit, note: Boolean, rtl: Boolean = false, 
             val before = if (note) STRIP_NOTE else 0.dp
             if (centered && STRIP_ARROW > before) Spacer(Modifier.width(STRIP_ARROW - before))
             if (note) {
-                Icon(PrismIcons.Song, null, tint = Color.White, modifier = Modifier.size(16.dp))
+                Icon(AurixIcons.Song, null, tint = Color.White, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
             }
             Box(Modifier.weight(1f, fill = false)) { content() }
             Spacer(Modifier.width(6.dp))
-            Icon(PrismIcons.ChevronRight, null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(14.dp))
+            Icon(AurixIcons.ChevronRight, null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(14.dp))
             if (centered && before > STRIP_ARROW) Spacer(Modifier.width(before - STRIP_ARROW))
         }
     }
@@ -1017,7 +1017,7 @@ fun LyricProgress(startMs: Long, endMs: Long, clock: State<Long>, origin: Float,
         val w = full * f
         val x = when (origin) { 0.5f -> (size.width - w) / 2; 1f -> size.width - w; else -> 0f }
         drawRoundRect(
-            com.aurix.studio.ui.theme.PrismTokens.spectrum(true, x, x + full),
+            com.aurix.studio.ui.theme.AurixTokens.spectrum(true, x, x + full),
             androidx.compose.ui.geometry.Offset(x, 0f), androidx.compose.ui.geometry.Size(w, size.height),
             androidx.compose.ui.geometry.CornerRadius(size.height / 2),
         )
@@ -1233,7 +1233,7 @@ internal fun rememberLyricTranslation(state: LyricsState): com.aurix.studio.data
                 throw e
             } catch (e: Exception) {
                 state.translateFailed = true
-                android.util.Log.w("PrismLyrics", "Couldn't translate the lyrics: $e")
+                android.util.Log.w("AurixLyrics", "Couldn't translate the lyrics: $e")
                 com.aurix.studio.playback.AudioDiagnostics.log("translate", "couldn't translate ${state.song.id}: $e")
                 if (e is com.aurix.studio.data.lyrics.LyricsTranslator.Unavailable) TranslateNotice.show(translateContext)
                 val wait = (e as? com.aurix.studio.data.lyrics.LyricsTranslator.Unavailable)?.retryAtMs?.minus(System.currentTimeMillis())
@@ -1558,7 +1558,7 @@ fun LyricsPanel(
                     tr(R.string.lyrics_from, state.lyrics?.source?.label ?: "—") + if (state.lyrics?.wordSynced == true) " " + tr(R.string.karaoke).trimStart() else "",
                     style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.4f),
                 )
-                if (onChangeSource != null) Icon(PrismIcons.ChevronRight, null, Modifier.padding(start = 2.dp).size(14.dp), tint = Color.White.copy(alpha = 0.3f))
+                if (onChangeSource != null) Icon(AurixIcons.ChevronRight, null, Modifier.padding(start = 2.dp).size(14.dp), tint = Color.White.copy(alpha = 0.3f))
             }
             // Japanese kanji were spelled out by Google (no reading data yet): offer the proper readings.
             val needsJapanese by c.romanizer.needsJapanese.collectAsState()
@@ -1718,7 +1718,7 @@ fun LyricsProviderSheet(state: LyricsState, onDismiss: () -> Unit) {
             Text(tr(R.string.lyrics_source), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
             // Up top, where it can't scroll out of reach (hidden for user-synced lyrics, which live on this phone).
             state.source?.takeIf { it != LyricsSource.USER }?.let {
-                com.aurix.studio.ui.components.PrismChip(false, { state.redownload(); close {} }, tr(R.string.re_download), icon = PrismIcons.Refresh)
+                com.aurix.studio.ui.components.AurixChip(false, { state.redownload(); close {} }, tr(R.string.re_download), icon = AurixIcons.Refresh)
             }
         }
         state.source?.takeIf { it != LyricsSource.USER }?.let { src ->
@@ -1761,7 +1761,7 @@ fun LyricsProviderSheet(state: LyricsState, onDismiss: () -> Unit) {
                         )
                     }
                     when {
-                        chosen -> Icon(PrismIcons.Check, tr(R.string.selected), tint = scheme.primary)
+                        chosen -> Icon(AurixIcons.Check, tr(R.string.selected), tint = scheme.primary)
                         st == ProviderState.LOADING -> CircularProgressIndicator(Modifier.size(18.dp), color = scheme.onSurfaceVariant, strokeWidth = 2.dp)
                     }
                 }
@@ -1789,7 +1789,7 @@ private fun SearchAsPane(state: LyricsState, sources: List<LyricsSource>, onSear
             Modifier.fillMaxWidth().clickable { open = !open }.padding(horizontal = 16.dp, vertical = 11.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(PrismIcons.Search, null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
+            Icon(AurixIcons.Search, null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(tr(R.string.search_with_another_title), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
@@ -1802,12 +1802,12 @@ private fun SearchAsPane(state: LyricsState, sources: List<LyricsSource>, onSear
         }
         if (open) Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp)) {
             // The keyboard covers the pane's foot: its own key goes on to Artist, then searches.
-            com.aurix.studio.ui.components.PrismTextField(
+            com.aurix.studio.ui.components.AurixTextField(
                 title, { title = it }, Modifier.fillMaxWidth(), label = { Text(tr(R.string.title)) }, singleLine = true,
                 keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Next),
             )
             Spacer(Modifier.height(8.dp))
-            com.aurix.studio.ui.components.PrismTextField(
+            com.aurix.studio.ui.components.AurixTextField(
                 artist, { artist = it }, Modifier.fillMaxWidth(), label = { Text(tr(R.string.artist)) }, singleLine = true,
                 keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
                 keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = {
@@ -1816,11 +1816,11 @@ private fun SearchAsPane(state: LyricsState, sources: List<LyricsSource>, onSear
             )
             Spacer(Modifier.height(12.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (current != null) com.aurix.studio.ui.components.PrismTextButton(onClick = {
+                if (current != null) com.aurix.studio.ui.components.AurixTextButton(onClick = {
                     state.searchAgainAs("", "", sources); onSearched()
                 }) { Text(tr(R.string.use_the_song_s_own)) }
                 Spacer(Modifier.weight(1f))
-                com.aurix.studio.ui.components.PrismButton(enabled = title.isNotBlank(), onClick = {
+                com.aurix.studio.ui.components.AurixButton(enabled = title.isNotBlank(), onClick = {
                     state.searchAgainAs(title, artist, sources); onSearched()
                 }) { Text(tr(R.string.search)) }
             }
