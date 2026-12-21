@@ -88,7 +88,7 @@ class WidgetRenderTest {
         val o = com.aurix.studio.widget.WidgetOptions(background = com.aurix.studio.widget.WidgetBackground.WALLPAPER)
         val panel = context.getColor(R.color.widget_wallpaper_panel)
         val styles = listOf(
-            com.aurix.studio.widget.WidgetStyle.PRISM to (320 to 150), com.aurix.studio.widget.WidgetStyle.STRIP to (320 to 64),
+            com.aurix.studio.widget.WidgetStyle.AURIX to (320 to 150), com.aurix.studio.widget.WidgetStyle.STRIP to (320 to 64),
             com.aurix.studio.widget.WidgetStyle.GREEN to (320 to 64), com.aurix.studio.widget.WidgetStyle.APPLE to (320 to 150),
             com.aurix.studio.widget.WidgetStyle.DISC to (150 to 150),
         )
@@ -114,7 +114,7 @@ class WidgetRenderTest {
 
     private fun sheet(name: String, white: Boolean) {
         val shots = listOf(
-            render(R.layout.widget_prism, 320, 150, white),
+            render(R.layout.widget_aurix, 320, 150, white),
             render(R.layout.widget_strip, 320, 64, white),
             render(R.layout.widget_cover, 150, 150, white),
             render(R.layout.widget_disc, 150, 150, white),

@@ -31,18 +31,18 @@ class WidgetButtonColorTest {
 
     @Test fun yourColorTintsThePlayButtonAndProgress() {
         val blue = 0xFF2E7DFF.toInt()
-        val v = applied(WidgetStyle.PRISM, WidgetOptions(buttons = WidgetButtons.COLOR, buttonColor = blue))
+        val v = applied(WidgetStyle.AURIX, WidgetOptions(buttons = WidgetButtons.COLOR, buttonColor = blue))
         val play = v.findViewById<ImageView>(R.id.widget_play)
         assertEquals(blue, play.backgroundTintList?.defaultColor)
         assertEquals(blue, v.findViewById<ProgressBar>(R.id.widget_progress).progressTintList?.defaultColor)
         // White on a deep color, dark on a pale one.
         assertNotEquals(null, play.colorFilter)
-        val white = applied(WidgetStyle.PRISM, WidgetOptions(buttons = WidgetButtons.WHITE)).findViewById<ImageView>(R.id.widget_play)
+        val white = applied(WidgetStyle.AURIX, WidgetOptions(buttons = WidgetButtons.WHITE)).findViewById<ImageView>(R.id.widget_play)
         assertEquals(Color.WHITE, white.backgroundTintList?.defaultColor)
     }
 
     @Test fun asBeforeByDefault() {
-        val play = applied(WidgetStyle.PRISM, WidgetOptions()).findViewById<ImageView>(R.id.widget_play)
+        val play = applied(WidgetStyle.AURIX, WidgetOptions()).findViewById<ImageView>(R.id.widget_play)
         assertEquals(null, play.backgroundTintList)
     }
 }

@@ -24,22 +24,22 @@ class WidgetButtonScaleTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
 
     @Test fun scaleStaysOneAtBaseSizeAndGrowsWhenLarger() {
-        assertEquals(1f, Widgets.buttonScale(WidgetStyle.PRISM, 0, 0), 0.001f)
-        assertEquals(1f, Widgets.buttonScale(WidgetStyle.PRISM, 250, 110), 0.001f)
-        assertTrue(Widgets.buttonScale(WidgetStyle.PRISM, 250, 180) > 1.2f)
+        assertEquals(1f, Widgets.buttonScale(WidgetStyle.AURIX, 0, 0), 0.001f)
+        assertEquals(1f, Widgets.buttonScale(WidgetStyle.AURIX, 250, 110), 0.001f)
+        assertTrue(Widgets.buttonScale(WidgetStyle.AURIX, 250, 180) > 1.2f)
         assertTrue(Widgets.buttonScale(WidgetStyle.GREEN, 250, 120) > 1.4f)
         assertEquals(1f, Widgets.buttonScale(WidgetStyle.COVER, 110, 110), 0.001f)
         assertTrue(Widgets.buttonScale(WidgetStyle.COVER, 220, 220) > 1.4f)
         assertTrue(Widgets.buttonScale(WidgetStyle.DISC, 220, 220) > 1.4f)
-        assertTrue(Widgets.buttonScale(WidgetStyle.PRISM, 800, 800) <= 1.65f)
+        assertTrue(Widgets.buttonScale(WidgetStyle.AURIX, 800, 800) <= 1.65f)
     }
 
     @Test fun applyButtonScaleGrowsPlayButtonInRemoteViews() {
-        val base = RemoteViews(context.packageName, WidgetStyle.PRISM.layout).apply(context, FrameLayout(context))
+        val base = RemoteViews(context.packageName, WidgetStyle.AURIX.layout).apply(context, FrameLayout(context))
         val basePlay = base.findViewById<ImageView>(R.id.widget_play).layoutParams.width
 
-        val scaledRv = RemoteViews(context.packageName, WidgetStyle.PRISM.layout)
-        Widgets.applyButtonScale(context, scaledRv, WidgetStyle.PRISM, 1.4f)
+        val scaledRv = RemoteViews(context.packageName, WidgetStyle.AURIX.layout)
+        Widgets.applyButtonScale(context, scaledRv, WidgetStyle.AURIX, 1.4f)
         val scaled = scaledRv.apply(context, FrameLayout(context))
         val scaledPlay = scaled.findViewById<ImageView>(R.id.widget_play).layoutParams.width
 
