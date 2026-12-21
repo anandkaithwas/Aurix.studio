@@ -660,6 +660,8 @@ fun LibraryScreen(bottomPadding: Dp) {
                                         scope.launch { pager.animateScrollToPage(LibTab.HISTORY.ordinal) }
                                     }
                                 }
+                                // No Podcasts tile for now (to revisit in a later update); the tile stays in stored layouts.
+                                LibraryTile.PODCASTS -> Unit
                                 LibraryTile.TOGETHER -> tile("tile-together") { Crate(tr(R.string.listen_together), tr(R.string.with_friends_on_the_same_wi), PrismIcons.Groups) { nav.go(Routes.TOGETHER) } }
                                 LibraryTile.BLEND -> tile("tile-blend") { Crate(tr(R.string.blend), tr(R.string.a_playlist_of_two_tastes), PrismIcons.Blend) { nav.go(Routes.BLENDS) } }
                                 LibraryTile.RECOGNIZED -> tile("tile-recognized") { Crate(tr(R.string.recognized), tr(R.string.songs_found_by_listening), PrismIcons.Recognize) { nav.go(Routes.RECOGNIZED) } }
