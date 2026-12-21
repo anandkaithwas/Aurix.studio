@@ -79,14 +79,14 @@ enum class SettingsPageId(
         "recommendations_history", SettingsRootGroup.YOUR_MUSIC, tr(R.string.root_recommendations_history), AurixIcons.History,
         tr(R.string.recommendations_replay),
     ),
-    CAR("car", SettingsRootGroup.APP_DEVICES_DEVICES, tr(R.string.root_car), AurixIcons.Car, tr(R.string.devices_connections), tr(R.string.android_auto)),
+    CAR("car", SettingsRootGroup.APP_DEVICES, tr(R.string.root_car), AurixIcons.Car, tr(R.string.devices_connections), tr(R.string.android_auto)),
     SPEAKERS_TVS_BROWSER(
-        "speakers_tvs_browser", SettingsRootGroup.APP_DEVICES_DEVICES, tr(R.string.speakers_tvs_browser), AurixIcons.Cast,
+        "speakers_tvs_browser", SettingsRootGroup.APP_DEVICES, tr(R.string.speakers_tvs_browser), AurixIcons.Cast,
         // And what people call casting ("chromecast", "dlna", "sonos"…).
         tr(R.string.devices_connections), tr(R.string.aurix_connect_cast_remote_handoff) + " " + tr(R.string.cast_casting_google_cast_google_tv),
     ),
     ACCOUNTS_SHARING(
-        "accounts_sharing", SettingsRootGroup.APP_DEVICES_DEVICES, tr(R.string.root_accounts_sharing), AurixIcons.Groups,
+        "accounts_sharing", SettingsRootGroup.APP_DEVICES, tr(R.string.root_accounts_sharing), AurixIcons.Groups,
         listOf(tr(R.string.devices_connections), LAST_FM).joinToString(" "),
         tr(R.string.rich_presence_status) + " " + tr(R.string.lastfm_last_fm_scrobble_scrobbling),
     ),
