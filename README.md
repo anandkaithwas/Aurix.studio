@@ -60,8 +60,8 @@ Aurix.Studio walks you through this on the setting's page. It uses the permissio
 
 <table>
 <tr>
-<td width="25%"><img src="docs/screenshots/lyrics.jpg" alt="Word-by-word lyrics"></td>
-<td width="25%"><img src="docs/screenshots/immersive.jpg" alt="Theatre mode"></td>
+<td width="25%"><img src="docs/screenshots/aurix-lyrics-lock.png" alt="Word-by-word lyrics on the lock screen"></td>
+<td width="25%"><img src="docs/screenshots/aurix-lyrics-look.png" alt="Lyrics with the player's look"></td>
 <td width="50%">
 
 ### Lyrics, word by word
@@ -70,7 +70,7 @@ Lyrics from ten sources, with translations and pronunciation for languages like 
 </td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/sing.jpg" alt="Open Mic"></td>
+<td><img src="docs/screenshots/aurix-dj.png" alt="AI DJ in the queue"></td>
 <td><img src="docs/screenshots/aurix-mashup.png" alt="The mashup maker"></td>
 <td>
 
@@ -80,8 +80,8 @@ Lyrics from ten sources, with translations and pronunciation for languages like 
 </td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/home.jpg" alt="Home"></td>
-<td><img src="docs/screenshots/mix.jpg" alt="A Daily Wave"></td>
+<td><img src="docs/screenshots/aurix-queue.png" alt="The queue, with AI DJ"></td>
+<td><img src="docs/screenshots/aurix-dj-start.png" alt="Starting an AI DJ set"></td>
 <td>
 
 ### Mixes made on your phone
@@ -90,7 +90,7 @@ Daily Waves, new music from your artists, and a radio that keeps playing when yo
 </td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/recognize.jpg" alt="Song recognition"></td>
+<td><img src="docs/screenshots/aurix-pick.png" alt="Picking the two songs for a mashup"></td>
 <td><img src="docs/screenshots/aurix-video.png" alt="Video DJ"></td>
 <td>
 
@@ -100,8 +100,8 @@ Find out what song is playing around you. Then make two songs into one — each 
 </td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/player.jpg" alt="Now playing"></td>
-<td><img src="docs/screenshots/account.jpg" alt="Aurix.Studio Account"></td>
+<td><img src="docs/screenshots/aurix-player-look.png" alt="Now playing, with the player's look"></td>
+<td><img src="docs/screenshots/aurix-empty.png" alt="Aurix.Studio without an account"></td>
 <td>
 
 ### No account needed
@@ -114,11 +114,6 @@ Make playlists and save albums without signing in. Or sign in to sync your likes
 ### Aurix.Studio on your TV
 
 Big lyrics, music videos and Open Mic, with screens made for a remote. Your phone can act as the remote too, and sign the TV in for you.
-
-<p align="center">
-<img src="docs/screenshots/tv-home.jpg" width="49%" alt="Aurix.Studio TV's Home: Jump In and holiday mixes">
-<img src="docs/screenshots/tv-player.jpg" width="49%" alt="Aurix.Studio TV's full-screen player">
-</p>
 
 ### And more
 
@@ -137,7 +132,6 @@ Big lyrics, music videos and Open Mic, with screens made for a remote. Your phon
 | **Your language** | Aurix.Studio comes in 31 languages. They were translated by AI (Claude), so [corrections are welcome](CONTRIBUTING.md#translations). |
 | **Slower phones** | Lite mode is one switch that makes Aurix.Studio much lighter to run. |
 
-<img src="docs/screenshots/android-auto-lyrics.jpg" width="600" alt="Aurix.Studio on Android Auto, the sung line shown in place of the song title">
 
 > [!WARNING]
 > **Android Auto lyrics are for passengers and for use while parked only.** Do not read lyrics while driving. You can turn car lyrics off in Settings → Devices & connections → Android Auto, or with the lyrics button on the car's player.
