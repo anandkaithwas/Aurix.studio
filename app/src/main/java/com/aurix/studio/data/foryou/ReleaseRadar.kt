@@ -59,8 +59,8 @@ class ReleaseRadar(private val c: AppContainer) {
     /** A look round the artists is under way (the New releases page shows it). */
     val running: StateFlow<Boolean> = _running
 
-    /** It's been three days or more since the last look round (or there's never been one). */
-    fun due() = System.currentTimeMillis() - prefs.getLong(LAST_RUN, 0) > 3 * 86_400_000L
+    /** It's been half a day or more since the last look round (or there's never been one): new releases keep coming, so the round runs twice a day at most, not every three days. */
+    fun due() = System.currentTimeMillis() - prefs.getLong(LAST_RUN, 0) > 12 * 3_600_000L
 
     /** The releases worth showing as new: from the last [days] days, newest first. */
     suspend fun fresh(days: Int = 90): List<ReleaseEntity> {

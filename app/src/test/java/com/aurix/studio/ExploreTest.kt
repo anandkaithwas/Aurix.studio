@@ -72,7 +72,7 @@ class ExploreTest {
     }
 
     @Test fun searchsNewLineIsOfferedButNotPushedOnAnArrangedPage() {
-        assertEquals(SearchSection.EXPLORE, SearchSection.entries.last())
+        assertEquals(SearchSection.EXPLORE, SearchSection.entries.first())
         assertTrue("as a new install opens", SearchSection.EXPLORE in SearchSection.parse(null))
         assertFalse("an arranged list stays as it was", SearchSection.EXPLORE in SearchSection.parse("RECENT,ARTISTS,MOODS"))
     }

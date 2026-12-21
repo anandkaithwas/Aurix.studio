@@ -642,7 +642,7 @@ private fun Spotlight(item: AlbumItem, offline: Boolean, onOpen: () -> Unit) {
     val thisYear = remember { java.util.Calendar.getInstance().get(java.util.Calendar.YEAR) }
     FrostedPanel(Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp).fillMaxWidth(), onClick = onOpen) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Artwork(item.thumbnail, Modifier.size(112.dp), LocalUi.current.albumArt, size = 544)
+            Artwork(item.thumbnail, Modifier.size(95.dp), LocalUi.current.albumArt, size = 544)
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
                 Eyebrow(if (year == thisYear) tr(R.string.new_release) else tr(R.string.latest_release), color = MaterialTheme.colorScheme.primary)
@@ -707,7 +707,7 @@ private fun TopSongsGrid(songs: List<Song>, title: String, ready: Set<String>? =
                             .padding(vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Artwork(s.thumbnail, Modifier.size(48.dp), LocalUi.current.songArt, size = 226)
+                        Artwork(s.thumbnail, Modifier.size(41.dp), LocalUi.current.songArt, size = 226)
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(
@@ -880,7 +880,7 @@ private fun InfoSheet(page: ArtistPage, genre: String?, favorite: Boolean, onFav
     AurixSheet(onDismiss = onDismiss) {
         Column(Modifier.heightIn(max = 620.dp).verticalScroll(rememberScrollState()).padding(start = 22.dp, end = 22.dp, bottom = 28.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Artwork(page.thumbnail, Modifier.size(56.dp), CircleShape, size = 226, placeholderIcon = AurixIcons.Person)
+                Artwork(page.thumbnail, Modifier.size(48.dp), CircleShape, size = 226, placeholderIcon = AurixIcons.Person)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     Text(page.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)

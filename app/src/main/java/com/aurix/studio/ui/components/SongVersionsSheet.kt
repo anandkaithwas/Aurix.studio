@@ -233,7 +233,7 @@ private fun VersionRow(v: Song, tag: String?, current: Boolean, modifier: Modifi
         modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 22.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Artwork(v.thumbnail, Modifier.size(48.dp), shape = LocalUi.current.shape(6.dp), size = 120)
+        Artwork(v.thumbnail, Modifier.size(41.dp), shape = LocalUi.current.shape(6.dp), size = 120)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(v.title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)

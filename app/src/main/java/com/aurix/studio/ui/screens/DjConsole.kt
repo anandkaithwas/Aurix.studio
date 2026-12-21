@@ -148,8 +148,8 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
     val leftSong = if (s.leftPlays) s.current else other
     val rightSong = if (s.leftPlays) other else s.current
     Column(
-        modifier.widthIn(max = 560.dp).fillMaxWidth().clip(ui.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card)
-            .padding(horizontal = 12.dp, vertical = 14.dp).testTag("aiDjConsole"),
+        modifier.widthIn(max = 440.dp).fillMaxWidth().clip(ui.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card)
+            .padding(horizontal = 10.dp, vertical = 10.dp).testTag("aiDjConsole"),
         verticalArrangement = Arrangement.spacedBy(ui.gap(10.dp)),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -158,15 +158,15 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Deck(leftSong, s.leftPlays || live.blending, s, live, first, mirrored = false, Modifier.weight(1f))
-            Meters(s.leftPlays, live, first, second, Modifier.size(width = 24.dp, height = 104.dp))
+            Meters(s.leftPlays, live, first, second, Modifier.size(width = 20.dp, height = 80.dp))
             Deck(rightSong, !s.leftPlays || live.blending, s, live, second, mirrored = true, Modifier.weight(1f))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Reading(s.readings[leftSong?.id], Arrangement.Start, Modifier.weight(1f))
             Reading(s.readings[rightSong?.id], Arrangement.End, Modifier.weight(1f))
         }
-        Scope(live, if (s.leftPlays) first else second, Modifier.fillMaxWidth().height(50.dp))
-        Crossfader(s.leftPlays, live, first, second, enabled = other != null, onAcross = act.next, Modifier.padding(horizontal = 28.dp).fillMaxWidth().height(48.dp))
+        Scope(live, if (s.leftPlays) first else second, Modifier.fillMaxWidth().height(36.dp))
+        Crossfader(s.leftPlays, live, first, second, enabled = other != null, onAcross = act.next, Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(36.dp))
         if (s.idle) StartKey(s.start == DjStart.FINDING, first, act.start)
         else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Key(AurixIcons.Previous, tr(R.string.widget_previous), true, Studio.KEY, Studio.INK, Modifier.weight(1f), act.previous)
@@ -218,7 +218,7 @@ private fun ReadyTitle(s: DjScreenState, modifier: Modifier) {
 private fun StartKey(finding: Boolean, lamp: Color, onClick: () -> Unit) {
     val ink = if (finding) Studio.INK else Studio.inkOn(lamp)
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 60.dp).clip(LocalUi.current.tile).background(if (finding) Studio.KEY else lamp)
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(LocalUi.current.tile).background(if (finding) Studio.KEY else lamp)
             .clickable(enabled = !finding, role = Role.Button, onClick = onClick).testTag("aiDjStart")
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
@@ -421,10 +421,10 @@ private fun Crossfader(leftPlays: Boolean, live: DjLive, first: Color, second: C
 @Composable
 private fun Key(icon: ImageVector, name: String, enabled: Boolean, fill: Color, ink: Color, modifier: Modifier, onClick: () -> Unit) {
     Box(
-        modifier.alpha(if (enabled) 1f else 0.45f).height(56.dp).clip(LocalUi.current.tile).background(fill)
+        modifier.alpha(if (enabled) 1f else 0.45f).height(42.dp).clip(LocalUi.current.tile).background(fill)
             .clickable(enabled = enabled, onClickLabel = name, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) { Icon(icon, name, Modifier.size(28.dp), tint = ink) }
+    ) { Icon(icon, name, Modifier.size(22.dp), tint = ink) }
 }
 
 /** One of the set's shapes, drawn as the line the energy follows. */

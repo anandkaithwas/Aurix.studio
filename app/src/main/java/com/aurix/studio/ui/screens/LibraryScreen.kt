@@ -1079,7 +1079,7 @@ private fun RearrangePlaylists(playlists: List<com.aurix.studio.data.model.Brows
             verticalAlignment = Alignment.CenterVertically,
         ) {
             com.aurix.studio.ui.components.Artwork(
-                c.covers.art(p), Modifier.size(44.dp), ui.albumArt, size = 226,
+                c.covers.art(p), Modifier.size(37.dp), ui.albumArt, size = 226,
                 placeholderIcon = AurixIcons.QueueMusic,
             )
             Spacer(Modifier.width(12.dp))
@@ -1114,7 +1114,7 @@ private fun Crate(title: String, subtitle: String, icon: ImageVector, art: Strin
             .combinedClickable(onClick = onClick, onLongClick = onLongClick).padding(14.dp),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
-        if (art != null) com.aurix.studio.ui.components.Artwork(art, Modifier.size(36.dp), ui.smallArt, size = 226)
+        if (art != null) com.aurix.studio.ui.components.Artwork(art, Modifier.size(31.dp), ui.smallArt, size = 226)
         else Icon(icon, null, Modifier.size(26.dp), tint = if (lead) studio.lamp(scheme.primary) else scheme.onSurface)
         Column(Modifier.padding(top = 14.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium, color = if (lead) studio.INK else scheme.onSurface)

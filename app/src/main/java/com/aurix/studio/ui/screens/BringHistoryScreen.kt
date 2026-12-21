@@ -485,7 +485,7 @@ private fun ReviewCard(m: ImportMatchEntity) {
 private fun CandidateRow(s: Song, onPlay: () -> Unit, onPick: () -> Unit) {
     val ui = LocalUi.current
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Artwork(s.thumbnail, Modifier.size(48.dp).clickable(onClick = onPlay), ui.smallArt, size = 120)
+        Artwork(s.thumbnail, Modifier.size(41.dp).clickable(onClick = onPlay), ui.smallArt, size = 120)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(s.title, style = MaterialTheme.typography.bodyLarge, maxLines = 2)

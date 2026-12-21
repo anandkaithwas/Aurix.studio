@@ -304,7 +304,7 @@ fun SongRowLayout(
             }
         }
         // The cover picked for it or its album (#305), else its own.
-        Artwork(com.aurix.studio.data.PlaylistCovers.artOf(song), Modifier.size(48.dp), art, size = 226)
+        Artwork(com.aurix.studio.data.PlaylistCovers.artOf(song), Modifier.size(41.dp), art, size = 226)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             // The playing song's title is written in split light (deeper on light backgrounds), beside the spectrum bars;
@@ -1094,7 +1094,7 @@ internal fun PickerRow(
             .padding(start = 20.dp, end = if (ticked != null) 8.dp else 20.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Artwork(art, Modifier.size(46.dp), com.aurix.studio.ui.theme.LocalUi.current.smallArt, size = 120, placeholderIcon = AurixIcons.QueueMusic)
+        Artwork(art, Modifier.size(39.dp), com.aurix.studio.ui.theme.LocalUi.current.smallArt, size = 120, placeholderIcon = AurixIcons.QueueMusic)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)

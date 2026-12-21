@@ -464,7 +464,7 @@ fun BlendScreen(who: String, bottomPadding: Dp) {
                 Modifier.fillMaxWidth().clickable { c.player.playTapped(songs, i, source) }.padding(horizontal = 20.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Artwork(songs[i].thumbnail, Modifier.size(48.dp), LocalUi.current.art, placeholderIcon = AurixIcons.Song)
+                Artwork(songs[i].thumbnail, Modifier.size(41.dp), LocalUi.current.art, placeholderIcon = AurixIcons.Song)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(s.song.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)

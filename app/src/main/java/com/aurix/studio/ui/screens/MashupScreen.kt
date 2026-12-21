@@ -237,7 +237,7 @@ private fun Slot(song: Song?, name: String, lamp: Color, enabled: Boolean, modif
     ) {
         Box(Modifier.fillMaxWidth().widthIn(max = 260.dp).aspectRatio(1f).clip(ui.key).background(Studio.WELL).border(2.dp, if (song != null) lamp else Studio.EDGE, ui.key), contentAlignment = Alignment.Center) {
             if (song != null) Artwork(LocalContainer.current.covers.art(song), Modifier.fillMaxSize(), shape = ui.key)
-            else Icon(AurixIcons.Add, null, Modifier.size(34.dp), tint = lamp)
+            else Icon(AurixIcons.Add, null, Modifier.size(29.dp), tint = lamp)
         }
         Text(song?.title ?: name, style = MaterialTheme.typography.titleSmall, color = Studio.INK, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(song?.artistText ?: "", style = MaterialTheme.typography.bodySmall, color = Studio.QUIET, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -576,7 +576,7 @@ private fun PickRow(s: Song, pick: MashupPick? = null, onClick: () -> Unit) {
         Modifier.fillMaxWidth().clip(ui.key).clickable(role = Role.Button, onClick = onClick).testTag("pick-${s.id}").padding(vertical = ui.gap(7.dp), horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Artwork(LocalContainer.current.covers.art(s), Modifier.size(48.dp), shape = ui.songArt)
+        Artwork(LocalContainer.current.covers.art(s), Modifier.size(41.dp), shape = ui.songArt)
         Column(Modifier.weight(1f)) {
             Text(s.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(s.artistText, style = MaterialTheme.typography.bodySmall, color = faint, maxLines = 1, overflow = TextOverflow.Ellipsis)

@@ -769,6 +769,7 @@ private fun AurixRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                         composable(Routes.EQ) { ScreenBackdrop(BackdropScreen.SETTINGS) { EqualizerScreen(bottomPadding) } }
                         composable(Routes.DJ) { ScreenBackdrop(BackdropScreen.HOME) { DjScreen(bottomPadding) } }
                         composable(Routes.MASHUP) { ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.MashupScreen(bottomPadding) } }
+                        composable(Routes.YOUTUBE) { ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.YouTubeScreen(bottomPadding) } }
                         composable(
                             Routes.VIDEO_DJ,
                             arguments = listOf(androidx.navigation.navArgument("mashup") { type = androidx.navigation.NavType.StringType; nullable = true }),

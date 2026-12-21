@@ -340,7 +340,7 @@ private fun ReleaseRow(r: ReleaseEntity, today: LocalDate, onClick: () -> Unit) 
         Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Artwork(r.thumbnail, Modifier.size(60.dp), LocalUi.current.albumArt, placeholderIcon = AurixIcons.Album)
+        Artwork(r.thumbnail, Modifier.size(51.dp), LocalUi.current.albumArt, placeholderIcon = AurixIcons.Album)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(r.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -372,7 +372,7 @@ fun ExclusionsScreen(bottomPadding: Dp) {
             }
             items(list, key = { "$title:${it.id}" }) { e ->
                 Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Artwork(e.thumbnail, Modifier.size(44.dp), if (artists) LocalUi.current.artistArt else LocalUi.current.songArt, placeholderIcon = AurixIcons.Song)
+                    Artwork(e.thumbnail, Modifier.size(37.dp), if (artists) LocalUi.current.artistArt else LocalUi.current.songArt, placeholderIcon = AurixIcons.Song)
                     Spacer(Modifier.width(12.dp))
                     Text(e.name, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     AurixTextButton({ bring(e) }) { Text(tr(R.string.bring_back)) }

@@ -268,7 +268,7 @@ private fun NowPlayingCard(song: Song?, caption: String) {
         Modifier.fillMaxWidth().pane(ui.card).padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Artwork(song?.thumbnail, Modifier.size(72.dp), ui.art, size = 300)
+        Artwork(song?.thumbnail, Modifier.size(61.dp), ui.art, size = 300)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Eyebrow(caption)
@@ -281,7 +281,7 @@ private fun NowPlayingCard(song: Song?, caption: String) {
 @Composable
 private fun QueueLine(song: Song) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Artwork(song.thumbnail, Modifier.size(40.dp), LocalUi.current.smallArt, size = 120)
+        Artwork(song.thumbnail, Modifier.size(34.dp), LocalUi.current.smallArt, size = 120)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(song.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)

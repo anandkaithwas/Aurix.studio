@@ -295,6 +295,7 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
                 // #372: the tiles in YouTube's own order, by kind: is a first page of playlists how YouTube sent it?
                 fresh.speedDialOrderLine(owner),
         )
+        shelfIds.edit().putLong("last_load", System.currentTimeMillis()).apply()
         c.languages.home(fresh + kept, own.await()).also { homeShelfCache.value = it }
     }
     // The last Home (from this session, else kept on the phone) shows until the new one is in: no spinner at start.
@@ -332,6 +333,14 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     // fetched again on the way back and the sections popped out and in, pushing everything under them.
     // Kept across tab switches, so the session's Quick picks aren't made again on the way back to Home.
     var refreshes by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableIntStateOf(0) }
+    // Keep Home searching the web: a feed loaded over an hour ago (the app can stay open for days) is refreshed on
+    // the way in, exactly as a pull to refresh does — new shelves, new quick picks, a fresh look round for releases.
+    LaunchedEffect(Unit) {
+        val last = shelfIds.getLong("last_load", 0)
+        if (last > 0 && System.currentTimeMillis() - last > 3_600_000L && c.network.isOnline()) {
+            standInPicks.value = emptyList(); earlyPicks.value = null; refreshes++; home.reload(true); moods.reload(true)
+        }
+    }
     val seed = recent.firstOrNull()?.takeIf { picks == null && home.state is Load.Ok }
     val standIn by produceState(standInPicks.value, seed?.id, refreshes) {
         // One stand-in per session (a pull to refresh asks again): each new play swapped the whole section before.
@@ -684,7 +693,7 @@ private fun HomeFeatureTiles() {
     data class Tile(val tag: String, val title: String, val sub: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val from: Color, val to: Color, val route: String)
     val tiles = listOf(
         Tile("homeTileDj", tr(R.string.dj_screen_title), tr(R.string.home_tile_dj_sub), AurixIcons.Turntable, Color(0xFF7C3AED), Color(0xFF3B1163), Routes.DJ),
-        Tile("homeTileYoutube", tr(R.string.youtube), tr(R.string.home_tile_youtube_sub), AurixIcons.Play, Color(0xFFDC2626), Color(0xFF7F1D1D), Routes.SEARCH),
+        Tile("homeTileYoutube", tr(R.string.youtube), tr(R.string.home_tile_youtube_sub), AurixIcons.Play, Color(0xFFDC2626), Color(0xFF7F1D1D), Routes.YOUTUBE),
         Tile("homeTileEq", tr(R.string.equalizer), tr(R.string.home_tile_eq_sub), AurixIcons.Equalizer, Color(0xFF059669), Color(0xFF064E3B), Routes.EQ),
         Tile("homeTileMashup", tr(R.string.mashup_title), tr(R.string.home_tile_mashup_sub), AurixIcons.Headphones, Color(0xFFF59E0B), Color(0xFF7C3AED), Routes.MASHUP),
     )
@@ -1078,7 +1087,7 @@ private fun GreetingSection(cfg: HomeSectionConfig, recent: List<Song>) {
                         if (t.icon != null) Box(Modifier.size(width = 48.dp, height = 62.dp).padding(start = 6.dp), contentAlignment = Alignment.Center) {
                             Icon(t.icon, null, Modifier.size(24.dp), tint = scheme.primary)
                         }
-                        else Artwork(t.image, Modifier.size(62.dp), androidx.compose.ui.graphics.RectangleShape, size = 226)
+                        else Artwork(t.image, Modifier.size(53.dp), androidx.compose.ui.graphics.RectangleShape, size = 226)
                         Text(
                             t.title, Modifier.padding(start = if (t.icon != null) 4.dp else 12.dp, end = 10.dp), style = MaterialTheme.typography.labelLarge,
                             maxLines = 2, overflow = TextOverflow.Ellipsis,

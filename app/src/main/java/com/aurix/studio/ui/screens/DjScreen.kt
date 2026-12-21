@@ -315,7 +315,7 @@ private fun Quiet(text: String, modifier: Modifier = Modifier) = Text(text, modi
 @Composable
 private fun SongLine(song: Song, reading: DjReading?) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Artwork(LocalContainer.current.covers.art(song), Modifier.size(52.dp), shape = LocalUi.current.songArt)
+        Artwork(LocalContainer.current.covers.art(song), Modifier.size(44.dp), shape = LocalUi.current.songArt)
         Column(Modifier.weight(1f)) {
             Text(song.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(

@@ -5852,4 +5852,8 @@
     <string name="studio_hub">Studio</string>
     <string name="playback_controls">Playback &amp; controls</string>
     <string name="app_and_devices">App &amp; devices</string>
+    <string name="yt_trending">Trending</string>
+    <string name="yt_new">New</string>
+    <string name="yt_live">Live</string>
+    <string name="videos_none">No videos right now. Try again in a moment.</string>
 </resources>
