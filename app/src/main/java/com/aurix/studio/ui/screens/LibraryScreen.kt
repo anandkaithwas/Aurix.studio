@@ -660,8 +660,6 @@ fun LibraryScreen(bottomPadding: Dp) {
                                         scope.launch { pager.animateScrollToPage(LibTab.HISTORY.ordinal) }
                                     }
                                 }
-                                // Home's Podcasts button turned off (#28): Podcasts lives here instead.
-                                LibraryTile.PODCASTS -> if (!settings.home.podcastsButton) tile("tile-podcasts") { Crate(tr(R.string.podcasts), tr(R.string.shows_and_episodes), PrismIcons.Podcasts) { nav.go(Routes.PODCASTS) } }
                                 LibraryTile.TOGETHER -> tile("tile-together") { Crate(tr(R.string.listen_together), tr(R.string.with_friends_on_the_same_wi), PrismIcons.Groups) { nav.go(Routes.TOGETHER) } }
                                 LibraryTile.BLEND -> tile("tile-blend") { Crate(tr(R.string.blend), tr(R.string.a_playlist_of_two_tastes), PrismIcons.Blend) { nav.go(Routes.BLENDS) } }
                                 LibraryTile.RECOGNIZED -> tile("tile-recognized") { Crate(tr(R.string.recognized), tr(R.string.songs_found_by_listening), PrismIcons.Recognize) { nav.go(Routes.RECOGNIZED) } }

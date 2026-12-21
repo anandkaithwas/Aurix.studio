@@ -87,7 +87,7 @@ class HomeLibraryPageTest : HomePagesHarness() {
         assertEquals(SettingsTags.ROW_CHOICE, typeOf(recentShows))
         assertEquals(RecentShows.SONGS.label, valueOf(recentShows))
         assertEquals(SettingsTags.ROW_PICK, typeOf(topButtons))
-        assertEquals(TopButtons.BOTH.label, valueOf(topButtons))
+        assertEquals(TopButtons.CUSTOMIZE.label, valueOf(topButtons))
         assertEquals(SettingsTags.ROW_LINK, typeOf(arrangeSearch))
         assertEquals(SettingsTags.ROW_LINK, typeOf(tiles))
         assertEquals(SettingsTags.ROW_PICK, typeOf(view))
@@ -112,11 +112,9 @@ class HomeLibraryPageTest : HomePagesHarness() {
         // recent_shows
         choose(recentShows, RecentShows.COLLECTIONS.label)
         until("recent_shows") { it.behavior.recentShows == RecentShows.COLLECTIONS }
-        // home_podcasts_button, home_customize_top_button: one pick of four.
-        pick(topButtons, TopButtons.PODCASTS.label)
-        until("home_customize_top_button") { it.home.podcastsButton && !it.home.customizeTopButton }
+        // home_customize_top_button: one pick of two (the Podcasts button is removed for now).
         pick(topButtons, TopButtons.NONE.label)
-        until("home_podcasts_button") { !it.home.podcastsButton && !it.home.customizeTopButton }
+        until("home_customize_top_button") { !it.home.podcastsButton && !it.home.customizeTopButton }
         assertEquals(TopButtons.NONE.label, valueOf(topButtons))
 
         // search_keyboard
@@ -232,7 +230,7 @@ class HomeLibraryPageTest : HomePagesHarness() {
         assertTrue(lines.toString(), lines.any { it.startsWith("$fullWidth: ${FullWidthPictures.ALBUMS_AND_PLAYLISTS.label} → ${FullWidthPictures.PLAYLISTS.label}") })
         until("the reset") { it.behavior == d.behavior && it.view == d.view }
         until("the reset") {
-            it.home.continueLine == d.home.continueLine && it.home.podcastsButton == d.home.podcastsButton && it.searchKeyboard == d.searchKeyboard &&
+            it.home.continueLine == d.home.continueLine && it.home.customizeTopButton == d.home.customizeTopButton && it.searchKeyboard == d.searchKeyboard &&
                 it.searchSections == d.searchSections && it.library.tiles == d.library.tiles &&
                 it.library.views == d.library.views && it.library.columns == d.library.columns && it.library.subtitles == d.library.subtitles &&
                 it.library.startTab == d.library.startTab && it.mergeLikedVideos == d.mergeLikedVideos && it.playlistHeroCover == d.playlistHeroCover

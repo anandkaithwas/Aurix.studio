@@ -5,24 +5,21 @@ import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.data.prefs.SettingsRepository
 import com.aurix.studio.tr
 
-/** The round buttons at the top of Home (1.8.0): Podcasts and Customize as one choice. */
+/**
+ * The round buttons at the top of Home (1.8.0): Customize as one choice. The Podcasts button that shared this
+ * choice is removed for now (to revisit in a later update); its stored switch is left at false by these values but
+ * the setting itself stays, so nothing stored breaks.
+ */
 enum class TopButtons(val label: String) {
-    BOTH(tr(R.string.podcasts_and_customize)), PODCASTS(tr(R.string.podcasts)), CUSTOMIZE(tr(R.string.customize)), NONE(tr(R.string.none))
+    CUSTOMIZE(tr(R.string.customize)), NONE(tr(R.string.none))
 }
 
 /** Home & Library's merged choices, over the settings Prism already keeps (homePodcastsButton, homeCustomizeTopButton). */
 object HomeChoices {
-    fun topButtons(s: AppSettings): TopButtons = when {
-        s.home.podcastsButton && s.home.customizeTopButton -> TopButtons.BOTH
-        s.home.podcastsButton -> TopButtons.PODCASTS
-        s.home.customizeTopButton -> TopButtons.CUSTOMIZE
-        else -> TopButtons.NONE
-    }
+    fun topButtons(s: AppSettings): TopButtons = if (s.home.customizeTopButton) TopButtons.CUSTOMIZE else TopButtons.NONE
 
     /** homePodcastsButton, homeCustomizeTopButton. */
     fun topButtonsValues(t: TopButtons): Pair<Boolean, Boolean> = when (t) {
-        TopButtons.BOTH -> true to true
-        TopButtons.PODCASTS -> true to false
         TopButtons.CUSTOMIZE -> false to true
         TopButtons.NONE -> false to false
     }

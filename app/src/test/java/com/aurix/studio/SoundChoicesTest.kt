@@ -152,8 +152,8 @@ class SoundChoicesTest {
 
     @Test fun homeTopButtonsFollowBothSwitches() {
         fun s(p: Boolean, cz: Boolean) = base.copy(home = base.home.copy(podcastsButton = p, customizeTopButton = cz))
-        assertEquals(com.aurix.studio.ui.screens.TopButtons.BOTH, com.aurix.studio.ui.screens.HomeChoices.topButtons(s(true, true)))
-        assertEquals(com.aurix.studio.ui.screens.TopButtons.PODCASTS, com.aurix.studio.ui.screens.HomeChoices.topButtons(s(true, false)))
+        assertEquals(com.aurix.studio.ui.screens.TopButtons.CUSTOMIZE, com.aurix.studio.ui.screens.HomeChoices.topButtons(s(true, true)))
+        assertEquals(com.aurix.studio.ui.screens.TopButtons.NONE, com.aurix.studio.ui.screens.HomeChoices.topButtons(s(true, false)))
         assertEquals(com.aurix.studio.ui.screens.TopButtons.CUSTOMIZE, com.aurix.studio.ui.screens.HomeChoices.topButtons(s(false, true)))
         assertEquals(com.aurix.studio.ui.screens.TopButtons.NONE, com.aurix.studio.ui.screens.HomeChoices.topButtons(s(false, false)))
         for (t in com.aurix.studio.ui.screens.TopButtons.entries) {

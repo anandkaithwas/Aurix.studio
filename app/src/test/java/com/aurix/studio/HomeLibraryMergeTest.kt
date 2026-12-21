@@ -99,13 +99,13 @@ class HomeLibraryMergeTest {
         assertEquals(FullWidthPictures.of(d.playlistHeroCover, d.view.albumHeroCover), d.fullWidthPictures)
     }
 
-    /** Buttons at the top of Home (one choice since 1.8.0, a pick sheet now): 4 combinations. */
+    /** Buttons at the top of Home: Customize or none (the Podcasts button is removed for now). */
     @Test fun topButtonsKeepBothSwitches() {
         val d = AppSettings()
         for (podcasts in both) for (customize in both) {
             val merged = HomeChoices.topButtons(d.copy(home = d.home.copy(podcastsButton = podcasts, customizeTopButton = customize)))
-            assertEquals(podcasts to customize, HomeChoices.topButtonsValues(merged))
+            assertEquals(false to customize, HomeChoices.topButtonsValues(merged))
         }
-        assertEquals(4, TopButtons.entries.size)
+        assertEquals(2, TopButtons.entries.size)
     }
 }
