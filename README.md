@@ -17,10 +17,10 @@ Lyrics that light up word by word, mixes made on your phone, and no ads or track
 [What's new](../../releases/latest) · [All changes](CHANGELOG.md)
 
 
-<img src="docs/screenshots/home.jpg" width="24%" alt="Home with shortcuts and Aurix Mixes">
-<img src="docs/screenshots/player.jpg" width="24%" alt="Now playing, colored by the album art">
-<img src="docs/screenshots/lyrics.jpg" width="24%" alt="Lyrics that light up word by word">
-<img src="docs/screenshots/sing.jpg" width="24%" alt="Open Mic: the voice taken out of the song">
+<img src="docs/screenshots/aurix-dj.png" width="24%" alt="AI DJ at work in the queue">
+<img src="docs/screenshots/aurix-mashup.png" width="24%" alt="The mashup maker: two songs, one track">
+<img src="docs/screenshots/aurix-video.png" width="24%" alt="Video DJ: clips cut to the mashup's beat">
+<img src="docs/screenshots/aurix-lock.png" width="24%" alt="The lock screen player">
 
 </div>
 
@@ -47,18 +47,14 @@ The optional lock screen player needs a permission called "Display over other ap
 
 Aurix.Studio walks you through this on the setting's page. It uses the permission only to bring its player up on your lock screen, and never draws over other apps.
 
-## New in 1.8.7
+## Aurix.Studio highlights
 
-It just plays: this release is about the song you picked playing, and playing on.
-
-- **No more skips from a network hiccup:** Aurix.Studio tries again from the same place, and waits when the phone is offline.
-- **"This song can't be played" on one Wi-Fi network:** Aurix.Studio tries another way and remembers what worked there.
-- **Is playback working?** A check in Settings → Backup & about that says, in plain words, what works on your phone and network.
-- **The right lyrics:** another song's lyrics are refused, and missing lyrics come back sooner.
-- **Keep lyrics showing:** the line being sung stays over full-screen Live Loops.
-- **Lighter:** the open player asks less of the phone's processor.
-
-Everything is worked out on your phone. See every change in the [changelog](CHANGELOG.md).
+- **AI DJ tab:** a dedicated screen for DJ mode — start a set, reshuffle it, and watch what's coming up, blended on the beat.
+- **Mashup maker:** two songs become one on your phone — voices separated, tempo and key brought together, each voice laid over the other's music. **Video DJ** then cuts your own clips and photos to the mashup's bars.
+- **Studio home:** the Listen. Remix. Mix. front door, with AI DJ, YouTube, AI Equalizer and Mashups a tap away.
+- **Regrouped settings:** four Aurix groups — Studio, Playback & controls, Your Music, App & devices.
+- **More fonts:** Inter, Montserrat, DM Sans, Space Grotesk, Sora and Playfair Display join the typefaces in Style Studio → Type Desk (all SIL OFL).
+- **Steady playback:** no more skips from a network hiccup, the right lyrics, and a lighter player.
 
 ## What Aurix.Studio does
 
@@ -75,7 +71,7 @@ Lyrics from ten sources, with translations and pronunciation for languages like 
 </tr>
 <tr>
 <td><img src="docs/screenshots/sing.jpg" alt="Open Mic"></td>
-<td><img src="docs/screenshots/dj.jpg" alt="AI DJ in the queue"></td>
+<td><img src="docs/screenshots/aurix-mashup.png" alt="The mashup maker"></td>
 <td>
 
 ### Open Mic and AI DJ
@@ -95,11 +91,11 @@ Daily Waves, new music from your artists, and a radio that keeps playing when yo
 </tr>
 <tr>
 <td><img src="docs/screenshots/recognize.jpg" alt="Song recognition"></td>
-<td><img src="docs/screenshots/podcasts.jpg" alt="Podcasts"></td>
+<td><img src="docs/screenshots/aurix-video.png" alt="Video DJ"></td>
 <td>
 
-### Find songs, and podcasts too
-Find out what song is playing around you. Listen to podcasts with speed control, skip buttons, and a memory of where you stopped.
+### Find songs, and make mashups
+Find out what song is playing around you. Then make two songs into one — each voice over the other's music — and cut a video of your own clips and photos to its beat.
 
 </td>
 </tr>
