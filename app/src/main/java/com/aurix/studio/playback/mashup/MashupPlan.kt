@@ -139,7 +139,11 @@ class MashupPlan(val songs: Pair<MashupSong, MashupSong>, val blocks: List<Mashu
             return out
         }
 
-        /** The songs turn about, each at its own speed. */
+        /**
+         * The songs take turns at their own speed, as a medley goes: the first song's sung sections in their own order
+         * (its story, not its highlights shuffled — the way the album mashups this is modelled on run), then the
+         * second's, then the first's best part to end on. Each hand-over overlaps in the rendering (see MashupRender).
+         */
         private fun turns(x: MashupSong, y: MashupSong, sx: List<Int>, sy: List<Int>, p: Int, length: MashupLength): List<MashupBlock> {
             val out = ArrayList<MashupBlock>()
             fun add(first: Boolean, at: Int) {
@@ -152,8 +156,22 @@ class MashupPlan(val songs: Pair<MashupSong, MashupSong>, val blocks: List<Mashu
                 add(true, hx); add(false, hy)
                 return out
             }
-            var i = 0
-            while (out.sumOf { it.seconds } < length.seconds * 0.9) { add(true, sx[i % sx.size]); add(false, sy[i % sy.size]); i++ }
+            fun journey(first: Boolean, sections: List<Int>, until: Double) {
+                for (at in sections) {
+                    val s = if (first) x else y
+                    val bars = if (s.grid.runs(at, p * 2)) p * 2 else p
+                    if (out.sumOf { it.seconds } + bars * s.grid.barSec > until) break
+                    add(first, at)
+                }
+            }
+            journey(true, sx, length.seconds * 0.42)
+            if (out.none { it.part == Part.FIRST }) add(true, hookOf(x, sx, p))
+            val before = out.size
+            journey(false, sy, length.seconds * 0.88)
+            if (out.size == before) add(false, hookOf(y, sy, p))
+            // The first song's best part to end on, as in a weave.
+            val hx = hookOf(x, sx, p)
+            out += MashupBlock(Part.FIRST, hx, -1, if (x.grid.runs(hx, p * 2)) p * 2 else p, x.grid.barSec)
             return out
         }
 

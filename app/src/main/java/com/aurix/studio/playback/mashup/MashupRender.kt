@@ -14,9 +14,16 @@ class MashupRender(private val plan: MashupPlan, first: StemSource, second: Stem
     /** How loud a song's music and voice are from [at] (s) on. */
     private class Level(val at: Double, val music: Float, val voice: Float)
 
-    /** A stretch of the mashup in which a song plays straight on. */
-    private inner class Run(val from: Double, val to: Double, val beat: Double, val levels: List<Level>, src: StemSource, up: Int, val gain: Float, at: (Double) -> Double) {
-        private val begin = (from - beat).coerceAtLeast(0.0)
+    /** A moment where a level actually changes (entries stand a step apart with the same levels between changes). */
+    private class Change(val at: Double, val wasMusic: Float, val goesMusic: Float, val wasVoice: Float, val goesVoice: Float)
+
+    /**
+     * A stretch of the mashup in which a song plays straight on. [bar] is its bar length: a hand-over overlaps for a
+     * bar, the way the mashups this is modelled on blend — the incoming song is already sounding under the outgoing
+     * one's last bar, instead of starting when it stops.
+     */
+    private inner class Run(val from: Double, val to: Double, val beat: Double, val bar: Double, val levels: List<Level>, src: StemSource, up: Int, val gain: Float, at: (Double) -> Double) {
+        private val begin = (from - bar).coerceAtLeast(0.0)
         private val sound = Stretch(src, begin, up, RATE, at)
         val firstFrame = (begin * RATE).toLong()
         val lastFrame = ((to + beat) * RATE).toLong()
@@ -41,9 +48,6 @@ class MashupRender(private val plan: MashupPlan, first: StemSource, second: Stem
 
         private var now = 0
 
-        /** A moment where a level actually changes (entries stand a step apart with the same levels between changes). */
-        private class Change(val at: Double, val wasMusic: Float, val goesMusic: Float, val wasVoice: Float, val goesVoice: Float)
-
         private val changes: List<Change> = levels.indices.filter { it > 0 && (levels[it].music != levels[it - 1].music || levels[it].voice != levels[it - 1].voice) }
             .map { Change(levels[it].at, levels[it - 1].music, levels[it].music, levels[it - 1].voice, levels[it].voice) }
         private var changeIdx = 0
@@ -60,21 +64,24 @@ class MashupRender(private val plan: MashupPlan, first: StemSource, second: Stem
             fun value(l: Level) = if (music) l.music else l.voice
             fun between(was: Float, goes: Float, x: Double) = (was * cos(x * PI / 2) + goes * sin(x * PI / 2)).toFloat()
             while (changeIdx < changes.size && changes[changeIdx].at <= t) changeIdx++
-            // The next change, a beat early: music either way, a voice only when it is coming in.
+            // The next change, early: music over the bar before it (either way), a voice only when it is coming in,
+            // over the beat before it.
             changes.getOrNull(changeIdx)?.let { nxt ->
                 val was = if (music) nxt.wasMusic else nxt.wasVoice
                 val goes = if (music) nxt.goesMusic else nxt.goesVoice
-                if (t >= nxt.at - beat && (music || goes > was)) {
+                val lead = if (music) bar else beat
+                if (t >= nxt.at - lead && (music || goes > was)) {
                     val end = if (music) nxt.at else nxt.at - beat / 2
-                    return between(was, goes, ((t - (nxt.at - beat)) / (end - (nxt.at - beat))).coerceIn(0.0, 1.0))
+                    return between(was, goes, ((t - (nxt.at - lead)) / (end - (nxt.at - lead))).coerceIn(0.0, 1.0))
                 }
             }
             val cur = value(levels[now])
             if (now == 0) {
                 val at = levels[0].at
                 if (at > 0 && cur > 0f && t < at) {
+                    val lead = if (music) bar else beat
                     val end = if (music) at else at - beat / 2
-                    return between(0f, cur, ((t - (at - beat)) / (end - (at - beat))).coerceIn(0.0, 1.0))
+                    return between(0f, cur, ((t - (at - lead)) / (end - (at - lead))).coerceIn(0.0, 1.0))
                 }
                 return cur
             }
@@ -119,11 +126,12 @@ class MashupRender(private val plan: MashupPlan, first: StemSource, second: Stem
         var next = -1
         var t = 0.0
         var beat = 0.5
+        var bar = 2.0
         fun close() {
             if (marks.isEmpty()) return
             val m = marks.toDoubleArray(); val s = bars.toDoubleArray()
             levels += Level(m.last(), 0f, 0f)
-            out += Run(m.first(), m.last(), beat, levels.toList(), src, up, gain) { x -> along(m, s, x) }
+            out += Run(m.first(), m.last(), beat, bar, levels.toList(), src, up, gain) { x -> along(m, s, x) }
             marks.clear(); bars.clear(); levels.clear()
         }
         for (b in plan.blocks) {
@@ -131,6 +139,7 @@ class MashupRender(private val plan: MashupPlan, first: StemSource, second: Stem
             if (from < 0) { close(); next = -1 } else {
                 if (from != next) { close() } else { marks.removeAt(marks.lastIndex); bars.removeAt(bars.lastIndex) }
                 beat = b.barSec / grid.beatsPerBar
+                bar = b.barSec
                 // Beat by beat, not only bar by bar: both songs' beats fall together inside the bars too.
                 val steps = grid.steps
                 for (i in 0 until b.bars) for (k in 0 until steps) { marks += t + (i + k.toDouble() / steps) * b.barSec; bars += grid.beat(from + i, k) }
