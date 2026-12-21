@@ -207,7 +207,7 @@ internal fun VideoDjScreenContent(s: VideoDjScreenState, act: VideoDjScreenActio
                 (s.state as? VideoState.Failed)?.takeIf { it.mashup == m.id }?.let {
                     Text(it.message, Modifier.testTag("videoFailed").semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
                 }
-                PrismButton(act.make, Modifier.fillMaxWidth().testTag("videoMake")) { Named(PrismIcons.Video, tr(R.string.video_make)) }
+                PrismButton(act.make, Modifier.fillMaxWidth().testTag("videoMake"), enabled = s.chosen.isNotEmpty()) { Named(PrismIcons.Video, tr(R.string.video_make)) }
                 Faint(tr(R.string.rights_note))
             }
         }
@@ -220,7 +220,7 @@ private fun Pictures(chosen: List<Uri>, act: VideoDjScreenActions) {
     val ui = LocalUi.current
     Column(verticalArrangement = Arrangement.spacedBy(ui.gap(10.dp))) {
         PrismOutlinedButton(act.pick, Modifier.fillMaxWidth().testTag("videoPick")) { Named(PrismIcons.Photo, tr(R.string.video_pick)) }
-        if (chosen.isEmpty()) Faint(tr(R.string.video_covers))
+        if (chosen.isEmpty()) Faint(tr(R.string.video_choose_first))
         else LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             itemsIndexed(chosen, key = { _, u -> u.toString() }) { i, u ->
                 Box(Modifier.size(width = 76.dp, height = 104.dp).clip(ui.key).background(MaterialTheme.colorScheme.surfaceContainerHigh)) {

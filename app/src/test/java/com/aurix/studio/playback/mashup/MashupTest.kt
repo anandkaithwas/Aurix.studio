@@ -9,7 +9,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.cos
 import kotlin.math.exp
+import kotlin.math.hypot
 import kotlin.math.sin
 
 class MashupTest {
@@ -210,6 +212,30 @@ class MashupTest {
         assertTrue("first's music", near(200.0) > 0.04)
         assertTrue("second's voice", near(1700.0) > 0.1)
         assertTrue("first's voice ${near(1000.0)}", near(1000.0) < 0.02)
+    }
+
+    @Test fun `a song taking its turn fades in and out instead of cutting`() {
+        // Songs too far apart in speed take turns: each part ends where the next begins, on the bar.
+        val a = song(60.0); val c = song(120.0)
+        val p = MashupPlan.of(a, c, MashupLength.REEL)!!
+        assertTrue(p.layered.not())
+        val r = MashupRender(p, Made(44_100, tone(200.0)) { 0f }, Made(44_100, tone(330.0)) { 0f }, 1f, 1f)
+        val out = ArrayList<Float>()
+        while (true) { val x = r.next() ?: break; for (i in 0 until x.size / 2) out += x[i * 2] }
+        // How much of [hz] is sounding for a tenth of a second from [from] (s).
+        fun level(hz: Double, from: Double): Double {
+            val s = (from * 44_100).toInt(); val n = 4410
+            var re = 0.0; var im = 0.0
+            for (i in 0 until n) { val x = out[s + i]; re += x * cos(2 * PI * hz * i / 44_100); im += x * sin(2 * PI * hz * i / 44_100) }
+            return hypot(re, im) / n * 2
+        }
+        val boundary = p.blocks.first().seconds
+        // Just before the hand-over both songs are sounding: the first on its way out, the second already coming in.
+        assertTrue("second coming in ${level(330.0, boundary - 0.2)}", level(330.0, boundary - 0.2) > 0.08)
+        assertTrue("first going out ${level(200.0, boundary - 0.2)}", level(200.0, boundary - 0.2) in 0.01..0.22)
+        // And after it, only the second is left, at its full level.
+        assertTrue("second full ${level(330.0, boundary + 0.6)}", level(330.0, boundary + 0.6) > 0.2)
+        assertTrue("first gone ${level(200.0, boundary + 0.6)}", level(200.0, boundary + 0.6) < 0.02)
     }
 
     @Test fun `nothing is ever louder than full level`() {

@@ -35,7 +35,6 @@ import androidx.media3.transformer.ProgressHolder
 import androidx.media3.transformer.Transformer
 import com.aurix.studio.AppContainer
 import com.aurix.studio.R
-import com.aurix.studio.data.model.hiRes
 import com.aurix.studio.tr
 import com.google.common.collect.ImmutableList
 import kotlinx.coroutines.CancellationException
@@ -49,7 +48,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
-import okhttp3.Request
 import java.io.File
 import java.io.IOException
 import kotlin.coroutines.resume
@@ -95,19 +93,25 @@ class VideoDjMaker(private val c: AppContainer) {
                 VideoState.Idle
             } catch (t: Throwable) {
                 Log.w(TAG, "No video for ${m.id}: $t", t)
-                VideoState.Failed(m.id, tr(R.string.video_failed))
+                VideoState.Failed(m.id, (t as? Refused)?.message ?: tr(R.string.video_failed))
             }
         }
     }
 
     fun stop() { job?.cancel(); _state.value = VideoState.Idle }
 
+    /** Can't be done, for a reason worth telling. */
+    private class Refused(message: String) : IOException(message)
+
     private class Source(val uri: Uri, /** 0: a photo. */ val lengthUs: Long)
 
     private suspend fun build(m: Mashup, chosen: List<Uri>, wish: VideoWish) {
         val work = File(c.app.cacheDir, "video_dj").apply { withContext(Dispatchers.IO) { deleteRecursively(); mkdirs() } }
         try {
-            val sources = withContext(Dispatchers.IO) { chosen.mapNotNull { look(c.app, it) }.ifEmpty { covers(m, work) } }
+            // The listener's own clips and photos are the video: with none picked there is nothing to cut, and
+            // reaching for the songs' covers instead would make a slideshow of two pictures swapped per bar.
+            val sources = withContext(Dispatchers.IO) { chosen.mapNotNull { look(c.app, it) } }
+            if (sources.isEmpty()) throw Refused(tr(R.string.video_choose_first))
             val shots = VideoCuts.plan(m.bars, m.parts.map { it.atSec }, sources.map { it.lengthUs }, wish.pace)
             if (shots.isEmpty()) throw IOException("Nothing to show")
             // Full HD for a short one; a long one at 720 lines, which a phone can make in a sensible time and size.
@@ -160,19 +164,6 @@ class VideoDjMaker(private val c: AppContainer) {
                 t.start(composition, out.path)
             }
         } finally { watch.cancel() }
-    }
-
-    /** With nothing chosen: the two songs' covers. */
-    private fun covers(m: Mashup, work: File): List<Source> = listOf(m.first, m.second).mapIndexedNotNull { i, s ->
-        val url = s.thumbnail ?: return@mapIndexedNotNull null
-        val file = File(work, "cover$i.jpg")
-        runCatching {
-            if (url.startsWith("http")) c.http.newCall(Request.Builder().url(hiRes(url, 1200) ?: url).build()).execute().use { r ->
-                if (!r.isSuccessful) throw IOException("HTTP ${r.code}")
-                file.outputStream().use { r.body.byteStream().copyTo(it) }
-            } else c.app.contentResolver.openInputStream(url.toUri())!!.use { input -> file.outputStream().use { input.copyTo(it) } }
-            Source(file.toUri(), 0)
-        }.getOrNull()
     }
 
     /** A push in (or out) over the length of a shot, with a kick just after the cut. */

@@ -458,6 +458,10 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     ) {
         LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = bottomPadding + 16.dp)) {
             item { HomeTopBar() }
+            // The studio's front door (your reference layout): the promise, its two doors, and the four ways in —
+            // above the sections Home already has, which still follow underneath in their own order.
+            item(key = "hero") { HomeHero(recent) }
+            item(key = "heroTiles") { HomeFeatureTiles() }
             item(key = "update") { UpdateBanner() }
             // 1.8.8 (plan-tour.md D11): no offer while a new install's First steps is still to come.
             item(key = "performance") { if (!com.aurix.studio.ui.tour.FirstSteps.offersWait()) PerformanceOffer() }
@@ -592,6 +596,120 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
         }
     }
     TopScrollEdge({ edge })
+    }
+}
+
+/**
+ * Home's front door, after the reference design: the badge, the promise in two colours, Play and Explore, and the
+ * three ticks under them, on a deep-blue panel — with the four feature tiles ([HomeFeatureTiles]) under it.
+ * "Play Music" picks up where listening left off: the song in the player, else the last thing played.
+ */
+@Composable
+private fun HomeHero(recent: List<Song>) {
+    val c = LocalContainer.current
+    val nav = LocalNavigator.current
+    val ui = com.aurix.studio.ui.theme.LocalUi.current
+    val current by c.player.currentSong.collectAsState()
+    val deep = androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF061A2E), Color(0xFF0A2C4E), Color(0xFF14406B)))
+    Box(
+        Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp).fillMaxWidth().testTag("homeHero")
+            .clip(ui.card).background(deep).border(1.dp, Color(0xFF1E5B8A), ui.card),
+    ) {
+        Icon(
+            PrismIcons.Headphones, null,
+            Modifier.align(Alignment.CenterEnd).offset(x = 18.dp).requiredSize(190.dp),
+            tint = Color(0xFF38BDF8).copy(alpha = 0.16f),
+        )
+        Column(Modifier.padding(20.dp)) {
+            Row(
+                Modifier.clip(RoundedCornerShape(50)).border(1.dp, Color(0xFF2DD4EE), RoundedCornerShape(50))
+                    .background(Color(0xFF082A44)).padding(horizontal = 12.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(tr(R.string.home_hero_badge), style = MaterialTheme.typography.labelLarge, color = Color(0xFFE0F7FF))
+            }
+            Spacer(Modifier.height(14.dp))
+            Text(tr(R.string.home_hero_listen), style = MaterialTheme.typography.headlineLarge.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Color.White)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(tr(R.string.home_hero_with) + " ", style = MaterialTheme.typography.headlineLarge.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Color.White)
+                Text(tr(R.string.app_name), style = MaterialTheme.typography.headlineLarge.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Color(0xFF38BDF8))
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(tr(R.string.home_hero_sub), style = MaterialTheme.typography.bodyMedium, color = Color(0xFFB9D2E4), maxLines = 3)
+            Spacer(Modifier.height(16.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                val playBrush = androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Color(0xFF0EA5E9), Color(0xFF2563EB)))
+                Row(
+                    Modifier.heightIn(min = 46.dp).clip(RoundedCornerShape(50)).background(playBrush)
+                        .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr(R.string.home_play_music)) {
+                            val cur = current
+                            if (cur != null) c.player.togglePlay() else recent.firstOrNull()?.let { c.player.playTappedSingle(it) }
+                        }
+                        .testTag("homePlayMusic").padding(horizontal = 22.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(PrismIcons.Play, null, Modifier.size(18.dp), tint = Color.White)
+                    Text(tr(R.string.home_play_music), style = MaterialTheme.typography.labelLarge, color = Color.White)
+                }
+                Row(
+                    Modifier.heightIn(min = 46.dp).clip(RoundedCornerShape(50)).border(1.5.dp, Color(0xFF2DD4EE), RoundedCornerShape(50))
+                        .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr(R.string.home_explore_features)) { nav.go(Routes.SETTINGS) }
+                        .testTag("homeExploreFeatures").padding(horizontal = 20.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(tr(R.string.home_explore_features), style = MaterialTheme.typography.labelLarge, color = Color(0xFFE0F7FF))
+                }
+            }
+            Spacer(Modifier.height(14.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (tick in listOf(R.string.home_check_dj_mashup, R.string.home_check_pro_equalizer, R.string.youtube)) {
+                    Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Icon(PrismIcons.Check, null, Modifier.size(15.dp), tint = Color(0xFF38BDF8))
+                        Text(tr(tick), style = MaterialTheme.typography.labelSmall, color = Color(0xFFB9D2E4), maxLines = 2)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The four ways in, as in the reference: AI DJ (purple), YouTube (red), AI Equalizer (green) and Mashups
+ * (orange into purple) — a row on a wide page, a sideways scroll on a phone.
+ */
+@Composable
+private fun HomeFeatureTiles() {
+    val nav = LocalNavigator.current
+    val ui = com.aurix.studio.ui.theme.LocalUi.current
+    data class Tile(val tag: String, val title: String, val sub: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val from: Color, val to: Color, val route: String)
+    val tiles = listOf(
+        Tile("homeTileDj", tr(R.string.dj_screen_title), tr(R.string.home_tile_dj_sub), PrismIcons.Turntable, Color(0xFF7C3AED), Color(0xFF3B1163), Routes.DJ),
+        Tile("homeTileYoutube", tr(R.string.youtube), tr(R.string.home_tile_youtube_sub), PrismIcons.Play, Color(0xFFDC2626), Color(0xFF7F1D1D), Routes.SEARCH),
+        Tile("homeTileEq", tr(R.string.equalizer), tr(R.string.home_tile_eq_sub), PrismIcons.Equalizer, Color(0xFF059669), Color(0xFF064E3B), Routes.EQ),
+        Tile("homeTileMashup", tr(R.string.mashup_title), tr(R.string.home_tile_mashup_sub), PrismIcons.Headphones, Color(0xFFF59E0B), Color(0xFF7C3AED), Routes.MASHUP),
+    )
+    @Composable
+    fun tile(t: Tile, modifier: Modifier) {
+        Row(
+            modifier.height(92.dp).clip(ui.card)
+                .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(t.from, t.to)))
+                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = t.title) { nav.go(t.route) }
+                .testTag(t.tag).padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Icon(t.icon, null, Modifier.size(34.dp), tint = Color.White)
+            Column {
+                Text(t.title, style = MaterialTheme.typography.titleSmall.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Color.White, maxLines = 1)
+                Text(t.sub, style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.82f), maxLines = 2)
+            }
+        }
+    }
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
+        if (maxWidth >= 600.dp) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { tiles.forEach { tile(it, Modifier.weight(1f)) } }
+        } else {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) { items(tiles, key = { it.tag }) { tile(it, Modifier.width(172.dp)) } }
+        }
     }
 }
 

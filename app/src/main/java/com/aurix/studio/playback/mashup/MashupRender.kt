@@ -40,21 +40,50 @@ class MashupRender(private val plan: MashupPlan, first: StemSource, second: Stem
         }
 
         private var now = 0
+
+        /** A moment where a level actually changes (entries stand a step apart with the same levels between changes). */
+        private class Change(val at: Double, val wasMusic: Float, val goesMusic: Float, val wasVoice: Float, val goesVoice: Float)
+
+        private val changes: List<Change> = levels.indices.filter { it > 0 && (levels[it].music != levels[it - 1].music || levels[it].voice != levels[it - 1].voice) }
+            .map { Change(levels[it].at, levels[it - 1].music, levels[it].music, levels[it - 1].voice, levels[it].voice) }
+        private var changeIdx = 0
+
+        /**
+         * How loud (music or voice) at [t]. Fades are worked out from the change itself: [levels] has an entry every
+         * step (a fraction of a beat) but a level only changes at a part's edge, so reading "what went before" off the
+         * entry next to the current one gives the new level while its fade is still running — the fade is skipped and
+         * the change lands as a cut. A rise (and a music fall) fades in over the beat before its moment, a voice fall
+         * over the beat after it; a run's start fades in from silence over the beat before it.
+         */
         private fun level(t: Double, music: Boolean): Float {
-            while (now + 1 < levels.size && t > levels[now].at + beat && t > levels[now + 1].at - beat) now++
-            // The change around [now]'s start, from what went before to what it is.
-            val l = levels[now]
-            val was = if (now == 0) 0f else if (music) levels[now - 1].music else levels[now - 1].voice
-            val goes = if (music) l.music else l.voice
-            if (goes == was) return goes
-            if (l.at <= 0.0) return goes
-            val (a, b) = when {
-                music -> l.at - beat to l.at
-                goes > was -> l.at - beat to l.at - beat / 2
-                else -> l.at to l.at + beat
+            while (now + 1 < levels.size && levels[now + 1].at <= t) now++
+            fun value(l: Level) = if (music) l.music else l.voice
+            fun between(was: Float, goes: Float, x: Double) = (was * cos(x * PI / 2) + goes * sin(x * PI / 2)).toFloat()
+            while (changeIdx < changes.size && changes[changeIdx].at <= t) changeIdx++
+            // The next change, a beat early: music either way, a voice only when it is coming in.
+            changes.getOrNull(changeIdx)?.let { nxt ->
+                val was = if (music) nxt.wasMusic else nxt.wasVoice
+                val goes = if (music) nxt.goesMusic else nxt.goesVoice
+                if (t >= nxt.at - beat && (music || goes > was)) {
+                    val end = if (music) nxt.at else nxt.at - beat / 2
+                    return between(was, goes, ((t - (nxt.at - beat)) / (end - (nxt.at - beat))).coerceIn(0.0, 1.0))
+                }
             }
-            val x = ((t - a) / (b - a)).coerceIn(0.0, 1.0)
-            return (was * cos(x * PI / 2) + goes * sin(x * PI / 2)).toFloat()
+            val cur = value(levels[now])
+            if (now == 0) {
+                val at = levels[0].at
+                if (at > 0 && cur > 0f && t < at) {
+                    val end = if (music) at else at - beat / 2
+                    return between(0f, cur, ((t - (at - beat)) / (end - (at - beat))).coerceIn(0.0, 1.0))
+                }
+                return cur
+            }
+            // The change just passed: a voice coming out fades over the beat after its moment.
+            if (!music && changeIdx > 0) {
+                val ch = changes[changeIdx - 1]
+                if (ch.goesVoice < ch.wasVoice && t < ch.at + beat) return between(ch.wasVoice, ch.goesVoice, ((t - ch.at) / beat).coerceIn(0.0, 1.0))
+            }
+            return cur
         }
     }
 

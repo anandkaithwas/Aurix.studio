@@ -269,13 +269,15 @@ class MashupScreenTest {
         shot("video-empty-dark")
     }
 
-    @Test fun videoDjWorksWithTheCoversAlone() {
+    @Test fun videoDjWithoutMediaAsksForClipsAndPhotos() {
+        // The video is cut from the listener's own clips and photos: with none picked there is nothing to cut,
+        // so making is off and the page says what to add (the covers alone would only swap picture to picture).
         var go = 0
         val m = sampleMashup()
         show(dark = false) { VideoDjScreenContent(VideoDjScreenState(m, listOf(m)), VideoDjScreenActions(make = { go++ }), 0.dp) }
-        compose.onNodeWithText(tr(R.string.video_covers)).assertExists()
-        compose.onNodeWithTag("videoMake").performClick()
-        assertEquals(1, go)
+        compose.onNodeWithText(tr(R.string.video_choose_first)).assertExists()
+        compose.onNodeWithTag("videoMake").assertIsNotEnabled()
+        assertEquals(0, go)
         shot("video-ready-light")
     }
 

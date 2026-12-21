@@ -5538,4 +5538,17 @@
     <string name="queue_rack_info">Ουρές που αφήσατε. Πατήστε μία για να συνεχίσετε από εκεί που μείνατε.</string>
     <string name="queue_rack_empty">Δεν υπάρχουν ουρές ακόμη. Όταν ξεκινάτε άλλη λίστα, η προηγούμενη μένει εδώ.</string>
     <string name="queue_rack_place">Τραγούδι %1$d από %2$d, στο %3$s</string>
+    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
+    <string name="home_hero_badge">AI Powered Music Player</string>
+    <string name="home_hero_listen">Listen. Remix. Mix.</string>
+    <string name="home_hero_with">With</string>
+    <string name="home_hero_sub">A smart music player with AI DJ, pro equalizer, YouTube music and powerful audio tools.</string>
+    <string name="home_play_music">Play Music</string>
+    <string name="home_explore_features">Explore Features</string>
+    <string name="home_check_dj_mashup">AI DJ & Mashup</string>
+    <string name="home_check_pro_equalizer">Pro Equalizer</string>
+    <string name="home_tile_dj_sub">Auto Mix • Mashup • Remix</string>
+    <string name="home_tile_youtube_sub">Watch • Listen • Playlists</string>
+    <string name="home_tile_eq_sub">Pro Sound Tuning</string>
+    <string name="home_tile_mashup_sub">Create • Mix • Remix</string>
 </resources>
