@@ -650,15 +650,15 @@ abstract class GenerateAurixIcons : DefaultTask() {
     }
 }
 
-val generatePrismIcons = tasks.register<GeneratePrismIcons>("generatePrismIcons") {
+val generateAurixIcons = tasks.register<GenerateAurixIcons>("generateAurixIcons") {
     drawings.set(rootProject.layout.projectDirectory.dir("design/icons"))
     outputDir.set(layout.buildDirectory.dir("generated/prismIcons/kotlin"))
     resDir.set(layout.buildDirectory.dir("generated/prismIcons/res"))
 }
 androidComponents {
     onVariants { variant ->
-        variant.sources.kotlin?.addGeneratedSourceDirectory(generatePrismIcons, GeneratePrismIcons::outputDir)
-        variant.sources.res?.addGeneratedSourceDirectory(generatePrismIcons, GeneratePrismIcons::resDir)
+        variant.sources.kotlin?.addGeneratedSourceDirectory(generateAurixIcons, GenerateAurixIcons::outputDir)
+        variant.sources.res?.addGeneratedSourceDirectory(generateAurixIcons, GenerateAurixIcons::resDir)
     }
 }
 
