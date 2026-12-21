@@ -1,17 +1,25 @@
 # Aurix.Studio
 
-Android music player for phones and TV, based on the open-source app Prism (GPL-3.0). Kotlin, Jetpack Compose, Media3,
-Room, DataStore. Package `com.aurix.studio`. Android 8+ (minSdk 26).
+**Your Personal AI DJ & Music Studio.** Android music player for phones and TV, based on the open-source app Prism
+(GPL-3.0) — Prism is the playback foundation, not the product identity. Kotlin, Jetpack Compose, Media3, Room,
+DataStore. Package `com.aurix.studio`. Android 8+ (minSdk 26).
+
+Product pillars: **LISTEN** (premium playback), **MIX** (AI DJ, beat sync, DJ Workspace, DJ personalities),
+**CREATE** (Mashup Studio, Video DJ, Open Mic). Start with `docs/AURIX_PRODUCT_VISION.md`,
+`docs/AURIX_TECHNICAL_ROADMAP.md`, `docs/AURIX_IMPLEMENTATION_STATUS.md` and `docs/AURIX_PRODUCT_DECISIONS.md`
+before changing product behaviour. The implementation report and reference audit are under `docs/` too.
 
 ## Check the branch first
 
-- `aurix-rebrand-complete` is the working branch: no Spotify or Discord, suggestions limited by language, and `main`'s AI DJ
-  work joined in (20 December 2026). There is one AI DJ screen, `ui/screens/DjScreen.kt`.
-- `main` still has the Spotify and Discord code. Don't build on it, and don't merge it in without checking for both.
-- `dev/build-env-setup` has lint fixes and a newer CI workflow that aren't joined yet.
+- `fix/reference-features` is the working branch, fast-forward merged into `main` (21 December 2026): there is one AI DJ
+  screen, `ui/screens/DjScreen.kt`, and `main` is this same Aurix line (no Spotify or Discord). `aurix-rebrand-complete`
+  is its ancestor.
+- `dev/build-env-setup` (Phase 3: lint fixes + its own CI workflow) is **not** joined into this line yet; don't cherry-pick
+  from it without checking what it touches.
+- `sync-upstream.yml` merges Prism into `main` daily and will conflict with the Aurix renames: after a sync, check that
+  Spotify, Discord, Replay, the artist picker, the Prism name and its feature names did not come back.
 
 Say which branch you are on before changing anything. Don't merge one into another unless asked.
-If `docs/AGENT_HANDOFF.md` exists on the branch, read it and `docs/NEXT_STEPS.md` too.
 
 ## Build and check
 
@@ -49,7 +57,8 @@ for that reason, and a few depend on timing. Run a failed one again alone before
   after old versions.
 - Suggest only Hindi, Bhojpuri, Punjabi and Haryanvi music. Other languages appear only when searched for. Search, the
   library, playlists and history are never filtered.
-- Visible text says Aurix.Studio, never Prism. Internal class names such as `PrismTheme` and `PrismDatabase` stay.
+- Visible text says Aurix.Studio, never Prism. Internal classes, components and string keys are Aurix's (`AurixTheme`,
+  `AurixIcons`, `aurix_*`); `PrismDatabase` and other persisted names stay (see `docs/AURIX_PRODUCT_DECISIONS.md`).
 - Replay is gone on purpose (Rewind, recaps, milestones, its widgets and notices). Play history stays: the mixes and the AI DJ
   use it. The AI DJ has Replay's tab. There is no artist picker.
 - No holiday or season message ever comes up by itself. The season's Vibes stay, for who picks them.
