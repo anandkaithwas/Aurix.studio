@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
   <style>.f{fill:currentColor;stroke:none}</style>
-  <path d="M4.5 16.5 9 5l4.5 11.5M6.25 12.25h5.5M4 20h16M16.5 8.5 19 11l-2.5 2.5"/>
+  <path d="M4.75 16.75 9.25 5l4.5 11.75M6.4 12.5h5.7"/>
+  <path d="M4 20h11"/>
+  <path class="f" d="M16.75 8.25 19.25 10.75l-2.5 2.5z"/>
 </svg>

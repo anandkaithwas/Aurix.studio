@@ -532,9 +532,10 @@ enum class ImmersiveCanvasSource {
 data class GesturePrefs(
     val coverSwipeLeft: PlayerGesture = PlayerGesture.NEXT,
     val coverSwipeRight: PlayerGesture = PlayerGesture.PREVIOUS,
-    val coverSwipeUp: PlayerGesture = PlayerGesture.QUEUE,
+    // Aurix defaults: swipe up opens the lyrics (the queue is a tap away in the deck), long-press opens the menu.
+    val coverSwipeUp: PlayerGesture = PlayerGesture.LYRICS,
     val coverDoubleTap: PlayerGesture = PlayerGesture.SEEK_SIDES,
-    val coverLongPress: PlayerGesture = PlayerGesture.NONE,
+    val coverLongPress: PlayerGesture = PlayerGesture.MENU,
     val miniSwipeLeft: PlayerGesture = PlayerGesture.NEXT,
     val miniSwipeRight: PlayerGesture = PlayerGesture.PREVIOUS,
     val miniSwipeDown: PlayerGesture = PlayerGesture.STOP,
@@ -1312,8 +1313,8 @@ enum class PlayerButton(val label: String) {
     EQUALIZER(tr(R.string.equalizer)), DOWNLOAD(tr(R.string.download)), RADIO(tr(R.string.start_radio)), SPEED(tr(R.string.speed));
 
     companion object {
-        /** As 1.7 had it: lyrics, the music video and the queue. */
-        val DEFAULT = listOf(LYRICS, VIDEO, QUEUE)
+        /** Aurix's row: lyrics, the music video, Sing and the queue. */
+        val DEFAULT = listOf(LYRICS, VIDEO, SING, QUEUE)
         const val MIN = 3
         const val MAX = 6
     }
@@ -1635,6 +1636,8 @@ object HomeSections {
     val initial = listOf(
         HomeSectionConfig(GREETING, TILES_TITLE, style = SectionStyle.HERO),
         HomeSectionConfig(QUICK_PICKS, "Jump In", style = SectionStyle.LIST),
+        // Aurix order: Jump In, then Recently played (as in the reference home), then the rest.
+        HomeSectionConfig(RECENT, "Recently played"),
         HomeSectionConfig(SEASONAL, "Holiday music"),
         HomeSectionConfig(MADE_FOR_YOU, "Aurix Mixes"),
         HomeSectionConfig(NEW_RELEASES, NEW_RELEASES_TITLE),

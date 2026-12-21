@@ -225,7 +225,8 @@ class HolidayMixesTest {
 
     @Test fun homeHasTheSectionAfterQuickPicks() {
         val fresh = HomeSections.initial.map { it.key }
-        assertEquals(fresh.indexOf(HomeSections.QUICK_PICKS) + 1, fresh.indexOf(HomeSections.SEASONAL))
+        assertEquals(fresh.indexOf(HomeSections.QUICK_PICKS) + 1, fresh.indexOf(HomeSections.RECENT))
+        assertEquals(fresh.indexOf(HomeSections.RECENT) + 1, fresh.indexOf(HomeSections.SEASONAL))
         assertTrue(HomeSections.defaults.any { it.key == HomeSections.SEASONAL })
         // A layout from before 1.8.0 gets it once, after Quick picks.
         val old = listOf(HomeSectionConfig(HomeSections.GREETING, "Shortcut tiles"), HomeSectionConfig(HomeSections.QUICK_PICKS, "Quick picks"), HomeSectionConfig("x", "X"))

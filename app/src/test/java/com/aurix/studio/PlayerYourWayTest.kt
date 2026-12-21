@@ -32,12 +32,13 @@ class PlayerYourWayTest {
     fun defaultsAreThePlayerAs17HadIt() {
         val d = com.aurix.studio.data.prefs.AppSettings()
         assertEquals(PlayerLayout.STANDARD, d.player.layout)
-        assertEquals(listOf(PlayerButton.LYRICS, PlayerButton.VIDEO, PlayerButton.QUEUE), d.player.buttons)
+        assertEquals(listOf(PlayerButton.LYRICS, PlayerButton.VIDEO, PlayerButton.SING, PlayerButton.QUEUE), d.player.buttons)
         assertEquals(DeckPart.entries, d.player.deck)
         assertEquals(listOf(SessionButton.LIKE, SessionButton.SHUFFLE, SessionButton.REPEAT, SessionButton.CAR_LYRICS, SessionButton.RADIO, SessionButton.DISLIKE), d.sessionButtons)
         assertEquals(PlayerGesture.NEXT, d.gestures.coverSwipeLeft)
         assertEquals(PlayerGesture.PREVIOUS, d.gestures.coverSwipeRight)
-        assertEquals(PlayerGesture.QUEUE, d.gestures.coverSwipeUp)
+        assertEquals(PlayerGesture.LYRICS, d.gestures.coverSwipeUp)
+        assertEquals(PlayerGesture.MENU, d.gestures.coverLongPress)
         assertEquals(PlayerGesture.SEEK_SIDES, d.gestures.coverDoubleTap)
         assertEquals(PlayerGesture.STOP, d.gestures.miniSwipeDown)
         // The mesh stays still unless asked (motion costs frames).

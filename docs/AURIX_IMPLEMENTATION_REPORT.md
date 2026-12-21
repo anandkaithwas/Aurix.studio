@@ -96,3 +96,11 @@ Two old tests (`LookTest`, `CastNoRunAheadTest`) failed once each on timing and 
 - A change of speed during a loop starts it over, after about a third of a second.
 - The Queue Rack isn't in the TV screens.
 - The first second or so of a DJ blend can still be up to about 0.3 s off on the emulator, while the next song is quiet.
+
+## Aurix identity pass (icons, defaults)
+
+- **All 126 drawings in `design/icons/` redrawn** in Aurix's own geometry (chamfered/faceted forms, play-diamond accents): tab bar and top-bar icons first, then the full set. Meanings, filled twins and mirror behaviour preserved; the generator and packs are unchanged.
+- **Fresh Home order:** Jump In → **Recently played** → Holiday → Aurix Mixes (the reference layout's order), under the studio hero and feature tiles.
+- **Player gestures (Aurix defaults):** swipe up on the cover opens the **lyrics** (was queue), long-press opens the **menu** (was nothing); double-tap sides-seek unchanged.
+- **Player buttons:** Sing joins the default row (Lyrics · Video · Sing · Queue).
+- Podcasts' button and Library tile removed for now (feature code and stored setting remain; see `HomeChoices`).

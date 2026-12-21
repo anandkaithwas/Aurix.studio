@@ -1,10 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
   <style>.f{fill:currentColor;stroke:none}</style>
-  <rect x="4" y="5.5" width="16" height="14.5" rx="2"/>
-  <path d="M4 10h16"/>
-  <path d="M8.5 3.5v4"/>
-  <path d="M15.5 3.5v4"/>
-  <circle class="f" cx="8.5" cy="14" r="1.1"/>
-  <circle class="f" cx="12" cy="14" r="1.1"/>
-  <circle class="f" cx="15.5" cy="14" r="1.1"/>
+  <path d="M6 6h12l2 2v9.5l-2 2h-12l-2 -2v-9.5l2 -2z"/>
+  <path d="M4 10.25h16"/>
+  <path d="M8.5 3.5v4M15.5 3.5v4"/>
+  <path class="f" d="M7.6 14h1.8M11.1 14h1.8M14.6 14h1.8"/>
 </svg>
