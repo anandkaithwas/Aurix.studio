@@ -304,7 +304,7 @@ fun SongRowLayout(
             }
         }
         // The cover picked for it or its album (#305), else its own.
-        Artwork(com.aurix.studio.data.PlaylistCovers.artOf(song), Modifier.size(41.dp), art, size = 226)
+        Artwork(com.aurix.studio.data.PlaylistCovers.artOf(song), Modifier.size(com.aurix.studio.ui.theme.LocalUi.current.rowCover), art, size = 226)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             // The playing song's title is written in split light (deeper on light backgrounds), beside the spectrum bars;
@@ -500,6 +500,30 @@ fun ItemCarousel(items: List<BrowseItem>, onClick: (BrowseItem) -> Unit, cardWid
 @Composable
 fun LoadingState(modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().padding(56.dp), contentAlignment = Alignment.Center) { AurixSpinner(Modifier.size(30.dp)) }
+}
+
+/**
+ * Loading that looks like what is coming: grey song rows (cover, title line, artist line) breathing gently, so a
+ * feed arriving doesn't jump the page around. Still when motion is reduced.
+ */
+@Composable
+fun SongRowsSkeleton(count: Int = 6, modifier: Modifier = Modifier) {
+    val ui = com.aurix.studio.ui.theme.LocalUi.current
+    val scheme = MaterialTheme.colorScheme
+    val pulse = if (ui.reduceMotion) 0.5f else androidx.compose.animation.core.rememberInfiniteTransition(label = "skeleton")
+        .animateFloat(0.35f, 0.65f, infiniteRepeatable(androidx.compose.animation.core.tween(1100), androidx.compose.animation.core.RepeatMode.Reverse), label = "pulse").value
+    val fill = scheme.surfaceContainerHigh.copy(alpha = pulse)
+    Column(modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        repeat(count) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(ui.rowCover).clip(ui.smallArt).background(fill))
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Box(Modifier.height(12.dp).fillMaxWidth(0.7f).clip(ui.smallArt).background(fill))
+                    Box(Modifier.height(10.dp).fillMaxWidth(0.45f).clip(ui.smallArt).background(fill))
+                }
+            }
+        }
+    }
 }
 
 /** Loading: an arc of split light going round. */

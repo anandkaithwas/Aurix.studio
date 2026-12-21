@@ -364,7 +364,7 @@ fun SearchScreen(bottomPadding: Dp) {
         if (onPhone) PhoneResults(live, bottomPadding) { saveQuery(live); focus.clearFocus() }
         else if (filter == SearchFilter.TOP) {
             when (val r = top) {
-                null, Load.Loading -> LoadingState()
+                null, Load.Loading -> com.aurix.studio.ui.components.SongRowsSkeleton(8)
                 is Load.Err -> ErrorState(r.message)
                 is Load.Ok -> TopResults(r.value, live, inLibrary, onPhoneHits, lyricHits, bottomPadding, onSeeAll = { filter = it }, onSeePhone = { onPhone = true }, open = open, onSongs = { songs, i ->
                     saveQuery(live); focus.clearFocus()

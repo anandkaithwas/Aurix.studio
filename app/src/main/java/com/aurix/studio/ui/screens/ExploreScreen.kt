@@ -63,7 +63,8 @@ private const val SONG_ROWS = 6
 fun ExploreScreen(bottomPadding: Dp) {
     val c = LocalContainer.current
     // For this visit: which country's charts to look at is no setting. Null: the one YouTube picks for the listener.
-    var country by rememberSaveable { mutableStateOf<String?>(null) }
+    // Opens on this phone's own country charts when it has one (half the audience is Indian: Hindi charts first).
+    var country by rememberSaveable { mutableStateOf(java.util.Locale.getDefault().country.takeIf { it.length == 2 }) }
     var picking by remember { mutableStateOf(false) }
     val explore = rememberLoad("explore") { c.ytm.explore() }
     val charts = rememberLoad("charts:$country") { c.ytm.charts(country) }

@@ -1357,10 +1357,19 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                                 if (song.isLocal) com.aurix.studio.ui.components.LocalCoverFill(song)
                                 else Icon(AurixIcons.Song, null, tint = Color.White.copy(alpha = 0.35f), modifier = Modifier.size(40.dp))
                             }
+                            val drift = if (com.aurix.studio.ui.theme.LocalUi.current.reduceMotion) 0f else 0.035f
                             AsyncImage(
                                 artRequest, null, contentScale = ContentScale.Crop,
                                 onState = { if (it is AsyncImagePainter.State.Success) artLoaded = true },
-                                modifier = Modifier.fillMaxSize(),
+                                // A slow drift over the song (read in the layer, so the page isn't recomposed for it):
+                                // the cover breathes a few percent from first note to last, still with reduced motion.
+                                modifier = Modifier.fillMaxSize().graphicsLayer {
+                                    if (drift > 0f) {
+                                        val frac = if (song.durationSec > 0) (position.value.toFloat() / (song.durationSec * 1000f)).coerceIn(0f, 1f) else 0f
+                                        val sc = 1f + drift * frac
+                                        scaleX = sc; scaleY = sc
+                                    }
+                                },
                             )
                             if (!videoMode && !coverAway) BlendingCover(song.id, Modifier.fillMaxSize())
                             }

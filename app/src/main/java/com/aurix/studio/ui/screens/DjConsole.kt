@@ -142,6 +142,7 @@ internal fun DjConsole(s: DjScreenState, act: DjScreenActions, live: DjLive, mod
 private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier: Modifier) {
     val ui = LocalUi.current
     val accent = MaterialTheme.colorScheme.primary
+    val haptics = com.aurix.studio.ui.theme.rememberHaptics()
     val first = remember(accent) { Studio.lamp(accent) }
     val second = remember(accent) { Studio.secondLamp(accent) }
     val other = s.onOtherDeck
@@ -166,8 +167,8 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
             Reading(s.readings[rightSong?.id], Arrangement.End, Modifier.weight(1f))
         }
         Scope(live, if (s.leftPlays) first else second, Modifier.fillMaxWidth().height(36.dp))
-        Crossfader(s.leftPlays, live, first, second, enabled = other != null, onAcross = act.next, Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(36.dp))
-        if (s.idle) StartKey(s.start == DjStart.FINDING, first, act.start)
+        Crossfader(s.leftPlays, live, first, second, enabled = other != null, onAcross = { haptics.threshold(); act.next() }, Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(36.dp))
+        if (s.idle) StartKey(s.start == DjStart.FINDING, first) { haptics.click(); act.start() }
         else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Key(AurixIcons.Previous, tr(R.string.widget_previous), true, Studio.KEY, Studio.INK, Modifier.weight(1f), act.previous)
             Key(
@@ -178,7 +179,7 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
         }
         Text(tr(R.string.dj_screen_energy_curve), style = MaterialTheme.typography.labelMedium, color = Studio.QUIET)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            DjFlow.entries.forEach { f -> EnergyPad(f, f == s.flow, first, Modifier.weight(1f)) { act.setFlow(f) } }
+            DjFlow.entries.forEach { f -> EnergyPad(f, f == s.flow, first, Modifier.weight(1f)) { haptics.tick(); act.setFlow(f) } }
         }
     }
 }
@@ -420,9 +421,10 @@ private fun Crossfader(leftPlays: Boolean, live: DjLive, first: Color, second: C
 
 @Composable
 private fun Key(icon: ImageVector, name: String, enabled: Boolean, fill: Color, ink: Color, modifier: Modifier, onClick: () -> Unit) {
+    val haptics = com.aurix.studio.ui.theme.rememberHaptics()
     Box(
         modifier.alpha(if (enabled) 1f else 0.45f).height(42.dp).clip(LocalUi.current.tile).background(fill)
-            .clickable(enabled = enabled, onClickLabel = name, role = Role.Button, onClick = onClick),
+            .clickable(enabled = enabled, onClickLabel = name, role = Role.Button, onClick = { haptics.click(); onClick() }),
         contentAlignment = Alignment.Center,
     ) { Icon(icon, name, Modifier.size(22.dp), tint = ink) }
 }

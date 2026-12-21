@@ -54,6 +54,9 @@ data class AurixUi(
     /** A key: header buttons, chips, the lit tab. */
     val key: RoundedCornerShape get() = shape(11.dp)
 
+    /** The standard cover size in a song row (15% under the old 48dp): one token, used by the shared rows. */
+    val rowCover: Dp = 41.dp
+
     /** A song's cover in a list (was [smallArt]). */
     val songArt: androidx.compose.ui.graphics.Shape get() = CoverShapes.of(songShape, r(7.dp))
     /** An album's or playlist's cover (was [art]). */

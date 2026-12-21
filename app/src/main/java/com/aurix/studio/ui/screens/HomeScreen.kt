@@ -479,7 +479,7 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
                 com.aurix.studio.ui.support.SupportHomeCard(otherOffer = performanceOfferShows())
             }
             if (!online) item(key = "offline") { OfflineNote() }
-            if (online && home.state is Load.Loading && shelves.isEmpty()) item { LoadingState() }
+            if (online && home.state is Load.Loading && shelves.isEmpty()) item { com.aurix.studio.ui.components.SongRowsSkeleton(6) }
             // With the last Home on show, a failed refresh leaves it there (pull to refresh tries again).
             (home.state as? Load.Err)?.takeIf { online && shelves.isEmpty() }?.let { e -> item { ErrorState(e.message) { home.reload(false) } } }
 
@@ -619,6 +619,7 @@ private fun HomeHero(recent: List<Song>) {
     val nav = LocalNavigator.current
     val ui = com.aurix.studio.ui.theme.LocalUi.current
     val current by c.player.currentSong.collectAsState()
+    val haptics = com.aurix.studio.ui.theme.rememberHaptics()
     val deep = androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF061A2E), Color(0xFF0A2C4E), Color(0xFF14406B)))
     Box(
         Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp).fillMaxWidth().testTag("homeHero")
@@ -651,6 +652,7 @@ private fun HomeHero(recent: List<Song>) {
                 Row(
                     Modifier.heightIn(min = 46.dp).clip(RoundedCornerShape(50)).background(playBrush)
                         .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr(R.string.home_play_music)) {
+                            haptics.click()
                             val cur = current
                             if (cur != null) c.player.togglePlay() else recent.firstOrNull()?.let { c.player.playTappedSingle(it) }
                         }
