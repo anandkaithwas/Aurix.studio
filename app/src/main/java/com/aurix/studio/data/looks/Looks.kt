@@ -13,7 +13,7 @@ import java.util.zip.Inflater
 /** The icon style a Look carries (Appearance → Icons & shapes; kept apart from the settings, see `IconStyle`). */
 @Serializable
 data class LookIcons(
-    val pack: String = "PRISM", val weight: String = "REGULAR", val rounded: Boolean = true, val likeStar: Boolean = false,
+    val pack: String = "AURIX", val weight: String = "REGULAR", val rounded: Boolean = true, val likeStar: Boolean = false,
     /** Outline, duotone or filled (1.7.7; Looks saved before carry the default). */
     val fill: String = "OUTLINE",
 )
@@ -159,7 +159,7 @@ object LookCode {
         }
         val icons = look.icons.let { i ->
             LookIcons(
-                pack = i.pack.takeIf { p -> com.aurix.studio.ui.theme.IconPack.entries.any { it.name == p } } ?: "PRISM",
+                pack = i.pack.takeIf { p -> com.aurix.studio.ui.theme.IconPack.entries.any { it.name == p } } ?: "AURIX",
                 weight = i.weight.takeIf { w -> w in setOf("THIN", "REGULAR", "BOLD") } ?: "REGULAR",
                 rounded = i.rounded, likeStar = i.likeStar,
                 fill = i.fill.takeIf { f -> com.aurix.studio.ui.theme.IconFill.entries.any { it.name == f } } ?: "OUTLINE",

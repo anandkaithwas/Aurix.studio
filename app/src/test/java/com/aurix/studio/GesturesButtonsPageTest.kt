@@ -201,10 +201,10 @@ class GesturesButtonsPageTest : ListeningPageHarness(SettingsPageId.GESTURES_BUT
         assertEquals("the mini player's is another setting", d.gestures.miniSwipeLeft, stored.gestures.miniSwipeLeft)
         pickIn(cover, swipeRight, PlayerGesture.SLEEP.label)
         until("cover_swipe_right") { it.gestures.coverSwipeRight == PlayerGesture.SLEEP }
-        pickIn(cover, swipeUp, PlayerGesture.LYRICS.label)
-        until("cover_swipe_up") { it.gestures.coverSwipeUp == PlayerGesture.LYRICS }
-        pickIn(cover, longPress, PlayerGesture.MENU.label)
-        until("cover_long_press") { it.gestures.coverLongPress == PlayerGesture.MENU }
+        pickIn(cover, swipeUp, PlayerGesture.QUEUE.label)
+        until("cover_swipe_up") { it.gestures.coverSwipeUp == PlayerGesture.QUEUE }
+        pickIn(cover, longPress, PlayerGesture.LYRICS.label)
+        until("cover_long_press") { it.gestures.coverLongPress == PlayerGesture.LYRICS }
         // double_tap_seek_seconds: under the double tap while it seeks by side; cover_double_tap.
         choose(seeks, "5 s")
         until("double_tap_seek_seconds") { it.doubleTapSeekSeconds == 5 }

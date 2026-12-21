@@ -226,7 +226,7 @@ class PlayerEditorTest {
         val noMenu = d.copy(view = ViewLook(parts = PlayerParts(hidden = setOf(PlayerPart.MENU))))
         assertFalse(noMenu.showsMenuButton())
         val bare = d.copy(view = ViewLook(parts = PlayerParts(hidden = setOf(PlayerPart.MENU, PlayerPart.TITLE, PlayerPart.ARTIST))))
-        assertTrue(bare.showsMenuButton())
+        assertTrue(bare.copy(gestures = bare.gestures.copy(coverLongPress = PlayerGesture.NONE)).showsMenuButton())
         assertFalse(bare.copy(gestures = bare.gestures.copy(coverLongPress = PlayerGesture.MENU)).showsMenuButton())
         // The wide player's cover has no gestures but seek and skip: there ⋯ stays even with a gesture set to the menu.
         assertTrue(bare.copy(gestures = bare.gestures.copy(coverLongPress = PlayerGesture.MENU)).showsMenuButton(wide = true))

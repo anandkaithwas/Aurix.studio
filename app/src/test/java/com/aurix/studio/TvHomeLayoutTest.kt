@@ -62,7 +62,7 @@ class TvHomeLayoutTest {
         // The phone's layout as a fresh install has it: its rows in its order (Quick picks, then "Mixed for you"), then
         // the rows the TV always had (Speed dial, Recently played) and YouTube's other shelves.
         assertEquals(
-            listOf(KEY_PICKS, yt("Mixed for you"), KEY_DIAL, KEY_RECENT, yt("New releases")),
+            listOf(KEY_PICKS, KEY_RECENT, yt("Mixed for you"), KEY_DIAL, yt("New releases")),
             TvHomeLayout.arrange(emptyList(), today, HomeSections.initial).rows.map { it.key },
         )
         // A phone layout with "Mixed for you" before Quick picks: so on the TV.

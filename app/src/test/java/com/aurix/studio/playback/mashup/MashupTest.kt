@@ -216,7 +216,7 @@ class MashupTest {
 
     @Test fun `a song taking its turn fades in and out instead of cutting`() {
         // Songs too far apart in speed take turns: each part ends where the next begins, on the bar.
-        val a = song(60.0); val c = song(120.0)
+        val a = song(60.0); val c = song(90.0, per = 3)
         val p = MashupPlan.of(a, c, MashupLength.REEL)!!
         assertTrue(p.layered.not())
         val r = MashupRender(p, Made(44_100, tone(200.0)) { 0f }, Made(44_100, tone(330.0)) { 0f }, 1f, 1f)

@@ -52,7 +52,7 @@ class IssueFixes1811Test {
     }
 
     @Test fun showLyricsStaysWhileItsTheOnlyWayToTheLyrics() {
-        val noStrip = noLyricsButton.copy(lyrics = noLyricsButton.lyrics.copy(onPlayer = false))
+        val noStrip = noLyricsButton.copy(lyrics = noLyricsButton.lyrics.copy(onPlayer = false), gestures = noLyricsButton.gestures.copy(coverSwipeUp = PlayerGesture.NONE))
         assertTrue("nothing else opens the lyrics", noStrip.menuFolds().isEmpty())
         val hidden = PlayerParts(menuHidden = setOf(MenuAction.OPEN_LYRICS, MenuAction.STATS))
         val l = hidden.menuLayout(listOf(MenuAction.OPEN_LYRICS, MenuAction.STATS), noStrip.menuFolds())

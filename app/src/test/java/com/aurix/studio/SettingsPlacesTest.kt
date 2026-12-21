@@ -50,7 +50,7 @@ class SettingsPlacesTest {
 
         /** The old pages' names themselves: what Settings search still answers to. */
         val PAGE_NAMES = setOf(
-            "customize_prism", "playback_sound", "controls_gestures", "recommendations_replay",
+            "customize_aurix", "playback_sound", "controls_gestures", "recommendations_replay",
             "downloads_storage_data", "devices_connections", "glass_backgrounds", "icons_shapes",
         )
     }
