@@ -72,6 +72,12 @@ private val libraries = listOf(
     Library(tr(R.string.geist_mono_the_mono_font), tr(R.string.the_geist_project_authors), tr(R.string.sil_open_font_license_1_1), "geist_mono", "https://github.com/vercel/geist-font"),
     Library(tr(R.string.atkinson_hyperlegible_next_the_legible_font), tr(R.string.the_atkinson_hyperlegible_next_project_authors), tr(R.string.sil_open_font_license_1_1), "atkinson_hyperlegible_next", "https://github.com/googlefonts/atkinson-hyperlegible-next"),
     Library(tr(R.string.opendyslexic_the_dyslexia_friendly_font), tr(R.string.abbie_gonzalez), tr(R.string.sil_open_font_license_1_1), "opendyslexic", "https://github.com/antijingoist/opendyslexic"),
+    Library(tr(R.string.inter_the_interface_font), tr(R.string.the_inter_project_authors), tr(R.string.sil_open_font_license_1_1), "inter", "https://github.com/rsms/inter"),
+    Library(tr(R.string.montserrat_the_display_font), tr(R.string.the_montserrat_project_authors), tr(R.string.sil_open_font_license_1_1), "montserrat", "https://github.com/JulietaUla/Montserrat"),
+    Library(tr(R.string.dm_sans_the_text_font), tr(R.string.the_dm_sans_project_authors), tr(R.string.sil_open_font_license_1_1), "dm_sans", "https://github.com/googlefonts/dm-fonts"),
+    Library(tr(R.string.space_grotesk_the_technical_font), tr(R.string.the_space_grotesk_project_authors), tr(R.string.sil_open_font_license_1_1), "space_grotesk", "https://github.com/floriankarsten/space-grotesk"),
+    Library(tr(R.string.sora_the_futuristic_font), tr(R.string.the_sora_project_authors), tr(R.string.sil_open_font_license_1_1), "sora", "https://github.com/sora-xor/sora-font"),
+    Library(tr(R.string.playfair_display_the_display_serif_font), tr(R.string.the_playfair_display_project_authors), tr(R.string.sil_open_font_license_1_1), "playfair_display", "https://github.com/clauseggers/Playfair-Display"),
 )
 
 /** Settings → About → Open-source licenses: Prism's own license, then everything it ships with. */

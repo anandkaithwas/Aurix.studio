@@ -40,7 +40,7 @@ import com.aurix.studio.ui.theme.Studio
 const val STYLE_STUDIO = "style_studio"
 
 /** Everything about how the app looks, in one place: the map's first group, apart from the rest of Settings. */
-val stylePages: List<SettingsPageId> get() = SettingsPageId.entries.filter { it.group == SettingsRootGroup.MAKE_IT_YOURS }
+val stylePages: List<SettingsPageId> get() = SettingsPageId.entries.filter { it.group == SettingsRootGroup.STUDIO }
 
 /**
  * Style Studio: the Vibes and the six desks, each with what it's for and how it stands. Opened from its one entry on

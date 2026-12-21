@@ -120,6 +120,12 @@ object AppFonts {
         FontChoice.SERIF -> com.aurix.studio.R.font.fraunces to arrayOf(FontVariation.Setting("opsz", 48f), FontVariation.Setting("WONK", 0f))
         FontChoice.MONO -> com.aurix.studio.R.font.geist_mono to emptyArray()
         FontChoice.LEGIBLE -> com.aurix.studio.R.font.atkinson_hyperlegible_next to emptyArray()
+        FontChoice.INTER -> com.aurix.studio.R.font.inter to emptyArray()
+        FontChoice.MONTSERRAT -> com.aurix.studio.R.font.montserrat to emptyArray()
+        FontChoice.DM_SANS -> com.aurix.studio.R.font.dm_sans to emptyArray()
+        FontChoice.SPACE_GROTESK -> com.aurix.studio.R.font.space_grotesk to emptyArray()
+        FontChoice.SORA -> com.aurix.studio.R.font.sora to emptyArray()
+        FontChoice.PLAYFAIR_DISPLAY -> com.aurix.studio.R.font.playfair_display to emptyArray()
         // OpenDyslexic comes in two weights rather than an axis ([build]).
         FontChoice.DYSLEXIC, FontChoice.SYSTEM, FontChoice.CUSTOM -> null
     }

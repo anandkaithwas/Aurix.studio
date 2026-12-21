@@ -75,12 +75,11 @@ class SettingsMapTest {
 
     @Test fun theMapIsTheApprovedOne() {
         fun names(g: SettingsRootGroup) = SettingsMap.groups.first { it.first == g }.second.map { it.title }
-        assertEquals(listOf("Style Studio", "Listening", "Your music", "Connections", "App"), SettingsMap.groups.map { it.first.title })
-        assertEquals(listOf("Vibes", "Color Desk", "Type Desk", "Player Desk", "Lyrics Desk", "Home Desk", "Bar Desk"), names(SettingsRootGroup.MAKE_IT_YOURS))
-        assertEquals(listOf("Playback", "Sound & quality", "Gestures & buttons"), names(SettingsRootGroup.LISTENING))
+        assertEquals(listOf("Studio", "Playback & controls", "Your music", "App & devices"), SettingsMap.groups.map { it.first.title })
+        assertEquals(listOf("Vibes", "Color Desk", "Type Desk", "Player Desk", "Lyrics Desk", "Home Desk", "Bar Desk"), names(SettingsRootGroup.STUDIO))
+        assertEquals(listOf("Playback", "Sound & quality", "Gestures & buttons"), names(SettingsRootGroup.PLAYBACK))
         assertEquals(listOf("Downloads & data", "Recommendations & history"), names(SettingsRootGroup.YOUR_MUSIC))
-        assertEquals(listOf("Car", "Speakers, TVs & browser", "Accounts & sharing"), names(SettingsRootGroup.CONNECTIONS))
-        assertEquals(listOf("Language & region", "Backup & about"), names(SettingsRootGroup.APP))
+        assertEquals(listOf("Car", "Speakers, TVs & browser", "Accounts & sharing", "Language & region", "Backup & about"), names(SettingsRootGroup.APP_DEVICES))
         assertEquals(17, pages.size)
         // Style Studio's pages say in plain words what's on them; the others' names do already.
         assertTrue(pages.all { it.plain.isNotBlank() == (it in stylePages) })

@@ -9,20 +9,22 @@ import com.aurix.studio.tr
 import com.aurix.studio.ui.screens.SettingEntry
 import com.aurix.studio.ui.theme.AurixIcons
 
-/** The five groups of the Settings root, top to bottom (1.8.4, plan §2.3). */
+/**
+ * The four groups of the Settings root, top to bottom: Aurix's own arrangement (was five groups). Style Studio keeps
+ * its seven pages behind one root entry; Playback & controls holds how music plays; Your music, what is kept; and
+ * App & devices the rest.
+ */
 enum class SettingsRootGroup(val title: String) {
-    /** Style Studio: one entry on the root, with its pages inside it ([stylePages]). */
-    MAKE_IT_YOURS(tr(R.string.style_studio)),
-    // Its own string: `listening` is Replay's listening time ("再生時間" in Japanese), not this heading.
-    LISTENING(tr(R.string.root_listening)),
+    /** Studio: one entry on the root, with its pages inside it ([stylePages]). */
+    STUDIO(tr(R.string.studio_hub)),
+    PLAYBACK(tr(R.string.playback_controls)),
     YOUR_MUSIC(tr(R.string.your_music)),
-    CONNECTIONS(tr(R.string.connections)),
-    APP(tr(R.string.root_app)),
+    APP_DEVICES(tr(R.string.app_and_devices)),
 }
 
 /**
- * The map of Settings: 17 pages in 5 groups. The first group's seven are in Style Studio, one entry on the root; the
- * other ten are each one tap from it (the owner's word, 20 December 2026). It is fixed: a
+ * The map of Settings: 17 pages in 4 groups. The first group's seven are in Style Studio, one entry on the root; the
+ * other ten are each one tap from it. It is fixed: a
  * new setting joins an existing page and group; a new page or root entry needs the owner's word.
  *
  * A page's [title] is its root entry's name. Everything else about a page lives in its own file,
@@ -44,52 +46,52 @@ enum class SettingsPageId(
     /** Style Studio's pages have names of their own: what's on the page, in plain words (and its name before). */
     val plain: String = "",
 ) {
-    LOOKS("looks", SettingsRootGroup.MAKE_IT_YOURS, tr(R.string.looks), AurixIcons.Looks, tr(R.string.customize_aurix), tr(R.string.theme_preset_save_switch_share_style), plain = tr(R.string.vibes_plain)),
+    LOOKS("looks", SettingsRootGroup.STUDIO, tr(R.string.looks), AurixIcons.Looks, tr(R.string.customize_aurix), tr(R.string.theme_preset_save_switch_share_style), plain = tr(R.string.vibes_plain)),
     THEME_COLORS(
-        "theme_colors", SettingsRootGroup.MAKE_IT_YOURS, tr(R.string.root_theme_colors), AurixIcons.Palette,
+        "theme_colors", SettingsRootGroup.STUDIO, tr(R.string.root_theme_colors), AurixIcons.Palette,
         listOf(R.string.customize_aurix, R.string.color_2, R.string.glass_backgrounds).joinToString(" ") { tr(it) },
         tr(R.string.color_colors_colour_accent_split_light) + " " + tr(R.string.blur_backgrounds_motion),
         plain = tr(R.string.desk_plain_colors),
     ),
     TEXT_ICONS(
-        "text_icons", SettingsRootGroup.MAKE_IT_YOURS, tr(R.string.root_text_icons), AurixIcons.Signature,
+        "text_icons", SettingsRootGroup.STUDIO, tr(R.string.root_text_icons), AurixIcons.Signature,
         listOf(R.string.customize_aurix, R.string.text, R.string.icons_shapes).joinToString(" ") { tr(it) },
         tr(R.string.font_typeface_size) + " " + tr(R.string.icon_pack_app_icon_corners),
         plain = tr(R.string.desk_plain_text),
     ),
-    PLAYER("player", SettingsRootGroup.MAKE_IT_YOURS, tr(R.string.player_desk), AurixIcons.PlayCircle, tr(R.string.customize_aurix), tr(R.string.now_playing_look_layout_cover), plain = tr(R.string.desk_plain_player)),
+    PLAYER("player", SettingsRootGroup.STUDIO, tr(R.string.player_desk), AurixIcons.PlayCircle, tr(R.string.customize_aurix), tr(R.string.now_playing_look_layout_cover), plain = tr(R.string.desk_plain_player)),
     LYRICS_SING(
-        "lyrics_sing", SettingsRootGroup.MAKE_IT_YOURS, tr(R.string.lyrics_sing), AurixIcons.Lyrics,
+        "lyrics_sing", SettingsRootGroup.STUDIO, tr(R.string.lyrics_sing), AurixIcons.Lyrics,
         tr(R.string.customize_aurix) + " " + tr(R.string.lyrics), tr(R.string.lyrics_look_style_colors),
         plain = tr(R.string.desk_plain_lyrics),
     ),
-    HOME_LIBRARY("home_library", SettingsRootGroup.MAKE_IT_YOURS, tr(R.string.home_library), AurixIcons.Home, tr(R.string.customize_aurix), tr(R.string.home_screen_library_look_views), plain = tr(R.string.desk_plain_home)),
+    HOME_LIBRARY("home_library", SettingsRootGroup.STUDIO, tr(R.string.home_library), AurixIcons.Home, tr(R.string.customize_aurix), tr(R.string.home_screen_library_look_views), plain = tr(R.string.desk_plain_home)),
     TABS_MINI_PLAYER(
-        "tabs_mini_player", SettingsRootGroup.MAKE_IT_YOURS, tr(R.string.tabs_mini_player), AurixIcons.Customize,
+        "tabs_mini_player", SettingsRootGroup.STUDIO, tr(R.string.tabs_mini_player), AurixIcons.Customize,
         tr(R.string.customize_aurix), tr(R.string.layout_navigation_tab_bar_bottom_bar),
         plain = tr(R.string.desk_plain_bars),
     ),
-    PLAYBACK("playback", SettingsRootGroup.LISTENING, tr(R.string.playback), AurixIcons.PlaylistPlay, tr(R.string.playback_sound)),
-    SOUND_QUALITY("sound_quality", SettingsRootGroup.LISTENING, tr(R.string.root_sound_quality), AurixIcons.Equalizer, tr(R.string.playback_sound)),
-    GESTURES_BUTTONS("gestures_buttons", SettingsRootGroup.LISTENING, tr(R.string.root_gestures_buttons), AurixIcons.Touch, tr(R.string.controls_gestures)),
+    PLAYBACK("playback", SettingsRootGroup.PLAYBACK, tr(R.string.playback), AurixIcons.PlaylistPlay, tr(R.string.playback_sound)),
+    SOUND_QUALITY("sound_quality", SettingsRootGroup.PLAYBACK, tr(R.string.root_sound_quality), AurixIcons.Equalizer, tr(R.string.playback_sound)),
+    GESTURES_BUTTONS("gestures_buttons", SettingsRootGroup.PLAYBACK, tr(R.string.root_gestures_buttons), AurixIcons.Touch, tr(R.string.controls_gestures)),
     DOWNLOADS_DATA("downloads_data", SettingsRootGroup.YOUR_MUSIC, tr(R.string.root_downloads_data), AurixIcons.DownloadCircle, tr(R.string.downloads_storage_data)),
     RECOMMENDATIONS_HISTORY(
         "recommendations_history", SettingsRootGroup.YOUR_MUSIC, tr(R.string.root_recommendations_history), AurixIcons.History,
         tr(R.string.recommendations_replay),
     ),
-    CAR("car", SettingsRootGroup.CONNECTIONS, tr(R.string.root_car), AurixIcons.Car, tr(R.string.devices_connections), tr(R.string.android_auto)),
+    CAR("car", SettingsRootGroup.APP_DEVICES_DEVICES, tr(R.string.root_car), AurixIcons.Car, tr(R.string.devices_connections), tr(R.string.android_auto)),
     SPEAKERS_TVS_BROWSER(
-        "speakers_tvs_browser", SettingsRootGroup.CONNECTIONS, tr(R.string.speakers_tvs_browser), AurixIcons.Cast,
+        "speakers_tvs_browser", SettingsRootGroup.APP_DEVICES_DEVICES, tr(R.string.speakers_tvs_browser), AurixIcons.Cast,
         // And what people call casting ("chromecast", "dlna", "sonos"…).
         tr(R.string.devices_connections), tr(R.string.aurix_connect_cast_remote_handoff) + " " + tr(R.string.cast_casting_google_cast_google_tv),
     ),
     ACCOUNTS_SHARING(
-        "accounts_sharing", SettingsRootGroup.CONNECTIONS, tr(R.string.root_accounts_sharing), AurixIcons.Groups,
+        "accounts_sharing", SettingsRootGroup.APP_DEVICES_DEVICES, tr(R.string.root_accounts_sharing), AurixIcons.Groups,
         listOf(tr(R.string.devices_connections), LAST_FM).joinToString(" "),
         tr(R.string.rich_presence_status) + " " + tr(R.string.lastfm_last_fm_scrobble_scrobbling),
     ),
-    LANGUAGE_REGION("language_region", SettingsRootGroup.APP, tr(R.string.language_and_region), AurixIcons.Globe, tr(R.string.language)),
-    BACKUP_ABOUT("backup_about", SettingsRootGroup.APP, tr(R.string.backup_about), AurixIcons.Info, "");
+    LANGUAGE_REGION("language_region", SettingsRootGroup.APP_DEVICES, tr(R.string.language_and_region), AurixIcons.Globe, tr(R.string.language)),
+    BACKUP_ABOUT("backup_about", SettingsRootGroup.APP_DEVICES, tr(R.string.backup_about), AurixIcons.Info, "");
 
     companion object {
         fun of(key: String?): SettingsPageId? = entries.firstOrNull { it.key == key }

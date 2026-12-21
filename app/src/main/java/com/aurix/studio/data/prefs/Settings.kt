@@ -106,6 +106,10 @@ enum class FontChoice(val label: String, val face: String? = null) {
     LEGIBLE(tr(R.string.legible), tr(R.string.atkinson_hyperlegible)),
     /** Weighted letters that don't flip or swap: dyslexia (1.7.7). Two weights, not variable. */
     DYSLEXIC(tr(R.string.dyslexia_friendly), tr(R.string.opendyslexic)),
+    // More bundled faces (SIL OFL 1.1, variable, from google/fonts; licenses in assets/licenses).
+    INTER(tr(R.string.font_inter), tr(R.string.font_inter)), MONTSERRAT(tr(R.string.font_montserrat), tr(R.string.font_montserrat)),
+    DM_SANS(tr(R.string.font_dm_sans), tr(R.string.font_dm_sans)), SPACE_GROTESK(tr(R.string.font_space_grotesk), tr(R.string.font_space_grotesk)),
+    SORA(tr(R.string.font_sora), tr(R.string.font_sora)), PLAYFAIR_DISPLAY(tr(R.string.font_playfair_display), tr(R.string.font_playfair_display)),
     SYSTEM(tr(R.string.system)),
     /** A .ttf / .otf the listener imported (#12; `AppFonts.FontSlot`). */
     CUSTOM(tr(R.string.your_font_2));

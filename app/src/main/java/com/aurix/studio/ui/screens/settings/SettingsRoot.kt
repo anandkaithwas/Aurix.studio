@@ -221,13 +221,13 @@ internal fun SettingsRootContent(
                 onChange = onSmoothScrolling,
             )
         }
-        // Not `group(...)`: five titled groups would give the root jump chips, and it has its search for that.
+        // Not `group(...)`: four titled groups would give the root jump chips, and it has its search for that.
         SettingsMap.groups.forEachIndexed { i, (group, pages) ->
             item("group:" + group.name) {
                 // Each group's tiles are one stop of the listener's light, red at the top to violet at the foot.
                 val tile = AurixTokens.spectrumAt(i / (groupCount - 1).coerceAtLeast(1).toFloat())
                 // Style Studio's pages are inside it; its one row needs no heading of the same name.
-                if (group == SettingsRootGroup.MAKE_IT_YOURS) SettingsGroup(null) {
+                if (group == SettingsRootGroup.STUDIO) SettingsGroup(null) {
                     RootRow(STYLE_STUDIO, AurixIcons.Palette, tile, group.title, listOf(SettingsPageId.LOOKS, SettingsPageId.THEME_COLORS, SettingsPageId.PLAYER).joinToString(" · ") { it.title }, selected = inStudio, onClick = onStudio)
                 } else SettingsGroup(group.title) {
                     pages.forEach { p ->
