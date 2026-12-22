@@ -47,7 +47,7 @@ class LookStoreTest {
         settings.setCorners(Corners.EXTRA)
         withTimeout(5_000) { settings.lookValues.first { it["corners"] == "s:EXTRA" } }
         val paper = BuiltInLooks.of("paper")!!
-        assertEquals(true, looks.changes(paper)?.startsWith("Changes your theme, colors, type, backgrounds and layout"))
+        assertEquals(true, looks.changes(paper)?.startsWith("Changes your theme, colors, type, backgrounds, layout and player"))
         looks.apply(paper)
         val before = looks.mine.value.single { it.id == LookStore.BEFORE_ID }
         assertEquals("Before Paper", before.name)

@@ -58,6 +58,9 @@ screen exists.
 
 ## Latest verified results
 
+- Mashup device run `51166605572` (commit `4e4fd85b`, `fix/mashup-live-decks`): **success** — a hand-over on the live
+  decks (no late frames, the player 27 ms off as it took over), mashups of two and three songs, 28 of 28 bars in place.
+
 - Build-check run `50750245887` (commit `6dcfd3d7`): **success** — heads-up
   items since (fonts, regroup, premium pass) are verified by their own
   follow-up runs; see git history on the branch after this file.
