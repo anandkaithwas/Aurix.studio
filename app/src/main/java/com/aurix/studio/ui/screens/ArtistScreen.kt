@@ -320,7 +320,7 @@ private fun ArtistContent(opened: ArtistOpened, bottomPadding: Dp) {
     val density = androidx.compose.ui.platform.LocalDensity.current
     // The page's own width (beside the navigation rail on wide windows), not the screen's.
     var pageWidth by remember { mutableStateOf(config.screenWidthDp.dp) }
-    val heroHeight = minOf(pageWidth * 1.1f, config.screenHeightDp.dp * 0.6f)
+    val heroHeight = minOf(pageWidth * 1.1f, config.screenHeightDp.dp * 0.6f) * 0.85f
     val heroPx = with(density) { heroHeight.toPx() }
     val heroScroll = { if (list.firstVisibleItemIndex == 0) list.firstVisibleItemScrollOffset.toFloat() else heroPx }
     // How far the bar has taken over from the hero (0 at the top of the page, 1 once the photo has gone).

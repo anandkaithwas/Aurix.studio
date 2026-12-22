@@ -862,7 +862,7 @@ internal fun CollectionContent(type: CollectionType, live: LiveCollection, initi
     val heroHeight = when {
         sideBySide -> statusTop + 160.dp
         // Never taller than most of the window (a phone on its side would otherwise get a hero taller than the screen).
-        hero -> minOf(pageWidth / 1.08f, config.screenHeightDp.dp * 0.62f)
+        hero -> minOf(pageWidth / 1.08f, config.screenHeightDp.dp * 0.62f) * 0.85f
         else -> statusTop + 470.dp
     }
     val heroPx = with(LocalDensity.current) { heroHeight.toPx() }

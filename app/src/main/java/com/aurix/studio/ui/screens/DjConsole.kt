@@ -144,14 +144,14 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
     val accent = MaterialTheme.colorScheme.primary
     val haptics = com.aurix.studio.ui.theme.rememberHaptics()
     // Keep the compact console width and current panel treatment.
-    val consoleModifier = modifier.widthIn(max = 352.dp).then(Modifier.padding(10.dp).background(Studio.PANEL).border(1.dp, Studio.EDGE))
+    val consoleModifier = modifier.widthIn(max = 560.dp).fillMaxWidth().padding(horizontal = 10.dp)
     val first = remember(accent) { Studio.lamp(accent) }
     val second = remember(accent) { Studio.secondLamp(accent) }
     val other = s.onOtherDeck
     val leftSong = if (s.leftPlays) s.current else other
     val rightSong = if (s.leftPlays) other else s.current
     Column(
-        consoleModifier.fillMaxWidth().clip(ui.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card),
+        consoleModifier.clip(ui.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(ui.gap(10.dp)),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
