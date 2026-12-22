@@ -157,10 +157,12 @@ fun MashupScreen(bottomPadding: Dp) {
     var picking by rememberSaveable { mutableStateOf<Int?>(null) }
     var opened by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) { if (!opened) { opened = true; if (state !is MashupState.Working) picking = 0 } }
-    val comparison by produceState<MashupComparison?>(null) {
+    val comparison = produceState<MashupComparison?>(null) {
         value = null
         val candidateSongs = songs.isNotEmpty() ? songs : (state.mashups.needs.takeIf { it.isNotEmpty() }?.mapNull { null } ?: emptyList())
-        if (candidateSongs.isNotEmpty()) c.mashupPicks.compare(candidateSongs.first().getOrNull(), null).collect { value = it }
+        if (candidateSongs.isNotEmpty() && candidateSongs.firstOrNull() != null) {
+            c.mashupPicks.compare(candidateSongs.firstOrNull(), null).collect { value = it }
+        }
     }
     val needs = remember(models) { c.mashups.needs.takeIf { it.isNotEmpty() }?.let { ModelStore.Model.sizeText(*it.toTypedArray()) } }
     val sound = rememberMadeSound()
