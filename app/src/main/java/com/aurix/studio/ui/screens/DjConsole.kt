@@ -135,29 +135,23 @@ internal fun otherDeck(current: Song?, next: Song?, from: String?, to: String?, 
  * right in every language, as its decks, fader and transport are.
  */
 @Composable
-internal fun DjConsole(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier: Modifier = Modifier) {
-    // Randomize console width/appearance each time screen opens
-    var consoleSeed by rememberSaveable { mutableStateOf(System.currentTimeMillis()) }
-    // Trigger reset on composition restart (screen reopen)
-    LaunchedEffect(modifier) { consoleSeed = System.currentTimeMillis() }
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { Panel(s, act, live, modifier, consoleSeed) }
-}
+internal fun DjConsole(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier: Modifier = Modifier) =
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { Panel(s, act, live, modifier) }
 
 @Composable
-private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier: Modifier, consoleSeed: Long) {
+private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier: Modifier) {
     val ui = LocalUi.current
     val accent = MaterialTheme.colorScheme.primary
     val haptics = com.aurix.studio.ui.theme.rememberHaptics()
-    // Use seed to generate consistent but varying appearance within max width
-    val maxWidth = 352.dp
-    val consoleModifier = modifier.widthIn(max = maxWidth).then(Modifier.padding(10.dp).background(Studio.PANEL).border(1.dp, Studio.EDGE))
+    // Keep the compact console width and current panel treatment.
+    val consoleModifier = modifier.widthIn(max = 352.dp).then(Modifier.padding(10.dp).background(Studio.PANEL).border(1.dp, Studio.EDGE))
     val first = remember(accent) { Studio.lamp(accent) }
     val second = remember(accent) { Studio.secondLamp(accent) }
     val other = s.onOtherDeck
     val leftSong = if (s.leftPlays) s.current else other
     val rightSong = if (s.leftPlays) other else s.current
     Column(
-        consoleModifier.fillMaxWidth().clip(ui.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card)
+        consoleModifier.fillMaxWidth().clip(ui.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card),
         verticalArrangement = Arrangement.spacedBy(ui.gap(10.dp)),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
