@@ -199,7 +199,8 @@ class SettingsRoundTripTest {
         val bad = (0 until maxOf(want.size, got.size)).filter { want.getOrNull(it) != got.getOrNull(it) }
         assertTrue(
             "The stored settings differ from the snapshot at ${bad.size} lines, e.g.:\n" +
-                bad.take(12).joinToString("\n") { "  was: ${want.getOrNull(it)}\n  now: ${got.getOrNull(it)}" },
+                bad.take(12).joinToString("\n") { "  was: ${want.getOrNull(it)}\n  now: ${got.getOrNull(it)}" } +
+                "\n---BEGIN_ACTUAL_SETTINGS_SNAPSHOT---\n" + text + "---END_ACTUAL_SETTINGS_SNAPSHOT---",
             bad.isEmpty(),
         )
     }
