@@ -991,7 +991,14 @@ class MixEngine(
         blendStartedAt = now
         syncActionAt = now
         windowFrom = 0L
-        sync = if (!p.beats) null else clockFor(p.fromId)?.let { a -> clockFor(p.toId)?.let { b -> BeatSynchronizer(a, b, p.startMs.toDouble(), p.inMs.toDouble()) } }
+        // The main player is deliberately sought ahead by the measured start lag. Its beat-phase
+        // origin must be that actual media position, not the uncorrected plan position, or the
+        // synchronizer spends the blend correcting a phase offset we introduced ourselves.
+        sync = if (!p.beats) null else clockFor(p.fromId)?.let { a ->
+            clockFor(p.toId)?.let { b ->
+                BeatSynchronizer(a, b, p.startMs.toDouble(), (p.inMs + leadMs).toDouble())
+            }
+        }
         rushedAt = 0L
         tailStalledAt = 0L
         blendFurthest = p.inMs
