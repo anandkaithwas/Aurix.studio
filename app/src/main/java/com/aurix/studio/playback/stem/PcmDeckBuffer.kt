@@ -19,6 +19,7 @@ class PcmDeckBuffer(
     private val source: StemSource,
     capacityFrames: Int = source.rate * DEFAULT_BUFFER_SECONDS,
     private val chunkFrames: Int = DEFAULT_CHUNK_FRAMES,
+    startFrame: Long = 0L,
 ) : AutoCloseable {
     private val capacity = capacityFrames.also {
         require(it >= chunkFrames * 2) { "capacityFrames must hold at least two producer chunks" }
@@ -28,8 +29,10 @@ class PcmDeckBuffer(
     private val mixChunk = FloatArray(chunkFrames * CHANNELS)
     private val vocalChunk = FloatArray(chunkFrames * CHANNELS)
 
-    @Volatile private var readFrame = 0L
-    @Volatile private var writeFrame = 0L
+    private val publishLock = Any()
+    @Volatile private var generation = 0L
+    @Volatile private var readFrame = startFrame.also { require(it >= 0L) }
+    @Volatile private var writeFrame = startFrame
     @Volatile private var closed = false
     @Volatile var failure: Throwable? = null
         private set
@@ -98,12 +101,18 @@ class PcmDeckBuffer(
                     continue
                 }
                 val count = min(chunkFrames, room)
+                val version = generation
                 source.read(write, count, mixChunk, vocalChunk)
                 if (closed) break
-                copyIn(mixRing, mixChunk, write, count)
-                copyIn(vocalRing, vocalChunk, write, count)
-                // Publish only after both stem planes have been copied.
-                writeFrame = write + count
+                synchronized(publishLock) {
+                    // A seek may have happened while the source was reading. Discard that stale chunk.
+                    if (version == generation && write == writeFrame) {
+                        copyIn(mixRing, mixChunk, write, count)
+                        copyIn(vocalRing, vocalChunk, write, count)
+                        // Publish only after both stem planes have been copied.
+                        writeFrame = write + count
+                    }
+                }
             }
         } catch (_: InterruptedException) {
             Thread.currentThread().interrupt()
@@ -120,6 +129,19 @@ class PcmDeckBuffer(
         System.arraycopy(input, 0, ring, firstFrame * CHANNELS, first * CHANNELS)
         val rest = frames - first
         if (rest > 0) System.arraycopy(input, first * CHANNELS, ring, 0, rest * CHANNELS)
+    }
+
+    /**
+     * Repositions this deck to an absolute source frame. Safe from the playback thread: any chunk
+     * currently being read by the producer is discarded before it can be published.
+     */
+    fun seekTo(frame: Long) {
+        require(frame >= 0L)
+        synchronized(publishLock) {
+            generation++
+            readFrame = frame
+            writeFrame = frame
+        }
     }
 
     override fun close() {
