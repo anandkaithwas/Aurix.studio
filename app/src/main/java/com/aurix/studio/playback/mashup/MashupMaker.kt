@@ -165,7 +165,7 @@ class MashupMaker(private val c: AppContainer) {
                 voice(s, i).also { open += it }
             }
             at(MashupStage.MIXING, 0f)
-            val sources = heard.mapIndexed { i, (file, l, _) -> Files(file, l.rate, voices[i]).also { open += it } }
+            val sources = heard.mapIndexed { i, (file, l, _) -> PcmFileStemSource(file, l.rate, voices[i]).also { open += it } }
             val shaped = heard.mapIndexed { i, (_, l, b) -> shape(sources[i], l, b.first ?: throw Refused(tr(R.string.mashup_no_beat)), b.second) }
             val plan = MashupPlan.of(shaped[0].first, shaped[1].first, length) ?: throw Refused(tr(R.string.mashup_no_beat))
             Log.i(TAG, "plan: ${plan.blocks.size} parts, ${plan.seconds.toInt()} s, layered ${plan.layered}, keys ${plan.firstUp}/${plan.secondUp}")
