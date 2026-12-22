@@ -157,6 +157,7 @@ class EdgeSilenceProcessor : BaseAudioProcessor() {
             }
             leading = false
             heldBytes = 0
+            skippedFrames = 0
             return
         }
         // Held-back silence may go out ahead of this buffer.
