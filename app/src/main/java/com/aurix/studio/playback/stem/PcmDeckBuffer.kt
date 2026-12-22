@@ -44,6 +44,9 @@ class PcmDeckBuffer(
     /** Frames currently buffered (never greater than [capacityFrames]). */
     val bufferedFrames: Int get() = (writeFrame - readFrame).coerceIn(0L, capacity.toLong()).toInt()
 
+    /** True once the known source end has been produced and the ring has drained. */
+    val isEnded: Boolean get() = source.totalFrames?.let { writeFrame >= it && readFrame >= it } == true
+
     val capacityFrames: Int get() = capacity
     val sampleRate: Int get() = source.rate
 
@@ -58,6 +61,7 @@ class PcmDeckBuffer(
      */
     fun read(frameCount: Int, mixOut: FloatArray, vocalsOut: FloatArray): Int {
         require(frameCount >= 0)
+        require(frameCount <= capacity) { "A read cannot exceed the ring capacity" }
         val samples = frameCount * CHANNELS
         require(mixOut.size >= samples && vocalsOut.size >= samples)
         java.util.Arrays.fill(mixOut, 0, samples, 0f)
@@ -100,7 +104,18 @@ class PcmDeckBuffer(
                     Thread.sleep(IDLE_SLEEP_MS)
                     continue
                 }
-                val count = min(chunkFrames, room)
+                val end = source.totalFrames
+                if (end != null && write >= end) {
+                    Thread.sleep(IDLE_SLEEP_MS)
+                    continue
+                }
+                val count = min(chunkFrames, room).let { n ->
+                    if (end == null) n else min(n.toLong(), end - write).toInt()
+                }
+                if (count <= 0) {
+                    Thread.sleep(IDLE_SLEEP_MS)
+                    continue
+                }
                 val version = generation
                 source.read(write, count, mixChunk, vocalChunk)
                 if (closed) break
