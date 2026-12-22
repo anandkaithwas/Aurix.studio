@@ -17,7 +17,7 @@ import kotlin.math.min
  */
 class PcmDeckBuffer(
     private val source: StemSource,
-    capacityFrames: Int = source.sampleRate * DEFAULT_BUFFER_SECONDS,
+    capacityFrames: Int = source.rate * DEFAULT_BUFFER_SECONDS,
     private val chunkFrames: Int = DEFAULT_CHUNK_FRAMES,
 ) : AutoCloseable {
     private val capacity = capacityFrames.also {
