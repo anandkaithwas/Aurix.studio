@@ -108,6 +108,12 @@ class MashupMaker(private val c: AppContainer) {
         }
     }
 
+    /** Make a mashup from a list of songs (at least 2 required, uses first two). */
+    fun make(songs: List<Song>, length: MashupLength) {
+        if (songs.size < 2) return
+        make(songs[0], songs[1], length)
+    }
+
     /** Stops the mashup being made, or puts away why the last one failed. */
     fun stop() { job?.cancel(); _state.value = MashupState.Idle }
 
