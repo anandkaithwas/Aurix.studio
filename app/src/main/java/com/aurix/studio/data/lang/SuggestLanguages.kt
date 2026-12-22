@@ -93,7 +93,8 @@ class SuggestLanguages(private val c: AppContainer) {
 
     private fun suits(item: BrowseItem): Boolean = when (item) {
         is SongItem -> suits(item.song)
-        is PodcastItem -> true
+        // Podcasts and shows are recommendations too: keep only ones identified as one of our four languages.
+        is PodcastItem -> suits(item.title, "", "")
         is MoodItem -> !com.aurix.studio.data.meta.Genres.isRegional(item.title)
         is ArtistItem -> suits(item.title, "", "")
         is AlbumItem -> suits(item.title, item.subtitle, "")

@@ -303,6 +303,10 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
         if (value == null) value = c.homeCache.read()?.also { if (homeShelfCache.value.isEmpty()) homeShelfCache.value = it }
     }
     val moods = rememberLoad(c.ytm.moodsLoadKey()) { c.taste.rank(runCatching { c.ytm.moodsAndGenres() }.getOrDefault(emptyList())) }
+    // Every time Home is entered (including a fresh app launch), fetch a new recommendation feed.
+    LaunchedEffect(Unit) {
+        home.reload(false)
+    }
     LaunchedEffect(signIn) {
         if (signInChanged) home.reload(false)
     }
