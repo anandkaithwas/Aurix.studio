@@ -16,7 +16,7 @@ import kotlin.math.tanh
  * ride each deck's instrumental and vocal layers.
  *
  * Deck reads are non-blocking and allocation-free. File I/O remains on each PcmDeckBuffer producer.
- * This first output stage deliberately requires stereo PCM at the sink's sample rate; incompatible
+ * This first output stage deliberately requires mono or stereo PCM at the sink's sample rate; incompatible
  * decks are bypassed rather than played at the wrong speed or pitch.
  */
 @UnstableApi
