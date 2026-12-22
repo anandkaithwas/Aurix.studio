@@ -29,8 +29,6 @@ import java.nio.ByteBuffer
 class EdgeSilenceProcessor : BaseAudioProcessor() {
     /** Settings → Skip silence. */
     @Volatile var enabled = false
-    /** Live deck audio has its own silence and timeline; do not trim it by the decoder song's edges. */
-    @Volatile var bypass = false
 
     /** The player's repeat and shuffle modes, for working out which song follows (set from the playback thread). */
     @Volatile var repeatMode = Player.REPEAT_MODE_OFF
@@ -145,21 +143,6 @@ class EdgeSilenceProcessor : BaseAudioProcessor() {
             newTimeline = null
             timeline = tl.takeIf { !it.isEmpty }
             identify()
-        }
-        if (bypass) {
-            var skipped = bytes / frameBytes
-            // Silence held back goes out after all. What was left out before stays counted: the player's place hangs on it.
-            val out = replaceOutputBuffer(bytes + heldBytes)
-            if (heldBytes > 0) release(out)
-            out.put(inputBuffer).flip()
-            while (skipped > 0) {
-                if (periodFrames > 0 && position >= periodFrames) songEnded()
-                val n = if (periodFrames > 0) minOf(skipped.toLong(), (periodFrames - position).coerceAtLeast(1)).toInt() else skipped
-                position += n
-                skipped -= n
-            }
-            leading = false
-            return
         }
         // Held-back silence may go out ahead of this buffer.
         val out = replaceOutputBuffer(bytes + heldBytes)

@@ -117,7 +117,6 @@ class DjScreenActions(
     val togglePlay: () -> Unit = {},
     val next: () -> Unit = {},
     val mashup: () -> Unit = {},
-    val video: () -> Unit = {},
     val setPersonality: (com.aurix.studio.playback.DjPersonality) -> Unit = {},
 )
 
@@ -196,7 +195,6 @@ fun DjScreen(bottomPadding: Dp) {
             togglePlay = { player.togglePlay() },
             next = { player.next() },
             mashup = { nav.go(Routes.MASHUP) },
-            video = { nav.go(Routes.videoDj()) },
             setPersonality = { c.settings.setDjPersonality(it) },
         ),
         bottomPadding,
@@ -286,12 +284,11 @@ internal fun ReadOver(mobileData: Boolean, set: (Boolean) -> Unit) {
     }
 }
 
-/** What the AI DJ makes to keep: a mashup, and a video to go with one. */
+/** What the AI DJ makes to keep: a mashup. */
 @Composable
 private fun MakeKeys(act: DjScreenActions, modifier: Modifier) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         MakeKey(AurixIcons.Blend, tr(R.string.mashup_title), tr(R.string.mashup_info), "aiDjMashup", act.mashup)
-        MakeKey(AurixIcons.Video, tr(R.string.video_dj), tr(R.string.video_dj_info), "aiDjVideo", act.video)
     }
 }
 

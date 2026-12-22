@@ -45,15 +45,11 @@ import com.aurix.studio.playback.mashup.MashupOf
 import com.aurix.studio.playback.mashup.MashupStage
 import com.aurix.studio.playback.mashup.MashupState
 import com.aurix.studio.playback.mashup.Part
-import com.aurix.studio.playback.mashup.VideoState
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Navigator
 import com.aurix.studio.ui.screens.MashupScreenActions
 import com.aurix.studio.ui.screens.MashupScreenContent
 import com.aurix.studio.ui.screens.MashupScreenState
-import com.aurix.studio.ui.screens.VideoDjScreenActions
-import com.aurix.studio.ui.screens.VideoDjScreenContent
-import com.aurix.studio.ui.screens.VideoDjScreenState
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.AurixTheme
 import org.junit.Assert.assertEquals
@@ -67,7 +63,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
-/** The mashup page and Video DJ in each state, with pictures in `build/dj-screen/`. */
+/** The mashup page in each state, with pictures in `build/dj-screen/`. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w360dp-h1500dp-xhdpi", application = Application::class)
@@ -106,18 +102,20 @@ class MashupScreenTest {
     }
 
     @Test fun withNothingPickedItCantBeMadeYet() {
-        val picked = mutableListOf<Boolean>()
+        val picked = mutableListOf<Int>()
         show { MashupScreenContent(MashupScreenState(download = "60 MB download, 84 MB on the phone"), MashupScreenActions(pick = { picked += it }), 0.dp) }
         compose.onNodeWithTag("mashupMake").assertIsNotEnabled()
         compose.onNodeWithTag("mashupFirst").performClick()
-        compose.onNodeWithTag("mashupSecond").performClick()
-        assertEquals(listOf(true, false), picked)
+        // The second one goes with the first, so that comes first.
+        compose.onNodeWithTag("mashupSecond").assertIsNotEnabled()
+        compose.onNodeWithTag("mashupAdd").assertDoesNotExist()
+        assertEquals(listOf(0), picked)
         shot("mashup-empty-dark")
     }
 
     @Test fun twoDifferentSongsCanBeMadeIntoOne() {
         var go = 0
-        show(dark = false) { MashupScreenContent(MashupScreenState(song(1), song(2), made = listOf(sampleMashup())), MashupScreenActions(make = { go++ }), 0.dp) }
+        show(dark = false) { MashupScreenContent(MashupScreenState(listOf(song(1), song(2)), made = listOf(sampleMashup())), MashupScreenActions(make = { go++ }), 0.dp) }
         compose.onNodeWithTag("mashupMake").assertIsEnabled().performClick()
         assertEquals(1, go)
         shot("mashup-ready-light")
@@ -127,7 +125,7 @@ class MashupScreenTest {
     private fun goes(b: SongFacts, reading: Boolean = false, waiting: Boolean = false) = MashupComparison(facts, b, MashupMatch.of(facts, b), reading, waiting)
 
     @Test fun thePageSaysHowTheTwoGoTogether() {
-        show { MashupScreenContent(MashupScreenState(song(1), song(2), comparison = goes(facts.copy(bpm = 140.0))), MashupScreenActions(), 0.dp) }
+        show { MashupScreenContent(MashupScreenState(listOf(song(1), song(2)), comparison = goes(facts.copy(bpm = 140.0))), MashupScreenActions(), 0.dp) }
         compose.onNodeWithTag("mashupMatch").assertExists()
         compose.onNodeWithText(tr(R.string.mashup_beat_apart)).assertExists()
         compose.onNodeWithTag("mashupMake").assertIsEnabled()
@@ -239,13 +237,13 @@ class MashupScreenTest {
     }
 
     @Test fun aSongIsntMixedWithItself() {
-        show { MashupScreenContent(MashupScreenState(song(1), song(1)), MashupScreenActions(), 0.dp) }
+        show { MashupScreenContent(MashupScreenState(listOf(song(1), song(1))), MashupScreenActions(), 0.dp) }
         compose.onNodeWithTag("mashupMake").assertIsNotEnabled()
     }
 
     @Test fun whileItWorksItSaysWhatItsDoingAndCanBeStopped() {
         var stopped = 0
-        show { MashupScreenContent(MashupScreenState(song(1), song(2), state = MashupState.Working(MashupStage.VOICES, 0.4f)), MashupScreenActions(stop = { stopped++ }), 0.dp) }
+        show { MashupScreenContent(MashupScreenState(listOf(song(1), song(2)), state = MashupState.Working(MashupStage.VOICES, 0.4f)), MashupScreenActions(stop = { stopped++ }), 0.dp) }
         compose.onNodeWithText(tr(R.string.mashup_stage_voices)).assertExists()
         compose.onNodeWithTag("mashupMake").assertDoesNotExist()
         compose.onNodeWithTag("mashupStop").performClick()
@@ -254,40 +252,39 @@ class MashupScreenTest {
     }
 
     @Test fun whenItFailsItSaysWhyAndCanBeTriedAgain() {
-        show(fontScale = 1.3f) { MashupScreenContent(MashupScreenState(song(1), song(2), state = MashupState.Failed(tr(R.string.mashup_no_beat)), made = listOf(sampleMashup(turns = true))), MashupScreenActions(), 0.dp) }
+        show(fontScale = 1.3f) { MashupScreenContent(MashupScreenState(listOf(song(1), song(2)), state = MashupState.Failed(tr(R.string.mashup_no_beat)), made = listOf(sampleMashup(turns = true))), MashupScreenActions(), 0.dp) }
         compose.onNodeWithTag("mashupFailed").assertExists()
         compose.onNodeWithTag("mashupMake").assertIsEnabled()
         shot("mashup-failed-large-text")
     }
 
-    @Test fun videoDjWithoutAMashupLeadsToMakingOne() {
-        var go = 0
-        show { VideoDjScreenContent(VideoDjScreenState(), VideoDjScreenActions(toMashups = { go++ }), 0.dp) }
-        compose.onNodeWithTag("videoToMashups").performClick()
-        compose.onNodeWithTag("videoMake").assertDoesNotExist()
-        assertEquals(1, go)
-        shot("video-empty-dark")
+    /** Up to ten songs: one more can be added until then, and any can be changed or taken away. */
+    @Test fun upToTenSongsGoIntoOne() {
+        val did = mutableListOf<String>()
+        val state = mutableStateOf(MashupScreenState((1..2).map(::song)))
+        show(fontScale = 1.3f) { MashupScreenContent(state.value, MashupScreenActions(pick = { did += "pick $it" }, remove = { did += "remove $it" }), 0.dp) }
+        compose.onNodeWithTag("mashupAdd").performClick()
+        state.value = MashupScreenState((1..7).map(::song), made = listOf(manySongs()))
+        compose.waitForIdle()
+        compose.onNodeWithText("7/10").assertExists()
+        compose.onNodeWithTag("mashupMake").assertIsEnabled()
+        compose.onNodeWithTag("mashupSong4").performClick()
+        compose.onNodeWithTag("mashupSong5-remove").performClick()
+        assertEquals(listOf("pick 2", "pick 4", "remove 5"), did)
+        shot("mashup-seven-large-text")
+        state.value = MashupScreenState((1..10).map(::song))
+        compose.waitForIdle()
+        compose.onNodeWithTag("mashupAdd").assertDoesNotExist()
+        compose.onNodeWithTag("mashupMake").assertIsEnabled()
+        shot("mashup-ten-dark")
     }
+}
 
-    @Test fun videoDjWithoutMediaAsksForClipsAndPhotos() {
-        // The video is cut from the listener's own clips and photos: with none picked there is nothing to cut,
-        // so making is off and the page says what to add (the covers alone would only swap picture to picture).
-        var go = 0
-        val m = sampleMashup()
-        show(dark = false) { VideoDjScreenContent(VideoDjScreenState(m, listOf(m)), VideoDjScreenActions(make = { go++ }), 0.dp) }
-        compose.onNodeWithText(tr(R.string.video_choose_first)).assertExists()
-        compose.onNodeWithTag("videoMake").assertIsNotEnabled()
-        assertEquals(0, go)
-        shot("video-ready-light")
-    }
-
-    @Test fun videoDjShowsHowFarItIsAndWhyItFailed() {
-        val m = sampleMashup()
-        show { VideoDjScreenContent(VideoDjScreenState(m, listOf(m), state = VideoState.Working(m.id, 0.42f)), VideoDjScreenActions(), 0.dp) }
-        compose.onNodeWithText(tr(R.string.video_making, 42)).assertExists()
-        compose.onNodeWithTag("videoMake").assertDoesNotExist()
-        shot("video-working-dark")
-    }
+/** Five songs, hand in hand. */
+private fun manySongs(): Mashup {
+    val parts = (0 until 5).flatMap { i -> listOf(MadePart(i * 40.0, Part.FIRST, i, (i + 1) % 5), MadePart(i * 40.0 + 24, Part.SECOND_OVER_FIRST, i, (i + 1) % 5)) }.dropLast(1)
+    val of = ('a'..'e').map { MashupOf("$it", "Test $it", "One") }
+    return Mashup("many", 0, of[0], of[1], 184.0, List(93) { it * 2.0 }, parts, more = of.drop(2))
 }
 
 /** Something to draw the page with: a made mashup with every kind of part. */

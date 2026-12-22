@@ -5458,7 +5458,7 @@
     <string name="beat_this_license">Beat This! (hittar takten för mashuper, laddas ned)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
-    <string name="mashup_info">Två låtar i en, den enas röst över den andras musik.</string>
+    <string name="mashup_info">Två till tio låtar i en, varje röst över en annans musik.</string>
     <string name="mashup_first">Första låten</string>
     <string name="mashup_second">Andra låten</string>
     <string name="mashup_reel">Reel, cirka 1 min</string>
@@ -5477,19 +5477,6 @@
     <string name="mashup_failed">Det gick inte att skapa mashupen. Försök igen.</string>
     <string name="mashup_none">Mashuperna du skapar finns här.</string>
     <string name="mashup_yours">Dina mashuper</string>
-    <string name="video_dj">Video DJ</string>
-    <string name="video_dj_info">Dina klipp och foton, klippta i takt med en mashup.</string>
-    <string name="video_pick">Lägg till klipp och foton</string>
-    <string name="video_covers">Utan egna bilder används låtarnas omslag.</string>
-    <string name="video_tall">Stående</string>
-    <string name="video_wide">Bred</string>
-    <string name="video_calm">Lugna klipp</string>
-    <string name="video_steady">Lagom klipp</string>
-    <string name="video_fast">Snabba klipp</string>
-    <string name="video_titles">Visa låtarnas namn</string>
-    <string name="video_make">Skapa videon</string>
-    <string name="video_making">Skapar videon: %1$d%%</string>
-    <string name="video_failed">Det gick inte att skapa videon. Prova andra klipp eller foton.</string>
     <string name="rights_note">Publicera bara musik och bilder du har rätt till. Filmlåtar och filmklipp kan få anspråk eller blockeras.</string>
     <string name="made_saved">Sparad i telefonen, i mappen Aurix.Studio</string>
     <string name="made_not_saved">Det gick inte att spara. Kontrollera telefonens lediga utrymme.</string>
@@ -5538,7 +5525,6 @@
     <string name="queue_rack_info">Köer du lämnat. Tryck på en för att fortsätta där du var.</string>
     <string name="queue_rack_empty">Inga köer än. När du startar en annan lista sparas den förra här.</string>
     <string name="queue_rack_place">Låt %1$d av %2$d, vid %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5581,4 +5567,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">Nästa låtar klara i 4 lager: %1$d av %2$d</string>
+    <string name="dj_decks_working">Förbereder nästa låtar</string>
+    <string name="dj_layer_vocals">Sång</string>
+    <string name="dj_layer_melody">Melodi</string>
+    <string name="dj_layer_music">Musik</string>
+    <string name="dj_layer_rhythm">Rytm</string>
 </resources>

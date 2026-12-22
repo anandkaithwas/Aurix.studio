@@ -5528,7 +5528,7 @@
     <string name="beat_this_license">Beat This! (găsește ritmul pentru mashupuri, se descarcă)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
-    <string name="mashup_info">Două melodii într-una, vocea uneia peste muzica celeilalte.</string>
+    <string name="mashup_info">Două până la zece piese într-una, fiecare voce peste muzica alteia.</string>
     <string name="mashup_first">Prima melodie</string>
     <string name="mashup_second">A doua melodie</string>
     <string name="mashup_reel">Reel, circa 1 min</string>
@@ -5547,19 +5547,6 @@
     <string name="mashup_failed">Mashupul nu a putut fi creat. Încearcă din nou.</string>
     <string name="mashup_none">Mashupurile create se păstrează aici.</string>
     <string name="mashup_yours">Mashupurile tale</string>
-    <string name="video_dj">Video DJ</string>
-    <string name="video_dj_info">Clipurile și fotografiile tale, tăiate pe ritmul unui mashup.</string>
-    <string name="video_pick">Adaugă clipuri și fotografii</string>
-    <string name="video_covers">Dacă nu adaugi nimic, se folosesc coperțile melodiilor.</string>
-    <string name="video_tall">Vertical</string>
-    <string name="video_wide">Lat</string>
-    <string name="video_calm">Tăieturi calme</string>
-    <string name="video_steady">Tăieturi medii</string>
-    <string name="video_fast">Tăieturi rapide</string>
-    <string name="video_titles">Arată numele melodiilor</string>
-    <string name="video_make">Creează videoclipul</string>
-    <string name="video_making">Se creează videoclipul: %1$d%%</string>
-    <string name="video_failed">Videoclipul nu a putut fi creat. Încearcă alte clipuri sau fotografii.</string>
     <string name="rights_note">Publică doar muzică și imagini pentru care ai drepturi. Melodiile și clipurile din filme pot fi revendicate sau blocate.</string>
     <string name="made_saved">Salvat pe telefon, în dosarul Aurix.Studio</string>
     <string name="made_not_saved">Nu s-a putut salva. Verifică spațiul liber de pe telefon.</string>
@@ -5608,7 +5595,6 @@
     <string name="queue_rack_info">Cozile pe care le-ai lăsat. Atinge una ca să continui de unde ai rămas.</string>
     <string name="queue_rack_empty">Nicio coadă încă. Când pornești altă listă, cea dinainte rămâne aici.</string>
     <string name="queue_rack_place">Melodia %1$d din %2$d, la %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5651,4 +5637,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">Piesele următoare gata în 4 straturi: %1$d din %2$d</string>
+    <string name="dj_decks_working">Se pregătesc piesele următoare</string>
+    <string name="dj_layer_vocals">Voce</string>
+    <string name="dj_layer_melody">Melodie</string>
+    <string name="dj_layer_music">Muzică</string>
+    <string name="dj_layer_rhythm">Ritm</string>
 </resources>

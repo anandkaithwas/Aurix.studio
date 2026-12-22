@@ -5,7 +5,7 @@
 DataStore. Package `com.aurix.studio`. Android 8+ (minSdk 26).
 
 Product pillars: **LISTEN** (premium playback), **MIX** (AI DJ, beat sync, DJ Workspace, DJ personalities),
-**CREATE** (Mashup Studio, Video DJ, Open Mic). Start with `docs/AURIX_PRODUCT_VISION.md`,
+**CREATE** (Mashup Studio, Open Mic). Start with `docs/AURIX_PRODUCT_VISION.md`,
 `docs/AURIX_TECHNICAL_ROADMAP.md`, `docs/AURIX_IMPLEMENTATION_STATUS.md` and `docs/AURIX_PRODUCT_DECISIONS.md`
 before changing product behaviour. The implementation report and reference audit are under `docs/` too.
 
@@ -47,7 +47,7 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 | YouTube Music requests and parsing | `data/innertube/`, `data/stream/` |
 | Lyrics | `data/lyrics/` |
 | Suggestions and their language rule | `data/foryou/`, `data/lang/` |
-| Mashups and Video DJ | `playback/mashup/`; `ui/screens/MashupScreen.kt`, `ui/screens/VideoDjScreen.kt` |
+| Mashups (2 to 10 songs) | `playback/mashup/`; `ui/screens/MashupScreen.kt` |
 | Database | `data/db/`, schemas in `app/schemas/` |
 | Screens, theme, TV | `ui/`, `ui/theme/`, `ui/tv/` |
 

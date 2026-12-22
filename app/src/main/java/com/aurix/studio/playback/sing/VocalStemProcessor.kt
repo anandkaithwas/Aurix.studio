@@ -83,9 +83,6 @@ class VocalStemProcessor(
     @Volatile var repeatMode = Player.REPEAT_MODE_OFF
     @Volatile var shuffle = false
 
-    /** Live deck output already contains its own vocals; bypass Sing while the mixer owns the sink. */
-    @Volatile var bypass = false
-
     private var rate = 48_000
     private var channels = 2
     private var float = false
@@ -256,17 +253,6 @@ class VocalStemProcessor(
             identify()
         }
         val frameBytes = (if (float) 4 else 2) * channels
-        if (bypass) {
-            var skipped = bytes / frameBytes
-            replaceOutputBuffer(bytes).put(inputBuffer).flip()
-            while (skipped > 0) {
-                if (periodFrames > 0 && position >= periodFrames) advance()
-                val n = if (periodFrames > 0) minOf(skipped.toLong(), (periodFrames - position).coerceAtLeast(1)).toInt() else skipped
-                position += n
-                skipped -= n
-            }
-            return
-        }
         var frames = bytes / frameBytes
         val total = frames
         val out = replaceOutputBuffer(bytes)

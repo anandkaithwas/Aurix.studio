@@ -5458,7 +5458,7 @@
     <string name="beat_this_license">Beat This! (hinahanap ang beat para sa mashup, dina-download)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
-    <string name="mashup_info">Dalawang kanta na ginawang isa, boses ng isa sa musika ng isa.</string>
+    <string name="mashup_info">Dalawa hanggang sampung kanta sa isa, bawat boses sa ibabaw ng musika ng iba.</string>
     <string name="mashup_first">Unang kanta</string>
     <string name="mashup_second">Ikalawang kanta</string>
     <string name="mashup_reel">Reel, mga 1 min</string>
@@ -5477,19 +5477,6 @@
     <string name="mashup_failed">Hindi nagawa ang mashup. Subukan ulit.</string>
     <string name="mashup_none">Dito nakatago ang mga ginawa mong mashup.</string>
     <string name="mashup_yours">Mga mashup mo</string>
-    <string name="video_dj">Video DJ</string>
-    <string name="video_dj_info">Mga clip at litrato mo, pinutol sa beat ng mashup.</string>
-    <string name="video_pick">Magdagdag ng clip at litrato</string>
-    <string name="video_covers">Kapag walang idinagdag, mga cover ng kanta ang gagamitin.</string>
-    <string name="video_tall">Patayo</string>
-    <string name="video_wide">Malapad</string>
-    <string name="video_calm">Mabagal na putol</string>
-    <string name="video_steady">Katamtamang putol</string>
-    <string name="video_fast">Mabilis na putol</string>
-    <string name="video_titles">Ipakita ang pangalan ng mga kanta</string>
-    <string name="video_make">Gawin ang video</string>
-    <string name="video_making">Ginagawa ang video: %1$d%%</string>
-    <string name="video_failed">Hindi nagawa ang video. Sumubok ng ibang clip o litrato.</string>
     <string name="rights_note">I-publish lang ang musika at larawang may karapatan ka. Maaaring i-claim o i-block ang mga kanta at clip ng pelikula.</string>
     <string name="made_saved">Na-save sa telepono mo, sa folder na Aurix.Studio</string>
     <string name="made_not_saved">Hindi na-save. Tingnan ang bakanteng espasyo sa telepono mo.</string>
@@ -5538,7 +5525,6 @@
     <string name="queue_rack_info">Mga queue na iniwan mo. I-tap ang isa para ituloy kung saan ka huminto.</string>
     <string name="queue_rack_empty">Wala pang queue rito. Kapag nagsimula ka ng ibang listahan, itinatabi rito ang nauna.</string>
     <string name="queue_rack_place">Kanta %1$d sa %2$d, sa %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5581,4 +5567,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">Handa na sa 4 na layer ang mga susunod na kanta: %1$d sa %2$d</string>
+    <string name="dj_decks_working">Inihahanda ang mga susunod na kanta</string>
+    <string name="dj_layer_vocals">Boses</string>
+    <string name="dj_layer_melody">Melodiya</string>
+    <string name="dj_layer_music">Musika</string>
+    <string name="dj_layer_rhythm">Ritmo</string>
 </resources>

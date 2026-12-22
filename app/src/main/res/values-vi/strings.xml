@@ -5388,7 +5388,7 @@
     <string name="beat_this_license">Beat This! (dò nhịp cho mashup, tải xuống)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
-    <string name="mashup_info">Hai bài hát thành một, giọng bài này trên nhạc bài kia.</string>
+    <string name="mashup_info">Hai đến mười bài hát thành một, mỗi giọng trên nền nhạc của bài khác.</string>
     <string name="mashup_first">Bài thứ nhất</string>
     <string name="mashup_second">Bài thứ hai</string>
     <string name="mashup_reel">Reel, khoảng 1 phút</string>
@@ -5407,19 +5407,6 @@
     <string name="mashup_failed">Không tạo được mashup. Hãy thử lại.</string>
     <string name="mashup_none">Các mashup bạn tạo được giữ ở đây.</string>
     <string name="mashup_yours">Mashup của bạn</string>
-    <string name="video_dj">Video DJ</string>
-    <string name="video_dj_info">Clip và ảnh của bạn, cắt theo nhịp của mashup.</string>
-    <string name="video_pick">Thêm clip và ảnh</string>
-    <string name="video_covers">Nếu không thêm gì, ảnh bìa bài hát sẽ được dùng.</string>
-    <string name="video_tall">Dọc</string>
-    <string name="video_wide">Ngang</string>
-    <string name="video_calm">Cắt chậm</string>
-    <string name="video_steady">Cắt vừa</string>
-    <string name="video_fast">Cắt nhanh</string>
-    <string name="video_titles">Hiện tên bài hát</string>
-    <string name="video_make">Tạo video</string>
-    <string name="video_making">Đang tạo video: %1$d%%</string>
-    <string name="video_failed">Không tạo được video. Hãy thử clip hoặc ảnh khác.</string>
     <string name="rights_note">Chỉ đăng nhạc và hình bạn có quyền. Bài hát và clip phim có thể bị khiếu nại hoặc chặn.</string>
     <string name="made_saved">Đã lưu trên điện thoại, trong thư mục Aurix.Studio</string>
     <string name="made_not_saved">Không lưu được. Hãy kiểm tra dung lượng trống của điện thoại.</string>
@@ -5468,7 +5455,6 @@
     <string name="queue_rack_info">Các hàng đợi bạn đã rời. Chạm để tiếp tục từ chỗ đã dừng.</string>
     <string name="queue_rack_empty">Chưa có hàng đợi nào. Khi bạn mở danh sách khác, danh sách trước được giữ ở đây.</string>
     <string name="queue_rack_place">Bài %1$d trên %2$d, tại %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5511,4 +5497,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">Bài tiếp theo đã sẵn sàng với 4 lớp: %1$d/%2$d</string>
+    <string name="dj_decks_working">Đang chuẩn bị các bài tiếp theo</string>
+    <string name="dj_layer_vocals">Giọng hát</string>
+    <string name="dj_layer_melody">Giai điệu</string>
+    <string name="dj_layer_music">Nhạc nền</string>
+    <string name="dj_layer_rhythm">Nhịp điệu</string>
 </resources>

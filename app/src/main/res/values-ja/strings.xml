@@ -5388,7 +5388,7 @@
     <string name="beat_this_license">Beat This!（マッシュアップ用の拍を検出、ダウンロード）</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">マッシュアップ</string>
-    <string name="mashup_info">2曲を1曲に。片方の歌声をもう片方の音楽に重ねます。</string>
+    <string name="mashup_info">2〜10曲を1曲に。それぞれの歌声を別の曲の音楽に重ねます。</string>
     <string name="mashup_first">1曲目</string>
     <string name="mashup_second">2曲目</string>
     <string name="mashup_reel">リール、約1分</string>
@@ -5407,19 +5407,6 @@
     <string name="mashup_failed">マッシュアップを作れませんでした。もう一度お試しください。</string>
     <string name="mashup_none">作ったマッシュアップはここに保存されます。</string>
     <string name="mashup_yours">あなたのマッシュアップ</string>
-    <string name="video_dj">ビデオ DJ</string>
-    <string name="video_dj_info">あなたの動画と写真を、マッシュアップの拍に合わせて編集します。</string>
-    <string name="video_pick">動画と写真を追加</string>
-    <string name="video_covers">追加しない場合は曲のジャケットを使います。</string>
-    <string name="video_tall">縦長</string>
-    <string name="video_wide">横長</string>
-    <string name="video_calm">ゆったり切替</string>
-    <string name="video_steady">ほどよく切替</string>
-    <string name="video_fast">速く切替</string>
-    <string name="video_titles">曲名を表示</string>
-    <string name="video_make">動画を作る</string>
-    <string name="video_making">動画を作成中：%1$d%%</string>
-    <string name="video_failed">動画を作れませんでした。別の動画や写真を試してください。</string>
     <string name="rights_note">権利のある音楽と映像だけを公開してください。映画の曲や映像は申し立てやブロックを受けることがあります。</string>
     <string name="made_saved">スマートフォンの Aurix.Studio フォルダーに保存しました</string>
     <string name="made_not_saved">保存できませんでした。空き容量を確認してください。</string>
@@ -5468,7 +5455,6 @@
     <string name="queue_rack_info">前に聴いていたキューです。タップすると続きから再生します。</string>
     <string name="queue_rack_empty">まだキューはありません。別のリストを始めると、前のものがここに残ります。</string>
     <string name="queue_rack_place">%2$d曲中%1$d曲目、%3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5511,4 +5497,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">次の曲を4つのレイヤーで準備済み: %1$d/%2$d</string>
+    <string name="dj_decks_working">次の曲を準備しています</string>
+    <string name="dj_layer_vocals">ボーカル</string>
+    <string name="dj_layer_melody">メロディー</string>
+    <string name="dj_layer_music">音楽</string>
+    <string name="dj_layer_rhythm">リズム</string>
 </resources>

@@ -56,7 +56,7 @@ no bit-perfect USB output; the DJ's blends don't use separated stems.
 | UAPP | Network libraries | Plays *to* DLNA, not from it | Yes | Not for this audience |
 | Spotify | DJ requests | Energy pads, New set, voice search | Small | None now |
 | YouTube Music | Song or video | The same, songs first | None | None |
-| YouTube Music | Samples | Peak Moment, Video DJ | Small | None |
+| YouTube Music | Samples | Peak Moment | Small | None |
 | Apple Music | Atmos, lossless | Aurix Surround; own lossless files | Needs licensed streams | None |
 | Apple Music | Listening together | Sync Party, Duo Mix | None | None |
 | djay | Automix | AI DJ with its own moves | None | None |

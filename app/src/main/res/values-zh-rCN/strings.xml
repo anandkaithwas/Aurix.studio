@@ -5388,7 +5388,7 @@
     <string name="beat_this_license">Beat This!（为混搭查找节拍，需下载）</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">混搭</string>
-    <string name="mashup_info">两首歌合成一首，一首的人声配另一首的音乐。</string>
+    <string name="mashup_info">把两到十首歌合成一首，每首的人声叠在另一首的音乐上。</string>
     <string name="mashup_first">第一首歌</string>
     <string name="mashup_second">第二首歌</string>
     <string name="mashup_reel">短片，约 1 分钟</string>
@@ -5407,19 +5407,6 @@
     <string name="mashup_failed">无法制作混搭，请重试。</string>
     <string name="mashup_none">你制作的混搭会保存在这里。</string>
     <string name="mashup_yours">你的混搭</string>
-    <string name="video_dj">视频 DJ</string>
-    <string name="video_dj_info">把你的视频片段和照片按混搭的节拍剪辑。</string>
-    <string name="video_pick">添加片段和照片</string>
-    <string name="video_covers">不添加时使用歌曲封面。</string>
-    <string name="video_tall">竖屏</string>
-    <string name="video_wide">横屏</string>
-    <string name="video_calm">舒缓剪辑</string>
-    <string name="video_steady">适中剪辑</string>
-    <string name="video_fast">快速剪辑</string>
-    <string name="video_titles">显示歌曲名称</string>
-    <string name="video_make">制作视频</string>
-    <string name="video_making">正在制作视频：%1$d%%</string>
-    <string name="video_failed">无法制作视频，请换其他片段或照片。</string>
     <string name="rights_note">请只发布你拥有权利的音乐和画面。电影歌曲和片段可能被主张版权或屏蔽。</string>
     <string name="made_saved">已保存到手机的 Aurix.Studio 文件夹</string>
     <string name="made_not_saved">无法保存，请检查手机的可用空间。</string>
@@ -5468,7 +5455,6 @@
     <string name="queue_rack_info">你离开的播放队列。点一个即可从上次的位置继续。</string>
     <string name="queue_rack_empty">还没有队列。开始播放其他列表时，之前的会保存在这里。</string>
     <string name="queue_rack_place">第 %1$d 首，共 %2$d 首，位于 %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5511,4 +5497,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">接下来的歌曲已分成 4 层备好：%1$d/%2$d</string>
+    <string name="dj_decks_working">正在准备接下来的歌曲</string>
+    <string name="dj_layer_vocals">人声</string>
+    <string name="dj_layer_melody">旋律</string>
+    <string name="dj_layer_music">音乐</string>
+    <string name="dj_layer_rhythm">节奏</string>
 </resources>

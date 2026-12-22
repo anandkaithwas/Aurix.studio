@@ -9,9 +9,8 @@ import java.nio.ByteOrder
 /**
  * Reads a decoded stereo 16-bit PCM song file and its aligned vocals from Sing's persistent stem store.
  *
- * The source is seekable and may perform file I/O. Use it behind [PcmDeckBuffer], never directly
- * from the Media3 audio callback. The file format is the same little-endian stereo PCM written by
- * MashupMaker.decode.
+ * The source is seekable and may perform file I/O, so never from the Media3 audio callback. The file format is the
+ * same little-endian stereo PCM written by MashupMaker.decode.
  */
 class PcmFileStemSource(
     file: File,
@@ -19,7 +18,7 @@ class PcmFileStemSource(
     private val vocals: StemStore.Reader,
 ) : StemSource, AutoCloseable {
     private val channel = RandomAccessFile(file, "r").channel
-    override val totalFrames: Long = channel.size() / StemStore.BYTES_PER_FRAME
+    val totalFrames: Long = channel.size() / StemStore.BYTES_PER_FRAME
     private var bytes = ByteBuffer.allocate(0).order(ByteOrder.LITTLE_ENDIAN)
 
     init { require(rate > 0) }

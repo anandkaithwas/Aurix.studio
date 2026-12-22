@@ -11,13 +11,13 @@ The product identity is built around three pillars:
 |---|---|---|
 | **LISTEN** | A premium, calm music player: your library, YouTube Music, lyrics, offline, anywhere | Home, Library, Search, player, lock screen, widgets, Android Auto, TV |
 | **MIX** | An AI DJ that knows your songs musically and blends them like a DJ | AI DJ tab (two-deck console), DJ personalities, beat synchronisation, intelligent transitions, Beat Loop, Queue Rack |
-| **CREATE** | Make new music from your library, on the phone | Mashup Studio (two songs → one track), Video DJ (your clips/photos cut to the beat), Open Mic (voice removal), AI Equalizer |
+| **CREATE** | Make new music from your library, on the phone | Mashup Studio (two to ten songs → one track), Open Mic (voice removal), AI Equalizer |
 
 ## Differentiation from Prism
 
 - **Product centre:** Prism is a player with DJ features; Aurix is a DJ/studio
   product that also plays music. The home screen opens with the studio front
-  door (Start DJ, Mashup Studio, Video DJ, AI Equalizer, YouTube) instead of a
+  door (Start DJ, Mashup Studio, AI Equalizer, YouTube) instead of a
   conventional feed.
 - **Mixing intelligence:** five DJ personalities (Smooth, Party, Retro, Desi,
   Chill) that change the sequencer's actual decisions — key/tempo/energy
@@ -25,7 +25,7 @@ The product identity is built around three pillars:
   lengths — not just labels.
 - **Creation:** offline mashup rendering with voice separation, bar-aligned
   stretching, and user-chosen song pairing (the app never picks the second song
-  itself); Video DJ cuts the listener's own media to the mashup's bars.
+  itself).
 - **Identity:** Aurix icon set (all 126 drawings redrawn), Aurix design tokens
   (dark studio surfaces, one lit accent), regrouped settings (Studio /
   Playback & controls / Your Music / App & devices), dark premium default.

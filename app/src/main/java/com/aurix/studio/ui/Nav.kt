@@ -33,8 +33,6 @@ object Routes {
     const val MASHUP = "mashup"
     const val YOUTUBE = "youtube"
     /** Video DJ: clips and photos cut to a mashup. */
-    const val VIDEO_DJ = "video_dj?mashup={mashup}"
-    fun videoDj(mashup: String? = null) = if (mashup == null) "video_dj" else "video_dj?mashup=$mashup"
     const val CATALOGUE = "catalogue"
     const val LOGIN = "login"
     /** Signs another Google account in beside the current one (to switch between them). */

@@ -5458,7 +5458,7 @@
     <string name="beat_this_license">Beat This! (mashup için ritmi bulur, indirilir)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
-    <string name="mashup_info">İki şarkı tek şarkıda, birinin sesi diğerinin müziği üzerinde.</string>
+    <string name="mashup_info">İki ila on şarkı bir arada, her ses bir başkasının müziği üzerinde.</string>
     <string name="mashup_first">İlk şarkı</string>
     <string name="mashup_second">İkinci şarkı</string>
     <string name="mashup_reel">Reel, yaklaşık 1 dk</string>
@@ -5477,19 +5477,6 @@
     <string name="mashup_failed">Mashup yapılamadı. Tekrar dene.</string>
     <string name="mashup_none">Yaptığın mashup’lar burada durur.</string>
     <string name="mashup_yours">Mashup’ların</string>
-    <string name="video_dj">Video DJ</string>
-    <string name="video_dj_info">Kliplerin ve fotoğrafların, mashup’ın ritmine göre kesilir.</string>
-    <string name="video_pick">Klip ve fotoğraf ekle</string>
-    <string name="video_covers">Eklemezsen şarkıların kapakları kullanılır.</string>
-    <string name="video_tall">Dikey</string>
-    <string name="video_wide">Geniş</string>
-    <string name="video_calm">Sakin kesim</string>
-    <string name="video_steady">Orta kesim</string>
-    <string name="video_fast">Hızlı kesim</string>
-    <string name="video_titles">Şarkı adlarını göster</string>
-    <string name="video_make">Videoyu yap</string>
-    <string name="video_making">Video yapılıyor: %%%1$d</string>
-    <string name="video_failed">Video yapılamadı. Başka klip veya fotoğraf dene.</string>
     <string name="rights_note">Yalnızca haklarına sahip olduğun müzik ve görüntüleri yayınla. Film şarkıları ve klipleri için hak talebi veya engel gelebilir.</string>
     <string name="made_saved">Telefonuna, Aurix.Studio klasörüne kaydedildi</string>
     <string name="made_not_saved">Kaydedilemedi. Telefonundaki boş alanı kontrol et.</string>
@@ -5538,7 +5525,6 @@
     <string name="queue_rack_info">Bıraktığın sıralar. Kaldığın yerden sürdürmek için birine dokun.</string>
     <string name="queue_rack_empty">Henüz sıra yok. Başka bir liste başlattığında önceki burada saklanır.</string>
     <string name="queue_rack_place">Şarkı %1$d / %2$d, %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5581,4 +5567,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">Sonraki şarkılar 4 katmanda hazır: %1$d/%2$d</string>
+    <string name="dj_decks_working">Sonraki şarkılar hazırlanıyor</string>
+    <string name="dj_layer_vocals">Vokal</string>
+    <string name="dj_layer_melody">Melodi</string>
+    <string name="dj_layer_music">Müzik</string>
+    <string name="dj_layer_rhythm">Ritim</string>
 </resources>

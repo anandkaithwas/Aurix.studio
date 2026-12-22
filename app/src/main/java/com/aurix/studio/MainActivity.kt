@@ -770,10 +770,6 @@ private fun AurixRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                         composable(Routes.DJ) { ScreenBackdrop(BackdropScreen.HOME) { DjScreen(bottomPadding) } }
                         composable(Routes.MASHUP) { ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.MashupScreen(bottomPadding) } }
                         composable(Routes.YOUTUBE) { ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.YouTubeScreen(bottomPadding) } }
-                        composable(
-                            Routes.VIDEO_DJ,
-                            arguments = listOf(androidx.navigation.navArgument("mashup") { type = androidx.navigation.NavType.StringType; nullable = true }),
-                        ) { e -> ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.VideoDjScreen(e.arguments?.getString("mashup"), bottomPadding) } }
                         composable(Routes.CATALOGUE + "?find={find}", listOf(navArgument("find") { type = NavType.StringType; nullable = true; defaultValue = null })) { ScreenBackdrop(BackdropScreen.HOME) { CatalogueScreen(bottomPadding) } }
                         composable(Routes.MOODS) { ScreenBackdrop(BackdropScreen.SEARCH) { com.aurix.studio.ui.screens.MoodsScreen(bottomPadding) } }
                         composable(Routes.EXPLORE) { ScreenBackdrop(BackdropScreen.SEARCH) { com.aurix.studio.ui.screens.ExploreScreen(bottomPadding) } }

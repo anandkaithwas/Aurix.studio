@@ -20,8 +20,7 @@ screen exists.
 | Transition planner + crossfade engine + saved transitions | Implemented | `MixBlendTest`, `DjMovesTest` |
 | Beat Loop | Implemented | `LoopCoreTest`, `LoopChainTest`, device `BeatLoopAppTest` |
 | Queue Rack | Implemented | `QueueRackTest` |
-| Mashup Studio (2 songs, stems, beat/bar stretch, render, preview play) | Implemented | `MashupTest`, device `MashupAppTest` (28/28 bars, both videos made) |
-| Video DJ (user clips/photos cut to bars, Transformer render) | Implemented | Device `MashupAppTest` video asserts |
+| Mashup Studio (2 to 10 songs, stems, beat/bar stretch, render, preview play) | Implemented | `MashupTest`, device `MashupAppTest` (two and three songs) |
 | AI Equalizer + headphone correction | Implemented | `AiEqTest` |
 | Open Mic (voice removal, Spleeter/ONNX) | Implemented | Sing tests |
 | Home studio front door, Aurix icons (126 redrawn), structural rename | Implemented | Build-check green at `6dcfd3d7` (run 50750245887) |
@@ -33,16 +32,13 @@ screen exists.
 | Area | Gap |
 |---|---|
 | DJ Workspace | Two-deck console with decks/meters/scope/crossfader/transport/energy is real; waiting deck has no waveform (only the playing song is analysed for display), and true headphone cueing is impossible on one output |
-| Mashup Studio | Two songs only; section/length choices exist, no per-transition timing/effects editor; export limited to what Android permits |
-| Video DJ | Cuts supplied media to bars with push-in/fade/titles; no generated audio-reactive backgrounds yet |
+| Mashup Studio | Section/length choices exist, no per-transition timing/effects editor; export limited to what Android permits |
 | Home personalisation | Hero/tiles are fixed above the customizable sections (by design); sections themselves remain user-arrangeable |
 | Explore freshness | Home auto-refreshes when its feed is >1h old; charts still load per visit |
 
 ## Placeholder / not implemented
 
-- Multi-song (>2) mashups — not implemented.
 - Per-deck waveform for the waiting deck — not implemented (not faked).
-- Generated audio-reactive Video DJ backgrounds — not implemented.
 - Podcasts — entry points removed (dormant code retained for a later update).
 
 ## Known defects / risks
@@ -67,5 +63,5 @@ screen exists.
 - Mashup device run `50750245831` (commit `6dcfd3d7`): **success**.
 - Completion estimate (product surface, honest): **~70%** — LISTEN is
   essentially complete, MIX is functionally complete with personalities
-  landing, CREATE works for two-song mashups and media-based Video DJ;
-  multi-song mashups, per-deck waveforms and generated visuals remain.
+  landing, CREATE works for mashups of two to ten songs;
+  per-deck waveforms remain.

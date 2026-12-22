@@ -70,7 +70,7 @@ class MashupTest {
     @Test fun `a song at half the speed is counted at the other's`() {
         val p = MashupPlan.of(song(90.0), song(178.0), MashupLength.SONG)!!
         assertTrue(p.layered)
-        assertEquals(p.songs.first.grid.barSec, p.songs.second.grid.barSec, 0.05)
+        assertEquals(p.songs[0].grid.barSec, p.songs[1].grid.barSec, 0.05)
     }
 
     @Test fun `songs that count differently, or are too far apart, take turns at their own speed`() {
@@ -78,8 +78,8 @@ class MashupTest {
             val p = MashupPlan.of(song(90.0), other, MashupLength.SONG)!!
             assertFalse(p.layered)
             assertTrue(p.blocks.all { it.part == Part.FIRST || it.part == Part.SECOND })
-            assertEquals(0 to 0, p.firstUp to p.secondUp)
-            assertTrue(p.blocks.all { it.barSec == (if (it.part == Part.FIRST) p.songs.first else p.songs.second).grid.barSec })
+            assertEquals(0 to 0, p.ups[0] to p.ups[1])
+            assertTrue(p.blocks.all { it.barSec == (if (it.part == Part.FIRST) p.songs[0] else p.songs[1]).grid.barSec })
         }
     }
 
@@ -96,9 +96,9 @@ class MashupTest {
         for (l in MashupLength.entries) {
             val p = MashupPlan.of(song(88.0), song(92.0), l)!!
             for (b in p.blocks) {
-                if (b.first >= 0) assertTrue("$b", p.songs.first.grid.runs(b.first, b.bars))
-                if (b.second >= 0) assertTrue("$b", p.songs.second.grid.runs(b.second, b.bars))
-                val sung = when (b.part) { Part.SECOND_OVER_FIRST -> p.songs.second.voice[b.second]; Part.FIRST_OVER_SECOND -> p.songs.first.voice[b.first]; else -> 1f }
+                if (b.first >= 0) assertTrue("$b", p.songs[0].grid.runs(b.first, b.bars))
+                if (b.second >= 0) assertTrue("$b", p.songs[1].grid.runs(b.second, b.bars))
+                val sung = when (b.part) { Part.SECOND_OVER_FIRST -> p.songs[1].voice[b.second]; Part.FIRST_OVER_SECOND -> p.songs[0].voice[b.first]; else -> 1f }
                 assertTrue("$b", sung > 0.5f)
             }
         }
@@ -241,6 +241,49 @@ class MashupTest {
     @Test fun `nothing is ever louder than full level`() {
         assertTrue(MashupRender.soft(5f) <= 1f && MashupRender.soft(-5f) >= -1f)
         assertEquals(0.5f, MashupRender.soft(0.5f), 0f)
+    }
+
+    /** Three to ten songs: every one is heard, near the length asked for, out of bars that are there. */
+    @Test fun `up to ten songs go hand in hand`() {
+        for (n in 3..MashupPlan.MOST_SONGS) for (l in MashupLength.entries) {
+            val songs = List(n) { song(88.0 + it * 1.2) }
+            val p = MashupPlan.of(songs, l)!!
+            assertEquals("$n songs, $l", (0 until n).toSet(), p.blocks.filter { it.part == Part.FIRST }.map { it.a }.toSet())
+            assertTrue("$n songs, $l: ${p.seconds} s", p.seconds in l.seconds * 0.5..maxOf(l.seconds * 1.5, n * 14.0))
+            for (b in p.blocks) {
+                assertTrue("$b", p.songs[b.a].grid.runs(b.first, b.bars))
+                if (b.part == Part.SECOND_OVER_FIRST) assertTrue("$b", p.songs[b.b].grid.runs(b.second, b.bars) && b.a != b.b)
+            }
+            if (l != MashupLength.REEL) assertTrue("their voices go over one another", p.layered && p.blocks.count { it.part == Part.SECOND_OVER_FIRST } >= n - 1)
+            // No jump in speed while a song goes on; a clean cut to another one brings that one's own.
+            p.blocks.zipWithNext { a, b -> if (a.a == b.a || b.a == a.b && a.part == Part.SECOND_OVER_FIRST) assertTrue("$a then $b", abs(a.barSec / b.barSec - 1) < 0.035) }
+        }
+        assertNull(MashupPlan.of(List(11) { song(90.0) }, MashupLength.SONG))
+        assertNull(MashupPlan.of(listOf(song(90.0)), MashupLength.SONG))
+    }
+
+    @Test fun `songs of any speed can be in one, those too far apart taking turns`() {
+        val p = MashupPlan.of(listOf(song(70.0), song(100.0), song(128.0), song(101.0)), MashupLength.SONG)!!
+        assertEquals(setOf(0, 1, 2, 3), p.blocks.filter { it.part == Part.FIRST }.map { it.a }.toSet())
+        assertTrue(p.blocks.none { it.part == Part.SECOND_OVER_FIRST && setOf(it.a, it.b) == setOf(1, 2) })
+    }
+
+    @Test fun `three songs come out as long as planned, each in its place`() {
+        val songs = List(3) { song(90.0 + it) }
+        val p = MashupPlan.of(songs, MashupLength.REEL)!!
+        val hz = listOf(200.0, 500.0, 1100.0)
+        val r = MashupRender(p, hz.map { h -> Made(44_100, tone(h)) { 0f } }, List(3) { 1f })
+        val out = ArrayList<Float>(); while (true) { val x = r.next() ?: break; for (i in x.indices step 2) out += x[i] }
+        assertEquals(p.seconds, out.size / 44_100.0, 0.01)
+        var t = 0.0
+        for (b in p.blocks) {
+            if (b.part == Part.FIRST) {
+                val from = ((t + b.seconds * 0.45) * 44_100).toInt()
+                val power = hz.map { h -> var c = 0.0; var s = 0.0; for (i in 0 until 8_820) { val w = 2 * PI * h * i / 44_100; c += out[from + i] * cos(w); s += out[from + i] * sin(w) }; c * c + s * s }
+                assertEquals("at $t s of $b: $power", b.a, power.indices.maxBy { power[it] })
+            }
+            t += b.seconds
+        }
     }
 
     @Test fun `a plan is made of the songs' own singing`() = assertNotNull(MashupPlan.of(song(60.0), song(61.0), MashupLength.REEL))

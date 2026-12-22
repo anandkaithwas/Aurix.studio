@@ -30,6 +30,11 @@ class DjMode {
     private val _rescan = MutableStateFlow(0)
     val rescan: StateFlow<Int> = _rescan
 
+    /** How many of the next hand-overs are ready on the decks (null while off). */
+    private val _decks = MutableStateFlow<com.aurix.studio.playback.stem.DeckProgress?>(null)
+    val decks: StateFlow<com.aurix.studio.playback.stem.DeckProgress?> = _decks
+    internal fun setDecks(p: com.aurix.studio.playback.stem.DeckProgress?) { _decks.value = p }
+
     fun setOn(v: Boolean) {
         onNow = v
         _on.value = v

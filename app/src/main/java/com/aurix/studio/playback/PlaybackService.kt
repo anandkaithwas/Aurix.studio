@@ -43,8 +43,8 @@ import com.google.common.util.concurrent.ListenableFuture
 import com.aurix.studio.MainActivity
 import com.aurix.studio.R
 import com.aurix.studio.container
-import com.aurix.studio.playback.stem.PcmDeckBuffer
-import com.aurix.studio.playback.stem.StemMixerProcessor
+import com.aurix.studio.playback.stem.DjDecks
+import com.aurix.studio.playback.stem.LiveDeckProcessor
 import com.aurix.studio.data.db.PlayEventEntity
 import com.aurix.studio.data.db.toEntity
 import com.aurix.studio.data.innertube.InnerTube
@@ -169,8 +169,6 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** Headphone correction (AutoEq): first, so the spatializer and the limiter work on the corrected sound. */
     /** Sing: the song's vocals taken out as it plays (first, on the music as it came from the decoder). */
     private val vocals by lazy { com.aurix.studio.playback.sing.VocalStemProcessor(c.sing) }
-    /** The live AI DJ's two-deck stem mixer, in the main player's real output chain. */
-    private val stemMixer by lazy { StemMixerProcessor() }
     private val headphoneEq = ParametricEqProcessor()
     /** The AI Equalizer's filters, set by its ear just before them. Not for podcasts: it knows how music sounds, not speech. */
     private val aiEq = ParametricEqProcessor("AI EQ")
@@ -295,7 +293,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     // was left out (#210).
                     .setAudioProcessorChain(
                         EdgeSilenceProcessor.Chain(
-                            edges, listOfNotNull(vocals, stemMixer, looper, edges, transitionFx, aiEar, aiEq, headphoneEq, spatial, normalizer, mainLevel, mainTap, androidx.media3.exoplayer.audio.TeeAudioProcessor(VisualizerTap)).toTypedArray(), looper,
+                            edges, listOfNotNull(vocals, looper, edges, transitionFx, aiEar, aiEq, headphoneEq, spatial, normalizer, mainLevel, mainTap, androidx.media3.exoplayer.audio.TeeAudioProcessor(VisualizerTap)).toTypedArray(), looper,
                         )
                     )
                     .build()
@@ -484,16 +482,21 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             } else {
                 djJob?.cancel()
                 djSoon?.cancel()
+                djDecksSoon?.cancel()
+                djDecks.stop()
                 djSegments.clear()
             }
         } }
         // Wi-Fi come or gone, or the listener's choice of network changed: songs left waiting are looked at again.
         scope.launch {
             kotlinx.coroutines.flow.combine(c.settings.flow.map { it.djOnCellular }.distinctUntilChanged(), c.network.metered, c.network.online) { _, _, _ -> c.djMayRead() }
-                .distinctUntilChanged().drop(1).collect { if (it && c.dj.onNow) { c.dj.rescan(); scanAhead() } }
+                .distinctUntilChanged().drop(1).collect { if (it && c.dj.onNow) { djDecks.again(); c.dj.rescan(); scanAhead() } }
         }
         scope.launch { c.dj.rescan.drop(1).collect { if (c.dj.onNow) { djAhead(); prefetchNext() } } }
         scope.launch { c.dj.newSets.drop(1).collect { djNewSet() } }
+        // Another mood mixes another way: the hand-overs ahead are made again.
+        scope.launch { c.settings.flow.map { it.djPersonality }.distinctUntilChanged().drop(1).collect { djDecksAhead() } }
+        scope.launch { djDecks.progress.collect { c.dj.setDecks(it) } }
         // Another network (or back online): songs that failed on the old one may play now (plan 4.4), and the one coming up
         // is looked up afresh too (its lookup ahead of time may have failed, and a link can be bound to the old address).
         scope.launch {
@@ -584,7 +587,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     if (a?.sure == true && b?.sure == true) MusicKey.clash(a, b) else null
                 }
             },
-            allowed = { from, to -> !stemMixer.hasDecks && mayBlend(from, to) },
+            allowed = ::mayBlend,
             // What the songs can't say about a refusal (#493): which of Sing, casting or Listen together it was.
             whyNot = { from, to -> mixWhyNot(from, to, mixWhyHeld(c.sing.onNow, c.cast.casting, togetherNow())) },
             // Its song's end is waiting for it: no scan makes way for the listener's touches meanwhile (#343).
@@ -610,21 +613,13 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             djSegment = { id -> djSegments[id] },
             djMode = { c.dj.onNow },
             blendScale = { if (c.dj.onNow) c.settings.current.djPersonality.lengthScale else 1.0 },
+            decks = { from, to -> djDecks.ready(from, to) },
+            buildDeckTail = { shift, decks -> buildTailPlayer(shift, normalizeGainDb, decks = decks) },
+            deckGain = { from, to ->
+                val a = startingGain(from, player.currentTimeline); val b = startingGain(to, player.currentTimeline)
+                if (a == null || b == null) 1f else Math.pow(10.0, ((b - a) / 20).toDouble()).toFloat().coerceIn(0.3f, 3f)
+            },
         ).also { it.start() }
-        PlaybackServices.liveStemOutputRate = { stemMixer.outputSampleRate }
-        PlaybackServices.attachStemDecks = { a, b, levelsA, levelsB ->
-            stemMixer.setDecks(a, b, levelsA, levelsB)
-            val active = stemMixer.hasDecks
-            vocals.bypass = active
-            looper.bypass = active
-            edges.bypass = active
-            if (active) {
-                transitionFx.disarm()
-                if (::skipFade.isInitialized) skipFade.stop("Live stem decks attached")
-                if (::mix.isInitialized) mix.stopBlend()
-            }
-            true
-        }
         if (com.aurix.studio.BuildConfig.DEBUG) PlaybackServices.mixForTest = mix
         // Prism Connect: the speaker or TV being cast to plays what this player plays, and its volume is the session's.
         sessionPlayer.remote = object : LyricsOverlayPlayer.Remote {
@@ -746,7 +741,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // Talk doesn't blend.
         if (a.isEpisode || b.isEpisode) return false
         // Singing along: each song plays whole, with its own vocals taken out.
-        if (c.sing.onNow || stemMixer.hasDecks) return false
+        if (c.sing.onNow) return false
         if (c.cast.casting) return false
         if (togetherNow()) return false
         return true
@@ -767,7 +762,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         buildTailPlayer(ShiftProcessor(), startingGain(item, player.currentTimeline) ?: normalizeGainDb, fx)
 
     /** [buildTailPlayer] at [gainDb]: a skip-blend's head plays the chosen song at its own normalization (1.8.8). */
-    private fun buildTailPlayer(shift: ShiftProcessor, gainDb: Float, fx: TransitionFx? = null, level: LevelMeter? = null): ExoPlayer {
+    private fun buildTailPlayer(shift: ShiftProcessor, gainDb: Float, fx: TransitionFx? = null, level: LevelMeter? = null, decks: LiveDeckProcessor? = null): ExoPlayer {
         val s = c.settings.current
         val tailSpatial = SpatialAudioProcessor().apply { configure(s.spatial, s.spatialAmount) }
         val tailNormalizer = NormalizerProcessor().apply { setGainDb(gainDb) }
@@ -783,7 +778,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 DefaultAudioSink.Builder(context)
                     .setEnableFloatOutput(enableFloatOutput || s.lossless)
                     .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
-                    .setAudioProcessors(listOfNotNull(shift, fx, tailAi, tailEq, tailSpatial, tailNormalizer, level, tap).toTypedArray())
+                    .setAudioProcessors(listOfNotNull(decks, shift, fx, tailAi, tailEq, tailSpatial, tailNormalizer, level, tap).toTypedArray())
                     .build()
 
             override fun buildAudioRenderers(
@@ -946,14 +941,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // (each session has its own id now, so the two can't collide, #569).
         if (PlaybackServices.running == this::class.java) {
             PlaybackServices.running = null
-            // Only its own: a service that has taken over by now has put its decks' way in here.
-            PlaybackServices.attachStemDecks = null
-            PlaybackServices.liveStemOutputRate = null
         }
-        stemMixer.clearDecks()
-        vocals.bypass = false
-        looper.bypass = false
-        edges.bypass = false
+        djDecks.stop()
         lockScreen.stop()
         PlaybackServices.failForTest = null
         PlaybackServices.taskRemovedForTest = null
@@ -2131,6 +2120,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         songForNextVideo(player.getMediaItemAt(i))
         val next = player.getMediaItemAt(i).mediaId.takeIf { it.isNotBlank() } ?: return
         warmedNext = next
+        djDecksAhead()
         // The next few queued songs' loudness (for normalization) and edges (for Crossfade), ready well before they
         // play, so each starts at its own volume from its first second. Once this song is under way ([scanAhead]).
         scanAhead(player.currentMediaItem, *upcoming(QUEUE_AHEAD).toTypedArray())
@@ -2735,8 +2725,29 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** Cached excerpts are prepared only for the current and immediately upcoming DJ tracks. */
     private val djSegments = java.util.concurrent.ConcurrentHashMap<String, DjSegment>()
 
+    /** The next two hand-overs of the set, on the decks. */
+    private val djDecks by lazy {
+        DjDecks(c, scope) { song -> keepDjSegment(song); djSegments[song.id] }
+    }
+    private var djDecksSoon: kotlinx.coroutines.Job? = null
+
+    /** Gets the decks ready for the song playing and the two after it, once the queue has settled. */
+    private fun djDecksAhead() {
+        djDecksSoon?.cancel()
+        if (!c.dj.onNow) return
+        djDecksSoon = scope.launch {
+            delay(DECKS_SETTLE_MS)
+            // Where nothing is blended there's nothing to get ready.
+            if (!c.dj.onNow || c.sing.onNow || c.cast.casting || togetherNow()) return@launch
+            val songs = (listOfNotNull(player.currentMediaItem) + upcoming(2)).takeWhile { djTrack(it) != null }.mapNotNull { it.toSong() }
+            djDecks.prepare(songs, c.settings.current.djPersonality)
+        }
+    }
+
     /** Apply a prepared excerpt only at the very beginning; never override a real seek or a song already heard. */
     private fun startDjSegmentIfFresh(song: Song, fromId: String?) {
+        // Coming in on the decks: its place follows them.
+        if (mix.decking) return
         val playlistId = c.queue.source.value.takeIf { it.kind == QueueKind.PLAYLIST }?.originId
         if (playlistId != null && fromId != null && c.transitions.cached(playlistId, fromId, song.id) != null) return
         val segment = djSegments[song.id] ?: return
@@ -2870,6 +2881,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         } finally {
             djMoving = false
         }
+        djDecksAhead()
     }
 
     /**
@@ -2905,6 +2917,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         } finally {
             djMoving = false
         }
+        djDecksAhead()
         // Shuffling picks a different next song.
         prefetchNext()
         scheduleSave()
@@ -3792,6 +3805,8 @@ private const val VOICE_START_MS = 10_000L
 private const val DJ_SEGMENT_LATE_SEEK_LIMIT_MS = 1_500L
 /** How many songs ahead DJ mode scans and orders (a quick scan each: three stretches of the song, a few at once). */
 private const val DJ_WINDOW = 40
+/** The queue settles for this long before the decks are got ready for it. */
+private const val DECKS_SETTLE_MS = 2_000L
 /** How long DJ mode waits for more scans before putting the queue in order again. */
 private const val RESEQUENCE_GAP_MS = 1_500L
 /** How many songs ahead (in play order) Smart Shuffle places its picks among. */

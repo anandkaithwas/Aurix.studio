@@ -5458,7 +5458,7 @@
     <string name="beat_this_license">Beat This! (megkeresi az ütemet a mashupokhoz, letöltődik)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
-    <string name="mashup_info">Két dal egyben, az egyik hangja a másik zenéjén.</string>
+    <string name="mashup_info">Két–tíz dal egyben, mindegyik hang egy másik zenéje fölött.</string>
     <string name="mashup_first">Első dal</string>
     <string name="mashup_second">Második dal</string>
     <string name="mashup_reel">Reel, kb. 1 perc</string>
@@ -5477,19 +5477,6 @@
     <string name="mashup_failed">A mashup nem készült el. Próbáld újra.</string>
     <string name="mashup_none">Itt találod az elkészített mashupokat.</string>
     <string name="mashup_yours">Mashupjaid</string>
-    <string name="video_dj">Video DJ</string>
-    <string name="video_dj_info">Klipjeid és fotóid egy mashup ütemére vágva.</string>
-    <string name="video_pick">Klipek és fotók hozzáadása</string>
-    <string name="video_covers">Ha nem adsz hozzá semmit, a dalok borítói láthatók.</string>
-    <string name="video_tall">Álló</string>
-    <string name="video_wide">Fekvő</string>
-    <string name="video_calm">Nyugodt vágás</string>
-    <string name="video_steady">Közepes vágás</string>
-    <string name="video_fast">Gyors vágás</string>
-    <string name="video_titles">Dalok nevének megjelenítése</string>
-    <string name="video_make">Videó készítése</string>
-    <string name="video_making">Videó készítése: %1$d%%</string>
-    <string name="video_failed">A videó nem készült el. Próbálj más klipeket vagy fotókat.</string>
     <string name="rights_note">Csak olyan zenét és képet tegyél közzé, amelyhez jogod van. A filmdalokat és filmrészleteket igényelhetik vagy letilthatják.</string>
     <string name="made_saved">Mentve a telefonodra, az Aurix.Studio mappába</string>
     <string name="made_not_saved">Nem sikerült menteni. Ellenőrizd a telefon szabad helyét.</string>
@@ -5538,7 +5525,6 @@
     <string name="queue_rack_info">Várólisták, amelyeket otthagytál. Koppints az egyikre a folytatáshoz.</string>
     <string name="queue_rack_empty">Még nincs itt várólista. Ha másik listát indítasz, az előző ide kerül.</string>
     <string name="queue_rack_place">Dal: %1$d / %2$d, itt: %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5581,4 +5567,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">A következő dalok 4 rétegben készen: %1$d / %2$d</string>
+    <string name="dj_decks_working">A következő dalok előkészítése</string>
+    <string name="dj_layer_vocals">Ének</string>
+    <string name="dj_layer_melody">Dallam</string>
+    <string name="dj_layer_music">Zene</string>
+    <string name="dj_layer_rhythm">Ritmus</string>
 </resources>

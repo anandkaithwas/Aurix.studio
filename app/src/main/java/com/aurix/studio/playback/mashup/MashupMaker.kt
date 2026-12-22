@@ -38,13 +38,13 @@ import java.io.File
 import java.io.IOException
 import kotlin.math.sqrt
 
-/** One of a mashup's two songs, as it's shown. */
+/** One of a mashup's songs, as it's shown. */
 @Serializable
 data class MashupOf(val id: String, val title: String, val artist: String, val thumbnail: String? = null)
 
-/** A part of a made mashup: what's heard from [atSec] on. */
+/** A part of a made mashup: what's heard from [atSec] on, of its songs [a] and [b]. */
 @Serializable
-data class MadePart(val atSec: Double, val part: Part)
+data class MadePart(val atSec: Double, val part: Part, val a: Int = 0, val b: Int = 1)
 
 /** A mashup that has been made: its file is [MashupMaker.fileOf]. [bars] is where its bars start (s), the end last. */
 @Serializable
@@ -55,8 +55,11 @@ data class Mashup(
     val turns: Boolean = false,
     /** A voice was told apart the quick way, so some music can be left in it. */
     val rough: Boolean = false,
+    /** The songs after the second one. */
+    val more: List<MashupOf> = emptyList(),
 ) {
-    val title: String get() = "${first.title} × ${second.title}"
+    val songs: List<MashupOf> get() = listOf(first, second) + more
+    val title: String get() = songs.joinToString(" × ") { it.title }
 }
 
 /** What's being done for a mashup, in this order. */
@@ -69,7 +72,7 @@ sealed interface MashupState {
     data class Failed(val message: String) : MashupState
 }
 
-/** Makes two songs into one ([MashupPlan], [MashupRender]) and keeps what's been made, in the app's own files. */
+/** Makes two to ten songs into one ([MashupPlan], [MashupRender]) and keeps what's been made, in the app's own files. */
 class MashupMaker(private val c: AppContainer) {
     private val dir = File(c.app.filesDir, "mashups")
     private val json = Json { ignoreUnknownKeys = true }
@@ -90,34 +93,31 @@ class MashupMaker(private val c: AppContainer) {
     val needs: List<ModelStore.Model>
         get() = ModelStore.Model.singRuntime()?.takeIf { c.sing.fullEngine }?.let { listOf(it, ModelStore.Model.SING_MODEL, ModelStore.Model.BEATS) }.orEmpty().filter { !c.models.ready(it) }
 
-    fun make(first: Song, second: Song, length: MashupLength) {
-        if (job?.isActive == true) return
+    fun make(songs: List<Song>, length: MashupLength) {
+        if (job?.isActive == true || songs.size !in MashupPlan.FEWEST_SONGS..MashupPlan.MOST_SONGS) return
         _state.value = MashupState.Working(MashupStage.GETTING, 0f)
         job = scope.launch {
             _state.value = try {
-                build(first, second, length)
+                build(songs, length)
                 MashupState.Idle
             } catch (e: CancellationException) {
                 MashupState.Idle.also { if (!isActive) return@launch }
             } catch (t: Throwable) {
-                Log.w(TAG, "No mashup of ${first.id} and ${second.id}: $t")
+                Log.w(TAG, "No mashup of ${songs.map { it.id }}: $t")
                 MashupState.Failed((t as? Refused)?.message ?: tr(R.string.mashup_failed))
             }
         }
     }
 
-    /** Make a mashup from a list of songs (at least 2 required, uses first two). */
-    fun make(songs: List<Song>, length: MashupLength) {
-        if (songs.size < 2) return
-        make(songs[0], songs[1], length)
-    }
+    fun make(first: Song, second: Song, length: MashupLength) = make(listOf(first, second), length)
 
     /** Stops the mashup being made, or puts away why the last one failed. */
     fun stop() { job?.cancel(); _state.value = MashupState.Idle }
 
     fun delete(m: Mashup) {
         _made.value = _made.value - m
-        scope.launch(Dispatchers.IO) { fileOf(m).delete(); File(dir, "${m.id}.json").delete() }
+        // The .mp4: a video an older version may have made of it.
+        scope.launch(Dispatchers.IO) { fileOf(m).delete(); File(dir, "${m.id}.mp4").delete(); File(dir, "${m.id}.json").delete() }
     }
 
     private fun refresh() {
@@ -134,18 +134,18 @@ class MashupMaker(private val c: AppContainer) {
         _state.value = MashupState.Working(stage, done.coerceIn(0f, 1f))
     }
 
-    private suspend fun build(first: Song, second: Song, length: MashupLength) {
-        val songs = listOf(first, second)
+    private suspend fun build(songs: List<Song>, length: MashupLength) {
+        val count = songs.size.toFloat()
         val work = File(c.app.cacheDir, "mashup").apply { deleteRecursively(); mkdirs() }
         val open = ArrayList<AutoCloseable>()
         try {
             val missing = needs
             missing.forEachIndexed { i, m ->
-                at(MashupStage.GETTING, i.toFloat() / (missing.size + 2))
+                at(MashupStage.GETTING, i.toFloat() / (missing.size + songs.size))
                 if (!c.models.download(m)) throw Refused((c.models.states.value[m] as? ModelStore.State.Failed)?.message ?: tr(R.string.download_failed))
             }
             val uris = songs.mapIndexed { i, s ->
-                at(MashupStage.GETTING, (missing.size + i).toFloat() / (missing.size + 2))
+                at(MashupStage.GETTING, (missing.size + i).toFloat() / (missing.size + songs.size))
                 withContext(Dispatchers.IO) {
                     // Asked for by name, so mobile data is used for it too (the page says so).
                     c.warmUp(s.id, whole = true, cellular = true, forSing = true)
@@ -153,25 +153,26 @@ class MashupMaker(private val c: AppContainer) {
                 }
             }
             val heard = songs.mapIndexed { i, s ->
-                at(MashupStage.LISTENING, i / 2f)
+                at(MashupStage.LISTENING, i / count)
                 val file = File(work, "song$i.pcm")
                 val listened = withContext(Dispatchers.IO) { decode(uris[i], file) }
-                at(MashupStage.LISTENING, i / 2f + 0.2f)
-                val beats = beats(listened, i)
-                Triple(file, listened, beats to s)
+                at(MashupStage.LISTENING, (i + 0.4f) / count)
+                val beats = beats(listened, i, count)
+                // Only its rate and key are needed from here on: ten songs' sound wouldn't fit in memory at once.
+                Triple(file, Listened(FloatArray(0), 0, listened.rate, listened.key), beats to s)
             }
             val voices = songs.mapIndexed { i, s ->
-                at(MashupStage.VOICES, i / 2f)
-                voice(s, i).also { open += it }
+                at(MashupStage.VOICES, i / count)
+                voice(s, i, count).also { open += it }
             }
             at(MashupStage.MIXING, 0f)
             val sources = heard.mapIndexed { i, (file, l, _) -> PcmFileStemSource(file, l.rate, voices[i]).also { open += it } }
             val shaped = heard.mapIndexed { i, (_, l, b) -> shape(sources[i], l, b.first ?: throw Refused(tr(R.string.mashup_no_beat)), b.second) }
-            val plan = MashupPlan.of(shaped[0].first, shaped[1].first, length) ?: throw Refused(tr(R.string.mashup_no_beat))
-            Log.i(TAG, "plan: ${plan.blocks.size} parts, ${plan.seconds.toInt()} s, layered ${plan.layered}, keys ${plan.firstUp}/${plan.secondUp}")
+            val plan = MashupPlan.of(shaped.map { it.first }, length) ?: throw Refused(tr(R.string.mashup_no_beat))
+            Log.i(TAG, "plan: ${plan.blocks.size} parts, ${plan.seconds.toInt()} s, layered ${plan.layered}, keys ${plan.ups}")
             val id = System.currentTimeMillis().toString(36)
             val out = File(work, "$id.m4a")
-            val render = MashupRender(plan, sources[0], sources[1], shaped[0].second, shaped[1].second)
+            val render = MashupRender(plan, sources, shaped.map { it.second })
             withContext(Dispatchers.Default) {
                 AacFile(out, MashupRender.RATE).use { aac ->
                     var frames = 0L
@@ -187,10 +188,16 @@ class MashupMaker(private val c: AppContainer) {
                 }
             }
             var t = 0.0
-            val parts = plan.blocks.map { b -> MadePart(t, b.part).also { t += b.seconds } }
+            val parts = ArrayList<MadePart>()
+            for (b in plan.blocks) {
+                val p = MadePart(t, b.part, b.a, b.b)
+                // A stretch told in pieces (its speed on the move) is one part to look at.
+                if (parts.lastOrNull()?.let { it.part == p.part && it.a == p.a && it.b == p.b && b.part == Part.FIRST } != true) parts += p
+                t += b.seconds
+            }
             fun of(s: Song) = MashupOf(s.id, s.title, s.artistText, s.thumbnail)
             val rough = plan.layered && voices.any { it.meta.method == Separation.QUICK.name }
-            val m = Mashup(id, System.currentTimeMillis(), of(first), of(second), plan.seconds, plan.barStarts().toList(), parts, !plan.layered, rough)
+            val m = Mashup(id, System.currentTimeMillis(), of(songs[0]), of(songs[1]), plan.seconds, plan.barStarts().toList(), parts, !plan.layered, rough, songs.drop(2).map(::of))
             withContext(Dispatchers.IO) {
                 dir.mkdirs()
                 out.copyTo(fileOf(m), overwrite = true)
@@ -242,12 +249,12 @@ class MashupMaker(private val c: AppContainer) {
     }
 
     /** The song's bars, heard by [BeatFinder], or counted from its tempo where that can't run. */
-    private suspend fun beats(l: Listened, i: Int): BarGrid? {
+    private suspend fun beats(l: Listened, i: Int, count: Float): BarGrid? {
         val job = currentCoroutineContext()[Job]
         val model = File(c.models.dir(ModelStore.Model.BEATS), ModelStore.Model.BEATS.file)
         val found = if (!model.isFile) null else c.sing.withEngine { env, options ->
             val mel = c.app.assets.open("models/beat_mel.onnx").use { it.readBytes() }
-            BeatFinder.find(env, options, mel, model.path, l.mono, l.count, { _state.value = MashupState.Working(MashupStage.LISTENING, i / 2f + 0.2f + it * 0.3f) }) { job?.isActive != false }
+            BeatFinder.find(env, options, mel, model.path, l.mono, l.count, { _state.value = MashupState.Working(MashupStage.LISTENING, (i + 0.4f + it * 0.6f) / count) }) { job?.isActive != false }
         }
         currentCoroutineContext().ensureActive()
         return found?.let { BarGrid.of(it.beats, it.downbeats) } ?: ownBars(l)
@@ -263,8 +270,8 @@ class MashupMaker(private val c: AppContainer) {
             ?: BarGrid.even(tempo.bpm, tempo.firstBeatMs / 1000.0, tempo.lastSoundMs / 1000.0)
     }
 
-    private suspend fun voice(s: Song, i: Int): StemStore.Reader = coroutineScope {
-        val watch = launch { c.sing.progress.collect { p -> p[s.id]?.let { _state.value = MashupState.Working(MashupStage.VOICES, (i + it) / 2f) } } }
+    private suspend fun voice(s: Song, i: Int, count: Float): StemStore.Reader = coroutineScope {
+        val watch = launch { c.sing.progress.collect { p -> p[s.id]?.let { _state.value = MashupState.Working(MashupStage.VOICES, (i + it) / count) } } }
         try { c.sing.vocalsFor(s) ?: throw IOException("No voice for ${s.id}") } finally { watch.cancel() }
     }
 
@@ -295,24 +302,21 @@ class MashupMaker(private val c: AppContainer) {
         return known to (LEVEL / loud).coerceIn(0.3f, 4f)
     }
 
-        companion object {
+    companion object {
         private const val TAG = "AurixMashup"
         /** Longer than this isn't a song (and wouldn't fit in memory). */
         private const val MAX_SECONDS = 15 * 60
         /** How loud a song's fuller bars are made (RMS). */
         private const val LEVEL = 0.2f
 
-        /** Copies [file] to the phone's Music or Movies folder, where other apps see it (Android 10 on). */
-        fun keep(context: Context, file: File, name: String, video: Boolean): Boolean = runCatching {
+        /** Copies [file] to the phone's Music folder, where other apps see it (Android 10 on). */
+        fun keep(context: Context, file: File, name: String): Boolean = runCatching {
             if (android.os.Build.VERSION.SDK_INT < 29) return false
-            val store = android.provider.MediaStore.VOLUME_EXTERNAL_PRIMARY.let {
-                if (video) android.provider.MediaStore.Video.Media.getContentUri(it) else android.provider.MediaStore.Audio.Media.getContentUri(it)
-            }
-            val folder = if (video) android.os.Environment.DIRECTORY_MOVIES else android.os.Environment.DIRECTORY_MUSIC
+            val store = android.provider.MediaStore.Audio.Media.getContentUri(android.provider.MediaStore.VOLUME_EXTERNAL_PRIMARY)
             val values = android.content.ContentValues().apply {
-                put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, name.replace(Regex("[\\\\/:*?\"<>|]"), " ").take(80) + if (video) ".mp4" else ".m4a")
-                put(android.provider.MediaStore.MediaColumns.MIME_TYPE, if (video) "video/mp4" else "audio/mp4")
-                put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, "$folder/Aurix.Studio")
+                put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, name.replace(Regex("[\\\\/:*?\"<>|]"), " ").take(80) + ".m4a")
+                put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "audio/mp4")
+                put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, "${android.os.Environment.DIRECTORY_MUSIC}/Aurix.Studio")
                 put(android.provider.MediaStore.MediaColumns.IS_PENDING, 1)
             }
             val r = context.contentResolver

@@ -508,6 +508,52 @@ class Sing(private val c: AppContainer) : VocalStemProcessor.Source {
     }
 
     /**
+     * The voice in a stretch of a song: [next] gives its sound a piece at a time (stereo at [rate], null at the end), and
+     * [out] gets as much of the voice alone, lined up with it. For the AI DJ's decks, which need half a minute of a song
+     * and not all of it. The best way this device keeps up with ([SingPace]), timed as it goes; the quick one where the
+     * networks aren't here.
+     */
+    suspend fun voiceIn(rate: Int, next: () -> FloatArray?, out: (FloatArray) -> Unit) {
+        val job = kotlinx.coroutines.currentCoroutineContext()[Job]
+        making = true
+        try {
+            withContext(worker) {
+                val way = choose()
+                val (vocals, backing) = try { networks(way) } catch (_: EngineFailed) { null to null }
+                val spleeter = Spleeter(env, vocals, backing)
+                spleeter.method = if (vocals == null) Separation.QUICK else way
+                if (vocals != null) spleeter.onChunk = { _, ms ->
+                    if (spleeter.ran != Separation.QUICK) keepPace(spleeter.ran, SingPace.speed(Spleeter.CHUNK_SECONDS, ms))
+                    spleeter.method = choose(retry = false).let { if (it == Separation.FULL && backing == null) Separation.LIGHT else it }
+                }
+                val to = Resampler(2, rate, Spleeter.RATE)
+                val back = Resampler(2, Spleeter.RATE, rate)
+                var taken = 0L; var given = 0L
+                fun give(v: FloatArray) {
+                    val n = minOf(v.size / 2L, taken - given).toInt()
+                    if (n > 0) out(if (n * 2 == v.size) v else v.copyOf(n * 2))
+                    given += maxOf(n, 0)
+                }
+                while (true) {
+                    if (job?.isActive == false) throw kotlinx.coroutines.CancellationException("not wanted any more")
+                    com.aurix.studio.playback.BackgroundBudget.pace { job?.isActive != false }
+                    val x = next() ?: break
+                    taken += x.size / 2
+                    give(back.push(spleeter.feed(to.push(x))))
+                }
+                give(back.push(spleeter.feed(to.finish())))
+                give(back.push(spleeter.finish()))
+                give(back.finish())
+                // The way there and back can come out a sample short.
+                if (given < taken) give(FloatArray(((taken - given) * 2).toInt()))
+            }
+        } finally {
+            making = false
+            if (!working) scheduleRelease()
+        }
+    }
+
+    /**
      * Runs [block] on Sing's own thread with the ONNX Runtime it uses (the beat finder shares it), or returns null where
      * the engine isn't downloaded or doesn't run.
      */

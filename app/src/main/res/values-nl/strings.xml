@@ -5458,7 +5458,7 @@
     <string name="beat_this_license">Beat This! (vindt de maat voor mashups, wordt gedownload)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
-    <string name="mashup_info">Twee nummers in één, de stem van het ene over de muziek van het andere.</string>
+    <string name="mashup_info">Twee tot tien nummers in één, elke stem over de muziek van een ander.</string>
     <string name="mashup_first">Eerste nummer</string>
     <string name="mashup_second">Tweede nummer</string>
     <string name="mashup_reel">Reel, ongeveer 1 min</string>
@@ -5477,19 +5477,6 @@
     <string name="mashup_failed">De mashup kon niet worden gemaakt. Probeer het opnieuw.</string>
     <string name="mashup_none">De mashups die je maakt, staan hier.</string>
     <string name="mashup_yours">Jouw mashups</string>
-    <string name="video_dj">Video DJ</string>
-    <string name="video_dj_info">Jouw clips en foto’s, geknipt op de maat van een mashup.</string>
-    <string name="video_pick">Clips en foto’s toevoegen</string>
-    <string name="video_covers">Zonder eigen beelden worden de hoezen gebruikt.</string>
-    <string name="video_tall">Staand</string>
-    <string name="video_wide">Breed</string>
-    <string name="video_calm">Rustig geknipt</string>
-    <string name="video_steady">Gemiddeld geknipt</string>
-    <string name="video_fast">Snel geknipt</string>
-    <string name="video_titles">Namen van de nummers tonen</string>
-    <string name="video_make">Video maken</string>
-    <string name="video_making">Video maken: %1$d%%</string>
-    <string name="video_failed">De video kon niet worden gemaakt. Probeer andere clips of foto’s.</string>
     <string name="rights_note">Publiceer alleen muziek en beelden waar je de rechten op hebt. Filmliedjes en -clips kunnen worden geclaimd of geblokkeerd.</string>
     <string name="made_saved">Opgeslagen op je telefoon, in de map Aurix.Studio</string>
     <string name="made_not_saved">Opslaan lukte niet. Controleer de vrije ruimte op je telefoon.</string>
@@ -5538,7 +5525,6 @@
     <string name="queue_rack_info">Wachtrijen die je hebt verlaten. Tik er een aan om verder te gaan waar je was.</string>
     <string name="queue_rack_empty">Nog geen wachtrijen. Start je een andere lijst, dan blijft de vorige hier.</string>
     <string name="queue_rack_place">Nummer %1$d van %2$d, op %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5581,4 +5567,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">Volgende nummers klaar in 4 lagen: %1$d van %2$d</string>
+    <string name="dj_decks_working">De volgende nummers worden voorbereid</string>
+    <string name="dj_layer_vocals">Zang</string>
+    <string name="dj_layer_melody">Melodie</string>
+    <string name="dj_layer_music">Muziek</string>
+    <string name="dj_layer_rhythm">Ritme</string>
 </resources>

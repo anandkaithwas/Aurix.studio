@@ -5388,7 +5388,7 @@
     <string name="beat_this_license">Beat This! (매시업용 비트 감지, 다운로드)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">매시업</string>
-    <string name="mashup_info">두 곡을 하나로, 한 곡의 목소리를 다른 곡의 음악 위에.</string>
+    <string name="mashup_info">2~10곡을 하나로, 각 목소리를 다른 곡의 음악 위에 얹습니다.</string>
     <string name="mashup_first">첫 번째 곡</string>
     <string name="mashup_second">두 번째 곡</string>
     <string name="mashup_reel">릴스, 약 1분</string>
@@ -5407,19 +5407,6 @@
     <string name="mashup_failed">매시업을 만들지 못했습니다. 다시 시도하세요.</string>
     <string name="mashup_none">만든 매시업이 여기에 보관됩니다.</string>
     <string name="mashup_yours">내 매시업</string>
-    <string name="video_dj">비디오 DJ</string>
-    <string name="video_dj_info">내 클립과 사진을 매시업 비트에 맞춰 편집합니다.</string>
-    <string name="video_pick">클립과 사진 추가</string>
-    <string name="video_covers">추가하지 않으면 곡의 커버를 사용합니다.</string>
-    <string name="video_tall">세로</string>
-    <string name="video_wide">가로</string>
-    <string name="video_calm">차분한 전환</string>
-    <string name="video_steady">보통 전환</string>
-    <string name="video_fast">빠른 전환</string>
-    <string name="video_titles">곡 이름 표시</string>
-    <string name="video_make">동영상 만들기</string>
-    <string name="video_making">동영상 만드는 중: %1$d%%</string>
-    <string name="video_failed">동영상을 만들지 못했습니다. 다른 클립이나 사진을 시도하세요.</string>
     <string name="rights_note">권리가 있는 음악과 영상만 게시하세요. 영화 노래와 클립은 저작권 주장이나 차단을 받을 수 있습니다.</string>
     <string name="made_saved">휴대전화의 Aurix.Studio 폴더에 저장했습니다</string>
     <string name="made_not_saved">저장하지 못했습니다. 휴대전화의 여유 공간을 확인하세요.</string>
@@ -5468,7 +5455,6 @@
     <string name="queue_rack_info">이전에 듣던 대기열입니다. 누르면 멈춘 곳부터 이어집니다.</string>
     <string name="queue_rack_empty">아직 대기열이 없습니다. 다른 목록을 시작하면 이전 것이 여기에 보관됩니다.</string>
     <string name="queue_rack_place">%2$d곡 중 %1$d번째, %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5511,4 +5497,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">다음 곡 4개 레이어로 준비됨: %1$d/%2$d</string>
+    <string name="dj_decks_working">다음 곡을 준비하는 중</string>
+    <string name="dj_layer_vocals">보컬</string>
+    <string name="dj_layer_melody">멜로디</string>
+    <string name="dj_layer_music">음악</string>
+    <string name="dj_layer_rhythm">리듬</string>
 </resources>

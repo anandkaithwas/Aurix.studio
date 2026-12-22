@@ -5458,7 +5458,7 @@
     <string name="beat_this_license">Beat This! (मैशअप के लिए बीट खोजता है, डाउनलोड होता है)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">मैशअप</string>
-    <string name="mashup_info">दो गानों से एक गाना, एक की आवाज़ दूसरे के संगीत पर।</string>
+    <string name="mashup_info">दो से दस गानों से एक गाना, एक की आवाज़ दूसरे के संगीत पर।</string>
     <string name="mashup_first">पहला गाना</string>
     <string name="mashup_second">दूसरा गाना</string>
     <string name="mashup_reel">रील, लगभग 1 मिनट</string>
@@ -5477,19 +5477,6 @@
     <string name="mashup_failed">मैशअप नहीं बन सका। फिर से कोशिश करें।</string>
     <string name="mashup_none">आपके बनाए मैशअप यहाँ रहते हैं।</string>
     <string name="mashup_yours">आपके मैशअप</string>
-    <string name="video_dj">वीडियो DJ</string>
-    <string name="video_dj_info">आपकी क्लिप और फ़ोटो, मैशअप की बीट पर कटी हुई।</string>
-    <string name="video_pick">क्लिप और फ़ोटो जोड़ें</string>
-    <string name="video_covers">कुछ न जोड़ने पर गानों के कवर इस्तेमाल होते हैं।</string>
-    <string name="video_tall">खड़ा</string>
-    <string name="video_wide">चौड़ा</string>
-    <string name="video_calm">धीमे कट</string>
-    <string name="video_steady">मध्यम कट</string>
-    <string name="video_fast">तेज़ कट</string>
-    <string name="video_titles">गानों के नाम दिखाएँ</string>
-    <string name="video_make">वीडियो बनाएँ</string>
-    <string name="video_making">वीडियो बन रहा है: %1$d%%</string>
-    <string name="video_failed">वीडियो नहीं बन सका। दूसरी क्लिप या फ़ोटो आज़माएँ।</string>
     <string name="rights_note">वही संगीत और तस्वीरें प्रकाशित करें जिनके अधिकार आपके पास हैं। फ़िल्मी गानों और क्लिप पर दावा या रोक लग सकती है।</string>
     <string name="made_saved">आपके फ़ोन में Aurix.Studio फ़ोल्डर में सहेजा गया</string>
     <string name="made_not_saved">सहेजा नहीं जा सका। फ़ोन में खाली जगह देखें।</string>
@@ -5538,7 +5525,6 @@
     <string name="queue_rack_info">आपकी पिछली कतारें। किसी पर टैप करें, वह वहीं से चलेगी जहाँ छोड़ी थी।</string>
     <string name="queue_rack_empty">अभी कोई कतार नहीं है। दूसरी सूची शुरू करने पर पिछली यहाँ रखी जाती है।</string>
     <string name="queue_rack_place">गाना %1$d / %2$d, %3$s पर</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5581,4 +5567,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">अगले गाने 4 परतों में तैयार: %2$d में से %1$d</string>
+    <string name="dj_decks_working">अगले गाने तैयार हो रहे हैं</string>
+    <string name="dj_layer_vocals">आवाज़</string>
+    <string name="dj_layer_melody">धुन</string>
+    <string name="dj_layer_music">संगीत</string>
+    <string name="dj_layer_rhythm">ताल</string>
 </resources>

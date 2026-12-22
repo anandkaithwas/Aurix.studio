@@ -80,19 +80,19 @@ import com.aurix.studio.data.model.SongItem
 import com.aurix.studio.data.model.formatDuration
 import com.aurix.studio.playback.mashup.BeatFit
 import com.aurix.studio.playback.mashup.KeyFit
+import com.aurix.studio.playback.mashup.MadePart
 import com.aurix.studio.playback.mashup.Mashup
 import com.aurix.studio.playback.mashup.MashupComparison
 import com.aurix.studio.playback.mashup.MashupLength
 import com.aurix.studio.playback.mashup.MashupMaker
 import com.aurix.studio.playback.mashup.MashupMatch
 import com.aurix.studio.playback.mashup.MashupPick
+import com.aurix.studio.playback.mashup.MashupPlan
 import com.aurix.studio.playback.mashup.MashupPicksState
 import com.aurix.studio.playback.mashup.MashupStage
 import com.aurix.studio.playback.mashup.MashupState
 import com.aurix.studio.playback.mashup.Part
 import com.aurix.studio.tr
-import com.aurix.studio.ui.LocalNavigator
-import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.Artwork
 import com.aurix.studio.ui.components.AurixButton
 import com.aurix.studio.ui.components.AurixChip
@@ -114,21 +114,23 @@ import kotlinx.coroutines.withContext
 
 /** What the mashup page shows. */
 data class MashupScreenState(
-    val first: Song? = null,
-    val second: Song? = null,
+    /** The songs picked, in the order they come in: [MashupPlan.FEWEST_SONGS] to [MashupPlan.MOST_SONGS] make a mashup. */
+    val songs: List<Song> = emptyList(),
     val length: MashupLength = MashupLength.SONG,
     val state: MashupState = MashupState.Idle,
     val made: List<Mashup> = emptyList(),
     /** The size of what has to be downloaded first ("60 MB download, …"), or null when it's all here. */
     val download: String? = null,
-    /** How the two songs go together (null until both are picked). */
+    /** How two songs go together (null until both are picked, and for more than two). */
     val comparison: MashupComparison? = null,
 ) {
-    val ready: Boolean get() = first != null && second != null && first.id != second.id && state !is MashupState.Working
+    val ready: Boolean get() = songs.size in MashupPlan.FEWEST_SONGS..MashupPlan.MOST_SONGS && songs.distinctBy { it.id }.size == songs.size && state !is MashupState.Working
 }
 
 class MashupScreenActions(
-    val pick: (first: Boolean) -> Unit = {},
+    /** Picks the song at this place: another one for it, or the next one. */
+    val pick: (Int) -> Unit = {},
+    val remove: (Int) -> Unit = {},
     val setLength: (MashupLength) -> Unit = {},
     val make: () -> Unit = {},
     val stop: () -> Unit = {},
@@ -136,76 +138,58 @@ class MashupScreenActions(
     val seek: (Float) -> Unit = {},
     val save: (Mashup) -> Unit = {},
     val share: (Mashup) -> Unit = {},
-    val video: (Mashup) -> Unit = {},
     val delete: (Mashup) -> Unit = {},
 )
 
-/** The AI DJ's mashups: pick songs, at least 2, more are optional, and it makes one of them. */
+/** The AI DJ's mashups: pick two to ten songs, and it makes one of them. */
 @Composable
 fun MashupScreen(bottomPadding: Dp) {
     val c = LocalContainer.current
-    val nav = LocalNavigator.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val state by c.mashups.state.collectAsState()
     val made by c.mashups.made.collectAsState()
     val models by c.models.states.collectAsState()
-    // The mashup engine and screen both operate on exactly two songs.
-    var first by remember { mutableStateOf<Song?>(null) }
-    var second by remember { mutableStateOf<Song?>(null) }
+    var songs by remember { mutableStateOf(emptyList<Song>()) }
     var length by rememberSaveable { mutableStateOf(MashupLength.SONG) }
-    // Which song is being picked (true: the first). The page opens on the first one's, once.
-    var picking by remember { mutableStateOf<Boolean?>(null) }
+    // The place a song is being picked for. The page opens on the first one's, once.
+    var picking by remember { mutableStateOf<Int?>(null) }
     var opened by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(Unit) { if (!opened) { opened = true; if (state !is MashupState.Working) picking = true } }
-    val comparison by produceState<MashupComparison?>(null, first, second) {
+    LaunchedEffect(Unit) { if (!opened) { opened = true; if (state !is MashupState.Working) picking = 0 } }
+    val comparison by produceState<MashupComparison?>(null, songs) {
         value = null
-        val a = first
-        val b = second
-        if (a != null && b != null && a.id != b.id) {
-            c.mashupPicks.compare(a, b).collect { value = it }
-        }
+        if (songs.size == 2) c.mashupPicks.compare(songs[0], songs[1]).collect { value = it }
     }
     val needs = remember(models) { c.mashups.needs.takeIf { it.isNotEmpty() }?.let { ModelStore.Model.sizeText(*it.toTypedArray()) } }
     val sound = rememberMadeSound()
     KeepAwake(state is MashupState.Working)
     MashupScreenContent(
-        MashupScreenState(first, second, length, state, made, needs, comparison),
+        MashupScreenState(songs, length, state, made, needs, comparison),
         MashupScreenActions(
             pick = { picking = it },
+            remove = { at -> songs = songs.filterIndexed { i, _ -> i != at } },
             setLength = { length = it },
-            make = {
-                val a = first
-                val b = second
-                if (a != null && b != null && a.id != b.id) {
-                    sound.stop()
-                    c.mashups.make(a, b, length)
-                }
-            },
+            make = { sound.stop(); c.mashups.make(songs, length) },
             stop = { c.mashups.stop() },
             play = { m -> if (c.player.isPlaying.value && sound.playing != m.id) c.player.togglePlay(); sound.toggle(m.id, c.mashups.fileOf(m)) },
             seek = sound::seek,
-            save = { m -> scope.launch { saveMade(context, c.mashups.fileOf(m), m.title, video = false) } },
+            save = { m -> scope.launch { saveMade(context, c.mashups.fileOf(m), m.title) } },
             share = { m -> shareMade(context, c.mashups.fileOf(m), m.title, "audio/mp4") },
-            video = { m -> sound.stop(); nav.go(Routes.videoDj(m.id)) },
-            delete = { m -> if (sound.id == m.id) sound.stop(); c.videoDj.fileOf(m).delete(); c.mashups.delete(m) },
+            delete = { m -> if (sound.id == m.id) sound.stop(); c.mashups.delete(m) },
         ),
         bottomPadding, sound.id, sound.playing != null, sound::share,
     )
-    picking?.let { isFirst ->
-        key(isFirst) {
+    picking?.let { at ->
+        key(at) {
             SongPickSheet(
-                goesWith = if (isFirst) null else first,
+                // The song it comes in on.
+                goesWith = songs.getOrNull(at - 1),
+                taken = songs.filterIndexed { i, _ -> i != at }.map { it.id }.toSet(),
                 onPick = { song ->
-                    if (isFirst) {
-                        first = song
-                        picking = if (second == null) false else null
-                    } else {
-                        second = song
-                        picking = null
-                    }
+                    songs = if (at < songs.size) songs.toMutableList().also { it[at] = song } else songs + song
+                    picking = if (songs.size < MashupPlan.FEWEST_SONGS) songs.size else null
                 },
-            ) { if (picking == isFirst) picking = null }
+            ) { if (picking == at) picking = null }
         }
     }
 }
@@ -231,36 +215,65 @@ internal fun MashupScreenContent(
     }
 }
 
-/** Songs side by side on the bench, each under its own lamp. */
+/** A lamp for each song of a mashup: the first two are the decks' own, the rest are spread around the color wheel from there. */
+@Composable
+internal fun songLamps(n: Int): List<Color> {
+    val accent = MaterialTheme.colorScheme.primary
+    return remember(accent, n) { List(n) { i -> if (i == 0) Studio.lamp(accent) else if (i == 1) Studio.secondLamp(accent) else Studio.songLamp(accent, i) } }
+}
+
+/** The songs on the bench, each under its own lamp: two side by side, three in a row once there are more. */
 @Composable
 private fun Bench(s: MashupScreenState, act: MashupScreenActions) {
     val ui = LocalUi.current
-    val accent = MaterialTheme.colorScheme.primary
     val enabled = s.state !is MashupState.Working
-    Row(
+    val lamps = songLamps(MashupPlan.MOST_SONGS)
+    val across = if (s.songs.size > MashupPlan.FEWEST_SONGS) 3 else 2
+    // Always two places; a further one is asked for by its key below, or stands open once there are three.
+    val places = maxOf(MashupPlan.FEWEST_SONGS, if (across == 3 && enabled) minOf(s.songs.size + 1, MashupPlan.MOST_SONGS) else s.songs.size)
+    Column(
         Modifier.fillMaxWidth().clip(ui.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card).padding(14.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Slot(s.first, tr(R.string.mashup_first), Studio.lamp(accent), enabled,
-            Modifier.weight(1f).testTag("mashupFirst")) { act.pick(true) }
-        Slot(s.second, tr(R.string.mashup_second), Studio.secondLamp(accent), enabled,
-            Modifier.weight(1f).testTag("mashupSecond")) { act.pick(false) }
+        for (row in (0 until places).chunked(across)) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            for (i in row) Slot(
+                s.songs.getOrNull(i), tr(if (i == 0) R.string.mashup_first else if (i == 1) R.string.mashup_second else R.string.add_songs), lamps[i], enabled && i <= s.songs.size,
+                Modifier.weight(1f), when (i) { 0 -> "mashupFirst"; 1 -> "mashupSecond"; else -> "mashupSong$i" },
+                remove = { act.remove(i) },
+            ) { act.pick(i) }
+            repeat(across - row.size) { Spacer(Modifier.weight(1f)) }
+        }
+        if (s.songs.size >= MashupPlan.FEWEST_SONGS) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (enabled && s.songs.size < MashupPlan.MOST_SONGS) PanelKey(AurixIcons.Add, tr(R.string.add_songs), Modifier.testTag("mashupAdd")) { act.pick(s.songs.size) }
+            Text("${s.songs.size}/${MashupPlan.MOST_SONGS}", Modifier.testTag("mashupCount"), style = MaterialTheme.typography.labelLarge, color = Studio.QUIET)
+        }
     }
 }
 
 @Composable
-private fun Slot(song: Song?, name: String, lamp: Color, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun Slot(song: Song?, name: String, lamp: Color, enabled: Boolean, modifier: Modifier, tag: String, remove: () -> Unit, onClick: () -> Unit) {
     val ui = LocalUi.current
-    Column(
-        modifier.clip(ui.key).clickable(enabled, onClickLabel = tr(R.string.change), role = Role.Button, onClick = onClick),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Box(Modifier.fillMaxWidth().widthIn(max = 260.dp).aspectRatio(1f).clip(ui.key).background(Studio.WELL).border(2.dp, if (song != null) lamp else Studio.EDGE, ui.key), contentAlignment = Alignment.Center) {
-            if (song != null) Artwork(LocalContainer.current.covers.art(song), Modifier.fillMaxSize(), shape = ui.key)
-            else Icon(AurixIcons.Add, null, Modifier.size(29.dp), tint = lamp)
+    Box(modifier) {
+        Column(
+            Modifier.testTag(tag).clip(ui.key).clickable(enabled, onClickLabel = tr(R.string.change), role = Role.Button, onClick = onClick),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Box(Modifier.fillMaxWidth().widthIn(max = 208.dp).aspectRatio(1f).clip(ui.key).background(Studio.WELL).border(2.dp, if (song != null) lamp else Studio.EDGE, ui.key), contentAlignment = Alignment.Center) {
+                if (song != null) Artwork(LocalContainer.current.covers.art(song), Modifier.fillMaxSize(), shape = ui.key)
+                else Icon(AurixIcons.Add, null, Modifier.size(28.dp), tint = lamp)
+            }
+            Text(song?.title ?: name, style = MaterialTheme.typography.titleSmall, color = Studio.INK, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (song != null) Text(song.artistText, style = MaterialTheme.typography.bodySmall, color = Studio.QUIET, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        Text(song?.title ?: name, style = MaterialTheme.typography.titleSmall, color = Studio.INK, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        Text(song?.artistText ?: "", style = MaterialTheme.typography.bodySmall, color = Studio.QUIET, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (song != null && enabled) Box(
+            Modifier.align(Alignment.TopEnd).size(48.dp).testTag("$tag-remove").clickable(role = Role.Button, onClick = remove)
+                .semantics { contentDescription = tr(R.string.remove) + ": " + song.title },
+            contentAlignment = Alignment.TopEnd,
+        ) {
+            Box(Modifier.padding(6.dp).size(26.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Studio.PANEL), contentAlignment = Alignment.Center) {
+                Icon(AurixIcons.Close, null, Modifier.size(15.dp), tint = Studio.INK)
+            }
+        }
     }
 }
 
@@ -340,7 +353,6 @@ private fun MadeCard(m: Mashup, act: MashupScreenActions, here: Boolean, playing
         if (m.turns) Text(tr(R.string.mashup_turns), style = MaterialTheme.typography.bodySmall, color = Studio.QUIET)
         if (m.rough) Text(tr(R.string.mashup_rough), style = MaterialTheme.typography.bodySmall, color = Studio.QUIET)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            PanelKey(AurixIcons.Video, tr(R.string.video_dj)) { act.video(m) }
             if (android.os.Build.VERSION.SDK_INT >= 29) PanelKey(AurixIcons.Download, tr(R.string.save)) { act.save(m) }
             PanelKey(AurixIcons.Share, tr(R.string.share)) { act.share(m) }
             PanelKey(AurixIcons.Delete, tr(R.string.delete)) { act.delete(m) }
@@ -354,26 +366,28 @@ private fun MadeCard(m: Mashup, act: MashupScreenActions, here: Boolean, playing
  */
 @Composable
 internal fun Weave(m: Mashup, played: (() -> Float)?, seek: (Float) -> Unit) {
-    val accent = MaterialTheme.colorScheme.primary
-    val lamps = listOf(Studio.lamp(accent), Studio.secondLamp(accent))
+    val songs = m.songs.size
+    val lamps = songLamps(songs)
     Canvas(
-        Modifier.fillMaxWidth().height(60.dp).clearAndSetSemantics { }
+        Modifier.fillMaxWidth().height(if (songs == 2) 60.dp else 18.dp * songs).clearAndSetSemantics { }
             .then(if (played != null) Modifier.pointerInput(m.id) { detectTapGestures { seek(it.x / size.width) } } else Modifier),
     ) {
-        val lane = (size.height - 8.dp.toPx()) / 2
-        val line = 5.dp.toPx()
+        val gap = (if (songs == 2) 8.dp else 4.dp).toPx()
+        val lane = (size.height - gap * (songs - 1)) / songs
+        val line = (if (songs == 2) 5.dp else 3.dp).toPx()
+        val under = (if (songs == 2) 2.dp else 1.dp).toPx()
         val r = CornerRadius(3.dp.toPx())
-        for (first in listOf(true, false)) {
-            val top = if (first) 0f else lane + 8.dp.toPx()
-            val lamp = lamps[if (first) 0 else 1]
+        for (song in 0 until songs) {
+            val top = song * (lane + gap)
+            val lamp = lamps[song]
             drawRoundRect(Studio.WELL, Offset(0f, top), Size(size.width, lane), r)
             m.parts.forEachIndexed { i, p ->
-                val (music, voice) = heard(p.part, first)
+                val (music, voice) = heard(p, song)
                 if (!music && !voice) return@forEachIndexed
                 val a = (p.atSec / m.seconds * size.width).toFloat()
                 val b = ((m.parts.getOrNull(i + 1)?.atSec ?: m.seconds) / m.seconds * size.width).toFloat()
                 val w = (b - a - 1.5.dp.toPx()).coerceAtLeast(1f)
-                if (music) drawRoundRect(lamp.copy(alpha = 0.38f), Offset(a, top + line + 2.dp.toPx()), Size(w, lane - line - 2.dp.toPx()), r)
+                if (music) drawRoundRect(lamp.copy(alpha = 0.38f), Offset(a, top + line + under), Size(w, lane - line - under), r)
                 if (voice) drawRoundRect(lamp, Offset(a, top), Size(w, line), r)
             }
         }
@@ -381,12 +395,16 @@ internal fun Weave(m: Mashup, played: (() -> Float)?, seek: (Float) -> Unit) {
     }
 }
 
-/** Whether a song's music and its voice are heard in [part]. */
-internal fun heard(part: Part, first: Boolean): Pair<Boolean, Boolean> = when (part) {
-    Part.FIRST -> first to first
-    Part.SECOND -> !first to !first
-    Part.SECOND_OVER_FIRST -> first to !first
-    Part.FIRST_OVER_SECOND -> !first to first
+/** Whether the music and the voice of the mashup's song number [song] are heard in [p]. */
+internal fun heard(p: MadePart, song: Int): Pair<Boolean, Boolean> {
+    val first = song == p.a
+    if (!first && song != p.b) return false to false
+    return when (p.part) {
+        Part.FIRST -> first to first
+        Part.SECOND -> !first to !first
+        Part.SECOND_OVER_FIRST -> first to !first
+        Part.FIRST_OVER_SECOND -> !first to first
+    }
 }
 
 /** A key on a studio panel. */
@@ -433,7 +451,7 @@ class SongPickActions(
 
 /** Picks a song: what's been played and liked, or a search; for the second song, first those that go with the first. */
 @Composable
-private fun SongPickSheet(goesWith: Song?, onPick: (Song) -> Unit, onDismiss: () -> Unit) {
+private fun SongPickSheet(goesWith: Song?, taken: Set<String>, onPick: (Song) -> Unit, onDismiss: () -> Unit) {
     val c = LocalContainer.current
     val recent by c.library.recent.collectAsState(emptyList())
     val liked by c.library.likedShown.collectAsState()
@@ -468,7 +486,7 @@ private fun SongPickSheet(goesWith: Song?, onPick: (Song) -> Unit, onDismiss: ()
     }
     AurixSheet(onDismiss) { _ ->
         SongPickContent(
-            SongPickState(goesWith, query, current?.takeIf { c.sing.canSing(it) && it.id != goesWith?.id }, own, found, picks, considering, comparison),
+            SongPickState(goesWith, query, current?.takeIf { c.sing.canSing(it) && it.id !in taken }, own.filter { it.id !in taken }, found?.map { l -> l.filter { it.id !in taken } }, picks?.let { p -> p.copy(picks = p.picks.filter { it.song.id !in taken }) }, considering, comparison),
             SongPickActions({ query = it }, { again++ }, { s -> if (goesWith == null) onPick(s) else considering = s }, onPick, { considering = null }),
             Modifier.fillMaxHeight(0.9f),
         )
@@ -672,8 +690,8 @@ internal fun KeepAwake(on: Boolean) {
     }
 }
 
-internal suspend fun saveMade(context: Context, file: File, name: String, video: Boolean) {
-    val ok = withContext(Dispatchers.IO) { MashupMaker.keep(context, file, name, video) }
+internal suspend fun saveMade(context: Context, file: File, name: String) {
+    val ok = withContext(Dispatchers.IO) { MashupMaker.keep(context, file, name) }
     Toast.makeText(context, tr(if (ok) R.string.made_saved else R.string.made_not_saved), Toast.LENGTH_LONG).show()
 }
 

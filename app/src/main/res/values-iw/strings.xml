@@ -5528,7 +5528,7 @@
     <string name="beat_this_license">Beat This! (מוצא את הקצב למאשאפים, יורד מהרשת)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">מאשאפ</string>
-    <string name="mashup_info">שני שירים באחד, הקול של האחד על המוזיקה של השני.</string>
+    <string name="mashup_info">שניים עד עשרה שירים באחד, כל קול מעל המוזיקה של אחר.</string>
     <string name="mashup_first">שיר ראשון</string>
     <string name="mashup_second">שיר שני</string>
     <string name="mashup_reel">ריל, כדקה</string>
@@ -5547,19 +5547,6 @@
     <string name="mashup_failed">לא ניתן היה ליצור את המאשאפ. נסו שוב.</string>
     <string name="mashup_none">המאשאפים שתיצרו נשמרים כאן.</string>
     <string name="mashup_yours">המאשאפים שלך</string>
-    <string name="video_dj">וידאו DJ</string>
-    <string name="video_dj_info">הקליפים והתמונות שלך, חתוכים לקצב המאשאפ.</string>
-    <string name="video_pick">הוספת קליפים ותמונות</string>
-    <string name="video_covers">אם לא מוסיפים דבר, משתמשים בעטיפות השירים.</string>
-    <string name="video_tall">לאורך</string>
-    <string name="video_wide">לרוחב</string>
-    <string name="video_calm">חיתוך רגוע</string>
-    <string name="video_steady">חיתוך בינוני</string>
-    <string name="video_fast">חיתוך מהיר</string>
-    <string name="video_titles">הצגת שמות השירים</string>
-    <string name="video_make">יצירת הסרטון</string>
-    <string name="video_making">הסרטון נוצר: %1$d%%</string>
-    <string name="video_failed">לא ניתן היה ליצור את הסרטון. נסו קליפים או תמונות אחרים.</string>
     <string name="rights_note">פרסמו רק מוזיקה ותמונות שיש לכם זכויות עליהן. שירים וקטעים מסרטים עלולים להיתבע או להיחסם.</string>
     <string name="made_saved">נשמר בטלפון, בתיקייה Aurix.Studio</string>
     <string name="made_not_saved">השמירה נכשלה. בדקו את המקום הפנוי בטלפון.</string>
@@ -5608,7 +5595,6 @@
     <string name="queue_rack_info">תורים שעזבתם. הקישו על אחד כדי להמשיך מהמקום שבו עצרתם.</string>
     <string name="queue_rack_empty">עדיין אין כאן תורים. כשמתחילים רשימה אחרת, הקודמת נשמרת כאן.</string>
     <string name="queue_rack_place">שיר %1$d מתוך %2$d, ב-%3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5651,4 +5637,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">השירים הבאים מוכנים ב־4 שכבות: %1$d מתוך %2$d</string>
+    <string name="dj_decks_working">השירים הבאים בהכנה</string>
+    <string name="dj_layer_vocals">שירה</string>
+    <string name="dj_layer_melody">מנגינה</string>
+    <string name="dj_layer_music">מוזיקה</string>
+    <string name="dj_layer_rhythm">קצב</string>
 </resources>

@@ -5,8 +5,6 @@ import android.content.Context
 import android.content.pm.PackageManager
 import com.aurix.studio.ui.theme.AppIcon
 import com.aurix.studio.ui.theme.AppIcons
-import com.aurix.studio.playback.stem.PcmDeckBuffer
-import com.aurix.studio.playback.stem.StemMixerProcessor
 
 // Android Auto shows a media app with its media service's own icon, not the launcher's, and services have no aliases:
 // so there's one playback service per app icon, each declared with that icon in the manifest, and only the one for
@@ -37,21 +35,6 @@ object PlaybackServices {
     @Volatile var skipFadeForTest: SkipFade? = null
     /** Debug builds only, for the in-app tests: the running service's crossfade engine (AutomixAppTest: its moves). */
     @Volatile var mixForTest: MixEngine? = null
-    /** The live AI DJ's deck attachment route into the currently running playback service. */
-    @Volatile var attachStemDecks: ((PcmDeckBuffer?, PcmDeckBuffer?, StemMixerProcessor.Levels, StemMixerProcessor.Levels) -> Boolean)? = null
-    /** Reads the running output sink's PCM rate for preparing resampled live decks. */
-    @Volatile var liveStemOutputRate: (() -> Int)? = null
-
-    /** Installs two pre-buffered stem decks in the active playback service's output processor. */
-    fun setLiveStemDecks(
-        deckA: PcmDeckBuffer?,
-        deckB: PcmDeckBuffer? = null,
-        levelsA: StemMixerProcessor.Levels = StemMixerProcessor.Levels(),
-        levelsB: StemMixerProcessor.Levels = StemMixerProcessor.Levels(),
-    ): Boolean = attachStemDecks?.invoke(deckA, deckB, levelsA, levelsB) ?: false
-
-    /** 0 until the sink has configured; callers should wait rather than guess a rate. */
-    fun liveStemSampleRate(): Int = liveStemOutputRate?.invoke()?.takeIf { it > 0 } ?: 0
 
     fun classFor(icon: AppIcon): Class<out PlaybackService> = when (icon) {
         AppIcon.CLASSIC -> PlaybackService::class.java

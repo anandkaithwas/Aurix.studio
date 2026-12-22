@@ -24,18 +24,17 @@ enum class Part { FIRST, SECOND, SECOND_OVER_FIRST, FIRST_OVER_SECOND }
 
 /**
  * [bars] bars of the mashup: the first song from its bar [first], the second from its bar [second] (-1: it isn't in this
- * part), each bar lasting [barSec].
+ * part), each bar lasting [barSec]. Which two of the mashup's songs those are: [a] and [b], by their place in it.
  */
-data class MashupBlock(val part: Part, val first: Int, val second: Int, val bars: Int, val barSec: Double) {
+data class MashupBlock(val part: Part, val first: Int, val second: Int, val bars: Int, val barSec: Double, val a: Int = 0, val b: Int = 1) {
     val seconds: Double get() = bars * barSec
 }
 
 /**
  * What to play when. [layered] says whether one song's voice goes over the other's music; songs that count differently
- * or are too far apart in speed take turns instead. [firstUp] and [secondUp] are how far each song's key is moved
- * (semitones).
+ * or are too far apart in speed take turns instead. [ups] are how far each song's key is moved (semitones).
  */
-class MashupPlan(val songs: Pair<MashupSong, MashupSong>, val blocks: List<MashupBlock>, val layered: Boolean, val firstUp: Int, val secondUp: Int) {
+class MashupPlan(val songs: List<MashupSong>, val blocks: List<MashupBlock>, val layered: Boolean, val ups: List<Int>) {
     val seconds: Double get() = blocks.sumOf { it.seconds }
 
     /** Where each bar of the mashup starts (s), for cutting pictures on. */
@@ -67,8 +66,77 @@ class MashupPlan(val songs: Pair<MashupSong, MashupSong>, val blocks: List<Mashu
             if (sx.isEmpty() || sy.isEmpty()) return null
             val (ux, uy) = if (layered) keys(x.key, y.key) else 0 to 0
             val blocks = if (layered) weave(x, y, sx, sy, phrase, meet, length) else turns(x, y, sx, sy, phrase, length)
-            return MashupPlan(x to y, blocks, layered, ux, uy)
+            return MashupPlan(listOf(x, y), blocks, layered, listOf(ux, uy))
         }
+
+        /** The most songs one mashup is made of, and the fewest. */
+        const val MOST_SONGS = 10
+        const val FEWEST_SONGS = 2
+
+        /** A plan for [songs], two to [MOST_SONGS] of them; null when one of them has too few regular bars to cut on. */
+        fun of(songs: List<MashupSong>, length: MashupLength): MashupPlan? = when {
+            songs.size < FEWEST_SONGS || songs.size > MOST_SONGS -> null
+            songs.size == 2 -> of(songs[0], songs[1], length)
+            else -> chain(songs, length)
+        }
+
+        /**
+         * Three songs and more go hand in hand: each has a stretch of its own, then the next one's voice comes in over its
+         * music, and the song that voice belongs to takes over. The speed moves from pair to pair a few bars at a time.
+         * Round again with other lines where there's time for it.
+         */
+        private fun chain(given: List<MashupSong>, length: MashupLength): MashupPlan? {
+            if (given.any { it.grid.count == 0 }) return null
+            val usual = given.map { it.grid.barSec }.sorted()[given.size / 2]
+            val songs = given.map { if (it.grid.barSec < usual / sqrt(2.0)) it.doubled() else it }
+            val room = length.seconds / songs.size.toDouble() / usual
+            val over = if (room >= 16) 8 else if (room >= 8) 4 else 0
+            val own = (((room - over) / 4).toInt() * 4).coerceIn(4, 16)
+            val sections = songs.map { s -> sections(s, maxOf(4, over)).ifEmpty { sections(s, 4) }.ifEmpty { return null } }
+            val ups = ArrayList<Int>().apply { add(0) }
+            for (i in 1 until songs.size) ups += upTo(songs[i - 1].key?.shifted(ups[i - 1]), songs[i].key)
+            fun meets(i: Int, j: Int): Double? {
+                val x = songs[i].grid; val y = songs[j].grid
+                val meet = sqrt(x.barSec * y.barSec)
+                val stretch = maxOf(meet / x.barSec, x.barSec / meet) - 1
+                return meet.takeIf { over > 0 && i != j && x.sure && y.sure && x.beatsPerBar == y.beatsPerBar && stretch <= MOST_STRETCH }
+            }
+            val rounds = (length.seconds / (songs.size * (own + over) * usual)).let { Math.round(it).toInt() }.coerceIn(1, 3)
+            val order = (0 until songs.size * rounds).map { it % songs.size to it / songs.size }
+            val out = ArrayList<MashupBlock>()
+            var from = sections[0][0]
+            var came: Double? = null
+            for ((k, turn) in order.withIndex()) {
+                val (i, _) = turn
+                val grid = songs[i].grid
+                val next = order.getOrNull(k + 1)
+                val j = next?.first ?: 0
+                val at = next?.let { (n, round) -> sections[n].let { it[round % it.size] } }
+                val meet = if (next != null && songs[j].grid.runs(at!!, over)) meets(i, j) else null
+                // As long a stretch of its own as there are regular bars for, its music under the next voice counted in.
+                fun fits(start: Int) = (own downTo 4 step 4).firstOrNull { grid.runs(start, it + if (meet != null) over else 0) }
+                var bars = fits(from)
+                if (bars == null) { val other = sections[i].firstOrNull { fits(it) != null }; if (other != null) { from = other; bars = fits(other) } }
+                val layer = bars != null
+                val stay = bars ?: (own downTo 4 step 4).firstOrNull { grid.runs(from, it) } ?: return null
+                val a = came ?: grid.barSec; val b = meet?.takeIf { layer } ?: grid.barSec
+                for (c in 0 until stay / 4) out += MashupBlock(Part.FIRST, from + c * 4, -1, 4, a + (b - a) * (c + 0.5) / (stay / 4), i, j)
+                came = null
+                if (next == null) break
+                if (meet != null && layer) {
+                    out += MashupBlock(Part.SECOND_OVER_FIRST, from + stay, at!!, over, meet, i, j)
+                    // The next song goes on with its next lines, not the ones just sung.
+                    from = if (songs[j].grid.runs(at + over, 4)) at + over else at
+                    came = meet
+                } else from = at!!
+            }
+            return MashupPlan(songs, out, out.any { it.part == Part.SECOND_OVER_FIRST }, ups)
+        }
+
+        /** How far to move [key] so it agrees with [before] (as that already sounds); not at all where either isn't clear. */
+        private fun upTo(before: MusicKey?, key: MusicKey?): Int =
+            if (before == null || key == null || !before.sure || !key.sure) 0
+            else (-2..2).minBy { MusicKey.clash(before, key.shifted(it)) * 10 + abs(it) * 0.5 }
 
         /**
          * Where the singing starts in [s], as bars to begin a part of [phrase] bars at, in the order they come: places

@@ -5598,7 +5598,7 @@
     <string name="beat_this_license">Beat This! (hledá rytmus pro mashupy, stahuje se)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
-    <string name="mashup_info">Dvě skladby v jedné, hlas jedné přes hudbu druhé.</string>
+    <string name="mashup_info">Dvě až deset skladeb v jedné, každý hlas nad hudbou jiné.</string>
     <string name="mashup_first">První skladba</string>
     <string name="mashup_second">Druhá skladba</string>
     <string name="mashup_reel">Reel, asi 1 min</string>
@@ -5617,19 +5617,6 @@
     <string name="mashup_failed">Mashup se nepodařilo vytvořit. Zkuste to znovu.</string>
     <string name="mashup_none">Zde najdete vytvořené mashupy.</string>
     <string name="mashup_yours">Vaše mashupy</string>
-    <string name="video_dj">Video DJ</string>
-    <string name="video_dj_info">Vaše klipy a fotky sestříhané do rytmu mashupu.</string>
-    <string name="video_pick">Přidat klipy a fotky</string>
-    <string name="video_covers">Když nic nepřidáte, použijí se obaly skladeb.</string>
-    <string name="video_tall">Na výšku</string>
-    <string name="video_wide">Na šířku</string>
-    <string name="video_calm">Klidný střih</string>
-    <string name="video_steady">Střední střih</string>
-    <string name="video_fast">Rychlý střih</string>
-    <string name="video_titles">Zobrazit názvy skladeb</string>
-    <string name="video_make">Vytvořit video</string>
-    <string name="video_making">Vytváření videa: %1$d%%</string>
-    <string name="video_failed">Video se nepodařilo vytvořit. Zkuste jiné klipy nebo fotky.</string>
     <string name="rights_note">Zveřejňujte jen hudbu a obrázky, ke kterým máte práva. Filmové písně a klipy mohou být nárokovány nebo zablokovány.</string>
     <string name="made_saved">Uloženo v telefonu ve složce Aurix.Studio</string>
     <string name="made_not_saved">Nepodařilo se uložit. Zkontrolujte volné místo v telefonu.</string>
@@ -5678,7 +5665,6 @@
     <string name="queue_rack_info">Fronty, které jste opustili. Klepnutím pokračujete, kde jste skončili.</string>
     <string name="queue_rack_empty">Zatím žádné fronty. Když spustíte jiný seznam, ten předchozí se uloží sem.</string>
     <string name="queue_rack_place">Skladba %1$d z %2$d, v %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5721,4 +5707,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">Další skladby připravené ve 4 vrstvách: %1$d z %2$d</string>
+    <string name="dj_decks_working">Připravují se další skladby</string>
+    <string name="dj_layer_vocals">Zpěv</string>
+    <string name="dj_layer_melody">Melodie</string>
+    <string name="dj_layer_music">Hudba</string>
+    <string name="dj_layer_rhythm">Rytmus</string>
 </resources>

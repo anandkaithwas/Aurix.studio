@@ -5388,7 +5388,7 @@
     <string name="beat_this_license">Beat This! (หาจังหวะสำหรับแมชอัพ, ดาวน์โหลด)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">แมชอัพ</string>
-    <string name="mashup_info">สองเพลงรวมเป็นหนึ่ง เสียงร้องของเพลงหนึ่งบนดนตรีของอีกเพลง</string>
+    <string name="mashup_info">รวมสองถึงสิบเพลงเป็นเพลงเดียว เสียงร้องแต่ละเพลงอยู่บนดนตรีของอีกเพลง</string>
     <string name="mashup_first">เพลงแรก</string>
     <string name="mashup_second">เพลงที่สอง</string>
     <string name="mashup_reel">รีล ประมาณ 1 นาที</string>
@@ -5407,19 +5407,6 @@
     <string name="mashup_failed">สร้างแมชอัพไม่ได้ ลองอีกครั้ง</string>
     <string name="mashup_none">แมชอัพที่คุณสร้างจะเก็บไว้ที่นี่</string>
     <string name="mashup_yours">แมชอัพของคุณ</string>
-    <string name="video_dj">วิดีโอ DJ</string>
-    <string name="video_dj_info">คลิปและรูปของคุณ ตัดตามจังหวะของแมชอัพ</string>
-    <string name="video_pick">เพิ่มคลิปและรูป</string>
-    <string name="video_covers">ถ้าไม่เพิ่ม จะใช้ปกเพลงแทน</string>
-    <string name="video_tall">แนวตั้ง</string>
-    <string name="video_wide">แนวนอน</string>
-    <string name="video_calm">ตัดช้า</string>
-    <string name="video_steady">ตัดปานกลาง</string>
-    <string name="video_fast">ตัดเร็ว</string>
-    <string name="video_titles">แสดงชื่อเพลง</string>
-    <string name="video_make">สร้างวิดีโอ</string>
-    <string name="video_making">กำลังสร้างวิดีโอ: %1$d%%</string>
-    <string name="video_failed">สร้างวิดีโอไม่ได้ ลองใช้คลิปหรือรูปอื่น</string>
     <string name="rights_note">เผยแพร่เฉพาะเพลงและภาพที่คุณมีสิทธิ์ เพลงและคลิปจากหนังอาจถูกอ้างสิทธิ์หรือบล็อก</string>
     <string name="made_saved">บันทึกในโทรศัพท์แล้ว ในโฟลเดอร์ Aurix.Studio</string>
     <string name="made_not_saved">บันทึกไม่ได้ ตรวจสอบพื้นที่ว่างในโทรศัพท์</string>
@@ -5468,7 +5455,6 @@
     <string name="queue_rack_info">คิวที่คุณออกมา แตะเพื่อเล่นต่อจากจุดเดิม</string>
     <string name="queue_rack_empty">ยังไม่มีคิว เมื่อเริ่มรายการอื่น รายการก่อนหน้าจะเก็บไว้ที่นี่</string>
     <string name="queue_rack_place">เพลงที่ %1$d จาก %2$d ที่ %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5511,4 +5497,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">เพลงถัดไปพร้อมแล้วใน 4 ชั้น: %1$d จาก %2$d</string>
+    <string name="dj_decks_working">กำลังเตรียมเพลงถัดไป</string>
+    <string name="dj_layer_vocals">เสียงร้อง</string>
+    <string name="dj_layer_melody">ทำนอง</string>
+    <string name="dj_layer_music">ดนตรี</string>
+    <string name="dj_layer_rhythm">จังหวะ</string>
 </resources>

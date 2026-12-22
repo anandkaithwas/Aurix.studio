@@ -10,9 +10,16 @@ package com.aurix.studio.playback.stem
 interface StemSource {
     val rate: Int
 
-    /** Known source length in frames; null when the source is an open-ended stream. */
-    val totalFrames: Long? get() = null
-
     /** Reads [frames] frames beginning at absolute [start] into [mix] and [voice]. */
     fun read(start: Long, frames: Int, mix: FloatArray, voice: FloatArray)
+}
+
+/** A stretch of a song in its four [Layer]s, [Layer.WIDTH] floats a frame. Read off the audio thread only, as it may be a file. */
+interface LayerSource : AutoCloseable {
+    val rate: Int
+    /** How long it is; nothing comes after. */
+    val totalFrames: Long
+    /** [frames] frames from [start] into [out]; silence past the end. */
+    fun read(start: Long, frames: Int, out: FloatArray)
+    override fun close() {}
 }

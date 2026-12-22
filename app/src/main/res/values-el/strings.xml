@@ -5458,7 +5458,7 @@
     <string name="beat_this_license">Beat This! (βρίσκει τον ρυθμό για mashup, με λήψη)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
-    <string name="mashup_info">Δύο τραγούδια σε ένα, η φωνή του ενός πάνω στη μουσική του άλλου.</string>
+    <string name="mashup_info">Δύο έως δέκα τραγούδια σε ένα, κάθε φωνή πάνω στη μουσική ενός άλλου.</string>
     <string name="mashup_first">Πρώτο τραγούδι</string>
     <string name="mashup_second">Δεύτερο τραγούδι</string>
     <string name="mashup_reel">Reel, περίπου 1 λεπτό</string>
@@ -5477,19 +5477,6 @@
     <string name="mashup_failed">Το mashup δεν δημιουργήθηκε. Δοκιμάστε ξανά.</string>
     <string name="mashup_none">Τα mashup που φτιάχνετε φυλάσσονται εδώ.</string>
     <string name="mashup_yours">Τα mashup σας</string>
-    <string name="video_dj">Video DJ</string>
-    <string name="video_dj_info">Τα κλιπ και οι φωτογραφίες σας, κομμένα στον ρυθμό ενός mashup.</string>
-    <string name="video_pick">Προσθήκη κλιπ και φωτογραφιών</string>
-    <string name="video_covers">Αν δεν προσθέσετε τίποτα, χρησιμοποιούνται τα εξώφυλλα.</string>
-    <string name="video_tall">Κάθετο</string>
-    <string name="video_wide">Πλατύ</string>
-    <string name="video_calm">Ήρεμα κοψίματα</string>
-    <string name="video_steady">Μέτρια κοψίματα</string>
-    <string name="video_fast">Γρήγορα κοψίματα</string>
-    <string name="video_titles">Εμφάνιση ονομάτων τραγουδιών</string>
-    <string name="video_make">Δημιουργία βίντεο</string>
-    <string name="video_making">Δημιουργία βίντεο: %1$d%%</string>
-    <string name="video_failed">Το βίντεο δεν δημιουργήθηκε. Δοκιμάστε άλλα κλιπ ή φωτογραφίες.</string>
     <string name="rights_note">Δημοσιεύετε μόνο μουσική και εικόνες για τις οποίες έχετε δικαιώματα. Τραγούδια και κλιπ ταινιών μπορεί να διεκδικηθούν ή να αποκλειστούν.</string>
     <string name="made_saved">Αποθηκεύτηκε στο τηλέφωνο, στον φάκελο Aurix.Studio</string>
     <string name="made_not_saved">Δεν αποθηκεύτηκε. Ελέγξτε τον ελεύθερο χώρο του τηλεφώνου.</string>
@@ -5538,7 +5525,6 @@
     <string name="queue_rack_info">Ουρές που αφήσατε. Πατήστε μία για να συνεχίσετε από εκεί που μείνατε.</string>
     <string name="queue_rack_empty">Δεν υπάρχουν ουρές ακόμη. Όταν ξεκινάτε άλλη λίστα, η προηγούμενη μένει εδώ.</string>
     <string name="queue_rack_place">Τραγούδι %1$d από %2$d, στο %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5581,4 +5567,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">Επόμενα τραγούδια έτοιμα σε 4 επίπεδα: %1$d από %2$d</string>
+    <string name="dj_decks_working">Ετοιμάζονται τα επόμενα τραγούδια</string>
+    <string name="dj_layer_vocals">Φωνή</string>
+    <string name="dj_layer_melody">Μελωδία</string>
+    <string name="dj_layer_music">Μουσική</string>
+    <string name="dj_layer_rhythm">Ρυθμός</string>
 </resources>

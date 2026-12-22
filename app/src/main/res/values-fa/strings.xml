@@ -5458,7 +5458,7 @@
     <string name="beat_this_license">Beat This! (ضرب را برای مش‌آپ پیدا می‌کند، دانلود می‌شود)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">مش‌آپ</string>
-    <string name="mashup_info">دو آهنگ در یکی، صدای هرکدام روی موسیقی دیگری.</string>
+    <string name="mashup_info">دو تا ده آهنگ در یکی، هر صدا روی موسیقی آهنگی دیگر.</string>
     <string name="mashup_first">آهنگ اول</string>
     <string name="mashup_second">آهنگ دوم</string>
     <string name="mashup_reel">ریل، حدود ۱ دقیقه</string>
@@ -5477,19 +5477,6 @@
     <string name="mashup_failed">مش‌آپ ساخته نشد. دوباره امتحان کنید.</string>
     <string name="mashup_none">مش‌آپ‌هایی که می‌سازید اینجا می‌مانند.</string>
     <string name="mashup_yours">مش‌آپ‌های شما</string>
-    <string name="video_dj">ویدیو DJ</string>
-    <string name="video_dj_info">کلیپ‌ها و عکس‌های شما، بریده‌شده با ضرب مش‌آپ.</string>
-    <string name="video_pick">افزودن کلیپ و عکس</string>
-    <string name="video_covers">اگر چیزی اضافه نکنید، جلد آهنگ‌ها استفاده می‌شود.</string>
-    <string name="video_tall">عمودی</string>
-    <string name="video_wide">افقی</string>
-    <string name="video_calm">برش آرام</string>
-    <string name="video_steady">برش متوسط</string>
-    <string name="video_fast">برش تند</string>
-    <string name="video_titles">نمایش نام آهنگ‌ها</string>
-    <string name="video_make">ساخت ویدیو</string>
-    <string name="video_making">در حال ساخت ویدیو: %1$d%%</string>
-    <string name="video_failed">ویدیو ساخته نشد. کلیپ یا عکس دیگری را امتحان کنید.</string>
     <string name="rights_note">فقط موسیقی و تصویری را منتشر کنید که حقوقش را دارید. ممکن است آهنگ‌ها و کلیپ‌های فیلم ادعا یا مسدود شوند.</string>
     <string name="made_saved">در گوشی شما، در پوشهٔ Aurix.Studio ذخیره شد</string>
     <string name="made_not_saved">ذخیره نشد. فضای خالی گوشی را بررسی کنید.</string>
@@ -5538,7 +5525,6 @@
     <string name="queue_rack_info">صف‌هایی که رها کردید. روی یکی بزنید تا از همان‌جا ادامه یابد.</string>
     <string name="queue_rack_empty">هنوز صفی نیست. وقتی فهرست دیگری را شروع کنید، قبلی اینجا می‌ماند.</string>
     <string name="queue_rack_place">آهنگ %1$d از %2$d، در %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5581,4 +5567,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">آهنگ‌های بعدی در ۴ لایه آماده‌اند: %1$d از %2$d</string>
+    <string name="dj_decks_working">آهنگ‌های بعدی آماده می‌شوند</string>
+    <string name="dj_layer_vocals">آواز</string>
+    <string name="dj_layer_melody">ملودی</string>
+    <string name="dj_layer_music">موسیقی</string>
+    <string name="dj_layer_rhythm">ریتم</string>
 </resources>

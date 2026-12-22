@@ -14,6 +14,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import com.aurix.studio.playback.stem.DeckMixer
+import com.aurix.studio.playback.stem.DeckReady
+import com.aurix.studio.playback.stem.LiveDeckProcessor
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -110,6 +113,12 @@ class MixEngine(
     private val djSegment: (String) -> DjSegment? = { null },
     /** True only while the dedicated DJ mode is active. */
     private val djMode: () -> Boolean = { false },
+    /** The AI DJ's hand-over of these two on its decks, when it's ready ([com.aurix.studio.playback.stem.DjDecks]). */
+    private val decks: (from: String, to: String) -> DeckReady? = { _, _ -> null },
+    /** [buildTail] with the decks first in its chain. */
+    private val buildDeckTail: (ShiftProcessor, LiveDeckProcessor) -> ExoPlayer = { shift, _ -> buildTail(shift) },
+    /** How much louder the next song has to be on the ending one's player to come out at its own level. */
+    private val deckGain: (from: MediaItem, to: MediaItem) -> Float = { _, _ -> 1f },
     /** How far the DJ personality stretches/cuts automatic blends (1 = as worked out); 1 unless DJ mode is on. */
     private val blendScale: () -> Double = { 1.0 },
 ) {
@@ -153,6 +162,8 @@ class MixEngine(
         val pivot: Float = 0.5f,
         /** Each song's effects (the ending song's, the next song's), each in its own time; null for none. */
         var fx: Pair<FxScript, FxScript>? = null,
+        /** Played on the AI DJ's decks: the second player has both songs, layer by layer, and the main one joins in after ([onDecks]). */
+        val deck: DeckReady? = null,
     ) {
         /** How many times the blend has been put off to get the tail in step. */
         var postponed = 0
@@ -187,6 +198,24 @@ class MixEngine(
 
     /** [SKIP_FADE]: skipped mid-blend, the ending song fades out (and the song skipped to up) over [SKIP_FADE_MS]. */
     private enum class Phase { IDLE, PREPARED, SYNCING, BLENDING, SETTLING, SKIP_FADE }
+
+    /** The decks under way: what they play, and the way they're in the second player's chain. */
+    private var deckMixer: DeckMixer? = null
+    private var deckProcessor: LiveDeckProcessor? = null
+    /** Hand-overs that couldn't be played as made: mixed the plain way instead. */
+    private val deckRefused = java.util.Collections.newSetFromMap(java.util.WeakHashMap<DeckReady, Boolean>())
+    /** The main player is being brought in step with the next song's deck: its place is the engine's to set, not an excerpt's. */
+    @Volatile var decking = false
+        private set
+    private var nudgeUntil = 0L
+    private var handFrom = 0L
+    private var handMs = 0L
+    private var deckError: Long? = null
+    /** Hand-overs played on the decks, and how the last one went: (the main player's distance as it took over, ms; frames that came late). */
+    var decksPlayed = 0
+        private set
+    var lastDeck: Pair<Long?, Long>? = null
+        private set
 
     private var phase = Phase.IDLE
     private var plan: Plan? = null
@@ -374,14 +403,15 @@ class MixEngine(
         // 1.8.8: the listener's own transition for this pair, planned by its own points (up to 90 s before the end).
         val saved = savedNext(item)?.fit(dur)
         val segment = outgoingDjSegment(item.mediaId)
+        val deck = if (saved == null) deckNext(item)?.first else null
         // 1.8.8 Automix: only with Crossfade on (it's one of its choices).
         val moves = MixMoves.effectsEnabled(chosen, automixOn(), djMode())
         // With Auto, plans are made as early as the longest blend could need (with Automix, the earliest a move starts).
-        val length = saved?.lengthMs ?: if (moves) AUTOMIX_AHEAD_MS else if (auto()) AUTO_MAX_MS else chosen ?: run { state.mark.value = null; return 1000 }
+        val length = saved?.lengthMs ?: deck?.mixMs ?: if (moves) AUTOMIX_AHEAD_MS else if (auto()) AUTO_MAX_MS else chosen ?: run { state.mark.value = null; return 1000 }
         // Counted to where the music ends, not the file: a song with a long silent tail blends that much earlier (counted
         // from the file's end, the blend's moment had passed before it was even planned, and the song just stopped).
         val musicEnd = segment?.endMs ?: tempo.cached(item.mediaId)?.lastSoundMs?.takeIf { it in dur / 2..dur } ?: dur
-        val left = (if (saved != null) saved.startMs + saved.lengthMs else musicEnd) - main.currentPosition
+        val left = (if (saved != null) saved.startMs + saved.lengthMs else if (deck != null) deck.startMs + deck.mixMs else musicEnd) - main.currentPosition
         val planAhead = length + LEAD_MS + PREPARE_MS + 5_000
         // Automix's pick reads both songs' shapes: read off the main thread a little before it's planned.
         if ((moves || beatMatch()) && left <= planAhead + SHAPE_WARM_MS) warmShapes(item.mediaId, nextId())
@@ -425,7 +455,11 @@ class MixEngine(
         val shift = ShiftProcessor()
         // The ending song's effects get their own processor in its second player, only when it has some (light first).
         val fx = if (p.fx?.first?.ramps?.isNotEmpty() == true) TransitionFx { shift.shiftedMs } else null
-        val t = if (fx != null) buildFxTail(shift, fx) else buildTail(shift)
+        val mixer = p.deck?.let { d -> runCatching { d.open(deckGain(item, main.getMediaItemAt(p.toIndex))) }.getOrElse { e -> note("the decks' files couldn't be opened: $e"); deckRefused += d; return 100 } }
+        val t = if (mixer != null) {
+            deckMixer = mixer
+            buildDeckTail(shift, LiveDeckProcessor(mixer, p.deck!!.exactStartMs).also { deckProcessor = it })
+        } else if (fx != null) buildFxTail(shift, fx) else buildTail(shift)
         shifter = shift
         tailFx = fx
         t.volume = 0f
@@ -445,6 +479,7 @@ class MixEngine(
         phase = Phase.PREPARED
         note("planned ${p.fromId} -> ${p.toId}: blend at ${p.startMs} ms for ${p.lengthMs} ms, next from ${p.inMs} ms" +
             (if (p.beats) ", tempo ×%.3f, on the beat".format(p.ratio) else "") +
+            (p.deck?.let { ", on the decks (${it.mood}${if (it.matched) ", on the beat" else ""})" } ?: "") +
             (p.saved?.let { ", the listener's own (${it.style.key}, playlist ${it.playlistId})" } ?: "") + moveLine(p))
         return 50
     }
@@ -542,6 +577,28 @@ class MixEngine(
         return 500
     }
 
+    /**
+     * The AI DJ's hand-over from [item] into the song up next on its decks, with that one's place in the queue: ready, still
+     * ahead with time to get the second player going, at the songs' own speed and key. Null: mixed the plain way.
+     */
+    private fun deckNext(item: MediaItem): Pair<DeckReady, Int>? {
+        if (!djMode() || main.repeatMode == Player.REPEAT_MODE_ONE || main.playbackParameters.speed != 1f || pitch() != 1f) return null
+        val at = main.nextMediaItemIndex.takeIf { it != C.INDEX_UNSET } ?: return null
+        val next = main.getMediaItemAt(at)
+        val d = decks(item.mediaId, next.mediaId)?.takeIf { it !in deckRefused } ?: return null
+        if (main.currentPosition > d.startMs - LEAD_MS - 1_500) return null
+        return if (allowed(item, next)) d to at else null
+    }
+
+    /** Lets go of the decks: their files, and their place in the second player (which goes too). */
+    private fun closeDecks() {
+        deckMixer?.close()
+        deckMixer = null; deckProcessor = null
+        state.layers = null
+        decking = false
+        nudgeUntil = 0L; handFrom = 0L
+    }
+
     /** The song up next, as the queue is now. */
     private fun nextId(): String? = main.nextMediaItemIndex.takeIf { it != C.INDEX_UNSET }?.let { main.getMediaItemAt(it).mediaId }
 
@@ -586,6 +643,7 @@ class MixEngine(
     private fun predict(item: MediaItem, dur: Long, length: Long?): BlendMark? {
         // The listener's own transition: its spot and length are known (1.8.8).
         savedNext(item)?.fit(dur)?.let { return BlendMark(item.mediaId, it.startMs, it.lengthMs) }
+        deckNext(item)?.let { (d, _) -> return BlendMark(item.mediaId, d.startMs, d.mixMs) }
         if (length == null) return null
         val toIndex = main.nextMediaItemIndex.takeIf { it != C.INDEX_UNSET } ?: return null
         if (main.repeatMode == Player.REPEAT_MODE_ONE) return null
@@ -679,6 +737,7 @@ class MixEngine(
     private fun makePlan(item: MediaItem, dur: Long, length: Long, moves: Boolean = false): Plan? {
         // The listener's own transition for this pair comes before anything automatic.
         savedNext(item)?.let { return savedPlan(item, dur, it) }
+        deckNext(item)?.let { (d, at) -> return Plan(item.mediaId, d.toId, at, d.startMs, d.inMs, d.totalMs, 1f, false, deck = d) }
         val toIndex = main.nextMediaItemIndex.takeIf { it != C.INDEX_UNSET } ?: return noBlend(item, MixWhy.NOTHING_NEXT, "nothing next in the queue")
         if (main.repeatMode == Player.REPEAT_MODE_ONE) return noBlend(item, MixWhy.REPEAT_ONE, "repeat one")
         val next = main.getMediaItemAt(toIndex)
@@ -741,7 +800,9 @@ class MixEngine(
         if (next.mediaId.isBlank() || next.mediaId == from.mediaId) { followingWhy = MixWhy.SAME_SONG; return null }
         if (!allowed(from, next)) { followingWhy = whyNot(from, next); return null }
         val nextDur = (next.mediaMetadata.durationMs ?: 0L).takeIf { it > 0 } ?: Long.MAX_VALUE
-        val length = minOf(p.lengthMs, nextDur / 3)
+        // Off the decks: what they were made for isn't what comes.
+        if (p.deck != null) deckProcessor?.off = true
+        val length = minOf(if (p.deck != null) DjMoves.NO_BEAT_MS else p.lengthMs, nextDur / 3)
         if (length < 1000) { followingWhy = MixWhy.NEXT_SHORT; return null }
         note("the next song changed to ${next.mediaId} (was ${p.toId}): the blend goes into it")
         val inMs = (if (djMode()) djSegment(next.mediaId)?.startMs else null) ?: (tempo.cached(next.mediaId)?.firstSoundMs ?: 0L).coerceIn(0, 10_000)
@@ -776,6 +837,11 @@ class MixEngine(
             // Not ready in time: no blend, the song ends on its own.
             return abort("tail not ready (the song's ending didn't load in time)", MixWhy.SLOW)
         }
+        if (p.deck != null && (deckProcessor?.unfit == true || deckMixer?.failed == true)) {
+            deckRefused += p.deck
+            return abort("the decks don't fit this sound: mixed the plain way", null, again = true)
+        }
+        if (p.deck != null && deckMixer?.ready == false && pos < p.startMs - MIN_SYNC_MS) return 50
         // Where the main player is now, if it's well past where the tail waits (a reload costs a moment; [syncing]
         // shifts away whatever difference is left). Still muted.
         val seeked = abs(pos - t.currentPosition) > 1000
@@ -979,11 +1045,18 @@ class MixEngine(
         lagRead = false
         jumped = false
         beatReadings.clear()
-        main.seekTo(p.toIndex, p.inMs + leadMs)
+        if (p.deck != null) {
+            // Silent till the decks are done with it, and by then in step with what they play ([onDecks]).
+            decking = true
+            leadMs = startLag.ms
+            state.layers = deckMixer?.heard
+            deckError = null; handFrom = 0L; nudgeUntil = 0L; jumped = false
+            main.seekTo(p.toIndex, (p.deck.placeAt(p.startMs - p.deck.startMs) + leadMs).coerceAtLeast(0))
+        } else main.seekTo(p.toIndex, p.inMs + leadMs)
         main.playbackParameters = at(p.ratio)
         p.move?.let { heard(if (p.plain) Move.BLEND else it) }
         // The next song's bar grows in over the blend, in its own time (faster or slower by the tempo match).
-        state.into.value = BlendIn(p.toId, p.inMs, (p.lengthMs * p.ratio).toLong())
+        state.into.value = BlendIn(p.toId, p.inMs, p.deck?.mixMs ?: (p.lengthMs * p.ratio).toLong())
         // A blend happens: the last time one didn't is no longer the news (#493).
         state.why.value = null
         savedInto = if (p.saved != null) p.toId else null
@@ -1018,6 +1091,7 @@ class MixEngine(
         val t = tail ?: return abort("no tail", MixWhy.GLITCH)
         if (main.currentMediaItem?.mediaId != p.toId) { state.why.value = MixRefusal(MixWhy.SKIPPED, p.fromId, p.toId); return skipped(t) }
         t.playWhenReady = main.playWhenReady
+        p.deck?.let { return onDecks(p, it, t) }
         // The blend's clock is whichever song is behind: a pause can't rush it, and if the next song takes a moment to
         // start, the ending one isn't faded out into a gap before it's there.
         val tailProgress = (tailPosition(t) - p.startMs).toFloat() / p.lengthMs
@@ -1114,6 +1188,92 @@ class MixEngine(
             } else finish()
         }
         return 30
+    }
+
+    /**
+     * A hand-over on the AI DJ's decks: the second player has all the sound. The main one plays the next song in silence
+     * meanwhile and is brought in step with its deck (jumped while it's far off, then sped up or slowed down a little),
+     * so that when the next song has been alone on its deck for a few seconds the main player takes it over: the same
+     * sound from both, crossed over in a moment.
+     */
+    private fun onDecks(p: Plan, d: DeckReady, t: ExoPlayer): Long {
+        val now = SystemClock.elapsedRealtime()
+        if (main.isPlaying && state.carrying.value != null) state.carrying.value = null
+        val place = tailPosition(t) - d.startMs
+        state.blend.value = BlendNow(p.fromId, p.toId, (place.toFloat() / d.mixMs).coerceIn(0f, 1f))
+        val gone = t.playbackState == Player.STATE_ENDED || t.playbackState == Player.STATE_IDLE || deckMixer?.failed == true
+        if (handFrom == 0L) {
+            main.volume = 0f
+            t.volume = 1f
+            if (main.isPlaying && t.isPlaying) alignToDeck(d, t, now, d.totalMs - DECK_SPARE_MS - place)
+            else { syncActionAt = now; windowFrom = 0L }
+            when {
+                gone || place >= d.totalMs - DECK_LAST_MS -> { handFrom = now; handMs = if (gone) 20L else LONG_HANDOVER_MS }
+                place >= d.totalMs - DECK_SPARE_MS && main.isPlaying && nudgeUntil == 0L -> { handFrom = now; handMs = deckError?.let(::handoverMsFor) ?: LONG_HANDOVER_MS }
+            }
+            if (handFrom == 0L) return if (d.totalMs - DECK_SPARE_MS - place < 300) 10 else 40
+            if (main.playbackParameters.speed != 1f) main.playbackParameters = at(1f)
+        }
+        val x = ((now - handFrom).toFloat() / handMs).coerceIn(0f, 1f)
+        t.volume = 1f - x
+        main.volume = x
+        if (x < 1f) return 10
+        val missed = deckMixer?.missed ?: 0
+        t.release()
+        tail = null; shifter = null; tailFx = null
+        state.carrying.value = null
+        closeDecks()
+        main.volume = 1f
+        decksPlayed++
+        lastDeck = deckError to missed
+        note("decks ${p.fromId} -> ${p.toId} done in ${now - blendStartedAt} ms (${d.mood}): the player took over ${deckError ?: "?"} ms off, $missed frames came late")
+        finish()
+        return 30
+    }
+
+    /** One look at how far the main player is from the next song's deck, and what's done about it; [left] ms till it takes over. */
+    private fun alignToDeck(d: DeckReady, t: ExoPlayer, now: Long, left: Long) {
+        if (nudgeUntil != 0L) {
+            if (now < nudgeUntil) return
+            nudgeUntil = 0L
+            main.playbackParameters = at(1f)
+            syncActionAt = now + DECK_PIPE_MS
+            windowFrom = 0L
+            return
+        }
+        if (now - syncActionAt < SETTLE_READINGS_MS) return
+        if (windowFrom == 0L) { windowFrom = now; mainLead = Long.MIN_VALUE; tailLead = Long.MIN_VALUE }
+        mainLead = maxOf(mainLead, main.currentPosition - now)
+        tailLead = maxOf(tailLead, tailPosition(t) - now)
+        if (now - windowFrom < WINDOW_MS) return
+        windowFrom = 0L
+        val should = d.placeAt(tailLead + now - d.startMs)
+        // Its deck starts before the song does: there's no place to be yet.
+        if (should <= 0) return
+        val off = mainLead + now - should
+        if (abs(off) > DECK_SOUGHT_MS) {
+            // The listener has gone elsewhere in the song: it's theirs, now.
+            handFrom = now; handMs = SKIP_FADE_MS
+            deckError = null
+            return
+        }
+        deckError = off
+        if (jumped) { jumped = false; jumpLag.read(jumpLead - off) } else if (!lagRead) startLag.read(leadMs - off)
+        lagRead = true
+        when {
+            left < DECK_SETTLED_MS -> {}
+            abs(off) > DECK_JUMP_MS -> {
+                jumpLead = jumpLag.ms
+                jumped = true
+                main.seekTo((main.currentPosition - off + jumpLead).coerceAtLeast(0))
+                syncActionAt = now
+            }
+            abs(off) > DECK_IN_STEP_MS -> {
+                // Unheard, so it can be plain about it: three in a hundred, for as long as that takes.
+                main.playbackParameters = at(1f - DECK_NUDGE * if (off > 0) 1 else -1)
+                nudgeUntil = now + (abs(off) / DECK_NUDGE).toLong()
+            }
+        }
     }
 
     /**
@@ -1215,6 +1375,7 @@ class MixEngine(
         }
         t.volume = 0f
         runCatching { t.release() }
+        closeDecks()
         tail = null
         shifter = null
         tailFx = null
@@ -1267,6 +1428,7 @@ class MixEngine(
         // Stopped mid-blend, the next song jumps to full volume: its bar no longer grows in.
         if (phase == Phase.BLENDING) state.into.value = null
         tail?.let { runCatching { it.release() } }
+        closeDecks()
         tail = null
         shifter = null
         // Whatever a move had armed goes: the next song plays clean (a skip, a seek, Mix turned off, the app closing).
@@ -1286,6 +1448,19 @@ class MixEngine(
 
     companion object {
         private const val TAG = "PrismMix"
+        /** The decks: when the player takes over before their end, and at the very latest. */
+        private const val DECK_SPARE_MS = 1_500L
+        private const val DECK_LAST_MS = 300L
+        /** Further off than this the player is jumped, nearer it's nudged, and this near it's in step. */
+        private const val DECK_JUMP_MS = 60L
+        private const val DECK_IN_STEP_MS = 5L
+        private const val DECK_NUDGE = 0.03f
+        /** Off by this much it's the listener who moved it. */
+        private const val DECK_SOUGHT_MS = 3_000L
+        /** A change of speed is through the player's buffer by then. */
+        private const val DECK_PIPE_MS = 700L
+        /** Nothing more is changed this near the end: there's no time to see what it did. */
+        private const val DECK_SETTLED_MS = 1_800L
         /** Automix's moves kept as heard ([recentMoves]). */
         const val RECENT_MOVES = 16
         /**
@@ -1579,6 +1754,8 @@ class MixState {
      * on (the ending song plays on, so the player shows playing, not loading: [shownPlayState]); null otherwise.
      */
     val carrying = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
+    /** How loud each layer of both songs is heard while the AI DJ's decks play (the ending one's four, the next one's four); null when they don't. */
+    @Volatile var layers: FloatArray? = null
     /**
      * Q0 (1.8.8.5): while a skip-blend's second player plays the chosen song, its (place, length) in ms, read on the main
      * thread ([SkipFade] sets it, [PlayerConnection.shownPosition] reads it); null otherwise.

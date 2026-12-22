@@ -5528,7 +5528,7 @@
     <string name="beat_this_license">Beat This! (encontra a batida para mashups, baixado)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
-    <string name="mashup_info">Duas músicas em uma, a voz de uma sobre o som da outra.</string>
+    <string name="mashup_info">De duas a dez músicas em uma, cada voz sobre o instrumental de outra.</string>
     <string name="mashup_first">Primeira música</string>
     <string name="mashup_second">Segunda música</string>
     <string name="mashup_reel">Reel, cerca de 1 min</string>
@@ -5547,19 +5547,6 @@
     <string name="mashup_failed">Não foi possível criar o mashup. Tente de novo.</string>
     <string name="mashup_none">Os mashups que você cria ficam aqui.</string>
     <string name="mashup_yours">Seus mashups</string>
-    <string name="video_dj">Video DJ</string>
-    <string name="video_dj_info">Seus clipes e fotos, cortados na batida de um mashup.</string>
-    <string name="video_pick">Adicionar clipes e fotos</string>
-    <string name="video_covers">Se nada for adicionado, as capas das músicas são usadas.</string>
-    <string name="video_tall">Vertical</string>
-    <string name="video_wide">Horizontal</string>
-    <string name="video_calm">Cortes calmos</string>
-    <string name="video_steady">Cortes médios</string>
-    <string name="video_fast">Cortes rápidos</string>
-    <string name="video_titles">Mostrar os nomes das músicas</string>
-    <string name="video_make">Criar o vídeo</string>
-    <string name="video_making">Criando o vídeo: %1$d%%</string>
-    <string name="video_failed">Não foi possível criar o vídeo. Tente outros clipes ou fotos.</string>
     <string name="rights_note">Publique só música e imagens das quais você tem os direitos. Músicas e clipes de filmes podem ser reivindicados ou bloqueados.</string>
     <string name="made_saved">Salvo no seu celular, na pasta Aurix.Studio</string>
     <string name="made_not_saved">Não foi possível salvar. Verifique o espaço livre do celular.</string>
@@ -5608,7 +5595,6 @@
     <string name="queue_rack_info">Filas que você deixou. Toque em uma para continuar de onde parou.</string>
     <string name="queue_rack_empty">Ainda não há filas. Ao iniciar outra lista, a anterior fica guardada aqui.</string>
     <string name="queue_rack_place">Música %1$d de %2$d, em %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5651,4 +5637,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">Próximas músicas prontas em 4 camadas: %1$d de %2$d</string>
+    <string name="dj_decks_working">Preparando as próximas músicas</string>
+    <string name="dj_layer_vocals">Voz</string>
+    <string name="dj_layer_melody">Melodia</string>
+    <string name="dj_layer_music">Instrumental</string>
+    <string name="dj_layer_rhythm">Ritmo</string>
 </resources>

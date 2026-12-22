@@ -10,7 +10,9 @@ import kotlin.math.tanh
  * turned up or down as the plan says. A new part's music is in by its first beat; a voice comes in a beat early, for the
  * words before the bar, and trails a beat into the next part.
  */
-class MashupRender(private val plan: MashupPlan, first: StemSource, second: StemSource, firstGain: Float, secondGain: Float) {
+class MashupRender(private val plan: MashupPlan, sources: List<StemSource>, gains: List<Float>) {
+    constructor(plan: MashupPlan, first: StemSource, second: StemSource, firstGain: Float, secondGain: Float) : this(plan, listOf(first, second), listOf(firstGain, secondGain))
+
     /** How loud a song's music and voice are from [at] (s) on. */
     private class Level(val at: Double, val music: Float, val voice: Float)
 
@@ -96,7 +98,7 @@ class MashupRender(private val plan: MashupPlan, first: StemSource, second: Stem
 
     private val mix = FloatArray(CHUNK * 2)
     private val voice = FloatArray(CHUNK * 2)
-    private val runs: List<Run> = runs(true, first, plan.firstUp, firstGain) + runs(false, second, plan.secondUp, secondGain)
+    private val runs: List<Run> = sources.indices.flatMap { runs(it, sources[it], plan.ups[it], gains[it]) }
 
     /** How long the mashup is, in frames. */
     val frames: Long = (plan.seconds * RATE).toLong()
@@ -117,8 +119,8 @@ class MashupRender(private val plan: MashupPlan, first: StemSource, second: Stem
         return out
     }
 
-    private fun runs(isFirst: Boolean, src: StemSource, up: Int, gain: Float): List<Run> {
-        val grid = (if (isFirst) plan.songs.first else plan.songs.second).grid
+    private fun runs(song: Int, src: StemSource, up: Int, gain: Float): List<Run> {
+        val grid = plan.songs[song].grid
         val out = ArrayList<Run>()
         val marks = ArrayList<Double>()   // mashup seconds of each bar of this run …
         val bars = ArrayList<Double>()    // … and the song's own
@@ -135,7 +137,8 @@ class MashupRender(private val plan: MashupPlan, first: StemSource, second: Stem
             marks.clear(); bars.clear(); levels.clear()
         }
         for (b in plan.blocks) {
-            val from = if (isFirst) b.first else b.second
+            val isFirst = b.a == song && b.first >= 0
+            val from = if (isFirst) b.first else if (b.b == song) b.second else -1
             if (from < 0) { close(); next = -1 } else {
                 if (from != next) { close() } else { marks.removeAt(marks.lastIndex); bars.removeAt(bars.lastIndex) }
                 beat = b.barSec / grid.beatsPerBar

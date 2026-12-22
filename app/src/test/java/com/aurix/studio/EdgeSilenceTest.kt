@@ -105,18 +105,6 @@ class EdgeSilenceTest {
         assertEquals(listOf(2.0), pauses(out).map { Math.round(it * 100) / 100.0 })
     }
 
-    /** Live decks over a song whose silent start was left out: the player's place, which hangs on the count, stays. */
-    @Test fun whatWasLeftOutStaysCountedUnderLiveDecks() {
-        val p = processor()
-        play(p, cat(silence(1.0), tone(3.0)), listOf(20.0))
-        assertEquals(rate.toLong(), p.skippedFrames)
-        p.bypass = true
-        val more = ByteBuffer.allocateDirect(800).order(ByteOrder.nativeOrder())
-        p.queueInput(more)
-        assertEquals("all of it passes, silent as it is", 800, p.output.remaining())
-        assertEquals(rate.toLong(), p.skippedFrames)
-    }
-
     @Test fun aLongQuietStartIsPlayedWhole() {
         // 15 s near silent before the first sound: a quiet intro, not a gap. Its first 10 s used to be dropped.
         val p = processor()

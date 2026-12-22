@@ -1,24 +1,16 @@
 package com.aurix.studio
 
-import android.content.ContentValues
-import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.Color
 import android.media.MediaMetadataRetriever
 import android.net.Uri
-import android.provider.MediaStore
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
 import androidx.test.platform.app.InstrumentationRegistry
-import com.aurix.studio.data.model.ArtistRef
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.playback.mashup.Mashup
 import com.aurix.studio.playback.mashup.MashupLength
 import com.aurix.studio.playback.mashup.MashupState
 import com.aurix.studio.playback.mashup.Part
-import com.aurix.studio.playback.mashup.VideoState
-import com.aurix.studio.playback.mashup.VideoWish
 import com.aurix.studio.playback.sing.PcmDecoder
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -26,15 +18,10 @@ import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
-import kotlin.math.PI
 import kotlin.math.abs
-import kotlin.math.exp
-import kotlin.math.sin
-import kotlin.random.Random
 
 /**
- * The AI DJ's mashup and Video DJ from end to end on a device: two made-up songs become one file, and that becomes a
- * video. The beat finder and the voice separation are the real ones, downloaded as they are for a listener.
+ * The AI DJ's mashup from end to end on a device: two made-up songs become one file, and three do. The beat finder and the voice separation are the real ones, downloaded as they are for a listener.
  */
 @RunWith(AndroidJUnit4::class)
 @LargeTest
@@ -43,9 +30,9 @@ class MashupAppTest {
     private val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext
     private val c get() = (app as AurixApp).container
 
-    private fun mashup(a: Song, b: Song, length: MashupLength): Mashup {
+    private fun mashup(songs: List<Song>, length: MashupLength): Mashup {
         val before = c.mashups.made.value.size
-        c.mashups.make(a, b, length)
+        c.mashups.make(songs, length)
         val end = System.currentTimeMillis() + 20 * 60_000
         var said: Any? = null
         while (c.mashups.state.value is MashupState.Working) {
@@ -59,21 +46,21 @@ class MashupAppTest {
         return c.mashups.made.value.first()
     }
 
-    private fun lengthMs(f: File): Pair<Long, MediaMetadataRetriever> = MediaMetadataRetriever().let { r -> r.setDataSource(f.path); r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)!!.toLong() to r }
+    private fun lengthMs(f: File): Long = MediaMetadataRetriever().let { r -> r.setDataSource(f.path); r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)!!.toLong() }
 
-    @Test fun twoSongsBecomeOneAndThenAVideo() {
+    @Test fun twoSongsBecomeOneAndSoDoThree() {
         assumeTrue("live test: run with record=true", InstrumentationRegistry.getArguments().getString("record") == "true")
         // With the app on screen, as the page asks: out of sight, heavy work waits (BackgroundBudget).
         app.startActivity(android.content.Intent(app, MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
         val t0 = System.currentTimeMillis()
-        val m = mashup(MadeSongs.song(app, "One", 92.0, 220.0, 1), MadeSongs.song(app, "Two", 96.0, 246.9, 2), MashupLength.REEL)
+        val m = mashup(listOf(MadeSongs.song(app, "One", 92.0, 220.0, 1), MadeSongs.song(app, "Two", 96.0, 246.9, 2)), MashupLength.REEL)
         Log.i(TAG, "made in ${System.currentTimeMillis() - t0} ms: ${m.seconds} s, turns ${m.turns}, rough ${m.rough}, parts ${m.parts}")
         assertTrue("the real beat finder should find these two can be laid over each other", !m.turns)
         assertTrue(m.parts.any { it.part == Part.SECOND_OVER_FIRST })
         // Both met half way: a bar between 2.5 s and 2.61 s.
         assertTrue("bar ${m.bars[1]}", m.bars[1] in 2.45..2.66)
         val file = c.mashups.fileOf(m)
-        assertTrue(abs(lengthMs(file).first - m.seconds * 1000) < 300)
+        assertTrue(abs(lengthMs(file) - m.seconds * 1000) < 300)
 
         // The drum at each bar's start is where the plan says it is.
         val sound = ArrayList<FloatArray>(); var rate = 0
@@ -87,40 +74,14 @@ class MashupAppTest {
         Log.i(TAG, "bars with their drum in place: $on of ${bars.size}")
         assertTrue("$on of ${bars.size}", on >= bars.size * 0.8)
 
-        // A video of photos.
-        val photos = (0 until 5).map { i ->
-            File(app.cacheDir, "p$i.png").also { f ->
-                val b = Bitmap.createBitmap(1200, 900, Bitmap.Config.ARGB_8888)
-                Canvas(b).drawColor(Color.HSVToColor(floatArrayOf(i * 70f, 0.8f, 0.9f)))
-                f.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
-            }.let(Uri::fromFile)
-        }
-        val first = video(m, photos, VideoWish(tall = true))
-        // … and one of clips (the first video, cut up) and photos together, wide, without the names.
-        val clip = File(app.cacheDir, "clip.mp4").also { first.copyTo(it, overwrite = true) }
-        video(m, listOf(Uri.fromFile(clip)) + photos.take(2), VideoWish(tall = false, titles = false))
+        // … and three of them, hand in hand.
+        val three = mashup(listOf(MadeSongs.song(app, "One", 92.0, 220.0, 1), MadeSongs.song(app, "Two", 96.0, 246.9, 2), MadeSongs.song(app, "Three", 94.0, 196.0, 3)), MashupLength.SONG)
+        Log.i(TAG, "three: ${three.seconds} s, rough ${three.rough}, parts ${three.parts}")
+        assertEquals(3, three.songs.size)
+        assertEquals(setOf(0, 1, 2), three.parts.filter { it.part == Part.FIRST }.map { it.a }.toSet())
+        assertTrue(abs(lengthMs(c.mashups.fileOf(three)) - three.seconds * 1000) < 300)
         // Nothing is left running once both are made.
         Busy.log(TAG)
-    }
-
-    private fun video(m: Mashup, pictures: List<Uri>, wish: VideoWish): File {
-        val t0 = System.currentTimeMillis()
-        InstrumentationRegistry.getInstrumentation().runOnMainSync { c.videoDj.make(m, pictures, wish) }
-        while (c.videoDj.state.value is VideoState.Working) { assertTrue("too long", System.currentTimeMillis() - t0 < 25 * 60_000); Thread.sleep(300) }
-        assertEquals(VideoState.Idle, c.videoDj.state.value)
-        val f = c.videoDj.fileOf(m)
-        val (ms, r) = lengthMs(f)
-        fun of(k: Int) = r.extractMetadata(k)!!.toInt()
-        var (w, h) = of(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH) to of(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)
-        if (of(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION) % 180 != 0) w = h.also { h = w }
-        // The picture changes with the bars: the colors before and after each cut.
-        val seen = (0 until 8).map { i -> r.getFrameAtTime((m.bars[2 * i] * 1e6 + 1_500_000).toLong(), MediaMetadataRetriever.OPTION_CLOSEST)!!.let { b -> FloatArray(3).also { Color.colorToHSV(b.getPixel(b.width / 2, b.height / 4), it) }.let { "%.0f/%.2f".format(it[0], it[2]) } } }
-        Log.i(TAG, "video $w×$h, $ms ms of ${m.seconds} s, ${f.length() / 1024} KB, made in ${System.currentTimeMillis() - t0} ms, hues $seen")
-        assertEquals(wish.tall, h > w)
-        assertTrue("$ms ms", abs(ms - m.seconds * 1000) < 400)
-        assertTrue("it has its sound", r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_AUDIO) == "yes")
-        assertTrue("$seen", seen.toSet().size >= 3)
-        return f
     }
 
     private companion object { const val TAG = "MashupAppTest" }

@@ -21,7 +21,7 @@ Each possible feature from [the audit](AURIX_REFERENCE_FEATURE_AUDIT.md), and wh
 | Keeping the queue | B, then C | One queue was kept well; a second one replaced it for good. **Queue Rack** uses the same stored form |
 | Looping on the beat, A-B repeat | C | Missing. **Beat Loop** uses `BeatClock`, inside the player's own chain |
 | Typed or spoken DJ requests | D for now | Voice search and the energy pads cover most of it |
-| Samples-style feed | D | Peak Moment and Video DJ are Aurix's own answer |
+| Samples-style feed | D | Peak Moment is Aurix's own answer |
 | Hand-drawn parametric bands | D | For few listeners; profiles can be imported already |
 | Song bookmarks | D | Podcasts keep their place; Peak Moment marks a song's spot |
 | NAS and server libraries | D | Large, and few of this app's listeners would use it |

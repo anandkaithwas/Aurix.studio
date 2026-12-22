@@ -5388,7 +5388,7 @@
     <string name="beat_this_license">Beat This!（為混搭尋找節拍，需下載）</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">混搭</string>
-    <string name="mashup_info">兩首歌合成一首，一首的人聲配另一首的音樂。</string>
+    <string name="mashup_info">把兩到十首歌合成一首，每首的人聲疊在另一首的音樂上。</string>
     <string name="mashup_first">第一首歌</string>
     <string name="mashup_second">第二首歌</string>
     <string name="mashup_reel">短片，約 1 分鐘</string>
@@ -5407,19 +5407,6 @@
     <string name="mashup_failed">無法製作混搭，請再試一次。</string>
     <string name="mashup_none">你製作的混搭會保存在這裡。</string>
     <string name="mashup_yours">你的混搭</string>
-    <string name="video_dj">影片 DJ</string>
-    <string name="video_dj_info">把你的影片片段和相片依混搭的節拍剪輯。</string>
-    <string name="video_pick">新增片段和相片</string>
-    <string name="video_covers">未新增時使用歌曲封面。</string>
-    <string name="video_tall">直向</string>
-    <string name="video_wide">橫向</string>
-    <string name="video_calm">舒緩剪輯</string>
-    <string name="video_steady">適中剪輯</string>
-    <string name="video_fast">快速剪輯</string>
-    <string name="video_titles">顯示歌曲名稱</string>
-    <string name="video_make">製作影片</string>
-    <string name="video_making">正在製作影片：%1$d%%</string>
-    <string name="video_failed">無法製作影片，請換其他片段或相片。</string>
     <string name="rights_note">請只發布你擁有權利的音樂和畫面。電影歌曲和片段可能被主張版權或封鎖。</string>
     <string name="made_saved">已儲存到手機的 Aurix.Studio 資料夾</string>
     <string name="made_not_saved">無法儲存，請檢查手機的可用空間。</string>
@@ -5468,7 +5455,6 @@
     <string name="queue_rack_info">你離開的播放佇列。點一個即可從上次的位置繼續。</string>
     <string name="queue_rack_empty">還沒有佇列。開始播放其他清單時，之前的會保存在這裡。</string>
     <string name="queue_rack_place">第 %1$d 首，共 %2$d 首，位於 %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5511,4 +5497,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">接下來的歌曲已分成 4 層備好：%1$d/%2$d</string>
+    <string name="dj_decks_working">正在準備接下來的歌曲</string>
+    <string name="dj_layer_vocals">人聲</string>
+    <string name="dj_layer_melody">旋律</string>
+    <string name="dj_layer_music">音樂</string>
+    <string name="dj_layer_rhythm">節奏</string>
 </resources>

@@ -5513,7 +5513,7 @@
     <string name="beat_this_license">Beat This! (finds the beat for mashups, downloaded)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
-    <string name="mashup_info">Two songs made into one, each voice over the other’s music.</string>
+    <string name="mashup_info">Two to ten songs made into one, each voice over another’s music.</string>
     <string name="mashup_first">First song</string>
     <string name="mashup_second">Second song</string>
     <string name="mashup_reel">Reel, about 1 min</string>
@@ -5532,19 +5532,6 @@
     <string name="mashup_failed">The mashup couldn’t be made. Try again.</string>
     <string name="mashup_none">The mashups you make are kept here.</string>
     <string name="mashup_yours">Your mashups</string>
-    <string name="video_dj">Video DJ</string>
-    <string name="video_dj_info">Your clips and photos, cut to the beat of a mashup.</string>
-    <string name="video_pick">Add clips and photos</string>
-    <string name="video_covers">With none added, the songs’ covers are used.</string>
-    <string name="video_tall">Tall</string>
-    <string name="video_wide">Wide</string>
-    <string name="video_calm">Calm cuts</string>
-    <string name="video_steady">Steady cuts</string>
-    <string name="video_fast">Fast cuts</string>
-    <string name="video_titles">Show the songs’ names</string>
-    <string name="video_make">Make the video</string>
-    <string name="video_making">Making the video: %1$d%%</string>
-    <string name="video_failed">The video couldn’t be made. Try other clips or photos.</string>
     <string name="rights_note">Publish only music and pictures you have the rights to. Film songs and clips can be claimed or blocked.</string>
     <string name="made_saved">Saved on your phone, in the Aurix.Studio folder</string>
     <string name="made_not_saved">Couldn’t save it. Check the free space on your phone.</string>
@@ -5593,7 +5580,6 @@
     <string name="queue_rack_info">Queues you moved on from. Tap one to go on where you left it.</string>
     <string name="queue_rack_empty">No queues here yet. When you start another list, the one before it is kept here.</string>
     <string name="queue_rack_place">Song %1$d of %2$d, at %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5642,4 +5628,10 @@
     <string name="yt_search_new" translatable="false">new music videos</string>
     <string name="yt_search_live" translatable="false">live music</string>
     <string name="yt_search_official" translatable="false">official music video</string>
+    <string name="dj_decks_ready">Next songs ready in 4 layers: %1$d of %2$d</string>
+    <string name="dj_decks_working">Getting the next songs ready</string>
+    <string name="dj_layer_vocals">Vocals</string>
+    <string name="dj_layer_melody">Melody</string>
+    <string name="dj_layer_music">Music</string>
+    <string name="dj_layer_rhythm">Rhythm</string>
 </resources>

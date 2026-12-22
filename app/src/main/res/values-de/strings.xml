@@ -5458,7 +5458,7 @@
     <string name="beat_this_license">Beat This! (findet den Takt für Mashups, wird heruntergeladen)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
-    <string name="mashup_info">Zwei Songs in einem, jede Stimme über der Musik des anderen.</string>
+    <string name="mashup_info">Zwei bis zehn Songs in einem, jede Stimme über der Musik eines anderen.</string>
     <string name="mashup_first">Erster Song</string>
     <string name="mashup_second">Zweiter Song</string>
     <string name="mashup_reel">Reel, etwa 1 Min.</string>
@@ -5477,19 +5477,6 @@
     <string name="mashup_failed">Das Mashup konnte nicht erstellt werden. Versuch es noch einmal.</string>
     <string name="mashup_none">Deine Mashups werden hier aufbewahrt.</string>
     <string name="mashup_yours">Deine Mashups</string>
-    <string name="video_dj">Video DJ</string>
-    <string name="video_dj_info">Deine Clips und Fotos, im Takt eines Mashups geschnitten.</string>
-    <string name="video_pick">Clips und Fotos hinzufügen</string>
-    <string name="video_covers">Ohne eigene Bilder werden die Cover der Songs verwendet.</string>
-    <string name="video_tall">Hochformat</string>
-    <string name="video_wide">Querformat</string>
-    <string name="video_calm">Ruhige Schnitte</string>
-    <string name="video_steady">Mittlere Schnitte</string>
-    <string name="video_fast">Schnelle Schnitte</string>
-    <string name="video_titles">Songnamen anzeigen</string>
-    <string name="video_make">Video erstellen</string>
-    <string name="video_making">Video wird erstellt: %1$d%%</string>
-    <string name="video_failed">Das Video konnte nicht erstellt werden. Versuch andere Clips oder Fotos.</string>
     <string name="rights_note">Veröffentliche nur Musik und Bilder, an denen du die Rechte hast. Filmsongs und Filmclips können beansprucht oder gesperrt werden.</string>
     <string name="made_saved">Auf dem Handy gespeichert, im Ordner Aurix.Studio</string>
     <string name="made_not_saved">Speichern nicht möglich. Prüfe den freien Speicher auf dem Handy.</string>
@@ -5538,7 +5525,6 @@
     <string name="queue_rack_info">Warteschlangen, die du verlassen hast. Tippe auf eine, um dort weiterzumachen.</string>
     <string name="queue_rack_empty">Noch keine Warteschlangen. Startest du eine andere Liste, bleibt die vorige hier.</string>
     <string name="queue_rack_place">Song %1$d von %2$d, bei %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5581,4 +5567,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">Nächste Songs in 4 Ebenen bereit: %1$d von %2$d</string>
+    <string name="dj_decks_working">Die nächsten Songs werden vorbereitet</string>
+    <string name="dj_layer_vocals">Gesang</string>
+    <string name="dj_layer_melody">Melodie</string>
+    <string name="dj_layer_music">Musik</string>
+    <string name="dj_layer_rhythm">Rhythmus</string>
 </resources>

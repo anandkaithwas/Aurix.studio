@@ -7,8 +7,8 @@ AURIX EXPERIENCE LAYER
 ├── Listen   ui/screens (Home, Library, Search, player, lock screen, widgets, TV, Auto)
 ├── Mix      ui/screens/DjScreen.kt + DjConsole.kt (two-deck workspace)
 │            playback/DjMode.kt, DjSequencer.kt, DjMoves.kt, BeatSynchronizer.kt
-└── Create   ui/screens/MashupScreen.kt, VideoDjScreen.kt
-             playback/mashup/ (Maker, Plan, Render, Stretch, Picks, Match, VideoDjMaker)
+└── Create   ui/screens/MashupScreen.kt
+             playback/mashup/ (Maker, Plan, Render, Stretch, Picks, Match)
 
 AURIX INTELLIGENCE (shared)
 ├── BeatTracker / BeatClock / BeatFinder — where the beats and bars are
@@ -26,7 +26,7 @@ FOUNDATION (inherited, preserved)
 
 Wiring is manual in `AppContainer.kt` (no DI framework). Analysis results
 (tempo/key/shape) are cached by `MixTempo`/`SongWaves` and shared between the
-AI DJ, mashup studio and Video DJ; the mashup path additionally separates
+AI DJ and mashup studio; the mashup path additionally separates
 vocals (`playback/sing/`, Spleeter via ONNX Runtime) and reads bars with the
 Beat This! model (`BeatFinder`), falling back to the app's own tracker.
 
@@ -65,19 +65,18 @@ Beat This! model (`BeatFinder`), falling back to the app's own tracker.
   aligned render (`MashupPlan`/`MashupRender`/`Stretch`), preview by playing
   the rendered file, export to Music folder where the OS permits.
 - Sequential medley structure for non-layered pairs; bar-length overlaps.
-- Pending: multi-song (>2) mashups; finer user timing/effect adjustments
+- Two to ten songs in one, hand in hand (`MashupPlan.chain`).
+- Pending: finer user timing/effect adjustments
   beyond length choice.
 
 ### P4 — Visual experience (implemented, optimising)
-- Video DJ: listener's clips/photos cut to mashup bars with push-in effects,
-  titles and the mashup as soundtrack, rendered by Media3 Transformer.
-  Requires user media (album-cover fallback removed).
+- Video DJ was removed at the owner's request (December 2026).
 - Pending: audio-reactive background generation (visualizer-driven scenes);
   battery profiling on low-end devices.
 
 ### P5 — Production readiness (continuous)
 - Regression: build-check workflow (unit tests, failed-test rerun) +
-  mashup device workflow (emulator: loop/blend/mashup/video end-to-end).
+  mashup device workflow (emulator: loop/blend/mashup end-to-end).
 - Accessibility: reduced motion honoured; large-text layouts tested.
 - Known flakes: `CastNoRunAheadTest`, `PlayerEditorTest` timing under load;
   rerun-passes are recorded as flakes, not hidden.
@@ -85,7 +84,7 @@ Beat This! model (`BeatFinder`), falling back to the app's own tracker.
 ## Key decisions
 
 - **No new dependencies** for analysis: reuse BeatTracker/BeatClock,
-  SongWaves shapes and MixTempo caches across DJ/mashup/Video DJ.
+  SongWaves shapes and MixTempo caches across DJ/mashup.
 - **Offline-first analysis:** keys/tempos/vocals read on-device (ONNX);
   network only for downloads the user asks for (mobile-data gate for DJ reads).
 - **Voice separation honesty:** Spleeter stems; QUICK (band-split) fallback is

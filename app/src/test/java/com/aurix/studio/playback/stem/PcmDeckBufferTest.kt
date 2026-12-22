@@ -2,127 +2,76 @@ package com.aurix.studio.playback.stem
 
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PcmDeckBufferTest {
-    private class NumberedSource(
-        override val rate: Int = 1_000,
-        private val gate: CountDownLatch? = null,
-    ) : StemSource {
-        override val totalFrames: Long = 64L
-        override fun read(start: Long, frames: Int, mix: FloatArray, voice: FloatArray) {
+    /** Every float of a frame says which frame it is (counted round, as floats hold no more). */
+    private class Numbered(override val totalFrames: Long = 64L, private val gate: CountDownLatch? = null) : LayerSource {
+        override val rate = 1_000
+        override fun read(start: Long, frames: Int, out: FloatArray) {
             gate?.await(2, TimeUnit.SECONDS)
-            for (i in 0 until frames) {
-                val value = (start + i).toFloat()
-                mix[i * 2] = value
-                mix[i * 2 + 1] = -value
-                voice[i * 2] = value / 10f
-                voice[i * 2 + 1] = -value / 10f
-            }
+            for (i in 0 until frames) for (k in 0 until Layer.WIDTH) out[i * Layer.WIDTH + k] = ((start + i) % ROUND).toFloat()
         }
     }
 
-    private fun awaitBuffered(deck: PcmDeckBuffer, frames: Int) {
+    private fun PcmDeckBuffer.await(frames: Int) = apply {
         val until = System.nanoTime() + TimeUnit.SECONDS.toNanos(2)
-        while (deck.bufferedFrames < frames && System.nanoTime() < until) Thread.sleep(2)
-        assertTrue("producer did not buffer $frames frames; had ${deck.bufferedFrames}", deck.bufferedFrames >= frames)
+        while (bufferedFrames < frames && System.nanoTime() < until) Thread.sleep(2)
+        assertTrue("$bufferedFrames of $frames read ahead", bufferedFrames >= frames)
     }
+    private fun PcmDeckBuffer.take(n: Int): Pair<Int, List<Float>> { val out = FloatArray(n * Layer.WIDTH) { 9f }; val got = read(n, out); return got to List(n) { out[it * Layer.WIDTH + 7] } }
 
-    @Test fun readsBothStemPlanesInOrderAcrossRingWrap() {
-        PcmDeckBuffer(NumberedSource(), capacityFrames = 32, chunkFrames = 8).use { deck ->
-            awaitBuffered(deck, 24)
-            val mix = FloatArray(40)
-            val voice = FloatArray(40)
-            assertEquals(16, deck.read(16, mix, voice))
-            assertEquals(0f, mix[0], 0f)
-            assertEquals(-15f, mix[31], 0f)
-            assertEquals(0f, voice[0], 0f)
-            assertEquals(-1.5f, voice[31], 0.0001f)
-
-            awaitBuffered(deck, 16)
-            assertEquals(16, deck.read(16, mix, voice))
-            assertEquals(16f, mix[0], 0f)
-            assertEquals(-31f, mix[31], 0f)
-            assertTrue(deck.bufferedFrames <= deck.capacityFrames)
+    @Test fun framesComeInOrderRoundTheRing() {
+        PcmDeckBuffer(Numbered(), capacityFrames = 32, chunkFrames = 8).use { d ->
+            d.await(24); assertEquals(16 to List(16) { it.toFloat() }, d.take(16))
+            d.await(24); assertEquals(24 to List(24) { 16f + it }, d.take(24))
         }
     }
 
-    @Test fun underrunIsSilenceAndProducerCatchesUpToTheConsumerPlayhead() {
+    @Test fun whatComesTooLateIsSilentAndItGoesOnFromWhereThePlayerIs() {
         val gate = CountDownLatch(1)
-        PcmDeckBuffer(NumberedSource(gate = gate), capacityFrames = 32, chunkFrames = 8).use { deck ->
-            val mix = FloatArray(16) { 9f }
-            val voice = FloatArray(16) { 9f }
-            assertEquals(0, deck.read(8, mix, voice))
-            assertTrue(mix.all { it == 0f })
-            assertTrue(voice.all { it == 0f })
-            assertEquals(8L, deck.underflowFrames)
-
+        PcmDeckBuffer(Numbered(gate = gate), capacityFrames = 32, chunkFrames = 8).use { d ->
+            assertEquals(0 to List(8) { 0f }, d.take(8))
+            assertEquals(8L, d.underflowFrames)
             gate.countDown()
-            awaitBuffered(deck, 8)
-            assertEquals(8, deck.read(8, mix, voice))
-            assertEquals(8f, mix[0], 0f)
-            assertEquals(9f, mix[2], 0f)
-            assertEquals(0.8f, voice[0], 0.0001f)
+            d.await(8); assertEquals(8 to List(8) { 8f + it }, d.take(8))
         }
     }
 
-    @Test fun seekStartsAtTheRequestedSourceFrameAndStopsAtEof() {
-        PcmDeckBuffer(NumberedSource(), capacityFrames = 32, chunkFrames = 8, startFrame = 60L).use { deck ->
-            awaitBuffered(deck, 4)
-            val mix = FloatArray(16)
-            val voice = FloatArray(16)
-            assertEquals(4, deck.read(8, mix, voice))
-            assertEquals(60f, mix[0], 0f)
-            assertEquals(-63f, mix[7], 0f)
-            assertTrue(deck.isEnded)
-            assertTrue(mix.slice(8 until 16).all { it == 0f })
-        }
-    }
-
-    @Test fun deckResamplesBothPlanesToTheRequestedSinkRate() {
-        PcmDeckBuffer(NumberedSource(), outputRate = 2_000, capacityFrames = 32, chunkFrames = 8).use { deck ->
-            assertEquals(2_000, deck.sampleRate)
-            awaitBuffered(deck, 8)
-            val mix = FloatArray(16)
-            val voice = FloatArray(16)
-            assertEquals(8, deck.read(8, mix, voice))
-            assertEquals(0f, mix[0], 0f)
-            assertEquals(0.5f, mix[2], 0.0001f)
-            assertEquals(0.05f, voice[2], 0.0001f)
+    @Test fun pastTheEndIsSilenceNotLateness() {
+        PcmDeckBuffer(Numbered(), capacityFrames = 32, chunkFrames = 8, startFrame = 60L).use { d ->
+            d.await(4); assertTrue(d.full)
+            assertEquals(4 to listOf(60f, 61f, 62f, 63f, 0f, 0f, 0f, 0f), d.take(8))
+            assertTrue(d.isEnded)
+            assertEquals(0L, d.underflowFrames)
         }
     }
 
     /** A seek made while the player reads: never lost, and never a sound from the place left. */
     @Test fun aSeekWhileItIsReadIsNeverLostOrMixedUp() {
-        val endless = object : StemSource {
-            override val rate = 1_000
-            override fun read(start: Long, frames: Int, mix: FloatArray, voice: FloatArray) {
-                for (i in 0 until frames * 2) { mix[i] = ((start + i / 2) % 1_000_000).toFloat(); voice[i] = mix[i] }
-            }
-        }
-        PcmDeckBuffer(endless, capacityFrames = 16_384, chunkFrames = 1_024).use { deck ->
-            val wrong = java.util.concurrent.atomic.AtomicReference<String?>()
-            val stop = java.util.concurrent.atomic.AtomicBoolean()
+        PcmDeckBuffer(Numbered(totalFrames = Long.MAX_VALUE / 4), capacityFrames = 16_384, chunkFrames = 1_024).use { d ->
+            val wrong = AtomicReference<String?>()
+            val stop = AtomicBoolean()
             val reader = Thread {
-                val mix = FloatArray(16_384); val voice = FloatArray(16_384)
                 while (!stop.get() && wrong.get() == null) {
-                    val n = deck.read(8_192, mix, voice)
-                    for (i in 1 until n) if (mix[i * 2] != (mix[i * 2 - 2] + 1) % 1_000_000) wrong.set("${mix[i * 2 - 2]} then ${mix[i * 2]}")
+                    val (n, f) = d.take(8_192)
+                    for (i in 1 until n) if (f[i] != (f[i - 1] + 1) % ROUND) wrong.set("${f[i - 1]} then ${f[i]}")
                     Thread.yield()
                 }
             }.apply { start() }
             val until = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(700)
             var n = 0
-            while (System.nanoTime() < until && wrong.get() == null) { deck.seekTo(if (n++ % 2 == 0) 500_000L else 0L); Thread.sleep(0, 200_000) }
-            deck.seekTo(2_300_000L)
+            while (System.nanoTime() < until && wrong.get() == null) { d.seekTo(if (n++ % 2 == 0) 500_000L else 0L); Thread.sleep(0, 200_000) }
             stop.set(true); reader.join()
             assertEquals(null, wrong.get())
-            awaitBuffered(deck, 16)
-            val mix = FloatArray(32)
-            assertEquals(16, deck.read(16, mix, FloatArray(32)))
-            assertTrue("it plays on from the last seek: ${mix[0]}", mix[0] in 300_000f..480_000f)
+            d.seekTo(2_300_000L)
+            assertEquals(300_000f, d.await(16).take(16).second.first())
         }
     }
+
+    private companion object { const val ROUND = 1_000_000 }
 }

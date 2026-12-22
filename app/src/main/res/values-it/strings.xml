@@ -5528,7 +5528,7 @@
     <string name="beat_this_license">Beat This! (trova il ritmo per i mashup, scaricato)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
-    <string name="mashup_info">Due brani in uno, la voce di uno sulla musica dell’altro.</string>
+    <string name="mashup_info">Da due a dieci brani in uno, ogni voce sulla musica di un altro.</string>
     <string name="mashup_first">Primo brano</string>
     <string name="mashup_second">Secondo brano</string>
     <string name="mashup_reel">Reel, circa 1 min</string>
@@ -5547,19 +5547,6 @@
     <string name="mashup_failed">Impossibile creare il mashup. Riprova.</string>
     <string name="mashup_none">I mashup che crei sono conservati qui.</string>
     <string name="mashup_yours">I tuoi mashup</string>
-    <string name="video_dj">Video DJ</string>
-    <string name="video_dj_info">Le tue clip e foto, montate sul ritmo di un mashup.</string>
-    <string name="video_pick">Aggiungi clip e foto</string>
-    <string name="video_covers">Se non aggiungi nulla, si usano le copertine dei brani.</string>
-    <string name="video_tall">Verticale</string>
-    <string name="video_wide">Largo</string>
-    <string name="video_calm">Tagli calmi</string>
-    <string name="video_steady">Tagli medi</string>
-    <string name="video_fast">Tagli veloci</string>
-    <string name="video_titles">Mostra i nomi dei brani</string>
-    <string name="video_make">Crea il video</string>
-    <string name="video_making">Creazione del video: %1$d%%</string>
-    <string name="video_failed">Impossibile creare il video. Prova altre clip o foto.</string>
     <string name="rights_note">Pubblica solo musica e immagini di cui hai i diritti. Canzoni e clip di film possono essere rivendicate o bloccate.</string>
     <string name="made_saved">Salvato sul telefono, nella cartella Aurix.Studio</string>
     <string name="made_not_saved">Impossibile salvare. Controlla lo spazio libero sul telefono.</string>
@@ -5608,7 +5595,6 @@
     <string name="queue_rack_info">Code che hai lasciato. Toccane una per riprendere da dove eri.</string>
     <string name="queue_rack_empty">Ancora nessuna coda. Quando avvii un’altra lista, la precedente resta qui.</string>
     <string name="queue_rack_place">Brano %1$d di %2$d, a %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5651,4 +5637,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">Prossimi brani pronti in 4 livelli: %1$d di %2$d</string>
+    <string name="dj_decks_working">Preparazione dei prossimi brani</string>
+    <string name="dj_layer_vocals">Voce</string>
+    <string name="dj_layer_melody">Melodia</string>
+    <string name="dj_layer_music">Musica</string>
+    <string name="dj_layer_rhythm">Ritmo</string>
 </resources>

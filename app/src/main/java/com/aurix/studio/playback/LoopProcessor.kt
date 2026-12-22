@@ -15,8 +15,6 @@ import java.nio.ByteBuffer
 @UnstableApi
 class LoopProcessor(private val edges: EdgeSilenceProcessor, /** The loop couldn't be kept; on the playback thread. */ private val onLost: (LoopCore.Range) -> Unit = {}) : BaseAudioProcessor() {
     private val core = LoopCore()
-    /** The live deck mixer has its own playheads; don't loop the decoder stream under it. */
-    @Volatile var bypass = false
     @Volatile private var rate = 48_000
 
     /** The place in the song (ms) of the sound that comes in next, and which song: about what's heard in half a second. */
@@ -52,15 +50,6 @@ class LoopProcessor(private val edges: EdgeSilenceProcessor, /** The loop couldn
     }
 
     override fun queueInput(inputBuffer: ByteBuffer) {
-        if (bypass) {
-            val bytes = inputBuffer.remaining()
-            core.passBy(bytes)
-            if (bytes > 0) replaceOutputBuffer(bytes).put(inputBuffer).flip()
-            aheadMs = edges.songFrame * 1000 / rate
-            aheadIn = edges.songUid
-            core.lost?.let { core.lost = null; onLost(it) }
-            return
-        }
         val n = core.process(inputBuffer, edges.songFrame, edges.songUid) { replaceOutputBuffer(it) }
         // The same sound again: it's where it was in the song for what counts it there.
         if (n > 0) edges.back(n)

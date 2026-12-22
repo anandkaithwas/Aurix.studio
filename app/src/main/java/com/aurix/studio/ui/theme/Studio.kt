@@ -38,6 +38,12 @@ object Studio {
         return if (apart < 40f) CYAN else AMBER
     }
 
+    /** The lamp of the song at place [i] (2 on) of a mashup: its own hue, going round the wheel in steps that keep neighbors apart. */
+    fun songLamp(accent: Color, i: Int): Color {
+        val from = lamp(accent).toHsl().first
+        return readableOn(Color.hsl((from + 65f + i * 137.5f) % 360f, 0.72f, 0.58f), PANEL)
+    }
+
     /** Ink on a [lamp]-colored key: near-black or white, whichever reads better. */
     fun inkOn(c: Color): Color = if (contrastRatio(PANEL, c) >= contrastRatio(Color.White, c)) PANEL else Color.White
 

@@ -5388,7 +5388,7 @@
     <string name="beat_this_license">Beat This! (mencari rentak untuk mashup, dimuat turun)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Mashup</string>
-    <string name="mashup_info">Dua lagu jadi satu, suara satu di atas muzik yang lain.</string>
+    <string name="mashup_info">Dua hingga sepuluh lagu menjadi satu, setiap suara di atas muzik lagu lain.</string>
     <string name="mashup_first">Lagu pertama</string>
     <string name="mashup_second">Lagu kedua</string>
     <string name="mashup_reel">Reel, kira-kira 1 min</string>
@@ -5407,19 +5407,6 @@
     <string name="mashup_failed">Mashup tidak dapat dibuat. Cuba lagi.</string>
     <string name="mashup_none">Mashup yang anda buat disimpan di sini.</string>
     <string name="mashup_yours">Mashup anda</string>
-    <string name="video_dj">Video DJ</string>
-    <string name="video_dj_info">Klip dan foto anda, dipotong mengikut rentak mashup.</string>
-    <string name="video_pick">Tambah klip dan foto</string>
-    <string name="video_covers">Jika tiada, kulit lagu digunakan.</string>
-    <string name="video_tall">Menegak</string>
-    <string name="video_wide">Lebar</string>
-    <string name="video_calm">Potongan tenang</string>
-    <string name="video_steady">Potongan sederhana</string>
-    <string name="video_fast">Potongan pantas</string>
-    <string name="video_titles">Tunjukkan nama lagu</string>
-    <string name="video_make">Buat video</string>
-    <string name="video_making">Membuat video: %1$d%%</string>
-    <string name="video_failed">Video tidak dapat dibuat. Cuba klip atau foto lain.</string>
     <string name="rights_note">Terbitkan hanya muzik dan gambar yang anda ada haknya. Lagu dan klip filem boleh dituntut atau disekat.</string>
     <string name="made_saved">Disimpan pada telefon anda, dalam folder Aurix.Studio</string>
     <string name="made_not_saved">Tidak dapat disimpan. Semak ruang kosong telefon anda.</string>
@@ -5468,7 +5455,6 @@
     <string name="queue_rack_info">Giliran yang anda tinggalkan. Ketik satu untuk sambung dari tempat terakhir.</string>
     <string name="queue_rack_empty">Belum ada giliran. Apabila anda mulakan senarai lain, yang sebelumnya disimpan di sini.</string>
     <string name="queue_rack_place">Lagu %1$d daripada %2$d, di %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5511,4 +5497,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">Lagu seterusnya sedia dalam 4 lapisan: %1$d daripada %2$d</string>
+    <string name="dj_decks_working">Menyediakan lagu seterusnya</string>
+    <string name="dj_layer_vocals">Vokal</string>
+    <string name="dj_layer_melody">Melodi</string>
+    <string name="dj_layer_music">Muzik</string>
+    <string name="dj_layer_rhythm">Rentak</string>
 </resources>

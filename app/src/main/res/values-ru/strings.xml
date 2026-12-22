@@ -5598,7 +5598,7 @@
     <string name="beat_this_license">Beat This! (находит ритм для мэшапов, скачивается)</string>
     <string name="beat_this_authors">CPJKU, Johannes Kepler University Linz</string>
     <string name="mashup_title">Мэшап</string>
-    <string name="mashup_info">Две песни в одной: голос одной поверх музыки другой.</string>
+    <string name="mashup_info">От двух до десяти песен в одной, каждый голос поверх музыки другой.</string>
     <string name="mashup_first">Первая песня</string>
     <string name="mashup_second">Вторая песня</string>
     <string name="mashup_reel">Reels, около 1 мин</string>
@@ -5617,19 +5617,6 @@
     <string name="mashup_failed">Не удалось сделать мэшап. Попробуйте ещё раз.</string>
     <string name="mashup_none">Здесь хранятся ваши мэшапы.</string>
     <string name="mashup_yours">Ваши мэшапы</string>
-    <string name="video_dj">Video DJ</string>
-    <string name="video_dj_info">Ваши клипы и фото, смонтированные в ритм мэшапа.</string>
-    <string name="video_pick">Добавить клипы и фото</string>
-    <string name="video_covers">Если ничего не добавить, используются обложки песен.</string>
-    <string name="video_tall">Вертикальное</string>
-    <string name="video_wide">Широкое</string>
-    <string name="video_calm">Спокойный монтаж</string>
-    <string name="video_steady">Средний монтаж</string>
-    <string name="video_fast">Быстрый монтаж</string>
-    <string name="video_titles">Показывать названия песен</string>
-    <string name="video_make">Сделать видео</string>
-    <string name="video_making">Создание видео: %1$d%%</string>
-    <string name="video_failed">Не удалось сделать видео. Попробуйте другие клипы или фото.</string>
     <string name="rights_note">Публикуйте только музыку и изображения, на которые у вас есть права. Песни и клипы из фильмов могут получить жалобу или блокировку.</string>
     <string name="made_saved">Сохранено на телефоне в папке Aurix.Studio</string>
     <string name="made_not_saved">Не удалось сохранить. Проверьте свободное место на телефоне.</string>
@@ -5678,7 +5665,6 @@
     <string name="queue_rack_info">Очереди, от которых вы ушли. Нажмите, чтобы продолжить с того же места.</string>
     <string name="queue_rack_empty">Очередей пока нет. Когда вы включите другой список, прежний останется здесь.</string>
     <string name="queue_rack_place">Песня %1$d из %2$d, на %3$s</string>
-    <string name="video_choose_first">Add clips or photos first — the video is cut from yours.</string>
     <string name="home_hero_badge">AI Powered Music Player</string>
     <string name="home_hero_listen">Listen. Remix. Mix.</string>
     <string name="home_hero_with">With</string>
@@ -5721,4 +5707,10 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
+    <string name="dj_decks_ready">Следующие песни готовы в 4 слоях: %1$d из %2$d</string>
+    <string name="dj_decks_working">Готовятся следующие песни</string>
+    <string name="dj_layer_vocals">Вокал</string>
+    <string name="dj_layer_melody">Мелодия</string>
+    <string name="dj_layer_music">Музыка</string>
+    <string name="dj_layer_rhythm">Ритм</string>
 </resources>

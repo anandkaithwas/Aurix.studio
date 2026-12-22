@@ -19,7 +19,6 @@ Lyrics that light up word by word, mixes made on your phone, and no ads or track
 
 <img src="docs/screenshots/aurix-dj.png" width="24%" alt="AI DJ at work in the queue">
 <img src="docs/screenshots/aurix-mashup.png" width="24%" alt="The mashup maker: two songs, one track">
-<img src="docs/screenshots/aurix-video.png" width="24%" alt="Video DJ: clips cut to the mashup's beat">
 <img src="docs/screenshots/aurix-lock.png" width="24%" alt="The lock screen player">
 
 </div>
@@ -50,7 +49,7 @@ Aurix.Studio walks you through this on the setting's page. It uses the permissio
 ## Aurix.Studio highlights
 
 - **AI DJ tab:** a dedicated screen for DJ mode — start a set, reshuffle it, and watch what's coming up, blended on the beat.
-- **Mashup maker:** two songs become one on your phone — voices separated, tempo and key brought together, each voice laid over the other's music. **Video DJ** then cuts your own clips and photos to the mashup's bars.
+- **Mashup maker:** two to ten songs become one on your phone — voices separated, tempo and key brought together, each voice laid over the other's music.
 - **Studio home:** the Listen. Remix. Mix. front door, with AI DJ, YouTube, AI Equalizer and Mashups a tap away.
 - **Regrouped settings:** four Aurix groups — Studio, Playback & controls, Your Music, App & devices.
 - **More fonts:** Inter, Montserrat, DM Sans, Space Grotesk, Sora and Playfair Display join the typefaces in Style Studio → Type Desk (all SIL OFL).
@@ -90,12 +89,11 @@ Daily Waves, new music from your artists, and a radio that keeps playing when yo
 </td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/aurix-pick.png" alt="Picking the two songs for a mashup"></td>
-<td><img src="docs/screenshots/aurix-video.png" alt="Video DJ"></td>
+<td colspan="2"><img src="docs/screenshots/aurix-pick.png" alt="Picking the songs for a mashup"></td>
 <td>
 
 ### Find songs, and make mashups
-Find out what song is playing around you. Then make two songs into one — each voice over the other's music — and cut a video of your own clips and photos to its beat.
+Find out what song is playing around you. Then make two to ten songs into one, each voice over another's music.
 
 </td>
 </tr>

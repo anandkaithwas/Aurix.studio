@@ -31,6 +31,9 @@ class Stretch(private val src: StemSource, private val startSec: Double, semiton
     private var madeTo = 0L
     private var piece = 0L
     private var last = 0L
+    /** How far (frames of the song) the sound is from where [sourceAt] has it, by the last piece laid: it follows the wave. */
+    var offBy = 0L
+        private set
     private var outAt = 0L
 
     private val area = size + 2 * reach
@@ -96,6 +99,7 @@ class Stretch(private val src: StemSource, private val startSec: Double, semiton
             }
         }
         last = start
+        offBy = start - ideal
         piece++
         madeTo = piece * hop
     }

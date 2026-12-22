@@ -30,8 +30,8 @@ updater (now pointed at Aurix releases), widget system, lock-screen player.
   (Smooth/Party/Retro/Desi/Chill) steering sequencer weights and blend
   lengths; hand-overs on bar lines (`DjMoves`).
 - Mashup Studio (stem separation, beat/bar stretch render, compatibility
-  recommendations — the listener always chooses the second song) and
-  Video DJ (listener's media cut to the mashup's bars).
+  recommendations — the listener always chooses the songs, two to ten of them).
+  Video DJ was removed at the owner's request (December 2026).
 - AI Equalizer with listening-based tuning; Open Mic vocal removal.
 - Beat Loop (in-chain looping, no seeking) and Queue Rack.
 - Settings regrouped into four Aurix groups; dark premium default theme;
