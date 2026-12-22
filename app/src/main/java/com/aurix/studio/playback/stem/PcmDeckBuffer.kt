@@ -81,7 +81,7 @@ class PcmDeckBuffer(
     }
 
     private fun produce() {
-        Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND)
+        runCatching { Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND) }
         try {
             while (!closed && !Thread.currentThread().isInterrupted) {
                 var write = writeFrame
