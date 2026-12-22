@@ -40,10 +40,10 @@ import kotlinx.coroutines.launch
 
 /** The kinds of videos the YouTube page opens on: a search each, on YouTube Music's video results. */
 private val YOUTUBE_KINDS = listOf(
-    Triple("trending", "trending music videos", SearchFilter.VIDEOS),
-    Triple("new", "new music videos", SearchFilter.VIDEOS),
-    Triple("live", "live music", SearchFilter.LIVE),
-    Triple("official", "official music video", SearchFilter.VIDEOS),
+    Triple("trending", R.string.yt_search_trending, SearchFilter.VIDEOS),
+    Triple("new", R.string.yt_search_new, SearchFilter.VIDEOS),
+    Triple("live", R.string.yt_search_live, SearchFilter.LIVE),
+    Triple("official", R.string.yt_search_official, SearchFilter.VIDEOS),
 )
 
 /**
@@ -64,7 +64,7 @@ fun YouTubeScreen(bottomPadding: Dp) {
         }
     }
     val videos = rememberLoad("youtube:" + kind.first) {
-        c.ytm.search(kind.second, kind.third).items.filterIsInstance<SongItem>()
+        c.ytm.search(tr(kind.second), kind.third).items.filterIsInstance<SongItem>()
     }
     SubPage(tr(R.string.youtube), bottomPadding, Modifier.testTag("youTubeScreen"), horizontalPadding = 16.dp, spacing = 12.dp) {
         item(key = "kinds") {
