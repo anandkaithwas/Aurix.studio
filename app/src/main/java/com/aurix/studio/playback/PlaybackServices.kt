@@ -39,6 +39,8 @@ object PlaybackServices {
     @Volatile var mixForTest: MixEngine? = null
     /** The live AI DJ's deck attachment route into the currently running playback service. */
     @Volatile var attachStemDecks: ((PcmDeckBuffer?, PcmDeckBuffer?, StemMixerProcessor.Levels, StemMixerProcessor.Levels) -> Boolean)? = null
+    /** Reads the running output sink's PCM rate for preparing resampled live decks. */
+    @Volatile var liveStemOutputRate: (() -> Int)? = null
 
     /** Installs two pre-buffered stem decks in the active playback service's output processor. */
     fun setLiveStemDecks(
@@ -47,6 +49,8 @@ object PlaybackServices {
         levelsA: StemMixerProcessor.Levels = StemMixerProcessor.Levels(),
         levelsB: StemMixerProcessor.Levels = StemMixerProcessor.Levels(),
     ): Boolean = attachStemDecks?.invoke(deckA, deckB, levelsA, levelsB) ?: false
+
+    fun liveStemSampleRate(): Int = liveStemOutputRate?.invoke()?.takeIf { it > 0 } ?: 48_000
 
     fun classFor(icon: AppIcon): Class<out PlaybackService> = when (icon) {
         AppIcon.CLASSIC -> PlaybackService::class.java
