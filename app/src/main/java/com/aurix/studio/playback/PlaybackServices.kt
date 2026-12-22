@@ -50,7 +50,8 @@ object PlaybackServices {
         levelsB: StemMixerProcessor.Levels = StemMixerProcessor.Levels(),
     ): Boolean = attachStemDecks?.invoke(deckA, deckB, levelsA, levelsB) ?: false
 
-    fun liveStemSampleRate(): Int = liveStemOutputRate?.invoke()?.takeIf { it > 0 } ?: 48_000
+    /** 0 until the sink has configured; callers should wait rather than guess a rate. */
+    fun liveStemSampleRate(): Int = liveStemOutputRate?.invoke()?.takeIf { it > 0 } ?: 0
 
     fun classFor(icon: AppIcon): Class<out PlaybackService> = when (icon) {
         AppIcon.CLASSIC -> PlaybackService::class.java
