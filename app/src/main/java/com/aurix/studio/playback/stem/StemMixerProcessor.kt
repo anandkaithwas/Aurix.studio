@@ -39,6 +39,8 @@ class StemMixerProcessor(
         private set
 
     private var rate = 0
+    /** The sink's current PCM sample rate; 0 until Media3 configures the processor. */
+    val outputSampleRate: Int get() = rate
     private var channels = 0
     private var encoding = C.ENCODING_INVALID
     private val aMix = FloatArray(chunkFrames * 2)
