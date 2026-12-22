@@ -715,24 +715,39 @@ private fun HomeFeatureTiles() {
     @Composable
     fun tile(t: Tile, modifier: Modifier) {
         Row(
-            modifier.height(92.dp).clip(ui.card)
+            modifier.height(74.dp).clip(ui.card)
                 .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(t.from, t.to)))
                 .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = t.title) { nav.go(t.route) }
-                .testTag(t.tag).padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+                .testTag(t.tag).padding(11.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Icon(t.icon, null, Modifier.size(34.dp), tint = Color.White)
+            Icon(t.icon, null, Modifier.size(27.dp), tint = Color.White)
             Column {
-                Text(t.title, style = MaterialTheme.typography.titleSmall.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Color.White, maxLines = 1)
-                Text(t.sub, style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.82f), maxLines = 2)
+                Text(
+                    t.title,
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontSize = MaterialTheme.typography.titleSmall.fontSize * 0.8f,
+                        lineHeight = MaterialTheme.typography.titleSmall.lineHeight * 0.8f,
+                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                    ),
+                    color = Color.White, maxLines = 1,
+                )
+                Text(
+                    t.sub,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontSize = MaterialTheme.typography.labelSmall.fontSize * 0.8f,
+                        lineHeight = MaterialTheme.typography.labelSmall.lineHeight * 0.8f,
+                    ),
+                    color = Color.White.copy(alpha = 0.82f), maxLines = 2,
+                )
             }
         }
     }
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
         if (maxWidth >= 600.dp) {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { tiles.forEach { tile(it, Modifier.weight(1f)) } }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { tiles.forEach { tile(it, Modifier.weight(1f)) } }
         } else {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) { items(tiles, key = { it.tag }) { tile(it, Modifier.width(172.dp)) } }
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { items(tiles, key = { it.tag }) { tile(it, Modifier.width(138.dp)) } }
         }
     }
 }
