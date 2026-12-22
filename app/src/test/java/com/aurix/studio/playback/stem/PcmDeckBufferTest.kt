@@ -62,7 +62,7 @@ class PcmDeckBufferTest {
             awaitBuffered(deck, 8)
             assertEquals(8, deck.read(8, mix, voice))
             assertEquals(8f, mix[0], 0f)
-            assertEquals(8.1f, mix[2], 0.0001f)
+            assertEquals(9f, mix[2], 0f)
             assertEquals(0.8f, voice[0], 0.0001f)
         }
     }
