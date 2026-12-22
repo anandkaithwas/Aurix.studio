@@ -169,18 +169,18 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
                     DeckPair(leftSong, rightSong, s, live, first, second, meterHeight = 80.dp)
                     Readings(s, leftSong, rightSong)
                     Scope(live, if (s.leftPlays) first else second, Modifier.fillMaxWidth().height(36.dp))
-                    Fader(s, other, live, first, second, haptics, act)
-                    Transport(s, first, haptics, act)
-                    Energy(s, first, haptics)
+                    Fader(s, other, live, first, second, act)
+                    Transport(s, first, act)
+                    Energy(s, first, act)
                 }
                 DjConsoleDesign.BATTLE -> {
                     DeckHeadings(s, leftSong, rightSong, first, second, live)
                     DeckPair(leftSong, rightSong, s, live, first, second, meterHeight = 96.dp)
                     Readings(s, leftSong, rightSong)
-                    Transport(s, first, haptics, act)
-                    Fader(s, other, live, first, second, haptics, act)
+                    Transport(s, first, act)
+                    Fader(s, other, live, first, second, act)
                     Scope(live, if (s.leftPlays) first else second, Modifier.fillMaxWidth().height(28.dp))
-                    Energy(s, first, haptics)
+                    Energy(s, first, act)
                 }
                 DjConsoleDesign.STUDIO -> {
                     Text("LIVE MIX / PERFORMANCE", style = MaterialTheme.typography.labelMedium, color = first)
@@ -188,9 +188,9 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
                     DeckHeadings(s, leftSong, rightSong, first, second, live)
                     DeckPair(leftSong, rightSong, s, live, first, second, meterHeight = 72.dp)
                     Readings(s, leftSong, rightSong)
-                    Fader(s, other, live, first, second, haptics, act)
-                    Transport(s, first, haptics, act)
-                    Energy(s, first, haptics)
+                    Fader(s, other, live, first, second, act)
+                    Transport(s, first, act)
+                    Energy(s, first, act)
                 }
                 DjConsoleDesign.NEON -> {
                     Text("DUAL DECK / AURIX", style = MaterialTheme.typography.labelMedium, color = second)
@@ -208,9 +208,9 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
                         }
                     }
                     Scope(live, if (s.leftPlays) first else second, Modifier.fillMaxWidth().height(30.dp))
-                    Fader(s, other, live, first, second, haptics, act)
-                    Transport(s, first, haptics, act)
-                    Energy(s, first, haptics)
+                    Fader(s, other, live, first, second, act)
+                    Transport(s, first, act)
+                    Energy(s, first, act)
                 }
             }
         }
@@ -247,14 +247,16 @@ private fun Readings(s: DjScreenState, left: Song?, right: Song?) {
 }
 
 @Composable
-private fun Fader(s: DjScreenState, other: Song?, live: DjLive, first: Color, second: Color, haptics: com.aurix.studio.ui.theme.Haptics, act: DjScreenActions) {
+private fun Fader(s: DjScreenState, other: Song?, live: DjLive, first: Color, second: Color, act: DjScreenActions) {
+    val haptics = com.aurix.studio.ui.theme.rememberHaptics()
     Crossfader(s.leftPlays, live, first, second, enabled = other != null,
         onAcross = { haptics.threshold(); act.next() },
         Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(36.dp))
 }
 
 @Composable
-private fun Transport(s: DjScreenState, first: Color, haptics: com.aurix.studio.ui.theme.Haptics, act: DjScreenActions) {
+private fun Transport(s: DjScreenState, first: Color, act: DjScreenActions) {
+    val haptics = com.aurix.studio.ui.theme.rememberHaptics()
     if (s.idle) StartKey(s.start == DjStart.FINDING, first) { haptics.click(); act.start() }
     else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Key(AurixIcons.Previous, tr(R.string.widget_previous), true, Studio.KEY, Studio.INK, Modifier.weight(1f), act.previous)
@@ -266,11 +268,12 @@ private fun Transport(s: DjScreenState, first: Color, haptics: com.aurix.studio.
 }
 
 @Composable
-private fun Energy(s: DjScreenState, first: Color, haptics: com.aurix.studio.ui.theme.Haptics) {
+private fun Energy(s: DjScreenState, first: Color, act: DjScreenActions) {
+    val haptics = com.aurix.studio.ui.theme.rememberHaptics()
     Text(tr(R.string.dj_screen_energy_curve), style = MaterialTheme.typography.labelMedium, color = Studio.QUIET)
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         DjFlow.entries.forEach { flow ->
-            EnergyPad(flow, flow == s.flow, first, Modifier.weight(1f)) { haptics.tick() }
+            EnergyPad(flow, flow == s.flow, first, Modifier.weight(1f)) { haptics.tick(); act.setFlow(flow) }
         }
     }
 }
