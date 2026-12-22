@@ -16,11 +16,13 @@ import kotlin.math.min
  * gains without reopening or decoding the source. Capacity is fixed at construction.
  */
 class PcmDeckBuffer(
-    private val source: StemSource,
-    capacityFrames: Int = source.rate * DEFAULT_BUFFER_SECONDS,
+    source: StemSource,
+    outputRate: Int = source.rate,
+    capacityFrames: Int = outputRate * DEFAULT_BUFFER_SECONDS,
     private val chunkFrames: Int = DEFAULT_CHUNK_FRAMES,
     startFrame: Long = 0L,
 ) : AutoCloseable {
+    private val source: StemSource = if (outputRate == source.rate) source else ResampledStemSource(source, outputRate)
     private val capacity = capacityFrames.also {
         require(it >= chunkFrames * 2) { "capacityFrames must hold at least two producer chunks" }
     }
