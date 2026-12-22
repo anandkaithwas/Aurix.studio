@@ -83,6 +83,9 @@ class VocalStemProcessor(
     @Volatile var repeatMode = Player.REPEAT_MODE_OFF
     @Volatile var shuffle = false
 
+    /** Live deck output already contains its own vocals; bypass Sing while the mixer owns the sink. */
+    @Volatile var bypass = false
+
     private var rate = 48_000
     private var channels = 2
     private var float = false
@@ -245,6 +248,12 @@ class VocalStemProcessor(
     override fun queueInput(inputBuffer: ByteBuffer) {
         val bytes = inputBuffer.remaining()
         if (bytes == 0) return
+        if (bypass) {
+            val frameBytes = (if (float) 4 else 2) * channels
+            replaceOutputBuffer(bytes).put(inputBuffer).flip()
+            position += bytes / frameBytes
+            return
+        }
         val t0 = if (com.aurix.studio.playback.AudioDiagnostics.enabled) System.nanoTime() else 0L
         // The queue changed: the same song, in the timeline as it is now (what follows it, and how long it is).
         newTimeline?.let { tl ->
