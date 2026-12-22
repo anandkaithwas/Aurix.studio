@@ -35,9 +35,9 @@ class LoopProcessor(private val edges: EdgeSilenceProcessor, /** The loop couldn
     fun clear() = core.clear()
 
     /** What the player's count of skipped frames is off by: those given again, less a hair ([CREEP]). */
-    val skipped: Long get() = if (bypass) 0L else -core.extra + if (core.repeating) core.extra / CREEP else 0
+    val skipped: Long get() = -core.extra + if (core.repeating) core.extra / CREEP else 0
 
-    val skippedMs: Long get() = if (bypass) 0L else -core.extra * 1000 / rate
+    val skippedMs: Long get() = -core.extra * 1000 / rate
 
     /** [frames] heard since the last flush, of those that left here: told by the chain as the player asks for its place. */
     internal fun heardFrames(frames: Long) {
@@ -54,9 +54,11 @@ class LoopProcessor(private val edges: EdgeSilenceProcessor, /** The loop couldn
     override fun queueInput(inputBuffer: ByteBuffer) {
         if (bypass) {
             val bytes = inputBuffer.remaining()
+            core.passBy(bytes)
             if (bytes > 0) replaceOutputBuffer(bytes).put(inputBuffer).flip()
             aheadMs = edges.songFrame * 1000 / rate
             aheadIn = edges.songUid
+            core.lost?.let { core.lost = null; onLost(it) }
             return
         }
         val n = core.process(inputBuffer, edges.songFrame, edges.songUid) { replaceOutputBuffer(it) }

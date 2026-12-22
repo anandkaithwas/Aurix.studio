@@ -132,6 +132,30 @@ class DjScreenTest {
         shot("empty-dark")
     }
 
+    /** The console comes in one of several layouts, picked by chance: each says it's ready, and with what. */
+    @Test fun everyConsoleSaysItIsReady() {
+        val design = androidx.compose.runtime.mutableStateOf(com.aurix.studio.ui.screens.DjConsoleDesign.CLASSIC)
+        show { DjScreenContent(DjScreenState(starters = set.map { it.song }, startersFrom = "Liked songs"), DjScreenActions(), 0.dp, design = design.value) }
+        for (d in com.aurix.studio.ui.screens.DjConsoleDesign.entries) {
+            design.value = d
+            compose.waitForIdle()
+            compose.onNodeWithText(tr(R.string.dj_ready)).assertExists()
+            compose.onNodeWithText("6 songs · Liked songs").assertExists()
+            shot("ready-${d.name.lowercase()}")
+        }
+    }
+
+    /** Every console with a set playing, on a small phone with large text: nothing cut off or past the edge. */
+    @Test @Config(qualifiers = "w320dp-h2000dp-xhdpi") fun everyConsoleFitsASmallPhoneWithLargeText() {
+        val design = androidx.compose.runtime.mutableStateOf(com.aurix.studio.ui.screens.DjConsoleDesign.CLASSIC)
+        show(fontScale = 1.5f) { DjScreenContent(mixing, DjScreenActions(), 0.dp, design = design.value) }
+        for (d in com.aurix.studio.ui.screens.DjConsoleDesign.entries) {
+            design.value = d
+            compose.waitForIdle()
+            shot("on-320-${d.name.lowercase()}")
+        }
+    }
+
     @Test fun theStartKeySaysWhatItStartsWith() {
         var started = 0
         show(dark = false) { DjScreenContent(DjScreenState(starters = set.map { it.song }, startersFrom = "Liked songs"), DjScreenActions(start = { started++ }), 0.dp) }

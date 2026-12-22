@@ -174,6 +174,20 @@ class SuggestLanguages(private val c: AppContainer) {
             ?.take(SHELF_SONGS)?.takeIf { it.isNotEmpty() }
     }
 
+    /**
+     * The YouTube page's videos: [what] looked for in each of the four languages, taken in turn, without those known to be
+     * in another. Fails only when none of the searches came back.
+     */
+    suspend fun videos(what: String, filter: SearchFilter): List<SongItem> {
+        suspend fun found(search: String) = withContext(Dispatchers.IO) { c.ytm.search(search, filter).items.filterIsInstance<SongItem>() }
+        if (!on) return found(what)
+        val lists = coroutineScope {
+            SuggestLanguage.entries.map { l -> async { runCatching { found("${l.label} $what") }.onFailure { if (it is CancellationException) throw it } } }.awaitAll()
+        }
+        if (lists.all { it.isFailure }) lists.first().getOrThrow()
+        return inTurn(lists.map { it.getOrDefault(emptyList()) }).distinctBy { it.song.id }.filter { of(it.song) != LanguageVerdict.NO }
+    }
+
     /** Home's shelves with the four languages' own in front. */
     suspend fun home(shelves: List<Shelf>): List<Shelf> = home(shelves, ownShelves())
 

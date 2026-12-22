@@ -148,7 +148,10 @@ class EdgeSilenceProcessor : BaseAudioProcessor() {
         }
         if (bypass) {
             var skipped = bytes / frameBytes
-            replaceOutputBuffer(bytes).put(inputBuffer).flip()
+            // Silence held back goes out after all. What was left out before stays counted: the player's place hangs on it.
+            val out = replaceOutputBuffer(bytes + heldBytes)
+            if (heldBytes > 0) release(out)
+            out.put(inputBuffer).flip()
             while (skipped > 0) {
                 if (periodFrames > 0 && position >= periodFrames) songEnded()
                 val n = if (periodFrames > 0) minOf(skipped.toLong(), (periodFrames - position).coerceAtLeast(1)).toInt() else skipped
@@ -156,8 +159,6 @@ class EdgeSilenceProcessor : BaseAudioProcessor() {
                 skipped -= n
             }
             leading = false
-            heldBytes = 0
-            skippedFrames = 0
             return
         }
         // Held-back silence may go out ahead of this buffer.

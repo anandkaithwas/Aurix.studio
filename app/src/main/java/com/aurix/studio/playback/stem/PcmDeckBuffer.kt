@@ -33,8 +33,10 @@ class PcmDeckBuffer(
     private val vocalChunk = FloatArray(chunkFrames * CHANNELS)
 
     private val publishLock = Any()
+    /** Counts seeks: odd while one is being made, so [read] can tell that both playheads belong together. */
     @Volatile private var generation = 0L
-    @Volatile private var readFrame = startFrame.also { require(it >= 0L) }
+    private val playhead = AtomicLong(startFrame.also { require(it >= 0L) })
+    private val readFrame: Long get() = playhead.get()
     @Volatile private var writeFrame = startFrame
     @Volatile private var closed = false
     @Volatile var failure: Throwable? = null
@@ -71,12 +73,19 @@ class PcmDeckBuffer(
         java.util.Arrays.fill(vocalsOut, 0, samples, 0f)
         if (frameCount == 0 || closed) return 0
 
+        val version = generation
+        if (version and 1L != 0L) return 0
         val start = readFrame
         val available = (writeFrame - start).coerceAtLeast(0L).coerceAtMost(frameCount.toLong()).toInt()
         copyOut(mixRing, mixOut, start, available)
         copyOut(vocalRing, vocalsOut, start, available)
 
-        readFrame = start + frameCount
+        // A seek came in between: what was copied is from the old place, and the new playhead stays where it was put.
+        if (version != generation || !playhead.compareAndSet(start, start + frameCount)) {
+            java.util.Arrays.fill(mixOut, 0, samples, 0f)
+            java.util.Arrays.fill(vocalsOut, 0, samples, 0f)
+            return 0
+        }
         if (available < frameCount) underflows.addAndGet((frameCount - available).toLong())
         return available
     }
@@ -94,15 +103,18 @@ class PcmDeckBuffer(
         runCatching { Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND) }
         try {
             while (!closed && !Thread.currentThread().isInterrupted) {
-                var write = writeFrame
-                val read = readFrame
-                // Consumer underrun: discard source time that can no longer be heard.
-                if (write < read) {
-                    write = read
-                    writeFrame = write
+                val version: Long
+                val write: Long
+                val room: Int
+                // Both playheads at one moment: never one from before a seek and one from after it.
+                synchronized(publishLock) {
+                    val read = readFrame
+                    // Consumer underrun: discard source time that can no longer be heard.
+                    if (writeFrame < read) writeFrame = read
+                    version = generation
+                    write = writeFrame
+                    room = capacity - (write - read).toInt()
                 }
-                val queued = write - readFrame
-                val room = capacity - queued.toInt()
                 if (room <= 0) {
                     Thread.sleep(IDLE_SLEEP_MS)
                     continue
@@ -119,7 +131,6 @@ class PcmDeckBuffer(
                     Thread.sleep(IDLE_SLEEP_MS)
                     continue
                 }
-                val version = generation
                 source.read(write, count, mixChunk, vocalChunk)
                 if (closed) break
                 synchronized(publishLock) {
@@ -135,7 +146,8 @@ class PcmDeckBuffer(
         } catch (_: InterruptedException) {
             Thread.currentThread().interrupt()
         } catch (t: Throwable) {
-            failure = t
+            // Closing interrupts a file read under way, which throws: that's no failure.
+            if (!closed) failure = t
         } finally {
             (source as? AutoCloseable)?.let { runCatching { it.close() } }
         }
@@ -150,15 +162,16 @@ class PcmDeckBuffer(
     }
 
     /**
-     * Repositions this deck to an absolute source frame. Safe from the playback thread: any chunk
-     * currently being read by the producer is discarded before it can be published.
+     * Repositions this deck to an absolute source frame. Safe from any thread: any chunk
+     * currently being read by the producer is discarded before it can be published, and a [read] under way gives silence.
      */
     fun seekTo(frame: Long) {
         require(frame >= 0L)
         synchronized(publishLock) {
             generation++
-            readFrame = frame
+            playhead.set(frame)
             writeFrame = frame
+            generation++
         }
     }
 

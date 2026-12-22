@@ -64,7 +64,7 @@ fun YouTubeScreen(bottomPadding: Dp) {
         }
     }
     val videos = rememberLoad("youtube:" + kind.first) {
-        c.ytm.search(tr(kind.second), kind.third).items.filterIsInstance<SongItem>()
+        c.languages.videos(tr(kind.second), kind.third)
     }
     SubPage(tr(R.string.youtube), bottomPadding, Modifier.testTag("youTubeScreen"), horizontalPadding = 16.dp, spacing = 12.dp) {
         item(key = "kinds") {

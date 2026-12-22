@@ -63,7 +63,8 @@ jobs:
           grep -q '^OK (' result.txt
 
       - name: Make a mashup and a video
-        if: ${{ !cancelled() }}
+        # Not without the app on the device: adb would wait for one until the job runs out of time.
+        if: ${{ !cancelled() && env.PKG != '' }}
         run: |
           adb() { "$ANDROID_HOME/platform-tools/adb" "$@"; }
           adb logcat -c

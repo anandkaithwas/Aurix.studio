@@ -49,7 +49,6 @@ import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.Artwork
 import com.aurix.studio.ui.components.AurixButton
-import androidx.compose.foundation.horizontalScroll
 import com.aurix.studio.ui.components.AurixChip
 import com.aurix.studio.ui.components.AurixOutlinedButton
 import com.aurix.studio.ui.components.AurixProgressBar
@@ -219,7 +218,7 @@ internal fun firstSet(mixes: List<com.aurix.studio.data.foryou.Mix>, liked: List
 }
 
 @Composable
-internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPadding: Dp, showBack: Boolean = true, live: DjLive = DjLive()) {
+internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPadding: Dp, showBack: Boolean = true, live: DjLive = DjLive(), design: DjConsoleDesign = remember { DjConsoleDesign.entries.random() }) {
     val ui = LocalUi.current
     SubPage(
         tr(R.string.dj_screen_title), bottomPadding, Modifier.testTag("aiDjScreen"),
@@ -228,7 +227,7 @@ internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPaddi
         actions = { if (s.on) OnAirSwitch(true, enabled = true, onChange = act.setOn) },
     ) {
         item(key = "console") {
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) { DjConsole(s, act, live) }
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) { DjConsole(s, act, live, design = design) }
         }
         item(key = "set") { SetControls(s, act, Modifier.padding(horizontal = 8.dp)) }
         item(key = "make") { MakeKeys(act, Modifier.padding(horizontal = 8.dp)) }
@@ -240,6 +239,7 @@ internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPaddi
 }
 
 /** What DJ mode is doing, and what can be asked of it while it's on. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun SetControls(s: DjScreenState, act: DjScreenActions, modifier: Modifier) {
     val ui = LocalUi.current
@@ -259,10 +259,10 @@ private fun SetControls(s: DjScreenState, act: DjScreenActions, modifier: Modifi
             if (s.progress != null && s.progress.looked < s.progress.all) AurixProgressBar({ (s.progress.looked.toFloat() / s.progress.all).coerceIn(0f, 1f) }, Modifier.fillMaxWidth())
             if (s.upcoming.size >= MIN_SET) AurixOutlinedButton(onClick = act.newSet) { Label(AurixIcons.Shuffle, tr(R.string.dj_screen_new_set)) }
         }
-        // Who holds the decks: picked here, steering the set's choices and its blends' lengths.
-        Row(
-            Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()).testTag("aiDjPersonalities"),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        // Who holds the decks: picked here, steering the set's choices and its blends' lengths. All of them in view.
+        androidx.compose.foundation.layout.FlowRow(
+            Modifier.testTag("aiDjPersonalities"),
+            horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             com.aurix.studio.playback.DjPersonality.entries.forEach { p ->
                 AurixChip(s.personality == p, { act.setPersonality(p) }, p.label, Modifier.testTag("aiDjPersonality:" + p.name))

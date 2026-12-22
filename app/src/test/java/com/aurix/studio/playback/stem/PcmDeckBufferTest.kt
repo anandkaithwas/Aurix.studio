@@ -94,4 +94,35 @@ class PcmDeckBufferTest {
         }
     }
 
+    /** A seek made while the player reads: never lost, and never a sound from the place left. */
+    @Test fun aSeekWhileItIsReadIsNeverLostOrMixedUp() {
+        val endless = object : StemSource {
+            override val rate = 1_000
+            override fun read(start: Long, frames: Int, mix: FloatArray, voice: FloatArray) {
+                for (i in 0 until frames * 2) { mix[i] = ((start + i / 2) % 1_000_000).toFloat(); voice[i] = mix[i] }
+            }
+        }
+        PcmDeckBuffer(endless, capacityFrames = 16_384, chunkFrames = 1_024).use { deck ->
+            val wrong = java.util.concurrent.atomic.AtomicReference<String?>()
+            val stop = java.util.concurrent.atomic.AtomicBoolean()
+            val reader = Thread {
+                val mix = FloatArray(16_384); val voice = FloatArray(16_384)
+                while (!stop.get() && wrong.get() == null) {
+                    val n = deck.read(8_192, mix, voice)
+                    for (i in 1 until n) if (mix[i * 2] != (mix[i * 2 - 2] + 1) % 1_000_000) wrong.set("${mix[i * 2 - 2]} then ${mix[i * 2]}")
+                    Thread.yield()
+                }
+            }.apply { start() }
+            val until = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(700)
+            var n = 0
+            while (System.nanoTime() < until && wrong.get() == null) { deck.seekTo(if (n++ % 2 == 0) 500_000L else 0L); Thread.sleep(0, 200_000) }
+            deck.seekTo(2_300_000L)
+            stop.set(true); reader.join()
+            assertEquals(null, wrong.get())
+            awaitBuffered(deck, 16)
+            val mix = FloatArray(32)
+            assertEquals(16, deck.read(16, mix, FloatArray(32)))
+            assertTrue("it plays on from the last seek: ${mix[0]}", mix[0] in 300_000f..480_000f)
+        }
+    }
 }

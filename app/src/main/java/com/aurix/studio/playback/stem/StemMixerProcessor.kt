@@ -38,7 +38,7 @@ class StemMixerProcessor(
     @Volatile var incompatibility: String? = null
         private set
 
-    private var rate = 0
+    @Volatile private var rate = 0
     /** The sink's current PCM sample rate; 0 until Media3 configures the processor. */
     val outputSampleRate: Int get() = rate
     private var channels = 0
@@ -50,8 +50,8 @@ class StemMixerProcessor(
 
     init { require(chunkFrames > 0) }
 
-    /** Whether a live deck is installed in the output path. */
-    val isActive: Boolean get() = decks.a != null || decks.b != null
+    /** Whether a live deck is installed in the output path. (Not `isActive`: that is the AudioProcessor's own.) */
+    val hasDecks: Boolean get() = decks.a != null || decks.b != null
 
     /**
      * Attach or replace decks. Ownership and each deck's playhead remain with the caller: construct
@@ -109,7 +109,7 @@ class StemMixerProcessor(
         val b = current.b
         val compatible = channels in 1..2 && (a == null || a.sampleRate == rate) && (b == null || b.sampleRate == rate)
         if ((a == null && b == null) || !compatible) {
-            if (!compatible) incompatibility = if (channels !in 1..2) "Live stem mixing supports mono or stereo output only" else "Deck sample rate must match output rate ($rate Hz)"
+            incompatibility = if (compatible || (a == null && b == null)) null else if (channels !in 1..2) "Live stem mixing supports mono or stereo output only" else "Deck sample rate must match output rate ($rate Hz)"
             val out = replaceOutputBuffer(bytes)
             out.put(inputBuffer)
             out.flip()

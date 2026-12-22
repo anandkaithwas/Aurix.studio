@@ -59,7 +59,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -69,7 +68,6 @@ import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.R
 import com.aurix.studio.data.model.Song
@@ -137,22 +135,23 @@ internal fun otherDeck(current: Song?, next: Song?, from: String?, to: String?, 
  * right in every language, as its decks, fader and transport are.
  */
 @Composable
-internal fun DjConsole(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier: Modifier = Modifier) =
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { Panel(s, act, live, modifier) }
+internal fun DjConsole(
+    s: DjScreenState, act: DjScreenActions, live: DjLive, modifier: Modifier = Modifier,
+    // Picked once per screen entry. Recomposition and playback updates never reshuffle the layout.
+    design: DjConsoleDesign = remember { DjConsoleDesign.entries.random() },
+) = CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { Panel(s, act, live, modifier, design) }
 
 @Composable
-private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier: Modifier) {
+private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier: Modifier, design: DjConsoleDesign) {
     val ui = LocalUi.current
     val accent = MaterialTheme.colorScheme.primary
     // Keep Compose constraints and density consistent on compact screens.
-    val consoleModifier = modifier.fillMaxWidth().widthIn(max = 448.dp).padding(horizontal = 8.dp)
+    val consoleModifier = modifier.widthIn(max = 448.dp).fillMaxWidth().padding(horizontal = 8.dp)
     val first = remember(accent) { Studio.lamp(accent) }
     val second = remember(accent) { Studio.secondLamp(accent) }
     val other = s.onOtherDeck
     val leftSong = if (s.leftPlays) s.current else other
     val rightSong = if (s.leftPlays) other else s.current
-    // Pick once per screen entry. Recomposition and playback updates never reshuffle the layout.
-    val design = remember { DjConsoleDesign.entries.random() }
     Column(
             consoleModifier.clip(ui.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card)
                 .padding(if (design == DjConsoleDesign.NEON) 9.dp else 12.dp)
@@ -190,6 +189,7 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
                 }
                 DjConsoleDesign.NEON -> {
                     Text(tr(R.string.dj_console_dual_deck_aurix), style = MaterialTheme.typography.labelMedium, color = second)
+                    if (s.idle) ReadyTitle(s, Modifier.fillMaxWidth())
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Deck(leftSong, s.leftPlays || live.blending, s, live, first, false, Modifier.fillMaxWidth())
@@ -213,7 +213,7 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
 }
 
 /** Distinct physical console arrangements; the choice changes only when the AI DJ screen is entered. */
-private enum class DjConsoleDesign { CLASSIC, BATTLE, STUDIO, NEON }
+internal enum class DjConsoleDesign { CLASSIC, BATTLE, STUDIO, NEON }
 
 @Composable
 private fun DeckHeadings(s: DjScreenState, left: Song?, right: Song?, first: Color, second: Color, live: DjLive) {
@@ -543,8 +543,6 @@ private fun EnergyPad(flow: DjFlow, picked: Boolean, lamp: Color, modifier: Modi
             style = MaterialTheme.typography.labelMedium,
             color = if (picked) Studio.INK else Studio.QUIET,
             textAlign = TextAlign.Center,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
         )
     }
 }

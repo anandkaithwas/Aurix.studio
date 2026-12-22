@@ -133,6 +133,20 @@ class LoopCoreTest {
         assertEquals(4_000, fresh.at)
     }
 
+    /** Live decks take the sound over: the loop is over at once, and nothing kept for it comes back after. */
+    @Test fun passedByItEndsAtOnceAndItsPlaceStaysCounted() {
+        val rig = Rig()
+        rig.core.set(LoopCore.Range(5_000, 9_000, "s")); rig.run(20_000)
+        val extra = rig.core.extra
+        assertTrue(rig.core.repeating && extra > 0)
+        rig.core.passBy(1_000 * 4); rig.at += 1_000
+        assertFalse(rig.core.repeating || rig.core.busy)
+        assertEquals("said to be over", 5_000L, rig.core.lost!!.from)
+        assertEquals(extra, rig.core.extra)
+        assertNull(rig.core.heard(rig.core.given))
+        rig.core.passBy(1_000 * 4)
+    }
+
     @Test fun withNothingSetTheSoundIsUntouched() {
         val rig = Rig().run(30_000)
         assertArrayEquals(frames(0, 30_000).toFloatArray(), rig.out.toFloatArray(), 0f)

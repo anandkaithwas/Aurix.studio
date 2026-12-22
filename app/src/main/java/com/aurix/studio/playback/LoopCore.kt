@@ -89,6 +89,21 @@ class LoopCore {
         return 0
     }
 
+    /**
+     * [bytes] of the song go by without it (live decks are heard instead): a loop ends at once, for what it kept would be
+     * from long ago once it's asked again. What it gave again until now stays counted in [extra].
+     */
+    fun passBy(bytes: Int) {
+        val ask = asked.getAndSet(null) ?: next
+        val had = if (ask != null) ask.range else range
+        if (play >= 0) { play = -1; mark(-1) }
+        range = null; next = null
+        if (rec.isNotEmpty()) rec = ByteArray(0)
+        recFrames = 0; leadFrames = 0
+        given += bytes / frameBytes
+        if (had != null) lost = had
+    }
+
     private fun lose() { lost = range; range = null; rec = ByteArray(0); recFrames = 0 }
 
     /** Takes up what was asked: at once where nothing is heard of it, else when this time round ends ([again]). */
