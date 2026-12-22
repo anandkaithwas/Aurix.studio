@@ -35,7 +35,6 @@ class StemMixerProcessor(
     )
 
     @Volatile private var decks = Decks(null, null, Levels(), Levels())
-    @Volatile private var positionFrame = 0L
     @Volatile var incompatibility: String? = null
         private set
 
@@ -49,18 +48,20 @@ class StemMixerProcessor(
 
     init { require(chunkFrames > 0) }
 
-    /** Attach or replace decks. Ownership remains with the caller; detach and close old decks there. */
+    /** Whether a live deck is installed in the output path. */
+    val isActive: Boolean get() = decks.a != null || decks.b != null
+
+    /**
+     * Attach or replace decks. Ownership and each deck's playhead remain with the caller: construct
+     * with the desired start frame or call PcmDeckBuffer.seekTo before/after attaching.
+     */
     fun setDecks(
         deckA: PcmDeckBuffer?,
         deckB: PcmDeckBuffer? = null,
         levelsA: Levels = Levels(),
         levelsB: Levels = Levels(),
     ) {
-        val next = Decks(deckA, deckB, levelsA.safe(), levelsB.safe())
-        val at = positionFrame
-        deckA?.seekTo(at)
-        deckB?.seekTo(at)
-        decks = next
+        decks = Decks(deckA, deckB, levelsA.safe(), levelsB.safe())
     }
 
     /** Change layer gains without replacing or restarting the decks. */
@@ -84,16 +85,12 @@ class StemMixerProcessor(
     }
 
     override fun onFlush(streamMetadata: AudioProcessor.StreamMetadata) {
-        positionFrame = if (streamMetadata.positionOffsetUs == C.TIME_UNSET) 0L
-        else (streamMetadata.positionOffsetUs * rate / 1_000_000L).coerceAtLeast(0L)
-        val current = decks
-        current.a?.takeIf { it.sampleRate == rate }?.seekTo(positionFrame)
-        current.b?.takeIf { it.sampleRate == rate }?.seekTo(positionFrame)
+        // Deck playheads are independent of the ExoPlayer timeline. A seek is explicit on the
+        // deck buffer, so a deck B cue is not accidentally moved to deck A's song position.
         incompatibility = null
     }
 
     override fun onReset() {
-        positionFrame = 0L
         rate = 0
         channels = 0
         encoding = C.ENCODING_INVALID
@@ -115,7 +112,6 @@ class StemMixerProcessor(
             val out = replaceOutputBuffer(bytes)
             out.put(inputBuffer)
             out.flip()
-            positionFrame += frames
             return
         }
 
@@ -146,7 +142,6 @@ class StemMixerProcessor(
                 else out.putShort((mixed * 32767f).toInt().coerceIn(-32768, 32767).toShort())
             }
             remaining -= count
-            positionFrame += count
         }
         out.flip()
     }
