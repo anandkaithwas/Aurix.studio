@@ -613,7 +613,10 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         ).also { it.start() }
         PlaybackServices.attachStemDecks = { a, b, levelsA, levelsB ->
             stemMixer.setDecks(a, b, levelsA, levelsB)
-            if (stemMixer.isActive && ::mix.isInitialized) mix.stopBlend()
+            if (stemMixer.isActive) {
+                if (::skipFade.isInitialized) skipFade.stop("Live stem decks attached")
+                if (::mix.isInitialized) mix.stopBlend()
+            }
             true
         }
         if (com.aurix.studio.BuildConfig.DEBUG) PlaybackServices.mixForTest = mix
