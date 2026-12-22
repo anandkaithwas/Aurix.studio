@@ -88,7 +88,7 @@ data_saver|Boolean|true/false: dataSaver=true/false
 data_sync_id|String|v_data_sync_id: dataSyncId=v_data_sync_id
 desk_mode|Boolean|true/false: deskMode=true/false
 dj_flow|String|BUILD: djFlow=BUILD
-dj_personality|String|CHILL: djPersonality=PARTY
+dj_personality|String|CHILL: djPersonality=CHILL
 dj_on_cellular|Boolean|true/false: djOnCellular=true/false
 double_tap_seek_seconds|Integer|3090: doubleTapSeekSeconds=3090
 download_likes|Boolean|true/false: downloadLikes=true/false
@@ -372,7 +372,7 @@ tab_line_hidden|Boolean|true/false: tabLineHidden=true/false
 tab_names|String|HOME=Start: tabNames={HOME=Start}
 tap_song|String|KEEPS_THE_QUEUE: tapSong=KEEPS_THE_QUEUE
 text_scale|Float|2.071: textScale=2.071
-theme_mode|String|SYSTEM: themeMode=DARK
+theme_mode|String|SYSTEM: themeMode=SYSTEM
 title_font|String|AIRY: titleFont=AIRY
 title_size|String|MEDIUM: titleSize=MEDIUM
 transport_style|String|GLYPHS: transportStyle=GLYPHS
