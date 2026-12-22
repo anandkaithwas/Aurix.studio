@@ -144,7 +144,6 @@ internal fun DjConsole(s: DjScreenState, act: DjScreenActions, live: DjLive, mod
 private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier: Modifier) {
     val ui = LocalUi.current
     val accent = MaterialTheme.colorScheme.primary
-    val haptics = com.aurix.studio.ui.theme.rememberHaptics()
     // Scale the whole console (controls, typography and decks) down together on phone screens.
     val density = LocalDensity.current
     val compactDensity = remember(density) { Density(density.density * 0.8f, density.fontScale * 0.8f) }
