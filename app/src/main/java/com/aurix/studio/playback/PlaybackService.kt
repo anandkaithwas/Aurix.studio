@@ -43,6 +43,8 @@ import com.google.common.util.concurrent.ListenableFuture
 import com.aurix.studio.MainActivity
 import com.aurix.studio.R
 import com.aurix.studio.container
+import com.aurix.studio.playback.stem.PcmDeckBuffer
+import com.aurix.studio.playback.stem.StemMixerProcessor
 import com.aurix.studio.data.db.PlayEventEntity
 import com.aurix.studio.data.db.toEntity
 import com.aurix.studio.data.innertube.InnerTube
@@ -167,6 +169,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** Headphone correction (AutoEq): first, so the spatializer and the limiter work on the corrected sound. */
     /** Sing: the song's vocals taken out as it plays (first, on the music as it came from the decoder). */
     private val vocals by lazy { com.aurix.studio.playback.sing.VocalStemProcessor(c.sing) }
+    /** The live AI DJ's two-deck stem mixer, in the main player's real output chain. */
+    private val stemMixer by lazy { StemMixerProcessor() }
     private val headphoneEq = ParametricEqProcessor()
     /** The AI Equalizer's filters, set by its ear just before them. Not for podcasts: it knows how music sounds, not speech. */
     private val aiEq = ParametricEqProcessor("AI EQ")
@@ -291,7 +295,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     // was left out (#210).
                     .setAudioProcessorChain(
                         EdgeSilenceProcessor.Chain(
-                            edges, listOfNotNull(vocals, looper, edges, transitionFx, aiEar, aiEq, headphoneEq, spatial, normalizer, mainLevel, mainTap, androidx.media3.exoplayer.audio.TeeAudioProcessor(VisualizerTap)).toTypedArray(), looper,
+                            edges, listOfNotNull(vocals, stemMixer, looper, edges, transitionFx, aiEar, aiEq, headphoneEq, spatial, normalizer, mainLevel, mainTap, androidx.media3.exoplayer.audio.TeeAudioProcessor(VisualizerTap)).toTypedArray(), looper,
                         )
                     )
                     .build()
@@ -580,7 +584,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     if (a?.sure == true && b?.sure == true) MusicKey.clash(a, b) else null
                 }
             },
-            allowed = ::mayBlend,
+            allowed = { from, to -> !stemMixer.isActive && mayBlend(from, to) },
             // What the songs can't say about a refusal (#493): which of Sing, casting or Listen together it was.
             whyNot = { from, to -> mixWhyNot(from, to, mixWhyHeld(c.sing.onNow, c.cast.casting, togetherNow())) },
             // Its song's end is waiting for it: no scan makes way for the listener's touches meanwhile (#343).
@@ -607,6 +611,11 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             djMode = { c.dj.onNow },
             blendScale = { if (c.dj.onNow) c.settings.current.djPersonality.lengthScale else 1.0 },
         ).also { it.start() }
+        PlaybackServices.attachStemDecks = { a, b, levelsA, levelsB ->
+            stemMixer.setDecks(a, b, levelsA, levelsB)
+            if (stemMixer.isActive && ::mix.isInitialized) mix.stopBlend()
+            true
+        }
         if (com.aurix.studio.BuildConfig.DEBUG) PlaybackServices.mixForTest = mix
         // Prism Connect: the speaker or TV being cast to plays what this player plays, and its volume is the session's.
         sessionPlayer.remote = object : LyricsOverlayPlayer.Remote {
@@ -728,7 +737,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // Talk doesn't blend.
         if (a.isEpisode || b.isEpisode) return false
         // Singing along: each song plays whole, with its own vocals taken out.
-        if (c.sing.onNow) return false
+        if (c.sing.onNow || stemMixer.isActive) return false
         if (c.cast.casting) return false
         if (togetherNow()) return false
         return true
@@ -927,6 +936,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // Cleared first: a service of another icon connected to while this one is still releasing may take over at once
         // (each session has its own id now, so the two can't collide, #569).
         if (PlaybackServices.running == this::class.java) PlaybackServices.running = null
+        PlaybackServices.attachStemDecks = null
+        stemMixer.clearDecks()
         lockScreen.stop()
         PlaybackServices.failForTest = null
         PlaybackServices.taskRemovedForTest = null
