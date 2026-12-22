@@ -59,6 +59,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -68,6 +69,7 @@ import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.R
 import com.aurix.studio.data.model.Song
@@ -143,13 +145,16 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
     val ui = LocalUi.current
     val accent = MaterialTheme.colorScheme.primary
     val haptics = com.aurix.studio.ui.theme.rememberHaptics()
-    // Keep the compact console width and current panel treatment.
-    val consoleModifier = modifier.widthIn(max = 560.dp).fillMaxWidth().padding(horizontal = 10.dp)
+    // Scale the whole console (controls, typography and decks) down together on phone screens.
+    val density = LocalDensity.current
+    val compactDensity = remember(density) { Density(density.density * 0.8f, density.fontScale * 0.8f) }
+    val consoleModifier = modifier.widthIn(max = 448.dp).fillMaxWidth(0.8f).padding(horizontal = 8.dp)
     val first = remember(accent) { Studio.lamp(accent) }
     val second = remember(accent) { Studio.secondLamp(accent) }
     val other = s.onOtherDeck
     val leftSong = if (s.leftPlays) s.current else other
     val rightSong = if (s.leftPlays) other else s.current
+    CompositionLocalProvider(LocalDensity provides compactDensity) {
     Column(
         consoleModifier.clip(ui.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(ui.gap(10.dp)),
@@ -182,6 +187,7 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             DjFlow.entries.forEach { f -> EnergyPad(f, f == s.flow, first, Modifier.weight(1f)) { haptics.tick(); act.setFlow(f) } }
         }
+    }
     }
 }
 

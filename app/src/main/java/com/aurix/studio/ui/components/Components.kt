@@ -114,17 +114,19 @@ fun Artwork(
     Box(
         modifier
             .clip(shape)
-            // Spectrum: a flat tile with a quiet icon until the picture arrives (color belongs to the artwork).
+            // Keep the card's layout slot, but make the actual album/artist image 20% smaller.
             .background(scheme.surfaceContainerHigh),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(placeholderIcon, null, tint = scheme.onSurface.copy(alpha = 0.28f), modifier = Modifier.fillMaxSize(0.36f))
-        if (url != null) AsyncImage(
-            model = hiRes(url, size),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize(),
-        )
+        Box(Modifier.fillMaxSize(0.8f).clip(shape)) {
+            Icon(placeholderIcon, null, tint = scheme.onSurface.copy(alpha = 0.28f), modifier = Modifier.fillMaxSize(0.36f))
+            if (url != null) AsyncImage(
+                model = hiRes(url, size),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+        }
     }
 }
 

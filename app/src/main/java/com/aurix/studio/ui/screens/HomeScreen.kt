@@ -303,7 +303,16 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
         if (value == null) value = c.homeCache.read()?.also { if (homeShelfCache.value.isEmpty()) homeShelfCache.value = it }
     }
     val moods = rememberLoad(c.ytm.moodsLoadKey()) { c.taste.rank(runCatching { c.ytm.moodsAndGenres() }.getOrDefault(emptyList())) }
-    LaunchedEffect(signIn) { if (signInChanged) home.reload(false) }
+    LaunchedEffect(signIn) {
+        if (signInChanged) home.reload(false)
+    }
+    // Refresh YouTube's Home shelves once an hour while the Home screen is active.
+    LaunchedEffect(home) {
+        while (true) {
+            kotlinx.coroutines.delay(60L * 60L * 1000L)
+            home.reload(false)
+        }
+    }
     val recent by c.library.recent.collectAsState()
     val liked by c.library.likedShown.collectAsState()
 
