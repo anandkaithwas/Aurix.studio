@@ -2661,7 +2661,7 @@ class SettingsRepository(
                 "player_menu_hidden", "player_menu_tiles",
                 "lyrics_file_words", "lyrics_file_translation",
                 "merge_liked_videos", "volume_control", "app_volume", "speed_dial_youtube_only", "swipe_tabs",
-                "onboarded", "new_install_look", "cookie", "visitor_data", "data_sync_id", "auth_user", "account_name", "account_email",
+                "dj_personality", "onboarded", "new_install_look", "cookie", "visitor_data", "data_sync_id", "auth_user", "account_name", "account_email",
                 "account_avatar", "haptics", "immersive_player", "preload", "preload_cellular", "canvas_enabled", "canvas_on_cellular",
                 "soft_spatial", "soft_spatial_amount", "lyrics_on_player", "lyrics_order", "lyrics_off", "prefer_synced", "skip_censored",
                 "lyrics_translate", "lyrics_translate_to", "lyrics_translate_only", "romanize_lyrics", "romanize_all", "sing_cellular", "sing_always_ready",
