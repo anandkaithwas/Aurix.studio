@@ -114,17 +114,17 @@ import kotlinx.coroutines.withContext
 
 /** What the mashup page shows. */
 data class MashupScreenState(
-    val songs: List<Song> = emptyList(),
+    val first: Song? = null,
+    val second: Song? = null,
     val length: MashupLength = MashupLength.SONG,
     val state: MashupState = MashupState.Idle,
     val made: List<Mashup> = emptyList(),
     /** The size of what has to be downloaded first ("60 MB download, …"), or null when it's all here. */
     val download: String? = null,
-    /** How the songs go together (null until enough are picked). */
+    /** How the two songs go together (null until both are picked). */
     val comparison: MashupComparison? = null,
 ) {
-    // At least 2 songs are needed, more are optional
-    val ready: Boolean get() = songs.size >= 2 && songs.distinctBy { it.id }.size >= 2 && state !is MashupState.Working
+    val ready: Boolean get() = first != null && second != null && first.id != second.id && state !is MashupState.Working
 }
 
 class MashupScreenActions(
@@ -150,30 +150,38 @@ fun MashupScreen(bottomPadding: Dp) {
     val state by c.mashups.state.collectAsState()
     val made by c.mashups.made.collectAsState()
     val models by c.models.states.collectAsState()
-    // Songs list persisted across configurations, initialized from state or empty
-    var songs by rememberSaveable { mutableStateOf<List<Song>>(state.mashups.needs.takeIf { it.isNotEmpty() }?.mapNull { null } ?: emptyList()) }
+    // The mashup engine and screen both operate on exactly two songs.
+    var first by remember { mutableStateOf<Song?>(null) }
+    var second by remember { mutableStateOf<Song?>(null) }
     var length by rememberSaveable { mutableStateOf(MashupLength.SONG) }
-    // Which song is being picked (index into songs list, null: none). The page opens on the first one's, once.
-    var picking by rememberSaveable { mutableStateOf<Int?>(null) }
+    // Which song is being picked (true: the first). The page opens on the first one's, once.
+    var picking by remember { mutableStateOf<Boolean?>(null) }
     var opened by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(Unit) { if (!opened) { opened = true; if (state !is MashupState.Working) picking = 0 } }
-    val comparison by produceState<MashupComparison?>(null) {
+    LaunchedEffect(Unit) { if (!opened) { opened = true; if (state !is MashupState.Working) picking = true } }
+    val comparison by produceState<MashupComparison?>(null, first, second) {
         value = null
-        val candidateSongs = songs.isNotEmpty() ? songs : (state.mashups.needs.takeIf { it.isNotEmpty() }?.mapNull { null } ?: emptyList())
-        if (candidateSongs.isNotEmpty()) c.mashupPicks.compare(candidateSongs.first().getOrNull(), null).collect { value = it }
+        val a = first
+        val b = second
+        if (a != null && b != null && a.id != b.id) {
+            c.mashupPicks.compare(a, b).collect { value = it }
+        }
     }
     val needs = remember(models) { c.mashups.needs.takeIf { it.isNotEmpty() }?.let { ModelStore.Model.sizeText(*it.toTypedArray()) } }
     val sound = rememberMadeSound()
     KeepAwake(state is MashupState.Working)
     MashupScreenContent(
-        MashupScreenState(songs, length, state, made, needs, comparison),
+        MashupScreenState(first, second, length, state, made, needs, comparison),
         MashupScreenActions(
-            pick = { isFirst ->
-                // Map boolean to slot index: true = slot 0 (first), false = slot 1 (second)
-                picking = if (isFirst) 0 else 1
-            },
+            pick = { picking = it },
             setLength = { length = it },
-            make = { if (songs.size >= 2) { sound.stop(); c.mashups.make(songs.toList(), length) } },
+            make = {
+                val a = first
+                val b = second
+                if (a != null && b != null && a.id != b.id) {
+                    sound.stop()
+                    c.mashups.make(a, b, length)
+                }
+            },
             stop = { c.mashups.stop() },
             play = { m -> if (c.player.isPlaying.value && sound.playing != m.id) c.player.togglePlay(); sound.toggle(m.id, c.mashups.fileOf(m)) },
             seek = sound::seek,
@@ -184,22 +192,20 @@ fun MashupScreen(bottomPadding: Dp) {
         ),
         bottomPadding, sound.id, sound.playing != null, sound::share,
     )
-    picking?.let { idx ->
-        key(idx) {
+    picking?.let { isFirst ->
+        key(isFirst) {
             SongPickSheet(
-                goesWith = if (idx == 0) null else songs.getOrNull(idx - 1),
-                onPick = { s ->
-                    var newSongs = songs.toMutableList()
-                    if (idx < newSongs.size) {
-                        newSongs[idx] = s
+                goesWith = if (isFirst) null else first,
+                onPick = { song ->
+                    if (isFirst) {
+                        first = song
+                        picking = if (second == null) false else null
                     } else {
-                        newSongs.add(s)
+                        second = song
+                        picking = null
                     }
-                    // Ensure at least 2 songs, allow more
-                    while (newSongs.size < 2) newSongs.add(null)
-                    songs.value = newSongs
                 },
-            ) { if (picking == idx) picking = null }
+            ) { if (picking == isFirst) picking = null }
         }
     }
 }
@@ -235,18 +241,10 @@ private fun Bench(s: MashupScreenState, act: MashupScreenActions) {
         Modifier.fillMaxWidth().clip(ui.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card).padding(14.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        // Show first two songs (or placeholders if fewer than 2)
-        for (i in 0..1) {
-            val song = if (i < s.songs.size) s.songs[i] else null
-            // Map slot index to boolean: 0 = first (true), 1 = second (false)
-            val isFirst = (i == 0)
-            Slot(song, tr(R.string.mashup_first + when (i) { 0 -> ""; 1 -> "2"; else -> "" }), 
-                Studio.lamp(accent), enabled, Modifier.weight(1f).testTag("mashupFirst${i}")) { act.pick(isFirst) }
-        }
-        // If fewer than 2 songs, show placeholder for missing one
-        if (s.songs.size < 2) {
-            Slot(null, tr(R.string.mashup_second), Studio.secondLamp(accent), enabled, Modifier.weight(1f).testTag("mashupPlaceholder")) { act.pick(false) }
-        }
+        Slot(s.first, tr(R.string.mashup_first), Studio.lamp(accent), enabled,
+            Modifier.weight(1f).testTag("mashupFirst")) { act.pick(true) }
+        Slot(s.second, tr(R.string.mashup_second), Studio.secondLamp(accent), enabled,
+            Modifier.weight(1f).testTag("mashupSecond")) { act.pick(false) }
     }
 }
 
