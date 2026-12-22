@@ -29,6 +29,8 @@ import java.nio.ByteBuffer
 class EdgeSilenceProcessor : BaseAudioProcessor() {
     /** Settings → Skip silence. */
     @Volatile var enabled = false
+    /** Live deck audio has its own silence and timeline; do not trim it by the decoder song's edges. */
+    @Volatile var bypass = false
 
     /** The player's repeat and shuffle modes, for working out which song follows (set from the playback thread). */
     @Volatile var repeatMode = Player.REPEAT_MODE_OFF
@@ -138,6 +140,14 @@ class EdgeSilenceProcessor : BaseAudioProcessor() {
     override fun queueInput(inputBuffer: ByteBuffer) {
         val bytes = inputBuffer.remaining()
         if (bytes == 0) return
+        if (bypass) {
+            val frames = bytes / frameBytes
+            replaceOutputBuffer(bytes).put(inputBuffer).flip()
+            position += frames
+            leading = false
+            heldBytes = 0
+            return
+        }
         // The queue changed: the same song, in the timeline as it is now (what follows it, and how long it is).
         newTimeline?.let { tl ->
             newTimeline = null
