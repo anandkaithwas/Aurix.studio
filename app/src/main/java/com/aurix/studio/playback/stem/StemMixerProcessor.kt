@@ -81,7 +81,7 @@ class StemMixerProcessor(
         rate = inputAudioFormat.sampleRate
         channels = inputAudioFormat.channelCount
         encoding = inputAudioFormat.encoding
-        return if (channels in 1..2 && (encoding == C.ENCODING_PCM_16BIT || encoding == C.ENCODING_PCM_FLOAT)) {
+        return if (channels > 0 && (encoding == C.ENCODING_PCM_16BIT || encoding == C.ENCODING_PCM_FLOAT)) {
             inputAudioFormat
         } else AudioProcessor.AudioFormat.NOT_SET
     }
@@ -97,7 +97,6 @@ class StemMixerProcessor(
         channels = 0
         encoding = C.ENCODING_INVALID
         incompatibility = null
-        clearDecks()
     }
 
     override fun queueInput(inputBuffer: ByteBuffer) {
@@ -108,9 +107,9 @@ class StemMixerProcessor(
         val current = decks
         val a = current.a
         val b = current.b
-        val compatible = (a == null || a.sampleRate == rate) && (b == null || b.sampleRate == rate)
+        val compatible = channels in 1..2 && (a == null || a.sampleRate == rate) && (b == null || b.sampleRate == rate)
         if ((a == null && b == null) || !compatible) {
-            if (!compatible) incompatibility = "Deck sample rate must match output rate ($rate Hz)"
+            if (!compatible) incompatibility = if (channels !in 1..2) "Live stem mixing supports mono or stereo output only" else "Deck sample rate must match output rate ($rate Hz)"
             val out = replaceOutputBuffer(bytes)
             out.put(inputBuffer)
             out.flip()
