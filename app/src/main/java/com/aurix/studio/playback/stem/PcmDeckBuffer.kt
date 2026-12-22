@@ -42,7 +42,7 @@ class PcmDeckBuffer(
     val bufferedFrames: Int get() = (writeFrame - readFrame).coerceIn(0L, capacity.toLong()).toInt()
 
     val capacityFrames: Int get() = capacity
-    val sampleRate: Int get() = source.sampleRate
+    val sampleRate: Int get() = source.rate
 
     private val producer = Thread({ produce() }, "AurixStemDeck").apply {
         isDaemon = true
