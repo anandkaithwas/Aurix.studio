@@ -619,6 +619,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             looper.bypass = active
             edges.bypass = active
             if (active) {
+                looper.clear()
                 transitionFx.disarm()
                 if (::skipFade.isInitialized) skipFade.stop("Live stem decks attached")
                 if (::mix.isInitialized) mix.stopBlend()
