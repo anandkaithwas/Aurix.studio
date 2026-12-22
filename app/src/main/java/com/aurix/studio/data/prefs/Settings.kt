@@ -1710,7 +1710,7 @@ data class AppSettings(
     val accountEmail: String = "",
     val accountAvatar: String = "",
     // Appearance
-    val themeMode: ThemeMode = ThemeMode.DARK,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val pureBlack: Boolean = false,
     val colorSource: ColorSource = ColorSource.CUSTOM,
     val accent: Int = 0xFF17D3E6.toInt(),
