@@ -300,14 +300,14 @@ class MashupMaker(private val c: AppContainer) {
     /** A song on disk: its sound ([file]) and, lined up with it, its voice. */
     private class Files(file: File, override val rate: Int, private val voices: StemStore.Reader) : StemSource, AutoCloseable {
         private val channel = RandomAccessFile(file, "r").channel
-        private val frames = channel.size() / 4
+        override val totalFrames = channel.size() / 4
         private var bytes = ByteBuffer.allocate(0).order(ByteOrder.LITTLE_ENDIAN)
 
         override fun read(start: Long, frames: Int, mix: FloatArray, voice: FloatArray) {
             java.util.Arrays.fill(mix, 0, frames * 2, 0f)
             voices.read(start, frames, voice)
             val a = maxOf(0L, start)
-            val b = minOf(this.frames, start + frames)
+            val b = minOf(totalFrames, start + frames)
             if (b <= a) return
             val need = ((b - a) * 4).toInt()
             if (bytes.capacity() < need) bytes = ByteBuffer.allocate(need).order(ByteOrder.LITTLE_ENDIAN)
