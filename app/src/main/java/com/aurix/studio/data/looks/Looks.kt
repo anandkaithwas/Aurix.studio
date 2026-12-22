@@ -182,14 +182,16 @@ object BuiltInLooks {
             values = mapOf(
                 "theme_mode" to "s:LIGHT", "font_choice" to "s:SERIF", "light_style" to "s:WHITE", "color_source" to "s:CUSTOM",
                 "accent" to color(0xFF8A5A3B), "surface_tint" to "s:CUSTOM", "surface_color" to color(0xFFD9B98C),
-                "surface_tint_strength" to "f:1.6", "corners" to "s:SUBTLE", "backdrops" to everywhere("SAND"),
+                "surface_tint_strength" to "f:1.6", "corners" to "s:SUBTLE", "backdrops" to everywhere("SAND"), "player_background" to "s:THEME",
+                "nav_style" to "s:DOCKED",
             ),
         ),
         Look(
             "midnight", tr(R.string.midnight), builtIn = true, note = tr(R.string.pure_black_thin_icons_a_deep),
             values = mapOf(
                 "theme_mode" to "s:DARK", "pure_black" to "b:1", "color_source" to "s:CUSTOM", "accent" to color(0xFF2F5BFF),
-                "spectrum_preset" to "s:OCEAN",
+                "spectrum_preset" to "s:OCEAN", "backdrops" to everywhere("MIDNIGHT"), "font_choice" to "s:AIRY", "player_background" to "s:APPEARANCE",
+                "scrubber_style" to "s:WAVE",
             ),
             icons = LookIcons(weight = "THIN"),
         ),
@@ -198,19 +200,22 @@ object BuiltInLooks {
             values = mapOf(
                 "theme_mode" to "s:DARK", "font_choice" to "s:MONO", "spectrum_preset" to "s:NEON", "corners" to "s:SHARP",
                 "color_source" to "s:CUSTOM", "accent" to color(0xFFFF2E93), "accent_exact" to "b:1", "backdrops" to everywhere("NEON"),
+                "surface_tint" to "s:CUSTOM", "surface_color" to color(0xFF6A00FF), "surface_tint_strength" to "f:1.5", "button_shape" to "s:SQUARE", "scrubber_style" to "s:BOLD",
             ),
         ),
         Look(
             "soft", tr(R.string.soft), builtIn = true, note = tr(R.string.rounded_type_extra_round_corners_pastels),
             values = mapOf(
-                "font_choice" to "s:ROUNDED", "corners" to "s:EXTRA", "spectrum_preset" to "s:CANDY", "color_source" to "s:CUSTOM",
-                "accent" to color(0xFFB79CFF), "backdrops" to everywhere("ROSE"),
+                "theme_mode" to "s:LIGHT", "font_choice" to "s:ROUNDED", "corners" to "s:EXTRA", "spectrum_preset" to "s:CANDY", "color_source" to "s:CUSTOM",
+                "accent" to color(0xFFD94F8C), "backdrops" to everywhere("ROSE"), "surface_tint" to "s:CUSTOM", "surface_color" to color(0xFFFF9EC4),
+                "surface_tint_strength" to "f:1.5", "button_shape" to "s:PILL", "cover_shape_albums" to "s:SQUIRCLE", "mini_player_style" to "s:PILL",
             ),
         ),
         Look(
             "studio", tr(R.string.studio), builtIn = true, note = tr(R.string.white_light_no_accent_compact_classic),
             values = mapOf(
-                "light_style" to "s:WHITE", "color_source" to "s:CUSTOM", "accent" to color(0xFFFFFFFF), "ui_density" to "s:COMPACT",
+                "theme_mode" to "s:DARK", "light_style" to "s:WHITE", "color_source" to "s:CUSTOM", "accent" to color(0xFFFFFFFF), "ui_density" to "s:COMPACT",
+                "backdrops" to everywhere("GRAPHITE"), "surface_tint" to "s:CUSTOM", "surface_color" to color(0xFF7D8896), "surface_tint_strength" to "f:1.4", "nav_style" to "s:DOCKED",
                 "transport_style" to "s:GLYPHS", "font_choice" to "s:CLEAN", "corners" to "s:SUBTLE",
             ),
         ),
@@ -221,6 +226,7 @@ object BuiltInLooks {
             values = mapOf(
                 "theme_mode" to "s:DARK", "pure_black" to "b:1", "light_style" to "s:WHITE", "color_source" to "s:CUSTOM",
                 "accent" to color(0xFFFFFFFF), "surface_tint" to "s:NEUTRAL", "play_ring" to "b:0", "player_background" to "s:BLACK",
+                "font_choice" to "s:INTER", "corners" to "s:SHARP", "title_size" to "s:SMALL", "nav_style" to "s:MINIMAL", "mini_player_style" to "s:SLIM",
             ),
         ),
         // Waited for 1.7.4's Vinyl player (planned with the Looks in 1.7.3).
@@ -230,6 +236,7 @@ object BuiltInLooks {
                 "theme_mode" to "s:DARK", "font_choice" to "s:SERIF", "spectrum_preset" to "s:GOLD", "color_source" to "s:CUSTOM",
                 "accent" to color(0xFFE0A15A), "player_layout" to "s:VINYL", "vinyl_tonearm" to "b:1", "player_background" to "s:BLUR",
                 "player_title_align" to "s:CENTER", "scrubber_color" to "s:ACCENT", "transport_style" to "s:OUTLINE", "player_times" to "s:BOTH",
+                "backdrops" to everywhere("EMBER"), "surface_tint" to "s:CUSTOM", "surface_color" to color(0xFFA8652A), "surface_tint_strength" to "f:1.6", "cover_shape_albums" to "s:CIRCLE",
             ),
         ),
         // Prism 1.6 (#155): its icons, type, controls and plain color on today's screens, with every 1.7 feature.
@@ -237,7 +244,8 @@ object BuiltInLooks {
         Look(
             "classic", tr(R.string.classic), builtIn = true, note = tr(R.string.aurix_1_6_s_look_its),
             values = mapOf(
-                "font_choice" to "s:SYSTEM", "type_classic" to "b:1", "controls_classic" to "b:1", "corners" to "s:ROUND",
+                "theme_mode" to "s:LIGHT", "color_source" to "s:CUSTOM", "accent" to color(0xFF00897B), "surface_tint" to "s:CUSTOM", "surface_color" to color(0xFF4DB6AC),
+                "surface_tint_strength" to "f:1.2", "font_choice" to "s:SYSTEM", "type_classic" to "b:1", "controls_classic" to "b:1", "corners" to "s:ROUND",
                 "light_style" to "s:WHITE", "liquid_glass" to "b:0", "frosted_glass" to "b:0", "frosted_pages" to "b:0",
                 "nav_style" to "s:DOCKED", "nav_labels" to "s:ALWAYS", "mini_player_style" to "s:CARD", "mini_progress" to "s:LINE",
                 "transport_style" to "s:BUTTON", "scrubber_style" to "s:HAIRLINE", "scrubber_color" to "s:ACCENT", "player_art_corners" to "i:8",

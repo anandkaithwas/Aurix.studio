@@ -550,7 +550,7 @@ private fun ArtistsPage(artists: List<LocalArtist>, bottomPadding: Dp, sort: Ord
                 Modifier.fillMaxWidth().clickable { onOpen(a) }.padding(horizontal = 16.dp, vertical = ui.gap(7.dp)),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Artwork(a.art, Modifier.size(48.dp), CircleShape, size = 226, placeholderIcon = AurixIcons.Person)
+                Artwork(a.art, Modifier.size(38.dp), CircleShape, size = 226, placeholderIcon = AurixIcons.Person)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     Text(a.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -655,7 +655,7 @@ private fun <K> SortSheet(
 private fun AlbumTile(a: LocalAlbum, onClick: () -> Unit) {
     val ui = LocalUi.current
     Column(Modifier.padding(4.dp).clip(ui.tile).clickable(onClick = onClick).padding(4.dp)) {
-        Artwork(a.art, Modifier.fillMaxWidth().aspectRatio(1f), ui.albumArt, size = 544, placeholderIcon = AurixIcons.Album)
+        Artwork(a.art, Modifier.fillMaxWidth(com.aurix.studio.ui.theme.COVER_SCALE).aspectRatio(1f), ui.albumArt, size = 544, placeholderIcon = AurixIcons.Album)
         Spacer(Modifier.height(8.dp))
         Text(a.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(
@@ -683,7 +683,7 @@ private fun ArtistPage(artist: LocalArtist, bottomPadding: Dp, onOpenAlbum: (Loc
                     Modifier.fillMaxWidth().clickable { onOpenAlbum(album) }.padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Artwork(album.art, Modifier.size(37.dp), LocalUi.current.albumArt, size = 226, placeholderIcon = AurixIcons.Album)
+                    Artwork(album.art, Modifier.size(30.dp), LocalUi.current.albumArt, size = 226, placeholderIcon = AurixIcons.Album)
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(album.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)

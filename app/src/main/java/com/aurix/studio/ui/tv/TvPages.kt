@@ -149,9 +149,11 @@ fun TvHomePlace(nav: TvNav, onSearch: () -> Unit) {
     val update by c.updates.available.collectAsState()
     val progress by c.updates.progress.collectAsState()
     LaunchedEffect(Unit) { c.updates.check() }
-    val hour = remember { Calendar.getInstance().get(Calendar.HOUR_OF_DAY) }
+    // Looked at again each minute: a TV stays on Home for hours.
+    var hour by remember { androidx.compose.runtime.mutableIntStateOf(Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) }
+    LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(60_000); hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY) } }
     val greeting = settings.greetingText.trim().ifBlank {
-        when (hour) { in 5..11 -> tr(R.string.good_morning); in 12..17 -> tr(R.string.good_afternoon); else -> tr(R.string.good_evening) }
+        tr(com.aurix.studio.ui.greetingFor(hour))
     }
     // Made once per change of rows, not on each tick of the progress (or every row would redraw twice a second).
     val tvShelves = remember(rows) { rows.map { r -> TvShelf(r.title, r.items.map { it.toTvItem() }) } }

@@ -212,6 +212,7 @@ class MixEngine(
     private var handMs = 0L
     private var deckError: Long? = null
     /** Hand-overs played on the decks, and how the last one went: (the main player's distance as it took over, ms; frames that came late). */
+    @Volatile var decksOn = true // the device tests play a set with and without them
     var decksPlayed = 0
         private set
     var lastDeck: Pair<Long?, Long>? = null
@@ -582,7 +583,7 @@ class MixEngine(
      * ahead with time to get the second player going, at the songs' own speed and key. Null: mixed the plain way.
      */
     private fun deckNext(item: MediaItem): Pair<DeckReady, Int>? {
-        if (!djMode() || main.repeatMode == Player.REPEAT_MODE_ONE || main.playbackParameters.speed != 1f || pitch() != 1f) return null
+        if (!decksOn || !djMode() || main.repeatMode == Player.REPEAT_MODE_ONE || main.playbackParameters.speed != 1f || pitch() != 1f) return null
         val at = main.nextMediaItemIndex.takeIf { it != C.INDEX_UNSET } ?: return null
         val next = main.getMediaItemAt(at)
         val d = decks(item.mediaId, next.mediaId)?.takeIf { it !in deckRefused } ?: return null

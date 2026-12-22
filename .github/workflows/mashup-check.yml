@@ -59,7 +59,7 @@ jobs:
           PKG="$(adb shell pm list instrumentation | grep -m1 'AurixTestRunner' | sed 's/instrumentation:\([^ ]*\).*/\1/')"
           echo "PKG=$PKG" >> "$GITHUB_ENV"
           adb shell am instrument -w -e record true -e class com.aurix.studio.BeatLoopAppTest,com.aurix.studio.DjBlendAppTest "$PKG" | tee result.txt
-          adb logcat -d -v time -s BeatLoopAppTest DjBlendAppTest PrismMix AndroidRuntime | grep -v 'in step?' | tail -260
+          adb logcat -d -v time -s BeatLoopAppTest DjBlendAppTest PrismMix AurixDecks AndroidRuntime | grep -v 'in step?' | tail -260
           grep -q '^OK (' result.txt
 
       - name: Make mashups of two and three songs

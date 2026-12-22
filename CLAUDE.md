@@ -66,6 +66,12 @@ for that reason, and a few depend on timing. Run a failed one again alone before
   One tap on its Start key must always lead to music, also on a new install (`firstSet` in `DjScreen.kt`).
 - Home never offers to download songs ahead (Offline Boost's switch is in Downloads & data), and the app's own account is
   never offered: there is no server. Who made one before still sees it.
+- Each time the app is opened (`ui/AppOpens.kt`), Home is made anew, the artists' releases are looked for (once an hour at
+  most) and the AI DJ's console is another one: layout and lamps are never the last one's (`DjConsoleLook.next`).
+- Home has a shelf of every kind YouTube has (new releases, albums, playlists, artists, videos, live), each in the four
+  languages in turn (`SuggestLanguages.kindShelves`). It's morning from midnight on (`greetingFor`).
+- Covers are four fifths of the sizes the screens were drawn with (`COVER_SCALE`), Home's banner and the DJ console too.
+- There is no Video DJ: it was removed at the owner's wish.
 - Songs play as songs: a music video in any queue plays as its song until the listener presses Video (`songsEverywhere`).
 - The app opens in other colors each time (`ui/theme/ThemeShuffle.kt`), never touching light or dark or the stored colors.
 - The AI DJ's hand-overs are its own (`playback/DjMoves.kt`): on bar lines, out of one excerpt into the next.
@@ -74,7 +80,14 @@ for that reason, and a few depend on timing. Run a failed one again alone before
   Mashups stretch beat by beat by the same (`playback/mashup/BarGrid.kt`).
 - The AI DJ and Mashup read keys and tempos over Wi-Fi and mobile data, or Wi-Fi only: one choice, on the AI DJ's page
   (`dj_on_cellular`, `AppContainer.djMayRead`). Ordinary playback's measuring keeps its own switch.
-- Mashup asks for the first song, then the second with suggestions (`playback/mashup/MashupPicks.kt`, ranked by
+- The AI DJ prepares the next two songs ahead (`playback/stem/DjDecks.kt`): both are split into vocals, melody, music and
+  rhythm (`LayerSplitter.kt`) and mixed live by the mood's own recipe with synthesized effects (`DjRecipe.kt`, `DjSounds.kt`,
+  `DeckMixer.kt`). `LiveDeckProcessor` plays that in the hand-over's second player; the main player is brought in step behind
+  it. Where the decks aren't ready in time, the ordinary blend plays: a set never waits. The console's layer lamps show
+  what's really heard.
+- A mood is more than a name: its recipe, its speed (`DjPersonality.pace`) and songs of its own (`SuggestLanguages.moodSet`).
+- Every Vibe of the app's own has its own page, light or dark, accent and type (`LookTest.everyVibeIsItsOwn`).
+- A mashup is made of two to ten songs. Mashup asks for the first song, then the second with suggestions (`playback/mashup/MashupPicks.kt`, ranked by
   `MashupMatch.kt`). It never picks a song by itself, and search and the listener's own songs are always there.
 - Beat Loop (`playback/LoopCore.kt`, `LoopProcessor.kt`, `BeatLoop.kt`) gives a stretch of the song again inside the effects
   chain, never by seeking. The player's own place waits at the loop's end meanwhile, so read `PlayerConnection.position` for

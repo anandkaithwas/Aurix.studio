@@ -62,8 +62,8 @@ class HomeEntry(
 )
 
 /** How tall a section's two-row Grid is, and a List's rows. */
-private val GRID_CARD = 140.dp
-private val GRID_ROW = 212.dp
+private val GRID_CARD = 112.dp
+private val GRID_ROW = 184.dp
 private val LIST_ROW = 64.dp
 private val LIST_WIDTH = 330.dp
 
@@ -178,12 +178,12 @@ private fun EntryRow(e: HomeEntry, modifier: Modifier) {
 private fun EntryHero(e: HomeEntry) {
     val ui = LocalUi.current
     Box(
-        Modifier.width(300.dp).aspectRatio(1.25f).clip(ui.shape(24.dp))
+        Modifier.width(240.dp).aspectRatio(1.25f).clip(ui.shape(24.dp))
             .combinedClickable(onClick = e.onClick, onLongClick = e.onLongClick),
     ) {
         EntryArt(e, Modifier.fillMaxSize(), androidx.compose.foundation.shape.RoundedCornerShape(0.dp), 72.dp)
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.75f)))))
-        Row(Modifier.align(Alignment.BottomStart).padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.align(Alignment.BottomStart).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(e.title, color = Color.White, style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 e.subtitle?.let { Text(it, color = Color.White.copy(alpha = 0.78f), style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis) }

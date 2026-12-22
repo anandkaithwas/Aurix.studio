@@ -114,19 +114,16 @@ fun Artwork(
     Box(
         modifier
             .clip(shape)
-            // Keep the card's layout slot, but make the actual album/artist image 20% smaller.
             .background(scheme.surfaceContainerHigh),
         contentAlignment = Alignment.Center,
     ) {
-        Box(Modifier.fillMaxSize(0.8f).clip(shape)) {
-            Icon(placeholderIcon, null, tint = scheme.onSurface.copy(alpha = 0.28f), modifier = Modifier.fillMaxSize(0.36f))
-            if (url != null) AsyncImage(
-                model = hiRes(url, size),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
-            )
-        }
+        Icon(placeholderIcon, null, tint = scheme.onSurface.copy(alpha = 0.28f), modifier = Modifier.fillMaxSize(0.36f))
+        if (url != null) AsyncImage(
+            model = hiRes(url, size),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize(),
+        )
     }
 }
 
@@ -411,7 +408,7 @@ internal fun songRowBarColor(lightPage: Boolean, onSurface: Color): Color = if (
 private val STILL_BARS: List<androidx.compose.runtime.State<Float>> = listOf(0.6f, 1f, 0.75f).map { androidx.compose.runtime.mutableFloatStateOf(it) }
 
 @Composable
-fun ItemCard(item: BrowseItem, modifier: Modifier = Modifier, width: Dp = Dp.Unspecified, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
+fun ItemCard(item: BrowseItem, modifier: Modifier = Modifier, width: Dp = Dp.Unspecified, /** How much of the card's width its cover takes (a grid's cells are as wide as the screen makes them). */ cover: Float = 1f, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
     val round = item is ArtistItem
     val ui = com.aurix.studio.ui.theme.LocalUi.current
     val w = if (width == Dp.Unspecified) ui.cardWidth else width
@@ -425,7 +422,7 @@ fun ItemCard(item: BrowseItem, modifier: Modifier = Modifier, width: Dp = Dp.Uns
                 val video = item is SongItem && item.song.isVideo
                 Artwork(
                     LocalContainer.current.covers.art(item),
-                    Modifier.fillMaxWidth().aspectRatio(if (video) 16f / 9f else 1f),
+                    Modifier.fillMaxWidth(cover).aspectRatio(if (video) 16f / 9f else 1f),
                     // Each kind in its own shape (1.7.7); a wide video keeps rounded corners.
                     when {
                         round -> ui.artistArt
@@ -1120,7 +1117,7 @@ internal fun PickerRow(
             .padding(start = 20.dp, end = if (ticked != null) 8.dp else 20.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Artwork(art, Modifier.size(39.dp), com.aurix.studio.ui.theme.LocalUi.current.smallArt, size = 120, placeholderIcon = AurixIcons.QueueMusic)
+        Artwork(art, Modifier.size(31.dp), com.aurix.studio.ui.theme.LocalUi.current.smallArt, size = 120, placeholderIcon = AurixIcons.QueueMusic)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)

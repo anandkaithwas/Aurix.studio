@@ -14,17 +14,24 @@ enum class DjFlow(val label: String) { STEADY(tr(R.string.steady)), BUILD(tr(R.s
  * the weights of a step's key/tempo/energy/artist terms, how far apart tempos may be and still blend ([tempoTolerance],
  * a multiplier on the match/far thresholds), and how long blends run ([lengthScale] on the automatic length, applied by
  * the crossfade engine while DJ mode is on). DESI's artist weight is negative on purpose: the same artist (or film)
- * back to back is the point — a medley, as in the classic Bollywood DJ mashups.
+ * back to back is the point — a medley, as in the classic Bollywood DJ mashups. Each looks for songs of its own too
+ * ([searches], "%" being each of the four languages: [com.aurix.studio.data.lang.SuggestLanguages.moodSet]) and draws a set
+ * toward its own speed ([pace] in BPM, [wPace] strong; Smooth takes songs as they come).
  */
 enum class DjPersonality(
     val label: String, val flow: DjFlow, val wKey: Double, val wTempo: Double, val wEnergy: Double, val wArtist: Double,
-    val tempoTolerance: Double, val lengthScale: Double,
+    val tempoTolerance: Double, val lengthScale: Double, val pace: ClosedFloatingPointRange<Double>, val wPace: Double, val searches: List<String>,
 ) {
-    SMOOTH(tr(R.string.dj_p_smooth), DjFlow.STEADY, 1.0, 0.8, 0.6, 0.7, 1.0, 1.0),
-    PARTY(tr(R.string.dj_p_party), DjFlow.BUILD, 0.7, 0.55, 1.05, 0.35, 1.35, 0.8),
-    RETRO(tr(R.string.dj_p_retro), DjFlow.STEADY, 1.25, 1.05, 0.45, 0.6, 0.85, 0.7),
-    DESI(tr(R.string.dj_p_desi), DjFlow.BUILD, 0.85, 0.8, 0.85, -0.55, 1.15, 1.15),
-    CHILL(tr(R.string.dj_p_chill), DjFlow.WIND_DOWN, 1.1, 0.9, 0.95, 0.7, 0.9, 1.5),
+    SMOOTH(tr(R.string.dj_p_smooth), DjFlow.STEADY, 1.0, 0.8, 0.6, 0.7, 1.0, 1.0, 85.0..115.0, 0.0,
+        listOf("% romantic songs", "% love songs", "soft % songs", "% unplugged songs")),
+    PARTY(tr(R.string.dj_p_party), DjFlow.BUILD, 0.7, 0.55, 1.05, 0.35, 1.35, 0.8, 118.0..138.0, 0.9,
+        listOf("% party songs", "% dance songs", "% club songs", "% dj remix songs")),
+    RETRO(tr(R.string.dj_p_retro), DjFlow.STEADY, 1.25, 1.05, 0.45, 0.6, 0.85, 0.7, 92.0..118.0, 0.5,
+        listOf("90s % songs", "old % songs", "% evergreen songs", "80s % songs")),
+    DESI(tr(R.string.dj_p_desi), DjFlow.BUILD, 0.85, 0.8, 0.85, -0.55, 1.15, 1.15, 88.0..108.0, 0.6,
+        listOf("% folk songs", "% dhol songs", "desi % songs", "% wedding songs")),
+    CHILL(tr(R.string.dj_p_chill), DjFlow.WIND_DOWN, 1.1, 0.9, 0.95, 0.7, 0.9, 1.5, 62.0..88.0, 0.9,
+        listOf("% lofi songs", "% sad songs", "relaxing % songs", "% acoustic songs")),
 }
 
 /** What DJ mode knows about a song: its key and tempo when they're clear, its loudness, and its artist. */
@@ -44,6 +51,8 @@ object DjSequencer {
     /** A key that isn't clear: neither a neighbour nor a clash, but nothing to build a blend on either. */
     private const val KEY_UNKNOWN = 0.5
     private const val DEFAULT_BPM = 110.0
+    /** As far from a mood's speed as can be told apart (40%). */
+    private val PACE_FAR = ln(1.4)
 
     /**
      * The set's order: [tracks] (not [start], the song before them) arranged to follow on from [start] as smoothly
@@ -142,7 +151,17 @@ object DjSequencer {
             DjFlow.WIND_DOWN -> abs(eb - (1 - p))
         }
         val artist = if (a.artist != null && a.artist.equals(b.artist, ignoreCase = true)) 1.0 else 0.0
-        return personality.wKey * key + personality.wTempo * tempo + personality.wEnergy * energy + personality.wArtist * artist
+        return personality.wKey * key + personality.wTempo * tempo + personality.wEnergy * energy + personality.wArtist * artist + personality.wPace * paceGap(b.bpm, personality.pace)
+    }
+
+    /**
+     * How far a song's speed is from a mood's own, 0 (within it) to 1; half when it isn't known. Not octave-free: a lofi song
+     * and a dance track twice its speed don't feel the same, however well they'd beat-match.
+     */
+    fun paceGap(bpm: Double?, pace: ClosedFloatingPointRange<Double>): Double {
+        if (bpm == null || !bpm.isFinite() || bpm <= 0) return 0.5
+        val gap = if (bpm < pace.start) ln(pace.start / bpm) else if (bpm > pace.endInclusive) ln(bpm / pace.endInclusive) else 0.0
+        return (gap / PACE_FAR).coerceAtMost(1.0)
     }
 
     /** How far apart two tempos are (|ln ratio|), octave-free; null when either is unknown or invalid. */

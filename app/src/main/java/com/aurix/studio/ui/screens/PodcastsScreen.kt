@@ -273,7 +273,7 @@ fun PodcastScreen(id: String, bottomPadding: Dp) {
                     val ui = LocalUi.current
                     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Artwork(p.thumbnail, Modifier.size(112.dp), ui.art, size = 544, placeholderIcon = AurixIcons.Podcasts)
+                            Artwork(p.thumbnail, Modifier.size(90.dp), ui.art, size = 544, placeholderIcon = AurixIcons.Podcasts)
                             Spacer(Modifier.width(16.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(p.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, maxLines = 3, overflow = TextOverflow.Ellipsis)
@@ -508,7 +508,7 @@ private fun RssShowScreen(id: String, bottomPadding: Dp) {
         item(key = "header") {
             Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Artwork(show.image, Modifier.size(112.dp), ui.art, size = 544, placeholderIcon = AurixIcons.Podcasts)
+                    Artwork(show.image, Modifier.size(90.dp), ui.art, size = 544, placeholderIcon = AurixIcons.Podcasts)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f)) {
                         Text(show.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, maxLines = 3, overflow = TextOverflow.Ellipsis)

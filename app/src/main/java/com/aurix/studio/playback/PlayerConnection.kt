@@ -811,6 +811,31 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         playQueue(songs, 0, source)
     }
 
+    /** The songs the AI DJ's last mood brought in, for the next mood to take away again. */
+    private var moodSongs = emptySet<String>()
+
+    /**
+     * Another mood on the AI DJ: its [songs] come straight after the one playing (DJ mode puts them in the order that blends
+     * best), and those of the mood before that haven't played yet go. What the listener queued stays, after them.
+     */
+    fun playDjMood(songs: List<Song>) {
+        val allowed = songs.filter { com.aurix.studio.data.ExplicitFilter.plays(c.settings.current.behavior.explicitContent, it) }
+        if (allowed.isEmpty()) return
+        withPlayer { p ->
+            if (p.mediaItemCount == 0) return@withPlayer
+            val now = p.currentMediaItemIndex
+            for (i in p.mediaItemCount - 1 downTo now + 1) p.getMediaItemAt(i).let { if (it.mediaId in moodSongs && !it.queuedMark) removeAt(i) }
+            val there = (now until p.mediaItemCount).mapTo(HashSet()) { p.getMediaItemAt(it).mediaId }
+            val fresh = allowed.filter { it.id !in there }
+            if (fresh.isEmpty()) return@withPlayer
+            val at = now + 1
+            p.addMediaItems(at, fresh.map { it.toMediaItem() })
+            val auto = c.queue.autoplayStart.value
+            if (auto >= at) c.queue.autoplayStart.value = auto + fresh.size
+            moodSongs = fresh.mapTo(HashSet()) { it.id }
+        }
+    }
+
     /** DJ mode on or off for the queue playing (the queue's switch). */
     fun setDjMode(on: Boolean) = withPlayer { p ->
         if (on && p.shuffleModeEnabled) p.shuffleModeEnabled = false

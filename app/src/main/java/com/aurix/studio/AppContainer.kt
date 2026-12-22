@@ -705,6 +705,8 @@ class AppContainer(val app: Application) {
     /** Sing: karaoke with the song's own backing (vocals separated on the phone). */
     val sing by lazy { com.aurix.studio.playback.sing.Sing(this) }
     /** The AI DJ's mashups: two songs made into one, and the videos cut to them. */
+    /** How often the app has been opened: Home, the releases and the AI DJ's console are new each time. */
+    val opens by lazy { com.aurix.studio.ui.AppOpens(app) }
     val themeShuffle by lazy {
         com.aurix.studio.ui.theme.ThemeShuffle(app).also { shuffle ->
             // A color or a Vibe picked is the one to see.
@@ -727,6 +729,14 @@ class AppContainer(val app: Application) {
     /** What the listener made of Prism's recommendations: served, skipped, heard through (1.7.9). */
     val recFeedback by lazy { com.aurix.studio.data.foryou.RecFeedback(app) }
     val releaseRadar by lazy { com.aurix.studio.data.foryou.ReleaseRadar(this) }
+    /** The app was opened: a look round the listener's artists for new releases, unless there's been one within the hour. */
+    fun lookForReleases() {
+        scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            // Behind the first screen and its music.
+            kotlinx.coroutines.delay(8_000)
+            if (network.isOnline()) runCatching { releaseRadar.refresh(minHours = 1) }
+        }
+    }
     val blends by lazy { com.aurix.studio.data.blend.Blends(this) }
     /** Prism's radio and Home's lists and mixes, from the listener's own music on the phone. */
     val yourMusic by lazy { com.aurix.studio.data.foryou.YourMusic(this) }

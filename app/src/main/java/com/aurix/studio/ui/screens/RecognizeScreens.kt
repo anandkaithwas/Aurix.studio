@@ -195,7 +195,7 @@ private fun FoundCard(found: Recognizer.State.Found) {
     // #215: it plays on from the moment that was heard, with its lyrics open.
     val play = { s: Song -> playHeard(c, found, s); nav.openPlayer() }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Artwork(r.cover ?: song?.thumbnail, Modifier.size(204.dp), LocalUi.current.art, placeholderIcon = AurixIcons.Song)
+        Artwork(r.cover ?: song?.thumbnail, Modifier.size(163.dp), LocalUi.current.art, placeholderIcon = AurixIcons.Song)
         Spacer(Modifier.height(20.dp))
         Text(r.title ?: "", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(r.artist ?: "", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
@@ -287,7 +287,7 @@ fun RecognizedScreen(bottomPadding: Dp) {
                     Modifier.fillMaxWidth().clickable(enabled = song != null) { song?.let { c.player.playTappedSingle(it) } }.padding(horizontal = 20.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Artwork(r.cover, Modifier.size(44.dp), LocalUi.current.art, placeholderIcon = if (r.status == "pending") AurixIcons.Recognize else AurixIcons.Song)
+                    Artwork(r.cover, Modifier.size(35.dp), LocalUi.current.art, placeholderIcon = if (r.status == "pending") AurixIcons.Recognize else AurixIcons.Song)
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         Text(if (r.status == "pending") tr(R.string.waiting_for_a_network) else r.title ?: "", style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)

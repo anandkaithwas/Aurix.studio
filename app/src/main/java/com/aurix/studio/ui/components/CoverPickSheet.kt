@@ -100,11 +100,11 @@ fun CoverPickSheet(target: CoverFor, onDismiss: () -> Unit) {
             Text(target.title, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp), maxLines = 1)
             Row(Modifier.padding(horizontal = 20.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Column {
-                    Artwork(target.original, Modifier.size(61.dp), LocalUi.current.smallArt, size = 226)
+                    Artwork(target.original, Modifier.size(49.dp), LocalUi.current.smallArt, size = 226)
                     Text(tr(R.string.its_own_cover), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (own != null) Column {
-                    Artwork(own, Modifier.size(61.dp), LocalUi.current.smallArt, size = 226)
+                    Artwork(own, Modifier.size(49.dp), LocalUi.current.smallArt, size = 226)
                     Text(tr(R.string.yours), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }

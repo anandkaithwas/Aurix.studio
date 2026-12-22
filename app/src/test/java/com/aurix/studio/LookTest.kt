@@ -122,6 +122,20 @@ class LookTest {
         }
     }
 
+    /** No two of the app's own Vibes look alike: each has a page of its own, and light and dark ones are both there. */
+    @Test
+    fun everyVibeIsItsOwn() {
+        val own = BuiltInLooks.all.filter { it.id !in setOf("prism", "harvest", "holiday") }
+        fun page(l: com.aurix.studio.data.looks.Look) = listOf("theme_mode", "surface_color", "surface_tint", "backdrops").map { l.values[it] }
+        assertEquals(own.size, own.map(::page).toSet().size)
+        assertEquals("each its own accent, but the two without color", own.size - 1, own.map { it.values["accent"] }.toSet().size)
+        assertTrue("each says whether it's light or dark", own.all { it.values["theme_mode"] in setOf("s:LIGHT", "s:DARK") })
+        assertEquals(3, own.count { it.values["theme_mode"] == "s:LIGHT" })
+        // Any two differ in at least four things that are seen: the page, the accent, the type, the corners, the tab bar…
+        val seen = listOf("theme_mode", "surface_color", "backdrops", "accent", "font_choice", "corners", "nav_style", "player_background", "player_layout", "button_shape", "scrubber_style", "ui_density")
+        for (a in own) for (b in own) if (a.id < b.id) assertTrue("${a.id} and ${b.id}", seen.count { a.values[it] != b.values[it] } >= 4)
+    }
+
     /** 1.8.6: the Minimal Look (the launch film's) is black and white, with no colour of Prism's own anywhere. */
     @Test
     fun theMinimalLookHasNoColourOfItsOwn() {

@@ -70,6 +70,8 @@ private const val MIN_SET = 2
 
 /** How many liked songs a first set is made of. */
 private const val STARTERS = 50
+/** How many songs of its own a mood brings into a set that's playing. */
+private const val MOOD_SONGS = 12
 
 /** Where starting a set has got to: the songs may have to be looked up first. */
 enum class DjStart { IDLE, FINDING, FAILED }
@@ -99,6 +101,8 @@ data class DjScreenState(
     val mobileData: Boolean = true,
     /** Who holds the decks: the DJ personality steering the set. */
     val personality: com.aurix.studio.playback.DjPersonality = com.aurix.studio.playback.DjPersonality.SMOOTH,
+    /** How many of the next songs are split into their layers and ready for the decks (null: none asked for). */
+    val decks: com.aurix.studio.playback.stem.DeckProgress? = null,
 ) {
     /** Nothing on the decks: the console offers to start instead of its transport. */
     val idle: Boolean get() = current == null
@@ -129,6 +133,10 @@ fun DjScreen(bottomPadding: Dp) {
     val settings by c.settings.flow.collectAsState()
     val on by c.dj.on.collectAsState()
     val progress by c.dj.progress.collectAsState()
+    val decks by c.dj.decks.collectAsState()
+    // Another console each time the page is opened, and each time the app is.
+    val opens by c.opens.count.collectAsState()
+    val look = remember(opens) { DjConsoleLook.next(c.app) }
     val queue by player.queue.collectAsState()
     val current by player.currentSong.collectAsState()
     val playing by player.isPlaying.collectAsState()
@@ -136,9 +144,22 @@ fun DjScreen(bottomPadding: Dp) {
     val mixes by c.forYou.mixes.collectAsState()
     val liked by c.library.likedShown.collectAsState()
     val recent by c.library.recent.collectAsState()
-    val first = remember(mixes, liked, recent.size >= MIN_SET) { firstSet(mixes.orEmpty(), liked, recent) }
+    // Another mood than the usual one starts with songs of its own, looked up as it's picked; until they're in (or
+    // offline) Start goes with what's on the phone, as always.
+    val online by c.network.online.collectAsState()
+    val mood = settings.djPersonality
+    val moodSet by produceState<FirstSet?>(null, mood, current == null, online) {
+        value = null
+        if (mood != com.aurix.studio.playback.DjPersonality.SMOOTH && current == null && online) {
+            val songs = runCatching { c.languages.moodSet(mood) }.getOrElse { if (it is CancellationException) throw it else emptyList() }
+            if (songs.size >= MIN_SET) value = FirstSet(mood.label, null, songs.take(STARTERS))
+        }
+    }
+    val usual = remember(mixes, liked, recent.size >= MIN_SET) { firstSet(mixes.orEmpty(), liked, recent) }
+    val first = moodSet ?: usual
     var start by remember { mutableStateOf(DjStart.IDLE) }
     val scope = rememberCoroutineScope()
+    val moodJob = remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     val begin: () -> Unit = {
         when {
             queue.size >= MIN_SET -> { player.setDjMode(true); if (!playing) player.togglePlay() }
@@ -181,9 +202,16 @@ fun DjScreen(bottomPadding: Dp) {
         share = { blend.value?.let { b -> when (player.currentSong.value?.id) { b.toId -> b.progress; b.fromId -> 1f - b.progress; else -> 1f } } ?: 1f },
         blending = blended != null,
         played = { position.value.toFloat() / player.shownDuration.coerceAtLeast(1) },
+        layers = {
+            val heard = c.mixState.layers
+            val b = blend.value
+            // The ending song's come first: on whichever deck it lies.
+            val endingLeft = if (b == null) leftPlays else (player.currentSong.value?.id == b.fromId) == leftPlays
+            if (heard == null || endingLeft) heard else heard.copyOfRange(4, 8) + heard.copyOfRange(0, 4)
+        },
     )
     DjScreenContent(
-        DjScreenState(on, progress, settings.djFlow, queue.size, current, playing, upcoming, first?.songs.orEmpty(), first?.title.orEmpty(), start, other, leftPlays, readings, settings.djOnCellular, settings.djPersonality),
+        DjScreenState(on, progress, settings.djFlow, queue.size, current, playing, upcoming, first?.songs.orEmpty(), first?.title.orEmpty(), start, other, leftPlays, readings, settings.djOnCellular, settings.djPersonality, decks),
         DjScreenActions(
             // Its switch starts it too: there's no other "on" with nothing queued.
             setOn = { if (it && queue.size < MIN_SET) begin() else player.setDjMode(it) },
@@ -195,12 +223,21 @@ fun DjScreen(bottomPadding: Dp) {
             togglePlay = { player.togglePlay() },
             next = { player.next() },
             mashup = { nav.go(Routes.MASHUP) },
-            setPersonality = { c.settings.setDjPersonality(it) },
+            setPersonality = { p ->
+                c.settings.setDjPersonality(p)
+                // Its own songs next, while a set plays.
+                moodJob.value?.cancel()
+                if (on && current != null) moodJob.value = c.scope.launch {
+                    val songs = runCatching { c.languages.moodSet(p) }.getOrElse { if (it is CancellationException) throw it else emptyList() }
+                    if (c.dj.on.value && c.settings.current.djPersonality == p) player.playDjMood(songs.take(MOOD_SONGS))
+                }
+            },
         ),
         bottomPadding,
         // Among the tabs it is a page of its own, with nowhere to go back to.
         showBack = com.aurix.studio.data.prefs.NavTab.DJ !in settings.navTabs,
         live = live,
+        look = look,
     )
 }
 
@@ -216,7 +253,7 @@ internal fun firstSet(mixes: List<com.aurix.studio.data.foryou.Mix>, liked: List
 }
 
 @Composable
-internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPadding: Dp, showBack: Boolean = true, live: DjLive = DjLive(), design: DjConsoleDesign = remember { DjConsoleDesign.entries.random() }) {
+internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPadding: Dp, showBack: Boolean = true, live: DjLive = DjLive(), look: DjConsoleLook = remember { DjConsoleLook.any() }) {
     val ui = LocalUi.current
     SubPage(
         tr(R.string.dj_screen_title), bottomPadding, Modifier.testTag("aiDjScreen"),
@@ -225,7 +262,7 @@ internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPaddi
         actions = { if (s.on) OnAirSwitch(true, enabled = true, onChange = act.setOn) },
     ) {
         item(key = "console") {
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) { DjConsole(s, act, live, design = design) }
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) { DjConsole(s, act, live, look = look) }
         }
         item(key = "set") { SetControls(s, act, Modifier.padding(horizontal = 8.dp)) }
         item(key = "make") { MakeKeys(act, Modifier.padding(horizontal = 8.dp)) }
@@ -326,7 +363,7 @@ private fun Quiet(text: String, modifier: Modifier = Modifier) = Text(text, modi
 @Composable
 private fun SongLine(song: Song, reading: DjReading?) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Artwork(LocalContainer.current.covers.art(song), Modifier.size(44.dp), shape = LocalUi.current.songArt)
+        Artwork(LocalContainer.current.covers.art(song), Modifier.size(35.dp), shape = LocalUi.current.songArt)
         Column(Modifier.weight(1f)) {
             Text(song.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(

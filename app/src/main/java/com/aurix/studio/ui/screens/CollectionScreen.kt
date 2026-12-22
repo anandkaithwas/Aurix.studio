@@ -1431,7 +1431,7 @@ private fun Header(type: CollectionType, page: CollectionPage, art: String?, cov
     ) {
         Box(Modifier.clip(cover).clickable(enabled = coverKey != null, onClickLabel = tr(R.string.change_picture), onClick = onEditCover)) {
             if (art != null) {
-                Artwork(art, Modifier.size(211.dp).shadow(30.dp, cover), cover, size = 900)
+                Artwork(art, Modifier.size(169.dp).shadow(30.dp, cover), cover, size = 900)
             } else {
                 Box(
                     Modifier.size(248.dp).shadow(30.dp, cover)
@@ -2081,7 +2081,7 @@ fun FailedDownloadsSheet(onDismiss: () -> Unit) {
             failed.take(MAX_FAILED_ROWS).forEachIndexed { i, (id, d) ->
                 if (i > 0) HorizontalDivider(Modifier.padding(start = 70.dp), color = scheme.onSurface.copy(alpha = 0.07f))
                 Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Artwork(d.song?.thumbnail, Modifier.size(39.dp), ui.art, size = 226)
+                    Artwork(d.song?.thumbnail, Modifier.size(31.dp), ui.art, size = 226)
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(d.song?.title ?: tr(R.string.unknown_song), style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)

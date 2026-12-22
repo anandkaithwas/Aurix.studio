@@ -1228,7 +1228,10 @@ fun NowPlayingScreen(onCollapse: () -> Unit) {
                     val titleStyle = playerTitleStyle(MaterialTheme.typography, settings)
                     val artistStyle = playerArtistStyle(MaterialTheme.typography, settings)
                     val headerHeight = playerHeaderHeight(shownSong.title, titleStyle, shownSong.artistText, artistStyle)
+                    // Four fifths of the room there is, unless it's to meet the screen's sides; a video takes the whole slot.
+                    val coverShare = if (fullWidth || videoMode) 1f else com.aurix.studio.ui.theme.COVER_SCALE
                     val (artWidth, fullArt) = coverBox(maxWidth, maxHeight, extra.dp, fullWidth, titleRoom = ART_TITLE_GAP + headerHeight)
+                        .let { (w, h) -> maxOf(w * coverShare, THUMB_SIZE) to maxOf(h * coverShare, THUMB_SIZE) }
                     // Room the cover can't use (a tall screen) is shared above and below it, as before 1.6.4 (all of it
                     // above pushed the whole player down). The title drops into part of the room below, so no blank
                     // band opens up between the artist and the scrubber (issue #9).

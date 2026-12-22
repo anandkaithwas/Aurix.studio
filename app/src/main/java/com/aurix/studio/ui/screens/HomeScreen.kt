@@ -135,6 +135,9 @@ private val earlyPicks = MutableStateFlow<Shelf?>(null)
 /** How long Quick picks wait for the set made around the listener's artists before YouTube's own show. */
 private const val QUICK_PICKS_WAIT_MS = 6_000L
 
+/** Which opening of the app Home was last made for ([com.aurix.studio.ui.AppOpens]). */
+private var homeMadeFor = 0
+
 /** The sign-in Home's lists above were made for. */
 private var homeSignIn: String? = null
 
@@ -303,10 +306,6 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
         if (value == null) value = c.homeCache.read()?.also { if (homeShelfCache.value.isEmpty()) homeShelfCache.value = it }
     }
     val moods = rememberLoad(c.ytm.moodsLoadKey()) { c.taste.rank(runCatching { c.ytm.moodsAndGenres() }.getOrDefault(emptyList())) }
-    // Every time Home is entered (including a fresh app launch), fetch a new recommendation feed.
-    LaunchedEffect(Unit) {
-        home.reload(false)
-    }
     LaunchedEffect(signIn) {
         if (signInChanged) home.reload(false)
     }
@@ -320,7 +319,15 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     val recent by c.library.recent.collectAsState()
     val liked by c.library.likedShown.collectAsState()
 
-    val shelves = (home.state as? Load.Ok)?.value ?: lastHome ?: emptyList()
+    val main = (home.state as? Load.Ok)?.value ?: lastHome ?: emptyList()
+    // Everything else YouTube has in the four languages (new releases, albums, playlists, artists, videos, live), after
+    // YouTube's own shelves: looked for once those are in, so they come first and nothing on show is pushed down.
+    val kindsFor by c.opens.count.collectAsState()
+    val mainIn = home.state is Load.Ok
+    val kinds by produceState(c.languages.lastKinds, kindsFor, mainIn, home.refreshing) {
+        if (mainIn && !home.refreshing) runCatching { c.languages.kindShelves() }.getOrNull()?.takeIf { it.isNotEmpty() }?.let { value = it }
+    }
+    val shelves = remember(main, kinds) { if (main.isEmpty()) main else main + kinds.filter { k -> main.none { it.title.equals(k.title, true) } } }
     // A reload whose feed has no Quick picks keeps the last ones, rather than the section vanishing or swapping.
     val early by earlyPicks.collectAsState()
     val picks = remember(shelves, settings.accountName, early) { (early ?: shelves.quickPicks(settings.accountName))?.also { lastQuickPicks.value = it } ?: lastQuickPicks.value }
@@ -346,13 +353,22 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     // fetched again on the way back and the sections popped out and in, pushing everything under them.
     // Kept across tab switches, so the session's Quick picks aren't made again on the way back to Home.
     var refreshes by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableIntStateOf(0) }
-    // Keep Home searching the web: a feed loaded over an hour ago (the app can stay open for days) is refreshed on
-    // the way in, exactly as a pull to refresh does — new shelves, new quick picks, a fresh look round for releases.
-    LaunchedEffect(Unit) {
+    // Each time the app is opened, Home is made anew, exactly as a pull to refresh does: new shelves, new quick picks,
+    // new moods. At the start the feed is loading by itself already, so only the picks are drawn again. The same when
+    // the feed is over an hour old (the app can stay open for days).
+    LaunchedEffect(kindsFor) {
         val last = shelfIds.getLong("last_load", 0)
-        if (last > 0 && System.currentTimeMillis() - last > 3_600_000L && c.network.isOnline()) {
-            standInPicks.value = emptyList(); earlyPicks.value = null; refreshes++; home.reload(true); moods.reload(true)
+        val old = last > 0 && System.currentTimeMillis() - last > 3_600_000L
+        val start = homeMadeFor == 0
+        if (homeMadeFor == kindsFor && !old) {
+            // Back on Home from another page: YouTube's own shelves are looked at again, quietly.
+            if (home.state !is Load.Loading) home.reload(true)
+            return@LaunchedEffect
         }
+        if (!c.network.isOnline()) return@LaunchedEffect
+        homeMadeFor = kindsFor
+        standInPicks.value = emptyList(); earlyPicks.value = null; refreshes++
+        if (!start || home.state !is Load.Loading) { home.reload(true); moods.reload(true) }
     }
     val seed = recent.firstOrNull()?.takeIf { picks == null && home.state is Load.Ok }
     val standIn by produceState(standInPicks.value, seed?.id, refreshes) {
@@ -474,7 +490,7 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     Box(Modifier.fillMaxSize()) {
     PullToRefreshBox(
         isRefreshing = home.refreshing,
-        onRefresh = { standInPicks.value = emptyList(); earlyPicks.value = null; refreshes++; home.reload(true); moods.reload(true) },
+        onRefresh = { c.opens.renew(); standInPicks.value = emptyList(); earlyPicks.value = null; refreshes++; home.reload(true); moods.reload(true) },
         // (Your own sections load again too: they're keyed on [refreshes].)
         modifier = Modifier.fillMaxSize(),
     ) {
@@ -634,8 +650,11 @@ private fun HomeHero(recent: List<Song>) {
     val current by c.player.currentSong.collectAsState()
     val haptics = com.aurix.studio.ui.theme.rememberHaptics()
     val deep = androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF061A2E), Color(0xFF0A2C4E), Color(0xFF14406B)))
+    // Four fifths of its first size, type and all; only the two keys keep a finger's height.
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density.density * HERO_SCALE, density.fontScale)) {
     Box(
-        Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp).fillMaxWidth().testTag("homeHero")
+        Modifier.padding(start = 16.dp / HERO_SCALE, end = 16.dp / HERO_SCALE, top = 8.dp).fillMaxWidth().testTag("homeHero")
             .clip(ui.card).background(deep).border(1.dp, Color(0xFF1E5B8A), ui.card),
     ) {
         Icon(
@@ -643,7 +662,7 @@ private fun HomeHero(recent: List<Song>) {
             Modifier.align(Alignment.CenterEnd).offset(x = 18.dp).requiredSize(190.dp),
             tint = Color(0xFF38BDF8).copy(alpha = 0.16f),
         )
-        Column(Modifier.padding(20.dp)) {
+        Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp)) {
             Row(
                 Modifier.clip(RoundedCornerShape(50)).border(1.dp, Color(0xFF2DD4EE), RoundedCornerShape(50))
                     .background(Color(0xFF082A44)).padding(horizontal = 12.dp, vertical = 6.dp),
@@ -651,7 +670,7 @@ private fun HomeHero(recent: List<Song>) {
             ) {
                 Text(tr(R.string.home_hero_badge), style = MaterialTheme.typography.labelLarge, color = Color(0xFFE0F7FF))
             }
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(10.dp))
             Text(tr(R.string.home_hero_listen), style = MaterialTheme.typography.headlineLarge.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Color.White)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(tr(R.string.home_hero_with) + " ", style = MaterialTheme.typography.headlineLarge.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Color.White)
@@ -659,11 +678,11 @@ private fun HomeHero(recent: List<Song>) {
             }
             Spacer(Modifier.height(8.dp))
             Text(tr(R.string.home_hero_sub), style = MaterialTheme.typography.bodyMedium, color = Color(0xFFB9D2E4), maxLines = 3)
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 val playBrush = androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Color(0xFF0EA5E9), Color(0xFF2563EB)))
                 Row(
-                    Modifier.heightIn(min = 46.dp).clip(RoundedCornerShape(50)).background(playBrush)
+                    Modifier.heightIn(min = 40.dp / HERO_SCALE).clip(RoundedCornerShape(50)).background(playBrush)
                         .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr(R.string.home_play_music)) {
                             haptics.click()
                             val cur = current
@@ -676,7 +695,7 @@ private fun HomeHero(recent: List<Song>) {
                     Text(tr(R.string.home_play_music), style = MaterialTheme.typography.labelLarge, color = Color.White)
                 }
                 Row(
-                    Modifier.heightIn(min = 46.dp).clip(RoundedCornerShape(50)).border(1.5.dp, Color(0xFF2DD4EE), RoundedCornerShape(50))
+                    Modifier.heightIn(min = 40.dp / HERO_SCALE).clip(RoundedCornerShape(50)).border(1.5.dp, Color(0xFF2DD4EE), RoundedCornerShape(50))
                         .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr(R.string.home_explore_features)) { nav.go(Routes.SETTINGS) }
                         .testTag("homeExploreFeatures").padding(horizontal = 20.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -684,7 +703,7 @@ private fun HomeHero(recent: List<Song>) {
                     Text(tr(R.string.home_explore_features), style = MaterialTheme.typography.labelLarge, color = Color(0xFFE0F7FF))
                 }
             }
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (tick in listOf(R.string.home_check_dj_mashup, R.string.home_check_pro_equalizer, R.string.youtube)) {
                     Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -695,7 +714,11 @@ private fun HomeHero(recent: List<Song>) {
             }
         }
     }
+    }
 }
+
+/** The banner is this much of the size it was designed at. */
+private const val HERO_SCALE = 0.8f
 
 /**
  * The four ways in, as in the reference: AI DJ (purple), YouTube (red), AI Equalizer (green) and Mashups
@@ -824,7 +847,7 @@ private fun HomeTopBar() {
         }
     }
     val greeting = settings.greetingText.trim().ifBlank {
-        when (hour) { in 5..11 -> tr(R.string.good_morning); in 12..17 -> tr(R.string.good_afternoon); else -> tr(R.string.good_evening) }
+        tr(com.aurix.studio.ui.greetingFor(hour))
     }
     // In the language's own order ("Thursday 15 October", "10월 15일 목요일"), not English's with translated words.
     val today = remember(day) {
@@ -1117,7 +1140,7 @@ private fun GreetingSection(cfg: HomeSectionConfig, recent: List<Song>) {
                         if (t.icon != null) Box(Modifier.size(width = 48.dp, height = 62.dp).padding(start = 6.dp), contentAlignment = Alignment.Center) {
                             Icon(t.icon, null, Modifier.size(24.dp), tint = scheme.primary)
                         }
-                        else Artwork(t.image, Modifier.size(53.dp), androidx.compose.ui.graphics.RectangleShape, size = 226)
+                        else Artwork(t.image, Modifier.size(42.dp), androidx.compose.ui.graphics.RectangleShape, size = 226)
                         Text(
                             t.title, Modifier.padding(start = if (t.icon != null) 4.dp else 12.dp, end = 10.dp), style = MaterialTheme.typography.labelLarge,
                             maxLines = 2, overflow = TextOverflow.Ellipsis,
@@ -1153,10 +1176,10 @@ internal fun SongSection(
         // Grid (#44): two rows of covers, where List is four rows of songs.
         // One or two songs sit in a single row rather than a column of two.
         SectionStyle.GRID -> LazyHorizontalGrid(
-            GridCells.Fixed(if (songs.size > 2) 2 else 1), Modifier.height(if (songs.size > 2) 2 * 212.dp else 212.dp),
+            GridCells.Fixed(if (songs.size > 2) 2 else 1), Modifier.height(if (songs.size > 2) 2 * 184.dp else 184.dp),
             contentPadding = PaddingValues(horizontal = 12.dp),
         ) {
-            items(songs.size) { i -> ItemCard(SongItem(songs[i]), (if (i == 0) firstAnchor?.mark else null) ?: Modifier, width = 140.dp) { start(i) } }
+            items(songs.size) { i -> ItemCard(SongItem(songs[i]), (if (i == 0) firstAnchor?.mark else null) ?: Modifier, width = 112.dp) { start(i) } }
         }
         SectionStyle.LIST -> {
             val grid = androidx.compose.foundation.lazy.grid.rememberLazyGridState()
@@ -1299,7 +1322,7 @@ internal fun SpeedDialPages(items: List<BrowseItem>, open: (BrowseItem) -> Unit,
             pageSpacing = 16.dp,
             verticalAlignment = Alignment.Top,
         ) { p ->
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.fillMaxWidth(com.aurix.studio.ui.theme.COVER_SCALE), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 pages[p].chunked(3).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         row.forEach { item ->
@@ -1366,12 +1389,12 @@ internal fun HeroRow(items: List<BrowseItem>, open: (BrowseItem) -> Unit) {
     LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         items(items.take(10)) { item ->
             Box(
-                Modifier.width(300.dp).aspectRatio(1.25f).clip(ui.card)
+                Modifier.width(240.dp).aspectRatio(1.25f).clip(ui.card)
                     .combinedClickable(onClick = { open(item) }, onLongClick = item.playable()?.let { p -> { menu(p) } }),
             ) {
                 Artwork(LocalContainer.current.covers.art(item), Modifier.fillMaxSize(), RoundedCornerShape(0.dp), size = 900)
                 Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.8f)))))
-                Row(Modifier.align(Alignment.BottomStart).padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.align(Alignment.BottomStart).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(item.title, color = Color.White, style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         Text(com.aurix.studio.data.model.shownKinds(item.subtitle), color = Color.White.copy(alpha = 0.75f), style = MaterialTheme.typography.bodySmall, maxLines = 1)

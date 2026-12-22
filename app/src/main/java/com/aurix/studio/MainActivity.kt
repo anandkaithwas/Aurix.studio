@@ -173,9 +173,13 @@ open class MainActivity : ComponentActivity() {
         super.onResume()
         container.updates.check()
     }
-    // New colors each time the app is opened (ThemeShuffle).
-    override fun onStart() { super.onStart(); container.themeShuffle.opened() }
-    override fun onStop() { super.onStop(); if (!isChangingConfigurations) container.themeShuffle.left() }
+    // New each time the app is opened: its colors (ThemeShuffle), and Home, the releases and the AI DJ's console (AppOpens).
+    override fun onStart() {
+        super.onStart()
+        container.themeShuffle.opened()
+        if (container.opens.opened()) container.lookForReleases()
+    }
+    override fun onStop() { super.onStop(); if (!isChangingConfigurations) { container.themeShuffle.left(); container.opens.left() } }
     private val deepLink = MutableStateFlow<Uri?>(null)
 
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}

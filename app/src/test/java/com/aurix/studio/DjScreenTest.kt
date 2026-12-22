@@ -135,7 +135,7 @@ class DjScreenTest {
     /** The console comes in one of several layouts, picked by chance: each says it's ready, and with what. */
     @Test fun everyConsoleSaysItIsReady() {
         val design = androidx.compose.runtime.mutableStateOf(com.aurix.studio.ui.screens.DjConsoleDesign.CLASSIC)
-        show { DjScreenContent(DjScreenState(starters = set.map { it.song }, startersFrom = "Liked songs"), DjScreenActions(), 0.dp, design = design.value) }
+        show { DjScreenContent(DjScreenState(starters = set.map { it.song }, startersFrom = "Liked songs"), DjScreenActions(), 0.dp, look = com.aurix.studio.ui.screens.DjConsoleLook(design.value)) }
         for (d in com.aurix.studio.ui.screens.DjConsoleDesign.entries) {
             design.value = d
             compose.waitForIdle()
@@ -148,12 +148,34 @@ class DjScreenTest {
     /** Every console with a set playing, on a small phone with large text: nothing cut off or past the edge. */
     @Test @Config(qualifiers = "w320dp-h2000dp-xhdpi") fun everyConsoleFitsASmallPhoneWithLargeText() {
         val design = androidx.compose.runtime.mutableStateOf(com.aurix.studio.ui.screens.DjConsoleDesign.CLASSIC)
-        show(fontScale = 1.5f) { DjScreenContent(mixing, DjScreenActions(), 0.dp, design = design.value) }
+        show(fontScale = 1.5f) { DjScreenContent(mixing, DjScreenActions(), 0.dp, look = com.aurix.studio.ui.screens.DjConsoleLook(design.value)) }
         for (d in com.aurix.studio.ui.screens.DjConsoleDesign.entries) {
             design.value = d
             compose.waitForIdle()
             shot("on-320-${d.name.lowercase()}")
         }
+    }
+
+    /** Never the last one's layout or lamps again: opening the page twice always shows two consoles. */
+    @Test fun theConsoleIsAnotherOneEachTime() {
+        val app = RuntimeEnvironment.getApplication()
+        val seen = List(60) { com.aurix.studio.ui.screens.DjConsoleLook.next(app) }
+        seen.zipWithNext { a, b -> assertTrue("$a then $b", a.design != b.design && a.lamps != b.lamps) }
+        assertEquals(com.aurix.studio.ui.screens.DjConsoleDesign.entries.toSet(), seen.map { it.design }.toSet())
+        assertEquals(com.aurix.studio.ui.screens.DjConsoleLamps.entries.toSet(), seen.map { it.lamps }.toSet())
+    }
+
+    /** The layers' lamps show the mixing, and the page says how many of the next songs are ready for it. */
+    @Test fun theConsoleSaysHowManySongsAreReadyInLayers() {
+        val state = androidx.compose.runtime.mutableStateOf(mixing.copy(decks = com.aurix.studio.playback.stem.DeckProgress(0, 2, true)))
+        val heard = floatArrayOf(0.02f, 0.2f, 0.25f, 0.3f, 0.28f, 0.1f, 0.05f, 0f)
+        show { DjScreenContent(state.value, DjScreenActions(), 0.dp, live = com.aurix.studio.ui.screens.DjLive(layers = { heard })) }
+        compose.onNodeWithText(tr(R.string.dj_decks_working)).assertExists()
+        state.value = mixing.copy(decks = com.aurix.studio.playback.stem.DeckProgress(2, 2, false))
+        compose.waitForIdle()
+        compose.onNodeWithText(tr(R.string.dj_decks_ready, 2, 2)).assertExists()
+        for (l in listOf(R.string.dj_layer_vocals, R.string.dj_layer_melody, R.string.dj_layer_music, R.string.dj_layer_rhythm)) compose.onNodeWithText(tr(l)).assertExists()
+        shot("layers-dark")
     }
 
     @Test fun theStartKeySaysWhatItStartsWith() {

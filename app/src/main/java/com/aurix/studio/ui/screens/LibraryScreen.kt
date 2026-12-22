@@ -611,7 +611,7 @@ fun LibraryScreen(bottomPadding: Dp) {
                 when {
                     asList -> GridCells.Fixed(1)
                     settings.library.columns.count > 0 -> GridCells.Fixed(settings.library.columns.count)
-                    else -> GridCells.Adaptive(160.dp)
+                    else -> GridCells.Adaptive(136.dp)
                 },
                 Modifier.fillMaxSize(),
                 state = gridState,
@@ -1079,7 +1079,7 @@ private fun RearrangePlaylists(playlists: List<com.aurix.studio.data.model.Brows
             verticalAlignment = Alignment.CenterVertically,
         ) {
             com.aurix.studio.ui.components.Artwork(
-                c.covers.art(p), Modifier.size(37.dp), ui.albumArt, size = 226,
+                c.covers.art(p), Modifier.size(30.dp), ui.albumArt, size = 226,
                 placeholderIcon = AurixIcons.QueueMusic,
             )
             Spacer(Modifier.width(12.dp))
@@ -1096,7 +1096,7 @@ private fun RearrangePlaylists(playlists: List<com.aurix.studio.data.model.Brows
 /** An album, artist or playlist as a card (grid view) or a row (list view). */
 @Composable
 private fun LibraryItem(item: com.aurix.studio.data.model.BrowseItem, asList: Boolean, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
-    if (asList) ResultRow(item, onLongClick, onClick = onClick) else ItemCard(item, width = 400.dp, onLongClick = onLongClick, onClick = onClick)
+    if (asList) ResultRow(item, onLongClick, onClick = onClick) else ItemCard(item, width = 400.dp, cover = com.aurix.studio.ui.theme.COVER_SCALE, onLongClick = onLongClick, onClick = onClick)
 }
 
 /**
@@ -1114,7 +1114,7 @@ private fun Crate(title: String, subtitle: String, icon: ImageVector, art: Strin
             .combinedClickable(onClick = onClick, onLongClick = onLongClick).padding(14.dp),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
-        if (art != null) com.aurix.studio.ui.components.Artwork(art, Modifier.size(31.dp), ui.smallArt, size = 226)
+        if (art != null) com.aurix.studio.ui.components.Artwork(art, Modifier.size(25.dp), ui.smallArt, size = 226)
         else Icon(icon, null, Modifier.size(26.dp), tint = if (lead) studio.lamp(scheme.primary) else scheme.onSurface)
         Column(Modifier.padding(top = 14.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium, color = if (lead) studio.INK else scheme.onSurface)

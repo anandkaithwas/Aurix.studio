@@ -2,6 +2,8 @@ package com.aurix.studio.data.lang
 
 import android.util.Log
 import com.aurix.studio.AppContainer
+import com.aurix.studio.R
+import com.aurix.studio.tr
 import com.aurix.studio.data.innertube.SearchFilter
 import com.aurix.studio.data.model.AlbumItem
 import com.aurix.studio.data.model.ArtistItem
@@ -22,10 +24,25 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.time.LocalDate
 import java.util.concurrent.ConcurrentHashMap
+
+/** Home's shelves beside the songs, one for each kind of thing YouTube Music has. [searches]: "%" is the language. */
+internal enum class ShelfKind(val title: Int, val filter: SearchFilter, val searches: List<String>) {
+    NEW(R.string.new_releases, SearchFilter.ALBUMS, listOf("new % songs", "latest % songs", "new % single", "latest % album")),
+    ALBUMS(R.string.albums, SearchFilter.ALBUMS, listOf("% hits", "best of %", "% top songs", "% superhit album")),
+    PLAYLISTS(R.string.playlists, SearchFilter.FEATURED_PLAYLISTS, listOf("% hits", "% party", "% romance", "% songs", "% workout")),
+    COMMUNITY(R.string.community_playlists, SearchFilter.PLAYLISTS, listOf("% songs", "best % songs", "% love songs", "% dj mix", "trending % songs")),
+    ARTISTS(R.string.artists, SearchFilter.ARTISTS, emptyList()),
+    VIDEOS(R.string.videos, SearchFilter.VIDEOS, listOf("new % video song", "% hit video song", "latest % music video", "% dance video song")),
+    LIVE(R.string.live, SearchFilter.LIVE, listOf("% songs live radio", "% music live stream", "% hits live")),
+}
+
+/** The singers of [l] shown at [turn]: another three each time, all of them in the course of it. */
+internal fun singersNow(l: SuggestLanguage, turn: Int): List<String> = List(3) { l.singers[(turn * 3 + it) % l.singers.size] }
 
 /**
  * Suggestions are in Hindi, Punjabi, Bhojpuri and Haryanvi only: Home, Explore, charts, moods, radios, autoplay, mixes,
@@ -150,20 +167,81 @@ class SuggestLanguages(private val c: AppContainer) {
         return inTurn(shelves).map { it.song }.distinctBy { it.id }
     }
 
+    /**
+     * The AI DJ's songs for a mood: its own searches ([com.aurix.studio.playback.DjPersonality.searches]) in each of the four
+     * languages, taken in turn. Two of them at a time, others each time it's asked.
+     */
+    suspend fun moodSet(mood: com.aurix.studio.playback.DjPersonality): List<Song> {
+        val turn = moodTurn.getAndIncrement() + now().first
+        val lists = coroutineScope {
+            SuggestLanguage.entries.map { l ->
+                async { List(2) { mood.searches[(turn + it) % mood.searches.size].replace("%", l.label.lowercase()) }.map { s -> async { songsFor(s).orEmpty() } }.awaitAll().let(::inTurn).take(MOOD_EACH) }
+            }.awaitAll()
+        }
+        return inTurn(lists.map { it.shuffled() }).map { it.song }.filter { !it.isLive && !it.isEpisode && (it.durationSec == 0 || it.durationSec in 60..600) }.distinctBy { it.id }
+    }
+    private val moodTurn = java.util.concurrent.atomic.AtomicInteger()
+
     private val shelvesLock = Mutex()
     private var kept: Pair<String, List<Shelf>>? = null
 
-    /** A shelf of songs for each language, another search's each day: YouTube's own Home seldom has Bhojpuri or Haryanvi. */
+    /** A shelf of songs for each language, another search's each time the app is opened: YouTube's own Home seldom has Bhojpuri or Haryanvi. */
     suspend fun ownShelves(): List<Shelf> = if (!on) emptyList() else shelvesLock.withLock {
-        val day = LocalDate.now()
-        kept?.takeIf { it.first == day.toString() }?.let { return@withLock it.second }
+        val (turn, key) = now()
+        kept?.takeIf { it.first == key }?.let { return@withLock it.second }
         val made = coroutineScope {
-            SuggestLanguage.entries.map { l -> async { songsFor(l.searches[(day.toEpochDay() % l.searches.size).toInt()])?.let { Shelf(l.label, items = it) } } }.awaitAll().filterNotNull()
+            SuggestLanguage.entries.map { l -> async { songsFor(l.searches[turn % l.searches.size])?.let { Shelf(l.label, items = it) } } }.awaitAll().filterNotNull()
         }
-        // Kept for the day only when all came (one that failed is asked for again next time).
-        if (made.size == SuggestLanguage.entries.size) kept = day.toString() to made
+        // Kept only when all came (one that failed is asked for again next time).
+        if (made.size == SuggestLanguage.entries.size) kept = key to made
         made
     }
+
+    /** Which of its searches each shelf makes now, and what's kept goes by: another each day and each time the app is opened. */
+    private fun now(): Pair<Int, String> = LocalDate.now().toEpochDay().let { ((it + c.opens.turn) % 1_000_000).toInt() to "$it/${c.opens.turn}" }
+
+    private val kindsLock = Mutex()
+    @Volatile private var keptKinds: Pair<String, List<Shelf>>? = null
+    /** The last of [kindShelves], for Home to show while the next are looked for. */
+    val lastKinds: List<Shelf> get() = keptKinds?.second.orEmpty()
+
+    /**
+     * Everything else YouTube Music has, a shelf of each kind: new releases, albums, playlists, artists, videos and live
+     * streams, each looked for in all four languages and taken in turn, so none of them crowds the others out.
+     */
+    suspend fun kindShelves(): List<Shelf> = if (!on) emptyList() else kindsLock.withLock {
+        val (turn, key) = now()
+        keptKinds?.takeIf { it.first == key }?.let { return@withLock it.second }
+        val atOnce = kotlinx.coroutines.sync.Semaphore(SEARCHES_AT_ONCE)
+        suspend fun found(search: String, filter: SearchFilter): List<BrowseItem> = atOnce.withPermit {
+            withTimeoutOrNull(SEARCH_MS) {
+                runCatching { withContext(Dispatchers.IO) { c.ytm.search(search, filter).items } }.getOrElse { if (it is CancellationException) throw it else null }
+            }.orEmpty()
+        }
+        val made = coroutineScope {
+            ShelfKind.entries.map { k ->
+                async {
+                    val lists = SuggestLanguage.entries.map { l ->
+                        async {
+                            if (k == ShelfKind.ARTISTS) singersNow(l, turn).map { name -> async { found(name, k.filter).filterIsInstance<ArtistItem>().firstOrNull { LanguageRule.key(it.title) == LanguageRule.key(name) } } }.awaitAll().filterNotNull()
+                            else found(k.searches[turn % k.searches.size].replace("%", l.label.lowercase()), k.filter).filter { !ofOther(it) }.take(EACH)
+                        }
+                    }.awaitAll()
+                    Shelf(tr(k.title), items = inTurn(lists).distinctBy { it.id }).takeIf { it.items.isNotEmpty() }
+                }
+            }.awaitAll().filterNotNull()
+        }
+        if (made.isNotEmpty()) keptKinds = key to made
+        made
+    }
+
+    /** Known to be in another language: what a search for one of the four found is taken to be in it otherwise. */
+    private fun ofOther(item: BrowseItem): Boolean = when (item) {
+        is SongItem -> of(item.song)
+        is AlbumItem, is PlaylistItem, is PodcastItem -> LanguageRule.of(item.title, listOf(item.subtitle), card = true, known = ::known)
+        is ArtistItem -> LanguageRule.of("", listOf(item.title), known = ::known)
+        is MoodItem -> LanguageVerdict.NO
+    } == LanguageVerdict.NO
 
     /** The songs of [search], whose artists are [guessed] to sing in the language searched for. */
     private suspend fun songsFor(search: String): List<SongItem>? = withTimeoutOrNull(SEARCH_MS) {
@@ -230,6 +308,11 @@ class SuggestLanguages(private val c: AppContainer) {
         const val MOOD_ENOUGH = 12
         const val SHELF_SONGS = 20
         const val SEARCH_MS = 10_000L
+        /** How many searches for Home's shelves run side by side, and how much of each language a shelf takes. */
+        const val SEARCHES_AT_ONCE = 4
+        const val EACH = 6
+        /** How many of each language's songs a mood takes. */
+        const val MOOD_EACH = 10
         const val LEARN_AT_ONCE = 60
         /** Artists asked about in one session: one request to Apple each, three seconds apart. */
         const val ASK_MOST = 300

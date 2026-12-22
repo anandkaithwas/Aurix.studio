@@ -642,7 +642,7 @@ private fun Spotlight(item: AlbumItem, offline: Boolean, onOpen: () -> Unit) {
     val thisYear = remember { java.util.Calendar.getInstance().get(java.util.Calendar.YEAR) }
     FrostedPanel(Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp).fillMaxWidth(), onClick = onOpen) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Artwork(item.thumbnail, Modifier.size(95.dp), LocalUi.current.albumArt, size = 544)
+            Artwork(item.thumbnail, Modifier.size(76.dp), LocalUi.current.albumArt, size = 544)
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
                 Eyebrow(if (year == thisYear) tr(R.string.new_release) else tr(R.string.latest_release), color = MaterialTheme.colorScheme.primary)
@@ -707,7 +707,7 @@ private fun TopSongsGrid(songs: List<Song>, title: String, ready: Set<String>? =
                             .padding(vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Artwork(s.thumbnail, Modifier.size(41.dp), LocalUi.current.songArt, size = 226)
+                        Artwork(s.thumbnail, Modifier.size(33.dp), LocalUi.current.songArt, size = 226)
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(
@@ -740,7 +740,7 @@ private fun CardRow(items: List<BrowseItem>, width: Dp, aspect: Float = 1f, roun
     LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         items(items.distinctBy { it.id + it.title }, key = { it.id + it.title }) { item ->
             Column(
-                Modifier.width(width).clip(ui.shape(10.dp)).then(if (dim(item)) Modifier.alpha(0.4f) else Modifier)
+                Modifier.width(width * com.aurix.studio.ui.theme.COVER_SCALE).clip(ui.shape(10.dp)).then(if (dim(item)) Modifier.alpha(0.4f) else Modifier)
                     .combinedClickable(onClick = { open(item) }, onLongClick = item.playable()?.let { p -> { menu(p) } }),
                 horizontalAlignment = if (round) Alignment.CenterHorizontally else Alignment.Start,
             ) {
@@ -880,7 +880,7 @@ private fun InfoSheet(page: ArtistPage, genre: String?, favorite: Boolean, onFav
     AurixSheet(onDismiss = onDismiss) {
         Column(Modifier.heightIn(max = 620.dp).verticalScroll(rememberScrollState()).padding(start = 22.dp, end = 22.dp, bottom = 28.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Artwork(page.thumbnail, Modifier.size(48.dp), CircleShape, size = 226, placeholderIcon = AurixIcons.Person)
+                Artwork(page.thumbnail, Modifier.size(38.dp), CircleShape, size = 226, placeholderIcon = AurixIcons.Person)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     Text(page.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -1084,7 +1084,7 @@ private fun ReleaseCard(item: BrowseItem, modifier: Modifier, open: (BrowseItem)
             .combinedClickable(onClick = { open(item) }, onLongClick = item.playable()?.let { p -> { menu(p) } }),
     ) {
         Artwork(
-            LocalContainer.current.covers.art(item), Modifier.fillMaxWidth().aspectRatio(1f), ui.albumArt,
+            LocalContainer.current.covers.art(item), Modifier.fillMaxWidth(com.aurix.studio.ui.theme.COVER_SCALE).aspectRatio(1f), ui.albumArt,
             size = 720, placeholderIcon = AurixIcons.Play,
         )
         Spacer(Modifier.height(8.dp))

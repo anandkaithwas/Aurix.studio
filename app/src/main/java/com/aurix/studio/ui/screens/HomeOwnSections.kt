@@ -190,7 +190,7 @@ fun PinnedTile(
             .pane(ui.tile, scheme.surfaceContainerHigh.copy(alpha = 0.9f)).clickable(onClick = onOpen).padding(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Artwork(art, Modifier.size(71.dp), shape = ui.shape(10.dp), size = 300)
+        Artwork(art, Modifier.size(57.dp), shape = ui.shape(10.dp), size = 300)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)

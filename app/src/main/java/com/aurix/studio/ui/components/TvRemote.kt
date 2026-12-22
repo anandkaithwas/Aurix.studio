@@ -96,7 +96,7 @@ fun TvRemoteSheet(tv: AurixDevice, onDismiss: () -> Unit) {
             Spacer(Modifier.height(16.dp))
             val n = now
             if (n != null) {
-                Artwork(n.thumbnail, Modifier.size(102.dp), shape = RoundedCornerShape(12.dp), size = 360)
+                Artwork(n.thumbnail, Modifier.size(82.dp), shape = RoundedCornerShape(12.dp), size = 360)
                 Spacer(Modifier.height(10.dp))
                 Text(n.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(n.artist, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)

@@ -4,11 +4,15 @@ import com.aurix.studio.data.model.UNKNOWN_ARTIST
 import java.text.Normalizer
 
 /** The languages Aurix.Studio suggests music in. Anything else plays when it's searched for. */
-enum class SuggestLanguage(val label: String, /** Its name as its readers write it. */ val own: String, val searches: List<String>) {
-    HINDI("Hindi", "हिन्दी", listOf("latest hindi songs", "bollywood hit songs", "hindi romantic songs", "90s hindi songs", "new bollywood songs")),
-    PUNJABI("Punjabi", "ਪੰਜਾਬੀ", listOf("latest punjabi songs", "punjabi hit songs", "punjabi romantic songs", "punjabi bhangra songs")),
-    BHOJPURI("Bhojpuri", "भोजपुरी", listOf("latest bhojpuri songs", "bhojpuri hit songs", "pawan singh bhojpuri songs", "khesari lal yadav bhojpuri songs")),
-    HARYANVI("Haryanvi", "हरियाणवी", listOf("latest haryanvi songs", "haryanvi hit songs", "renuka panwar haryanvi songs", "masoom sharma haryanvi songs")),
+enum class SuggestLanguage(val label: String, /** Its name as its readers write it. */ val own: String, val searches: List<String>, /** Its best known singers, for Home's artists. */ val singers: List<String>) {
+    HINDI("Hindi", "हिन्दी", listOf("latest hindi songs", "bollywood hit songs", "hindi romantic songs", "90s hindi songs", "new bollywood songs", "hindi party songs", "hindi sad songs", "hindi indie songs"),
+        listOf("Arijit Singh", "Shreya Ghoshal", "Sonu Nigam", "Neha Kakkar", "Jubin Nautiyal", "Kumar Sanu", "Badshah", "Sunidhi Chauhan", "Udit Narayan", "Anuv Jain", "Darshan Raval", "Alka Yagnik")),
+    PUNJABI("Punjabi", "ਪੰਜਾਬੀ", listOf("latest punjabi songs", "punjabi hit songs", "punjabi romantic songs", "punjabi bhangra songs", "new punjabi songs", "punjabi sad songs", "punjabi party songs"),
+        listOf("Diljit Dosanjh", "Karan Aujla", "AP Dhillon", "Sidhu Moose Wala", "B Praak", "Guru Randhawa", "Ammy Virk", "Shubh", "Satinder Sartaaj", "Nimrat Khaira", "Harrdy Sandhu", "Jasmine Sandlas")),
+    BHOJPURI("Bhojpuri", "भोजपुरी", listOf("latest bhojpuri songs", "bhojpuri hit songs", "pawan singh bhojpuri songs", "khesari lal yadav bhojpuri songs", "new bhojpuri songs", "bhojpuri dj songs", "shilpi raj bhojpuri songs"),
+        listOf("Pawan Singh", "Khesari Lal Yadav", "Shilpi Raj", "Neelkamal Singh", "Ritesh Pandey", "Samar Singh", "Dinesh Lal Yadav", "Priyanka Singh", "Arvind Akela Kallu", "Pramod Premi Yadav", "Kalpana Patowary", "Antra Singh Priyanka")),
+    HARYANVI("Haryanvi", "हरियाणवी", listOf("latest haryanvi songs", "haryanvi hit songs", "renuka panwar haryanvi songs", "masoom sharma haryanvi songs", "new haryanvi songs", "haryanvi dj songs", "haryanvi ragni"),
+        listOf("Masoom Sharma", "Renuka Panwar", "Sapna Choudhary", "Gulzaar Chhaniwala", "Raju Punjabi", "Ruchika Jangid", "Amit Saini Rohtakiya", "Raj Mawar", "Dhanda Nyoliwala", "Khasa Aala Chahar", "Sumit Goswami", "Ajay Hooda")),
 }
 
 /** The lists' firsts, then their seconds, and so on, until each has run out. */

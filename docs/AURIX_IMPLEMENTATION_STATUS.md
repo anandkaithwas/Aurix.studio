@@ -20,6 +20,7 @@ screen exists.
 | Transition planner + crossfade engine + saved transitions | Implemented | `MixBlendTest`, `DjMovesTest` |
 | Beat Loop | Implemented | `LoopCoreTest`, `LoopChainTest`, device `BeatLoopAppTest` |
 | Queue Rack | Implemented | `QueueRackTest` |
+| AI DJ live decks (next two songs in 4 layers, mood recipes, effects) | Implemented | `LiveDecksTest`, `PcmDeckBufferTest`, device `DjBlendAppTest.theDecksMixSongsInLayers` |
 | Mashup Studio (2 to 10 songs, stems, beat/bar stretch, render, preview play) | Implemented | `MashupTest`, device `MashupAppTest` (two and three songs) |
 | AI Equalizer + headphone correction | Implemented | `AiEqTest` |
 | Open Mic (voice removal, Spleeter/ONNX) | Implemented | Sing tests |
@@ -34,7 +35,7 @@ screen exists.
 | DJ Workspace | Two-deck console with decks/meters/scope/crossfader/transport/energy is real; waiting deck has no waveform (only the playing song is analysed for display), and true headphone cueing is impossible on one output |
 | Mashup Studio | Section/length choices exist, no per-transition timing/effects editor; export limited to what Android permits |
 | Home personalisation | Hero/tiles are fixed above the customizable sections (by design); sections themselves remain user-arrangeable |
-| Explore freshness | Home auto-refreshes when its feed is >1h old; charts still load per visit |
+| Explore freshness | Home is made anew each time the app is opened; charts still load per visit |
 
 ## Placeholder / not implemented
 

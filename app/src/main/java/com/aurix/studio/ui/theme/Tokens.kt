@@ -20,6 +20,9 @@ import com.aurix.studio.data.prefs.FontChoice
 import com.aurix.studio.data.prefs.TitleSize
 import java.io.File
 
+/** Covers are shown at four fifths of the sizes the screens were first drawn with. */
+const val COVER_SCALE = 0.8f
+
 /**
  * The look & layout knobs every screen reads: how round things are, how much room they get,
  * how wide cards are and how big page titles are. Built from [AppSettings] by [AurixTheme].
@@ -28,7 +31,7 @@ import java.io.File
 data class AurixUi(
     val corner: Float = 1f,
     val density: Float = 1f,
-    val cardWidth: Dp = 152.dp,
+    val cardWidth: Dp = 152.dp * COVER_SCALE,
     val titleSize: TitleSize = TitleSize.LARGE,
     val reduceMotion: Boolean = false,
     /** Covers' and buttons' shapes (1.7.7, Icons & shapes). */
@@ -54,8 +57,8 @@ data class AurixUi(
     /** A key: header buttons, chips, the lit tab. */
     val key: RoundedCornerShape get() = shape(11.dp)
 
-    /** The standard cover size in a song row (15% under the old 48dp): one token, used by the shared rows. */
-    val rowCover: Dp = 41.dp
+    /** The standard cover size in a song row: one token, used by the shared rows. */
+    val rowCover: Dp = 33.dp
 
     /** A song's cover in a list (was [smallArt]). */
     val songArt: androidx.compose.ui.graphics.Shape get() = CoverShapes.of(songShape, r(7.dp))
@@ -81,7 +84,7 @@ data class AurixUi(
         fun from(s: AppSettings) = AurixUi(
             corner = s.shapes.cornerScale ?: s.corners.scale,
             density = s.uiDensity.scale,
-            cardWidth = s.cardSize.widthDp.dp,
+            cardWidth = s.cardSize.widthDp.dp * COVER_SCALE,
             titleSize = s.titleSize,
             reduceMotion = s.reduceMotion,
             songShape = s.shapes.songs,

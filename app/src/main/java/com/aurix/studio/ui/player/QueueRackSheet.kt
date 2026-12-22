@@ -59,7 +59,7 @@ internal fun QueueRackContent(rows: List<RackRow>, onPlay: (Long) -> Unit, onRem
                     Modifier.fillMaxWidth().clip(LocalUi.current.key).clickable(role = Role.Button) { onPlay(r.id) }.testTag("rack-${r.id}").padding(vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    r.playing?.let { Artwork(LocalContainer.current.covers.art(it), Modifier.size(52.dp), shape = LocalUi.current.songArt) }
+                    r.playing?.let { Artwork(LocalContainer.current.covers.art(it), Modifier.size(42.dp), shape = LocalUi.current.songArt) }
                     Column(Modifier.weight(1f)) {
                         Text(r.title.ifBlank { tr(R.string.queue) }, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(r.song, style = MaterialTheme.typography.bodySmall, color = faint, maxLines = 1, overflow = TextOverflow.Ellipsis)

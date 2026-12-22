@@ -29,6 +29,41 @@ class DjBlendAppTest {
     /** As bands play: the speed goes up and down by 2 % through each song, so that no one tempo fits it. */
     @Test fun songsWhoseSpeedWandersStayTogetherToo() = set(0.02, mostMs = 35.0)
 
+    /** The next songs split into their layers and handed over on the live decks: on time, nothing missing, the player in step. */
+    @Test fun theDecksMixSongsInLayers() {
+        assumeTrue("live test: run with record=true", InstrumentationRegistry.getArguments().getString("record") == "true")
+        app.startActivity(Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        c.settings.setOnboarded(true)
+        Thread.sleep(5_000)
+        val songs = listOf(96.0, 100.0, 98.0, 95.0).mapIndexed { i, bpm -> MadeSongs.song(app, "Deck $i", bpm, listOf(220.0, 246.9)[i % 2], i + 20) }
+        kotlinx.coroutines.runBlocking { for (s in songs) c.mixTempo.measure(s.id, network = false, edges = true, key = true, wave = true, beats = true) }
+        onMain { PlaybackServices.mixForTest?.decksOn = true; c.player.playDjSet(songs, QueueSource(QueueKind.PLAYLIST, "Deck set")) }
+        val before = onMain { PlaybackServices.mixForTest?.decksPlayed ?: 0 }
+        val end = System.currentTimeMillis() + 12 * 60_000
+        var held = false; var loudest = FloatArray(8); var said: Any? = null
+        while (System.currentTimeMillis() < end) {
+            val ready = c.dj.decks.value
+            if (ready != said) { said = ready; Log.i(TAG, "decks $ready") }
+            // This phone in a computer is slow: the song waits near its end for the decks a real one has ready long before.
+            val left = onMain { c.player.player?.let { it.duration - it.currentPosition } ?: 0L }
+            if (!held && (ready?.ready ?: 0) == 0 && left in 1..70_000) { held = true; onMain { c.player.player?.pause() }; Log.i(TAG, "waiting for the decks") }
+            if (held && (ready?.ready ?: 0) > 0) { held = false; onMain { c.player.player?.play() } }
+            c.mixState.layers?.let { h -> loudest = FloatArray(8) { maxOf(loudest[it], h[it]) } }
+            if (onMain { PlaybackServices.mixForTest?.decksPlayed ?: 0 } > before) break
+            Thread.sleep(100)
+        }
+        val (off, late) = onMain { PlaybackServices.mixForTest?.lastDeck } ?: (null to -1L)
+        Log.i(TAG, "decks played ${onMain { PlaybackServices.mixForTest?.decksPlayed }}, the player $off ms off, $late frames late, layers ${loudest.map { "%.3f".format(it) }}")
+        Thread.sleep(3_000)
+        val on = onMain { c.player.player?.isPlaying }
+        onMain { c.player.player?.pause() }
+        assertTrue("a hand-over on the decks in twelve minutes", onMain { PlaybackServices.mixForTest?.decksPlayed ?: 0 } > before)
+        assertEquals("the music goes on", true, on)
+        assertTrue("the player took over in step: $off ms", off != null && Math.abs(off) <= 30)
+        assertTrue("frames that came late: $late", late in 0..4_410)
+        assertTrue("both songs' layers were heard: ${loudest.toList()}", loudest.take(4).count { it > 0.01f } >= 3 && loudest.drop(4).count { it > 0.01f } >= 3)
+    }
+
     /** How far apart two songs' beats really are (ms), from where they were made to be. */
     private fun apart(r: com.aurix.studio.playback.BeatReading): Double {
         fun at(id: String, ms: Long): Pair<Double, Double> {
@@ -51,7 +86,8 @@ class DjBlendAppTest {
         val songs = listOf(220.0, 246.9, 220.0).mapIndexed { i, root -> MadeSongs.song(app, "Set $i", bpm[i], root, i + 5, sway) }
         kotlinx.coroutines.runBlocking { for (s in songs) c.mixTempo.measure(s.id, network = false, edges = true, key = true, wave = true, beats = true) }
         for (s in songs) Log.i(TAG, "${s.title}: ${c.mixTempo.cached(s.id)} key ${c.mixTempo.key(s.id)?.name}")
-        onMain { c.player.playDjSet(songs, QueueSource(QueueKind.PLAYLIST, "Test set")) }
+        // The hand-overs of the DJ's own moves; the decks' have a test of their own.
+        onMain { PlaybackServices.mixForTest?.decksOn = false; c.player.playDjSet(songs, QueueSource(QueueKind.PLAYLIST, "Test set")); PlaybackServices.mixForTest?.decksOn = false }
         val end = System.currentTimeMillis() + 6 * 60_000
         var blends = 0
         var last: Pair<String, String>? = null

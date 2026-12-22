@@ -443,7 +443,7 @@ private fun DdKeptPlaylistsSheet(onDismiss: () -> Unit) {
                 val p = shown[i]
                 val on = PlaylistDownloads.keepKey(p.id) in s.behavior.keptPlaylists
                 Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Artwork(c.covers.art(p), Modifier.size(46.dp), LocalUi.current.smallArt, size = 120, placeholderIcon = AurixIcons.QueueMusic)
+                    Artwork(c.covers.art(p), Modifier.size(37.dp), LocalUi.current.smallArt, size = 120, placeholderIcon = AurixIcons.QueueMusic)
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         Text(p.title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)

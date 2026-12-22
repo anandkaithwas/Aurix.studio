@@ -103,6 +103,20 @@ class DjSequencerTest {
         println("cost: as given %.1f, as a set %.1f".format(given, ordered))
         assertTrue(ordered < given * 0.6)
     }
+    /** The same songs, another mood: a party goes for the fast ones first, Chill for the slow ones, and no two moods look for the same songs. */
+    @Test fun eachMoodHasItsOwnSpeedAndSongs() {
+        fun cost(p: DjPersonality, bpm: Double) = DjSequencer.step(t("s", 0), DjTrack("b", null, bpm, null, null), 0.5, 0.5, 1, 2, DjFlow.STEADY, p) -
+            DjSequencer.step(t("s", 0), DjTrack("b", null, bpm, null, null), 0.5, 0.5, 1, 2, DjFlow.STEADY, p).let { it - p.wPace * DjSequencer.paceGap(bpm, p.pace) }
+        assertTrue(cost(DjPersonality.PARTY, 128.0) < cost(DjPersonality.PARTY, 75.0))
+        assertTrue(cost(DjPersonality.CHILL, 75.0) < cost(DjPersonality.CHILL, 128.0))
+        assertEquals("Smooth takes them as they come", 0.0, cost(DjPersonality.SMOOTH, 170.0), 1e-9)
+        assertEquals(0.0, DjSequencer.paceGap(128.0, DjPersonality.PARTY.pace), 1e-9)
+        assertEquals(0.5, DjSequencer.paceGap(null, DjPersonality.PARTY.pace), 1e-9)
+        val all = DjPersonality.entries.flatMap { it.searches }
+        assertEquals(all.size, all.toSet().size)
+        assertTrue(all.all { "%" in it })
+    }
+
     @Test fun personalitiesSteerTheChoices() {
         // Two candidates identical in key, tempo and energy, differing only in artist: Smooth avoids the same
         // artist twice running; Desi (a medley of one film/artist) prefers it. The step costs must flip.

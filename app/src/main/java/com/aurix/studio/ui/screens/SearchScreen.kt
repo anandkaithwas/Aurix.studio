@@ -555,7 +555,7 @@ private fun TopResults(
                     }
                 }
                 else -> item("c:${f.name}") {
-                    ItemCarousel(items, open, cardWidth = if (f == SearchFilter.VIDEOS || f == SearchFilter.LIVE) 150.dp else 140.dp)
+                    ItemCarousel(items, open, cardWidth = if (f == SearchFilter.VIDEOS || f == SearchFilter.LIVE) 120.dp else 112.dp)
                 }
             }
         }
@@ -609,7 +609,7 @@ private fun TopCard(item: BrowseItem, onClick: () -> Unit, onPlay: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Artwork(
-            LocalContainer.current.covers.art(item), Modifier.size(82.dp), when (item) { is ArtistItem -> ui.artistArt; is SongItem -> ui.songArt; else -> ui.albumArt }, size = 544,
+            LocalContainer.current.covers.art(item), Modifier.size(66.dp), when (item) { is ArtistItem -> ui.artistArt; is SongItem -> ui.songArt; else -> ui.albumArt }, size = 544,
             placeholderIcon = if (item is ArtistItem) AurixIcons.Person else AurixIcons.Album,
         )
         Spacer(Modifier.width(16.dp))
@@ -680,7 +680,7 @@ fun ResultRow(item: BrowseItem, onLongClick: (() -> Unit)? = null, swipe: Boolea
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Artwork(
-            LocalContainer.current.covers.art(item), Modifier.size(48.dp),
+            LocalContainer.current.covers.art(item), Modifier.size(38.dp),
             when (item) { is ArtistItem -> ui.artistArt; is SongItem -> ui.songArt; else -> ui.albumArt }, size = 226,
             placeholderIcon = when (item) {
                 is ArtistItem -> AurixIcons.Person
