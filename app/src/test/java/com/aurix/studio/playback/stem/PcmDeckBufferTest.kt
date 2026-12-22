@@ -11,6 +11,7 @@ class PcmDeckBufferTest {
         override val rate: Int = 1_000,
         private val gate: CountDownLatch? = null,
     ) : StemSource {
+        override val totalFrames: Long = 64L
         override fun read(start: Long, frames: Int, mix: FloatArray, voice: FloatArray) {
             gate?.await(2, TimeUnit.SECONDS)
             for (i in 0 until frames) {
