@@ -140,19 +140,24 @@ class EdgeSilenceProcessor : BaseAudioProcessor() {
     override fun queueInput(inputBuffer: ByteBuffer) {
         val bytes = inputBuffer.remaining()
         if (bytes == 0) return
-        if (bypass) {
-            val frames = bytes / frameBytes
-            replaceOutputBuffer(bytes).put(inputBuffer).flip()
-            position += frames
-            leading = false
-            heldBytes = 0
-            return
-        }
         // The queue changed: the same song, in the timeline as it is now (what follows it, and how long it is).
         newTimeline?.let { tl ->
             newTimeline = null
             timeline = tl.takeIf { !it.isEmpty }
             identify()
+        }
+        if (bypass) {
+            var skipped = bytes / frameBytes
+            replaceOutputBuffer(bytes).put(inputBuffer).flip()
+            while (skipped > 0) {
+                if (periodFrames > 0 && position >= periodFrames) songEnded()
+                val n = if (periodFrames > 0) minOf(skipped.toLong(), (periodFrames - position).coerceAtLeast(1)).toInt() else skipped
+                position += n
+                skipped -= n
+            }
+            leading = false
+            heldBytes = 0
+            return
         }
         // Held-back silence may go out ahead of this buffer.
         val out = replaceOutputBuffer(bytes + heldBytes)
