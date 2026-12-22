@@ -67,4 +67,31 @@ class PcmDeckBufferTest {
             assertEquals(0.8f, voice[0], 0.0001f)
         }
     }
+
+    @Test fun seekStartsAtTheRequestedSourceFrameAndStopsAtEof() {
+        PcmDeckBuffer(NumberedSource(), capacityFrames = 32, chunkFrames = 8, startFrame = 60L).use { deck ->
+            awaitBuffered(deck, 4)
+            val mix = FloatArray(16)
+            val voice = FloatArray(16)
+            assertEquals(4, deck.read(8, mix, voice))
+            assertEquals(60f, mix[0], 0f)
+            assertEquals(-63f, mix[7], 0f)
+            assertTrue(deck.isEnded)
+            assertTrue(mix.slice(8 until 16).all { it == 0f })
+        }
+    }
+
+    @Test fun deckResamplesBothPlanesToTheRequestedSinkRate() {
+        PcmDeckBuffer(NumberedSource(), outputRate = 2_000, capacityFrames = 32, chunkFrames = 8).use { deck ->
+            assertEquals(2_000, deck.sampleRate)
+            awaitBuffered(deck, 8)
+            val mix = FloatArray(16)
+            val voice = FloatArray(16)
+            assertEquals(8, deck.read(8, mix, voice))
+            assertEquals(0f, mix[0], 0f)
+            assertEquals(0.5f, mix[2], 0.0001f)
+            assertEquals(0.05f, voice[2], 0.0001f)
+        }
+    }
+
 }
