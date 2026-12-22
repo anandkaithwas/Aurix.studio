@@ -24,6 +24,7 @@ class PcmDeckBuffer(
 ) : AutoCloseable {
     private val source: StemSource = if (outputRate == source.rate) source else ResampledStemSource(source, outputRate)
     private val capacity = capacityFrames.also {
+        require(chunkFrames > 0) { "chunkFrames must be positive" }
         require(it >= chunkFrames * 2) { "capacityFrames must hold at least two producer chunks" }
     }
     private val mixRing = FloatArray(capacity * CHANNELS)
