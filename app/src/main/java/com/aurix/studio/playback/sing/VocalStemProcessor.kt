@@ -248,12 +248,6 @@ class VocalStemProcessor(
     override fun queueInput(inputBuffer: ByteBuffer) {
         val bytes = inputBuffer.remaining()
         if (bytes == 0) return
-        if (bypass) {
-            val frameBytes = (if (float) 4 else 2) * channels
-            replaceOutputBuffer(bytes).put(inputBuffer).flip()
-            position += bytes / frameBytes
-            return
-        }
         val t0 = if (com.aurix.studio.playback.AudioDiagnostics.enabled) System.nanoTime() else 0L
         // The queue changed: the same song, in the timeline as it is now (what follows it, and how long it is).
         newTimeline?.let { tl ->
@@ -262,6 +256,17 @@ class VocalStemProcessor(
             identify()
         }
         val frameBytes = (if (float) 4 else 2) * channels
+        if (bypass) {
+            var skipped = bytes / frameBytes
+            replaceOutputBuffer(bytes).put(inputBuffer).flip()
+            while (skipped > 0) {
+                if (periodFrames > 0 && position >= periodFrames) advance()
+                val n = if (periodFrames > 0) minOf(skipped.toLong(), (periodFrames - position).coerceAtLeast(1)).toInt() else skipped
+                position += n
+                skipped -= n
+            }
+            return
+        }
         var frames = bytes / frameBytes
         val total = frames
         val out = replaceOutputBuffer(bytes)
