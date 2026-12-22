@@ -107,7 +107,7 @@ fun Artwork(
     url: String?,
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape(12.dp),
-    size: Int = 544,
+    size: Int = 462,  // 15% smaller than default 544 (544 * 0.85 = 462.4)
     placeholderIcon: ImageVector = AurixIcons.Song,
 ) {
     val scheme = MaterialTheme.colorScheme
