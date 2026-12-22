@@ -10,6 +10,9 @@ package com.aurix.studio.playback.stem
 interface StemSource {
     val rate: Int
 
+    /** Known source length in frames; null when the source is an open-ended stream. */
+    val totalFrames: Long? get() = null
+
     /** Reads [frames] frames beginning at absolute [start] into [mix] and [voice]. */
     fun read(start: Long, frames: Int, mix: FloatArray, voice: FloatArray)
 }
