@@ -6,12 +6,8 @@ import kotlin.math.floor
 import kotlin.math.pow
 import kotlin.math.sqrt
 
-/** A song's sound read from anywhere in it: the mix and, lined up with it, the voice alone (stereo, interleaved). */
-interface StemSource {
-    val rate: Int
-    /** [frames] frames from [start] on into [mix] and [voice]; silence before the start and after the end. */
-    fun read(start: Long, frames: Int, mix: FloatArray, voice: FloatArray)
-}
+/** Compatibility alias: Mashup and live DJ decks share the same seekable stem contract. */
+typealias StemSource = com.aurix.studio.playback.stem.StemSource
 
 /**
  * A run of a song at another speed and key: what's heard at each moment is wherever [sourceAt] says (mashup seconds to
