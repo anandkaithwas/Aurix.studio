@@ -16,6 +16,7 @@ import com.aurix.studio.playback.sing.PcmDecoder
 import com.aurix.studio.playback.sing.Resampler
 import com.aurix.studio.playback.sing.Separation
 import com.aurix.studio.playback.sing.StemStore
+import com.aurix.studio.playback.stem.PcmFileStemSource
 import com.aurix.studio.tr
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -35,9 +36,6 @@ import kotlinx.serialization.json.Json
 import java.io.BufferedOutputStream
 import java.io.File
 import java.io.IOException
-import java.io.RandomAccessFile
-import java.nio.ByteBuffer
-import java.nio.ByteOrder
 import kotlin.math.sqrt
 
 /** One of a mashup's two songs, as it's shown. */
@@ -271,7 +269,7 @@ class MashupMaker(private val c: AppContainer) {
     }
 
     /** What the plan needs to know of a song: where it's sung and how loud it is, bar by bar; and the gain that evens it out. */
-    private suspend fun shape(src: Files, l: Listened, grid: BarGrid, song: Song): Pair<MashupSong, Float> {
+    private suspend fun shape(src: PcmFileStemSource, l: Listened, grid: BarGrid, song: Song): Pair<MashupSong, Float> {
         val voice = FloatArray(grid.count)
         val energy = FloatArray(grid.count)
         val hook = runCatching { c.bestParts.startMs(song) }.getOrElse { if (it is CancellationException) throw it else null }
@@ -297,32 +295,7 @@ class MashupMaker(private val c: AppContainer) {
         return known to (LEVEL / loud).coerceIn(0.3f, 4f)
     }
 
-    /** A song on disk: its sound ([file]) and, lined up with it, its voice. */
-    private class Files(file: File, override val rate: Int, private val voices: StemStore.Reader) : StemSource, AutoCloseable {
-        private val channel = RandomAccessFile(file, "r").channel
-        override val totalFrames = channel.size() / 4
-        private var bytes = ByteBuffer.allocate(0).order(ByteOrder.LITTLE_ENDIAN)
-
-        override fun read(start: Long, frames: Int, mix: FloatArray, voice: FloatArray) {
-            java.util.Arrays.fill(mix, 0, frames * 2, 0f)
-            voices.read(start, frames, voice)
-            val a = maxOf(0L, start)
-            val b = minOf(totalFrames, start + frames)
-            if (b <= a) return
-            val need = ((b - a) * 4).toInt()
-            if (bytes.capacity() < need) bytes = ByteBuffer.allocate(need).order(ByteOrder.LITTLE_ENDIAN)
-            bytes.clear(); bytes.limit(need)
-            var at = a * 4
-            while (bytes.hasRemaining()) { val r = channel.read(bytes, at); if (r <= 0) break; at += r }
-            bytes.flip()
-            var i = ((a - start) * 2).toInt()
-            while (bytes.remaining() >= 2) mix[i++] = bytes.short / 32_768f
-        }
-
-        override fun close() { channel.close() }
-    }
-
-    companion object {
+        companion object {
         private const val TAG = "AurixMashup"
         /** Longer than this isn't a song (and wouldn't fit in memory). */
         private const val MAX_SECONDS = 15 * 60
