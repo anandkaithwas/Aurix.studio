@@ -611,6 +611,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             djMode = { c.dj.onNow },
             blendScale = { if (c.dj.onNow) c.settings.current.djPersonality.lengthScale else 1.0 },
         ).also { it.start() }
+        PlaybackServices.liveStemOutputRate = { stemMixer.outputSampleRate }
         PlaybackServices.attachStemDecks = { a, b, levelsA, levelsB ->
             stemMixer.setDecks(a, b, levelsA, levelsB)
             val active = stemMixer.isActive
@@ -945,6 +946,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // (each session has its own id now, so the two can't collide, #569).
         if (PlaybackServices.running == this::class.java) PlaybackServices.running = null
         PlaybackServices.attachStemDecks = null
+        PlaybackServices.liveStemOutputRate = null
         stemMixer.clearDecks()
         vocals.bypass = false
         looper.bypass = false
