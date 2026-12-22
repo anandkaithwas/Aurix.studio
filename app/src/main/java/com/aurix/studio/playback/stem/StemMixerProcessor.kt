@@ -81,7 +81,7 @@ class StemMixerProcessor(
         rate = inputAudioFormat.sampleRate
         channels = inputAudioFormat.channelCount
         encoding = inputAudioFormat.encoding
-        return if (channels == 2 && (encoding == C.ENCODING_PCM_16BIT || encoding == C.ENCODING_PCM_FLOAT)) {
+        return if (channels in 1..2 && (encoding == C.ENCODING_PCM_16BIT || encoding == C.ENCODING_PCM_FLOAT)) {
             inputAudioFormat
         } else AudioProcessor.AudioFormat.NOT_SET
     }
@@ -103,7 +103,7 @@ class StemMixerProcessor(
     override fun queueInput(inputBuffer: ByteBuffer) {
         val bytes = inputBuffer.remaining()
         if (bytes == 0) return
-        val frameBytes = if (encoding == C.ENCODING_PCM_FLOAT) 8 else 4
+        val frameBytes = (if (encoding == C.ENCODING_PCM_FLOAT) 4 else 2) * channels
         val frames = bytes / frameBytes
         val current = decks
         val a = current.a
@@ -135,13 +135,22 @@ class StemMixerProcessor(
             }
             val ag = current.aLevels
             val bg = current.bLevels
-            val samples = count * 2
-            for (i in 0 until samples) {
-                val aSample = (aMix[i] - aVoice[i]) * ag.music + aVoice[i] * ag.vocals
-                val bSample = (bMix[i] - bVoice[i]) * bg.music + bVoice[i] * bg.vocals
-                val mixed = softClip(aSample + bSample)
-                if (encoding == C.ENCODING_PCM_FLOAT) out.putFloat(mixed)
-                else out.putShort((mixed * 32767f).toInt().coerceIn(-32768, 32767).toShort())
+            for (frame in 0 until count) {
+                val i = frame * 2
+                val leftA = (aMix[i] - aVoice[i]) * ag.music + aVoice[i] * ag.vocals
+                val rightA = (aMix[i + 1] - aVoice[i + 1]) * ag.music + aVoice[i + 1] * ag.vocals
+                val leftB = (bMix[i] - bVoice[i]) * bg.music + bVoice[i] * bg.vocals
+                val rightB = (bMix[i + 1] - bVoice[i + 1]) * bg.music + bVoice[i + 1] * bg.vocals
+                val left = softClip(leftA + leftB)
+                val right = softClip(rightA + rightB)
+                val outLeft = if (channels == 1) (left + right) * 0.5f else left
+                if (encoding == C.ENCODING_PCM_FLOAT) {
+                    out.putFloat(outLeft)
+                    if (channels == 2) out.putFloat(right)
+                } else {
+                    out.putShort((outLeft * 32767f).toInt().coerceIn(-32768, 32767).toShort())
+                    if (channels == 2) out.putShort((right * 32767f).toInt().coerceIn(-32768, 32767).toShort())
+                }
             }
             remaining -= count
         }
