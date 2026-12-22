@@ -613,7 +613,11 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         ).also { it.start() }
         PlaybackServices.attachStemDecks = { a, b, levelsA, levelsB ->
             stemMixer.setDecks(a, b, levelsA, levelsB)
-            if (stemMixer.isActive) {
+            val active = stemMixer.isActive
+            vocals.bypass = active
+            looper.bypass = active
+            edges.bypass = active
+            if (active) {
                 if (::skipFade.isInitialized) skipFade.stop("Live stem decks attached")
                 if (::mix.isInitialized) mix.stopBlend()
             }
@@ -941,6 +945,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         if (PlaybackServices.running == this::class.java) PlaybackServices.running = null
         PlaybackServices.attachStemDecks = null
         stemMixer.clearDecks()
+        vocals.bypass = false
+        looper.bypass = false
+        edges.bypass = false
         lockScreen.stop()
         PlaybackServices.failForTest = null
         PlaybackServices.taskRemovedForTest = null
