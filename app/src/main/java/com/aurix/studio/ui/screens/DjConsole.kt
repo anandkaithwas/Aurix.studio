@@ -537,6 +537,14 @@ private fun EnergyPad(flow: DjFlow, picked: Boolean, lamp: Color, modifier: Modi
             drawPath(path, if (picked) lamp else Studio.QUIET, style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round))
         }
         Spacer(Modifier.height(6.dp))
-        Text(flow.label, style = MaterialTheme.typography.labelMedium, color = if (picked) Studio.INK else Studio.QUIET, textAlign = TextAlign.Center)
+        Text(
+            flow.label,
+            Modifier.fillMaxWidth(),
+            style = MaterialTheme.typography.labelMedium,
+            color = if (picked) Studio.INK else Studio.QUIET,
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
