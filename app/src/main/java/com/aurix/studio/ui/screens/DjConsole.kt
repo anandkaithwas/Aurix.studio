@@ -144,10 +144,8 @@ internal fun DjConsole(s: DjScreenState, act: DjScreenActions, live: DjLive, mod
 private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier: Modifier) {
     val ui = LocalUi.current
     val accent = MaterialTheme.colorScheme.primary
-    // Scale the whole console (controls, typography and decks) down together on phone screens.
-    val density = LocalDensity.current
-    val compactDensity = remember(density) { Density(density.density * 0.8f, density.fontScale * 0.8f) }
-    val consoleModifier = modifier.widthIn(max = 448.dp).fillMaxWidth(0.8f).padding(horizontal = 8.dp)
+    // Keep Compose constraints and density consistent on compact screens.
+    val consoleModifier = modifier.fillMaxWidth().widthIn(max = 448.dp).padding(horizontal = 8.dp)
     val first = remember(accent) { Studio.lamp(accent) }
     val second = remember(accent) { Studio.secondLamp(accent) }
     val other = s.onOtherDeck
@@ -155,8 +153,7 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
     val rightSong = if (s.leftPlays) other else s.current
     // Pick once per screen entry. Recomposition and playback updates never reshuffle the layout.
     val design = remember { DjConsoleDesign.entries.random() }
-    CompositionLocalProvider(LocalDensity provides compactDensity) {
-        Column(
+    Column(
             consoleModifier.clip(ui.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card)
                 .padding(if (design == DjConsoleDesign.NEON) 9.dp else 12.dp)
                 .testTag("aiDjConsole:${design.name}"),
@@ -182,7 +179,7 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
                     Energy(s, first, act)
                 }
                 DjConsoleDesign.STUDIO -> {
-                    Text("LIVE MIX / PERFORMANCE", style = MaterialTheme.typography.labelMedium, color = first)
+                    Text(tr(R.string.dj_console_live_mix_performance), style = MaterialTheme.typography.labelMedium, color = first)
                     Scope(live, if (s.leftPlays) first else second, Modifier.fillMaxWidth().height(48.dp))
                     DeckHeadings(s, leftSong, rightSong, first, second, live)
                     DeckPair(leftSong, rightSong, s, live, first, second, meterHeight = 72.dp)
@@ -192,7 +189,7 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
                     Energy(s, first, act)
                 }
                 DjConsoleDesign.NEON -> {
-                    Text("DUAL DECK / AURIX", style = MaterialTheme.typography.labelMedium, color = second)
+                    Text(tr(R.string.dj_console_dual_deck_aurix), style = MaterialTheme.typography.labelMedium, color = second)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Deck(leftSong, s.leftPlays || live.blending, s, live, first, false, Modifier.fillMaxWidth())
@@ -213,7 +210,6 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
                 }
             }
         }
-    }
 }
 
 /** Distinct physical console arrangements; the choice changes only when the AI DJ screen is entered. */
