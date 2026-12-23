@@ -4,6 +4,7 @@ import androidx.media3.common.C
 import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.audio.BaseAudioProcessor
 import androidx.media3.common.util.UnstableApi
+import com.aurix.studio.playback.Move
 import java.nio.ByteBuffer
 import kotlin.math.tanh
 
@@ -23,8 +24,8 @@ import kotlin.math.tanh
 class StemMixerProcessor(
     private val chunkFrames: Int = DEFAULT_CHUNK_FRAMES,
 ) : BaseAudioProcessor() {
-    data class Levels(val music: Float = 1f, val vocals: Float = 1f) {
-        fun safe() = Levels(music.coerceIn(0f, 2f), vocals.coerceIn(0f, 2f))
+    data class Levels(val music: Float = 1f, val vocals: Float = 1f, val bass: Float = 1f) {
+        fun safe() = Levels(music.coerceIn(0f, 2f), vocals.coerceIn(0f, 2f), bass.coerceIn(0f, 2f))
     }
 
     private data class Decks(
@@ -80,6 +81,8 @@ class StemMixerProcessor(
 
     /** Whether a live deck is installed in the output path. */
     val hasActiveDecks: Boolean get() = decks.a != null || decks.b != null
+    /** True when the outgoing and incoming live PCM decks are both installed. */
+    val hasTwoActiveDecks: Boolean get() = decks.a != null && decks.b != null
 
     /**
      * Latest measured stem activity. Call from the playback/planning thread, never queueInput().
@@ -125,6 +128,39 @@ class StemMixerProcessor(
         activityUnderflows = Long.MAX_VALUE
         lastPublishedUnderflows = (deckA?.underflowFrames ?: 0L) + (deckB?.underflowFrames ?: 0L)
     }
+
+    /**
+     * Apply one DJ handover frame to the two live decks. The caller is the MixEngine orchestration
+     * loop, never the audio callback. Deck A is outgoing; deck B is incoming.
+     *
+     * Verified vocal overlap is handled conservatively by ducking only the incoming vocal layer.
+     * BASS_SWAP exchanges the low-frequency component around the planned pivot while the full-band
+     * instrumental crossfade continues independently.
+     */
+    fun applyTransition(
+        move: Move?,
+        progress: Float,
+        pivot: Float,
+        incomingMusic: Float,
+        outgoingMusic: Float
+    ) {
+        val p = progress.coerceIn(0f, 1f)
+        val base = decks
+        val activity = activitySnapshot()
+        val vocalRisk = activity.vocalOverlapRisk()
+        val duck = if (vocalRisk != null && vocalRisk >= VOCAL_OVERLAP_DUCK_THRESHOLD) {
+            1f - MAX_INCOMING_VOCAL_DUCK * kotlin.math.sin(Math.PI * p).toFloat().coerceIn(0f, 1f)
+        } else 1f
+        val bassProgress = smoothStep(((p - (pivot - BASS_SWAP_WINDOW)) / (2f * BASS_SWAP_WINDOW)).coerceIn(0f, 1f))
+        val bassOut = if (move == Move.BASS_SWAP) 1f - bassProgress else 1f
+        val bassIn = if (move == Move.BASS_SWAP) bassProgress else 1f
+        setLevels(
+            Levels(outgoingMusic, 1f, bassOut),
+            Levels(incomingMusic, duck, bassIn)
+        )
+    }
+
+    private fun smoothStep(value: Float): Float = value * value * (3f - 2f * value)
 
     /** Change layer gains without replacing or restarting the decks. */
     fun setLevels(levelsA: Levels, levelsB: Levels) {
@@ -194,8 +230,9 @@ class StemMixerProcessor(
                 java.util.Arrays.fill(aMix, 0, count * 2, 0f)
                 java.util.Arrays.fill(aVoice, 0, count * 2, 0f)
             }
-            if (b != null) b.read(count, bMix, bVoice)
-            if (b == null) {
+            val incomingAudible = current.bLevels.music > 0f || current.bLevels.vocals > 0f || current.bLevels.bass > 0f
+            if (b != null && incomingAudible) b.read(count, bMix, bVoice)
+            if (b == null || !incomingAudible) {
                 java.util.Arrays.fill(bMix, 0, count * 2, 0f)
                 java.util.Arrays.fill(bVoice, 0, count * 2, 0f)
             }
@@ -207,10 +244,10 @@ class StemMixerProcessor(
                 val aMusicR = aMix[i + 1] - aVoice[i + 1]
                 val bMusicL = bMix[i] - bVoice[i]
                 val bMusicR = bMix[i + 1] - bVoice[i + 1]
-                val leftA = aMusicL * ag.music + aVoice[i] * ag.vocals
-                val rightA = aMusicR * ag.music + aVoice[i + 1] * ag.vocals
-                val leftB = bMusicL * bg.music + bVoice[i] * bg.vocals
-                val rightB = bMusicR * bg.music + bVoice[i + 1] * bg.vocals
+                val leftA = (aMusicL - aBassLeft) * ag.music + aBassLeft * ag.music * ag.bass + aVoice[i] * ag.vocals
+                val rightA = (aMusicR - aBassRight) * ag.music + aBassRight * ag.music * ag.bass + aVoice[i + 1] * ag.vocals
+                val leftB = (bMusicL - bBassLeft) * bg.music + bBassLeft * bg.music * bg.bass + bVoice[i] * bg.vocals
+                val rightB = (bMusicR - bBassRight) * bg.music + bBassRight * bg.music * bg.bass + bVoice[i + 1] * bg.vocals
 
                 // Estimate low-frequency energy from the instrumental planes. This is a telemetry
                 // measurement only; it does not apply an unrequested EQ change to the audio.
@@ -270,5 +307,8 @@ class StemMixerProcessor(
 
     companion object {
         private const val DEFAULT_CHUNK_FRAMES = 1024
+        private const val VOCAL_OVERLAP_DUCK_THRESHOLD = 0.45
+        private const val MAX_INCOMING_VOCAL_DUCK = 0.45f
+        private const val BASS_SWAP_WINDOW = 0.12f
     }
 }
