@@ -25,7 +25,10 @@ class DjBrainFacade(mixTempo: MixTempo) {
         outgoingId: String?,
         incomingId: String?,
         candidateIds: List<String> = emptyList()
-    ): List<DjSkillResult> = runtime.evaluateTransition(analysis.context(outgoingId, incomingId, candidateIds))
+    ): List<DjSkillResult> {
+        val context = analysis.context(outgoingId, incomingId, candidateIds)
+        return CapabilityId.entries.map { runtime.evaluate(it, context) }
+    }
 
     /** Rank candidates using the production queue scorer and the actual relative energy curve. */
     fun rankCandidates(
