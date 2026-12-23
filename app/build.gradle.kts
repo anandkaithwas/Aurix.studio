@@ -49,12 +49,30 @@ android {
         buildConfigField("String", "LASTFM_SECRET", "\"${localProps.getProperty("lastfm.secret", "")}\"")
     }
 
-    // Releases are signed with the key in keystore.properties (gitignored, with the .jks beside it).
-    // Without it — or with -PdebugSign — they fall back to the debug key so anyone can build.
+    // Local release builds may use the debug key for development. CI production releases must opt in
+    // explicitly and fail closed unless a complete, existing release keystore is configured.
     val keyProps = Properties().apply {
         rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
     }
+    val productionRelease = project.hasProperty("productionRelease")
     val useReleaseKey = keyProps.isNotEmpty() && !project.hasProperty("debugSign")
+
+    if (productionRelease) {
+        require(!project.hasProperty("debugSign")) {
+            "Production releases cannot be signed with the debug key (-PdebugSign is forbidden)."
+        }
+        require(useReleaseKey) {
+            "Production release requested, but keystore.properties is missing or empty."
+        }
+        listOf("storeFile", "storePassword", "keyAlias", "keyPassword").forEach { key ->
+            require(!keyProps.getProperty(key).isNullOrBlank()) {
+                "Production release keystore.properties is missing '$key'."
+            }
+        }
+        require(rootProject.file(keyProps.getProperty("storeFile")).isFile) {
+            "Production release keystore file does not exist."
+        }
+    }
     signingConfigs {
         if (useReleaseKey) create("release") {
             storeFile = rootProject.file(keyProps.getProperty("storeFile"))
