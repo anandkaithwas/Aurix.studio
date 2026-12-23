@@ -51,7 +51,7 @@ class StemMixerProcessor(
     init { require(chunkFrames > 0) }
 
     /** Whether a live deck is installed in the output path. */
-    val isActive: Boolean get() = decks.a != null || decks.b != null
+    val hasActiveDecks: Boolean get() = decks.a != null || decks.b != null
 
     /**
      * Attach or replace decks. Ownership and each deck's playhead remain with the caller: construct
