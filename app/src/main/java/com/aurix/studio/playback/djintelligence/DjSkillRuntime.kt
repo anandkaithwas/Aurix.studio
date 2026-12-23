@@ -178,7 +178,7 @@ class DjSkillRuntime {
             CapabilityId.IA_02 -> ready("Skip/replay feedback summarised",0.85,mapOf("skips" to c.recentSkips.toDouble(),"replays" to c.recentReplays.toDouble()))
             CapabilityId.IA_03 -> partial("Transition outcome counters are surfaced; a learning/update pipeline is still required",mapOf("accepted" to c.recentTransitionsAccepted.toDouble(),"rejected" to c.recentTransitionsRejected.toDouble()))
             CapabilityId.IA_04 -> partial("Confidence scale is calculated but is not yet applied to every automation control",mapOf("automationScale" to min(a?.bpmConfidence ?: 0.0,b?.bpmConfidence ?: 0.0)))
-            CapabilityId.IA_05 -> partial("Local reset/disable controls must be connected to the persisted personalisation store",l=mapOf("storage" to "local-only"))
+            CapabilityId.IA_05 -> result(id, SkillExecutionStatus.PARTIAL, 0.45, "Local reset/disable controls must be connected to the persisted personalisation store", labels = mapOf("storage" to "local-only"))
 
             CapabilityId.VD_01 -> if(a?.bpm!=null && a.videoAvailable) ready("Video cuts can align to measured beat grid",a.bpmConfidence) else missing("video and beat grid")
             CapabilityId.VD_02 -> if(c.videoRenderAvailable) partial("Renderer capability is reported; audio-reactive visual generation is not yet implemented") else result(id,SkillExecutionStatus.UNSUPPORTED,0.0,"Video render path unavailable")
