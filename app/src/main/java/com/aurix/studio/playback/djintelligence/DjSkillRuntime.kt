@@ -201,7 +201,7 @@ class DjSkillRuntime {
            !audioHeadroomDb.isFinite() || elapsedMs < 0) return false
         if(userEnergyTarget?.let{!it.isFinite() || it !in 0.0..1.0}==true || currentEnergy?.let{!it.isFinite() || it !in 0.0..1.0}==true) return false
         if(listOf(recentSkips,recentReplays,recentTransitionsAccepted,recentTransitionsRejected).any{it<0}) return false
-        return listOfNotNull(outgoing,incoming).all { t ->
+        return (listOfNotNull(outgoing, incoming) + candidates).all { t ->
             listOf(t.bpmConfidence,t.keyConfidence).all{it.isFinite() && it in 0.0..1.0} &&
             listOfNotNull(t.energy,t.vocalActivity,t.drumActivity,t.bassActivity,t.spectralLow,t.spectralMid,t.spectralHigh).all{it.isFinite() && it in 0.0..1.0} &&
             (t.bpm==null || (t.bpm.isFinite() && t.bpm in 30.0..300.0)) &&
