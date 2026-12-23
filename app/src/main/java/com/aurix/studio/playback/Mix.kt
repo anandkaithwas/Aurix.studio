@@ -112,6 +112,14 @@ class MixEngine(
     private val djMode: () -> Boolean = { false },
     /** How far the DJ personality stretches/cuts automatic blends (1 = as worked out); 1 unless DJ mode is on. */
     private val blendScale: () -> Double = { 1.0 },
+    /** True only when outgoing and incoming live PCM decks are installed in the main output processor. */
+    private val stemDecksReady: () -> Boolean = { false },
+    /**
+     * Applies the current DJ handover frame to live deck gains. Deck A is outgoing, deck B incoming.
+     * Called only from the MixEngine loop, never from the audio callback.
+     */
+    private val stemTransition: (move: Move?, progress: Float, pivot: Float, incoming: Float, outgoing: Float) -> Unit =
+        { _, _, _, _, _ -> },
 ) {
     /** Wakes the loop early (a skip-blend just started: its first steps can't wait out a long idle look). */
     private val wakes = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
@@ -765,6 +773,7 @@ class MixEngine(
     private fun prepared(): Long {
         val planned = plan ?: return abort("no plan", MixWhy.GLITCH)
         val t = tail ?: return abort("no tail", MixWhy.GLITCH)
+        if (stemDecksReady()) stemTransition(planned.move, 0f, planned.pivot, 0f, 1f)
         if (main.currentMediaItem?.mediaId != planned.fromId) return abort("song changed", MixWhy.SKIPPED)
         // 1.8.7: it can't go on as things are now. Repeat one switched on since it was planned (it moved on all the same),
         // or the song stopped (a playback error: the second player played on, muted, meanwhile).
@@ -834,6 +843,7 @@ class MixEngine(
     private fun syncing(): Long {
         val planned = plan ?: return abort("no plan", MixWhy.GLITCH)
         val t = tail ?: return abort("no tail", MixWhy.GLITCH)
+        if (stemDecksReady()) stemTransition(planned.move, 0f, planned.pivot, 0f, 1f)
         if (main.currentMediaItem?.mediaId != planned.fromId) return abort("song changed", MixWhy.SKIPPED)
         // 1.8.7: it can't go on as things are now. Repeat one switched on since it was planned (it moved on all the same),
         // or the song stopped (a playback error: the second player played on, muted, meanwhile).
@@ -977,8 +987,9 @@ class MixEngine(
             return 10
         }
         // Hand over: the tail carries the ending song on; the main player moves to the next one, silent.
-        t.volume = 1f
-        main.volume = 0f
+        val stemRoute = stemDecksReady()
+        t.volume = if (stemRoute) 0f else 1f
+        main.volume = if (stemRoute) 1f else 0f
         // Automix: the next song's effects from its first frame, the seek's (in its own time, counted by its processor).
         p.fx?.second?.takeIf { it.ramps.isNotEmpty() }?.let { mainFx?.arm(it, p.inMs, afterNextFlush = true) }
         // #610: said before the seek (the player's listeners hear of the next song's loading from inside it).
@@ -1102,8 +1113,17 @@ class MixEngine(
             p.move != null -> MixMoves.fullScale(p.move, progress, p.pivot, curve())
             else -> curve().gains(progress)
         }
-        main.volume = incoming
-        t.volume = outgoing
+        if (stemDecksReady()) {
+            val effectiveMove = if (p.plain) Move.BLEND else p.move
+            stemTransition(effectiveMove, progress, p.pivot, incoming, outgoing)
+            // Live PCM decks are the audible A/B sources. The tail remains a timing reference;
+            // letting it through would duplicate the outgoing song on top of deck A.
+            main.volume = 1f
+            t.volume = 0f
+        } else {
+            main.volume = incoming
+            t.volume = outgoing
+        }
         if (main.isPlaying) lastProgress = progress
         state.blend.value = BlendNow(p.fromId, p.toId, progress)
         if (t.isPlaying) sync?.let { steer(it, p, t, progress) }
@@ -1275,6 +1295,18 @@ class MixEngine(
         state.carrying.value = null
         // Stopped mid-blend, the next song jumps to full volume: its bar no longer grows in.
         if (phase == Phase.BLENDING) state.into.value = null
+        plan?.let { p ->
+            if (stemDecksReady()) {
+                val incomingOwnsPlayback = main.currentMediaItem?.mediaId == p.toId
+                stemTransition(
+                    if (p.plain) Move.BLEND else p.move,
+                    if (incomingOwnsPlayback) 1f else 0f,
+                    p.pivot,
+                    if (incomingOwnsPlayback) 1f else 0f,
+                    if (incomingOwnsPlayback) 0f else 1f
+                )
+            }
+        }
         tail?.let { runCatching { it.release() } }
         tail = null
         shifter = null
