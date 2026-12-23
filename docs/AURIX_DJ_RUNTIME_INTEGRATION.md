@@ -18,7 +18,7 @@ The canonical registry currently contains **99 capability IDs** across 17 famili
 
 `DjAnalysisContextFactory` converts cached `MixTempo` analysis into `DjTrackSnapshot`. It does not scan, decode, fetch network data or invent missing measurements.
 
-`DjMixBrain` evaluates the outgoing/incoming pair. `PlaybackService.currentDjAssessment()` caches the decision per handover and supplies the beat-sync approval to the existing `MixEngine` planning callback. DJ mode therefore still uses the existing crossfade engine; the new brain only gates beat matching when both tempo distance and beat-grid confidence pass.
+`DjMixBrain` evaluates the outgoing/incoming pair. `PlaybackService.currentDjAssessment()` caches the decision per handover and supplies beat-sync approval to the existing `MixEngine` planning callback. In the `DjMoves` path, a rejected cross-deck sync gate withholds the incoming deck's tempo/beat grid; the existing planner can still choose an outgoing-only echo or filter fallback, but cannot create a beat-matched bass swap. DJ mode continues to use the existing crossfade engine.
 
 ## Safety and thread boundary
 
