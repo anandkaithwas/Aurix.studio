@@ -34,6 +34,13 @@ class DjCapabilityRegistryTest {
         assertTrue(decision.reason.contains("Realtime"))
     }
 
+    @Test fun modelAndDeviceDependenciesRequireVerifiedAvailability() {
+        val spec = DjCapabilityRegistry.get(CapabilityId.ST_02)
+        val request = CapabilityRequest(CapabilityId.ST_02, 0.9f, 10, requiresModel = true)
+        assertFalse(DefaultDjCapabilityPolicy().decide(request, spec).allowed)
+        assertTrue(DefaultDjCapabilityPolicy().decide(request.copy(dependencyAvailable = true), spec).allowed)
+    }
+
     @Test fun invalidConfidenceIsRejected() {
         val request = CapabilityRequest(CapabilityId.MI_01, Float.NaN, 1)
         val decision = DefaultDjCapabilityPolicy().decide(request, DjCapabilityRegistry.get(request.capability))
