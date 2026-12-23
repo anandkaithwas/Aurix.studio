@@ -161,7 +161,7 @@ import kotlin.math.abs
  * The app's screen. Declared in the manifest as [AurixActivity], so that ".MainActivity" can be the classic app-icon
  * alias (#20) and home-screen icons made before stay valid.
  */
-/** How .prismlook files are sent (a zip: the Look's code and any photos or font it carries). */
+/** How .aurixlook files are sent (a zip: the Look's code and any photos or font it carries). */
 private const val LOOK_MIME = "application/zip"
 
 open class MainActivity : ComponentActivity() {
@@ -329,7 +329,7 @@ open class MainActivity : ComponentActivity() {
             container.blends.pending.value = blendCode
             return Uri.parse("prism://blends")
         }
-        // A Look (1.7.3): a code in a message, or a .prismlook file sent or opened. Shown first, with Apply and Save.
+        // A Look: a code in a message, or a .aurixlook file sent or opened (legacy .prismlook accepted). Shown first, with Apply and Save.
         val lookCode = if (intent?.action == Intent.ACTION_SEND) com.aurix.studio.data.looks.LookCode.findIn(intent.getStringExtra(Intent.EXTRA_TEXT)) else null
         if (lookCode != null) {
             container.looks.decode(lookCode)?.let { container.looks.pending.value = it }
@@ -362,7 +362,7 @@ open class MainActivity : ComponentActivity() {
         return linkOf(intent)
     }
 
-    /** A .prismlook file sent to Prism or opened with it. */
+    /** A .aurixlook file sent to Aurix or opened with it (legacy .prismlook also accepted). */
     private fun lookFile(intent: Intent?): Uri? {
         val uri = when (intent?.action) {
             Intent.ACTION_SEND -> androidx.core.content.IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
@@ -373,7 +373,12 @@ open class MainActivity : ComponentActivity() {
         val name = runCatching {
             contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
         }.getOrNull() ?: uri.lastPathSegment
-        return uri.takeIf { name?.endsWith("." + com.aurix.studio.data.looks.LookStore.FILE_EXTENSION, ignoreCase = true) == true || type == LOOK_MIME }
+        val lower = name?.lowercase()
+        return uri.takeIf {
+            lower?.endsWith("." + com.aurix.studio.data.looks.LookStore.FILE_EXTENSION) == true ||
+                lower?.endsWith(".prismlook") == true ||
+                type == LOOK_MIME
+        }
     }
 
     private fun linkOf(intent: Intent?): Uri? = when (intent?.action) {

@@ -185,7 +185,7 @@ internal fun NameDialog(title: String, label: String, initial: String, onDismiss
 }
 
 /**
- * Sharing a Look: its QR code to scan, its code as text, or a .prismlook file. Codes leave out photos and your own font;
+ * Sharing a Look: its QR code to scan, its code as text, or a .aurixlook file. Codes leave out photos and your own font;
  * a file can carry them, if you tick them.
  */
 @Composable
