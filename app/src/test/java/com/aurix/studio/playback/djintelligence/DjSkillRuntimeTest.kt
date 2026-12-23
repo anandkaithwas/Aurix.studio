@@ -48,6 +48,12 @@ class DjSkillRuntimeTest {
             }
     }
 
+    @Test fun orchestrationContractsRemainPartialUntilEndToEndGovernanceExists() {
+        listOf(CapabilityId.OR_01, CapabilityId.OR_02, CapabilityId.OR_03).forEach { id ->
+            assertEquals(id.toString(), SkillExecutionStatus.PARTIAL, runtime.evaluate(id, DjSkillContext()).status)
+        }
+    }
+
     @Test fun missingAnalysisIsNeverInvented() {
         val r = runtime.evaluate(CapabilityId.MI_01, DjSkillContext(outgoing = DjTrackSnapshot("a")))
         assertEquals(SkillExecutionStatus.NEEDS_ANALYSIS, r.status)
