@@ -80,10 +80,10 @@ Each treatment must be capability-gated and have a safe clean-blend fallback.
 
 ## Implementation sequence
 
-1. Extract an AURIX-native transition model and pure gain-envelope processor, with deterministic unit tests.
-2. Wire the model into the existing two-deck playback path without changing deck lifecycle behaviour.
-3. Make AI DJ deck handovers consume the same transition intent and envelope.
-4. Replace the inherited preset sheet with Transition Studio and shared curve previews.
+1. **Implemented:** Add the pure AURIX gain-envelope processor, compatibility mapping and deterministic unit tests.
+2. **Implemented:** Route ordinary two-player crossfades through the native envelope without changing deck lifecycle behaviour.
+3. **Implemented, pending CI/device validation:** Route the AI DJ's duplicate-source deck-to-main handover through the shared linear envelope. Linear amplitude exchange is intentional here because both outputs are the same incoming recording; equal-power would create a correlated-signal level bump.
+4. **Next:** Replace the inherited preset sheet with Transition Studio and shared curve previews.
 5. Add adaptive analysis and treatment selection incrementally, with feature-gated fallbacks.
 6. Validate on-device: headphones and speaker output, short/long tracks, low-end Android, buffering, seek/skip and repeated transitions.
 
