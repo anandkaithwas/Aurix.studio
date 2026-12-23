@@ -15,7 +15,7 @@ class DjSkillRuntimeIntegrationTest {
         )
 
     @Test fun everyCanonicalSkillHasAnExplicitRuntimeDecision() {
-        assertEquals(83, CapabilityId.entries.size)
+        assertEquals(99, CapabilityId.entries.size)
         CapabilityId.entries.forEach { id ->
             val result = runtime.evaluate(id, DjSkillContext(
                 outgoing = track("a", 120.0, "8A", 0.4),
