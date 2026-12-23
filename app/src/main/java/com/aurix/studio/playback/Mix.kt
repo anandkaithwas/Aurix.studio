@@ -1145,7 +1145,14 @@ class MixEngine(
         state.blend.value = BlendNow(p.fromId, p.toId, progress)
         if (t.isPlaying) sync?.let { steer(it, p, t, progress) }
         if (progress >= 1f || ended) {
-            if (stemDecksReady(p.fromId, p.toId)) stemTransitionFinished(p.fromId, p.toId)
+            if (stemDecksReady(p.fromId, p.toId)) {
+                // A decoder ending can terminate the timing blend before its clock reaches 1.0.
+                // Complete the audible stem handover before promoting deck B to the new deck A.
+                stemTransition(if (p.plain) Move.BLEND else p.move, 1f, p.pivot, 1f, 0f)
+                main.volume = 1f
+                t.volume = 0f
+                stemTransitionFinished(p.fromId, p.toId)
+            }
             t.release()
             tail = null
             state.carrying.value = null
