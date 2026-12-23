@@ -110,7 +110,9 @@ data class CapabilityRequest(
     val confidence: Float,
     val priority: Int,
     val requiresRealtime: Boolean = false,
-    val requiresModel: Boolean = false
+    val requiresModel: Boolean = false,
+    /** True only after the required model/device route has been verified on this device. */
+    val dependencyAvailable: Boolean = false
 )
 
 data class CapabilityDecision(
@@ -161,7 +163,7 @@ class DefaultDjCapabilityPolicy : DjCapabilityPolicy {
         if (request.requiresRealtime) {
             return CapabilityDecision(request, false, "Realtime audio callbacks may only consume prepared, bounded data")
         }
-        if (request.requiresModel && spec.status == CapabilityStatus.MODEL_OR_DEVICE_DEPENDENCY) {
+        if ((request.requiresModel || spec.status == CapabilityStatus.MODEL_OR_DEVICE_DEPENDENCY) && !request.dependencyAvailable) {
             return CapabilityDecision(request, false, "Required model or device capability is unavailable")
         }
         if (spec.status == CapabilityStatus.IMPLEMENTATION_REQUIRED || spec.status == CapabilityStatus.CONTRACT_DEFINED) {
