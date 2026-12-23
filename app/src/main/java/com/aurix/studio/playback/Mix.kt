@@ -848,7 +848,10 @@ class MixEngine(
     private fun syncing(): Long {
         val planned = plan ?: return abort("no plan", MixWhy.GLITCH)
         val t = tail ?: return abort("no tail", MixWhy.GLITCH)
-        if (stemDecksReady(p.fromId, p.toId)) stemTransition(planned.move, 0f, planned.pivot, 0f, 1f)
+        if (stemDecksReady(planned.fromId, planned.toId)) {
+            stemPrepareIncoming(planned.toId, planned.inMs)
+            stemTransition(if (planned.plain) Move.BLEND else planned.move, 0f, planned.pivot, 0f, 1f)
+        }
         if (main.currentMediaItem?.mediaId != planned.fromId) return abort("song changed", MixWhy.SKIPPED)
         // 1.8.7: it can't go on as things are now. Repeat one switched on since it was planned (it moved on all the same),
         // or the song stopped (a playback error: the second player played on, muted, meanwhile).
