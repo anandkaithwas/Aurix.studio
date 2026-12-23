@@ -9,6 +9,7 @@ data class DjMixAssessment(
     val incomingId: String,
     val skills: List<DjSkillResult>,
     val candidateScore: Double?,
+    /** Advisory only; DjMoves remains the transition-style executor. */
     val recommendedMove: String,
     val recommendedDurationMs: Long?,
     val shouldBeatMatch: Boolean,
@@ -29,39 +30,33 @@ class DjMixBrain(
         val moveSkill = runtime.evaluate(CapabilityId.TR_01, context)
         val durationSkill = runtime.evaluate(CapabilityId.TR_03, context)
         val tempoSkill = runtime.evaluate(CapabilityId.BS_01, context)
-        val syncGateSkill = runtime.evaluate(CapabilityId.BS_06, context)
+        val syncGate = runtime.evaluate(CapabilityId.BS_06, context)
         val vocalSkill = runtime.evaluate(CapabilityId.EQ_02, context)
-        val peakSkill = runtime.evaluate(CapabilityId.AQ_02, context)
-        val headroomSkill = runtime.evaluate(CapabilityId.AQ_03, context)
+        val safetySkill = runtime.evaluate(CapabilityId.AQ_02, context)
         val cpuSkill = runtime.evaluate(CapabilityId.OR_02, context)
 
         val move = moveSkill.labels["move"] ?: "SAFE_BLEND"
         val duration = durationSkill.parameters["durationMs"]?.toLong()
-        val tempoWithinLimit = tempoSkill.status == SkillExecutionStatus.READY &&
-            tempoSkill.parameters["withinLimit"] == 1.0
-        val syncConfidenceAccepted = syncGateSkill.status == SkillExecutionStatus.READY &&
-            syncGateSkill.parameters["allowSync"] == 1.0
-        val shouldBeatMatch = tempoWithinLimit && syncConfidenceAccepted
-
-        val peakKnownAndSafe = peakSkill.status == SkillExecutionStatus.READY &&
-            peakSkill.parameters["gainReductionNeeded"] == 0.0
-        val headroomAvailable = headroomSkill.parameters["headroomDb"]?.let { it >= 1.0 } == true
-        val cpuAvailable = cpuSkill.parameters["cpuBudget"]?.let { it >= 0.10 } == true
-        val safeToAutomate = peakKnownAndSafe && headroomAvailable && cpuAvailable
-
-        val avoidVocals = vocalSkill.parameters["maskingRisk"]?.let { it >= 0.65 } ?: false
+        val tempoWithinLimit = tempoSkill.parameters["withinLimit"] == 1.0
+        val syncConfidenceApproved = syncGate.parameters["allowSync"] == 1.0
+        // Both the tempo relationship and the beat-grid confidence must pass.
+        val beatMatchAllowed = tempoWithinLimit && syncConfidenceApproved
+        val maskingRisk = vocalSkill.parameters["maskingRisk"]
+        // Missing spectral evidence is not evidence that vocal overlap is safe.
+        val avoidVocals = vocalSkill.status != SkillExecutionStatus.READY || (maskingRisk ?: 1.0) >= 0.65
+        val cpuBudget = cpuSkill.parameters["cpuBudget"] ?: context.availableCpuBudget
+        val safetyReady = safetySkill.status == SkillExecutionStatus.READY &&
+            context.audioHeadroomDb >= 1.0 && cpuBudget >= 0.10
         val candidateScore = skills.firstOrNull { it.id == CapabilityId.MI_06 }
             ?.parameters?.values?.maxOrNull()
 
         val explanations = buildList {
-            add("Transition move suggestion: $move.")
-            if (!tempoWithinLimit) add("Tempo relationship is outside the configured limit or lacks measured BPM; beat matching is disabled.")
-            if (tempoWithinLimit && !syncConfidenceAccepted) add("Beat-grid confidence is insufficient; do not force synchronization.")
-            if (avoidVocals) add("Measured midrange overlap is high; avoid vocal or melodic collision.")
-            if (!peakKnownAndSafe) add("Peak measurements are missing or require gain reduction; aggressive automation is not approved.")
-            if (!headroomAvailable) add("Output headroom is insufficient for additional transition processing.")
-            if (!cpuAvailable) add("Available CPU budget is insufficient for additional transition processing.")
-            if (outgoing?.camelotKey == null || incoming?.camelotKey == null) add("Key information is incomplete; harmonic compatibility remains advisory.")
+            add("Advisory transition move: $move; DjMoves selects and executes the actual move.")
+            if (!tempoWithinLimit) add("Tempo relationship is outside the configured limit; do not force beat matching.")
+            if (!syncConfidenceApproved) add("Beat-grid confidence is insufficient; cross-deck sync is disabled.")
+            if (avoidVocals) add("Vocal/midrange separation is not verified; avoid assuming overlap is safe.")
+            if (!safetyReady) add("Measured output headroom or CPU budget is insufficient for aggressive automation.")
+            if (outgoing?.camelotKey == null || incoming?.camelotKey == null) add("Key information is incomplete; harmonic score is advisory only.")
             if (candidateScore != null) add("Best candidate compatibility: %.2f.".format(candidateScore))
         }
 
@@ -72,9 +67,9 @@ class DjMixBrain(
             candidateScore = candidateScore,
             recommendedMove = move,
             recommendedDurationMs = duration,
-            shouldBeatMatch = shouldBeatMatch,
+            shouldBeatMatch = beatMatchAllowed,
             shouldAvoidVocalOverlap = avoidVocals,
-            safeToAutomate = safeToAutomate,
+            safeToAutomate = safetyReady,
             explanation = explanations
         )
     }
