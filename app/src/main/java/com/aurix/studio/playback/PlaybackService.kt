@@ -675,8 +675,19 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 if (!enabled) {
                     djStemCoordinator?.clear()
                 } else {
+                    // Re-deal the queued DJ set once per hour. Never change the incoming track while a
+                    // handover is being planned or heard; the refresh waits for a clean transition boundary.
+                    var refreshAt = SystemClock.elapsedRealtime() + DJ_AUTO_REFRESH_MS
                     while (isActive && c.dj.onNow) {
                         prepareDjStemPair()
+                        val now = SystemClock.elapsedRealtime()
+                        if (now >= refreshAt && !mix.blending && c.mixState.blend.value == null) {
+                            val changed = djNewSet()
+                            // Refresh the DJ analysis window too, so newly appended queue items are included.
+                            djAhead()
+                            android.util.Log.i("AurixDj", "hourly set refresh completed (reordered=$changed)")
+                            refreshAt = now + DJ_AUTO_REFRESH_MS
+                        }
                         delay(4_000L)
                     }
                 }
@@ -2987,22 +2998,22 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** The song a new set put first ([djNewSet]); [resequence] leaves it there. */
     private var djLead: String? = null
 
-    private fun djNewSet() {
-        if (!c.dj.onNow || player.shuffleModeEnabled) return
+    private fun djNewSet(): Boolean {
+        if (!c.dj.onNow || player.shuffleModeEnabled) return false
         val cur = player.currentMediaItemIndex
-        if (cur == C.INDEX_UNSET) return
+        if (cur == C.INDEX_UNSET) return false
         val queued = player.queuedTest(c.queue.userQueued.value, (cur + 1 until player.mediaItemCount).toList())
         var base = cur + 1
         while (base < player.mediaItemCount && queued(base)) base++
         val autoplay = c.queue.autoplayStart.value.takeIf { it > 0 } ?: Int.MAX_VALUE
         val limit = if (base < autoplay) minOf(autoplay, player.mediaItemCount) else player.mediaItemCount
         val end = minOf(limit, base + 1 + DJ_WINDOW)
-        if (end - base < 2) return
+        if (end - base < 2) return false
         val items = (base until end).map { player.getMediaItemAt(it) }
         val window = items.mapIndexed { i, item -> if (c.mixTempo.keyed(item.mediaId)) djTrack(item, id = i.toString()) else null }
         val start = djTrack(player.getMediaItemAt(base - 1))
-        val desired = DjSequencer.newSet(start, window, c.settings.current.djFlow, java.util.Random(), c.settings.current.djPersonality) ?: return
-        if (desired == items.indices.toList()) return
+        val desired = DjSequencer.newSet(start, window, c.settings.current.djFlow, java.util.Random(), c.settings.current.djPersonality) ?: return false
+        if (desired == items.indices.toList()) return false
         android.util.Log.d("AurixDj", "new set: ${items[desired.first()].mediaId} next (was ${items.first().mediaId})")
         djLead = items[desired.first()].mediaId
         djMoving = true
@@ -3011,9 +3022,14 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         } finally {
             djMoving = false
         }
+        // A new next track invalidates the old identity-bound deck pair. Detach it before preparing
+        // the exact replacement pair; MixEngine otherwise safely uses its ordinary DJ transition.
+        djStemCoordinator?.clear()
         // Shuffling picks a different next song.
         prefetchNext()
         scheduleSave()
+        prepareDjStemPair()
+        return true
     }
 
     /**
@@ -3900,6 +3916,8 @@ private const val DJ_SEGMENT_LATE_SEEK_LIMIT_MS = 1_500L
 private const val DJ_WINDOW = 40
 /** How long DJ mode waits for more scans before putting the queue in order again. */
 private const val RESEQUENCE_GAP_MS = 1_500L
+/** DJ sets are automatically re-dealt hourly while DJ mode remains enabled. */
+private const val DJ_AUTO_REFRESH_MS = 60L * 60L * 1_000L
 /** How many songs ahead (in play order) Smart Shuffle places its picks among. */
 private const val SMART_LOOK_AHEAD = 12
 /** How many queued songs ahead are got ready (their loudness and edges). */
