@@ -15,9 +15,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -59,12 +57,14 @@ private val GROUND = Color(0xFF0B0A12)
 
 private const val WORD_MS = 420
 private const val BETWEEN_WORDS_MS = 140L
+private const val LOGO_AFTER_MS = 320L
 private const val HOLD_MS = 900L
+private val LOGO = 208.dp
 private const val LEAVE_MS = 320
 
 /**
- * "Welcome to Aurix.Studio." as the app opens: the mark grows in, the words rise one after another, and it all fades
- * into Home, which loads behind it all the while. A tap (or Back) goes straight there. [still], with motion reduced
+ * "Welcome to Aurix.Studio." as the app opens: the words rise one after another, the app's logo grows in under them, and it
+ * all fades into Home, which loads behind it all the while. A tap (or Back) goes straight there. [still], with motion reduced
  * (Lite mode reduces it too), the words just show for a moment.
  *
  * The words move whole, never letter by letter: Hindi, Arabic and others join their letters. Drawn inside the app's own
@@ -92,13 +92,13 @@ internal fun WelcomeMoment(still: Boolean, onDone: () -> Unit) {
 
     LaunchedEffect(words) {
         if (!still) {
-            launch { mark.animateTo(1f, tween(620, easing = FastOutSlowInEasing)) }
-            delay(180)
+            val logo = launch { delay(LOGO_AFTER_MS); mark.animateTo(1f, tween(620, easing = FastOutSlowInEasing)) }
             shown.map { word ->
                 val job = launch { word.animateTo(1f, tween(WORD_MS, easing = FastOutSlowInEasing)) }
                 delay(BETWEEN_WORDS_MS)
                 job
             }.forEach { it.join() }
+            logo.join()
         }
         delay(HOLD_MS)
         leave()
@@ -118,15 +118,6 @@ internal fun WelcomeMoment(still: Boolean, onDone: () -> Unit) {
             drawCircle(Brush.radialGradient(listOf(MARK[2].copy(alpha = 0.10f * mark.value), Color.Transparent), low, r), r, low)
         }
         Column(Modifier.padding(horizontal = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Image(
-                painterResource(R.drawable.ic_launcher_foreground), null,
-                Modifier.size(168.dp).graphicsLayer {
-                    alpha = mark.value
-                    val s = 0.82f + 0.18f * mark.value
-                    scaleX = s; scaleY = s
-                },
-            )
-            Spacer(Modifier.height(8.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally)) {
                 words.forEachIndexed { i, word ->
                     val brand = word.contains(BRAND)
@@ -143,6 +134,15 @@ internal fun WelcomeMoment(still: Boolean, onDone: () -> Unit) {
                     )
                 }
             }
+            // The mark's own drawing has a quarter of empty room around it: that's the space between it and the words.
+            Image(
+                painterResource(R.drawable.ic_launcher_foreground), null,
+                Modifier.size(LOGO).graphicsLayer {
+                    alpha = mark.value
+                    val s = 0.82f + 0.18f * mark.value
+                    scaleX = s; scaleY = s
+                },
+            )
         }
     }
 }

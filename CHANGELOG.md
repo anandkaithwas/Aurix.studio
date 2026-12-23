@@ -4,8 +4,11 @@
 
 What changed in each release. Older releases are described on the [Releases page](https://github.com/Yigder/Prism/releases).
 
-## Aurix.Studio, next
+## Aurix.Studio 1.9.0
 
+- **A crossfade made for its two songs.** A song that fades out by itself is no longer faded twice, a quiet intro gets room, and with two bass-heavy songs only one bass plays at a time. The Gentle curve keeps its loudness in the middle, and the player's bar shows the blend as it's played.
+- **The AI DJ has a skill book.** Eleven DJ skills are asked before each choice: which song comes next, how much of it plays, and how the two are mixed. Party moves on after about a minute; Chill lets a song play longer.
+- The app's logo is under the welcome message as the app opens.
 - **Suggestions in Hindi, Punjabi, Bhojpuri and Haryanvi only.** Home, Explore, moods, radios, autoplay, mixes, Smart Shuffle and Smart Downloads keep to these four languages, and Home has a shelf for each. Everything else plays when you search for it; your library, playlists and history are untouched.
 - Last.fm is the only outside account left to connect; the others are gone, with their sign-ins on the phone.
 

@@ -26,8 +26,8 @@ android {
         applicationId = "com.aurix.studio"
         minSdk = 26
         targetSdk = 36
-        versionCode = 71
-        versionName = "1.8.9"
+        versionCode = 72
+        versionName = "1.9.0"
         vectorDrawables { useSupportLibrary = true }
         // The name under the launcher icon; a side-by-side build (below) is called "Aurix Dev" so it can't be mistaken for Aurix.
         manifestPlaceholders["appLabel"] = "@string/app_name"
