@@ -22,14 +22,20 @@ class StemTransitionGainsTest {
 
     @Test fun verifiedVocalOverlapDucksOnlyIncomingVocals() {
         val gains = StemTransitionGains.calculate(Move.BLEND, 0.5f, 0.5f, 0.5f, 0.5f, 0.9)
-        assertEquals(1f, gains.outgoing.vocals, 0.0001f)
-        assertEquals(0.55f, gains.incoming.vocals, 0.0001f)
+        assertEquals(0.5f, gains.outgoing.vocals, 0.0001f)
+        assertEquals(0.275f, gains.incoming.vocals, 0.0001f)
     }
 
     @Test fun missingOrLowConfidenceVocalEvidenceNeverDucksVocals() {
         val missing = StemTransitionGains.calculate(Move.BLEND, 0.5f, 0.5f, 0.5f, 0.5f, null)
         val lowRisk = StemTransitionGains.calculate(Move.BLEND, 0.5f, 0.5f, 0.5f, 0.5f, 0.2)
-        assertEquals(1f, missing.incoming.vocals, 0.0001f)
-        assertEquals(1f, lowRisk.incoming.vocals, 0.0001f)
+        assertEquals(0.5f, missing.incoming.vocals, 0.0001f)
+        assertEquals(0.5f, lowRisk.incoming.vocals, 0.0001f)
+    }
+
+    @Test fun mutedIncomingDeckHasNoVocalOrMusicGainDuringPreroll() {
+        val gains = StemTransitionGains.calculate(Move.BLEND, 0f, 0.5f, 0f, 1f, null)
+        assertEquals(0f, gains.incoming.music, 0.0001f)
+        assertEquals(0f, gains.incoming.vocals, 0.0001f)
     }
 }
