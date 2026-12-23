@@ -195,7 +195,7 @@ class DjSkillRuntime {
 
             CapabilityId.OR_01 -> partial("All canonical skill handlers are registered; dependency-aware orchestration is still being integrated",mapOf("skillCount" to registered.size.toDouble()))
             CapabilityId.OR_02 -> partial("Measured CPU budget is surfaced; active resource governance is not yet enforced",mapOf("cpuBudget" to c.availableCpuBudget))
-            CapabilityId.OR_03 -> partial("Existing playback remains the fallback; per-capability fallback routing is not fully wired",l=mapOf("fallback" to "existing-playback"))
+            CapabilityId.OR_03 -> result(id, SkillExecutionStatus.PARTIAL, 0.45, "Existing playback remains the fallback; per-capability fallback routing is not fully wired", labels = mapOf("fallback" to "existing-playback"))
         }
     }
 
