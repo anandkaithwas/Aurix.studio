@@ -27,4 +27,4 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
       - name: Run focused DJ intelligence tests
-        run: ./gradlew :app:testDebugUnitTest --tests 'com.aurix.studio.playback.djintelligence.*' --no-daemon
+        run: ./gradlew :app:testDebugUnitTest --tests 'com.aurix.studio.playback.djintelligence.*' --tests 'com.aurix.studio.playback.stem.*' --no-daemon
