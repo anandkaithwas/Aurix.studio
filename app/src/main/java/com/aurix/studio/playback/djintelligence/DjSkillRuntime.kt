@@ -193,9 +193,9 @@ class DjSkillRuntime {
             CapabilityId.QA_04 -> ready("Device route capability surfaced",0.9,mapOf("cueOutput" to if(c.deviceHasCueOutput) 1.0 else 0.0))
             CapabilityId.QA_05 -> partial("Decision status and confidence are returned; evidence provenance is not yet populated for every capability")
 
-            CapabilityId.OR_01 -> ready("All canonical skills are orchestratable",1.0,mapOf("skillCount" to registered.size.toDouble()))
-            CapabilityId.OR_02 -> ready("CPU budget supplied to policy",1.0,mapOf("cpuBudget" to c.availableCpuBudget))
-            CapabilityId.OR_03 -> ready("Unavailable analysis uses explicit safe fallback",1.0,l=mapOf("fallback" to "existing-playback"))
+            CapabilityId.OR_01 -> partial("All canonical skill handlers are registered; dependency-aware orchestration is still being integrated",mapOf("skillCount" to registered.size.toDouble()))
+            CapabilityId.OR_02 -> partial("Measured CPU budget is surfaced; active resource governance is not yet enforced",mapOf("cpuBudget" to c.availableCpuBudget))
+            CapabilityId.OR_03 -> partial("Existing playback remains the fallback; per-capability fallback routing is not fully wired",l=mapOf("fallback" to "existing-playback"))
         }
     }
 
