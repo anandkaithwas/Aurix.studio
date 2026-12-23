@@ -613,6 +613,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             beatsOf = { id -> c.waves.beats(id) },
             djSegment = { id -> djSegments[id] },
             djMode = { c.dj.onNow },
+            djMood = { c.settings.current.djPersonality },
             blendScale = { if (c.dj.onNow) c.settings.current.djPersonality.lengthScale else 1.0 },
             decks = { from, to -> djDecks.ready(from, to) },
             buildDeckTail = { shift, decks -> buildTailPlayer(shift, normalizeGainDb, decks = decks) },
@@ -2785,7 +2786,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         val marker = if (!song.isLocal) runCatching { c.bestParts.automaticMs(song) }.getOrNull() else null
         val shape = withContext(Dispatchers.IO) { c.waves.shape(song.id) }
         if (!c.dj.onNow) return
-        val found = DjSegmentPlanner.pick(marker, shape, c.mixTempo.cached(song.id), duration)
+        val tempo = c.mixTempo.cached(song.id)
+        val length = DjSkillBook.ask(DjTask.EXCERPT, DjScene(c.settings.current.djPersonality, c.settings.current.djFlow)).excerptMs(tempo)
+        val found = DjSegmentPlanner.pick(marker, shape, tempo, duration, length)
         val position = if (playing()) player.currentPosition else 0L
         val segment = if (position > DJ_SEGMENT_LATE_SEEK_LIMIT_MS) DjSegmentPlanner.whilePlaying(found, djSegments[song.id], position, duration) else found
         if (segment != null) {

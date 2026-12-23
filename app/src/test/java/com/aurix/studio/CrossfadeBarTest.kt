@@ -90,15 +90,23 @@ class CrossfadeBarTest {
 
     @Test fun eachCurveHasItsOwnShape() {
         val mid = { c: CrossfadeCurve -> BlendShape.of("a", 221_000, ending, null, c)!!.let { it.height((it.outFrom + it.outTo) / 2) } }
-        // Half way: Smooth still holds (cos 45° ≈ 0.71), Straight and Gentle are at half, DJ cut is at its swap.
+        // Half way: Smooth and Gentle still hold (cos 45° ≈ 0.71), Straight is at half, DJ cut is at its swap.
         assertEquals(0.707f, mid(CrossfadeCurve.EQUAL_POWER), 0.01f)
         assertEquals(0.5f, mid(CrossfadeCurve.LINEAR), 0.01f)
-        assertEquals(0.5f, mid(CrossfadeCurve.S_CURVE), 0.01f)
+        assertEquals(0.707f, mid(CrossfadeCurve.S_CURVE), 0.01f)
         // A quarter in: DJ cut is still at full, Gentle has barely moved, Straight is at three quarters.
         val quarter = { c: CrossfadeCurve -> BlendShape.of("a", 221_000, ending, null, c)!!.let { it.height(it.outFrom + (it.outTo - it.outFrom) / 4) } }
         assertEquals(1f, quarter(CrossfadeCurve.DJ_CUT), eps)
         assertEquals(0.75f, quarter(CrossfadeCurve.LINEAR), 0.01f)
-        assertEquals(0.844f, quarter(CrossfadeCurve.S_CURVE), 0.01f)
+        assertEquals(0.970f, quarter(CrossfadeCurve.S_CURVE), 0.01f)
+    }
+
+    /** The curve is bent for the pair ([com.aurix.studio.playback.PairBlend]): the bar shows it as it's heard. */
+    @Test fun theBarFollowsTheCurveAsItsPlayed() {
+        val pair = com.aurix.studio.playback.PairBlend(fade = 1f)
+        val s = BlendShape.of("a", 221_000, ending.copy(pair = pair), null, CrossfadeCurve.EQUAL_POWER)!!
+        assertEquals(pair.gains(CrossfadeCurve.EQUAL_POWER, 0.5f).second, s.height((s.outFrom + s.outTo) / 2), 1e-3f)
+        assertTrue("left up longer than the curve alone", s.height((s.outFrom + s.outTo) / 2) > 0.8f)
     }
 
     @Test fun theNextSongGrowsInOverTheBlend() {

@@ -89,6 +89,11 @@ for that reason, and a few depend on timing. Run a failed one again alone before
   `DeckMixer.kt`). `LiveDeckProcessor` plays that in the hand-over's second player; the main player is brought in step behind
   it. Where the decks aren't ready in time, the ordinary blend plays: a set never waits. The console's layer lamps show
   what's really heard.
+- What the AI DJ knows of DJing is its skill book (`playback/DjSkills.kt`): each `DjSkill` is a lesson in words and the same as
+  a rule. Every decision asks it afresh (`DjSkillBook.ask`): the set's order, how much of a song is played, the hand-over and
+  the decks' layers. Teach it by adding a skill there, with a test; one that knows too little about a song says nothing.
+- A crossfade is made for its two songs (`playback/PairBlend.kt`): the listener's curve, evened out for a song's own fade-out or
+  quiet intro, and one bass at a time where both have one. The player's bar draws the same (`BlendMark.pair`, `BlendIn.pair`).
 - A mood is more than a name: its recipe, its speed (`DjPersonality.pace`) and songs of its own (`SuggestLanguages.moodSet`).
 - Every Vibe of the app's own has its own page, light or dark, accent and type (`LookTest.everyVibeIsItsOwn`).
 - A mashup is made of two to ten songs. Mashup asks for the first song, then the second with suggestions (`playback/mashup/MashupPicks.kt`, ranked by

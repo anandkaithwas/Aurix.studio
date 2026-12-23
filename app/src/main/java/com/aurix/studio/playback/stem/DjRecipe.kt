@@ -43,6 +43,9 @@ class DjRecipe(val ending: List<Fader>, val next: List<Fader>, val echo: Fader, 
         for (i in 0 until Layer.COUNT) { out[i] = ending[i].at(x); out[Layer.COUNT + i] = next[i].at(x) }
     }
 
+    /** The same mix with the DJ's own sounds at [level] (0 … 1) of what they are. */
+    fun softer(level: Float): DjRecipe = if (level >= 1f) this else DjRecipe(ending, next, echo, cues.map { Cue(it.sound, it.from, it.to, it.level * level) })
+
     companion object {
         /** How many beats a mood takes over it. */
         fun beats(mood: DjPersonality): Int = when (mood) { SMOOTH -> 32; PARTY -> 16; RETRO -> 16; DESI -> 32; CHILL -> 48 }

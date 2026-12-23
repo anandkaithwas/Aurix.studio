@@ -5,8 +5,13 @@ import android.util.Log
 import com.aurix.studio.AppContainer
 import com.aurix.studio.data.model.Song
 import com.aurix.studio.playback.BeatClock
+import com.aurix.studio.playback.DjCall
+import com.aurix.studio.playback.DjDeck
 import com.aurix.studio.playback.DjPersonality
+import com.aurix.studio.playback.DjScene
 import com.aurix.studio.playback.DjSegment
+import com.aurix.studio.playback.DjSkillBook
+import com.aurix.studio.playback.DjTask
 import com.aurix.studio.playback.MixMoves
 import com.aurix.studio.playback.mashup.Stretch
 import com.aurix.studio.playback.sing.PcmDecoder
@@ -33,7 +38,7 @@ import java.nio.ByteOrder
 data class DeckProgress(val ready: Int, val of: Int, val working: Boolean)
 
 /** One song into another, ready for the decks. Times are ms; [startMs] is in the ending song. */
-class DeckReady internal constructor(val fromId: String, val toId: String, val mood: DjPersonality, private val set: DeckFiles, private val offByMs: Double) {
+class DeckReady internal constructor(val fromId: String, val toId: String, val mood: DjPersonality, private val set: DeckFiles, private val offByMs: Double, /** What the DJ's skills made of these two. */ val call: DjCall = DjCall.USUAL) {
     val startMs: Long = Math.round(set.timeline.startMs)
     val exactStartMs: Double get() = set.timeline.startMs
     val mixMs: Long = Math.round(set.timeline.mixMs)
@@ -168,7 +173,7 @@ class DjDecks(private val c: AppContainer, private val scope: CoroutineScope, /*
                 val r = scope.async { build(a, b, mood, folder(k)) }.also { building = it }.await()
                 if (r == null) failed += k else {
                     made[k] = r
-                    Log.i(TAG, "decks ready for ${a.id} -> ${b.id} in ${(System.nanoTime() - began) / 1_000_000} ms: $mood from ${r.startMs} ms for ${r.mixMs} ms, ${if (r.matched) "on the beat" else "without a common beat"}")
+                    Log.i(TAG, "decks ready for ${a.id} -> ${b.id} in ${(System.nanoTime() - began) / 1_000_000} ms: $mood from ${r.startMs} ms for ${r.mixMs} ms, ${if (r.matched) "on the beat" else "without a common beat"}, skills: ${r.call}")
                 }
             } catch (e: CancellationException) {
                 if (job?.isActive != true) throw e
@@ -216,13 +221,17 @@ class DjDecks(private val c: AppContainer, private val scope: CoroutineScope, /*
             val lengthA = lengthMs(uriA); val lengthB = lengthMs(uriB)
             val leave = leaves?.endMs?.toDouble()?.coerceAtMost(lengthA)
                 ?: ((ta?.lastSoundMs?.toDouble()?.takeIf { it in lengthA / 2..lengthA } ?: lengthA) - (ta?.fadeOutMs ?: 0L).coerceIn(0L, 12_000L))
+            val clockA = BeatClock.of(c.waves.beats(a.id), ta)
+            // The mood says how it mixes; what a DJ knows of two songs like these, how long and how loudly.
+            val call = DjSkillBook.ask(DjTask.LAYERS, DjScene(mood, c.settings.current.djFlow, asDeck(a.id), asDeck(b.id)))
+            val beats = call.beats(DjRecipe.beats(mood), clockA?.periodAt(leave - DeckTimeline.LONGEST_MS / 2), DeckTimeline.LONGEST_MS)
             val time = DeckTimeline.of(
-                BeatClock.of(c.waves.beats(a.id), ta), leave, lengthA, BeatClock.of(c.waves.beats(b.id), tb),
-                (comes?.startMs ?: (tb?.firstSoundMs ?: 0L).coerceIn(0, 10_000)).toDouble(), lengthB, DjRecipe.beats(mood),
+                clockA, leave, lengthA, BeatClock.of(c.waves.beats(b.id), tb),
+                (comes?.startMs ?: (tb?.firstSoundMs ?: 0L).coerceIn(0, 10_000)).toDouble(), lengthB, beats,
             ) ?: return@withContext null
             // Unknown keys count as clashing: better no two tunes at once than two that hurt.
             val clash = (MixMoves.clash(c.mixTempo.key(a.id), c.mixTempo.key(b.id)) ?: 1.0) >= 0.5
-            val recipe = if (time.matched) DjRecipe.of(mood, clash) else DjRecipe.apart(mood)
+            val recipe = (if (time.matched) DjRecipe.of(mood, clash) else DjRecipe.apart(mood)).softer(call.sounds)
             val ending = File(into, "ending"); val next = File(into, "next")
             var rate = 0
             var offBy = 0.0
@@ -237,9 +246,11 @@ class DjDecks(private val c: AppContainer, private val scope: CoroutineScope, /*
                 offBy = stretch.offBy * 1000.0 / src.rate
             }
             into.listFiles()?.forEach { if (it != ending && it != next) it.delete() }
-            DeckReady(a.id, b.id, mood, DeckFiles(time, recipe, rate, ending, next), offBy)
+            DeckReady(a.id, b.id, mood, DeckFiles(time, recipe, rate, ending, next), offBy, call)
         }
     }
+
+    private fun asDeck(id: String): DjDeck { val bpm = c.mixTempo.djBpm(id); return DjDeck(bpm, c.mixTempo.key(id), DjDeck.feel(c.mixTempo.djLoudness(id), bpm)) }
 
     private fun lengthMs(uri: Uri): Double = PcmDecoder(c.app, uri).use { it.totalFrames * 1000.0 / it.sampleRate }.also { if (it <= 0) throw IOException("no length") }
 

@@ -66,23 +66,25 @@ object DjSequencer {
         if (tracks.size < 2) return tracks
         val energy = energies(listOf(start) + tracks)
         val n = tracks.size
+        // What the DJ has been taught about each song after each other one: asked once a pair, as the search looks at them over and over.
+        val lessons = Array(n + 1) { a -> DoubleArray(n) { b -> if (a == b + 1) 0.0 else taught(trackOf(start, tracks, a - 1), tracks[b], flow, personality) } }
         // Greedy: each next song is the one that follows best from the last.
         val left = tracks.indices.toMutableList()
         val seq = ArrayList<Int>(n)
         var prev = -1
         while (left.isNotEmpty()) {
             val pos = seq.size + 1
-            val pick = left.minBy { i -> step(trackOf(start, tracks, prev), tracks[i], energyOf(energy, prev), energy[i + 1], pos, n, flow, personality) }
+            val pick = left.minBy { i -> step(trackOf(start, tracks, prev), tracks[i], energyOf(energy, prev), energy[i + 1], pos, n, flow, personality, lessons[prev + 1][i]) }
             seq += pick; left.remove(pick); prev = pick
         }
         // 2-opt: reverse any stretch that lowers the whole set's cost, until none does (a few passes at most). Steps
         // count squared, so one clash costs more than a few small compromises: a set is judged by its worst blends.
-        var best = total(start, tracks, seq, energy, flow, personality)
+        var best = total(start, tracks, seq, energy, flow, personality, lessons)
         repeat(6) {
             var improved = false
             for (i in 0 until n - 1) for (j in i + 1 until n) {
                 seq.subList(i, j + 1).reverse()
-                val c = total(start, tracks, seq, energy, flow, personality)
+                val c = total(start, tracks, seq, energy, flow, personality, lessons)
                 if (c < best - 1e-9) { best = c; improved = true } else seq.subList(i, j + 1).reverse()
             }
             if (!improved) return seq.map { tracks[it] }
@@ -115,7 +117,7 @@ object DjSequencer {
         val tracks = known.map { window[it]!! }
         val energy = energies(listOf(from) + tracks)
         val candidates = known.indices.filter { known[it] != 0 }
-            .sortedBy { k -> step(from, tracks[k], energy[0], energy[k + 1], 1, tracks.size, flow, personality) }
+            .sortedBy { k -> step(from, tracks[k], energy[0], energy[k + 1], 1, tracks.size, flow, personality, taught(from, tracks[k], flow, personality)) }
         val better = candidates.take(maxOf(1, (candidates.size + 1) / 2))
         val lead = tracks[better[random.nextInt(better.size)]]
         val set = order(from, tracks, flow, first = lead, personality = personality)
@@ -125,20 +127,26 @@ object DjSequencer {
     private fun trackOf(start: DjTrack, tracks: List<DjTrack>, i: Int) = if (i < 0) start else tracks[i]
     private fun energyOf(energy: DoubleArray, i: Int) = energy[i + 1]
 
-    /** The whole set's cost, [seq] following [start] (each step's cost squared). */
-    fun total(start: DjTrack, tracks: List<DjTrack>, seq: List<Int>, energy: DoubleArray, flow: DjFlow, personality: DjPersonality = DjPersonality.SMOOTH): Double {
+    /** What the skill book ([DjTask.SET_ORDER]) says of [b] after [a], as a cost. */
+    fun taught(a: DjTrack, b: DjTrack, flow: DjFlow, personality: DjPersonality): Double =
+        DjSkillBook.ask(DjTask.SET_ORDER, DjScene(personality, flow, deck(a), deck(b))).cost
+
+    private fun deck(t: DjTrack) = DjDeck(t.bpm, t.key, DjDeck.feel(t.loudness, t.bpm))
+
+    /** The whole set's cost, [seq] following [start] (each step's cost squared). [taught]: [DjSequencer.taught] for each pair, the start first. */
+    fun total(start: DjTrack, tracks: List<DjTrack>, seq: List<Int>, energy: DoubleArray, flow: DjFlow, personality: DjPersonality = DjPersonality.SMOOTH, taught: Array<DoubleArray>? = null): Double {
         var sum = 0.0
         var prev = -1
         for ((k, i) in seq.withIndex()) {
-            val s = step(trackOf(start, tracks, prev), tracks[i], energyOf(energy, prev), energy[i + 1], k + 1, seq.size, flow, personality)
+            val s = step(trackOf(start, tracks, prev), tracks[i], energyOf(energy, prev), energy[i + 1], k + 1, seq.size, flow, personality, taught?.let { it[prev + 1][i] } ?: 0.0)
             sum += s * s
             prev = i
         }
         return sum
     }
 
-    /** What going from [a] to [b] costs, [b] being the [pos]th of [n] songs in the set. */
-    fun step(a: DjTrack, b: DjTrack, ea: Double, eb: Double, pos: Int, n: Int, flow: DjFlow, personality: DjPersonality = DjPersonality.SMOOTH): Double {
+    /** What going from [a] to [b] costs, [b] being the [pos]th of [n] songs in the set; [taught]: what the DJ's skills add. */
+    fun step(a: DjTrack, b: DjTrack, ea: Double, eb: Double, pos: Int, n: Int, flow: DjFlow, personality: DjPersonality = DjPersonality.SMOOTH, taught: Double = 0.0): Double {
         val key = if (a.key?.sure == true && b.key?.sure == true) MusicKey.clash(a.key, b.key) else KEY_UNKNOWN
         val match = TEMPO_MATCH * personality.tempoTolerance
         val far = TEMPO_FAR * personality.tempoTolerance
@@ -153,7 +161,7 @@ object DjSequencer {
             DjFlow.WIND_DOWN -> abs(eb - (1 - p))
         }
         val artist = if (a.artist != null && a.artist.equals(b.artist, ignoreCase = true)) 1.0 else 0.0
-        return personality.wKey * key + personality.wTempo * tempo + personality.wEnergy * energy + personality.wArtist * artist + personality.wPace * paceGap(b.bpm, personality.pace)
+        return personality.wKey * key + personality.wTempo * tempo + personality.wEnergy * energy + personality.wArtist * artist + personality.wPace * paceGap(b.bpm, personality.pace) + taught
     }
 
     /**

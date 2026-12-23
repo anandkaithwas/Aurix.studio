@@ -45,16 +45,16 @@ object DjSegmentPlanner {
      * The part of a song a DJ set plays, from the best that's known of it now: around its best part or its strongest
      * stretch on the beat ([aroundBestPart], [choose]; they need the whole song measured), else around its best part as
      * near as can be told, else its opening. A streamed song is seldom measured in time, and played whole it's no set.
-     * Null: too short to leave anything out.
+     * Null: too short to leave anything out. [lengthMs]: how much of it, as the DJ's skills have it ([DjCall.excerptMs]).
      */
-    fun pick(bestPartMs: Long?, shape: SongShape?, tempo: Tempo?, durationMs: Long): DjSegment? =
-        aroundBestPart(bestPartMs, tempo, durationMs) ?: choose(shape, tempo, durationMs) ?: near(bestPartMs, durationMs) ?: opening(durationMs)
+    fun pick(bestPartMs: Long?, shape: SongShape?, tempo: Tempo?, durationMs: Long, lengthMs: Long = DEFAULT_LENGTH_MS): DjSegment? =
+        aroundBestPart(bestPartMs, tempo, durationMs, lengthMs) ?: choose(shape, tempo, durationMs, lengthMs) ?: near(bestPartMs, durationMs, lengthMs) ?: opening(durationMs)
 
     /** Around [bestPartMs] with no beat to go by: a third of the way into the excerpt, as [aroundBestPart] has it. */
-    private fun near(bestPartMs: Long?, durationMs: Long): DjSegment? {
-        if (bestPartMs == null || bestPartMs !in 0 until durationMs || durationMs < DEFAULT_LENGTH_MS + WORTH_CUTTING_MS) return null
-        val start = (bestPartMs - DEFAULT_LENGTH_MS / 3).coerceIn(0, durationMs - DEFAULT_LENGTH_MS)
-        return DjSegment(start, start + DEFAULT_LENGTH_MS, 0.5)
+    private fun near(bestPartMs: Long?, durationMs: Long, lengthMs: Long): DjSegment? {
+        if (bestPartMs == null || bestPartMs !in 0 until durationMs || durationMs < lengthMs + WORTH_CUTTING_MS) return null
+        val start = (bestPartMs - lengthMs / 3).coerceIn(0, durationMs - lengthMs)
+        return DjSegment(start, start + lengthMs, 0.5)
     }
 
     private fun opening(durationMs: Long): DjSegment? =

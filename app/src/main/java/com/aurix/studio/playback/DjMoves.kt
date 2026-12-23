@@ -31,9 +31,9 @@ object DjMoves {
     /**
      * The move from [ending], left at its excerpt's end [from] (null: it plays to its end), into [next], taken up at its
      * excerpt's start [into] (null: from its start). [last]: the moves before, oldest first; an echo doesn't come three
-     * times running. Null when there's no room for one.
+     * times running. [call]: what the DJ's skills say of these two ([DjSkillBook]). Null when there's no room for one.
      */
-    fun place(ending: MixSide, from: DjSegment?, next: MixSide, into: DjSegment?, last: List<Move> = emptyList()): MovePlace? {
+    fun place(ending: MixSide, from: DjSegment?, next: MixSide, into: DjSegment?, last: List<Move> = emptyList(), call: DjCall = DjCall.USUAL): MovePlace? {
         val dur = ending.durationMs.takeIf { it > 0 } ?: return null
         val a = ending.tempo
         val b = next.tempo
@@ -52,14 +52,14 @@ object DjMoves {
         if (ab != null && r != null) {
             // Four bars, or two of a slow song's: long enough to hear the hand-over, too short to hear two songs.
             val beat = ab.periodAt(end - LONGEST_MS / 2.0)
-            val beats = if (4 * BAR * beat <= LONGEST_MS) 4 * BAR else 2 * BAR
+            val beats = call.beats(if (4 * BAR * beat <= LONGEST_MS) 4 * BAR else 2 * BAR, beat, LONGEST_MS.toDouble())
             val start = ab.barAt(end - beats * beat)
             val first = ab.beatAt(start)
             // To the beat it ends on, wherever the song has that.
             val len = ab.timeOf(first + beats) - start
             val pivot = ab.timeOf(first + beats / 2)
             val clash = MixMoves.clash(ending.key, next.key)
-            val move = if (clash != null && clash < 0.5) Move.BASS_SWAP else Move.FILTER_OUT
+            val move = if (clash != null && clash < 0.5 && !call.sweep) Move.BASS_SWAP else Move.FILTER_OUT
             return fits(MovePlace(move, start.roundToLong(), inMs, len.roundToLong(), r.toFloat(), len / beats, pivot.roundToLong()), from, next)
         }
         if (ab != null && !(last.size >= 2 && last.takeLast(2).all { it == Move.ECHO_OUT })) {

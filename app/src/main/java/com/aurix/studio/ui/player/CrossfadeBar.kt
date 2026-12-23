@@ -5,13 +5,14 @@ import androidx.compose.ui.semantics.SemanticsPropertyKey
 import com.aurix.studio.data.prefs.CrossfadeCurve
 import com.aurix.studio.playback.BlendIn
 import com.aurix.studio.playback.BlendMark
+import com.aurix.studio.playback.PairBlend
 import kotlin.math.ceil
 import kotlin.math.sqrt
 
 /**
  * The progress bar shaped by the crossfade (1.8.1, the owner's; an option, Customize Prism → Player → Progress bar).
  * From where the blend starts to the song's end the bar's height follows the outgoing volume, and in the next song it
- * grows in from nothing along the incoming volume, both by [CrossfadeCurve.gains]: Smooth tapers round, Straight in a
+ * grows in from nothing along the incoming volume, both by [PairBlend.gains], as played: Smooth tapers round, Straight in a
  * straight wedge, Gentle in an S, DJ cut stays full and then drops. Windows are fractions (0 … 1) of the song;
  * [NONE] where there's no fade.
  */
@@ -21,6 +22,9 @@ data class BlendShape(
     val outTo: Float = NONE,
     val inFrom: Float = NONE,
     val inTo: Float = NONE,
+    /** How the curve was bent for the pair at each end of the song ([PairBlend]). */
+    val outPair: PairBlend = PairBlend.EVEN,
+    val inPair: PairBlend = PairBlend.EVEN,
 ) {
     val fadesOut: Boolean get() = outFrom >= 0f && outTo > outFrom
     val fadesIn: Boolean get() = inFrom >= 0f && inTo > inFrom
@@ -31,12 +35,12 @@ data class BlendShape(
         if (fadesOut) g = minOf(g, when {
             x <= outFrom -> 1f
             x >= outTo -> 0f
-            else -> curve.gains((x - outFrom) / (outTo - outFrom)).second
+            else -> outPair.gains(curve, (x - outFrom) / (outTo - outFrom)).second
         })
         if (fadesIn) g = minOf(g, when {
             x <= inFrom -> 0f
             x >= inTo -> 1f
-            else -> curve.gains((x - inFrom) / (inTo - inFrom)).first
+            else -> inPair.gains(curve, (x - inFrom) / (inTo - inFrom)).first
         })
         return g.coerceAtLeast(FLOOR)
     }
@@ -63,6 +67,8 @@ data class BlendShape(
                 outTo = out?.let { ((it.startMs + it.lengthMs) / d).coerceAtMost(1f) } ?: NONE,
                 inFrom = into?.let { it.inMs / d } ?: NONE,
                 inTo = into?.let { ((it.inMs + it.lengthMs) / d).coerceAtMost(1f) } ?: NONE,
+                outPair = out?.pair ?: PairBlend.EVEN,
+                inPair = into?.pair ?: PairBlend.EVEN,
             )
         }
 

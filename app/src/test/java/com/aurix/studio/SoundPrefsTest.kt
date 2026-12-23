@@ -32,8 +32,8 @@ class SoundPrefsTest {
                 lastIn = a; lastOut = b
             }
         }
-        // Smooth (as before 1.7.8) holds the power; the DJ cut keeps both at full until near the middle.
-        for (i in 0..10) CrossfadeCurve.EQUAL_POWER.gains(i / 10f).let { (a, b) -> assertEquals(1f, a * a + b * b, 1e-4f) }
+        // Smooth (as before 1.7.8) and Gentle hold the power; the DJ cut keeps both at full until near the middle.
+        for (c in listOf(CrossfadeCurve.EQUAL_POWER, CrossfadeCurve.S_CURVE)) for (i in 0..10) c.gains(i / 10f).let { (a, b) -> assertEquals("$c", 1f, a * a + b * b, 1e-4f) }
         assertEquals(0f to 1f, CrossfadeCurve.DJ_CUT.gains(0.3f))
         assertEquals(1f to 0f, CrossfadeCurve.DJ_CUT.gains(0.7f).let { (a, b) -> a to (if (b < 1e-6f) 0f else b) })
     }

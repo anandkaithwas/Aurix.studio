@@ -113,6 +113,8 @@ class MixEngine(
     private val djSegment: (String) -> DjSegment? = { null },
     /** True only while the dedicated DJ mode is active. */
     private val djMode: () -> Boolean = { false },
+    /** Who's at the decks in it: the DJ's skills are asked with it in mind ([DjSkillBook]). */
+    private val djMood: () -> DjPersonality = { DjPersonality.SMOOTH },
     /** The AI DJ's hand-over of these two on its decks, when it's ready ([com.aurix.studio.playback.stem.DjDecks]). */
     private val decks: (from: String, to: String) -> DeckReady? = { _, _ -> null },
     /** [buildTail] with the decks first in its chain. */
@@ -164,6 +166,8 @@ class MixEngine(
         var fx: Pair<FxScript, FxScript>? = null,
         /** Played on the AI DJ's decks: the second player has both songs, layer by layer, and the main one joins in after ([onDecks]). */
         val deck: DeckReady? = null,
+        /** What the DJ's skills said of this pair, for a hand-over of the AI DJ's. */
+        val call: DjCall? = null,
     ) {
         /** How many times the blend has been put off to get the tail in step. */
         var postponed = 0
@@ -231,6 +235,8 @@ class MixEngine(
     private val shapes = HashMap<String, Heard>()
     private class Heard(val readAt: Long, val shape: SongShape?, val beats: BeatMap?)
     private var blendStartedAt = 0L
+    /** The curve as bent for the two songs of the blend under way ([pairOf]). */
+    private var blendPair = PairBlend.EVEN
     private var settleFrom = 1f
     private var settleStartedAt = 0L
     /**
@@ -415,7 +421,8 @@ class MixEngine(
         val left = (if (saved != null) saved.startMs + saved.lengthMs else if (deck != null) deck.startMs + deck.mixMs else musicEnd) - main.currentPosition
         val planAhead = length + LEAD_MS + PREPARE_MS + 5_000
         // Automix's pick reads both songs' shapes: read off the main thread a little before it's planned.
-        if ((moves || beatMatch()) && left <= planAhead + SHAPE_WARM_MS) warmShapes(item.mediaId, nextId())
+        // (And so does a plain crossfade, for its basses: [PairBlend.basses].)
+        if ((moves || beatMatch() || chosen != null) && left <= planAhead + SHAPE_WARM_MS) warmShapes(item.mediaId, nextId())
         // The player's crossfade mark: where the blend should start, as far as it's known yet (once it's being planned,
         // the plan's own, below: set once a step, so the bar doesn't flick between the two).
         val refused = refused(item)
@@ -451,7 +458,7 @@ class MixEngine(
             fallBack(p, "started late")
         }
         // Planned: the mark with the blend's length too (an automatic one is only known from here on).
-        state.mark.value = BlendMark(p.fromId, p.startMs, p.lengthMs)
+        state.mark.value = markOf(p)
         if (main.currentPosition < p.startMs - LEAD_MS - PREPARE_MS - 3000) return 250
         val shift = ShiftProcessor()
         // The ending song's effects get their own processor in its second player, only when it has some (light first).
@@ -476,11 +483,12 @@ class MixEngine(
         tail = t
         plan = p
         mainLost.reset()
-        state.mark.value = BlendMark(p.fromId, p.startMs, p.lengthMs)
+        state.mark.value = markOf(p)
         phase = Phase.PREPARED
         note("planned ${p.fromId} -> ${p.toId}: blend at ${p.startMs} ms for ${p.lengthMs} ms, next from ${p.inMs} ms" +
             (if (p.beats) ", tempo ×%.3f, on the beat".format(p.ratio) else "") +
-            (p.deck?.let { ", on the decks (${it.mood}${if (it.matched) ", on the beat" else ""})" } ?: "") +
+            (p.deck?.let { ", on the decks (${it.mood}${if (it.matched) ", on the beat" else ""}), skills: ${it.call}" } ?: "") +
+            (p.call?.let { ", skills: $it" } ?: "") + (if (p.move == null && p.fx != null && p.saved == null) ", one bass at a time" else "") +
             (p.saved?.let { ", the listener's own (${it.style.key}, playlist ${it.playlistId})" } ?: "") + moveLine(p))
         return 50
     }
@@ -507,6 +515,18 @@ class MixEngine(
         disarmMain()
         if (say) note("$name after ${p.fromId} plays as a plain blend: $why")
     }
+
+    /** How the listener's curve is bent for [p]'s two songs: for the engine's crossfade, not a move or a transition of their own. */
+    private fun pairOf(p: Plan): PairBlend =
+        if (p.saved != null || p.deck != null || !p.plain && p.move != null && p.move != Move.BLEND) PairBlend.EVEN
+        else PairBlend.of(tempo.cached(p.fromId), tempo.cached(p.toId), p.startMs, p.inMs, p.lengthMs, p.ratio)
+
+    private fun markOf(p: Plan) = BlendMark(p.fromId, p.startMs, p.lengthMs, pairOf(p))
+
+    /** A crossfade's effects: one bass at a time, where both songs have one ([PairBlend.basses]) and there's something to play it with. */
+    private fun bassesFor(from: String, to: String, startMs: Long, inMs: Long, lengthMs: Long, ratio: Float, beatMs: Double): Pair<FxScript, FxScript>? =
+        if (mainFx == null || curve() == com.aurix.studio.data.prefs.CrossfadeCurve.DJ_CUT) null
+        else PairBlend.basses(shapeFor(from), shapeFor(to), startMs, inMs, lengthMs, ratio, beatMs)
 
     /** The main player's effects back to its own sound: they're for one transition only. */
     private fun disarmMain() {
@@ -716,7 +736,8 @@ class MixEngine(
         }
         val pl = place ?: return null
         val beats = a != null && MixMoves.matchedRatio(a, b) != null && pl.move != Move.ECHO_OUT && pl.move != Move.CUT
-        val fx = scripts?.takeIf { it.first.ramps.isNotEmpty() || it.second.ramps.isNotEmpty() }
+        val fx = if (pl.move == Move.BLEND) bassesFor(item.mediaId, next.mediaId, pl.startMs, pl.inMs, pl.lengthMs, pl.ratio, pl.beatMs)
+            else scripts?.takeIf { it.first.ramps.isNotEmpty() || it.second.ramps.isNotEmpty() }
         return Plan(item.mediaId, next.mediaId, toIndex, pl.startMs, pl.inMs, pl.lengthMs, pl.ratio, beats,
             if (beats) a!!.periodMs * pl.ratio else 0.0, move = pl.move, pivot = pl.pivot, fx = fx).also { it.fellBack = why }
     }
@@ -726,12 +747,20 @@ class MixEngine(
      * placed (or there are no effects to play it with): a plain blend is planned instead.
      */
     private fun djPlan(item: MediaItem, next: MediaItem, toIndex: Int, ending: MixSide, coming: MixSide): Plan? {
-        val pl = DjMoves.place(ending, outgoingDjSegment(item.mediaId), coming, djSegment(next.mediaId), recent) ?: return null
+        val from = outgoingDjSegment(item.mediaId); val into = djSegment(next.mediaId)
+        val call = DjSkillBook.ask(DjTask.HAND_OVER, DjScene(djMood(), ending = asDeck(item.mediaId, ending, (from?.endMs ?: ending.durationMs) - DjMoves.LONGEST_MS), next = asDeck(next.mediaId, coming, into?.startMs ?: 0L)))
+        val pl = DjMoves.place(ending, from, coming, into, recent, call) ?: return null
         val fx = MixMoves.scripts(pl)
         if (mainFx == null && fx.second.ramps.isNotEmpty()) return null
         val beats = pl.beatMs > 0 && pl.move != Move.ECHO_OUT
         return Plan(item.mediaId, next.mediaId, toIndex, pl.startMs, pl.inMs, pl.lengthMs, pl.ratio, beats,
-            if (beats) pl.beatMs * pl.ratio else 0.0, move = pl.move, pivot = pl.pivot, fx = fx.takeIf { it.first.ramps.isNotEmpty() || it.second.ramps.isNotEmpty() })
+            if (beats) pl.beatMs * pl.ratio else 0.0, move = pl.move, pivot = pl.pivot, fx = fx.takeIf { it.first.ramps.isNotEmpty() || it.second.ramps.isNotEmpty() }, call = call)
+    }
+
+    /** Song [id] as the DJ's skills see it, its bass from [atMs] on where the two meet. */
+    private fun asDeck(id: String, s: MixSide, atMs: Long): DjDeck {
+        val bpm = tempo.djBpm(id)
+        return DjDeck(bpm, s.key, DjDeck.feel(tempo.djLoudness(id), bpm), bass = s.shape?.let { PairBlend.bass(it, atMs.coerceAtLeast(0), DjMoves.LONGEST_MS) })
     }
 
     /** [moves]: Automix picks this pair's move ([movePlan]). */
@@ -781,7 +810,8 @@ class MixEngine(
             }
         }
         if (start < (endingSegment?.startMs ?: dur / 2)) return noBlend(item, MixWhy.TOO_LONG, "the blend would start before the selected DJ excerpt")
-        return Plan(item.mediaId, next.mediaId, toIndex, start, inMs, len, ratio, beats, beatMs)
+        return Plan(item.mediaId, next.mediaId, toIndex, start, inMs, len, ratio, beats, beatMs,
+            fx = bassesFor(item.mediaId, next.mediaId, start, inMs, len, ratio, if (beats) beatMs / ratio else 0.0))
     }
 
     /**
@@ -807,8 +837,7 @@ class MixEngine(
         if (length < 1000) { followingWhy = MixWhy.NEXT_SHORT; return null }
         note("the next song changed to ${next.mediaId} (was ${p.toId}): the blend goes into it")
         val inMs = (if (djMode()) djSegment(next.mediaId)?.startMs else null) ?: (tempo.cached(next.mediaId)?.firstSoundMs ?: 0L).coerceIn(0, 10_000)
-        state.mark.value = BlendMark(p.fromId, p.startMs, length)
-        return Plan(p.fromId, next.mediaId, at, p.startMs, inMs, length, 1f, false).also { it.postponed = p.postponed; plan = it }
+        return Plan(p.fromId, next.mediaId, at, p.startMs, inMs, length, 1f, false).also { it.postponed = p.postponed; plan = it; state.mark.value = markOf(it) }
     }
 
     /** Why [following] found nothing to blend into, the last time it didn't. */
@@ -1005,7 +1034,7 @@ class MixEngine(
                         p.startMs += by
                         p.lengthMs -= by
                         p.postponed++
-                        state.mark.value = BlendMark(p.fromId, p.startMs, p.lengthMs)
+                        state.mark.value = markOf(p)
                         note("tail ${d ?: "?"} ms off at the blend: put off by $by ms (now ${p.lengthMs} ms long)")
                         // A move's effects were placed for its own start.
                         fallBack(p, "put off to get in step")
@@ -1057,7 +1086,8 @@ class MixEngine(
         main.playbackParameters = at(p.ratio)
         p.move?.let { heard(if (p.plain) Move.BLEND else it) }
         // The next song's bar grows in over the blend, in its own time (faster or slower by the tempo match).
-        state.into.value = BlendIn(p.toId, p.inMs, p.deck?.mixMs ?: (p.lengthMs * p.ratio).toLong())
+        blendPair = pairOf(p)
+        state.into.value = BlendIn(p.toId, p.inMs, p.deck?.mixMs ?: (p.lengthMs * p.ratio).toLong(), blendPair)
         // A blend happens: the last time one didn't is no longer the news (#493).
         state.why.value = null
         savedInto = if (p.saved != null) p.toId else null
@@ -1162,11 +1192,11 @@ class MixEngine(
         // The listener's own transition sounds as its style (the same function as the editor's Listen), Automix's move
         // as the move (both as judged in the listening round); else, and for a move fallen back, the curve.
         val (incoming, outgoing) = when {
-            p.plain -> curve().gains(progress)
+            p.plain -> blendPair.gains(curve(), progress)
             p.saved != null -> TransitionSound.gains(p.saved.style, progress, p.saved.pivot, curve())
             // #610: within full scale together (Android adds the two players with no limiter).
-            p.move != null -> MixMoves.fullScale(p.move, progress, p.pivot, curve())
-            else -> curve().gains(progress)
+            p.move != null && p.move != Move.BLEND -> MixMoves.fullScale(p.move, progress, p.pivot, curve())
+            else -> blendPair.gains(curve(), progress)
         }
         main.volume = incoming
         t.volume = outgoing
@@ -1694,13 +1724,13 @@ internal class LostTime(private val stretchMs: Long = 600, private val worthSayi
  * fades out over ([lengthMs], 1.8.1's shaped bar): 0 while that isn't known yet (an automatic length is worked out when
  * the blend is planned, a few seconds before it).
  */
-data class BlendMark(val songId: String, val startMs: Long, val lengthMs: Long = 0L)
+data class BlendMark(val songId: String, val startMs: Long, val lengthMs: Long = 0L, val pair: PairBlend = PairBlend.EVEN)
 
 /**
  * How [songId] came in from a crossfade (1.8.1's shaped bar): its volume rose from [inMs] into it over [lengthMs] of its
  * own time (a tempo-matched blend plays it a little faster or slower meanwhile).
  */
-data class BlendIn(val songId: String, val inMs: Long, val lengthMs: Long)
+data class BlendIn(val songId: String, val inMs: Long, val lengthMs: Long, val pair: PairBlend = PairBlend.EVEN)
 
 /** A crossfade under way: [fromId] fading out into [toId], [progress] (0 … 1) of the way (A6's blended covers). */
 data class BlendNow(val fromId: String, val toId: String, val progress: Float)

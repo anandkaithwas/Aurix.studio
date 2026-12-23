@@ -1177,7 +1177,8 @@ enum class CrossfadeCurve(val label: String, val detail: String) {
         return when (this) {
             EQUAL_POWER -> kotlin.math.sin(x * Math.PI / 2).toFloat() to kotlin.math.cos(x * Math.PI / 2).toFloat()
             LINEAR -> x to 1f - x
-            S_CURVE -> (x * x * (3 - 2 * x)).let { it to 1f - it }
+            // Equal power too, eased in and out: crossed as plain levels the two were 3 dB down in the middle.
+            S_CURVE -> (x * x * (3 - 2 * x)).let { kotlin.math.sin(it * Math.PI / 2).toFloat() to kotlin.math.cos(it * Math.PI / 2).toFloat() }
             DJ_CUT -> ((x - 0.42f) / 0.16f).coerceIn(0f, 1f).let {
                 kotlin.math.sin(it * Math.PI / 2).toFloat() to kotlin.math.cos(it * Math.PI / 2).toFloat()
             }
