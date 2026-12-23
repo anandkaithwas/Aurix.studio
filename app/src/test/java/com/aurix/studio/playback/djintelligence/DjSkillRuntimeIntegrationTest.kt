@@ -66,6 +66,15 @@ class DjSkillRuntimeIntegrationTest {
         assertEquals(SkillExecutionStatus.UNSUPPORTED,result.status)
     }
 
+    @Test fun invalidCandidateMetadataIsRejectedBeforeScoring() {
+        val invalid = track("bad", 120.0, "8A", 0.4).copy(energy = Double.NaN)
+        val result = runtime.evaluate(CapabilityId.MI_06, DjSkillContext(
+            outgoing = track("a", 120.0, "8A", 0.4),
+            candidates = listOf(invalid)
+        ))
+        assertEquals(SkillExecutionStatus.UNSUPPORTED, result.status)
+    }
+
     @Test fun fullTransitionSkillFamilyIsEvaluated() {
         val results=runtime.evaluateTransition(DjSkillContext(
             track("a",120.0,"8A",0.4),track("b",122.0,"9A",0.5)
