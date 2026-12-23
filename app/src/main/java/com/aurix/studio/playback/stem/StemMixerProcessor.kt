@@ -72,6 +72,7 @@ class StemMixerProcessor(
     @Volatile private var activityBMusic = 0f
     @Volatile private var activityBBass = 0f
     @Volatile private var activityUnderflows = 0L
+    @Volatile private var activityUnderflowTotal = 0L
     @Volatile private var activityFailure = false
     private var lastPublishedUnderflows = 0L
 
@@ -91,7 +92,7 @@ class StemMixerProcessor(
         val underflows = (current.a?.underflowFrames ?: 0L) + (current.b?.underflowFrames ?: 0L)
         val fresh = at > 0L && nowNanos >= at && nowNanos - at <= maxAgeNanos
         val healthy = !activityFailure && current.a?.failure == null && current.b?.failure == null
-        val verified = fresh && healthy && activityUnderflows == 0L &&
+        val verified = fresh && healthy && activityUnderflows == 0L && underflows == activityUnderflowTotal &&
             (current.a == null || activityHasA) && (current.b == null || activityHasB)
         return StemActivitySnapshot(
             capturedAtNanos = at,
@@ -175,6 +176,7 @@ class StemMixerProcessor(
         incompatibility = null
         val out = replaceOutputBuffer(bytes)
         inputBuffer.position(inputBuffer.limit())
+        val bassAlpha = if (rate > 0) (1.0 - kotlin.math.exp(-2.0 * Math.PI * 150.0 / rate)).toFloat() else 0f
         var remaining = frames
         while (remaining > 0) {
             val count = minOf(remaining, chunkFrames)
@@ -183,12 +185,12 @@ class StemMixerProcessor(
                 java.util.Arrays.fill(aMix, 0, count * 2, 0f)
                 java.util.Arrays.fill(aVoice, 0, count * 2, 0f)
             }
-            val aRead = if (a != null) a.read(count, aMix, aVoice) else 0
+            if (a != null) a.read(count, aMix, aVoice)
             if (a == null) {
                 java.util.Arrays.fill(aMix, 0, count * 2, 0f)
                 java.util.Arrays.fill(aVoice, 0, count * 2, 0f)
             }
-            val bRead = if (b != null) b.read(count, bMix, bVoice) else 0
+            if (b != null) b.read(count, bMix, bVoice)
             if (b == null) {
                 java.util.Arrays.fill(bMix, 0, count * 2, 0f)
                 java.util.Arrays.fill(bVoice, 0, count * 2, 0f)
@@ -208,11 +210,10 @@ class StemMixerProcessor(
 
                 // Estimate low-frequency energy from the instrumental planes. This is a telemetry
                 // measurement only; it does not apply an unrequested EQ change to the audio.
-                val alpha = if (rate > 0) (1.0 - kotlin.math.exp(-2.0 * Math.PI * 150.0 / rate)).toFloat() else 0f
-                aBassLeft += alpha * (aMusicL - aBassLeft)
-                aBassRight += alpha * (aMusicR - aBassRight)
-                bBassLeft += alpha * (bMusicL - bBassLeft)
-                bBassRight += alpha * (bMusicR - bBassRight)
+                aBassLeft += bassAlpha * (aMusicL - aBassLeft)
+                aBassRight += bassAlpha * (aMusicR - aBassRight)
+                bBassLeft += bassAlpha * (bMusicL - bBassLeft)
+                bBassRight += bassAlpha * (bMusicR - bBassRight)
                 aVoiceSquares += aVoice[i].toDouble() * aVoice[i] + aVoice[i + 1].toDouble() * aVoice[i + 1]
                 aMusicSquares += aMusicL.toDouble() * aMusicL + aMusicR.toDouble() * aMusicR
                 aBassSquares += aBassLeft.toDouble() * aBassLeft + aBassRight.toDouble() * aBassRight
@@ -244,6 +245,7 @@ class StemMixerProcessor(
                 activityHasB = b != null
                 val underflows = (a?.underflowFrames ?: 0L) + (b?.underflowFrames ?: 0L)
                 activityUnderflows = underflows - lastPublishedUnderflows
+                activityUnderflowTotal = underflows
                 lastPublishedUnderflows = underflows
                 activityFailure = a?.failure != null || b?.failure != null
                 activityAtNanos = System.nanoTime()
