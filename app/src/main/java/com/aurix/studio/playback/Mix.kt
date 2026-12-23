@@ -687,6 +687,19 @@ class MixEngine(
      */
     private fun djPlan(item: MediaItem, next: MediaItem, toIndex: Int, ending: MixSide, coming: MixSide): Plan? {
         val pl = DjMoves.place(ending, outgoingDjSegment(item.mediaId), coming, djSegment(next.mediaId), recent) ?: return null
+        if (stemDecksReady(item.mediaId, next.mediaId)) {
+            // Live PCM decks do not yet have independent time-stretch. Never claim beat sync or
+            // play FX on the combined main chain. Keep the structure-selected timing, use a plain
+            // stem crossfade, and permit a bass swap only when the native tempos are already close.
+            val stemMove = if (pl.move == Move.BASS_SWAP && abs(pl.ratio - 1f) <= STEM_BASS_SWAP_RATIO_TOLERANCE) {
+                Move.BASS_SWAP
+            } else Move.BLEND
+            return Plan(
+                item.mediaId, next.mediaId, toIndex, pl.startMs, pl.inMs, pl.lengthMs,
+                ratio = 1f, beats = false, beatMs = 0.0,
+                move = stemMove, pivot = pl.pivot, fx = null
+            )
+        }
         val fx = MixMoves.scripts(pl)
         if (mainFx == null && fx.second.ramps.isNotEmpty()) return null
         val beats = pl.beatMs > 0 && pl.move != Move.ECHO_OUT
@@ -1359,6 +1372,8 @@ class MixEngine(
          * With Automix, plans are made this far before the music's end: the earliest a move may start (out of the outro,
          * up to 20 s before the end, then back to its phrase).
          */
+        /** Live stem decks currently run at their native rate; allow bass swaps only within 1.5% tempo difference. */
+        private const val STEM_BASS_SWAP_RATIO_TOLERANCE = 0.015f
         private const val AUTOMIX_AHEAD_MS = 40_000L
         /** A song's ending effects are armed at least this long before their first moment (its sound is worked on ahead of play). */
         private const val ARM_AHEAD_MS = 1_000L
