@@ -121,7 +121,9 @@ class MixPreviewTest {
         run(4_100)
         assertTrue(b.playWhenReady)
         assertTrue("the second from its spot: ${b.startedAt}", b.startedAt in 20_000L..20_100L)
-        assertTrue("half-way: ${b.volume} / ${a.volume}", b.volume in 0.3f..0.7f && a.volume in 0.3f..0.7f)
+        // (Gentle holds the loudness: both about 0.71, not a half.)
+        assertTrue("half-way: ${b.volume} / ${a.volume}", b.volume in 0.4f..0.92f && a.volume in 0.4f..0.92f)
+        assertEquals("as loud as either alone", 1f, a.volume * a.volume + b.volume * b.volume, 0.02f)
         // After the overlap the first goes; 6 s on, all of it ends.
         run(4_500)
         assertTrue(a.released)

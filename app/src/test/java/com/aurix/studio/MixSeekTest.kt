@@ -204,10 +204,10 @@ class MixSeekTest {
         assertEquals(194_000L, state.mark.value?.startMs)
         at(178_000)
         assertEquals(BlendMark("ending", 194_000, 6_000), state.mark.value)
-        // Its scan arrives (music to 199 s, a ten-second fade-out): the blend is over the fade.
+        // Its scan arrives (music to 199 s, a ten-second fade-out): the blend is over the fade, and evened out for all of it.
         prefs.edit().putString("ending", Tempo(120.0, 5.0, 0, 199_000, 0, 198_000, fadeOutMs = 10_000, quietIntroMs = 0).encode()).commit()
         at(178_100)
-        assertEquals(BlendMark("ending", 189_000, 10_000), state.mark.value)
+        assertEquals(BlendMark("ending", 189_000, 10_000, com.aurix.studio.playback.PairBlend(fade = 1f)), state.mark.value)
     }
 
     @Test
