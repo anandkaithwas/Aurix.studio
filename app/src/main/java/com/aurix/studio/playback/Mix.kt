@@ -642,8 +642,17 @@ class MixEngine(
      * can't be placed, and today's plain blend is planned instead.
      */
     private fun movePlan(item: MediaItem, next: MediaItem, toIndex: Int, dur: Long, a: Tempo?, b: Tempo?): Plan? {
+        // The DJ skill gate may reject cross-deck sync. Keep the outgoing beat clock for a one-deck echo,
+        // but do not give DjMoves an incoming tempo/grid that could accidentally produce a beat-matched swap.
+        val djSyncAllowed = !djMode() || beatMatch()
         val ending = MixSide(a, keyOf(item.mediaId), shapeFor(item.mediaId), dur, beatsFor(item.mediaId))
-        val coming = MixSide(b, keyOf(next.mediaId), shapeFor(next.mediaId), next.mediaMetadata.durationMs?.takeIf { it > 0 } ?: 0L, beatsFor(next.mediaId))
+        val coming = MixSide(
+            if (djSyncAllowed) b else null,
+            keyOf(next.mediaId),
+            shapeFor(next.mediaId),
+            next.mediaMetadata.durationMs?.takeIf { it > 0 } ?: 0L,
+            if (djSyncAllowed) beatsFor(next.mediaId) else null
+        )
         if (djMode()) return djPlan(item, next, toIndex, ending, coming)
         val picked = MixMoves.pick(ending, coming, recent)
         var place = MixMoves.place(picked, ending, coming)
