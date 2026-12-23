@@ -54,6 +54,14 @@ class AurixBlendEnvelopeTest {
         assertEquals(0f, end.second, 0f)
     }
 
+    @Test fun duplicateDeckHandoverUsesUnityAmplitudeExchange() {
+        for (i in 0..100) {
+            val progress = i / 100f
+            val (main, deck) = AurixBlendEnvelope.gains(progress, AurixBlendEnvelope.Character.LINEAR)
+            assertEquals(1f, main + deck, 1e-6f)
+        }
+    }
+
     @Test fun punchKeepsBothDecksUpBeforeItsExchangeWindow() {
         val (incoming, outgoing) = AurixBlendEnvelope.gains(0.2f, AurixBlendEnvelope.Character.PUNCH)
         assertEquals(0f, incoming, 0f)
