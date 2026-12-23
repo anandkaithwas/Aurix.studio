@@ -223,13 +223,15 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
                 Energy(s, first, act)
             }
             DjConsoleDesign.STUDIO -> {
-                // The sound on top, each song beside its record.
-                Scope(live, lamp, Modifier.fillMaxWidth().height(34.dp))
-                if (s.idle) ReadyTitle(s, Modifier.fillMaxWidth())
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    SideDeck(leftSong, s.leftPlays, s, live, first, left, Modifier.weight(1f))
-                    Meters(s.leftPlays, live, first, second, Modifier.size(width = 16.dp, height = 72.dp))
-                    SideDeck(rightSong, !s.leftPlays, s, live, second, right, Modifier.weight(1f))
+                // The sound on top, each deck's tempo and key beside it, the fader from side to side.
+                Scope(live, lamp, Modifier.fillMaxWidth().height(20.dp))
+                DeckHeadings(s, leftSong, rightSong, first, second, live)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    left(Modifier.weight(SMALL_DECK))
+                    Reading(s.readings[leftSong?.id], Modifier.weight(0.5f - SMALL_DECK))
+                    Meters(s.leftPlays, live, first, second, Modifier.size(width = 18.dp, height = 68.dp))
+                    Reading(s.readings[rightSong?.id], Modifier.weight(0.5f - SMALL_DECK))
+                    right(Modifier.weight(SMALL_DECK))
                 }
                 Fader(s, other, live, first, second, act)
                 Transport(s, first, act)
@@ -264,6 +266,7 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
 /** How the console's width goes to a deck and to the mixer between two of them. */
 private const val DECK = 0.31f
 private const val MIXER = 0.38f
+private const val SMALL_DECK = 0.24f
 
 /** Distinct physical console arrangements. */
 internal enum class DjConsoleDesign { CLASSIC, BATTLE, STUDIO, NEON }
@@ -329,18 +332,6 @@ private fun DeckHeadings(s: DjScreenState, left: Song?, right: Song?, first: Col
     else Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         DeckTitle(left, s.leftPlays, live.blending, first, Modifier.weight(1f), end = false)
         DeckTitle(right, !s.leftPlays, live.blending, second, Modifier.weight(1f), end = true)
-    }
-}
-
-/** A record with its song's name, tempo and key beside it. */
-@Composable
-private fun SideDeck(song: Song?, plays: Boolean, s: DjScreenState, live: DjLive, lamp: Color, deck: @Composable (Modifier) -> Unit, modifier: Modifier) {
-    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        deck(Modifier.weight(0.46f))
-        Column(Modifier.weight(0.54f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            if (song != null) DeckTitle(song, plays, live.blending, lamp, Modifier.fillMaxWidth(), end = false)
-            WideReading(s.readings[song?.id])
-        }
     }
 }
 
