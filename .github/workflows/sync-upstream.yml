@@ -1,90 +1,81 @@
-name: Sync upstream source into Aurix.Studio
+name: Propose upstream Prism sync
 
 on:
   schedule:
-    # Check daily at 06:00 UTC
     - cron: '0 6 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
-  issues: write
+  pull-requests: write
+
+concurrency:
+  group: aurix-upstream-sync
+  cancel-in-progress: false
 
 jobs:
-  sync:
+  propose-sync:
     runs-on: ubuntu-latest
-    outputs:
-      synced: ${{ steps.merge.outputs.synced }}
+    timeout-minutes: 30
     steps:
-      - name: Checkout Aurix.Studio
+      - name: Checkout AURIX main
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: false
 
       - name: Configure Git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git config merge.renameLimit 999999
 
-      - name: Fetch upstream (Yigder/Prism)
+      - name: Fetch Prism upstream
         run: |
-          git remote add upstream https://github.com/Yigder/Prism.git || git remote set-url upstream https://github.com/Yigder/Prism.git
+          git remote add upstream https://github.com/Yigder/Prism.git
           git fetch upstream main --tags
+          git fetch origin main
 
-      - name: Check for new upstream commits
+      - name: Check for pending upstream changes
         id: check
         run: |
-          BEHIND=$(git rev-list --count HEAD..upstream/main)
-          echo "behind=$BEHIND" >> "$GITHUB_OUTPUT"
-          echo "Commits behind upstream/main: $BEHIND"
+          COUNT="$(git rev-list --count origin/main..upstream/main)"
+          echo "commits=$COUNT" >> "$GITHUB_OUTPUT"
+          echo "Upstream-only commits: $COUNT"
 
-      - name: Merge upstream/main (preserving Aurix.Studio branding)
-        id: merge
-        if: steps.check.outputs.behind != '0'
+      - name: Check for an existing sync pull request
+        id: existing
+        if: steps.check.outputs.commits != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set +e
-          git merge upstream/main --no-commit --no-ff
-          MERGE_EXIT=$?
-          set -e
+          BRANCH="upstream-sync/prism-$(git rev-parse --short upstream/main)"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          EXISTING="$(gh pr list --base main --head "$BRANCH" --state open --json number --jq 'length')"
+          echo "exists=$EXISTING" >> "$GITHUB_OUTPUT"
 
-          if [ $MERGE_EXIT -ne 0 ]; then
-            # Auto-resolve branding/config files in favor of Aurix.Studio if they conflicted
-            for f in settings.gradle.kts app/build.gradle.kts baselineprofile/build.gradle.kts app/r8-trial.pro \
-                     app/src/main/res/values/colors.xml \
-                     app/src/main/res/drawable/ic_launcher_background.xml \
-                     app/src/main/res/drawable/ic_launcher_foreground.xml \
-                     app/src/main/res/drawable/ic_launcher_fg_white.xml; do
-              if git diff --name-only --diff-filter=U | grep -qx "$f"; then
-                git checkout --ours "$f"
-                git add "$f"
-              fi
-            done
-
-            REMAINING=$(git diff --name-only --diff-filter=U)
-            if [ -n "$REMAINING" ]; then
-              echo "Unresolved conflicts:"
-              echo "$REMAINING"
-              git merge --abort
-              echo "conflict=true" >> "$GITHUB_OUTPUT"
-              echo "synced=false" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
+      - name: Create isolated upstream merge branch
+        if: steps.check.outputs.commits != '0' && steps.existing.outputs.exists == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BRANCH="${{ steps.existing.outputs.branch }}"
+          git checkout -b "$BRANCH" origin/main
+          if ! git merge --no-edit --no-ff upstream/main; then
+            git merge --abort
+            echo "::error::Upstream merge conflicted. Main was not modified; resolve the conflict manually."
+            exit 1
           fi
+          git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$BRANCH"
 
-          git commit -m "Sync upstream Yigder/Prism into Aurix.Studio"
-          git push origin main
-          echo "synced=true" >> "$GITHUB_OUTPUT"
-
-      - name: Open issue on unresolved conflict
-        if: steps.merge.outputs.conflict == 'true'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            await github.rest.issues.create({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title: 'Upstream sync conflict with Yigder/Prism',
-              body: 'Automatic merge from `Yigder/Prism` hit conflicts that need manual resolution (for example in `app/build.gradle.kts` version bump or renamed Kotlin files). Run `git fetch upstream && git merge upstream/main` locally, resolve conflicts, and push.'
-            });
+      - name: Open reviewable pull request
+        if: steps.check.outputs.commits != '0' && steps.existing.outputs.exists == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr create \
+            --base main \
+            --head "${{ steps.existing.outputs.branch }}" \
+            --title "chore(upstream): sync Prism changes" \
+            --body "Automated upstream sync proposal from Yigder/Prism. This branch is isolated from main. Review the diff and require the normal AURIX CI checks before merging."
