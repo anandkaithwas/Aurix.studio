@@ -1,5 +1,6 @@
 package com.aurix.studio.playback.djintelligence
 
+import com.aurix.studio.playback.MusicKey
 import kotlin.math.abs
 import kotlin.math.ln
 import kotlin.math.max
@@ -105,7 +106,7 @@ class DjSkillRuntime {
             CapabilityId.BS_08 -> if (a?.beatPhaseMs != null && b?.beatPhaseMs != null) ready("Deck phase telemetry",0.9,mapOf("phaseErrorMs" to abs(a.beatPhaseMs-b.beatPhaseMs))) else missing("deck phase telemetry")
 
             CapabilityId.HM_01, CapabilityId.HM_02, CapabilityId.HM_04, CapabilityId.HM_05 ->
-                pair()?.let { (x,y) -> val k=keyScore(x.camelotKey,y.camelotKey) ?: return@let missing("reliable Camelot keys"); if (min(x.keyConfidence,y.keyConfidence)<0.55) missing("higher-confidence key readings") else ready("Harmonic compatibility scored",min(x.keyConfidence,y.keyConfidence),mapOf("compatibility" to k,"allowBlend" to if(k>=0.65) 1.0 else 0.0)) } ?: missing("both deck keys")
+                pair()?.let { (x,y) -> val k=keyScore(x.camelotKey,y.camelotKey) ?: return@let missing("reliable Camelot keys"); if (min(x.keyConfidence,y.keyConfidence)<MusicKey.MIN_CONFIDENCE) missing("reliable key readings") else ready("Harmonic compatibility scored",min(x.keyConfidence,y.keyConfidence),mapOf("compatibility" to k,"allowBlend" to if(k>=0.65) 1.0 else 0.0)) } ?: missing("both deck keys")
             CapabilityId.HM_03 -> partial("Key shifting requires a pitch-preserving engine and quality limits")
 
             CapabilityId.PT_01, CapabilityId.PT_03 -> a?.bpm?.let { ready("Phrase boundary interval calculated",a.bpmConfidence,mapOf("phraseMs" to 60_000.0/it*a.phraseLengthBeats)) } ?: missing("outgoing beat grid")
@@ -121,7 +122,7 @@ class DjSkillRuntime {
 
             CapabilityId.TR_01 -> pair()?.let { (x,y) ->
                 val gap = bpmGap(x.bpm, y.bpm)
-                val key = keyScore(x.camelotKey, y.camelotKey) ?: 0.5
+                val key = if (min(x.keyConfidence, y.keyConfidence) >= MusicKey.MIN_CONFIDENCE) keyScore(x.camelotKey, y.camelotKey) ?: 0.5 else 0.5
                 val syncAllowed = gap != null && gap <= ln(1.06) &&
                     min(x.bpmConfidence, y.bpmConfidence) >= 0.65
                 val move = when {
