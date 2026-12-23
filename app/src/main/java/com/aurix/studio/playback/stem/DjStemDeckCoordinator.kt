@@ -61,6 +61,14 @@ class DjStemDeckCoordinator(
                 deckB?.deck?.buffer?.sampleRate == configuredRate
             if (activePairStillCompatible) return
             if (failedPair == pair && System.currentTimeMillis() < retryAfterMs) return
+            if (attachedPair == pair && !activePairStillCompatible) {
+                detach()
+                attachedPair = null
+                deckA?.deck?.close()
+                deckB?.deck?.close()
+                deckA = null
+                deckB = null
+            }
             generation++
             val requestGeneration = generation
             preparation?.cancel()
