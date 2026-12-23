@@ -44,6 +44,8 @@ import com.aurix.studio.MainActivity
 import com.aurix.studio.R
 import com.aurix.studio.container
 import com.aurix.studio.playback.stem.PcmDeckBuffer
+import com.aurix.studio.playback.djintelligence.DjBrainFacade
+import com.aurix.studio.playback.djintelligence.DjMixAssessment
 import com.aurix.studio.playback.stem.StemMixerProcessor
 import com.aurix.studio.data.db.PlayEventEntity
 import com.aurix.studio.data.db.toEntity
@@ -576,7 +578,9 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             // Not while casting: the renderer plays one song at a time (and the phone's own player is muted).
             mixMs = { c.settings.current.let { s -> if ((s.mix.on || c.dj.onNow) && !c.cast.casting) s.mix.seconds * 1000L else null } },
             auto = { c.settings.current.mix.let { m -> DjBlend.automatic(m.on, m.auto, c.dj.onNow) } },
-            beatMatch = { c.settings.current.mix.beatMatch || c.dj.onNow },
+            // DJ beat matching is approved only when both tempo distance and measured beat-grid confidence pass.
+            // Outside DJ mode, preserve the listener's existing Crossfade setting unchanged.
+            beatMatch = { if (c.dj.onNow) currentDjAssessment()?.shouldBeatMatch == true else c.settings.current.mix.beatMatch },
             harmonic = { from, to ->
                 val m = c.settings.current.mix
                 if (!DjBlend.keysSetLength(c.dj.onNow, DjBlend.automatic(m.on, m.auto, c.dj.onNow))) null else {
@@ -2733,6 +2737,42 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** Cached excerpts are prepared only for the current and immediately upcoming DJ tracks. */
     private val djSegments = java.util.concurrent.ConcurrentHashMap<String, DjSegment>()
 
+    /** Skill decisions are cached per outgoing/incoming pair; MixEngine remains the transition executor. */
+    private val djBrain by lazy { DjBrainFacade(c.mixTempo) }
+    @Volatile private var cachedDjAssessmentPair: Pair<String, String>? = null
+    @Volatile private var cachedDjAssessment: DjMixAssessment? = null
+
+    private fun invalidateDjAssessment() {
+        cachedDjAssessmentPair = null
+        cachedDjAssessment = null
+    }
+
+    /**
+     * Called by MixEngine's orchestration path, never by the audio processor callback.
+     * The brain reads only cached analysis and applies a conservative confidence gate.
+     */
+    private fun currentDjAssessment(): DjMixAssessment? {
+        if (!c.dj.onNow) return null
+        val outgoingId = player.currentMediaItem?.mediaId ?: return null
+        val nextIndex = player.nextMediaItemIndex
+        if (nextIndex == C.INDEX_UNSET || nextIndex !in 0 until player.mediaItemCount) return null
+        val incomingId = player.getMediaItemAt(nextIndex).mediaId
+        val pair = outgoingId to incomingId
+        if (cachedDjAssessmentPair == pair) return cachedDjAssessment
+        val assessment = runCatching { djBrain.assessTransition(outgoingId, incomingId) }
+            .onFailure { android.util.Log.w("AurixDj", "DJ skill assessment failed; beat sync remains disabled for this handover", it) }
+            .getOrNull()
+        cachedDjAssessment = assessment
+        cachedDjAssessmentPair = pair
+        assessment?.let {
+            android.util.Log.d(
+                "AurixDj",
+                "skill handover $outgoingId → $incomingId: move=${it.recommendedMove}, beatMatch=${it.shouldBeatMatch}, safeAutomation=${it.safeToAutomate}"
+            )
+        }
+        return assessment
+    }
+
     /** Apply a prepared excerpt only at the very beginning; never override a real seek or a song already heard. */
     private fun startDjSegmentIfFresh(song: Song, fromId: String?) {
         val playlistId = c.queue.source.value.takeIf { it.kind == QueueKind.PLAYLIST }?.originId
@@ -2784,6 +2824,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      * mobile data" is on; the queue says when songs are waiting for Wi-Fi, and offers mobile data.
      */
     private fun djAhead() {
+        invalidateDjAssessment()
         djJob?.cancel()
         if (!c.dj.onNow) return
         if (player.shuffleModeEnabled) player.shuffleModeEnabled = false
@@ -2833,6 +2874,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      * order as their scans land. Only moves songs (nothing reloads).
      */
     private fun resequence() {
+        invalidateDjAssessment()
         if (!c.dj.onNow || player.shuffleModeEnabled) return
         val cur = player.currentMediaItemIndex
         if (cur == C.INDEX_UNSET || cur + 1 >= player.mediaItemCount) return
