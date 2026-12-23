@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Uses the installed app as a new listener would, through adb alone, so it works on a release build too: first start,
-every tab, a song from YouTube Music and an AI DJ set. Fails on a crash, or where the music doesn't move on.
-What needs YouTube to answer is reported, and only fails the test with --live."""
+every tab, a sound file, a song from YouTube Music and an AI DJ set. Fails on a crash, or where the music doesn't move on.
+What needs YouTube to answer is reported, and only fails the test with --live (it turns GitHub's machines away as bots)."""
+import math
+import os
 import re
+import struct
 import subprocess
 import sys
+import tempfile
 import time
+import wave
 import xml.etree.ElementTree as ET
 
 PKG = "com.aurix.studio"
@@ -68,21 +73,19 @@ def place():
     return (m.group(2) or m.group(1)), int(m.group(3))
 
 
-def plays(step, wait):
+def plays(step, wait, must=LIVE):
     """The session says it's playing, and its place goes on (or a new song has begun)."""
     end = time.time() + wait
-    seen = set()
     while time.time() < end:
         state, at = place()
         if state in ("3", "PLAYING"):
-            seen.add(at)
             up = adb("shell", "dumpsys", "audio")
-            if len(seen) > 0 and re.search(r"state:started", up):
+            if re.search(r"state:started", up):
                 print("ok:", step, "- playing", flush=True)
                 return True
         time.sleep(3)
-    print(("FAILED: " if LIVE else "not checked, no music came: ") + step, place(), words(), flush=True)
-    if LIVE:
+    print(("FAILED: " if must else "not checked, no music came: ") + step, place(), words(), flush=True)
+    if must:
         sys.exit(1)
     return False
 
@@ -107,13 +110,25 @@ for tab in ("Search", "Library", "AI DJ", "Home"):
 adb("shell", "input", "swipe", "500", "1800", "500", "500", "300")
 time.sleep(8)
 check("down Home")
+# A sound file of the phone's own, through the whole player and its effects: this one must play.
+with tempfile.TemporaryDirectory() as d:
+    f = os.path.join(d, "Smoke test.wav")
+    with wave.open(f, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(44100)
+        w.writeframes(b"".join(struct.pack("<hh", v, v) for v in (int(9000 * math.sin(i * 0.0627) * (1 - (i % 22050) / 22050)) for i in range(44100 * 60))))
+    adb("push", f, "/sdcard/Music/smoke.wav")
+adb("shell", "pm", "grant", PKG, "android.permission.READ_MEDIA_AUDIO")
+adb("shell", "content", "call", "--uri", "content://media", "--method", "scan_volume", "--arg", "external_primary")
+time.sleep(5)
+row = re.search(r"_id=(\d+)", adb("shell", "content", "query", "--uri", "content://media/external/audio/media", "--projection", "_id", "--where", "\"_display_name='smoke.wav'\""))
+adb("shell", "am", "start", "-a", "android.intent.action.VIEW", "-t", "audio/x-wav", "-d", f"content://media/external/audio/media/{row.group(1) if row else 0}", "--grant-read-uri-permission", "-p", PKG)
+plays("a sound file", 60, must=True)
+time.sleep(10)
+check("after a sound file")
 adb("shell", "am", "start", "-a", "android.intent.action.VIEW", "-d", "https://music.youtube.com/watch?v=vX2cDW8LUWk", "-p", PKG)
 plays("a song from a link", 90)
 check("after a song")
-adb("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity")
-time.sleep(4)
-adb("shell", "input", "keyevent", "BACK")
-time.sleep(3)
+adb("shell", "am", "force-stop", PKG)
 adb("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity")
 time.sleep(4)
 if tap("AI DJ", 30, lowest=True):

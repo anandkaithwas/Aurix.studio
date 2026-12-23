@@ -174,8 +174,8 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
     val left: @Composable (Modifier) -> Unit = { Deck(leftSong, s.leftPlays || live.blending, s, live, first, false, it) }
     val right: @Composable (Modifier) -> Unit = { Deck(rightSong, !s.leftPlays || live.blending, s, live, second, true, it) }
     Column(
-        modifier.fillMaxWidth().clip(ui.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card)
-            .padding(horizontal = 12.dp, vertical = 9.dp).testTag("aiDjConsole:${design.name}"),
+        modifier.testTag("aiDjConsole:${design.name}").fillMaxWidth().clip(ui.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card)
+            .padding(horizontal = 12.dp, vertical = 9.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         when (design) {
@@ -184,9 +184,9 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     left(Modifier.weight(DECK))
                     Column(Modifier.weight(MIXER), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             Reading(s.readings[leftSong?.id], Modifier.weight(1f))
-                            Meters(s.leftPlays, live, first, second, Modifier.size(width = 18.dp, height = 58.dp))
+                            Meters(s.leftPlays, live, first, second, Modifier.size(width = 14.dp, height = 58.dp))
                             Reading(s.readings[rightSong?.id], Modifier.weight(1f))
                         }
                         Fader(s, other, live, first, second, act)
@@ -530,7 +530,7 @@ private fun Reading(r: DjReading?, modifier: Modifier) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(r?.bpm?.toString() ?: "–", style = MaterialTheme.typography.titleMedium, color = if (r?.bpm != null) Studio.INK else Studio.QUIET, maxLines = 1)
         Text(tr(R.string.rule_bpm), style = MaterialTheme.typography.labelSmall, color = Studio.QUIET, maxLines = 1)
-        KeyChip(r)
+        KeyChip(r, 3.dp)
     }
 }
 
@@ -546,11 +546,11 @@ private fun WideReading(r: DjReading?) {
 }
 
 @Composable
-private fun KeyChip(r: DjReading?) {
+private fun KeyChip(r: DjReading?, side: androidx.compose.ui.unit.Dp = 6.dp) {
     val key = r?.key ?: return
     val name = tr(R.string.key) + " " + key
     Text(
-        key, Modifier.clip(LocalUi.current.smallArt).background(Studio.KEY).padding(horizontal = 6.dp, vertical = 1.dp).semantics { contentDescription = name },
+        key, Modifier.clip(LocalUi.current.smallArt).background(Studio.KEY).padding(horizontal = side, vertical = 1.dp).semantics { contentDescription = name },
         style = MaterialTheme.typography.labelMedium, color = Studio.INK, maxLines = 1,
     )
 }
