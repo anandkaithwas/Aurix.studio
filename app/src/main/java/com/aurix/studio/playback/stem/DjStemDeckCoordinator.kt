@@ -80,10 +80,10 @@ class DjStemDeckCoordinator(
                 attachedPair = null
                 deckB?.deck?.close()
                 deckB = null
-                if (deckA?.songId != outgoing.id) {
-                    deckA?.deck?.close()
-                    deckA = null
-                }
+            }
+            if (deckA?.songId != outgoing.id) {
+                deckA?.deck?.close()
+                deckA = null
             }
 
             preparation = scope.launch {
