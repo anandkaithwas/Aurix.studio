@@ -12,6 +12,7 @@ class DjSkillRuntimeTest {
         assertEquals(canonical, runtime.availableSkills())
         assertEquals(canonical.size, DjCapabilityRegistry.all.size)
         assertEquals(canonical, DjCapabilityRegistry.all.map { it.id }.toSet())
+        assertTrue(DjCapabilityRegistry.validate().isEmpty())
         CapabilityFamily.entries.forEach { family ->
             assertEquals(canonical.count { it.family == family }, runtime.evaluateFamily(family, DjSkillContext()).size)
         }
