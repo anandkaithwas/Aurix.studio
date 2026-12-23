@@ -37,6 +37,20 @@ class DjSkillRuntimeIntegrationTest {
         assertTrue(result.parameters.getValue("compatibility") >= 0.65)
     }
 
+    @Test fun transitionRecommendationsUseExecutableDjMoveNames() {
+        val compatible = runtime.evaluate(CapabilityId.TR_01, DjSkillContext(
+            outgoing = track("a", 120.0, "8A", 0.4),
+            incoming = track("b", 122.0, "9A", 0.5)
+        ))
+        assertEquals("BASS_SWAP", compatible.labels["move"])
+
+        val weakGrid = runtime.evaluate(CapabilityId.TR_01, DjSkillContext(
+            outgoing = track("a", 120.0, "8A", 0.4).copy(bpmConfidence = 0.2),
+            incoming = track("b", 122.0, "9A", 0.5).copy(bpmConfidence = 0.2)
+        ))
+        assertEquals("FILTER_OUT", weakGrid.labels["move"])
+    }
+
     @Test fun syncConfidenceGateRejectsWeakBeatGrid() {
         val ctx = DjSkillContext(
             track("a",120.0,"8A",0.4).copy(bpmConfidence=0.2),
