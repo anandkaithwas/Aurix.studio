@@ -27,7 +27,8 @@ data class DjSkillContext(
     val userEnergyTarget: Double? = null, val currentEnergy: Double? = null,
     val recentSkips: Int = 0, val recentReplays: Int = 0,
     val recentTransitionsAccepted: Int = 0, val recentTransitionsRejected: Int = 0,
-    val availableCpuBudget: Double = 1.0, val audioHeadroomDb: Double = 6.0,
+    // Unknown telemetry is not a free budget: callers must provide measured CPU/headroom before automation is approved.
+    val availableCpuBudget: Double = 0.0, val audioHeadroomDb: Double = 0.0,
     val deviceHasCueOutput: Boolean = false, val videoRenderAvailable: Boolean = false,
     val modelCapabilities: Set<String> = emptySet(), val explicitUserControl: Boolean = false
 )
