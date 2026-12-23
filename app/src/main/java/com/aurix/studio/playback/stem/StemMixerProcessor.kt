@@ -121,6 +121,9 @@ class StemMixerProcessor(
         levelsB: Levels = Levels(),
     ) {
         decks = Decks(deckA, deckB, levelsA.safe(), levelsB.safe())
+        activityAtNanos = 0L
+        activityUnderflows = Long.MAX_VALUE
+        lastPublishedUnderflows = (deckA?.underflowFrames ?: 0L) + (deckB?.underflowFrames ?: 0L)
     }
 
     /** Change layer gains without replacing or restarting the decks. */
@@ -132,6 +135,8 @@ class StemMixerProcessor(
     fun clearDecks() {
         val old = decks
         decks = Decks(null, null, old.aLevels, old.bLevels)
+        activityAtNanos = 0L
+        activityUnderflows = Long.MAX_VALUE
     }
 
     override fun onConfigure(inputAudioFormat: AudioProcessor.AudioFormat): AudioProcessor.AudioFormat {
@@ -185,7 +190,6 @@ class StemMixerProcessor(
                 java.util.Arrays.fill(aMix, 0, count * 2, 0f)
                 java.util.Arrays.fill(aVoice, 0, count * 2, 0f)
             }
-            if (a != null) a.read(count, aMix, aVoice)
             if (a == null) {
                 java.util.Arrays.fill(aMix, 0, count * 2, 0f)
                 java.util.Arrays.fill(aVoice, 0, count * 2, 0f)
