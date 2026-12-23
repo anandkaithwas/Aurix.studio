@@ -38,7 +38,7 @@ object PlaybackServices {
     /** Debug builds only, for the in-app tests: the running service's crossfade engine (AutomixAppTest: its moves). */
     @Volatile var mixForTest: MixEngine? = null
     /** The live AI DJ's deck attachment route into the currently running playback service. */
-    @Volatile var attachStemDecks: ((PcmDeckBuffer?, PcmDeckBuffer?, StemMixerProcessor.Levels, StemMixerProcessor.Levels) -> Boolean)? = null
+    @Volatile var attachStemDecks: ((String?, String?, PcmDeckBuffer?, PcmDeckBuffer?, StemMixerProcessor.Levels, StemMixerProcessor.Levels) -> Boolean)? = null
     /** Reads the running output sink's PCM rate for preparing resampled live decks. */
     @Volatile var liveStemOutputRate: (() -> Int)? = null
 
@@ -48,7 +48,23 @@ object PlaybackServices {
         deckB: PcmDeckBuffer? = null,
         levelsA: StemMixerProcessor.Levels = StemMixerProcessor.Levels(),
         levelsB: StemMixerProcessor.Levels = StemMixerProcessor.Levels(),
-    ): Boolean = attachStemDecks?.invoke(deckA, deckB, levelsA, levelsB) ?: false
+    ): Boolean = attachStemDecks?.invoke(null, null, deckA, deckB, levelsA, levelsB) ?: false
+
+    /**
+     * Installs a pair for the AI DJ handover path. Deck A must contain [outgoingId] and deck B
+     * [incomingId]; the MixEngine will refuse stem-backed execution if the planned pair differs.
+     */
+    fun setLiveDjStemDecks(
+        outgoingId: String,
+        incomingId: String,
+        deckA: PcmDeckBuffer,
+        deckB: PcmDeckBuffer,
+        levelsA: StemMixerProcessor.Levels = StemMixerProcessor.Levels(),
+        levelsB: StemMixerProcessor.Levels = StemMixerProcessor.Levels(),
+    ): Boolean {
+        require(outgoingId.isNotBlank() && incomingId.isNotBlank() && outgoingId != incomingId)
+        return attachStemDecks?.invoke(outgoingId, incomingId, deckA, deckB, levelsA, levelsB) ?: false
+    }
 
     /** 0 until the sink has configured; callers should wait rather than guess a rate. */
     fun liveStemSampleRate(): Int = liveStemOutputRate?.invoke()?.takeIf { it > 0 } ?: 0
