@@ -7,6 +7,10 @@ on:
     branches:
       - aurix-rebrand-complete
       - 'fix/**'
+      - 'feature/**'
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
