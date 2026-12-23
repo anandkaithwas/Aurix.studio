@@ -6,10 +6,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DjCapabilityRegistryTest {
-    @Test fun registryContainsExactly83UniqueCapabilities() {
+    @Test fun registryContainsExactly99UniqueCapabilities() {
         assertTrue(DjCapabilityRegistry.validate().toString(), DjCapabilityRegistry.validate().isEmpty())
-        assertEquals(83, DjCapabilityRegistry.all.size)
-        assertEquals(83, DjCapabilityRegistry.all.map { it.id }.toSet().size)
+        assertEquals(99, DjCapabilityRegistry.all.size)
+        assertEquals(99, DjCapabilityRegistry.all.map { it.id }.toSet().size)
     }
 
     @Test fun allSixteenOriginalFamiliesAreRepresented() {
