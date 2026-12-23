@@ -78,6 +78,11 @@ class StemMixerProcessor(
     @Volatile private var activityUnderflowTotal = 0L
     @Volatile private var activityFailure = false
     private var lastPublishedUnderflows = 0L
+    // Deck identity and filter state are owned by queueInput's audio thread.
+    private var measuredDeckA: PcmDeckBuffer? = null
+    private var measuredDeckB: PcmDeckBuffer? = null
+    private var measuredDeckAId: String? = null
+    private var measuredDeckBId: String? = null
 
     init { require(chunkFrames > 0) }
 
@@ -222,6 +227,20 @@ class StemMixerProcessor(
         val current = decks
         val a = current.a
         val b = current.b
+        if (a !== measuredDeckA || b !== measuredDeckB ||
+            current.aId != measuredDeckAId || current.bId != measuredDeckBId
+        ) {
+            measuredDeckA = a
+            measuredDeckB = b
+            measuredDeckAId = current.aId
+            measuredDeckBId = current.bId
+            aBassLeft = 0f; aBassRight = 0f
+            bBassLeft = 0f; bBassRight = 0f
+            activityFrames = 0
+            aVoiceSquares = 0.0; aMusicSquares = 0.0; aBassSquares = 0.0
+            bVoiceSquares = 0.0; bMusicSquares = 0.0; bBassSquares = 0.0
+            activityAtNanos = 0L
+        }
         val compatible = channels in 1..2 && (a == null || a.sampleRate == rate) && (b == null || b.sampleRate == rate)
         if ((a == null && b == null) || !compatible) {
             if (!compatible) incompatibility = if (channels !in 1..2) "Live stem mixing supports mono or stereo output only" else "Deck sample rate must match output rate ($rate Hz)"
