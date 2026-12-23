@@ -44,6 +44,8 @@ class DjStemDeckCoordinator(
     private var preparingPair: Pair<String, String>? = null
     private var preparation: Job? = null
     private var generation = 0L
+    private var failedPair: Pair<String, String>? = null
+    private var retryAfterMs = 0L
     private var closed = false
 
     /** Request preparation without blocking playback or the MixEngine loop. */
@@ -51,7 +53,14 @@ class DjStemDeckCoordinator(
         if (!djActive() || outgoing.id == incoming.id || !sing.canSing(outgoing) || !sing.canSing(incoming)) return
         val pair = outgoing.id to incoming.id
         synchronized(lock) {
-            if (closed || attachedPair == pair || preparingPair == pair) return
+            if (closed || preparingPair == pair) return
+            val configuredRate = outputRate()
+            val activePairStillCompatible = attachedPair == pair &&
+                configuredRate > 0 &&
+                deckA?.deck?.buffer?.sampleRate == configuredRate &&
+                deckB?.deck?.buffer?.sampleRate == configuredRate
+            if (activePairStillCompatible) return
+            if (failedPair == pair && System.currentTimeMillis() < retryAfterMs) return
             generation++
             val requestGeneration = generation
             preparation?.cancel()
@@ -72,6 +81,7 @@ class DjStemDeckCoordinator(
             preparation = scope.launch {
                 var createdA: OwnedDeck? = null
                 var createdB: OwnedDeck? = null
+                var installed = false
                 try {
                     val rate = awaitOutputRate()
                     if (rate <= 0) return@launch
@@ -102,10 +112,13 @@ class DjStemDeckCoordinator(
                             deckA = a
                             deckB = b
                             attachedPair = pair
+                            failedPair = null
+                            retryAfterMs = 0L
                             if (oldA !== a) oldA?.deck?.close()
                             if (oldB !== b) oldB?.deck?.close()
                             createdA = null
                             createdB = null
+                            installed = true
                         }
                     }
                 } catch (cancelled: CancellationException) {
@@ -117,6 +130,10 @@ class DjStemDeckCoordinator(
                     createdB?.deck?.close()
                     synchronized(lock) {
                         if (generation == requestGeneration) {
+                            if (!installed && preparingPair == pair) {
+                                failedPair = pair
+                                retryAfterMs = System.currentTimeMillis() + RETRY_BACKOFF_MS
+                            }
                             preparingPair = null
                             preparation = null
                         }
@@ -167,7 +184,7 @@ class DjStemDeckCoordinator(
         currentCoroutineContext().ensureActive()
         val vocals = sing.vocalsFor(song) ?: return null
         val safeId = song.id.replace(Regex("[^A-Za-z0-9_-]"), "_")
-        val sourceCopy = File(cacheDir, "dj_stem_source_$safeId.tmp")
+        val sourceCopy = File(cacheDir, "dj_stem_source_${safeId}_${System.nanoTime()}.tmp")
         val pcmCopy = File(cacheDir, "dj_stem_pcm_${safeId}_${System.nanoTime()}.pcm")
         val uri = try {
             withContext(Dispatchers.IO) { audioOnPhone(song.id, sourceCopy) }
@@ -194,6 +211,11 @@ class DjStemDeckCoordinator(
             // audioOnPhone copies cached remote audio here; local content URIs leave this file unused.
             sourceCopy.delete()
         }
+    }
+
+    companion object {
+        /** Avoid repeatedly running neural separation when a pair is unavailable or cannot be decoded. */
+        private const val RETRY_BACKOFF_MS = 30_000L
     }
 
     override fun close() {
