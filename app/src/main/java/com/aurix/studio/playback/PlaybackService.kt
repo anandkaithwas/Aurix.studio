@@ -44,6 +44,7 @@ import com.aurix.studio.MainActivity
 import com.aurix.studio.R
 import com.aurix.studio.container
 import com.aurix.studio.playback.stem.PcmDeckBuffer
+import com.aurix.studio.playback.stem.DjStemDeckCoordinator
 import com.aurix.studio.playback.djintelligence.DjBrainFacade
 import com.aurix.studio.playback.djintelligence.DjMixAssessment
 import com.aurix.studio.playback.stem.StemMixerProcessor
@@ -173,6 +174,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     private val vocals by lazy { com.aurix.studio.playback.sing.VocalStemProcessor(c.sing) }
     /** The live AI DJ's two-deck stem mixer, in the main player's real output chain. */
     private val stemMixer by lazy { StemMixerProcessor() }
+    /** Owns prepared DJ deck files and rotates them as MixEngine hands songs over. */
+    private var djStemCoordinator: DjStemDeckCoordinator? = null
     private val headphoneEq = ParametricEqProcessor()
     /** The AI Equalizer's filters, set by its ear just before them. Not for podcasts: it knows how music sounds, not speech. */
     private val aiEq = ParametricEqProcessor("AI EQ")
@@ -620,7 +623,11 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             blendScale = { if (c.dj.onNow) c.settings.current.djPersonality.lengthScale else 1.0 },
             stemDecksReady = { fromId, toId -> c.dj.onNow && stemMixer.hasDeckPair(fromId, toId) },
             stemPrepareIncoming = { incomingId, positionMs -> stemMixer.cueIncoming(incomingId, positionMs) },
-            stemTransitionFinished = { _, incomingId -> stemMixer.promoteIncomingDeck(incomingId) },
+            stemTransitionFinished = { _, incomingId ->
+                stemMixer.promoteIncomingDeck(incomingId)
+                djStemCoordinator?.promoteIncoming(incomingId)
+                scope.launch { delay(750); prepareDjStemPair() }
+            },
             stemTransition = { move, progress, pivot, incoming, outgoing ->
                 stemMixer.applyTransition(move, progress, pivot, incoming, outgoing)
             },
@@ -644,6 +651,36 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 if (::mix.isInitialized) mix.stopBlend()
             }
             true
+        }
+        djStemCoordinator = DjStemDeckCoordinator(
+            context = this,
+            cacheDir = cacheDir,
+            sing = c.sing,
+            outputRate = { stemMixer.outputSampleRate },
+            audioOnPhone = { id, scratch -> c.audioOnPhone(id, scratch) },
+            currentSongId = { player.currentMediaItem?.mediaId },
+            currentPositionMs = { player.currentPosition },
+            djActive = { c.dj.onNow },
+            install = { outgoingId, incomingId, deckA, deckB ->
+                PlaybackServices.setLiveDjStemDecks(outgoingId, incomingId, deckA, deckB)
+            },
+            detach = { PlaybackServices.setLiveStemDecks(null, null) },
+            scope = scope,
+        )
+        // Prepare opportunistically while a song is playing. The coordinator only installs a
+        // pair after both exact song sources and vocal stems are ready; otherwise MixEngine falls
+        // back to its existing DJ transition without waiting.
+        scope.launch {
+            c.dj.on.collectLatest { enabled ->
+                if (!enabled) {
+                    djStemCoordinator?.clear()
+                } else {
+                    while (isActive && c.dj.onNow) {
+                        prepareDjStemPair()
+                        delay(4_000L)
+                    }
+                }
+            }
         }
         if (com.aurix.studio.BuildConfig.DEBUG) PlaybackServices.mixForTest = mix
         // Prism Connect: the speaker or TV being cast to plays what this player plays, and its volume is the session's.
@@ -758,6 +795,16 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** Moves the end of the loop going round. */
     internal fun loopTo(fromMs: Double, toMs: Double) = looper.set(fromMs, toMs, songUid())
     internal fun endLoop() = looper.clear()
+
+    /** Current DJ queue pair, prepared away from the audio callback and MixEngine loop. */
+    private fun prepareDjStemPair() {
+        if (!::player.isInitialized || !c.dj.onNow || c.mixState.blend.value != null) return
+        val index = player.currentMediaItemIndex
+        if (index == C.INDEX_UNSET || index < 0 || index + 1 >= player.mediaItemCount) return
+        val outgoing = player.currentMediaItem?.toSong() ?: return
+        val incoming = player.getMediaItemAt(index + 1).toSong() ?: return
+        djStemCoordinator?.preparePair(outgoing, incoming)
+    }
 
     private fun maySkipBlend(from: MediaItem, to: MediaItem): Boolean {
         val a = from.toSong() ?: return false
@@ -965,6 +1012,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // Cleared first: a service of another icon connected to while this one is still releasing may take over at once
         // (each session has its own id now, so the two can't collide, #569).
         if (PlaybackServices.running == this::class.java) PlaybackServices.running = null
+        djStemCoordinator?.close()
+        djStemCoordinator = null
         PlaybackServices.attachStemDecks = null
         PlaybackServices.liveStemOutputRate = null
         stemMixer.clearDecks()
