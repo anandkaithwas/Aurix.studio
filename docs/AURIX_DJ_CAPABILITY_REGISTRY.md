@@ -4,13 +4,13 @@ Branch: `feature/aurix-professional-dj-intelligence`
 
 ## Counting and taxonomy decision
 
-The recovered 16-family taxonomy contains **80 named capabilities** (A–P). The project target is **83**. No prior source supplied names for the additional three. This version therefore preserves all 80 original IDs and adds three explicitly marked cross-cutting capabilities rather than silently renumbering or merging the original taxonomy:
+The recovered 16-family taxonomy contains **96 named capabilities** (A–P). This version preserves all 96 original IDs and adds three explicitly marked cross-cutting platform capabilities, for **99 total**, rather than silently renumbering or merging the original taxonomy:
 
 - OR-01 — Capability orchestration
 - OR-02 — Resource and realtime budget governance
 - OR-03 — Graceful degradation and fallback
 
-This is a transparent reconciliation proposal, not a claim that those three names appeared in the original 80-item list.
+These three additions are cross-cutting architecture capabilities, distinct from the 96 domain capabilities.
 
 ## Capability families
 
@@ -33,7 +33,7 @@ This is a transparent reconciliation proposal, not a claim that those three name
 | VD | Video DJ Intelligence | 5 |
 | QA | Quality Assurance | 5 |
 | OR | Platform Orchestration (cross-cutting additions) | 3 |
-| **Total** | | **83** |
+| **Total** | | **99** |
 
 ## Canonical capability list and repository mapping
 
@@ -71,7 +71,7 @@ Statuses mean:
 ## Tests added
 
 `DjCapabilityRegistryTest` verifies:
-1. Exactly 83 unique capability IDs.
+1. Exactly 99 unique capability IDs.
 2. All 16 original families plus the 17th cross-cutting family are present.
 3. Beat sync and transition capabilities map to the existing engines.
 4. Unprepared realtime requests are rejected.
@@ -80,4 +80,4 @@ Statuses mean:
 
 ## Important status
 
-This commit establishes the canonical registry, typed contracts and first policy tests. It does **not** claim that all 83 runtime implementations are complete. Each capability remains independently status-tracked until its adapter/implementation and end-to-end test are merged.
+This commit establishes the canonical registry, typed contracts and first policy tests. It does **not** claim that all 99 runtime capabilities are complete. Each capability remains independently status-tracked until its adapter/implementation and end-to-end test are merged.
