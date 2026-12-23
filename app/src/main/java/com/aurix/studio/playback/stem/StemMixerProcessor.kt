@@ -41,7 +41,7 @@ class StemMixerProcessor(
     @Volatile var incompatibility: String? = null
         private set
 
-    private var rate = 0
+    @Volatile private var rate = 0
     /** The sink's current PCM sample rate; 0 until Media3 configures the processor. */
     val outputSampleRate: Int get() = rate
     private var channels = 0
@@ -90,8 +90,14 @@ class StemMixerProcessor(
     val hasActiveDecks: Boolean get() = decks.a != null || decks.b != null
     /** True when the outgoing and incoming live PCM decks are both installed. */
     val hasTwoActiveDecks: Boolean get() = decks.a != null && decks.b != null
-    fun hasDeckPair(outgoingId: String, incomingId: String): Boolean =
-        decks.a != null && decks.b != null && decks.aId == outgoingId && decks.bId == incomingId
+    fun hasDeckPair(outgoingId: String, incomingId: String): Boolean {
+        val current = decks
+        val outputRate = rate
+        return current.a != null && current.b != null &&
+            current.aId == outgoingId && current.bId == incomingId &&
+            outputRate > 0 && current.a.sampleRate == outputRate && current.b.sampleRate == outputRate &&
+            incompatibility == null
+    }
 
     /**
      * Latest measured stem activity. Call from the playback/planning thread, never queueInput().
