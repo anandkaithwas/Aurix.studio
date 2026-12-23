@@ -144,23 +144,10 @@ class StemMixerProcessor(
         incomingMusic: Float,
         outgoingMusic: Float
     ) {
-        val p = progress.coerceIn(0f, 1f)
-        val base = decks
-        val activity = activitySnapshot()
-        val vocalRisk = activity.vocalOverlapRisk()
-        val duck = if (vocalRisk != null && vocalRisk >= VOCAL_OVERLAP_DUCK_THRESHOLD) {
-            1f - MAX_INCOMING_VOCAL_DUCK * kotlin.math.sin(Math.PI * p).toFloat().coerceIn(0f, 1f)
-        } else 1f
-        val bassProgress = smoothStep(((p - (pivot - BASS_SWAP_WINDOW)) / (2f * BASS_SWAP_WINDOW)).coerceIn(0f, 1f))
-        val bassOut = if (move == Move.BASS_SWAP) 1f - bassProgress else 1f
-        val bassIn = if (move == Move.BASS_SWAP) bassProgress else 1f
-        setLevels(
-            Levels(outgoingMusic, 1f, bassOut),
-            Levels(incomingMusic, duck, bassIn)
-        )
+        val vocalRisk = activitySnapshot().vocalOverlapRisk()
+        val levels = StemTransitionGains.calculate(move, progress, pivot, incomingMusic, outgoingMusic, vocalRisk)
+        setLevels(levels.outgoing, levels.incoming)
     }
-
-    private fun smoothStep(value: Float): Float = value * value * (3f - 2f * value)
 
     /** Change layer gains without replacing or restarting the decks. */
     fun setLevels(levelsA: Levels, levelsB: Levels) {
@@ -306,8 +293,5 @@ class StemMixerProcessor(
 
     companion object {
         private const val DEFAULT_CHUNK_FRAMES = 1024
-        private const val VOCAL_OVERLAP_DUCK_THRESHOLD = 0.45
-        private const val MAX_INCOMING_VOCAL_DUCK = 0.45f
-        private const val BASS_SWAP_WINDOW = 0.12f
     }
 }
