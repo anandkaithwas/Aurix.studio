@@ -5,45 +5,64 @@ import org.junit.Test
 
 class DjSkillRuntimeTest {
     private val runtime = DjSkillRuntime()
-    private fun context() = DjSkillContext(
-        outgoing = DjSkillDeck("out", 120.0, 0.0, 0.95, "8A", 0.9, 0.45, -12.0, 0.2, 0.8, 16),
-        incoming = DjSkillDeck("in", 124.0, 0.1, 0.92, "9A", 0.9, 0.70, -10.0, 0.1, 0.75, 16)
-    )
 
-    @Test fun packagesAll83UniqueSkills() {
-        assertEquals(83, runtime.skills.size)
-        assertEquals(83, runtime.skills.map { it.spec.id }.toSet().size)
-        assertTrue(runtime.skills.all { it.instruction.isNotBlank() && it.inputs.isNotEmpty() })
+    @Test fun all83CanonicalSkillsAreRegisteredAndCallable() {
+        assertEquals(83, runtime.availableSkills().size)
+        assertEquals(CapabilityId.entries.toSet(), runtime.availableSkills())
+        assertEquals(83, runtime.evaluateFamily(CapabilityFamily.MUSIC_INTELLIGENCE, DjSkillContext()).size +
+            runtime.evaluateFamily(CapabilityFamily.MUSICAL_STRUCTURE, DjSkillContext()).size +
+            runtime.evaluateFamily(CapabilityFamily.BEAT_SYNC, DjSkillContext()).size +
+            runtime.evaluateFamily(CapabilityFamily.HARMONIC_MIXING, DjSkillContext()).size +
+            runtime.evaluateFamily(CapabilityFamily.PHRASE_TIMING, DjSkillContext()).size +
+            runtime.evaluateFamily(CapabilityFamily.EQ_MIXING, DjSkillContext()).size +
+            runtime.evaluateFamily(CapabilityFamily.TRANSITION_DESIGN, DjSkillContext()).size +
+            runtime.evaluateFamily(CapabilityFamily.STEM_INTELLIGENCE, DjSkillContext()).size +
+            runtime.evaluateFamily(CapabilityFamily.CREATIVE_PERFORMANCE, DjSkillContext()).size +
+            runtime.evaluateFamily(CapabilityFamily.EFFECTS, DjSkillContext()).size +
+            runtime.evaluateFamily(CapabilityFamily.AUDIO_QUALITY, DjSkillContext()).size +
+            runtime.evaluateFamily(CapabilityFamily.SET_PLANNING, DjSkillContext()).size +
+            runtime.evaluateFamily(CapabilityFamily.LIVE_PERFORMANCE, DjSkillContext()).size +
+            runtime.evaluateFamily(CapabilityFamily.ADAPTATION, DjSkillContext()).size +
+            runtime.evaluateFamily(CapabilityFamily.VIDEO_DJ, DjSkillContext()).size +
+            runtime.evaluateFamily(CapabilityFamily.QUALITY_ASSURANCE, DjSkillContext()).size +
+            runtime.evaluateFamily(CapabilityFamily.PLATFORM_ORCHESTRATION, DjSkillContext()).size)
     }
-    @Test fun beatmatchProducesBoundedTarget() {
-        val r = runtime.execute(CapabilityId.BS_01, context())
-        assertEquals(DjSkillState.EXECUTED, r.state)
-        assertTrue(r.commands.single() is DjSkillCommand.TempoMatch)
+
+    @Test fun missingAnalysisIsNeverInvented() {
+        val r = runtime.evaluate(CapabilityId.MI_01, DjSkillContext(outgoing = DjTrackSnapshot("a")))
+        assertEquals(SkillExecutionStatus.NEEDS_ANALYSIS, r.status)
+        assertEquals(0.0, r.confidence, 0.0)
     }
-    @Test fun harmonicSkillAcceptsAdjacentCamelotKey() {
-        val r = runtime.execute(CapabilityId.HM_01, context())
-        assertTrue((r.commands.single() as DjSkillCommand.HarmonicFit).compatible)
+
+    @Test fun halfDoubleTempoIsResolved() {
+        val r = runtime.evaluate(CapabilityId.BS_04, DjSkillContext(
+            outgoing = DjTrackSnapshot("a", bpm = 90.0, bpmConfidence = .95),
+            incoming = DjTrackSnapshot("b", bpm = 180.0, bpmConfidence = .92)))
+        assertEquals(SkillExecutionStatus.READY, r.status)
+        assertEquals(.5, r.parameters.getValue("ratio"), .001)
     }
-    @Test fun syncNeedsConfidentBeatGrid() {
-        val c = context().copy(outgoing = context().outgoing.copy(beatConfidence = 0.2))
-        assertEquals(DjSkillState.NEEDS_ANALYSIS, runtime.execute(CapabilityId.BS_02, c).state)
+
+    @Test fun adjacentCamelotKeysAreCompatible() {
+        val r = runtime.evaluate(CapabilityId.HM_01, DjSkillContext(
+            outgoing = DjTrackSnapshot("a", camelotKey = "8A", keyConfidence = .9),
+            incoming = DjTrackSnapshot("b", camelotKey = "9A", keyConfidence = .9)))
+        assertTrue(r.parameters.getValue("compatibility") >= .8)
     }
-    @Test fun transitionPlanIsPhraseAlignedAndBounded() {
-        val r = runtime.execute(CapabilityId.TR_04, context())
-        val plan = r.commands.single() as DjSkillCommand.Transition
-        assertEquals(DjSkillState.EXECUTED, r.state)
-        assertTrue(plan.phraseAligned)
-        assertTrue(plan.durationMs in 4_000L..90_000L)
+
+    @Test fun lowConfidenceSyncIsNotApproved() {
+        val r = runtime.evaluate(CapabilityId.BS_06, DjSkillContext(
+            outgoing = DjTrackSnapshot("a", bpmConfidence = .2),
+            incoming = DjTrackSnapshot("b", bpmConfidence = .9)))
+        assertEquals(0.0, r.parameters.getValue("allowSync"), 0.0)
     }
-    @Test fun missingAnalysisDoesNotPretendToRun() {
-        assertEquals(DjSkillState.ENGINE_ADAPTER_REQUIRED, runtime.execute(CapabilityId.MI_05, context()).state)
+
+    @Test fun unsupportedCueRouteIsHonest() {
+        assertEquals(SkillExecutionStatus.UNSUPPORTED,
+            runtime.evaluate(CapabilityId.LP_04, DjSkillContext()).status)
     }
-    @Test fun safetyBlocksWhenHeadroomIsLow() {
-        val r = runtime.execute(CapabilityId.AQ_02, context().copy(headroomDb = 0.2))
-        assertFalse((r.commands.single() as DjSkillCommand.Safety).allowed)
-    }
-    @Test fun invalidConfidenceIsRejected() {
-        val c = context().copy(outgoing = context().outgoing.copy(keyConfidence = Double.NaN))
-        assertEquals(DjSkillState.REJECTED, runtime.execute(CapabilityId.HM_01, c).state)
+
+    @Test fun invalidNumericContextIsRejected() {
+        assertEquals(SkillExecutionStatus.UNSUPPORTED,
+            runtime.evaluate(CapabilityId.BS_01, DjSkillContext(outgoing = DjTrackSnapshot("a", bpm = Double.NaN))).status)
     }
 }
