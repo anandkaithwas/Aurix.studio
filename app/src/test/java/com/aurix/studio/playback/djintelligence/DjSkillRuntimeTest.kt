@@ -6,26 +6,15 @@ import org.junit.Test
 class DjSkillRuntimeTest {
     private val runtime = DjSkillRuntime()
 
-    @Test fun all83CanonicalSkillsAreRegisteredAndCallable() {
-        assertEquals(83, runtime.availableSkills().size)
-        assertEquals(CapabilityId.entries.toSet(), runtime.availableSkills())
-        assertEquals(83, runtime.evaluateFamily(CapabilityFamily.MUSIC_INTELLIGENCE, DjSkillContext()).size +
-            runtime.evaluateFamily(CapabilityFamily.MUSICAL_STRUCTURE, DjSkillContext()).size +
-            runtime.evaluateFamily(CapabilityFamily.BEAT_SYNC, DjSkillContext()).size +
-            runtime.evaluateFamily(CapabilityFamily.HARMONIC_MIXING, DjSkillContext()).size +
-            runtime.evaluateFamily(CapabilityFamily.PHRASE_TIMING, DjSkillContext()).size +
-            runtime.evaluateFamily(CapabilityFamily.EQ_MIXING, DjSkillContext()).size +
-            runtime.evaluateFamily(CapabilityFamily.TRANSITION_DESIGN, DjSkillContext()).size +
-            runtime.evaluateFamily(CapabilityFamily.STEM_INTELLIGENCE, DjSkillContext()).size +
-            runtime.evaluateFamily(CapabilityFamily.CREATIVE_PERFORMANCE, DjSkillContext()).size +
-            runtime.evaluateFamily(CapabilityFamily.EFFECTS, DjSkillContext()).size +
-            runtime.evaluateFamily(CapabilityFamily.AUDIO_QUALITY, DjSkillContext()).size +
-            runtime.evaluateFamily(CapabilityFamily.SET_PLANNING, DjSkillContext()).size +
-            runtime.evaluateFamily(CapabilityFamily.LIVE_PERFORMANCE, DjSkillContext()).size +
-            runtime.evaluateFamily(CapabilityFamily.ADAPTATION, DjSkillContext()).size +
-            runtime.evaluateFamily(CapabilityFamily.VIDEO_DJ, DjSkillContext()).size +
-            runtime.evaluateFamily(CapabilityFamily.QUALITY_ASSURANCE, DjSkillContext()).size +
-            runtime.evaluateFamily(CapabilityFamily.PLATFORM_ORCHESTRATION, DjSkillContext()).size)
+    @Test fun allCanonicalSkillsAreRegisteredAndCallable() {
+        val canonical = CapabilityId.entries.toSet()
+        assertEquals(99, canonical.size)
+        assertEquals(canonical, runtime.availableSkills())
+        assertEquals(canonical.size, DjCapabilityRegistry.all.size)
+        assertEquals(canonical, DjCapabilityRegistry.all.map { it.id }.toSet())
+        CapabilityFamily.entries.forEach { family ->
+            assertEquals(canonical.count { it.family == family }, runtime.evaluateFamily(family, DjSkillContext()).size)
+        }
     }
 
     @Test fun missingAnalysisIsNeverInvented() {
