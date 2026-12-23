@@ -10,8 +10,8 @@ The canonical registry currently contains **99 capability IDs** across 17 famili
 - `DjSequencer` owns queue ordering and personality weights.
 - `DjSegmentPlanner` owns excerpt and best-part selection.
 - `BeatClock` and `BeatSynchronizer` own beat timing and synchronization.
-- `MixEngine` and `MixMoves` own transitions and crossfade rendering.
-- `StemMixerProcessor` and `PcmDeckBuffer` own live stem audio.
+- `MixEngine` and `MixMoves` own transition timing, beat alignment and crossfade planning.
+- `StemMixerProcessor` and `PcmDeckBuffer` own live stem audio and per-deck gain rendering.
 - `PlaybackService` owns playback coordination and is the integration host.
 
 ## Live integration
@@ -26,9 +26,25 @@ The canonical registry currently contains **99 capability IDs** across 17 famili
 - Unknown BPM or weak beat-grid confidence does not approve beat matching.
 - Unknown CPU budget or output headroom is treated as unavailable, not as spare capacity.
 - Peak measurements must be present and safe before the brain marks aggressive automation as approved.
-- Crossfade execution, DSP, beat-clock correction and stem output remain with their existing owners.
+- Crossfade planning, DSP, beat-clock correction and stem output remain with their existing owners.
 - If no valid assessment is available, DJ beat matching is not forced; normal transition playback remains available.
 
 ## Tests
 
 The focused DJ intelligence suite checks 99-ID registry/runtime/spec alignment, per-capability decision coverage, Camelot wheel conversion against the canonical `MusicKey` mapping, confidence-gated sync, candidate scoring, invalid measurements, and unsupported device routes.
+
+## Stem-backed DJ handover
+
+The live stem route is now connected to the actual `MixEngine` handover loop:
+
+1. The deck-preparation coordinator installs an identity-bound pair through `PlaybackServices.setLiveDjStemDecks(outgoingId, incomingId, deckA, deckB, ...)`. Deck A must be the outgoing song and deck B the exact queued incoming song. The legacy `setLiveStemDecks` API has no track identities and is deliberately not accepted for DJ handovers.
+2. `MixEngine` checks that the installed pair matches the planned queue pair. A mismatch is refused rather than risking playback of the wrong audio.
+3. During pre-roll, `MixEngine` cues deck B to the plan's incoming `inMs` and holds its gain at zero. The processor does not consume muted deck B, so it cannot run past the cue.
+4. At handover, `MixEngine` remains the timing/beat-sync authority. The old-song tail is muted and used only as a clock; the main output remains at unity while the processor renders the two live decks.
+5. Each blend update sends the actual move, progress and pivot to `StemMixerProcessor`. The existing move curve controls full-band deck gains; `BASS_SWAP` independently transfers the low-frequency component around the planned pivot.
+6. The processor only ducks incoming vocals when a fresh, verified two-deck activity snapshot reports significant vocal overlap. Missing or stale evidence leaves vocal gains unchanged.
+7. On completion, the incoming deck is promoted to deck A. The deck coordinator must then prepare and attach the next outgoing/incoming pair before the following stem-backed handover.
+
+The low-frequency measurement is a 150 Hz low-pass estimate of the instrumental plane, not a separately isolated bass stem. The bass gain therefore controls the measured low band, not a true bass-stem channel. Vocal overlap ducking is bounded and conservative.
+
+**Integration boundary:** the playback service and MixEngine now expose and execute this identity-checked route, but the repository does not yet contain a DJ deck-preparation caller for `setLiveDjStemDecks`. Until that coordinator supplies the exact two live decks, ordinary DJ handovers continue through the existing MixEngine/DjMoves path. The new route must not be described as end-to-end active until that caller is wired and tested on device.
