@@ -2767,7 +2767,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         assessment?.let {
             android.util.Log.d(
                 "AurixDj",
-                "skill handover $outgoingId → $incomingId: move=${it.recommendedMove}, beatMatch=${it.shouldBeatMatch}, safeAutomation=${it.safeToAutomate}"
+                "skill handover $outgoingId → $incomingId: advisoryMove=${it.recommendedMove}, beatMatch=${it.shouldBeatMatch}, safeAutomation=${it.safeToAutomate}"
             )
         }
         return assessment
