@@ -1162,11 +1162,11 @@ class MixEngine(
         // The listener's own transition sounds as its style (the same function as the editor's Listen), Automix's move
         // as the move (both as judged in the listening round); else, and for a move fallen back, the curve.
         val (incoming, outgoing) = when {
-            p.plain -> curve().gains(progress)
+            p.plain -> AurixBlendEnvelope.gains(progress, curve())
             p.saved != null -> TransitionSound.gains(p.saved.style, progress, p.saved.pivot, curve())
             // #610: within full scale together (Android adds the two players with no limiter).
             p.move != null -> MixMoves.fullScale(p.move, progress, p.pivot, curve())
-            else -> curve().gains(progress)
+            else -> AurixBlendEnvelope.gains(progress, curve())
         }
         main.volume = incoming
         t.volume = outgoing
@@ -1216,8 +1216,11 @@ class MixEngine(
             if (main.playbackParameters.speed != 1f) main.playbackParameters = at(1f)
         }
         val x = ((now - handFrom).toFloat() / handMs).coerceIn(0f, 1f)
-        t.volume = 1f - x
-        main.volume = x
+        // These are two copies of the same incoming song. A linear amplitude handover avoids a +3 dB
+        // midpoint bump that an equal-power crossfade would create for correlated, phase-aligned audio.
+        val (mainGain, deckGain) = AurixBlendEnvelope.gains(x, AurixBlendEnvelope.Character.LINEAR)
+        t.volume = deckGain
+        main.volume = mainGain
         if (x < 1f) return 10
         val missed = deckMixer?.missed ?: 0
         t.release()

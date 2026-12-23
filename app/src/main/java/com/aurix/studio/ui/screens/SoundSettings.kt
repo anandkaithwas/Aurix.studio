@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import com.aurix.studio.data.prefs.CrossfadeCurve
+import com.aurix.studio.playback.AurixBlendEnvelope
 import com.aurix.studio.data.prefs.NORMALIZE_TARGETS
 import kotlin.math.roundToInt
 import com.aurix.studio.ui.theme.LocalAppSettings
@@ -36,7 +37,7 @@ internal fun CurveSample(curve: CrossfadeCurve) {
             for (i in 0..steps) {
                 val p = i.toFloat() / steps
                 val x = p * size.width
-                val y = size.height - pick(curve.gains(p)) * (size.height - 4f) - 2f
+                val y = size.height - pick(AurixBlendEnvelope.gains(p, curve)) * (size.height - 4f) - 2f
                 if (i == 0) moveTo(x, y) else lineTo(x, y)
             }
         }
