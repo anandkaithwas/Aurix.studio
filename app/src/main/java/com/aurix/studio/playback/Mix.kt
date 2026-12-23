@@ -138,6 +138,16 @@ class MixEngine(
         return djSegment(id)?.takeIf { main.currentPosition < it.endMs - 1_000L }
     }
 
+    /** Cue the incoming live deck once per exact plan; it remains paused while its gain is zero. */
+    private fun cueStemIncoming(p: Plan) {
+        if (!stemDecksReady(p.fromId, p.toId)) return
+        val cue = Triple(p.fromId, p.toId, p.inMs)
+        if (stemCue != cue) {
+            stemPrepareIncoming(p.toId, p.inMs)
+            stemCue = cue
+        }
+    }
+
     /** The main player at [speed], in the music's key. */
     private fun at(speed: Float) = PlaybackParameters(speed, pitch())
     private class Plan(
@@ -200,6 +210,8 @@ class MixEngine(
 
     private var phase = Phase.IDLE
     private var plan: Plan? = null
+    /** Prevent repeated cue seeks from starving the incoming deck's background pre-buffer. */
+    private var stemCue: Triple<String, String, Long>? = null
     private var tail: ExoPlayer? = null
     private var shifter: ShiftProcessor? = null
     /** The tail's own effects (made only for a move whose ending song has some), and where it was last seeked to. */
@@ -789,7 +801,7 @@ class MixEngine(
         val planned = plan ?: return abort("no plan", MixWhy.GLITCH)
         val t = tail ?: return abort("no tail", MixWhy.GLITCH)
         if (stemDecksReady(planned.fromId, planned.toId)) {
-            stemPrepareIncoming(planned.toId, planned.inMs)
+            cueStemIncoming(planned)
             stemTransition(if (planned.plain) Move.BLEND else planned.move, 0f, planned.pivot, 0f, 1f)
         }
         if (main.currentMediaItem?.mediaId != planned.fromId) return abort("song changed", MixWhy.SKIPPED)
@@ -862,7 +874,7 @@ class MixEngine(
         val planned = plan ?: return abort("no plan", MixWhy.GLITCH)
         val t = tail ?: return abort("no tail", MixWhy.GLITCH)
         if (stemDecksReady(planned.fromId, planned.toId)) {
-            stemPrepareIncoming(planned.toId, planned.inMs)
+            cueStemIncoming(planned)
             stemTransition(if (planned.plain) Move.BLEND else planned.move, 0f, planned.pivot, 0f, 1f)
         }
         if (main.currentMediaItem?.mediaId != planned.fromId) return abort("song changed", MixWhy.SKIPPED)
@@ -1004,7 +1016,7 @@ class MixEngine(
             // With live A/B stems, the tail is only a timing reference; the stem decks already
             // provide the outgoing signal. Keep the decoder path at unity and the tail silent.
             if (stemDecksReady(p.fromId, p.toId)) {
-                stemPrepareIncoming(p.toId, p.inMs)
+                cueStemIncoming(p)
                 stemTransition(if (p.plain) Move.BLEND else p.move, 0f, p.pivot, 0f, 1f)
                 t.volume = 0f
                 main.volume = 1f
@@ -1165,6 +1177,7 @@ class MixEngine(
                 main.volume = 1f
                 t.volume = 0f
                 stemTransitionFinished(p.fromId, p.toId)
+                stemCue = null
             }
             t.release()
             tail = null
@@ -1343,7 +1356,10 @@ class MixEngine(
                     if (incomingOwnsPlayback) 1f else 0f,
                     if (incomingOwnsPlayback) 0f else 1f
                 )
-                if (incomingOwnsPlayback) stemTransitionFinished(p.fromId, p.toId)
+                if (incomingOwnsPlayback) {
+                    stemTransitionFinished(p.fromId, p.toId)
+                    stemCue = null
+                }
             }
         }
         tail?.let { runCatching { it.release() } }
