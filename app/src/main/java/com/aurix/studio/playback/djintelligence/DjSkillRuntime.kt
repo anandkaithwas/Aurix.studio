@@ -83,8 +83,8 @@ class DjSkillRuntime {
             CapabilityId.MI_03 -> a?.energy?.let { ready("Track energy available", 0.8, mapOf("energy" to it)) } ?: missing("energy analysis")
             CapabilityId.MI_04 -> a?.loudnessLufs?.let { ready("Integrated loudness available", 0.8, mapOf("lufs" to it)) } ?: missing("loudness analysis")
             CapabilityId.MI_05 -> missing("trusted genre/style classifier or verified genre metadata")
-            CapabilityId.MI_06 -> if (a != null && c.candidates.isNotEmpty()) ready("Candidates ranked by tempo, key and energy fit", 0.75, c.candidates.mapIndexed { i,t -> "candidate_$i" to score(t) }.toMap()) else missing("candidate tracks")
-            CapabilityId.MI_07 -> a?.let { ready("Analysis confidence surfaced", min(it.bpmConfidence,it.keyConfidence), mapOf("bpmConfidence" to it.bpmConfidence,"keyConfidence" to it.keyConfidence)) } ?: missing("track analysis")
+            CapabilityId.MI_06 -> if (a != null && c.candidates.isNotEmpty()) partial("Preliminary candidate ranking by tempo, key and energy; full descriptor similarity is not implemented", c.candidates.mapIndexed { i,t -> "candidate_$i" to score(t) }.toMap()) else missing("candidate tracks")
+            CapabilityId.MI_07 -> a?.let { partial("BPM/key confidence surfaced; per-field provenance is not yet available", mapOf("bpmConfidence" to it.bpmConfidence,"keyConfidence" to it.keyConfidence)) } ?: missing("track analysis")
             CapabilityId.MI_08 -> partial("Re-analysis is delegated to MixTempo scanner; this evaluator performs no I/O")
 
             CapabilityId.MS_01 -> a?.bpm?.let { ready("Beat period derived from measured BPM",a.bpmConfidence,mapOf("beatPeriodMs" to 60_000.0/it)) } ?: missing("beat grid")
@@ -115,10 +115,10 @@ class DjSkillRuntime {
             CapabilityId.PT_05 -> partial("Phrase recovery requires a fresh BeatClock anchor after seek/interruption")
 
             CapabilityId.EQ_01 -> pair()?.let { (x,y) -> if(x.bassActivity!=null && y.bassActivity!=null) ready("Bass overlap analysed",0.8,mapOf("swapRecommended" to if(x.bassActivity>0.4 && y.bassActivity>0.4) 1.0 else 0.0)) else missing("bass activity") } ?: missing("both decks")
-            CapabilityId.EQ_02 -> pair()?.let { (x,y) -> if(x.spectralMid!=null && y.spectralMid!=null) ready("Midrange masking risk assessed",0.75,mapOf("maskingRisk" to (x.spectralMid+y.spectralMid).coerceAtMost(1.0))) else missing("midrange spectra") } ?: missing("both decks")
-            CapabilityId.EQ_03 -> pair()?.let { (x,y) -> if(x.spectralHigh!=null && y.spectralHigh!=null) ready("High-frequency buildup assessed",0.75,mapOf("buildup" to (x.spectralHigh+y.spectralHigh).coerceAtMost(1.0))) else missing("high-frequency spectra") } ?: missing("both decks")
+            CapabilityId.EQ_02 -> pair()?.let { (x,y) -> if(x.spectralMid!=null && y.spectralMid!=null) partial("Preliminary midrange overlap estimate; no live vocal separation is applied",mapOf("maskingRisk" to (x.spectralMid+y.spectralMid).coerceAtMost(1.0))) else missing("midrange spectra") } ?: missing("both decks")
+            CapabilityId.EQ_03 -> pair()?.let { (x,y) -> if(x.spectralHigh!=null && y.spectralHigh!=null) partial("Preliminary high-frequency buildup estimate; dynamic EQ is not applied here",mapOf("buildup" to (x.spectralHigh+y.spectralHigh).coerceAtMost(1.0))) else missing("high-frequency spectra") } ?: missing("both decks")
             CapabilityId.EQ_04, CapabilityId.EQ_05 -> partial("Per-deck EQ automation must be compiled by the existing ParametricEq/MixMoves chain")
-            CapabilityId.EQ_06 -> pair()?.let { (x,y) -> if(x.spectralLow!=null && y.spectralLow!=null && x.spectralMid!=null && y.spectralMid!=null) ready("Spectral overlap estimate",0.7,mapOf("lowOverlap" to (x.spectralLow+y.spectralLow).coerceAtMost(1.0),"midOverlap" to (x.spectralMid+y.spectralMid).coerceAtMost(1.0))) else missing("spectral profiles") } ?: missing("both decks")
+            CapabilityId.EQ_06 -> pair()?.let { (x,y) -> if(x.spectralLow!=null && y.spectralLow!=null && x.spectralMid!=null && y.spectralMid!=null) partial("Preliminary spectral overlap estimate; corrective EQ planning is not implemented",mapOf("lowOverlap" to (x.spectralLow+y.spectralLow).coerceAtMost(1.0),"midOverlap" to (x.spectralMid+y.spectralMid).coerceAtMost(1.0))) else missing("spectral profiles") } ?: missing("both decks")
 
             CapabilityId.TR_01 -> pair()?.let { (x,y) ->
                 val gap = bpmGap(x.bpm, y.bpm)
@@ -143,11 +143,12 @@ class DjSkillRuntime {
                 if(a==null) missing("outgoing deck") else { val stem=when(id){CapabilityId.ST_01->"vocal";CapabilityId.ST_02->"drums";CapabilityId.ST_03->"bass";else->"instrumental"}; if(stem in a.stemsAvailable) ready("$stem stem is available",0.95,l=mapOf("stem" to stem)) else missing("$stem stem/model output") }
             CapabilityId.ST_05 -> ready("Stem alignment must use shared source-frame timestamps",0.95,l=mapOf("clock" to "source-frame"))
             CapabilityId.ST_06 -> ready("Per-stem gain range bounded",0.95,mapOf("minGain" to 0.0,"maxGain" to 1.0))
-            CapabilityId.ST_07 -> pair()?.let { (x,y) -> ready("Stem-aware plan uses only reported stem availability",0.7,mapOf("availableStemCount" to (x.stemsAvailable intersect y.stemsAvailable).size.toDouble())) } ?: missing("both deck stem states")
+            CapabilityId.ST_07 -> pair()?.let { (x,y) -> partial("Shared stem availability surfaced; stem-aware transition planning is not yet compiled",mapOf("availableStemCount" to (x.stemsAvailable intersect y.stemsAvailable).size.toDouble())) } ?: missing("both deck stem states")
             CapabilityId.ST_08 -> ready("Stem provenance required; missing stems fall back to full mix",1.0,l=mapOf("fallback" to "full-mix"))
             
-            CapabilityId.CR_01, CapabilityId.CR_03 -> a?.bpm?.let { ready("Beat-quantised loop/cue interval",a.bpmConfidence,mapOf("beatMs" to 60000.0/it,"barMs" to 240000.0/it)) } ?: missing("BPM")
-            CapabilityId.CR_02 -> a?.beatPhaseMs?.let { ready("Cue point anchored to measured beat phase",a.bpmConfidence,mapOf("cuePhaseMs" to it)) } ?: missing("beat phase")
+            CapabilityId.CR_01 -> a?.bpm?.let { ready("Beat-quantised loop interval",a.bpmConfidence,mapOf("beatMs" to 60000.0/it,"barMs" to 240000.0/it)) } ?: missing("BPM")
+            CapabilityId.CR_03 -> a?.bpm?.let { partial("Hot-cue timing grid calculated; cue sequencing is not yet connected",mapOf("beatMs" to 60000.0/it,"barMs" to 240000.0/it)) } ?: missing("BPM")
+            CapabilityId.CR_02 -> a?.beatPhaseMs?.let { partial("Beat phase available for cue placement; cue storage and triggering are not connected",mapOf("cuePhaseMs" to it)) } ?: missing("beat phase")
             CapabilityId.CR_04 -> ready("Mashup composition delegated to the existing MashupMaker",0.95,l=mapOf("engine" to "MashupMaker"))
             CapabilityId.CR_05 -> if(a!=null && a.stemsAvailable.isNotEmpty()) ready("Live stem controls can target verified stems",0.8,mapOf("stemCount" to a.stemsAvailable.size.toDouble())) else missing("prepared stems")
 
@@ -170,7 +171,7 @@ class DjSkillRuntime {
 
             CapabilityId.LP_01 -> ready("Two-deck transport controlled by PlaybackService",1.0,l=mapOf("authority" to "PlaybackService"))
             CapabilityId.LP_02 -> ready("Live meter authority is LevelMeter/DJ console",1.0,l=mapOf("authority" to "LevelMeter"))
-            CapabilityId.LP_03 -> if(b?.waveformAvailable==true) ready("Incoming deck waveform available",0.9) else missing("incoming waveform")
+            CapabilityId.LP_03 -> if(b?.waveformAvailable==true) partial("Incoming waveform availability reported; rendering and analysis are not connected") else missing("incoming waveform")
             CapabilityId.LP_04 -> if(c.deviceHasCueOutput) ready("Independent cue output available",0.9) else result(id,SkillExecutionStatus.UNSUPPORTED,0.0,"No verified independent cue output")
             CapabilityId.LP_05 -> a?.bpm?.let{ready("Live controls quantised to beat/bar grid",a.bpmConfidence,mapOf("beatMs" to 60000.0/it,"barMs" to 240000.0/it))} ?: missing("beat grid")
 
@@ -183,7 +184,7 @@ class DjSkillRuntime {
             CapabilityId.VD_01 -> if(a?.bpm!=null && a.videoAvailable) ready("Video cuts can align to measured beat grid",a.bpmConfidence) else missing("video and beat grid")
             CapabilityId.VD_02 -> if(c.videoRenderAvailable) partial("Renderer capability is reported; audio-reactive visual generation is not yet implemented") else result(id,SkillExecutionStatus.UNSUPPORTED,0.0,"Video render path unavailable")
             CapabilityId.VD_03 -> if(a!=null && b!=null && c.videoRenderAvailable) ready("Visual transition can follow audio timeline",0.8) else missing("audio plan and video renderer")
-            CapabilityId.VD_04 -> a?.energy?.let{ready("Visual intensity follows measured energy",0.8,mapOf("intensity" to it))} ?: missing("energy analysis")
+            CapabilityId.VD_04 -> a?.energy?.let{partial("Visual intensity target derived from energy; renderer adaptation is not connected",mapOf("intensity" to it))} ?: missing("energy analysis")
             CapabilityId.VD_05 -> ready("Video output requires frame timing/dimension validation",0.95,l=mapOf("validator" to "Media3 Transformer"))
 
             CapabilityId.QA_01 -> ready("Registry and runtime handler parity",1.0,mapOf("registered" to registered.size.toDouble()))
