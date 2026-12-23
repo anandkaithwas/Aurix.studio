@@ -208,7 +208,7 @@ class SuggestLanguages(private val c: AppContainer) {
                             // One further on than Home's shelves, so it isn't only what those show.
                             val search = k.searches[(turn + 1) % k.searches.size].replace("%", l.label.lowercase())
                             withTimeoutOrNull(SEARCH_MS) {
-                                runCatching { withContext(Dispatchers.IO) { c.ytm.search(search, k.filter).items } }.getOrElse { if (it is CancellationException) throw it else null }
+                                runCatching { searched(search, k.filter) }.getOrElse { if (it is CancellationException) throw it else null }
                             }.orEmpty().filterIsInstance<SongItem>().map { it.song }
                         }
                     }.awaitAll()).filter { Remixes.named(it.title) && !it.isLive && !it.isEpisode && it.durationSec in 60..600 && of(it) != LanguageVerdict.NO }
@@ -239,6 +239,16 @@ class SuggestLanguages(private val c: AppContainer) {
     /** Which of its searches each shelf makes now, and what's kept goes by: another each day and each time the app is opened. */
     private fun now(): Pair<Int, String> = LocalDate.now().toEpochDay().let { ((it + c.opens.turn) % 1_000_000).toInt() to "$it/${c.opens.turn}" }
 
+    /** What the shelves' and remixes' searches found lately: both make the same ones in turn, and so does the app opened again soon. */
+    private val finds = java.util.concurrent.ConcurrentHashMap<Pair<String, SearchFilter>, Pair<Long, List<BrowseItem>>>()
+
+    private suspend fun searched(search: String, filter: SearchFilter): List<BrowseItem> {
+        val at = android.os.SystemClock.elapsedRealtime()
+        finds.values.removeAll { at - it.first > FINDS_MS }
+        finds[search to filter]?.let { return it.second }
+        return withContext(Dispatchers.IO) { c.ytm.search(search, filter).items }.also { if (it.isNotEmpty()) finds[search to filter] = at to it }
+    }
+
     private val kindsLock = Mutex()
     @Volatile private var keptKinds: Pair<String, List<Shelf>>? = null
     /** The last of [kindShelves], for Home to show while the next are looked for. */
@@ -254,7 +264,7 @@ class SuggestLanguages(private val c: AppContainer) {
         val atOnce = kotlinx.coroutines.sync.Semaphore(SEARCHES_AT_ONCE)
         suspend fun found(search: String, filter: SearchFilter): List<BrowseItem> = atOnce.withPermit {
             withTimeoutOrNull(SEARCH_MS) {
-                runCatching { withContext(Dispatchers.IO) { c.ytm.search(search, filter).items } }.getOrElse { if (it is CancellationException) throw it else null }
+                runCatching { searched(search, filter) }.getOrElse { if (it is CancellationException) throw it else null }
             }.orEmpty()
         }
         val made = coroutineScope {
@@ -350,6 +360,8 @@ class SuggestLanguages(private val c: AppContainer) {
         const val MOOD_ENOUGH = 12
         const val SHELF_SONGS = 20
         const val SEARCH_MS = 10_000L
+        /** How long what a search found is used again ([searched]). */
+        const val FINDS_MS = 2 * 3_600_000L
         /** How many searches for Home's shelves run side by side, and how much of each language a shelf takes. */
         const val SEARCHES_AT_ONCE = 6
         const val EACH = 6

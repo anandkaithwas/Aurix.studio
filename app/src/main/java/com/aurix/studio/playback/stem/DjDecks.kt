@@ -20,6 +20,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.BufferedOutputStream
 import java.io.File
@@ -188,9 +189,15 @@ class DjDecks(private val c: AppContainer, private val scope: CoroutineScope, /*
     private suspend fun onPhone(s: Song): Boolean = withContext(Dispatchers.IO) {
         if (s.isLocal || c.availableOffline(s.id)) return@withContext true
         if (!c.djMayRead()) return@withContext false
-        c.warmUp(s.id, whole = true, cellular = c.settings.current.djOnCellular, forSing = true)
+        // One at a time: who else wants it meanwhile finds it here, rather than fetching it as well.
+        fetching.withLock { c.warmUp(s.id, whole = true, cellular = c.settings.current.djOnCellular, forSing = true) }
         true
     }
+
+    private val fetching = kotlinx.coroutines.sync.Mutex()
+
+    /** The song saved whole, as the decks need it anyway, before it's measured: it's downloaded once, not once for each. */
+    suspend fun bring(s: Song) { onPhone(s) }
 
     private suspend fun build(a: Song, b: Song, mood: DjPersonality, into: File): DeckReady? {
         for (s in listOf(a, b)) {

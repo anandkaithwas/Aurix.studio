@@ -61,6 +61,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableIntStateOf
 import com.aurix.studio.ui.components.tickWhileShown
@@ -134,6 +135,8 @@ private val shownPicksYouTube = MutableStateFlow(false)
 private val earlyPicks = MutableStateFlow<Shelf?>(null)
 /** How long Quick picks wait for the set made around the listener's artists before YouTube's own show. */
 private const val QUICK_PICKS_WAIT_MS = 6_000L
+/** Coming back to Home, its feed isn't fetched again before it's this old. */
+private const val HOME_FRESH_MS = 10 * 60_000L
 
 /** Which opening of the app Home was last made for ([com.aurix.studio.ui.AppOpens]). */
 private var homeMadeFor = 0
@@ -324,8 +327,17 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     // YouTube's own shelves: looked for once those are in, so they come first and nothing on show is pushed down.
     val kindsFor by c.opens.count.collectAsState()
     val mainIn = home.state is Load.Ok
-    val kinds by produceState(c.languages.lastKinds, kindsFor, mainIn, home.refreshing) {
-        if (mainIn && !home.refreshing) runCatching { c.languages.kindShelves() }.getOrNull()?.takeIf { it.isNotEmpty() }?.let { value = it }
+    // On mobile data not before the listener starts down the page: they're further down, and many searches.
+    val list = rememberLazyListState()
+    val metered by c.network.metered.collectAsState()
+    val goingDown by remember(list) {
+        derivedStateOf { list.firstVisibleItemIndex > 0 || list.layoutInfo.let { i -> i.totalItemsCount > 0 && (i.visibleItemsInfo.lastOrNull()?.index ?: 0) >= i.totalItemsCount - 2 } }
+    }
+    var wentDown by rememberSaveable(kindsFor) { mutableStateOf(false) }
+    LaunchedEffect(goingDown, kindsFor) { if (goingDown) wentDown = true }
+    val wantKinds = !metered || wentDown
+    val kinds by produceState(c.languages.lastKinds, kindsFor, mainIn, home.refreshing, wantKinds) {
+        if (wantKinds && mainIn && !home.refreshing) runCatching { c.languages.kindShelves() }.getOrNull()?.takeIf { it.isNotEmpty() }?.let { value = it }
     }
     val shelves = remember(main, kinds) { if (main.isEmpty()) main else main + kinds.filter { k -> main.none { it.title.equals(k.title, true) } } }
     // A reload whose feed has no Quick picks keeps the last ones, rather than the section vanishing or swapping.
@@ -362,7 +374,8 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
         val start = homeMadeFor == 0
         if (homeMadeFor == kindsFor && !old) {
             // Back on Home from another page: YouTube's own shelves are looked at again, quietly.
-            if (home.state !is Load.Loading) home.reload(true)
+            // Not when that was minutes ago: going to a page and back fetched the whole feed each time.
+            if (home.state !is Load.Loading && System.currentTimeMillis() - last > HOME_FRESH_MS) home.reload(true)
             return@LaunchedEffect
         }
         if (!c.network.isOnline()) return@LaunchedEffect
@@ -482,7 +495,6 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     val onSong: (SongItem) -> Unit = { c.player.playTappedSingle(it.song) }
     val openItem: (BrowseItem) -> Unit = { nav.open(it, onSong) }
 
-    val list = rememberLazyListState()
     // Whether Smart Downloads was ever answered (#339): its card shows until it is, and no other offer shows beside it.
     // Content melts away under the status bar once the greeting has scrolled off.
     val scrolled by remember { derivedStateOf { list.firstVisibleItemIndex > 0 || list.firstVisibleItemScrollOffset > 24 } }

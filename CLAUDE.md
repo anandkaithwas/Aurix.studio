@@ -73,7 +73,8 @@ for that reason, and a few depend on timing. Run a failed one again alone before
   between the songs (up to 10 minutes long; nonstop mixes are only on Home, for who picks one).
 - Home has a shelf of every kind YouTube has (new releases, albums, playlists, artists, videos, live), each in the four
   languages in turn (`SuggestLanguages.kindShelves`). It's morning from midnight on (`greetingFor`).
-- Covers are four fifths of the sizes the screens were drawn with (`COVER_SCALE`), Home's banner and the DJ console too.
+- Covers are four fifths of the sizes the screens were drawn with (`COVER_SCALE`), Home's banner too. The DJ console is the
+  other way: from one side of the screen to the other and low, its mixer between the decks (`DjScreenTest.everyConsoleIsWideAndLow`).
 - There is no Video DJ: it was removed at the owner's wish.
 - Songs play as songs: a music video in any queue plays as its song until the listener presses Video (`songsEverywhere`).
 - The app opens in other colors each time (`ui/theme/ThemeShuffle.kt`), never touching light or dark or the stored colors.
@@ -145,6 +146,16 @@ floating glass pills or pastel tiles.
 - The AI Equalizer's panel shows what its filters really do (`AiEqState.curve`), and says it's listening while it is.
 - Text on a studio panel or the first screen names its own ink (`Studio.INK`, `Studio.inkOn`): page buttons follow the
   theme, and white words on one of them can't be read in the light theme.
+
+## Data use and size
+
+- Pictures are fetched at the size they're shown (`FitArtInterceptor`), never bigger; ask for a cover with `hiRes` as before.
+- On mobile data Home's kind shelves wait until the listener starts down the page, and the AI DJ looks at 16 songs ahead
+  instead of 40. A song the decks need is saved whole once (`DjDecks.bring`) and measured from that, never fetched again to
+  be measured.
+- Bundled fonts go through `tools/slim_fonts.py` first (same characters, same look); one with a reserved name stays as it is.
+- The compact build is `:app:assembleRelease -Pr8` (`app/r8-trial.pro`): "Compact APK" on GitHub builds it and uses it on an
+  emulator (`scripts/smoke-test.py`). The normal release doesn't use it (below).
 
 ## Rules that must not break
 

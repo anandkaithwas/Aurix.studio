@@ -1,0 +1,71 @@
+name: Compact APK
+
+# The release build with the code nothing calls left out (-Pr8), signed with a debug key: its size, and the app really
+# used on an emulator to see that nothing it needs is missing. Read-only access and no signing secrets.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'fix/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compact-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ANDROID_AVD_HOME: /home/runner/avd
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build it for phones
+        run: |
+          ./gradlew :app:assembleRelease -Pr8 -PdebugSign --no-daemon --stacktrace
+          python3 scripts/apk-size.py app/build/outputs/apk/release/*.apk
+          mkdir -p compact && cp app/build/outputs/apk/release/*.apk compact/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Aurix.Studio-compact-apk
+          path: compact/*.apk
+          retention-days: 7
+
+      # The same code with the emulator's native library beside the phones'.
+      - name: Build it for the emulator
+        run: ./gradlew :app:assembleRelease -Pr8 -PdebugSign -PallAbis --no-daemon
+
+      - name: Start an emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          mkdir -p "$ANDROID_AVD_HOME"
+          T="$ANDROID_HOME/cmdline-tools/latest/bin"
+          yes | "$T/sdkmanager" --install 'system-images;android-34;google_apis;x86_64' emulator platform-tools > /dev/null
+          echo no | "$T/avdmanager" create avd -n check -k 'system-images;android-34;google_apis;x86_64' -d pixel_6 --force
+          nohup "$ANDROID_HOME/emulator/emulator" -avd check -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 -cores 4 -gpu swiftshader_indirect > emulator.log 2>&1 &
+          timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -50 emulator.log; exit 1; }
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+
+      - name: Use the app
+        run: |
+          adb install -r app/build/outputs/apk/release/*.apk
+          python3 scripts/smoke-test.py
+
+      - name: What the app said
+        if: ${{ !cancelled() }}
+        run: adb logcat -d -v time | grep -iE 'ClassNotFound|NoSuchMethod|NoSuchField|NoClassDef|VerifyError|AbstractMethod|ExceptionInInitializer|Aurix|Prism|AndroidRuntime' | tail -150 || true

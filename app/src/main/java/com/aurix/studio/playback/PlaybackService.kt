@@ -1815,7 +1815,10 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // The AI DJ finds a song's strongest part, and its beat, by it.
         val dj = c.dj.onNow
         if (!s.mix.on && !s.normalize && !wave && !dj && s.behavior.radioTune.energy == 0f) return
-        val network = dj && c.djMayRead() || s.mix.tempoOnCellular || getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered == false
+        val metered = getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered != false
+        val network = dj && c.djMayRead() || s.mix.tempoOnCellular || !metered
+        // The decks take these three whole. A song after them is measured from its own audio when its turn comes.
+        val onDecks = if (dj) (listOfNotNull(player.currentMediaItem) + upcoming(2)).filter { djTrack(it) != null }.map { it.mediaId }.toSet() else emptySet()
         val playing = player.currentMediaItem?.mediaId
         val all = items.mapNotNull { it?.toSong() }.filter { !it.isLive && !it.isEpisode }.distinctBy { it.id }
         val worth = MixTempo.worthScanning(all.map { it.id }, playing, c.visible.value, s.mix.on || wave || dj, QUEUE_AHEAD)
@@ -1842,7 +1845,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 if (c.cast.casting) return@launch
                 // Asked again for each: the listener may have left since these were lined up.
                 if (song.id !in MixTempo.worthScanning(all.map { it.id }, playing, c.visible.value, s.mix.on || wave || dj, QUEUE_AHEAD)) continue
-                c.mixTempo.measure(song.id, network, edges, wave = wave, peak = s.normalize, beats = dj || s.mix.on && (s.mix.beatMatch || s.mix.automix))
+                if (dj && song.id in onDecks) djDecks.bring(song)
+                c.mixTempo.measure(song.id, network && !(dj && metered && song.id !in onDecks), edges, wave = wave, peak = s.normalize, beats = dj || s.mix.on && (s.mix.beatMatch || s.mix.automix))
                 if (dj) keepDjSegment(song)
                 // Measured while it's just begun: its own figure takes over (later in the song, a jump would be heard).
                 if (trackedSong?.id == song.id && settling()) applyNormalization()
@@ -2817,7 +2821,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             resequence()
             val cur = player.currentMediaItemIndex
             // The songs after the playing one, in queue order (the next ones matter first); the playing one last.
-            val ahead = (cur + 1 until minOf(player.mediaItemCount, cur + 2 + DJ_WINDOW))
+            val ahead = (cur + 1 until minOf(player.mediaItemCount, cur + 2 + (if (c.network.metered.value) DJ_WINDOW_METERED else DJ_WINDOW)))
                 .map { player.getMediaItemAt(it) }.filter { djTrack(it) != null }.map { it.mediaId }
             val ids = (ahead + listOfNotNull(player.currentMediaItem?.takeIf { djTrack(it) != null }?.mediaId)).distinct()
             var looked = 0; var keyed = 0; var needNetwork = 0
@@ -3819,6 +3823,8 @@ private const val VOICE_START_MS = 10_000L
 private const val DJ_SEGMENT_LATE_SEEK_LIMIT_MS = 1_500L
 /** How many songs ahead DJ mode scans and orders (a quick scan each: three stretches of the song, a few at once). */
 private const val DJ_WINDOW = 40
+/** The same on mobile data: the window moves on with every song, so all are heard in time, and none that's never reached. */
+private const val DJ_WINDOW_METERED = 16
 /** The queue settles for this long before the decks are got ready for it. */
 private const val DECKS_SETTLE_MS = 2_000L
 /** How long DJ mode waits for more scans before putting the queue in order again. */

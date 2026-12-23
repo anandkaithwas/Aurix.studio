@@ -73,6 +73,7 @@ class AurixApp : Application(), coil3.SingletonImageLoader.Factory {
                 // #520: local albums' covers sharp on the player and album page (lists keep the small one).
                 add(com.aurix.studio.data.local.LocalFullArtInterceptor { if (::container.isInitialized) container.localMusic else null })
                 add(com.aurix.studio.data.DataSaverInterceptor { ::container.isInitialized && container.dataSaving() })
+                add(com.aurix.studio.data.FitArtInterceptor())
             }
             .diskCache {
                 coil3.disk.DiskCache.Builder()

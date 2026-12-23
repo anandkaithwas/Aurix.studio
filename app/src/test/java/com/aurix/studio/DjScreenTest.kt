@@ -156,6 +156,21 @@ class DjScreenTest {
         }
     }
 
+    /** As wide as the screen, and low: every layout, with a set playing, on the owner's size of phone. */
+    @Test @Config(qualifiers = "w393dp-h1500dp-xxhdpi") fun everyConsoleIsWideAndLow() {
+        val design = androidx.compose.runtime.mutableStateOf(com.aurix.studio.ui.screens.DjConsoleDesign.CLASSIC)
+        show { DjScreenContent(mixing, DjScreenActions(), 0.dp, look = com.aurix.studio.ui.screens.DjConsoleLook(design.value)) }
+        for (d in com.aurix.studio.ui.screens.DjConsoleDesign.entries) {
+            design.value = d
+            compose.waitForIdle()
+            val b = compose.onNodeWithTag("aiDjConsole:${d.name}").fetchSemanticsNode().boundsInRoot
+            assertEquals("$d reaches both sides", 0f to 393f * 3, b.left to b.right)
+            println("console $d: ${b.height / 3} dp high")
+            assertTrue("$d is ${b.height / 3} dp high", b.height / 3 <= 350f)
+            shot("wide-${d.name.lowercase()}")
+        }
+    }
+
     /** Never the last one's layout or lamps again: opening the page twice always shows two consoles. */
     @Test fun theConsoleIsAnotherOneEachTime() {
         val app = RuntimeEnvironment.getApplication()

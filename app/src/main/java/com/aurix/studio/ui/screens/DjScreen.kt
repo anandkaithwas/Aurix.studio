@@ -257,12 +257,13 @@ internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPaddi
     val ui = LocalUi.current
     SubPage(
         tr(R.string.dj_screen_title), bottomPadding, Modifier.testTag("aiDjScreen"),
-        horizontalPadding = 12.dp, spacing = ui.gap(12.dp), showBack = showBack,
+        horizontalPadding = PAGE_MARGIN, spacing = ui.gap(12.dp), showBack = showBack,
         // Started by its one key; this is how it's stopped, so it's here only while it's on.
         actions = { if (s.on) OnAirSwitch(true, enabled = true, onChange = act.setOn) },
     ) {
         item(key = "console") {
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) { DjConsole(s, act, live, look = look) }
+            // From one side of the screen to the other, past the page's own margins.
+            DjConsole(s, act, live, Modifier.bleed(PAGE_MARGIN), look)
         }
         item(key = "set") { SetControls(s, act, Modifier.padding(horizontal = 8.dp)) }
         item(key = "make") { MakeKeys(act, Modifier.padding(horizontal = 8.dp)) }
@@ -272,6 +273,8 @@ internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPaddi
         else items(s.upcoming, key = { "song:" + it.uid }) { SongLine(it.song, s.readings[it.song.id]) }
     }
 }
+
+private val PAGE_MARGIN = 12.dp
 
 /** What DJ mode is doing, and what can be asked of it while it's on. */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
@@ -292,6 +295,9 @@ private fun SetControls(s: DjScreenState, act: DjScreenActions, modifier: Modifi
         if (s.on) {
             if (s.progress != null && s.progress.all > 0) Text(DjStatus.of(s.progress), Modifier.testTag("aiDjStatus"), style = MaterialTheme.typography.bodyMedium)
             if (s.progress != null && s.progress.looked < s.progress.all) AurixProgressBar({ (s.progress.looked.toFloat() / s.progress.all).coerceIn(0f, 1f) }, Modifier.fillMaxWidth())
+            if (s.decks != null) Quiet(
+                if (s.decks.ready == 0) tr(R.string.dj_decks_working) else tr(R.string.dj_decks_ready, s.decks.ready, s.decks.of), Modifier.testTag("aiDjDecks"),
+            )
             if (s.upcoming.size >= MIN_SET) AurixOutlinedButton(onClick = act.newSet) { Label(AurixIcons.Shuffle, tr(R.string.dj_screen_new_set)) }
         }
         // Who holds the decks: picked here, steering the set's choices and its blends' lengths. All of them in view.

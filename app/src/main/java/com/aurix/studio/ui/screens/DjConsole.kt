@@ -18,15 +18,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
@@ -57,6 +56,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -143,91 +143,127 @@ internal fun DjConsole(
     look: DjConsoleLook = remember { DjConsoleLook.any() },
 ) {
     val density = androidx.compose.ui.platform.LocalDensity.current
-    // Four fifths of the size it was drawn at, all of it alike; what's pressed is drawn taller to stay a finger's size.
+    // A panel's lettering grows with the phone's text size, but only so far: its keys and lamps have fixed places.
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Ltr,
-        androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density.density * CONSOLE_SCALE, density.fontScale),
-    ) { Panel(s, act, live, modifier.fillMaxWidth(CONSOLE_SCALE), look) }
+        androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density.density, density.fontScale.coerceAtMost(MOST_FONT_SCALE)),
+    ) { Panel(s, act, live, modifier, look) }
 }
 
-/** The console is this much of the size it was designed at. */
-private const val CONSOLE_SCALE = 0.8f
+private const val MOST_FONT_SCALE = 1.3f
 
+/** Beyond its parent's edges by [by] on both sides: the console goes from one side of the screen to the other. */
+internal fun Modifier.bleed(by: androidx.compose.ui.unit.Dp): Modifier = layout { measurable, constraints ->
+    val x = by.roundToPx()
+    val wide = measurable.measure(constraints.copy(minWidth = constraints.maxWidth + 2 * x, maxWidth = constraints.maxWidth + 2 * x))
+    layout(constraints.maxWidth, wide.height) { wide.place(-x, 0) }
+}
+
+/** Wide and low, as a console is: the mixer sits between the two decks rather than under them. */
 @Composable
 private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier: Modifier, look: DjConsoleLook) {
     val design = look.design
     val ui = LocalUi.current
     val accent = MaterialTheme.colorScheme.primary
-    // Keep Compose constraints and density consistent on compact screens.
-    val consoleModifier = modifier.widthIn(max = 448.dp).fillMaxWidth().padding(horizontal = 8.dp)
     val first = remember(accent, look) { look.lamps.first?.let(Studio::lamp) ?: Studio.lamp(accent) }
     val second = remember(accent, look) { look.lamps.second?.let(Studio::lamp) ?: Studio.secondLamp(accent) }
+    val lamp = if (s.leftPlays) first else second
     val other = s.onOtherDeck
     val leftSong = if (s.leftPlays) s.current else other
     val rightSong = if (s.leftPlays) other else s.current
+    val left: @Composable (Modifier) -> Unit = { Deck(leftSong, s.leftPlays || live.blending, s, live, first, false, it) }
+    val right: @Composable (Modifier) -> Unit = { Deck(rightSong, !s.leftPlays || live.blending, s, live, second, true, it) }
     Column(
-            consoleModifier.clip(ui.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card)
-                .padding(if (design == DjConsoleDesign.NEON) 9.dp else 12.dp)
-                .testTag("aiDjConsole:${design.name}"),
-            verticalArrangement = Arrangement.spacedBy(ui.gap(if (design == DjConsoleDesign.BATTLE) 7.dp else 10.dp)),
-        ) {
-            when (design) {
-                DjConsoleDesign.CLASSIC -> {
-                    DeckHeadings(s, leftSong, rightSong, first, second, live)
-                    DeckPair(leftSong, rightSong, s, live, first, second, meterHeight = 80.dp)
-                    Readings(s, leftSong, rightSong)
-                    Scope(live, if (s.leftPlays) first else second, Modifier.fillMaxWidth().height(36.dp))
-                    Layers(s, live, first, second)
-                    Fader(s, other, live, first, second, act)
-                    Transport(s, first, act)
-                    Energy(s, first, act)
-                }
-                DjConsoleDesign.BATTLE -> {
-                    DeckHeadings(s, leftSong, rightSong, first, second, live)
-                    DeckPair(leftSong, rightSong, s, live, first, second, meterHeight = 96.dp)
-                    Readings(s, leftSong, rightSong)
-                    Transport(s, first, act)
-                    Layers(s, live, first, second)
-                    Fader(s, other, live, first, second, act)
-                    Scope(live, if (s.leftPlays) first else second, Modifier.fillMaxWidth().height(28.dp))
-                    Energy(s, first, act)
-                }
-                DjConsoleDesign.STUDIO -> {
-                    Text(tr(R.string.dj_console_live_mix_performance), style = MaterialTheme.typography.labelMedium, color = first)
-                    Scope(live, if (s.leftPlays) first else second, Modifier.fillMaxWidth().height(48.dp))
-                    DeckHeadings(s, leftSong, rightSong, first, second, live)
-                    DeckPair(leftSong, rightSong, s, live, first, second, meterHeight = 72.dp)
-                    Readings(s, leftSong, rightSong)
-                    Layers(s, live, first, second)
-                    Fader(s, other, live, first, second, act)
-                    Transport(s, first, act)
-                    Energy(s, first, act)
-                }
-                DjConsoleDesign.NEON -> {
-                    Text(tr(R.string.dj_console_dual_deck_aurix), style = MaterialTheme.typography.labelMedium, color = second)
-                    if (s.idle) ReadyTitle(s, Modifier.fillMaxWidth())
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Deck(leftSong, s.leftPlays || live.blending, s, live, first, false, Modifier.fillMaxWidth())
-                            DeckTitle(leftSong, s.leftPlays, live.blending, first, Modifier.fillMaxWidth(), TextAlign.Center)
-                            Reading(s.readings[leftSong?.id], Arrangement.Center, Modifier.fillMaxWidth())
+        modifier.fillMaxWidth().clip(ui.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card)
+            .padding(horizontal = 12.dp, vertical = 9.dp).testTag("aiDjConsole:${design.name}"),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        when (design) {
+            DjConsoleDesign.CLASSIC -> {
+                DeckHeadings(s, leftSong, rightSong, first, second, live)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    left(Modifier.weight(DECK))
+                    Column(Modifier.weight(MIXER), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Reading(s.readings[leftSong?.id], Modifier.weight(1f))
+                            Meters(s.leftPlays, live, first, second, Modifier.size(width = 18.dp, height = 58.dp))
+                            Reading(s.readings[rightSong?.id], Modifier.weight(1f))
                         }
-                        Meters(s.leftPlays, live, first, second, Modifier.padding(top = 12.dp).size(width = 18.dp, height = 150.dp))
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Deck(rightSong, !s.leftPlays || live.blending, s, live, second, true, Modifier.fillMaxWidth())
-                            DeckTitle(rightSong, !s.leftPlays, live.blending, second, Modifier.fillMaxWidth(), TextAlign.Center)
-                            Reading(s.readings[rightSong?.id], Arrangement.Center, Modifier.fillMaxWidth())
+                        Fader(s, other, live, first, second, act)
+                    }
+                    right(Modifier.weight(DECK))
+                }
+                Scope(live, lamp, Modifier.fillMaxWidth().height(20.dp))
+                Transport(s, first, act)
+                Layers(s, live, first, second)
+                Energy(s, first, act)
+            }
+            DjConsoleDesign.BATTLE -> {
+                // The keys between the decks, the fader in front of them.
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    left(Modifier.weight(DECK))
+                    Column(Modifier.weight(MIXER), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        if (s.idle) Meters(s.leftPlays, live, first, second, Modifier.size(width = 26.dp, height = 84.dp))
+                        else {
+                            PlayKey(s, first, act, Modifier.fillMaxWidth())
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { SkipKeys(act, Modifier.weight(1f)) }
                         }
                     }
-                    Scope(live, if (s.leftPlays) first else second, Modifier.fillMaxWidth().height(30.dp))
-                    Layers(s, live, first, second)
-                    Fader(s, other, live, first, second, act)
-                    Transport(s, first, act)
-                    Energy(s, first, act)
+                    right(Modifier.weight(DECK))
                 }
+                DeckHeadings(s, leftSong, rightSong, first, second, live)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    WideReading(s.readings[leftSong?.id])
+                    Box(Modifier.weight(1f)) { Fader(s, other, live, first, second, act) }
+                    WideReading(s.readings[rightSong?.id])
+                }
+                if (s.idle) Transport(s, first, act)
+                Scope(live, lamp, Modifier.fillMaxWidth().height(20.dp))
+                Layers(s, live, first, second)
+                Energy(s, first, act)
+            }
+            DjConsoleDesign.STUDIO -> {
+                // The sound on top, each song beside its record.
+                Scope(live, lamp, Modifier.fillMaxWidth().height(34.dp))
+                if (s.idle) ReadyTitle(s, Modifier.fillMaxWidth())
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SideDeck(leftSong, s.leftPlays, s, live, first, left, Modifier.weight(1f))
+                    Meters(s.leftPlays, live, first, second, Modifier.size(width = 16.dp, height = 72.dp))
+                    SideDeck(rightSong, !s.leftPlays, s, live, second, right, Modifier.weight(1f))
+                }
+                Fader(s, other, live, first, second, act)
+                Transport(s, first, act)
+                Layers(s, live, first, second)
+                Energy(s, first, act)
+            }
+            DjConsoleDesign.NEON -> {
+                // The meters outside the decks, the scope and the fader between them.
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Meter(s.leftPlays, true, live, first, Modifier.size(width = 8.dp, height = 92.dp))
+                    left(Modifier.weight(DECK))
+                    Column(Modifier.weight(MIXER), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Scope(live, lamp, Modifier.fillMaxWidth().height(26.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Reading(s.readings[leftSong?.id], Modifier.weight(1f))
+                            Reading(s.readings[rightSong?.id], Modifier.weight(1f))
+                        }
+                        Fader(s, other, live, first, second, act)
+                    }
+                    right(Modifier.weight(DECK))
+                    Meter(s.leftPlays, false, live, second, Modifier.size(width = 8.dp, height = 92.dp))
+                }
+                DeckHeadings(s, leftSong, rightSong, first, second, live)
+                Transport(s, first, act)
+                Layers(s, live, first, second)
+                Energy(s, first, act)
             }
         }
+    }
 }
+
+/** How the console's width goes to a deck and to the mixer between two of them. */
+private const val DECK = 0.31f
+private const val MIXER = 0.38f
 
 /** Distinct physical console arrangements. */
 internal enum class DjConsoleDesign { CLASSIC, BATTLE, STUDIO, NEON }
@@ -260,63 +296,51 @@ internal data class DjConsoleLook(val design: DjConsoleDesign, val lamps: DjCons
 }
 
 /**
- * The four layers each song is split into, and how loud each is heard as the decks mix them (left deck's bar on the left):
- * the real mixing, so dark between hand-overs. [DjScreenState.decks] says how many of the next songs are ready for it.
+ * The four layers each song is split into, and how loud each is heard as the decks mix them (left deck's bar on top): the
+ * real mixing, so dark between hand-overs. How many of the next songs are ready for it is said under the console.
  */
 @Composable
 private fun Layers(s: DjScreenState, live: DjLive, first: Color, second: Color) {
     if (!s.on || s.idle) return
-    Column(Modifier.testTag("aiDjLayers"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            for ((i, name) in listOf(R.string.dj_layer_vocals, R.string.dj_layer_melody, R.string.dj_layer_music, R.string.dj_layer_rhythm).withIndex()) {
-                Column(Modifier.weight(1f).clip(LocalUi.current.smallArt).background(Studio.WELL).padding(horizontal = 6.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(tr(name), Modifier.fillMaxWidth(), style = MaterialTheme.typography.labelSmall, color = Studio.QUIET, textAlign = TextAlign.Center)
-                    Canvas(Modifier.fillMaxWidth().height(12.dp).clearAndSetSemantics { }) {
-                        // Drawn again with each step of the song's place, as the meters are with the sound.
-                        live.played(); live.levels?.frame
-                        val heard = live.layers()
-                        val h = 4.dp.toPx()
-                        for (deck in 0..1) {
-                            val y = deck * (h + 4.dp.toPx())
-                            val v = heard?.getOrNull(deck * 4 + i)?.let { kotlin.math.sqrt((it * 3f).coerceIn(0f, 1f)) } ?: 0f
-                            drawRoundRect(Studio.LED_OFF, Offset(0f, y), Size(size.width, h), CornerRadius(h / 2))
-                            if (v > 0.02f) drawRoundRect(if (deck == 0) first else second, Offset(0f, y), Size(size.width * v, h), CornerRadius(h / 2))
-                        }
+    Row(Modifier.testTag("aiDjLayers"), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        for ((i, name) in listOf(R.string.dj_layer_vocals, R.string.dj_layer_melody, R.string.dj_layer_music, R.string.dj_layer_rhythm).withIndex()) {
+            Column(Modifier.weight(1f).clip(LocalUi.current.smallArt).background(Studio.WELL).padding(horizontal = 6.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(tr(name), Modifier.fillMaxWidth(), style = MaterialTheme.typography.labelSmall, color = Studio.QUIET, textAlign = TextAlign.Center)
+                Canvas(Modifier.fillMaxWidth().height(8.dp).clearAndSetSemantics { }) {
+                    // Drawn again with each step of the song's place, as the meters are with the sound.
+                    live.played(); live.levels?.frame
+                    val heard = live.layers()
+                    val h = 3.dp.toPx()
+                    for (deck in 0..1) {
+                        val y = deck * (h + 2.dp.toPx())
+                        val v = heard?.getOrNull(deck * 4 + i)?.let { kotlin.math.sqrt((it * 3f).coerceIn(0f, 1f)) } ?: 0f
+                        drawRoundRect(Studio.LED_OFF, Offset(0f, y), Size(size.width, h), CornerRadius(h / 2))
+                        if (v > 0.02f) drawRoundRect(if (deck == 0) first else second, Offset(0f, y), Size(size.width * v, h), CornerRadius(h / 2))
                     }
                 }
             }
         }
-        val decks = s.decks
-        if (decks != null) Text(
-            if (decks.ready == 0) tr(R.string.dj_decks_working) else tr(R.string.dj_decks_ready, decks.ready, decks.of),
-            Modifier.testTag("aiDjDecks"), style = MaterialTheme.typography.labelMedium, color = if (decks.ready > 0) Studio.INK else Studio.QUIET,
-        )
     }
 }
 
 @Composable
 private fun DeckHeadings(s: DjScreenState, left: Song?, right: Song?, first: Color, second: Color, live: DjLive) {
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (s.idle) ReadyTitle(s, Modifier.weight(1f))
-        else DeckTitle(left, s.leftPlays, live.blending, first, Modifier.weight(1f), TextAlign.Start)
-        if (!s.idle) DeckTitle(right, !s.leftPlays, live.blending, second, Modifier.weight(1f), TextAlign.End)
+    if (s.idle) ReadyTitle(s, Modifier.fillMaxWidth())
+    else Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        DeckTitle(left, s.leftPlays, live.blending, first, Modifier.weight(1f), end = false)
+        DeckTitle(right, !s.leftPlays, live.blending, second, Modifier.weight(1f), end = true)
     }
 }
 
+/** A record with its song's name, tempo and key beside it. */
 @Composable
-private fun DeckPair(left: Song?, right: Song?, s: DjScreenState, live: DjLive, first: Color, second: Color, meterHeight: androidx.compose.ui.unit.Dp) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Deck(left, s.leftPlays || live.blending, s, live, first, false, Modifier.weight(1f))
-        Meters(s.leftPlays, live, first, second, Modifier.size(width = 20.dp, height = meterHeight))
-        Deck(right, !s.leftPlays || live.blending, s, live, second, true, Modifier.weight(1f))
-    }
-}
-
-@Composable
-private fun Readings(s: DjScreenState, left: Song?, right: Song?) {
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Reading(s.readings[left?.id], Arrangement.Start, Modifier.weight(1f))
-        Reading(s.readings[right?.id], Arrangement.End, Modifier.weight(1f))
+private fun SideDeck(song: Song?, plays: Boolean, s: DjScreenState, live: DjLive, lamp: Color, deck: @Composable (Modifier) -> Unit, modifier: Modifier) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        deck(Modifier.weight(0.46f))
+        Column(Modifier.weight(0.54f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            if (song != null) DeckTitle(song, plays, live.blending, lamp, Modifier.fillMaxWidth(), end = false)
+            WideReading(s.readings[song?.id])
+        }
     }
 }
 
@@ -325,7 +349,19 @@ private fun Fader(s: DjScreenState, other: Song?, live: DjLive, first: Color, se
     val haptics = com.aurix.studio.ui.theme.rememberHaptics()
     Crossfader(s.leftPlays, live, first, second, enabled = other != null,
         onAcross = { haptics.threshold(); act.next() },
-        Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(36.dp))
+        Modifier.fillMaxWidth().height(36.dp))
+}
+
+@Composable
+private fun PlayKey(s: DjScreenState, first: Color, act: DjScreenActions, modifier: Modifier) =
+    Key(if (s.playing) AurixIcons.Pause else AurixIcons.Play,
+        tr(if (s.playing) R.string.widget_pause else R.string.widget_play),
+        true, first, Studio.inkOn(first), modifier, act.togglePlay)
+
+@Composable
+private fun SkipKeys(act: DjScreenActions, modifier: Modifier) {
+    Key(AurixIcons.Previous, tr(R.string.widget_previous), true, Studio.KEY, Studio.INK, modifier, act.previous)
+    Key(AurixIcons.Next, tr(R.string.widget_next), true, Studio.KEY, Studio.INK, modifier, act.next)
 }
 
 @Composable
@@ -334,9 +370,7 @@ private fun Transport(s: DjScreenState, first: Color, act: DjScreenActions) {
     if (s.idle) StartKey(s.start == DjStart.FINDING, first) { haptics.click(); act.start() }
     else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Key(AurixIcons.Previous, tr(R.string.widget_previous), true, Studio.KEY, Studio.INK, Modifier.weight(1f), act.previous)
-        Key(if (s.playing) AurixIcons.Pause else AurixIcons.Play,
-            tr(if (s.playing) R.string.widget_pause else R.string.widget_play),
-            true, first, Studio.inkOn(first), Modifier.weight(1.5f), act.togglePlay)
+        PlayKey(s, first, act, Modifier.weight(1.5f))
         Key(AurixIcons.Next, tr(R.string.widget_next), true, Studio.KEY, Studio.INK, Modifier.weight(1f), act.next)
     }
 }
@@ -344,8 +378,8 @@ private fun Transport(s: DjScreenState, first: Color, act: DjScreenActions) {
 @Composable
 private fun Energy(s: DjScreenState, first: Color, act: DjScreenActions) {
     val haptics = com.aurix.studio.ui.theme.rememberHaptics()
-    Text(tr(R.string.dj_screen_energy_curve), style = MaterialTheme.typography.labelMedium, color = Studio.QUIET)
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    val name = tr(R.string.dj_screen_energy_curve)
+    Row(Modifier.semantics { contentDescription = name }, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         DjFlow.entries.forEach { flow ->
             EnergyPad(flow, flow == s.flow, first, Modifier.weight(1f)) { haptics.tick(); act.setFlow(flow) }
         }
@@ -387,9 +421,9 @@ private fun ReadyTitle(s: DjScreenState, modifier: Modifier) {
 private fun StartKey(finding: Boolean, lamp: Color, onClick: () -> Unit) {
     val ink = if (finding) Studio.INK else Studio.inkOn(lamp)
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 60.dp).clip(LocalUi.current.tile).background(if (finding) Studio.KEY else lamp)
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(LocalUi.current.tile).background(if (finding) Studio.KEY else lamp)
             .clickable(enabled = !finding, role = Role.Button, onClick = onClick).testTag("aiDjStart")
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
     ) {
         if (finding) CircularProgressIndicator(Modifier.size(22.dp), color = lamp, trackColor = Studio.LED_OFF, strokeWidth = 2.5.dp)
@@ -398,20 +432,22 @@ private fun StartKey(finding: Boolean, lamp: Color, onClick: () -> Unit) {
     }
 }
 
+/** A song's name, and under it whether it plays or comes next, and who it's by. */
 @Composable
-private fun DeckTitle(song: Song?, plays: Boolean, blending: Boolean, lamp: Color, modifier: Modifier, align: TextAlign) {
+private fun DeckTitle(song: Song?, plays: Boolean, blending: Boolean, lamp: Color, modifier: Modifier, end: Boolean) {
     Column(modifier) {
-        // While two songs blend both are heard.
-        val label = if (song == null) "" else tr(if (plays || blending) R.string.playing_now else R.string.widget_next)
-        Text(label, Modifier.fillMaxWidth(), style = MaterialTheme.typography.labelMedium, color = lamp, textAlign = align, maxLines = 1)
         Text(
-            song?.title.orEmpty(), Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleMedium,
-            color = Studio.INK, textAlign = align, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            song?.title.orEmpty(), Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleSmall,
+            color = Studio.INK, textAlign = if (end) TextAlign.End else TextAlign.Start, maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
-        Text(
-            song?.artistText.orEmpty(), Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall, color = Studio.QUIET,
-            textAlign = align, maxLines = 1, overflow = TextOverflow.Ellipsis,
-        )
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp, if (end) Alignment.End else Alignment.Start), verticalAlignment = Alignment.CenterVertically) {
+            // While two songs blend both are heard.
+            if (song != null) Text(tr(if (plays || blending) R.string.playing_now else R.string.widget_next), style = MaterialTheme.typography.labelSmall, color = lamp, maxLines = 1)
+            Text(
+                song?.artistText.orEmpty(), Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodySmall, color = Studio.QUIET,
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 
@@ -464,41 +500,59 @@ private fun Deck(song: Song?, heard: Boolean, s: DjScreenState, live: DjLive, la
 /** A column of lamps for each deck: the beat as heard, shared between the two as they blend. */
 @Composable
 private fun Meters(leftPlays: Boolean, live: DjLive, first: Color, second: Color, modifier: Modifier) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+        Meter(leftPlays, true, live, first, Modifier.weight(1f).fillMaxHeight())
+        Meter(leftPlays, false, live, second, Modifier.weight(1f).fillMaxHeight())
+    }
+}
+
+/** One of them: the [left] deck's or the right one's. */
+@Composable
+private fun Meter(leftPlays: Boolean, left: Boolean, live: DjLive, lamp: Color, modifier: Modifier) {
     Canvas(modifier.clearAndSetSemantics { }) {
         live.levels?.frame
         val level = live.levels?.level?.floatValue ?: 0f
         val share = live.share().coerceIn(0f, 1f)
-        val lamps = 13
-        val gap = 3.dp.toPx()
-        val w = (size.width - gap * 2) / 2
+        val lamps = 10
+        val gap = 2.dp.toPx()
         val h = (size.height - gap * (lamps - 1)) / lamps
-        for (side in 0..1) {
-            val lit = (level * (if ((side == 0) == leftPlays) share else 1f - share) * lamps).toInt()
-            for (i in 0 until lamps) drawRoundRect(
-                if (i >= lit) Studio.LED_OFF else if (i >= lamps - 2) Studio.HOT else if (side == 0) first else second,
-                Offset(side * (w + gap * 2), size.height - h - i * (h + gap)), Size(w, h), CornerRadius(1.dp.toPx()),
-            )
-        }
+        val lit = (level * (if (left == leftPlays) share else 1f - share) * lamps).toInt()
+        for (i in 0 until lamps) drawRoundRect(
+            if (i >= lit) Studio.LED_OFF else if (i >= lamps - 2) Studio.HOT else lamp,
+            Offset(0f, size.height - h - i * (h + gap)), Size(size.width, h), CornerRadius(1.dp.toPx()),
+        )
     }
 }
 
+/** A deck's tempo over its key, narrow: for the mixer between the decks. */
+@Composable
+private fun Reading(r: DjReading?, modifier: Modifier) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(r?.bpm?.toString() ?: "–", style = MaterialTheme.typography.titleMedium, color = if (r?.bpm != null) Studio.INK else Studio.QUIET, maxLines = 1)
+        Text(tr(R.string.rule_bpm), style = MaterialTheme.typography.labelSmall, color = Studio.QUIET, maxLines = 1)
+        KeyChip(r)
+    }
+}
+
+/** The same side by side, where there's the width for it. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Reading(r: DjReading?, side: Arrangement.Horizontal, modifier: Modifier) {
-    FlowRow(modifier, horizontalArrangement = side, itemVerticalAlignment = Alignment.CenterVertically) {
-        Row(Modifier.padding(end = if (side == Arrangement.Start) 10.dp else 0.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(r?.bpm?.toString() ?: "–", style = MaterialTheme.typography.headlineSmall, color = if (r?.bpm != null) Studio.INK else Studio.QUIET, maxLines = 1)
-            Text(tr(R.string.rule_bpm), Modifier.padding(start = 4.dp), style = MaterialTheme.typography.labelMedium, color = Studio.QUIET, maxLines = 1)
-        }
-        if (r?.key != null) {
-            val name = tr(R.string.key) + " " + r.key
-            Text(
-                r.key, Modifier.padding(start = if (side == Arrangement.Start) 0.dp else 10.dp).clip(LocalUi.current.smallArt).background(Studio.KEY)
-                    .padding(horizontal = 8.dp, vertical = 4.dp).semantics { contentDescription = name },
-                style = MaterialTheme.typography.labelLarge, color = Studio.INK, maxLines = 1,
-            )
-        }
+private fun WideReading(r: DjReading?) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+        Text(r?.bpm?.toString() ?: "–", style = MaterialTheme.typography.titleMedium, color = if (r?.bpm != null) Studio.INK else Studio.QUIET, maxLines = 1)
+        Text(tr(R.string.rule_bpm), style = MaterialTheme.typography.labelSmall, color = Studio.QUIET, maxLines = 1)
+        KeyChip(r)
     }
+}
+
+@Composable
+private fun KeyChip(r: DjReading?) {
+    val key = r?.key ?: return
+    val name = tr(R.string.key) + " " + key
+    Text(
+        key, Modifier.clip(LocalUi.current.smallArt).background(Studio.KEY).padding(horizontal = 6.dp, vertical = 1.dp).semantics { contentDescription = name },
+        style = MaterialTheme.typography.labelMedium, color = Studio.INK, maxLines = 1,
+    )
 }
 
 /** The sound's bands, low to high, mirrored about a line, over how far the song has played. */
@@ -569,7 +623,7 @@ private fun Crossfader(leftPlays: Boolean, live: DjLive, first: Color, second: C
                 },
             ),
     ) {
-        val knob = Size(34.dp.toPx(), 36.dp.toPx())
+        val knob = Size(26.dp.toPx(), 32.dp.toPx())
         val line = 5.dp.toPx()
         val mid = size.height / 2
         drawLine(
@@ -591,7 +645,7 @@ private fun Crossfader(leftPlays: Boolean, live: DjLive, first: Color, second: C
 private fun Key(icon: ImageVector, name: String, enabled: Boolean, fill: Color, ink: Color, modifier: Modifier, onClick: () -> Unit) {
     val haptics = com.aurix.studio.ui.theme.rememberHaptics()
     Box(
-        modifier.alpha(if (enabled) 1f else 0.45f).height(52.dp).clip(LocalUi.current.tile).background(fill)
+        modifier.alpha(if (enabled) 1f else 0.45f).height(48.dp).clip(LocalUi.current.tile).background(fill)
             .clickable(enabled = enabled, onClickLabel = name, role = Role.Button, onClick = { haptics.click(); onClick() }),
         contentAlignment = Alignment.Center,
     ) { Icon(icon, name, Modifier.size(22.dp), tint = ink) }
@@ -602,12 +656,12 @@ private fun Key(icon: ImageVector, name: String, enabled: Boolean, fill: Color, 
 private fun EnergyPad(flow: DjFlow, picked: Boolean, lamp: Color, modifier: Modifier, onClick: () -> Unit) {
     val ui = LocalUi.current
     val fill by animateColorAsState(if (picked) Studio.KEY_LIT else Studio.WELL, tween(if (ui.reduceMotion) 0 else 180), label = "pad")
-    Column(
-        modifier.heightIn(min = 60.dp).clip(ui.key).background(fill).then(if (picked) Modifier.border(1.5.dp, lamp, ui.key) else Modifier)
-            .selectable(picked, role = Role.RadioButton, onClick = onClick).padding(horizontal = 4.dp, vertical = 9.dp),
-        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+    Row(
+        modifier.heightIn(min = 44.dp).clip(ui.key).background(fill).then(if (picked) Modifier.border(1.5.dp, lamp, ui.key) else Modifier)
+            .selectable(picked, role = Role.RadioButton, onClick = onClick).padding(horizontal = 6.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
     ) {
-        Canvas(Modifier.size(width = 44.dp, height = 14.dp)) {
+        Canvas(Modifier.size(width = 22.dp, height = 12.dp)) {
             val (from, to) = when (flow) { DjFlow.STEADY -> 0.5f to 0.5f; DjFlow.BUILD -> 0.9f to 0.1f; DjFlow.WIND_DOWN -> 0.1f to 0.9f }
             val path = Path().apply {
                 moveTo(0f, size.height * from)
@@ -615,13 +669,6 @@ private fun EnergyPad(flow: DjFlow, picked: Boolean, lamp: Color, modifier: Modi
             }
             drawPath(path, if (picked) lamp else Studio.QUIET, style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round))
         }
-        Spacer(Modifier.height(6.dp))
-        Text(
-            flow.label,
-            Modifier.fillMaxWidth(),
-            style = MaterialTheme.typography.labelMedium,
-            color = if (picked) Studio.INK else Studio.QUIET,
-            textAlign = TextAlign.Center,
-        )
+        Text(flow.label, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.labelMedium, color = if (picked) Studio.INK else Studio.QUIET)
     }
 }

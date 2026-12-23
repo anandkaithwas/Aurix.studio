@@ -173,6 +173,50 @@ class DataSaverInterceptor(private val active: () -> Boolean) : Interceptor {
     }
 }
 
+/**
+ * Pictures are fetched no bigger than they're shown: a cover in a list is an eighth of the size the player's is, and was
+ * downloaded as large. Never asks for more than it was given, and keeps the picture's quality. Without a connection (or
+ * where the smaller one fails) any size that's here already does.
+ */
+class FitArtInterceptor : Interceptor {
+    override suspend fun intercept(chain: Interceptor.Chain): ImageResult {
+        val url = chain.request.data as? String ?: return chain.proceed()
+        val w = (chain.size.width as? coil3.size.Dimension.Pixels)?.px
+        val h = (chain.size.height as? coil3.size.Dimension.Pixels)?.px
+        val fits = if (w == null || h == null) null else ArtFit.url(url, maxOf(w, h))
+        suspend fun ask(other: String) = chain.withRequest(chain.request.newBuilder().data(other).build()).proceed()
+        val first = if (fits == null) chain.proceed() else ask(fits)
+        if (first !is ErrorResult || first.throwable !is java.io.IOException) return first
+        for (other in ArtFit.others(url, fits ?: url)) ask(other).let { if (it !is ErrorResult) return it }
+        return first
+    }
+}
+
+/** The sizes [FitArtInterceptor] asks Google's picture servers for: a few, so a cover shown in two lists is one download. */
+internal object ArtFit {
+    private val SIZE = Regex("=w(\\d+)-h(\\d+)")
+    private val STEPS = intArrayOf(120, 226, 320, 462, 544, 720)
+
+    /** [url] at the smallest step that fills [px]; null: it's right as it is. */
+    fun url(url: String, px: Int): String? {
+        val (w, h) = square(url) ?: return null
+        val step = STEPS.firstOrNull { it >= px } ?: return null
+        return if (step < minOf(w, h)) at(url, step) else null
+    }
+
+    /** The same picture in the other sizes the app may have fetched, larger ones first: for when there's no connection. */
+    fun others(url: String, asked: String): List<String> =
+        if (square(url) == null) emptyList() else (listOf(url) + STEPS.reversed().map { at(url, it) }).distinct() - asked
+
+    private fun at(url: String, px: Int) = SIZE.replace(url, "=w$px-h$px")
+
+    private fun square(url: String): Pair<Int, Int>? {
+        if (!url.contains("googleusercontent.com") && !url.contains("ggpht.com")) return null
+        val m = SIZE.find(url) ?: return null
+        return (m.groupValues[1].toInt() to m.groupValues[2].toInt()).takeIf { it.first == it.second }
+    }
+}
+
 /** Answers image requests for saved covers from their files ([ArtworkStore]); the network is only asked if that fails. */
 class OfflineArtInterceptor(private val store: () -> ArtworkStore?) : Interceptor {
     override suspend fun intercept(chain: Interceptor.Chain): ImageResult {

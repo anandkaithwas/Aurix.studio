@@ -5622,8 +5622,6 @@
     <string name="dj_p_retro">Retro DJ</string>
     <string name="dj_p_desi">Desi DJ</string>
     <string name="dj_p_chill">Chill DJ</string>
-    <string name="dj_console_live_mix_performance" translatable="false">LIVE MIX / PERFORMANCE</string>
-    <string name="dj_console_dual_deck_aurix" translatable="false">DUAL DECK / AURIX</string>
     <string name="yt_search_trending" translatable="false">trending music videos</string>
     <string name="yt_search_new" translatable="false">new music videos</string>
     <string name="yt_search_live" translatable="false">live music</string>
