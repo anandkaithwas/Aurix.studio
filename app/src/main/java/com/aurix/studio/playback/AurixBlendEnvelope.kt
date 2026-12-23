@@ -26,7 +26,7 @@ internal object AurixBlendEnvelope {
         })
 
     fun gains(progress: Float, character: Character): Pair<Float, Float> {
-        val x = if (progress.isFinite()) progress.coerceIn(0f, 1f) else 0f
+        val x = if (progress.isNaN()) 0f else progress.coerceIn(0f, 1f)
         return when (character) {
             Character.BALANCED -> {
                 // Quintic time-warp keeps the equal-power law quiet at both ends and smooth at the handover.
