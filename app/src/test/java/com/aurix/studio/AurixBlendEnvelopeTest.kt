@@ -50,8 +50,8 @@ class AurixBlendEnvelopeTest {
         assertEquals(0f, start.first, 0f)
         assertEquals(1f, start.second, 0f)
         val end = AurixBlendEnvelope.gains(Float.POSITIVE_INFINITY, AurixBlendEnvelope.Character.LINEAR)
-        assertEquals(0f, end.first, 0f)
-        assertEquals(1f, end.second, 0f)
+        assertEquals(1f, end.first, 0f)
+        assertEquals(0f, end.second, 0f)
     }
 
     @Test fun punchKeepsBothDecksUpBeforeItsExchangeWindow() {
