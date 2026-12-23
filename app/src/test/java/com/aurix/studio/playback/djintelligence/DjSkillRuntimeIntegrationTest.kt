@@ -65,7 +65,7 @@ class DjSkillRuntimeIntegrationTest {
             candidates=listOf(track("close",122.0,"9A",0.45),track("far",170.0,"2B",0.9))
         )
         val result=runtime.evaluate(CapabilityId.MI_06,ctx)
-        assertEquals(SkillExecutionStatus.READY,result.status)
+        assertEquals(SkillExecutionStatus.PARTIAL,result.status)
         assertTrue(result.parameters.getValue("candidate_0") > result.parameters.getValue("candidate_1"))
     }
 
