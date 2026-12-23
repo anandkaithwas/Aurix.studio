@@ -6,7 +6,6 @@ import com.aurix.studio.playback.DjPersonality
 import com.aurix.studio.playback.DjFlow
 import com.aurix.studio.playback.MusicKey
 import com.aurix.studio.playback.MixTempo
-import kotlin.math.abs
 
 /**
  * Shared entry point for AURIX's on-device DJ Brain.
@@ -23,30 +22,23 @@ class DjBrainFacade(mixTempo: MixTempo) {
     fun assessAllSkills(outgoingId: String?, incomingId: String?, candidateIds: List<String> = emptyList()): List<DjSkillResult> =
         runtime.evaluateTransition(analysis.context(outgoingId, incomingId, candidateIds))
 
-    /** Returns candidates ordered by the same scoring function used by the production DJ queue sequencer. */
-    fun rankCandidates(
-        outgoingId: String,
-        candidateIds: List<String>,
-        flow: DjFlow,
-        personality: DjPersonality
-    ): List<Pair<String, Double>> {
-        val anchor = toSequencerTrack(outgoingId) ?: return emptyList()
-        val tracks = candidateIds.mapNotNull(::toSequencerTrack)
-        return tracks.map { candidate ->
-            candidate.id to DjSequencer.step(anchor, candidate, 0.5, 0.5, 1, tracks.size, flow, personality)
-        }.sortedBy { it.second }
+    fun rankCandidates(outgoingId:String,candidateIds:List<String>,flow:DjFlow,personality:DjPersonality):List<Pair<String,Double>> {
+        val anchor=toSequencerTrack(outgoingId) ?: return emptyList()
+        val tracks=candidateIds.mapNotNull(::toSequencerTrack)
+        return tracks.map { candidate -> candidate.id to DjSequencer.step(anchor,candidate,0.5,0.5,1,tracks.size,flow,personality) }.sortedBy { it.second }
     }
 
-    private fun toSequencerTrack(id: String): DjTrack? {
-        val track = analysis.track(id) ?: return null
-        return DjTrack(id, keyFromCamelot(track.camelotKey, track.keyConfidence), track.bpm, track.loudnessLufs?.toFloat(), null)
+    private fun toSequencerTrack(id:String):DjTrack? {
+        val t=analysis.track(id) ?: return null
+        return DjTrack(id,keyFromCamelot(t.camelotKey,t.keyConfidence),t.bpm,t.loudnessLufs?.toFloat(),null)
     }
 
-    private fun keyFromCamelot(value: String?, confidence: Double): MusicKey? {
-        val match = value?.let { Regex("^(1[0-2]|[1-9])([AB])$").matchEntire(it) } ?: return null
-        val number = match.groupValues[1].toInt()
-        val minor = match.groupValues[2] == "A"
-        val tonic = Math.floorMod(if (minor) (number - 1) * 7 + 9 else (number - 1) * 7 + 7, 12)
-        return MusicKey(tonic, minor, confidence.toFloat())
+    /** Inverse of MusicKey.camelotNumber; verify the conversion before exposing it to sequencing. */
+    private fun keyFromCamelot(value:String?,confidence:Double):MusicKey? {
+        val m=value?.let { Regex("^(1[0-2]|[1-9])([AB])$").matchEntire(it) } ?: return null
+        val n=m.groupValues[1].toInt()
+        val minor=m.groupValues[2]=="A"
+        val tonic=Math.floorMod((n-1)*7 + if(minor) 9 else 7,12)
+        return MusicKey(tonic,minor,confidence.toFloat()).takeIf { it.camelot==value }
     }
 }
