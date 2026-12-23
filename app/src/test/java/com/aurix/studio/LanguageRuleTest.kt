@@ -5,6 +5,7 @@ import com.aurix.studio.data.lang.LanguageVerdict
 import com.aurix.studio.data.lang.LanguageVerdict.NO
 import com.aurix.studio.data.lang.LanguageVerdict.UNKNOWN
 import com.aurix.studio.data.lang.LanguageVerdict.YES
+import com.aurix.studio.data.lang.Remixes
 import com.aurix.studio.data.meta.Genres
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -39,6 +40,32 @@ class LanguageRuleTest {
         assertEquals(UNKNOWN, of("Blinding Lights", "The Weeknd"))
         assertEquals(UNKNOWN, of("Con Te Partirò", "Andrea Bocelli"))
         assertEquals(UNKNOWN, of("Se te nota tu amor", "Lele Pons"))
+    }
+
+    /** Remixes, mashups and long mixes are told by their titles; ordinary songs aren't taken for them. */
+    @Test fun remixesAreToldByTheirTitles() {
+        for (t in listOf("Kesariya (Remix)", "The Breakup Mashup", "Love Mash-Up 2026", "52 Gaj Ka Daman Remix", "Hindi Nonstop DJ Mix", "Non-Stop Party 2026", "Bhojpuri DJ Song", "लव मैशअप", "डीजे रीमिक्स"))
+            assertTrue(t, Remixes.named(t))
+        for (t in listOf("Kesariya", "Mixed Feelings", "Djinn", "Tum Hi Ho", "Mitti Di Khushboo", "")) assertFalse(t, Remixes.named(t))
+        assertTrue(Remixes.nonstop("Punjabi Non Stop Bhangra Mix")); assertFalse(Remixes.nonstop("Kala Chashma (Remix)"))
+        assertEquals("another language's stays out", NO, of("Tamil Mashup 2026", "DJ Someone"))
+    }
+
+    @Test fun remixesComeBetweenTheSongs() {
+        assertEquals(listOf(1, 2, 10, 3, 4, 11, 5), Remixes.weave(listOf(1, 2, 3, 4, 5), listOf(10, 11, 12), 2))
+        assertEquals(listOf(1, 10, 2, 3), Remixes.weave(listOf(1, 2, 3), listOf(10), 1))
+        assertEquals(listOf(1, 2), Remixes.weave(listOf(1, 2), listOf(10), 0))
+        assertEquals(emptyList<Int>(), Remixes.weave(emptyList(), listOf(10), 1))
+    }
+
+    /** "Songs, not videos" keeps a radio's remixes and mashups, which have no song version; other uploads still go. */
+    @Test fun aRadioAsSongsKeepsItsRemixes() {
+        fun s(id: String, title: String, video: Boolean) = com.aurix.studio.data.model.Song(id, title, isVideo = video)
+        val r = com.aurix.studio.data.model.NextResult(
+            listOf(s("a", "Kesariya", false), s("b", "The Breakup Mashup", true), s("c", "A fan's clip", true), s("d", "Lover", false), s("e", "Deva Deva", true)),
+            null, null, emptyMap(), mapOf("e" to s("e2", "Deva Deva", false)),
+        )
+        assertEquals(listOf("a", "b", "d", "e2"), r.songsOnly().songs.map { it.id })
     }
 
     @Test fun cardsGoByTheirTitleThenTheirArtists() {

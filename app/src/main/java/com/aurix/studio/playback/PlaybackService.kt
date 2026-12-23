@@ -53,6 +53,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -1935,6 +1936,10 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             suspend fun askRadio(from: String, token: String?) = runCatching {
                 withContext(Dispatchers.IO) { c.radio(from, "RDAMVM$from", continuation = token) }
             }.getOrNull()
+            // A few remixes and mashups among them, where the queue is in the languages suggested (looked for beside the radio).
+            val seedSong = player.getMediaItemAt(player.mediaItemCount - 1).toSong()
+            val remixes = if (!wantYouTube || !c.languages.on || seedSong == null || !c.languages.suits(seedSong)) null
+                else c.scope.async(Dispatchers.IO) { runCatching { c.languages.remixes() }.getOrDefault(emptyList()) }
             val r = if (!wantYouTube) null else askRadio(seed, c.queue.autoplayContinuation)
             // #461: beside YouTube's radio, only your songs close to the seed (or by artists on that radio).
             val mine = com.aurix.studio.data.foryou.LocalRadio.besideYouTube(
@@ -1982,13 +1987,19 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             )
             // Replaced or switched off while it looked further. (Its asks swallow a cancellation, so that's checked too.)
             if (!isActive || c.queue.source.value !== src || (!c.settings.current.autoplay && !radio)) return@launch
+            // Not waited for long: they're kept, and there for the next time.
+            val among = remixes?.let { withTimeoutOrNull(REMIX_WAIT_MS) { it.await() } }.orEmpty().filter { s ->
+                s.id !in existing && s.id !in heardLately && !session.has(s) && !fb.turnedDown(s.id, known = false) && rules.allowed(s) && answer.add.none { it.id == s.id }
+            }.shuffled()
+            if (!isActive || c.queue.source.value !== src || (!c.settings.current.autoplay && !radio)) return@launch
+            val adding = com.aurix.studio.data.lang.Remixes.weave(answer.add, among, REMIX_EVERY)
             c.queue.autoplayContinuation = answer.continuation
             if (answer.seed != seed) c.queue.reseed(src, answer.seed)
-            android.util.Log.i("AurixRadio", "autoplay after ${answer.seed}: ${mine.size} of yours, ${r?.songs?.size ?: 0} from YouTube, adding ${answer.add.size} ($mode${if (offline) ", offline" else ""}${if (noRepeats) ", no repeats" else ""}${if (answer.cameRound) ", coming round" else ""})")
+            android.util.Log.i("AurixRadio", "autoplay after ${answer.seed}: ${mine.size} of yours, ${r?.songs?.size ?: 0} from YouTube, adding ${adding.size} ($mode${if (offline) ", offline" else ""}${if (noRepeats) ", no repeats" else ""}${if (answer.cameRound) ", coming round" else ""})")
             if (answer.add.isNotEmpty()) {
                 if (c.queue.autoplayStart.value < 0) c.queue.autoplayStart.value = player.mediaItemCount
-                player.addMediaItems(answer.add.map { it.toMediaItem() })
-                fb.served(answer.add.map { it.id })
+                player.addMediaItems(adding.map { it.toMediaItem() })
+                fb.served(adding.map { it.id })
                 if (answer.cameRound) c.player.reportError(tr(R.string.no_repeats_ran_out))
                 // A Radio button's notice (1.8.8): the radio has really started.
                 else if (c.player.radioNotice.take(src, answer.add.size)) c.player.reportError(tr(R.string.radio_started))
@@ -2693,7 +2704,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         for (seed in own.shuffled().take(2)) {
             val r = runCatching { withContext(Dispatchers.IO) { c.radio(seed.id, "RDAMVM${seed.id}") } }.getOrNull() ?: continue
             r.songs.filter { s ->
-                s.id !in inQueue && s.id !in recent && !s.isVideo && !s.isLive && !c.library.isDisliked(s.id) && !c.exclusions.blocks(s) &&
+                s.id !in inQueue && s.id !in recent && (!s.isVideo || (com.aurix.studio.data.lang.Remixes.named(s.title) && s.durationSec in 60..600)) && !s.isLive && !c.library.isDisliked(s.id) && !c.exclusions.blocks(s) &&
                     smartPool.none { it.id == s.id } && !c.recFeedback.turnedDown(s.id, known = false) &&
                     // One offered in the last day or two (and not taken up) waits its turn.
                     (c.recFeedback.servedDaysAgo(s.id) ?: 99) > 1
@@ -3786,6 +3797,9 @@ private const val SOUND_FROM_SLACK_SEC = 8
 private const val SETTLE_MS = 2_000L
 /** A song already playing only has its volume changed for a better loudness figure this much apart (dB). */
 private const val MIN_MIDSONG_CHANGE_DB = 1.5f
+/** Autoplay and radios: a remix or mashup after so many songs, and how long they're waited for. */
+private const val REMIX_EVERY = 5
+private const val REMIX_WAIT_MS = 2_500L
 /** Queued songs are got ready once the playing one has played this long (not as it starts: that slowed its loading). */
 private const val UNDER_WAY_MS = 5_000L
 /**

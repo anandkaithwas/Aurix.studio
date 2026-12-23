@@ -5573,4 +5573,7 @@
     <string name="dj_layer_melody">धुन</string>
     <string name="dj_layer_music">संगीत</string>
     <string name="dj_layer_rhythm">ताल</string>
+    <string name="home_remixes">रीमिक्स</string>
+    <string name="home_mashups">मैशअप</string>
+    <string name="home_nonstop">डीजे मिक्स और नॉनस्टॉप</string>
 </resources>

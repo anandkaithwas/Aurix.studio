@@ -313,7 +313,7 @@ data class NextResult(
     /**
      * The queue as songs (#39): a music video that YouTube pairs with its song is swapped for the song (the video stays
      * its counterpart, for the player's Video button), and videos with no song version (fan uploads, live clips) are
-     * left out. If that would leave almost nothing, the queue stays as it was.
+     * left out, but for remixes and mashups: those are uploads by nature. If that would leave almost nothing, the queue stays as it was.
      */
     /** #383 (1.8.3): each music video in the panel that YouTube pairs with its song: video id -> the song. */
     fun videoSongs(): Map<String, Song> = songs.filter { it.isVideo && !it.isLive && !it.isEpisode }
@@ -336,7 +336,7 @@ data class NextResult(
         val pairs = counterparts.toMutableMap()
         val swapped = songs.mapIndexedNotNull { i, s ->
             if (!s.isVideo || s.isLive || s.isEpisode || (keepFirst && i == 0)) return@mapIndexedNotNull s
-            val song = counterpartSongs[s.id]?.takeIf { !it.isVideo } ?: return@mapIndexedNotNull null
+            val song = counterpartSongs[s.id]?.takeIf { !it.isVideo } ?: return@mapIndexedNotNull s.takeIf { com.aurix.studio.data.lang.Remixes.named(it.title) }
             pairs[song.id] = s.id
             song
         }.distinctBy { it.id }

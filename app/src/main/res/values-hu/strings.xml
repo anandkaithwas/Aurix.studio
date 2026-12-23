@@ -5573,4 +5573,7 @@
     <string name="dj_layer_melody">Dallam</string>
     <string name="dj_layer_music">Zene</string>
     <string name="dj_layer_rhythm">Ritmus</string>
+    <string name="home_remixes">Remixek</string>
+    <string name="home_mashups">Mashupok</string>
+    <string name="home_nonstop">DJ-mixek megállás nélkül</string>
 </resources>

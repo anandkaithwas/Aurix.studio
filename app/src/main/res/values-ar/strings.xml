@@ -5853,4 +5853,7 @@
     <string name="dj_layer_melody">اللحن</string>
     <string name="dj_layer_music">الموسيقى</string>
     <string name="dj_layer_rhythm">الإيقاع</string>
+    <string name="home_remixes">ريمكسات</string>
+    <string name="home_mashups">ماش أب</string>
+    <string name="home_nonstop">ميكسات دي جي بلا توقف</string>
 </resources>

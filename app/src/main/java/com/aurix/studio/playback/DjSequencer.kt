@@ -21,17 +21,19 @@ enum class DjFlow(val label: String) { STEADY(tr(R.string.steady)), BUILD(tr(R.s
 enum class DjPersonality(
     val label: String, val flow: DjFlow, val wKey: Double, val wTempo: Double, val wEnergy: Double, val wArtist: Double,
     val tempoTolerance: Double, val lengthScale: Double, val pace: ClosedFloatingPointRange<Double>, val wPace: Double, val searches: List<String>,
+    /** A remix or mashup after every so many of its songs (0: none). */
+    val remixEvery: Int,
 ) {
     SMOOTH(tr(R.string.dj_p_smooth), DjFlow.STEADY, 1.0, 0.8, 0.6, 0.7, 1.0, 1.0, 85.0..115.0, 0.0,
-        listOf("% romantic songs", "% love songs", "soft % songs", "% unplugged songs")),
+        listOf("% romantic songs", "% love songs", "soft % songs", "% unplugged songs"), 6),
     PARTY(tr(R.string.dj_p_party), DjFlow.BUILD, 0.7, 0.55, 1.05, 0.35, 1.35, 0.8, 118.0..138.0, 0.9,
-        listOf("% party songs", "% dance songs", "% club songs", "% dj remix songs")),
+        listOf("% party songs", "% dance songs", "% club songs", "% dj remix songs"), 1),
     RETRO(tr(R.string.dj_p_retro), DjFlow.STEADY, 1.25, 1.05, 0.45, 0.6, 0.85, 0.7, 92.0..118.0, 0.5,
-        listOf("90s % songs", "old % songs", "% evergreen songs", "80s % songs")),
+        listOf("90s % songs", "old % songs", "% evergreen songs", "80s % songs"), 5),
     DESI(tr(R.string.dj_p_desi), DjFlow.BUILD, 0.85, 0.8, 0.85, -0.55, 1.15, 1.15, 88.0..108.0, 0.6,
-        listOf("% folk songs", "% dhol songs", "desi % songs", "% wedding songs")),
+        listOf("% folk songs", "% dhol songs", "desi % songs", "% wedding songs"), 3),
     CHILL(tr(R.string.dj_p_chill), DjFlow.WIND_DOWN, 1.1, 0.9, 0.95, 0.7, 0.9, 1.5, 62.0..88.0, 0.9,
-        listOf("% lofi songs", "% sad songs", "relaxing % songs", "% acoustic songs")),
+        listOf("% lofi songs", "% sad songs", "relaxing % songs", "% acoustic songs"), 0),
 }
 
 /** What DJ mode knows about a song: its key and tempo when they're clear, its loudness, and its artist. */

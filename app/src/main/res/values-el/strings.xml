@@ -5573,4 +5573,7 @@
     <string name="dj_layer_melody">Μελωδία</string>
     <string name="dj_layer_music">Μουσική</string>
     <string name="dj_layer_rhythm">Ρυθμός</string>
+    <string name="home_remixes">Remix</string>
+    <string name="home_mashups">Mashup</string>
+    <string name="home_nonstop">DJ mix χωρίς διακοπή</string>
 </resources>

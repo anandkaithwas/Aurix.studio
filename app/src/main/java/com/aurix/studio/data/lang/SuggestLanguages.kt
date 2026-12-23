@@ -31,8 +31,14 @@ import java.time.LocalDate
 import java.util.concurrent.ConcurrentHashMap
 
 /** Home's shelves beside the songs, one for each kind of thing YouTube Music has. [searches]: "%" is the language. */
-internal enum class ShelfKind(val title: Int, val filter: SearchFilter, val searches: List<String>) {
+internal enum class ShelfKind(
+    val title: Int, val filter: SearchFilter, val searches: List<String>, /** Looked for among these too. */ val also: SearchFilter? = null,
+    /** Which of what's found is really that. */ val takes: (BrowseItem) -> Boolean = { true },
+) {
     NEW(R.string.new_releases, SearchFilter.ALBUMS, listOf("new % songs", "latest % songs", "new % single", "latest % album")),
+    REMIXES(R.string.home_remixes, SearchFilter.VIDEOS, listOf("% remix songs", "new % dj remix", "% club remix", "old % songs remix"), SearchFilter.SONGS, { Remixes.named(it.title) && !Remixes.nonstop(it.title) }),
+    MASHUPS(R.string.home_mashups, SearchFilter.VIDEOS, listOf("% mashup", "% love mashup", "new % mashup songs", "% party mashup"), takes = { Remixes.named(it.title) }),
+    NONSTOP(R.string.home_nonstop, SearchFilter.VIDEOS, listOf("% nonstop dj mix", "% party mix nonstop", "% nonstop remix songs", "% dj mix"), takes = { Remixes.nonstop(it.title) || (it is SongItem && it.song.durationSec >= 900) }),
     ALBUMS(R.string.albums, SearchFilter.ALBUMS, listOf("% hits", "best of %", "% top songs", "% superhit album")),
     PLAYLISTS(R.string.playlists, SearchFilter.FEATURED_PLAYLISTS, listOf("% hits", "% party", "% romance", "% songs", "% workout")),
     COMMUNITY(R.string.community_playlists, SearchFilter.PLAYLISTS, listOf("% songs", "best % songs", "% love songs", "% dj mix", "trending % songs")),
@@ -102,7 +108,8 @@ class SuggestLanguages(private val c: AppContainer) {
     fun suits(song: Song): Boolean = !on || song.isEpisode || when (of(song)) {
         LanguageVerdict.YES -> true
         LanguageVerdict.NO -> false
-        LanguageVerdict.UNKNOWN -> song.isLocal
+        // A remix or mashup is by a DJ nobody can say the language of: left in unless it's known to be another.
+        LanguageVerdict.UNKNOWN -> song.isLocal || Remixes.named(song.title)
     }
 
     /** An artist whose releases may be suggested: not one known to sing in other languages. */
@@ -123,7 +130,7 @@ class SuggestLanguages(private val c: AppContainer) {
         val small = listOf(by, among).filter { it.isNotBlank() }
         val v = LanguageRule.of(title, small.ifEmpty { listOf(title) }, card = true, known = ::known)
         if (v == LanguageVerdict.UNKNOWN) small.ifEmpty { listOf(title) }.flatMap(LanguageRule::names).take(2).forEach(::ask)
-        return v == LanguageVerdict.YES
+        return v == LanguageVerdict.YES || (v == LanguageVerdict.UNKNOWN && Remixes.named(title))
     }
 
     /** [shelves] with only what may be suggested; a shelf left with nothing goes. */
@@ -178,7 +185,39 @@ class SuggestLanguages(private val c: AppContainer) {
                 async { List(2) { mood.searches[(turn + it) % mood.searches.size].replace("%", l.label.lowercase()) }.map { s -> async { songsFor(s).orEmpty() } }.awaitAll().let(::inTurn).take(MOOD_EACH) }
             }.awaitAll()
         }
-        return inTurn(lists.map { it.shuffled() }).map { it.song }.filter { !it.isLive && !it.isEpisode && (it.durationSec == 0 || it.durationSec in 60..600) }.distinctBy { it.id }
+        val songs = inTurn(lists.map { it.shuffled() }).map { it.song }.filter { !it.isLive && !it.isEpisode && (it.durationSec == 0 || it.durationSec in 60..600) }
+        val more = if (mood.remixEvery > 0) remixes().filter { r -> songs.none { it.id == r.id } }.shuffled() else emptyList()
+        return Remixes.weave(songs, more, mood.remixEvery).distinctBy { it.id }
+    }
+
+    private val remixLock = Mutex()
+    private var keptRemixes: Pair<String, List<Song>>? = null
+
+    /**
+     * Remixes and mashups of a song's length in the four languages, taken in turn: what Autoplay, radios and the AI DJ put
+     * between the songs. Others each time the app is opened. The long ones are for Home, where they're picked.
+     */
+    suspend fun remixes(): List<Song> = if (!on) emptyList() else remixLock.withLock {
+        val (turn, key) = now()
+        keptRemixes?.takeIf { it.first == key }?.let { return@withLock it.second }
+        val lists = coroutineScope {
+            SuggestLanguage.entries.map { l ->
+                async {
+                    inTurn(listOf(ShelfKind.REMIXES, ShelfKind.MASHUPS).map { k ->
+                        async {
+                            // One further on than Home's shelves, so it isn't only what those show.
+                            val search = k.searches[(turn + 1) % k.searches.size].replace("%", l.label.lowercase())
+                            withTimeoutOrNull(SEARCH_MS) {
+                                runCatching { withContext(Dispatchers.IO) { c.ytm.search(search, k.filter).items } }.getOrElse { if (it is CancellationException) throw it else null }
+                            }.orEmpty().filterIsInstance<SongItem>().map { it.song }
+                        }
+                    }.awaitAll()).filter { Remixes.named(it.title) && !it.isLive && !it.isEpisode && it.durationSec in 60..600 && of(it) != LanguageVerdict.NO }
+                }
+            }.awaitAll()
+        }
+        val made = inTurn(lists).distinctBy { it.id }
+        if (made.isNotEmpty()) keptRemixes = key to made
+        made
     }
     private val moodTurn = java.util.concurrent.atomic.AtomicInteger()
 
@@ -224,7 +263,10 @@ class SuggestLanguages(private val c: AppContainer) {
                     val lists = SuggestLanguage.entries.map { l ->
                         async {
                             if (k == ShelfKind.ARTISTS) singersNow(l, turn).map { name -> async { found(name, k.filter).filterIsInstance<ArtistItem>().firstOrNull { LanguageRule.key(it.title) == LanguageRule.key(name) } } }.awaitAll().filterNotNull()
-                            else found(k.searches[turn % k.searches.size].replace("%", l.label.lowercase()), k.filter).filter { !ofOther(it) }.take(EACH)
+                            else {
+                                val search = k.searches[turn % k.searches.size].replace("%", l.label.lowercase())
+                                inTurn(listOfNotNull(k.filter, k.also).map { f -> async { found(search, f) } }.awaitAll()).filter { k.takes(it) && !ofOther(it) }.distinctBy { it.id }.take(EACH)
+                            }
                         }
                     }.awaitAll()
                     Shelf(tr(k.title), items = inTurn(lists).distinctBy { it.id }).takeIf { it.items.isNotEmpty() }
@@ -309,7 +351,7 @@ class SuggestLanguages(private val c: AppContainer) {
         const val SHELF_SONGS = 20
         const val SEARCH_MS = 10_000L
         /** How many searches for Home's shelves run side by side, and how much of each language a shelf takes. */
-        const val SEARCHES_AT_ONCE = 4
+        const val SEARCHES_AT_ONCE = 6
         const val EACH = 6
         /** How many of each language's songs a mood takes. */
         const val MOOD_EACH = 10

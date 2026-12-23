@@ -5713,4 +5713,7 @@
     <string name="dj_layer_melody">Melodie</string>
     <string name="dj_layer_music">Hudba</string>
     <string name="dj_layer_rhythm">Rytmus</string>
+    <string name="home_remixes">Remixy</string>
+    <string name="home_mashups">Mashupy</string>
+    <string name="home_nonstop">DJ mixy a nonstop</string>
 </resources>

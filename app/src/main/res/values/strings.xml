@@ -5634,4 +5634,7 @@
     <string name="dj_layer_melody">Melody</string>
     <string name="dj_layer_music">Music</string>
     <string name="dj_layer_rhythm">Rhythm</string>
+    <string name="home_remixes">Remixes</string>
+    <string name="home_mashups">Mashups</string>
+    <string name="home_nonstop">DJ mixes &amp; nonstop</string>
 </resources>

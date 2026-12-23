@@ -5573,4 +5573,7 @@
     <string name="dj_layer_melody">ملودی</string>
     <string name="dj_layer_music">موسیقی</string>
     <string name="dj_layer_rhythm">ریتم</string>
+    <string name="home_remixes">ریمیکس‌ها</string>
+    <string name="home_mashups">مش‌آپ‌ها</string>
+    <string name="home_nonstop">میکس‌های دی‌جی بی‌وقفه</string>
 </resources>

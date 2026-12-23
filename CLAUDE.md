@@ -68,6 +68,9 @@ for that reason, and a few depend on timing. Run a failed one again alone before
   never offered: there is no server. Who made one before still sees it.
 - Each time the app is opened (`ui/AppOpens.kt`), Home is made anew, the artists' releases are looked for (once an hour at
   most) and the AI DJ's console is another one: layout and lamps are never the last one's (`DjConsoleLook.next`).
+- Remixes, mashups and DJ mixes are wanted (`data/lang/Remixes.kt`): Home has shelves of them, radios keep them though they're
+  videos without a song version, one of unknown language may be suggested, and Autoplay and the AI DJ's moods put some
+  between the songs (up to 10 minutes long; nonstop mixes are only on Home, for who picks one).
 - Home has a shelf of every kind YouTube has (new releases, albums, playlists, artists, videos, live), each in the four
   languages in turn (`SuggestLanguages.kindShelves`). It's morning from midnight on (`greetingFor`).
 - Covers are four fifths of the sizes the screens were drawn with (`COVER_SCALE`), Home's banner and the DJ console too.

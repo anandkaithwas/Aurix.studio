@@ -5503,4 +5503,7 @@
     <string name="dj_layer_melody">Melodi</string>
     <string name="dj_layer_music">Musik</string>
     <string name="dj_layer_rhythm">Ritme</string>
+    <string name="home_remixes">Remix</string>
+    <string name="home_mashups">Mashup</string>
+    <string name="home_nonstop">DJ mix dan nonstop</string>
 </resources>

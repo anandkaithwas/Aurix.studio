@@ -132,5 +132,5 @@ class MixMaker(private val sources: Sources) {
         }
     }
 
-    private fun usable(s: Song) = !s.isVideo && !s.isLive && !s.isEpisode && !s.isLocal && (s.durationSec == 0 || s.durationSec in 60..900)
+    private fun usable(s: Song) = (!s.isVideo || com.aurix.studio.data.lang.Remixes.named(s.title)) && !s.isLive && !s.isEpisode && !s.isLocal && (s.durationSec == 0 || s.durationSec in 60..900)
 }

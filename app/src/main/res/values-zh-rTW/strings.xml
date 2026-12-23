@@ -5503,4 +5503,7 @@
     <string name="dj_layer_melody">旋律</string>
     <string name="dj_layer_music">音樂</string>
     <string name="dj_layer_rhythm">節奏</string>
+    <string name="home_remixes">混音版</string>
+    <string name="home_mashups">混搭</string>
+    <string name="home_nonstop">DJ 混音不停歇</string>
 </resources>

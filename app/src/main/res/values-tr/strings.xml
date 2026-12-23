@@ -5573,4 +5573,7 @@
     <string name="dj_layer_melody">Melodi</string>
     <string name="dj_layer_music">Müzik</string>
     <string name="dj_layer_rhythm">Ritim</string>
+    <string name="home_remixes">Remiksler</string>
+    <string name="home_mashups">Mashup’lar</string>
+    <string name="home_nonstop">DJ miksleri ve nonstop</string>
 </resources>
