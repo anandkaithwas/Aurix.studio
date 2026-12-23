@@ -2,6 +2,7 @@ package com.aurix.studio.playback.djintelligence
 
 import com.aurix.studio.playback.Tempo
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TempoConfidenceMappingTest {
