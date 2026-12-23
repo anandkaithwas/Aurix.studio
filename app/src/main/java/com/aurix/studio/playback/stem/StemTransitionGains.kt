@@ -26,8 +26,8 @@ object StemTransitionGains {
         val outgoingBass = if (move == Move.BASS_SWAP) 1f - bassProgress else 1f
         val incomingBass = if (move == Move.BASS_SWAP) bassProgress else 1f
         return DeckLevels(
-            outgoing = StemMixerProcessor.Levels(outgoingMusic, 1f, outgoingBass),
-            incoming = StemMixerProcessor.Levels(incomingMusic, incomingVocalGain, incomingBass)
+            outgoing = StemMixerProcessor.Levels(outgoingMusic, outgoingMusic, outgoingBass),
+            incoming = StemMixerProcessor.Levels(incomingMusic, incomingMusic * incomingVocalGain, incomingBass)
         )
     }
 
