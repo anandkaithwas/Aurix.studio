@@ -141,6 +141,7 @@ class StemMixerProcessor(
         incomingId: String? = null,
     ) {
         decks = Decks(deckA, deckB, levelsA.safe(), levelsB.safe(), outgoingId, incomingId)
+        incompatibility = null
         activityAtNanos = 0L
         activityUnderflows = Long.MAX_VALUE
         lastPublishedUnderflows = (deckA?.underflowFrames ?: 0L) + (deckB?.underflowFrames ?: 0L)
@@ -199,6 +200,7 @@ class StemMixerProcessor(
     fun clearDecks() {
         val old = decks
         decks = Decks(null, null, old.aLevels, old.bLevels)
+        incompatibility = null
         activityAtNanos = 0L
         activityUnderflows = Long.MAX_VALUE
     }
