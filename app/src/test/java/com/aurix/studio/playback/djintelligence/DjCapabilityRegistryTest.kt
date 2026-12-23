@@ -40,6 +40,16 @@ class DjCapabilityRegistryTest {
         assertFalse(decision.allowed)
     }
 
+    @Test fun contractOnlyCapabilityCannotBeExecutedByDefaultPolicy() {
+        val spec = CapabilitySpec(
+            CapabilityId.OR_01, "Contract only", "No implementation", CapabilityStatus.CONTRACT_DEFINED, emptyList()
+        )
+        val request = CapabilityRequest(CapabilityId.OR_01, 0.8f, 3)
+        val decision = DefaultDjCapabilityPolicy().decide(request, spec)
+        assertFalse(decision.allowed)
+        assertTrue(decision.reason.contains("not yet available"))
+    }
+
     @Test fun implementationRequiredCapabilityCannotBeExecutedByDefaultPolicy() {
         val request = CapabilityRequest(CapabilityId.MI_05, 0.8f, 3)
         val decision = DefaultDjCapabilityPolicy().decide(request, DjCapabilityRegistry.get(request.capability))
