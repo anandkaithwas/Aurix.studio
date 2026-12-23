@@ -584,7 +584,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     if (a?.sure == true && b?.sure == true) MusicKey.clash(a, b) else null
                 }
             },
-            allowed = { from, to -> !stemMixer.isActive && mayBlend(from, to) },
+            allowed = { from, to -> !stemMixer.hasLiveDecks && mayBlend(from, to) },
             // What the songs can't say about a refusal (#493): which of Sing, casting or Listen together it was.
             whyNot = { from, to -> mixWhyNot(from, to, mixWhyHeld(c.sing.onNow, c.cast.casting, togetherNow())) },
             // Its song's end is waiting for it: no scan makes way for the listener's touches meanwhile (#343).
@@ -614,7 +614,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         PlaybackServices.liveStemOutputRate = { stemMixer.outputSampleRate }
         PlaybackServices.attachStemDecks = { a, b, levelsA, levelsB ->
             stemMixer.setDecks(a, b, levelsA, levelsB)
-            val active = stemMixer.isActive
+            val active = stemMixer.hasLiveDecks
             vocals.bypass = active
             looper.bypass = active
             edges.bypass = active
@@ -747,7 +747,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // Talk doesn't blend.
         if (a.isEpisode || b.isEpisode) return false
         // Singing along: each song plays whole, with its own vocals taken out.
-        if (c.sing.onNow || stemMixer.isActive) return false
+        if (c.sing.onNow || stemMixer.hasLiveDecks) return false
         if (c.cast.casting) return false
         if (togetherNow()) return false
         return true
