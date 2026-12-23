@@ -4,7 +4,6 @@ import com.aurix.studio.playback.DjSequencer
 import com.aurix.studio.playback.DjTrack
 import com.aurix.studio.playback.DjPersonality
 import com.aurix.studio.playback.DjFlow
-import com.aurix.studio.playback.MusicKey
 import com.aurix.studio.playback.MixTempo
 
 /**
@@ -42,7 +41,7 @@ class DjBrainFacade(mixTempo: MixTempo) {
         val set = listOf(anchor) + candidates
         val energies = DjSequencer.energies(set)
         return candidates.mapIndexed { index, candidate ->
-            val position = index + 2 // position 1 is the currently playing anchor
+            val position = index + 2
             candidate.id to DjSequencer.step(
                 anchor, candidate,
                 energies[0], energies[position - 1],
@@ -52,16 +51,13 @@ class DjBrainFacade(mixTempo: MixTempo) {
     }
 
     private fun toSequencerTrack(id: String): DjTrack? {
-        val t = analysis.track(id) ?: return null
-        return DjTrack(id, keyFromCamelot(t.camelotKey, t.keyConfidence), t.bpm, t.loudnessLufs?.toFloat(), null)
-    }
-
-    /** Exact inverse of MusicKey.camelotNumber; round-trip checked before returning. */
-    private fun keyFromCamelot(value: String?, confidence: Double): MusicKey? {
-        val match = value?.let { Regex("^(1[0-2]|[1-9])([AB])$").matchEntire(it) } ?: return null
-        val number = match.groupValues[1].toInt()
-        val minor = match.groupValues[2] == "A"
-        val tonic = Math.floorMod((number - 1) * 7 - (if (minor) 3 else 0) - 1, 12)
-        return MusicKey(tonic, minor, confidence.toFloat()).takeIf { it.camelot == value }
+        val track = analysis.track(id) ?: return null
+        return DjTrack(
+            id,
+            musicKeyFromCamelot(track.camelotKey, track.keyConfidence),
+            track.bpm,
+            track.loudnessLufs?.toFloat(),
+            null
+        )
     }
 }
