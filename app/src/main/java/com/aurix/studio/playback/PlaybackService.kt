@@ -588,7 +588,11 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     if (a?.sure == true && b?.sure == true) MusicKey.clash(a, b) else null
                 }
             },
-            allowed = { from, to -> !stemMixer.hasActiveDecks && mayBlend(from, to) },
+            // With two prepared live stem decks, DJ handovers are executed by the stem processor's
+            // A/B gain curves; MixEngine retains timing, beat sync, queue and fallback authority.
+            allowed = { from, to ->
+                (!stemMixer.hasActiveDecks || (c.dj.onNow && stemMixer.hasTwoActiveDecks)) && mayBlend(from, to)
+            },
             // What the songs can't say about a refusal (#493): which of Sing, casting or Listen together it was.
             whyNot = { from, to -> mixWhyNot(from, to, mixWhyHeld(c.sing.onNow, c.cast.casting, togetherNow())) },
             // Its song's end is waiting for it: no scan makes way for the listener's touches meanwhile (#343).
@@ -614,10 +618,19 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             djSegment = { id -> djSegments[id] },
             djMode = { c.dj.onNow },
             blendScale = { if (c.dj.onNow) c.settings.current.djPersonality.lengthScale else 1.0 },
+            stemDecksReady = { c.dj.onNow && stemMixer.hasTwoActiveDecks },
+            stemTransition = { move, progress, pivot, incoming, outgoing ->
+                stemMixer.applyTransition(move, progress, pivot, incoming, outgoing)
+            },
         ).also { it.start() }
         PlaybackServices.liveStemOutputRate = { stemMixer.outputSampleRate }
         PlaybackServices.attachStemDecks = { a, b, levelsA, levelsB ->
-            stemMixer.setDecks(a, b, levelsA, levelsB)
+            // In DJ mode deck A is the outgoing song and deck B is cued but held silent until
+            // MixEngine reaches the planned handover. The processor stops consuming muted deck B.
+            val incomingLevels = if (c.dj.onNow && a != null && b != null) {
+                StemMixerProcessor.Levels(0f, 0f, 0f)
+            } else levelsB
+            stemMixer.setDecks(a, b, levelsA, incomingLevels)
             val active = stemMixer.hasActiveDecks
             vocals.bypass = active
             looper.bypass = active
