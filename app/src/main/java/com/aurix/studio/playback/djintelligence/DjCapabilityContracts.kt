@@ -164,7 +164,7 @@ class DefaultDjCapabilityPolicy : DjCapabilityPolicy {
         if (request.requiresModel && spec.status == CapabilityStatus.MODEL_OR_DEVICE_DEPENDENCY) {
             return CapabilityDecision(request, false, "Required model or device capability is unavailable")
         }
-        if (spec.status == CapabilityStatus.IMPLEMENTATION_REQUIRED) {
+        if (spec.status == CapabilityStatus.IMPLEMENTATION_REQUIRED || spec.status == CapabilityStatus.CONTRACT_DEFINED) {
             return CapabilityDecision(request, false, "Capability contract exists; implementation is not yet available")
         }
         return CapabilityDecision(request, true, "Capability is eligible for orchestration")
@@ -289,15 +289,15 @@ object DjCapabilityRegistry {
         spec(CapabilityId.VD_04, "Visual energy adaptation", "Adapt visual intensity to musical energy.", CapabilityStatus.IMPLEMENTATION_REQUIRED, "Energy.kt", "Visualizer.kt"),
         spec(CapabilityId.VD_05, "Video render quality control", "Validate frame timing, output dimensions and render completion.", CapabilityStatus.PARTIALLY_IMPLEMENTED, "Media3 Transformer"),
 
-        spec(CapabilityId.QA_01, "Capability contract tests", "Verify capability inputs, outputs and invariants.", CapabilityStatus.CONTRACT_DEFINED, "djintelligence/"),
+        spec(CapabilityId.QA_01, "Capability contract tests", "Verify capability inputs, outputs and invariants.", CapabilityStatus.REUSES_EXISTING_IMPLEMENTATION, "DjCapabilityRegistryTest.kt", "DjSkillRuntimeTest.kt"),
         spec(CapabilityId.QA_02, "Audio regression tests", "Protect existing playback and mix output.", CapabilityStatus.PARTIALLY_IMPLEMENTED, "playback tests"),
         spec(CapabilityId.QA_03, "Realtime performance tests", "Measure callback deadlines, allocations and underruns.", CapabilityStatus.IMPLEMENTATION_REQUIRED, "AudioDiagnostics.kt"),
         spec(CapabilityId.QA_04, "Device compatibility tests", "Validate audio routing and performance across devices.", CapabilityStatus.PARTIALLY_IMPLEMENTED, "androidTest"),
         spec(CapabilityId.QA_05, "Decision explainability", "Record why a DJ action was selected or rejected.", CapabilityStatus.IMPLEMENTATION_REQUIRED, "DjSequencer.kt"),
 
-        spec(CapabilityId.OR_01, "Capability orchestration", "Resolve dependencies and coordinate capability execution.", CapabilityStatus.CONTRACT_DEFINED, "AppContainer.kt"),
-        spec(CapabilityId.OR_02, "Resource and realtime budget governance", "Bound CPU, memory and work scheduling; keep heavy work off audio callbacks.", CapabilityStatus.CONTRACT_DEFINED, "BackgroundBudget.kt", "playback/stem/"),
-        spec(CapabilityId.OR_03, "Graceful degradation and fallback", "Expose unavailable, approximate and fallback states without fabricating results.", CapabilityStatus.CONTRACT_DEFINED, "playback/mashup/", "BeatSynchronizer.kt")
+        spec(CapabilityId.OR_01, "Capability orchestration", "Resolve dependencies and coordinate capability execution.", CapabilityStatus.PARTIALLY_IMPLEMENTED, "AppContainer.kt", "DjBrainFacade.kt"),
+        spec(CapabilityId.OR_02, "Resource and realtime budget governance", "Bound CPU, memory and work scheduling; keep heavy work off audio callbacks.", CapabilityStatus.PARTIALLY_IMPLEMENTED, "BackgroundBudget.kt", "playback/stem/"),
+        spec(CapabilityId.OR_03, "Graceful degradation and fallback", "Expose unavailable, approximate and fallback states without fabricating results.", CapabilityStatus.PARTIALLY_IMPLEMENTED, "playback/mashup/", "BeatSynchronizer.kt")
     )
 
     private val byId = all.associateBy { it.id }
