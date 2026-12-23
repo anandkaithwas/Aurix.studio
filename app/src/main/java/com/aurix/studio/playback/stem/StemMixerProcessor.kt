@@ -274,7 +274,8 @@ class StemMixerProcessor(
                 java.util.Arrays.fill(aMix, 0, count * 2, 0f)
                 java.util.Arrays.fill(aVoice, 0, count * 2, 0f)
             }
-            val incomingAudible = current.bLevels.music > 0f || current.bLevels.vocals > 0f || current.bLevels.bass > 0f
+            // Bass is a relative multiplier on the instrumental plane; it cannot make a muted deck audible alone.
+            val incomingAudible = current.bLevels.music > 0f || current.bLevels.vocals > 0f
             if (b != null && incomingAudible) b.read(count, bMix, bVoice)
             if (b == null || !incomingAudible) {
                 java.util.Arrays.fill(bMix, 0, count * 2, 0f)
