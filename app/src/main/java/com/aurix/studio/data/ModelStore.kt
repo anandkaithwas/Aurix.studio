@@ -179,7 +179,11 @@ class ModelStore(private val context: Context, private val http: OkHttpClient) {
     }
 
     private companion object {
-        const val BASE = "https://github.com/Yigder/Prism/releases/download/models-v1"
+        /**
+         * Model assets are hosted on AURIX's own GitHub release (mirrored from upstream Prism's models-v1).
+         * The file names/checksums must match [Model].
+         */
+        const val BASE = "https://github.com/anandkaithwas/Aurix.studio/releases/download/models-v1"
         const val READY = ".ready"
     }
 }

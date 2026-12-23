@@ -21,7 +21,7 @@ data class GalleryEntry(
     val note: String = "",
     /** The Look as a code (`PRISMLOOK1:…`): every entry has one, so its card can be drawn without a download. */
     val code: String,
-    /** A `.prismlook` file beside the index, for a Look with its own photos or font; downloaded only when it's used. */
+    /** A `.aurixlook` file beside the index, for a Look with its own photos or font; downloaded only when it's used. */
     val file: String? = null,
 )
 
@@ -53,7 +53,7 @@ class LookGallery(private val http: OkHttpClient, private val dir: File, private
         parse(file.readText(), kinds()).also { cached = it }
     }
 
-    /** [g]'s whole Look: from its code, or its .prismlook file (with photos and font) when it has one. */
+    /** [g]'s whole Look: from its code, or its .aurixlook file (with photos and font) when it has one. */
     suspend fun fetch(g: GalleryLook, store: LookStore): Look = withContext(Dispatchers.IO) {
         val name = g.entry.file ?: return@withContext g.look
         val bytes = getBytes("$RAW/$name", LookStore.MAX_FILE + 64 * 1024)

@@ -46,15 +46,33 @@ screen exists.
 
 - `CastNoRunAheadTest` and occasional `PlayerEditorTest`/`SolidColorBackdropTest`
   timing flakes under full-suite load; both pass on isolated rerun (workflow
-  reruns failures alone).
-- Daily upstream sync (`sync-upstream.yml`) merges Prism into `main` and will
-  conflict with the Aurix rename/regroup — expect manual resolution; check
-  Spotify/Discord/Replay do not return (CLAUDE.md rules).
-- Models for Sing/beats download from Prism's GitHub releases
-  (`ModelStore.BASE`) — mirror to Aurix releases pending.
-- `.prismlook` naming and `PRISMLOOK1` codes still in use by Look sharing
-  (rename planned with legacy decode).
+  reruns failures alone). CI/build-check already reruns only failed tests
+  (`scripts/rerun-failed-tests.sh`).
+- Upstream sync (`sync-upstream.yml`) is now PR-based (no direct merge/push to
+  `main`); merge conflicts still require manual resolution. After merging,
+  confirm Spotify/Discord/Replay do not return (CLAUDE.md rules).
+- Models for Sing/beats now download from Aurix's own GitHub release
+  (`ModelStore.BASE` -> `anandkaithwas/Aurix.studio` models-v1 mirror).
+- Look sharing now uses the `.aurixlook` extension in code/UI; legacy
+  `.prismlook` files and `PRISMLOOK1:` codes are still accepted for
+  compatibility.
 - Deep-link schemes `prism://` retained for auth-return compatibility.
+
+## Progress log (2026-12-23)
+
+- Rectified on branch `fix/rectify-known-issues` (from `main@023ebc7e`):
+  - cherry-picked release/CI hardening: `d6f8cfe8`, `2e19ce78`, `501a2003`,
+    `a5312d9b` (production keystore guard, split verify/publish release
+    workflow, build-check on main/PRs, PR-based upstream sync).
+  - mirrored Sing/ONNX model assets to
+    `https://github.com/anandkaithwas/Aurix.studio/releases/tag/models-v1`
+    and pointed `ModelStore.BASE` to the Aurix release.
+  - updated Look file naming/docs to `.aurixlook` while keeping legacy
+    `.prismlook` / `PRISMLOOK1:` import compatibility.
+- Not merged/cherry-picked automatically:
+  - `eff43109` (`origin/fix/mashup-dj-console-contract`) conflicts with the
+    current `LiveDeckProcessor`/`DjDecks` architecture on `main`.
+- Verification: not run here (no Java/Android SDK in this environment).
 
 ## Latest verified results
 
