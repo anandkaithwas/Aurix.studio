@@ -90,7 +90,7 @@ enum class CapabilityId(val family: CapabilityFamily) {
     QA_03(CapabilityFamily.QUALITY_ASSURANCE), QA_04(CapabilityFamily.QUALITY_ASSURANCE),
     QA_05(CapabilityFamily.QUALITY_ASSURANCE),
 
-    // Three explicit cross-cutting capabilities reconcile the 80-item taxonomy to the 83 target.
+    // The 16 A–P families contain 96 capabilities; OR-01..03 add three cross-cutting capabilities, for 99 total.
     OR_01(CapabilityFamily.PLATFORM_ORCHESTRATION),
     OR_02(CapabilityFamily.PLATFORM_ORCHESTRATION),
     OR_03(CapabilityFamily.PLATFORM_ORCHESTRATION)
@@ -172,7 +172,7 @@ class DefaultDjCapabilityPolicy : DjCapabilityPolicy {
 }
 
 /**
- * Canonical registry. The 80 capabilities are grouped in the established A–P families.
+ * Canonical registry. The 96 capabilities are grouped in the established A–P families.
  * OR-01..03 are the three newly explicit cross-cutting platform capabilities:
  * orchestration, resource governance, and graceful degradation.
  */
@@ -306,7 +306,7 @@ object DjCapabilityRegistry {
 
     fun validate(): List<String> {
         val errors = mutableListOf<String>()
-        if (all.size != 83) errors += "Expected 83 capability specs; found ${all.size}"
+        if (all.size != 99) errors += "Expected 99 capability specs; found ${all.size}"
         if (byId.size != all.size) errors += "Capability IDs are not unique"
         CapabilityId.entries.filterNot(byId::containsKey).forEach { errors += "Missing spec: $it" }
         return errors
