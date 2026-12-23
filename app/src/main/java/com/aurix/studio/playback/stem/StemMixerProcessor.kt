@@ -33,6 +33,8 @@ class StemMixerProcessor(
         val b: PcmDeckBuffer?,
         val aLevels: Levels,
         val bLevels: Levels,
+        val aId: String? = null,
+        val bId: String? = null,
     )
 
     @Volatile private var decks = Decks(null, null, Levels(), Levels())
@@ -83,6 +85,8 @@ class StemMixerProcessor(
     val hasActiveDecks: Boolean get() = decks.a != null || decks.b != null
     /** True when the outgoing and incoming live PCM decks are both installed. */
     val hasTwoActiveDecks: Boolean get() = decks.a != null && decks.b != null
+    fun hasDeckPair(outgoingId: String, incomingId: String): Boolean =
+        decks.a != null && decks.b != null && decks.aId == outgoingId && decks.bId == incomingId
 
     /**
      * Latest measured stem activity. Call from the playback/planning thread, never queueInput().
@@ -122,8 +126,10 @@ class StemMixerProcessor(
         deckB: PcmDeckBuffer? = null,
         levelsA: Levels = Levels(),
         levelsB: Levels = Levels(),
+        outgoingId: String? = null,
+        incomingId: String? = null,
     ) {
-        decks = Decks(deckA, deckB, levelsA.safe(), levelsB.safe())
+        decks = Decks(deckA, deckB, levelsA.safe(), levelsB.safe(), outgoingId, incomingId)
         activityAtNanos = 0L
         activityUnderflows = Long.MAX_VALUE
         lastPublishedUnderflows = (deckA?.underflowFrames ?: 0L) + (deckB?.underflowFrames ?: 0L)
@@ -147,6 +153,30 @@ class StemMixerProcessor(
         val vocalRisk = activitySnapshot().vocalOverlapRisk()
         val levels = StemTransitionGains.calculate(move, progress, pivot, incomingMusic, outgoingMusic, vocalRisk)
         setLevels(levels.outgoing, levels.incoming)
+    }
+
+    /**
+     * Cue the incoming deck in its own source timeline. It remains unconsumed while its gain is zero,
+     * so repeated pre-roll checks cannot advance it before the handover.
+     */
+    fun cueIncoming(songId: String, positionMs: Long): Boolean {
+        val current = decks
+        val incoming = current.b ?: return false
+        if (current.bId != songId || positionMs < 0L) return false
+        incoming.seekTo((positionMs * incoming.sampleRate / 1000L).coerceAtLeast(0L))
+        return true
+    }
+
+    /** Promote the incoming deck after a completed handover; the caller supplies the expected song id. */
+    fun promoteIncomingDeck(songId: String): Boolean {
+        val current = decks
+        val incoming = current.b ?: return false
+        if (current.bId != songId) return false
+        decks = Decks(incoming, null, current.bLevels, current.aLevels, current.bId, null)
+        activityAtNanos = 0L
+        activityUnderflows = Long.MAX_VALUE
+        lastPublishedUnderflows = incoming.underflowFrames
+        return true
     }
 
     /** Change layer gains without replacing or restarting the decks. */
