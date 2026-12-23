@@ -94,7 +94,7 @@ class DjSkillRuntime {
             CapabilityId.MS_07 -> partial("Breakdown detection needs a time-series section classifier")
             CapabilityId.MS_08 -> partial("Section segmentation needs a complete track structure timeline")
 
-            CapabilityId.BS_01 -> pair()?.let { (x,y) -> bpmGap(x.bpm,y.bpm)?.let { ready("Octave-aware tempo relationship calculated",min(x.bpmConfidence,y.bpmConfidence),mapOf("logTempoGap" to it,"withinLimit" to if (it <= ln(1+c.userTempoLimitPercent/100)) 1.0 else 0.0) } ?: missing("valid deck tempos") } ?: missing("both decks")
+            CapabilityId.BS_01 -> pair()?.let { (x,y) -> bpmGap(x.bpm,y.bpm)?.let { ready("Octave-aware tempo relationship calculated", min(x.bpmConfidence,y.bpmConfidence), mapOf("logTempoGap" to it, "withinLimit" to if (it <= ln(1+c.userTempoLimitPercent/100)) 1.0 else 0.0)) } ?: missing("valid deck tempos") } ?: missing("both decks")
             CapabilityId.BS_02 -> pair()?.let { (x,y) -> if (x.beatPhaseMs != null && y.beatPhaseMs != null) ready("Beat phase offset calculated",min(x.bpmConfidence,y.bpmConfidence),mapOf("phaseOffsetMs" to (x.beatPhaseMs-y.beatPhaseMs))) else missing("both beat phases") } ?: missing("both decks")
             CapabilityId.BS_03 -> partial("Drift correction is executed by BeatSynchronizer",mapOf("safeToSync" to if (min(a?.bpmConfidence ?: 0.0,b?.bpmConfidence ?: 0.0) >= 0.65) 1.0 else 0.0))
             CapabilityId.BS_04 -> pair()?.let { (x,y) -> if (x.bpm != null && y.bpm != null) ready("Half/double-time relation resolved",0.9,mapOf("ratio" to (x.bpm/y.bpm),"matchedGap" to (bpmGap(x.bpm,y.bpm) ?: 0.0))) else missing("both BPM readings") } ?: missing("both decks")
