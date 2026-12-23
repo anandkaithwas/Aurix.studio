@@ -244,17 +244,16 @@ class StemMixerProcessor(
                 val aMusicR = aMix[i + 1] - aVoice[i + 1]
                 val bMusicL = bMix[i] - bVoice[i]
                 val bMusicR = bMix[i + 1] - bVoice[i + 1]
-                val leftA = (aMusicL - aBassLeft) * ag.music + aBassLeft * ag.music * ag.bass + aVoice[i] * ag.vocals
-                val rightA = (aMusicR - aBassRight) * ag.music + aBassRight * ag.music * ag.bass + aVoice[i + 1] * ag.vocals
-                val leftB = (bMusicL - bBassLeft) * bg.music + bBassLeft * bg.music * bg.bass + bVoice[i] * bg.vocals
-                val rightB = (bMusicR - bBassRight) * bg.music + bBassRight * bg.music * bg.bass + bVoice[i + 1] * bg.vocals
-
-                // Estimate low-frequency energy from the instrumental planes. This is a telemetry
-                // measurement only; it does not apply an unrequested EQ change to the audio.
+                // Split the instrumental plane at 150 Hz. Bass gain is independent from the
+                // full-band music gain, so a bass swap does not pull down the whole deck.
                 aBassLeft += bassAlpha * (aMusicL - aBassLeft)
                 aBassRight += bassAlpha * (aMusicR - aBassRight)
                 bBassLeft += bassAlpha * (bMusicL - bBassLeft)
                 bBassRight += bassAlpha * (bMusicR - bBassRight)
+                val leftA = (aMusicL - aBassLeft) * ag.music + aBassLeft * ag.music * ag.bass + aVoice[i] * ag.vocals
+                val rightA = (aMusicR - aBassRight) * ag.music + aBassRight * ag.music * ag.bass + aVoice[i + 1] * ag.vocals
+                val leftB = (bMusicL - bBassLeft) * bg.music + bBassLeft * bg.music * bg.bass + bVoice[i] * bg.vocals
+                val rightB = (bMusicR - bBassRight) * bg.music + bBassRight * bg.music * bg.bass + bVoice[i + 1] * bg.vocals
                 aVoiceSquares += aVoice[i].toDouble() * aVoice[i] + aVoice[i + 1].toDouble() * aVoice[i + 1]
                 aMusicSquares += aMusicL.toDouble() * aMusicL + aMusicR.toDouble() * aMusicR
                 aBassSquares += aBassLeft.toDouble() * aBassLeft + aBassRight.toDouble() * aBassRight
