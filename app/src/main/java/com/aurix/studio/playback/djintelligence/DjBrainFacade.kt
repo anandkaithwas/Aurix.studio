@@ -25,7 +25,11 @@ class DjBrainFacade(mixTempo: MixTempo) {
     fun rankCandidates(outgoingId:String,candidateIds:List<String>,flow:DjFlow,personality:DjPersonality):List<Pair<String,Double>> {
         val anchor=toSequencerTrack(outgoingId) ?: return emptyList()
         val tracks=candidateIds.mapNotNull(::toSequencerTrack)
-        return tracks.map { candidate -> candidate.id to DjSequencer.step(anchor,candidate,0.5,0.5,1,tracks.size,flow,personality) }.sortedBy { it.second }
+        val energy = DjSequencer.energies(listOf(anchor) + tracks)
+        // Compare every candidate for the same first slot; the full queue order is still produced by DjSequencer.order.
+        return tracks.mapIndexed { index, candidate ->
+            candidate.id to DjSequencer.step(anchor, candidate, energy[0], energy[index + 1], 1, tracks.size, flow, personality)
+        }.sortedBy { it.second }
     }
 
     private fun toSequencerTrack(id:String):DjTrack? {
@@ -33,12 +37,15 @@ class DjBrainFacade(mixTempo: MixTempo) {
         return DjTrack(id,keyFromCamelot(t.camelotKey,t.keyConfidence),t.bpm,t.loudnessLufs?.toFloat(),null)
     }
 
-    /** Inverse of MusicKey.camelotNumber; verify the conversion before exposing it to sequencing. */
-    private fun keyFromCamelot(value:String?,confidence:Double):MusicKey? {
-        val m=value?.let { Regex("^(1[0-2]|[1-9])([AB])$").matchEntire(it) } ?: return null
-        val n=m.groupValues[1].toInt()
-        val minor=m.groupValues[2]=="A"
-        val tonic=Math.floorMod((n-1)*7 + if(minor) 9 else 7,12)
-        return MusicKey(tonic,minor,confidence.toFloat()).takeIf { it.camelot==value }
-    }
+    private fun keyFromCamelot(value:String?,confidence:Double):MusicKey? =
+        value?.let { musicKeyFromCamelot(it, confidence) }
+}
+
+/** Converts a Camelot label by matching the project's canonical MusicKey mapping, not a duplicated formula. */
+internal fun musicKeyFromCamelot(value: String, confidence: Double): MusicKey? {
+    val match = Regex("^(1[0-2]|[1-9])([AB])$", RegexOption.IGNORE_CASE).matchEntire(value) ?: return null
+    val minor = match.groupValues[2].equals("A", ignoreCase = true)
+    return (0..11).asSequence()
+        .map { tonic -> MusicKey(tonic, minor, confidence.toFloat()) }
+        .firstOrNull { it.camelot.equals(value, ignoreCase = true) }
 }
