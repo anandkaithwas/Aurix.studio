@@ -119,7 +119,19 @@ class DjSkillRuntime {
             CapabilityId.EQ_04, CapabilityId.EQ_05 -> partial("Per-deck EQ automation must be compiled by the existing ParametricEq/MixMoves chain")
             CapabilityId.EQ_06 -> pair()?.let { (x,y) -> if(x.spectralLow!=null && y.spectralLow!=null && x.spectralMid!=null && y.spectralMid!=null) ready("Spectral overlap estimate",0.7,mapOf("lowOverlap" to (x.spectralLow+y.spectralLow).coerceAtMost(1.0),"midOverlap" to (x.spectralMid+y.spectralMid).coerceAtMost(1.0))) else missing("spectral profiles") } ?: missing("both decks")
 
-            CapabilityId.TR_01 -> pair()?.let { (x,y) -> val gap=bpmGap(x.bpm,y.bpm); val key=keyScore(x.camelotKey,y.camelotKey) ?: 0.5; val move=when { gap!=null && gap<=ln(1.06) && key>=0.65 -> "BASS_SWAP"; gap!=null && gap<=ln(1.06) -> "FILTER_BLEND"; x.bpm!=null && y.bpm!=null -> "CUT_OR_ECHO"; else -> "SAFE_BLEND" }; ready("Transition type selected from measured tempo/key",0.75,l=mapOf("move" to move)) } ?: missing("both deck analyses")
+            CapabilityId.TR_01 -> pair()?.let { (x,y) ->
+                val gap = bpmGap(x.bpm, y.bpm)
+                val key = keyScore(x.camelotKey, y.camelotKey) ?: 0.5
+                val syncAllowed = gap != null && gap <= ln(1.06) &&
+                    min(x.bpmConfidence, y.bpmConfidence) >= 0.65
+                val move = when {
+                    syncAllowed && key >= 0.65 -> "BASS_SWAP"
+                    syncAllowed -> "FILTER_OUT"
+                    x.bpm != null && x.bpmConfidence >= 0.65 -> "ECHO_OUT"
+                    else -> "FILTER_OUT"
+                }
+                ready("Transition move aligned to DjMoves execution choices", 0.75, l = mapOf("move" to move))
+            } ?: missing("both deck analyses")
             CapabilityId.TR_02 -> ready("Equal-power crossfade is the neutral default",0.95,l=mapOf("curve" to "EQUAL_POWER"))
             CapabilityId.TR_03 -> { val phrase=a?.bpm?.let { 60_000.0/it*(a.phraseLengthBeats.coerceIn(4,64)) }; val d=c.transitionDurationMs?.toDouble() ?: phrase; if(d==null) missing("BPM or requested duration") else ready("Phrase-aware duration bounded",a?.bpmConfidence ?: 0.6,mapOf("durationMs" to d.coerceIn(2000.0,60000.0))) }
             CapabilityId.TR_04 -> if(a?.bpm!=null && b?.bpm!=null) ready("Two-deck beat timeline",min(a.bpmConfidence,b.bpmConfidence),mapOf("outgoingBeatMs" to 60000.0/a.bpm,"incomingBeatMs" to 60000.0/b.bpm)) else missing("both deck tempos")
