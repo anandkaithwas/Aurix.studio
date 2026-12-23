@@ -980,10 +980,18 @@ class MixEngine(
             }
         }
         if (at < p.startMs) {
-            // The same audio from both: cross over to the tail in a few steps, so nothing clicks.
-            val x = ((at - (p.startMs - handoverMs)).toFloat() / handoverMs).coerceIn(0f, 1f)
-            t.volume = x
-            main.volume = 1f - x
+            // With live A/B stems, the tail is only a timing reference; the stem decks already
+            // provide the outgoing signal. Keep the decoder path at unity and the tail silent.
+            if (stemDecksReady()) {
+                stemTransition(p.move, 0f, p.pivot, 0f, 1f)
+                t.volume = 0f
+                main.volume = 1f
+            } else {
+                // The same decoded audio from both: cross over to the tail in a few steps, so nothing clicks.
+                val x = ((at - (p.startMs - handoverMs)).toFloat() / handoverMs).coerceIn(0f, 1f)
+                t.volume = x
+                main.volume = 1f - x
+            }
             return 10
         }
         // Hand over: the tail carries the ending song on; the main player moves to the next one, silent.
