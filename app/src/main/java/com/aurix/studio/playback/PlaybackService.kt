@@ -629,7 +629,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         PlaybackServices.attachStemDecks = { outgoingId, incomingId, a, b, levelsA, levelsB ->
             // In DJ mode deck A is the outgoing song and deck B is cued but held silent until
             // MixEngine reaches the planned handover. The processor stops consuming muted deck B.
-            val incomingLevels = if (c.dj.onNow && outgoingId != null && incomingId != null && a != null && b != null) {
+            val incomingLevels = if (outgoingId != null && incomingId != null && a != null && b != null) {
                 StemMixerProcessor.Levels(0f, 0f, 0f)
             } else levelsB
             stemMixer.setDecks(a, b, levelsA, incomingLevels, outgoingId, incomingId)
