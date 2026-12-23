@@ -5,8 +5,12 @@ on:
   workflow_dispatch:
   push:
     branches:
+      - main
       - aurix-rebrand-complete
       - 'fix/**'
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
