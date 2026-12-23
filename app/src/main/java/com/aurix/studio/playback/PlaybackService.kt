@@ -799,10 +799,12 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     /** Current DJ queue pair, prepared away from the audio callback and MixEngine loop. */
     private fun prepareDjStemPair() {
         if (!::player.isInitialized || !c.dj.onNow || c.mixState.blend.value != null) return
-        val index = player.currentMediaItemIndex
-        if (index == C.INDEX_UNSET || index < 0 || index + 1 >= player.mediaItemCount) return
+        val currentIndex = player.currentMediaItemIndex
+        val nextIndex = player.nextMediaItemIndex
+        if (currentIndex == C.INDEX_UNSET || nextIndex == C.INDEX_UNSET || nextIndex !in 0 until player.mediaItemCount) return
         val outgoing = player.currentMediaItem?.toSong() ?: return
-        val incoming = player.getMediaItemAt(index + 1).toSong() ?: return
+        // Respect Media3's actual next index (including shuffle), not the next physical queue slot.
+        val incoming = player.getMediaItemAt(nextIndex).toSong() ?: return
         djStemCoordinator?.preparePair(outgoing, incoming)
     }
 
