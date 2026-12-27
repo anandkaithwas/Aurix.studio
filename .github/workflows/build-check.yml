@@ -31,6 +31,15 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # The test copy's key (never the real one) is kept between runs, so that the next copy installs over the last; if
+      # GitHub has dropped it, the old copy has to be removed first.
+      - name: Keep the test copy's key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: aurix-dev-key-${{ github.run_id }}
+          restore-keys: aurix-dev-key-
+
       - name: Build test APK
         id: apk
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
@@ -44,6 +53,26 @@ jobs:
           name: Aurix.Studio-test-apk
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 7
+
+      # "Aurix.Studio Dev": installs beside the real app (its own id, name and data), at a release's speed, to try the
+      # branch on a phone.
+      - name: Build the test copy that installs beside the app
+        run: |
+          ./gradlew :app:assembleRelease -PsideBySide --no-daemon --stacktrace
+          mkdir -p dev-copy && cp app/build/outputs/apk/release/*.apk dev-copy/Aurix.Studio-Dev.apk
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$tools/aapt2" dump badging dev-copy/Aurix.Studio-Dev.apk | grep -E "^package|^application-label:" | tee dev-copy.txt
+          grep -q "name='com.aurix.studio.dev'" dev-copy.txt
+          "$tools/apksigner" verify --print-certs dev-copy/Aurix.Studio-Dev.apk | grep -E "DN|SHA-256" | head -2
+          ls -l dev-copy
+
+      - name: Upload the test copy
+        uses: actions/upload-artifact@v7
+        with:
+          path: dev-copy/Aurix.Studio-Dev.apk
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
 
       - name: The AI DJ's page and Home's top, seen in the log
         continue-on-error: true
