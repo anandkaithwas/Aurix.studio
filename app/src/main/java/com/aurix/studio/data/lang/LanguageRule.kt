@@ -120,6 +120,13 @@ object LanguageRule {
         return null
     }
 
+    /** The one of the four a song is in: where it's said outright ([which]), else by who sings it. Null: nothing tells. */
+    fun language(title: String, artists: List<String>): SuggestLanguage? {
+        which(title, artists)?.let { said -> return SuggestLanguage.entries.first { it.name.equals(said, true) } }
+        if (byTitle(title) == LanguageVerdict.NO) return null
+        return artists.flatMap(::names).firstNotNullOfOrNull { n -> SINGERS.entries.firstOrNull { n in it.value }?.key }
+    }
+
     private val NAMED = listOf(
         "punjabi" to listOf("punjabi", "panjabi", "bhangra", "पंजाबी", "ਪੰਜਾਬੀ"),
         "bhojpuri" to listOf("bhojpuri", "भोजपुरी"),
@@ -170,26 +177,40 @@ object LanguageRule {
         "nu", "gori", "gora", "maa", "rani", "raja", "sajan", "suit", "gypsy", "ghar", "aankh", "aaj", "kal", "ye", "yeh", "woh", "bhi", "nain", "bahu", "kamar", "laila", "mahi",
     )
 
-    /** Who sings (or makes) mostly this music, as [key]s. The rest is learned. */
-    private val ARTISTS: Set<String> = """
-        Arijit Singh, Shreya Ghoshal, Sonu Nigam, Udit Narayan, Alka Yagnik, Kumar Sanu, Lata Mangeshkar, Asha Bhosle, Kishore Kumar, Mohammed Rafi, Mukesh,
-        Manna Dey, Hemant Kumar, Geeta Dutt, Kavita Krishnamurthy, Anuradha Paudwal, Sadhana Sargam, Abhijeet, Abhijeet Bhattacharya, Vinod Rathod, Hariharan, Roop Kumar Rathod,
-        Pritam, Vishal-Shekhar, Vishal Dadlani, Shekhar Ravjiani, Sachin-Jigar, Amit Trivedi, Mithoon, Jeet Gannguli, Anu Malik, Nadeem-Shravan, Jatin-Lalit, Himesh Reshammiya,
-        Laxmikant-Pyarelal, R.D. Burman, S.D. Burman, Kalyanji-Anandji, Shankar-Jaikishan, Bappi Lahiri, Rajesh Roshan, Tanishk Bagchi, Ankit Tiwari, Amaal Mallik, Armaan Malik, Atif Aslam,
-        Rahat Fateh Ali Khan, Nusrat Fateh Ali Khan, Mohit Chauhan, KK, Shaan, Kailash Kher, Sukhwinder Singh, Javed Ali, Papon, Jubin Nautiyal, Darshan Raval, Neha Kakkar, Tony Kakkar,
-        Sonu Kakkar, Dhvani Bhanushali, Tulsi Kumar, Palak Muchhal, Monali Thakur, Sunidhi Chauhan, Neeti Mohan, Shilpa Rao, Jonita Gandhi, Asees Kaur, Payal Dev, Stebin Ben, Vishal Mishra,
-        Sachet Tandon, Parampara Tandon, Sachet-Parampara, Badshah, Yo Yo Honey Singh, Raftaar, Emiway Bantai, MC Stan, Seedhe Maut, Ikka, Naezy, Anuv Jain, Prateek Kuhad,
-        The Local Train, Aditya Rikhari, Jasleen Royal, Lucky Ali, Adnan Sami, Altaf Raja, Jagjit Singh, Chitra Singh, Pankaj Udhas, Ghulam Ali, Mehdi Hassan, Talat Aziz, Anup Jalota,
-        Hansraj Raghuwanshi, Gulshan Kumar, Vipin Sachdeva, Javed-Mohsin, Rochak Kohli, Meet Bros., Meet Bros Anjjan, Sajid-Wajid, Salim-Sulaiman, Shankar-Ehsaan-Loy, Sandesh Shandilya, Ismail Darbar,
-        Vishal Bhardwaj, Rekha Bhardwaj, Swanand Kirkire, Irshad Kamil, Gulzar, Javed Akhtar, Kumaar, Manoj Muntashir, Amitabh Bhattacharya, Sameer Anjaan, Faheem Abdullah, Arslan Nizami, Madhubanti Bagchi,
-        Nikhita Gandhi, Aditi Singh Sharma, Benny Dayal, Nakash Aziz, Dev Negi, Mika Singh, Daler Mehndi, Mamta Sharma, Kanika Kapoor, Harshdeep Kaur, Richa Sharma, Aastha Gill, Millind Gaba, Talwiinder,
-        Diljit Dosanjh, Sidhu Moose Wala, Karan Aujla, AP Dhillon, Gurinder Gill, Shinda Kahlon, Shubh, Guru Randhawa, Hardy Sandhu, Harrdy Sandhu, B Praak, Jaani, Ammy Virk, Jassie Gill, Babbal Rai,
-        Gippy Grewal, Jazzy B, Garry Sandhu, Amrinder Gill, Gurdas Maan, Satinder Sartaaj, Babbu Maan, Sharry Mann, Mankirt Aulakh, Parmish Verma, Kulwinder Billa, Nimrat Khaira, Jasmine Sandlas, Sunanda Sharma,
-        Gurlez Akhtar, Kaka, Arjan Dhillon, Prem Dhillon, Tarsem Jassar, Ranjit Bawa, Himmat Sandhu, Cheema Y, Gur Sidhu, Navaan Sandhu, Jordan Sandhu, Jass Manak, Guri, Karan Randhawa, Maninder Buttar, Afsana Khan,
-        Miss Pooja, Surjit Bindrakhia, Amar Singh Chamkila, Amarjot, Kuldeep Manak, Yamla Jatt, Asa Singh Mastana, Surinder Kaur, Bohemia, Imran Khan, The PropheC, Panjabi MC, Nirvair Pannu, Sajjan Adeeb, Simiran Kaur Dhadli, Chani Nattan, Sukha, Wazir Patar, Dilpreet Dhillon, Baani Sandhu, Barbie Maan, Desi Crew, Mxrci, Ikky, Sukh-E,
-        Pawan Singh, Khesari Lal Yadav, Dinesh Lal Yadav, Dinesh Lal Yadav Nirahua, Nirahua, Ritesh Pandey, Pramod Premi Yadav, Arvind Akela Kallu, Kallu, Shilpi Raj, Antra Singh Priyanka, Antra Singh, Priyanka Singh, Neelkamal Singh, Samar Singh, Ankush Raja, Gunjan Singh, Manoj Tiwari, Ravi Kishan, Kalpana Patowary, Sharda Sinha,
-        Indu Sonali, Akshara Singh, Rakesh Mishra, Shivani Singh, Golu Gold, Golu Raja, Tuntun Yadav, Bharat Sharma Vyas, Guddu Rangila, Alka Jha, Mohan Rathore, Khushboo Jain, Khushbu Tiwari KT, Vinay Bihari, Chhote Baba, Rajnish Mishra, Shubham Raj, Vijay Chauhan, Ashish Yadav, Om Jha,
-        Masoom Sharma, Renuka Panwar, Sapna Choudhary, Raju Punjabi, Ajay Hooda, Gulzaar Chhaniwala, Sumit Goswami, Diler Kharkiya, Amit Saini Rohtakiya, Raj Mawar, MD KD, Fazilpuria, Uttar Kumar, Vishvajeet Choudhary, Surender Romio, Ruchika Jangid, Manisha Sharma, Sandeep Surila, Ndee Kundu, Dhanda Nyoliwala, Khasa Aala Chahar, Mohit Sharma, Pranjal Dahiya, KD Desi Rock, Aman Jaji, Ashu Twinkle, Komal Chaudhary, Somvir Kathurwal, Harjeet Deewana, Kay D,
+    private fun artists(names: String): Set<String> = names.split(',').map { key(it.trim()) }.filter { it.isNotEmpty() }.toSet()
+
+    /** Who sings (or makes) mostly this music, by its language, as [key]s. The rest is learned. */
+    private val SINGERS: Map<SuggestLanguage, Set<String>> = mapOf(
+        SuggestLanguage.HINDI to artists("""
+            Arijit Singh, Shreya Ghoshal, Sonu Nigam, Udit Narayan, Alka Yagnik, Kumar Sanu, Lata Mangeshkar, Asha Bhosle, Kishore Kumar, Mohammed Rafi, Mukesh,
+            Manna Dey, Hemant Kumar, Geeta Dutt, Kavita Krishnamurthy, Anuradha Paudwal, Sadhana Sargam, Abhijeet, Abhijeet Bhattacharya, Vinod Rathod, Hariharan, Roop Kumar Rathod,
+            Pritam, Vishal-Shekhar, Vishal Dadlani, Shekhar Ravjiani, Sachin-Jigar, Amit Trivedi, Mithoon, Jeet Gannguli, Anu Malik, Nadeem-Shravan, Jatin-Lalit, Himesh Reshammiya,
+            Laxmikant-Pyarelal, R.D. Burman, S.D. Burman, Kalyanji-Anandji, Shankar-Jaikishan, Bappi Lahiri, Rajesh Roshan, Tanishk Bagchi, Ankit Tiwari, Amaal Mallik, Armaan Malik, Atif Aslam,
+            Rahat Fateh Ali Khan, Nusrat Fateh Ali Khan, Mohit Chauhan, KK, Shaan, Kailash Kher, Sukhwinder Singh, Javed Ali, Papon, Jubin Nautiyal, Darshan Raval, Neha Kakkar, Tony Kakkar,
+            Sonu Kakkar, Dhvani Bhanushali, Tulsi Kumar, Palak Muchhal, Monali Thakur, Sunidhi Chauhan, Neeti Mohan, Shilpa Rao, Jonita Gandhi, Asees Kaur, Payal Dev, Stebin Ben, Vishal Mishra,
+            Sachet Tandon, Parampara Tandon, Sachet-Parampara, Badshah, Yo Yo Honey Singh, Raftaar, Emiway Bantai, MC Stan, Seedhe Maut, Ikka, Naezy, Anuv Jain, Prateek Kuhad,
+            The Local Train, Aditya Rikhari, Jasleen Royal, Lucky Ali, Adnan Sami, Altaf Raja, Jagjit Singh, Chitra Singh, Pankaj Udhas, Ghulam Ali, Mehdi Hassan, Talat Aziz, Anup Jalota,
+            Hansraj Raghuwanshi, Gulshan Kumar, Vipin Sachdeva, Javed-Mohsin, Rochak Kohli, Meet Bros., Meet Bros Anjjan, Sajid-Wajid, Salim-Sulaiman, Shankar-Ehsaan-Loy, Sandesh Shandilya, Ismail Darbar,
+            Vishal Bhardwaj, Rekha Bhardwaj, Swanand Kirkire, Irshad Kamil, Gulzar, Javed Akhtar, Kumaar, Manoj Muntashir, Amitabh Bhattacharya, Sameer Anjaan, Faheem Abdullah, Arslan Nizami, Madhubanti Bagchi,
+            Nikhita Gandhi, Aditi Singh Sharma, Benny Dayal, Nakash Aziz, Dev Negi, Mika Singh, Daler Mehndi, Mamta Sharma, Kanika Kapoor, Harshdeep Kaur, Richa Sharma, Aastha Gill, Millind Gaba, Talwiinder,
+        """),
+        SuggestLanguage.PUNJABI to artists("""
+            Diljit Dosanjh, Sidhu Moose Wala, Karan Aujla, AP Dhillon, Gurinder Gill, Shinda Kahlon, Shubh, Guru Randhawa, Hardy Sandhu, Harrdy Sandhu, B Praak, Jaani, Ammy Virk, Jassie Gill, Babbal Rai,
+            Gippy Grewal, Jazzy B, Garry Sandhu, Amrinder Gill, Gurdas Maan, Satinder Sartaaj, Babbu Maan, Sharry Mann, Mankirt Aulakh, Parmish Verma, Kulwinder Billa, Nimrat Khaira, Jasmine Sandlas, Sunanda Sharma,
+            Gurlez Akhtar, Kaka, Arjan Dhillon, Prem Dhillon, Tarsem Jassar, Ranjit Bawa, Himmat Sandhu, Cheema Y, Gur Sidhu, Navaan Sandhu, Jordan Sandhu, Jass Manak, Guri, Karan Randhawa, Maninder Buttar, Afsana Khan,
+            Miss Pooja, Surjit Bindrakhia, Amar Singh Chamkila, Amarjot, Kuldeep Manak, Yamla Jatt, Asa Singh Mastana, Surinder Kaur, Bohemia, Imran Khan, The PropheC, Panjabi MC, Nirvair Pannu, Sajjan Adeeb, Simiran Kaur Dhadli, Chani Nattan, Sukha, Wazir Patar, Dilpreet Dhillon, Baani Sandhu, Barbie Maan, Desi Crew, Mxrci, Ikky, Sukh-E,
+        """),
+        SuggestLanguage.BHOJPURI to artists("""
+            Pawan Singh, Khesari Lal Yadav, Dinesh Lal Yadav, Dinesh Lal Yadav Nirahua, Nirahua, Ritesh Pandey, Pramod Premi Yadav, Arvind Akela Kallu, Kallu, Shilpi Raj, Antra Singh Priyanka, Antra Singh, Priyanka Singh, Neelkamal Singh, Samar Singh, Ankush Raja, Gunjan Singh, Manoj Tiwari, Ravi Kishan, Kalpana Patowary, Sharda Sinha,
+            Indu Sonali, Akshara Singh, Rakesh Mishra, Shivani Singh, Golu Gold, Golu Raja, Tuntun Yadav, Bharat Sharma Vyas, Guddu Rangila, Alka Jha, Mohan Rathore, Khushboo Jain, Khushbu Tiwari KT, Vinay Bihari, Chhote Baba, Rajnish Mishra, Shubham Raj, Vijay Chauhan, Ashish Yadav, Om Jha,
+        """),
+        SuggestLanguage.HARYANVI to artists("""
+            Masoom Sharma, Renuka Panwar, Sapna Choudhary, Raju Punjabi, Ajay Hooda, Gulzaar Chhaniwala, Sumit Goswami, Diler Kharkiya, Amit Saini Rohtakiya, Raj Mawar, MD KD, Fazilpuria, Uttar Kumar, Vishvajeet Choudhary, Surender Romio, Ruchika Jangid, Manisha Sharma, Sandeep Surila, Ndee Kundu, Dhanda Nyoliwala, Khasa Aala Chahar, Mohit Sharma, Pranjal Dahiya, KD Desi Rock, Aman Jaji, Ashu Twinkle, Komal Chaudhary, Somvir Kathurwal, Harjeet Deewana, Kay D,
+        """),
+    )
+    /** Labels that put out songs under their own name, in any of the four. */
+    private val LABELS = artists("""
         T-Series, Speed Records, White Hill Music, Desi Music Factory, Desi Melodies, Geet MP3, Wave Music, Worldwide Records Bhojpuri, Sonotek, Zee Music Company, Tips Official, YRF, Shemaroo
-    """.split(',').map { key(it.trim()) }.toSet()
+    """)
+    private val ARTISTS: Set<String> = SINGERS.values.flatten().toSet() + LABELS
 }

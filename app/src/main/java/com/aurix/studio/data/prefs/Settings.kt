@@ -1635,18 +1635,28 @@ object HomeSections {
         HomeSectionConfig(ON_THIS_DAY, "Time Machine"),
     )
 
-    /** What a fresh install's Home shows (and what Reset goes back to). */
+    /** What a fresh install's Home shows (and what Reset goes back to): music first, the mixes as large cards. */
     val initial = listOf(
-        HomeSectionConfig(GREETING, TILES_TITLE, style = SectionStyle.HERO),
+        HomeSectionConfig(MADE_FOR_YOU, "Aurix Mixes", style = SectionStyle.HERO),
+        HomeSectionConfig(ON_REPEAT, "Heavy Rotation", style = SectionStyle.LIST),
         HomeSectionConfig(QUICK_PICKS, "Jump In", style = SectionStyle.LIST),
-        // Aurix order: Jump In, then Recently played (as in the reference home), then the rest.
         HomeSectionConfig(RECENT, "Recently played"),
         HomeSectionConfig(SEASONAL, "Holiday music"),
-        HomeSectionConfig(MADE_FOR_YOU, "Aurix Mixes"),
         HomeSectionConfig(NEW_RELEASES, NEW_RELEASES_TITLE),
-        HomeSectionConfig(ON_REPEAT, "Heavy Rotation"),
+        HomeSectionConfig(GREETING, TILES_TITLE, style = SectionStyle.HERO),
         HomeSectionConfig("${YT_PREFIX}mixed for you", "Mixed for you"),
     )
+
+    /** [initial] up to 1.9.0. */
+    private val initialUntil190 = listOf(
+        GREETING to SectionStyle.HERO, QUICK_PICKS to SectionStyle.LIST, RECENT to SectionStyle.CAROUSEL, SEASONAL to SectionStyle.CAROUSEL,
+        MADE_FOR_YOU to SectionStyle.CAROUSEL, NEW_RELEASES to SectionStyle.CAROUSEL, ON_REPEAT to SectionStyle.CAROUSEL,
+        "${YT_PREFIX}mixed for you" to SectionStyle.CAROUSEL,
+    )
+
+    /** A stored layout that is still 1.9.0's own gets today's; one the listener arranged stays as it is. */
+    fun musicFirst(layout: List<HomeSectionConfig>): List<HomeSectionConfig> =
+        if (layout.all { it.visible && it.name == null } && layout.map { it.key to it.style } == initialUntil190) initial else layout
 
     /**
      * Sections added in a later Prism, put into an existing layout once (after Quick picks, or at the top), so people
@@ -3499,6 +3509,8 @@ class SettingsRepository(
         once("home_mixes_merged") { HomeSections.mergeYourMixes(it) }
         // The holiday mixes' section (1.8.0), after Quick picks: it only shows in November and December.
         once("home_holiday_1_8") { HomeSections.withNewSections(it, listOf(HomeSectionConfig(HomeSections.SEASONAL, "Holiday music"))) }
+        // Music first (after 1.9.0): only for a Home nobody has arranged.
+        once("home_music_first") { HomeSections.musicFirst(it) }
         keepSmartDownloads(p)
         splitLyricsOnPhone(p)
     }

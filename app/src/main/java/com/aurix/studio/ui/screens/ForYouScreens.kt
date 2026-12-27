@@ -99,7 +99,7 @@ fun MixCover(mix: Mix, modifier: Modifier = Modifier, showTitle: Boolean = true)
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun MadeForYouSection(cfg: HomeSectionConfig, offline: Boolean = false, yours: List<Mix> = emptyList()) {
+internal fun MadeForYouSection(cfg: HomeSectionConfig, offline: Boolean = false, yours: List<Mix> = emptyList(), pick: LanguagePick? = null) {
     val c = LocalContainer.current
     val nav = LocalNavigator.current
     val mixes by c.forYou.mixes.collectAsState()
@@ -109,28 +109,31 @@ fun MadeForYouSection(cfg: HomeSectionConfig, offline: Boolean = false, yours: L
         c.scope.launch { runCatching { c.forYou.refresh() } }
         if (c.releaseRadar.due()) ReleaseRadar.runSoon(c.app)
     }
-    val list = mixes ?: return
+    val list = mixes ?: if (pick == null) return else emptyList()
     // Offline, each mix keeps to its songs that play without a connection (and one with too few of them waits).
-    val shown = remember(list, offline, yours) {
+    val shown = remember(list, offline, yours, pick) {
         val made = if (!offline) list.filter { it.songs.isNotEmpty() }
         else list.map { m -> m.copy(songs = m.songs.filter { c.availableOffline(it.id) }) }.filter { it.songs.size >= 5 }
         // Then the mixes from your music (already kept to what plays offline when offline).
-        (made + yours).distinctBy { it.id }
+        (made + yours).distinctBy { it.id }.let { all -> if (pick == null) all else if (offline) pick.mixes(all).filter { m -> m.songs.all { c.availableOffline(it.id) } } else pick.mixes(all) }
     }
     // Blends live in Library → Blend (and their own pages), not here: Made for you is Prism's own mixes.
     if (shown.isEmpty()) return
     SectionHeader(cfg.title, strapline = tr(R.string.made_on_your_phone_from_what))
+    val playMix: (Mix) -> Unit = { mix ->
+        // Kept to one language it isn't the mix its page has, so its queue doesn't say it is.
+        c.player.playQueue(mix.songs, 0, com.aurix.studio.playback.QueueSource(com.aurix.studio.playback.QueueKind.PLAYLIST, mix.title, originId = mix.id.takeIf { pick == null }))
+    }
+    val openMix: (Mix) -> Unit = { mix -> if (pick == null) nav.go(Routes.mix(mix.id)) else playMix(mix) }
+    if (cfg.style == com.aurix.studio.data.prefs.SectionStyle.HERO) return MixCards(shown, openMix, playMix)
     // Carousel (the default) is the row of covers below; the other styles show the same mixes their way.
     if (cfg.style != com.aurix.studio.data.prefs.SectionStyle.CAROUSEL) {
-        val playMix: (Mix) -> Unit = { mix ->
-            c.player.playQueue(mix.songs, 0, com.aurix.studio.playback.QueueSource(com.aurix.studio.playback.QueueKind.PLAYLIST, mix.title, originId = mix.id))
-        }
         StyledEntries(cfg.style, shown.map { mix ->
             HomeEntry(
                 mix.id, mix.title, mix.subtitle,
                 art = { m -> MixCover(mix, m, showTitle = false) },
                 onLongClick = { playMix(mix) },
-            ) { nav.go(Routes.mix(mix.id)) }
+            ) { openMix(mix) }
         })
         return
     }
@@ -140,8 +143,8 @@ fun MadeForYouSection(cfg: HomeSectionConfig, offline: Boolean = false, yours: L
             Column(
                 Modifier.width(w).clip(LocalUi.current.tile)
                     .combinedClickable(
-                        onClick = { nav.go(Routes.mix(mix.id)) },
-                        onLongClick = { c.player.playQueue(mix.songs, 0, com.aurix.studio.playback.QueueSource(com.aurix.studio.playback.QueueKind.PLAYLIST, mix.title, originId = mix.id)) },
+                        onClick = { openMix(mix) },
+                        onLongClick = { playMix(mix) },
                     ).padding(4.dp),
             ) {
                 MixCover(mix, Modifier.fillMaxWidth().aspectRatio(1f))

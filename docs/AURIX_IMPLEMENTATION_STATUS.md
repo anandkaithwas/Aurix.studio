@@ -34,7 +34,7 @@ screen exists.
 |---|---|
 | DJ Workspace | Two-deck console with decks/meters/scope/crossfader/transport/energy is real; waiting deck has no waveform (only the playing song is analysed for display), and true headphone cueing is impossible on one output |
 | Mashup Studio | Section/length choices exist, no per-transition timing/effects editor; export limited to what Android permits |
-| Home personalisation | Hero/tiles are fixed above the customizable sections (by design); sections themselves remain user-arrangeable |
+| Home personalisation | Languages, first songs and studio keys are fixed above the customizable sections (by design); sections themselves remain user-arrangeable |
 | Explore freshness | Home is made anew each time the app is opened; charts still load per visit |
 
 ## Placeholder / not implemented

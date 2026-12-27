@@ -492,6 +492,21 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
         if (!online) value = runCatching { c.yourMusic.offlinePicks() }.getOrDefault(emptyList())
     }
 
+    // One language, picked at the top: what's under it keeps to that. All again each time the app is opened.
+    var languageName by rememberSaveable(kindsFor) { mutableStateOf<String?>(null) }
+    val language = com.aurix.studio.data.lang.SuggestLanguage.entries.firstOrNull { it.name == languageName }
+    val pick = remember(language, shelves) { language?.let { LanguagePick(it, ownSongs(shelves, it)) } }
+    val fits: (Song) -> Boolean = { s -> offline(s) && (pick?.takes(s) ?: true) }
+    val quickMenu = rememberPlayMenu()
+    // Null while the picks are being made: their places are kept, and what's shown doesn't change under a finger.
+    val quick = remember(pick, shelves, pickSongs, offlinePicks, picksReady, online, settings.behavior.explicitContent) {
+        if (online && pick == null && pickSongs.isEmpty() && !picksReady) null
+        else homeQuick(
+            com.aurix.studio.data.ExplicitFilter.shown(settings.behavior.explicitContent, if (online) pickSongs else offlinePicks),
+            if (online) shelves else emptyList(), pick,
+        ).let { com.aurix.studio.data.ExplicitFilter.shown(settings.behavior.explicitContent, it) }.filter(offline)
+    }
+
     val onSong: (SongItem) -> Unit = { c.player.playTappedSingle(it.song) }
     val openItem: (BrowseItem) -> Unit = { nav.open(it, onSong) }
 
@@ -508,10 +523,25 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     ) {
         LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = bottomPadding + 16.dp)) {
             item { HomeTopBar() }
-            // The studio's front door (your reference layout): the promise, its two doors, and the four ways in —
-            // above the sections Home already has, which still follow underneath in their own order.
-            item(key = "hero") { HomeHero(recent) }
-            item(key = "heroTiles") { HomeFeatureTiles() }
+            // Music first (the owner's mockup, 27 December 2026): the languages, the first songs, then the sections in their
+            // own order. The ways into the studio come after the mixes where those lead, else right here.
+            if (c.languages.on) item(key = "languages") { HomeLanguages(language) { languageName = it?.name } }
+            if (layout.any { it.key == HomeSections.QUICK_PICKS }) item(key = "quick") {
+                // First steps' D12: the song put in the mini player when step 1 is passed with Next: the first one shown.
+                if (com.aurix.studio.ui.tour.TourAnchors.running) com.aurix.studio.ui.tour.FirstSteps.QuickPick(
+                    com.aurix.studio.ui.tour.FirstSteps.firstShown(settings.behavior.explicitContent, quick.orEmpty()),
+                )
+                HomeQuickSongs(
+                    quick, art = { c.covers.art(it) },
+                    first = com.aurix.studio.ui.tour.TourAnchor.QUICK_PICK.mark, // where the coach points first (1.8.8)
+                    onMenu = { quickMenu(Playable.Of(SongItem(it))) },
+                ) { i ->
+                    val songs = quick.orEmpty()
+                    if (online && settings.quickPicksRadio) c.player.playRadio(songs[i]) else c.player.playTapped(songs, i, QueueSource(QueueKind.OTHER, tr(R.string.quick_picks)))
+                }
+            }
+            val mixesLead = layout.firstOrNull()?.key == HomeSections.MADE_FOR_YOU
+            if (!mixesLead) item(key = "studio") { HomeStudio { nav.go(it) } }
             item(key = "update") { UpdateBanner() }
             // 1.8.8 (plan-tour.md D11): no offer while a new install's First steps is still to come.
             item(key = "performance") { if (!com.aurix.studio.ui.tour.FirstSteps.offersWait()) PerformanceOffer() }
@@ -527,6 +557,7 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
             layout.forEach { raw ->
                 // A section renamed in Customize Home (1.7.6) goes by its new name, also where it reads its own title.
                 val cfg = if (raw.name != null) raw.copy(title = raw.name) else raw
+                if (pick != null && cfg.key in NO_LANGUAGE) return@forEach
                 item(key = cfg.key) {
                     // "Customize this" (1.7.3): a section opens its own style and Home's look.
                     Column(Modifier.customizable(com.aurix.studio.ui.components.CustomizeTarget.HOME_SECTION, cfg.key)) {
@@ -537,38 +568,34 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
                             // what you've just heard). Your recent plays themselves never do: that's Recently played.
                             // A pick starts a radio from it (#38), as on YouTube Music, unless Customize Home says to play them in order.
                             // Offline: the songs on the phone you're most likely to want, played in order.
-                            val firstPick = com.aurix.studio.ui.tour.TourAnchor.QUICK_PICK // where the coach points first (1.8.8)
-                            // First steps' D12: the song put in the mini player when step 1 is passed with Next.
-                            // The first one shown: with "Hide explicit" that's not always the list's first.
-                            if (com.aurix.studio.ui.tour.TourAnchors.running) com.aurix.studio.ui.tour.FirstSteps.QuickPick(
-                                com.aurix.studio.ui.tour.FirstSteps.firstShown(settings.behavior.explicitContent, if (online) pickSongs else offlinePicks),
-                            )
-                            if (!online) { if (offlinePicks.isNotEmpty()) SongSection(cfg, cfg.titled(tr(R.string.quick_picks)), tr(R.string.ready_offline), offlinePicks, snap = true, firstAnchor = firstPick) }
-                            else if (pickSongs.isNotEmpty()) SongSection(
-                                cfg, cfg.titled(tr(R.string.quick_picks)), picks?.strapline, pickSongs, snap = true, firstAnchor = firstPick,
-                                play = if (settings.quickPicksRadio) { list, i -> c.player.playRadio(list[i]) } else null,
+                            // The first few are at the top of Home already.
+                            val atTop = quick.orEmpty().map { it.id }.toSet()
+                            val rest = (if (online) pickSongs else offlinePicks).filter { it.id !in atTop && fits(it) }
+                            if (rest.isNotEmpty()) SongSection(
+                                cfg, cfg.titled(tr(R.string.quick_picks)), if (online) picks?.strapline else tr(R.string.ready_offline), rest, snap = true,
+                                play = if (online && settings.quickPicksRadio) { list, i -> c.player.playRadio(list[i]) } else null,
                             )
                         }
                         HomeSections.RECENT -> {
                             // "Albums & playlists" (#196): what the songs were played from, as cards; songs until there are any.
                             val played by c.recentCollections.items.collectAsState()
-                            if (settings.behavior.recentShows == com.aurix.studio.data.prefs.RecentShows.COLLECTIONS && played.isNotEmpty()) {
+                            if (pick == null && settings.behavior.recentShows == com.aurix.studio.data.prefs.RecentShows.COLLECTIONS && played.isNotEmpty()) {
                                 SectionHeader(cfg.titled())
                                 StyledItems(cfg.style, played, openItem)
-                            } else recent.filter(offline).take(20).let { if (it.isNotEmpty()) SongSection(cfg, cfg.titled(), null, it) }
+                            } else recent.filter(fits).take(20).let { if (it.isNotEmpty()) SongSection(cfg, cfg.titled(), null, it) }
                         }
-                        HomeSections.LIKED -> liked.filter(offline).take(20).let { if (it.isNotEmpty()) SongSection(cfg, cfg.titled(tr(R.string.liked_songs)), null, it) { nav.go(Routes.liked()) } }
-                        HomeSections.ON_REPEAT -> yours?.onRepeat?.takeIf { it.isNotEmpty() }?.let { SongSection(cfg, cfg.titled(), tr(R.string.your_most_played_this_month), it) }
-                        HomeSections.REPEAT_REWIND -> yours?.repeatRewind?.takeIf { it.isNotEmpty() }?.let { SongSection(cfg, cfg.titled(), tr(R.string.what_you_used_to_play_on), it) }
-                        HomeSections.FORGOTTEN -> yours?.forgotten?.takeIf { it.isNotEmpty() }?.let { SongSection(cfg, cfg.titled(), tr(R.string.favorites_you_haven_t_played_in), it) }
+                        HomeSections.LIKED -> liked.filter(fits).take(20).let { if (it.isNotEmpty()) SongSection(cfg, cfg.titled(tr(R.string.liked_songs)), null, it) { nav.go(Routes.liked()) } }
+                        HomeSections.ON_REPEAT -> yours?.onRepeat?.filter(fits)?.takeIf { it.isNotEmpty() }?.let { SongSection(cfg, cfg.titled(), tr(R.string.your_most_played_this_month), it) }
+                        HomeSections.REPEAT_REWIND -> yours?.repeatRewind?.filter(fits)?.takeIf { it.isNotEmpty() }?.let { SongSection(cfg, cfg.titled(), tr(R.string.what_you_used_to_play_on), it) }
+                        HomeSections.FORGOTTEN -> yours?.forgotten?.filter(fits)?.takeIf { it.isNotEmpty() }?.let { SongSection(cfg, cfg.titled(), tr(R.string.favorites_you_haven_t_played_in), it) }
                         HomeSections.DOWNLOADS -> {
                             val dls by c.downloadState.collectAsState()
                             // Nothing until the downloads have started (then they're up already, so this doesn't hold up the first frame).
-                            val songs = remember(dls) { if (dls.isEmpty()) emptyList() else c.downloads.completedSongs() }
+                            val songs = remember(dls, pick) { if (dls.isEmpty()) emptyList() else c.downloads.completedSongs().filter(fits) }
                             if (songs.isNotEmpty()) SongSection(cfg, cfg.titled(tr(R.string.downloads)), null, songs.take(20)) { nav.go(Routes.DOWNLOADS) }
                         }
-                        HomeSections.SPEED_DIAL -> SpeedDialSection(cfg, if (online) dialItems else dialItems.filter { it is SongItem && c.availableOffline(it.id) }, youtubeDialOnly, openItem)
-                        HomeSections.MADE_FOR_YOU -> MadeForYouSection(cfg, offline = !online, yours = yours?.mixes.orEmpty())
+                        HomeSections.SPEED_DIAL -> SpeedDialSection(cfg, dialItems.filter { (online || (it is SongItem && c.availableOffline(it.id))) && (pick?.takes(it) ?: true) }, youtubeDialOnly, openItem)
+                        HomeSections.MADE_FOR_YOU -> MadeForYouSection(cfg, offline = !online, yours = yours?.mixes.orEmpty(), pick = pick)
                         HomeSections.NEW_RELEASES -> if (online) NewReleasesSection(cfg)
                         HomeSections.SEASONAL -> if (online) HolidaySection(cfg)
                         HomeSections.NEW_TO_YOU, HomeSections.DEEP_CUTS -> DiscoverMixSection(cfg, online)
@@ -611,7 +638,7 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
                             )
                         } else if (OwnSections.isOwn(cfg.key)) {
                             val songs by OwnSections.rememberSongs(cfg.key, refreshes)
-                            val shownSongs = songs.filter(offline).take(if (cfg.style == SectionStyle.LIST) 20 else 30)
+                            val shownSongs = songs.filter(fits).take(if (cfg.style == SectionStyle.LIST) 20 else 30)
                             if (shownSongs.isNotEmpty()) SongSection(
                                 cfg, cfg.titled(), OwnSections.strapline(cfg.key), shownSongs,
                                 onMore = OwnSections.pageOf(cfg.key)?.let { r -> { nav.go(r) } },
@@ -621,11 +648,12 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
                             // kind left off Home (Customize Home → Leave off Home).
                             val shelf = (ytShelves[cfg.key] ?: shelves.firstOrNull { shelfKey(it.title) == cfg.key })
                                 ?.takeIf { it !== picks && it !== dial && shelfKind(it) !in settings.home.hideKinds }
-                            if (shelf != null) ShelfSection(cfg, shelf, openItem)
+                            (if (pick == null) shelf else shelf?.let(pick::of))?.let { ShelfSection(cfg, it, openItem) }
                         }
                     }
                     }
                 }
+                if (mixesLead && cfg.key == HomeSections.MADE_FOR_YOU) item(key = "studio") { HomeStudio { nav.go(it) } }
             }
             if (settings.home.customizeButton) item {
                 Row(
@@ -646,144 +674,6 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
         }
     }
     TopScrollEdge({ edge })
-    }
-}
-
-/**
- * Home's front door, after the reference design: the badge, the promise in two colours, Play and Explore, and the
- * three ticks under them, on a deep-blue panel — with the four feature tiles ([HomeFeatureTiles]) under it.
- * "Play Music" picks up where listening left off: the song in the player, else the last thing played.
- */
-@Composable
-private fun HomeHero(recent: List<Song>) {
-    val c = LocalContainer.current
-    val nav = LocalNavigator.current
-    val ui = com.aurix.studio.ui.theme.LocalUi.current
-    val current by c.player.currentSong.collectAsState()
-    val haptics = com.aurix.studio.ui.theme.rememberHaptics()
-    val deep = androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF061A2E), Color(0xFF0A2C4E), Color(0xFF14406B)))
-    // Four fifths of its first size, type and all; only the two keys keep a finger's height.
-    val density = androidx.compose.ui.platform.LocalDensity.current
-    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density.density * HERO_SCALE, density.fontScale)) {
-    Box(
-        Modifier.padding(start = 16.dp / HERO_SCALE, end = 16.dp / HERO_SCALE, top = 8.dp).fillMaxWidth().testTag("homeHero")
-            .clip(ui.card).background(deep).border(1.dp, Color(0xFF1E5B8A), ui.card),
-    ) {
-        Icon(
-            AurixIcons.Headphones, null,
-            Modifier.align(Alignment.CenterEnd).offset(x = 18.dp).requiredSize(190.dp),
-            tint = Color(0xFF38BDF8).copy(alpha = 0.16f),
-        )
-        Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp)) {
-            Row(
-                Modifier.clip(RoundedCornerShape(50)).border(1.dp, Color(0xFF2DD4EE), RoundedCornerShape(50))
-                    .background(Color(0xFF082A44)).padding(horizontal = 12.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(tr(R.string.home_hero_badge), style = MaterialTheme.typography.labelLarge, color = Color(0xFFE0F7FF))
-            }
-            Spacer(Modifier.height(10.dp))
-            Text(tr(R.string.home_hero_listen), style = MaterialTheme.typography.headlineLarge.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Color.White)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(tr(R.string.home_hero_with) + " ", style = MaterialTheme.typography.headlineLarge.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Color.White)
-                Text(tr(R.string.app_name), style = MaterialTheme.typography.headlineLarge.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = Color(0xFF38BDF8))
-            }
-            Spacer(Modifier.height(8.dp))
-            Text(tr(R.string.home_hero_sub), style = MaterialTheme.typography.bodyMedium, color = Color(0xFFB9D2E4), maxLines = 3)
-            Spacer(Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                val playBrush = androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Color(0xFF0EA5E9), Color(0xFF2563EB)))
-                Row(
-                    Modifier.heightIn(min = 40.dp / HERO_SCALE).clip(RoundedCornerShape(50)).background(playBrush)
-                        .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr(R.string.home_play_music)) {
-                            haptics.click()
-                            val cur = current
-                            if (cur != null) c.player.togglePlay() else recent.firstOrNull()?.let { c.player.playTappedSingle(it) }
-                        }
-                        .testTag("homePlayMusic").padding(horizontal = 22.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Icon(AurixIcons.Play, null, Modifier.size(18.dp), tint = Color.White)
-                    Text(tr(R.string.home_play_music), style = MaterialTheme.typography.labelLarge, color = Color.White)
-                }
-                Row(
-                    Modifier.heightIn(min = 40.dp / HERO_SCALE).clip(RoundedCornerShape(50)).border(1.5.dp, Color(0xFF2DD4EE), RoundedCornerShape(50))
-                        .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = tr(R.string.home_explore_features)) { nav.go(Routes.SETTINGS) }
-                        .testTag("homeExploreFeatures").padding(horizontal = 20.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(tr(R.string.home_explore_features), style = MaterialTheme.typography.labelLarge, color = Color(0xFFE0F7FF))
-                }
-            }
-            Spacer(Modifier.height(10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (tick in listOf(R.string.home_check_dj_mashup, R.string.home_check_pro_equalizer, R.string.youtube)) {
-                    Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                        Icon(AurixIcons.Check, null, Modifier.size(15.dp), tint = Color(0xFF38BDF8))
-                        Text(tr(tick), style = MaterialTheme.typography.labelSmall, color = Color(0xFFB9D2E4), maxLines = 2)
-                    }
-                }
-            }
-        }
-    }
-    }
-}
-
-/** The banner is this much of the size it was designed at. */
-private const val HERO_SCALE = 0.8f
-
-/**
- * The four ways in, as in the reference: AI DJ (purple), YouTube (red), AI Equalizer (green) and Mashups
- * (orange into purple) — a row on a wide page, a sideways scroll on a phone.
- */
-@Composable
-private fun HomeFeatureTiles() {
-    val nav = LocalNavigator.current
-    val ui = com.aurix.studio.ui.theme.LocalUi.current
-    data class Tile(val tag: String, val title: String, val sub: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val from: Color, val to: Color, val route: String)
-    val tiles = listOf(
-        Tile("homeTileDj", tr(R.string.dj_screen_title), tr(R.string.home_tile_dj_sub), AurixIcons.Turntable, Color(0xFF7C3AED), Color(0xFF3B1163), Routes.DJ),
-        Tile("homeTileYoutube", tr(R.string.youtube), tr(R.string.home_tile_youtube_sub), AurixIcons.Play, Color(0xFFDC2626), Color(0xFF7F1D1D), Routes.YOUTUBE),
-        Tile("homeTileEq", tr(R.string.equalizer), tr(R.string.home_tile_eq_sub), AurixIcons.Equalizer, Color(0xFF059669), Color(0xFF064E3B), Routes.EQ),
-        Tile("homeTileMashup", tr(R.string.mashup_title), tr(R.string.home_tile_mashup_sub), AurixIcons.Headphones, Color(0xFFF59E0B), Color(0xFF7C3AED), Routes.MASHUP),
-    )
-    @Composable
-    fun tile(t: Tile, modifier: Modifier) {
-        Row(
-            modifier.height(74.dp).clip(ui.card)
-                .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(t.from, t.to)))
-                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = t.title) { nav.go(t.route) }
-                .testTag(t.tag).padding(11.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Icon(t.icon, null, Modifier.size(27.dp), tint = Color.White)
-            Column {
-                Text(
-                    t.title,
-                    style = MaterialTheme.typography.titleSmall.copy(
-                        fontSize = MaterialTheme.typography.titleSmall.fontSize * 0.8f,
-                        lineHeight = MaterialTheme.typography.titleSmall.lineHeight * 0.8f,
-                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                    ),
-                    color = Color.White, maxLines = 1,
-                )
-                Text(
-                    t.sub,
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        fontSize = MaterialTheme.typography.labelSmall.fontSize * 0.8f,
-                        lineHeight = MaterialTheme.typography.labelSmall.lineHeight * 0.8f,
-                    ),
-                    color = Color.White.copy(alpha = 0.82f), maxLines = 2,
-                )
-            }
-        }
-    }
-    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
-        if (maxWidth >= 600.dp) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { tiles.forEach { tile(it, Modifier.weight(1f)) } }
-        } else {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { items(tiles, key = { it.tag }) { tile(it, Modifier.width(138.dp)) } }
-        }
     }
 }
 
@@ -973,12 +863,12 @@ private fun ContinueDeck() {
     ) {
         Box(Modifier.matchParentSize(), contentAlignment = Alignment.CenterEnd) {
             com.aurix.studio.ui.components.Record(
-                c.covers.art(song), turning = false, Modifier.offset(x = 60.dp).requiredSize(208.dp),
+                c.covers.art(song), turning = false, Modifier.offset(x = 46.dp).requiredSize(196.dp),
             )
         }
-        Column(Modifier.fillMaxWidth(0.60f).heightIn(min = 184.dp).padding(start = 16.dp, top = 16.dp, bottom = 14.dp), verticalArrangement = Arrangement.SpaceBetween) {
+        Column(Modifier.fillMaxWidth(0.60f).heightIn(min = 156.dp).padding(start = 16.dp, top = 14.dp, bottom = 14.dp), verticalArrangement = Arrangement.SpaceBetween) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(tr(R.string.recently_played), style = MaterialTheme.typography.labelMedium, color = com.aurix.studio.ui.theme.Studio.QUIET)
+                Text(tr(R.string.home_pick_up), style = MaterialTheme.typography.labelMedium, color = com.aurix.studio.ui.theme.Studio.QUIET)
                 Text(song.title, style = MaterialTheme.typography.headlineSmall, color = com.aurix.studio.ui.theme.Studio.INK, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(song.artistText, style = MaterialTheme.typography.bodySmall, color = com.aurix.studio.ui.theme.Studio.QUIET, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -1172,8 +1062,6 @@ internal fun SongSection(
     snap: Boolean = false,
     /** What tapping a song does; null plays the section from it. */
     play: ((List<Song>, Int) -> Unit)? = null,
-    /** The coach's mark on the first song (Quick picks, List and Grid). */
-    firstAnchor: com.aurix.studio.ui.tour.TourAnchor? = null,
     onMore: (() -> Unit)? = null,
 ) {
     val c = LocalContainer.current
@@ -1191,7 +1079,7 @@ internal fun SongSection(
             GridCells.Fixed(if (songs.size > 2) 2 else 1), Modifier.height(if (songs.size > 2) 2 * 184.dp else 184.dp),
             contentPadding = PaddingValues(horizontal = 12.dp),
         ) {
-            items(songs.size) { i -> ItemCard(SongItem(songs[i]), (if (i == 0) firstAnchor?.mark else null) ?: Modifier, width = 112.dp) { start(i) } }
+            items(songs.size) { i -> ItemCard(SongItem(songs[i]), width = 112.dp) { start(i) } }
         }
         SectionStyle.LIST -> {
             val grid = androidx.compose.foundation.lazy.grid.rememberLazyGridState()
@@ -1210,7 +1098,7 @@ internal fun SongSection(
             ) {
                 items(songs.size) { i ->
                     // The song playing is marked, as in a playlist (#242: Quick picks never showed it).
-                    Box(Modifier.width(330.dp).then((if (i == 0) firstAnchor?.mark else null) ?: Modifier)) { SongRow(songs[i], playing = current?.id == songs[i].id) { start(i) } }
+                    Box(Modifier.width(330.dp)) { SongRow(songs[i], playing = current?.id == songs[i].id) { start(i) } }
                 }
             }
         }

@@ -73,8 +73,11 @@ for that reason, and a few depend on timing. Run a failed one again alone before
   between the songs (up to 10 minutes long; nonstop mixes are only on Home, for who picks one).
 - Home has a shelf of every kind YouTube has (new releases, albums, playlists, artists, videos, live), each in the four
   languages in turn (`SuggestLanguages.kindShelves`). It's morning from midnight on (`greetingFor`).
-- Covers are four fifths of the sizes the screens were drawn with (`COVER_SCALE`), Home's banner too. The DJ console is the
+- Covers are four fifths of the sizes the screens were drawn with (`COVER_SCALE`). The DJ console is the
   other way: from one side of the screen to the other and low, its mixer between the decks (`DjScreenTest.everyConsoleIsWideAndLow`).
+- Home is music first (`ui/screens/HomeFront.kt`, the owner's mockup of 27 December 2026): the last record, the languages, four
+  songs, the mixes as large cards, then the studio's four quiet keys. No banner about the app, and no colored tiles.
+  A language picked there keeps Home to it until the app is opened again; what can't be told by language waits.
 - There is no Video DJ: it was removed at the owner's wish.
 - Songs play as songs: a music video in any queue plays as its song until the listener presses Video (`songsEverywhere`).
 - The app opens in other colors each time (`ui/theme/ThemeShuffle.kt`), never touching light or dark or the stored colors.
