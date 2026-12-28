@@ -40,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
@@ -109,7 +110,7 @@ internal fun VibeSleeve(look: Look, s: com.aurix.studio.data.prefs.AppSettings, 
     val song by c.player.currentSong.collectAsState()
     LookTheme(s, com.aurix.studio.ui.theme.isAppDark(s)) { colors ->
         val scheme = colors.scheme
-        BoxWithConstraints(modifier) {
+        BoxWithConstraints(modifier.clipToBounds()) {
             PageGround(colors, Modifier.fillMaxSize())
             val phone = maxWidth * 0.36f
             PreviewPhone(phone, Modifier.align(Alignment.BottomEnd).offset(x = (-10).dp, y = phone * 0.62f)) {
