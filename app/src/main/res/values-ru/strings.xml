@@ -1109,7 +1109,6 @@
     <string name="still">Неподвижно</string>
     <string name="slow_drift">Медленный дрейф</string>
     <string name="drifting">Дрейф</string>
-    <string name="soft">Мягко</string>
     <string name="as_the_cover">Как обложка</string>
     <string name="rich">Насыщенно</string>
     <string name="gestures">Жесты</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">Для галереи нужна более новая версия Aurix.Studio</string>
     <string name="by_2">от %1$s</string>
     <string name="a_look">Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">Как есть: свои шрифты Aurix.Studio, бирюзовый свет, чёткие углы</string>
     <string name="paper">Бумага</string>
-    <string name="light_serif_type_ink_instead_of">Светлый, шрифт с засечками, чернила вместо цвета, тёплая бумага</string>
     <string name="midnight">Полночь</string>
-    <string name="pure_black_thin_icons_a_deep">Чистый чёрный, тонкие значки, глубокий синий</string>
     <string name="neon">Неон</string>
-    <string name="mono_type_neon_light_sharp_corners">Моноширинный шрифт, неоновый свет, острые углы</string>
-    <string name="rounded_type_extra_round_corners_pastels">Округлый шрифт, очень круглые углы, пастель</string>
     <string name="studio">Студия</string>
-    <string name="black_and_white_nothing_extra">Чёрно-белый, простой плеер, никаких цветов, кроме цветов музыки</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, без акцента, компактно, классические элементы управления</string>
-    <string name="a_record_on_the_player_warm">Пластинка в плеере, тёплый янтарь, заголовки с засечками</string>
-    <string name="aurix_1_6_s_look_its">Вид Aurix.Studio 1.6: его значки, жирный шрифт, простые элементы управления, без стекла</string>
     <string name="your_light_s_colors">Цвета Halo</string>
     <string name="spectrum_in_bands">Спектр полосами</string>
     <string name="background_strength">Сила фона</string>

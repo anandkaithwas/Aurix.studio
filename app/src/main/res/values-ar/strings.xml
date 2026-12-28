@@ -1109,7 +1109,6 @@
     <string name="still">ثابت</string>
     <string name="slow_drift">انسياب بطيء</string>
     <string name="drifting">منساب</string>
-    <string name="soft">هادئ</string>
     <string name="as_the_cover">مثل الغلاف</string>
     <string name="rich">غني</string>
     <string name="gestures">الإيماءات</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">يحتاج المعرض إلى إصدار أحدث من Aurix.Studio</string>
     <string name="by_2">بواسطة %1$s</string>
     <string name="a_look">Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">كما يأتي: خطوط Aurix.Studio الخاصة، وضوء سماوي، وزوايا محددة</string>
     <string name="paper">ورق</string>
-    <string name="light_serif_type_ink_instead_of">فاتح، وخط بأطراف مذيّلة، وحبر بدلًا من الألوان، وورق دافئ</string>
     <string name="midnight">منتصف الليل</string>
-    <string name="pure_black_thin_icons_a_deep">أسود خالص، وأيقونات رفيعة، وأزرق عميق</string>
     <string name="neon">نيون</string>
-    <string name="mono_type_neon_light_sharp_corners">خط أحادي المسافة، وضوء نيون، وزوايا حادة</string>
-    <string name="rounded_type_extra_round_corners_pastels">خط مستدير، وزوايا مستديرة جدًا، وألوان باستيل</string>
     <string name="studio">استوديو</string>
-    <string name="black_and_white_nothing_extra">أبيض وأسود، مشغّل بسيط، بلا ألوان سوى ألوان الموسيقى</string>
-    <string name="white_light_no_accent_compact_classic">Pearl، بلا لون تمييز، مضغوط، وعناصر تحكم كلاسيكية</string>
-    <string name="a_record_on_the_player_warm">أسطوانة في المشغّل، وكهرماني دافئ، وعناوين بأطراف مذيّلة</string>
-    <string name="aurix_1_6_s_look_its">شكل Aurix.Studio 1.6: أيقوناته، وخطه العريض، وعناصر تحكمه البسيطة، بلا زجاج</string>
     <string name="your_light_s_colors">ألوان Halo</string>
     <string name="spectrum_in_bands">الطيف كشرائط</string>
     <string name="background_strength">قوة الخلفية</string>

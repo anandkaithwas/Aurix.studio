@@ -1109,7 +1109,6 @@
     <string name="still">Fermo</string>
     <string name="slow_drift">Deriva lenta</string>
     <string name="drifting">In movimento</string>
-    <string name="soft">Tenue</string>
     <string name="as_the_cover">Come la copertina</string>
     <string name="rich">Intenso</string>
     <string name="gestures">Gesti</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">La galleria richiede una versione più recente di Aurix.Studio</string>
     <string name="by_2">di %1$s</string>
     <string name="a_look">Un Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">Com\'è all\'installazione: caratteri di Aurix.Studio, luce ciano, angoli decisi</string>
     <string name="paper">Paper</string>
-    <string name="light_serif_type_ink_instead_of">Chiaro, caratteri con grazie, inchiostro al posto del colore, carta calda</string>
     <string name="midnight">Midnight</string>
-    <string name="pure_black_thin_icons_a_deep">Nero puro, icone sottili, un blu profondo</string>
     <string name="neon">Neon</string>
-    <string name="mono_type_neon_light_sharp_corners">Carattere mono, luce al neon, angoli netti</string>
-    <string name="rounded_type_extra_round_corners_pastels">Carattere arrotondato, angoli extra arrotondati, colori pastello</string>
     <string name="studio">Studio</string>
-    <string name="black_and_white_nothing_extra">Bianco e nero, player semplice, nessun colore oltre a quello della musica</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, nessun accento, compatto, controlli classici</string>
-    <string name="a_record_on_the_player_warm">Un disco nel player, ambra calda, titoli con grazie</string>
-    <string name="aurix_1_6_s_look_its">L\'aspetto di Aurix.Studio 1.6: le sue icone, testo in grassetto, controlli semplici, niente vetro</string>
     <string name="your_light_s_colors">Colori Halo</string>
     <string name="spectrum_in_bands">Spettro a bande</string>
     <string name="background_strength">Intensità dello sfondo</string>

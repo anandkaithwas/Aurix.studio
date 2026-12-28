@@ -1109,7 +1109,6 @@
     <string name="still">स्थिर</string>
     <string name="slow_drift">धीमा बहाव</string>
     <string name="drifting">बहता हुआ</string>
-    <string name="soft">हल्का</string>
     <string name="as_the_cover">कवर जैसा</string>
     <string name="rich">गहरा</string>
     <string name="gestures">जेस्चर</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">गैलरी के लिए Aurix.Studio का नया वर्शन चाहिए</string>
     <string name="by_2">%1$s का</string>
     <string name="a_look">एक Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">जैसा आता है: Aurix.Studio के अपने फ़ॉन्ट, सियान रोशनी, सधे हुए कोने</string>
     <string name="paper">पेपर</string>
-    <string name="light_serif_type_ink_instead_of">हल्का, सेरिफ़ टाइप, रंग की जगह स्याही, गर्म कागज़</string>
     <string name="midnight">मिडनाइट</string>
-    <string name="pure_black_thin_icons_a_deep">पूरा काला, पतले आइकन, गहरा नीला</string>
     <string name="neon">नियॉन</string>
-    <string name="mono_type_neon_light_sharp_corners">मोनो टाइप, नियॉन रोशनी, नुकीले कोने</string>
-    <string name="rounded_type_extra_round_corners_pastels">गोल टाइप, बहुत गोल कोने, पेस्टल</string>
     <string name="studio">स्टूडियो</string>
-    <string name="black_and_white_nothing_extra">काला-सफ़ेद, सादा प्लेयर, संगीत के रंगों के सिवा कोई रंग नहीं</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, कोई एक्सेंट नहीं, छोटा, क्लासिक कंट्रोल</string>
-    <string name="a_record_on_the_player_warm">प्लेयर पर रिकॉर्ड, गर्म एम्बर, सेरिफ़ टाइटल</string>
-    <string name="aurix_1_6_s_look_its">Aurix.Studio 1.6 का रूप: इसके आइकन, बोल्ड टाइप, सादे कंट्रोल, बिना ग्लास</string>
     <string name="your_light_s_colors">Halo के रंग</string>
     <string name="spectrum_in_bands">पट्टियों में स्पेक्ट्रम</string>
     <string name="background_strength">बैकग्राउंड की तीव्रता</string>

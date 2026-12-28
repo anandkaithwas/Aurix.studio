@@ -1109,7 +1109,6 @@
     <string name="still">정지</string>
     <string name="slow_drift">느리게 흐름</string>
     <string name="drifting">흐름</string>
-    <string name="soft">부드럽게</string>
     <string name="as_the_cover">커버대로</string>
     <string name="rich">풍부하게</string>
     <string name="gestures">제스처</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">갤러리를 보려면 최신 Aurix.Studio이 필요해요</string>
     <string name="by_2">%1$s 제작</string>
     <string name="a_look">Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">기본 상태: Aurix.Studio 고유 글꼴, 청록색 빛, 단단한 모서리</string>
     <string name="paper">페이퍼</string>
-    <string name="light_serif_type_ink_instead_of">밝은 테마, 세리프 글꼴, 색 대신 잉크, 따뜻한 종이</string>
     <string name="midnight">미드나잇</string>
-    <string name="pure_black_thin_icons_a_deep">퓨어 블랙, 가는 아이콘, 깊은 파랑</string>
     <string name="neon">네온</string>
-    <string name="mono_type_neon_light_sharp_corners">고정폭 글꼴, 네온 빛, 각진 모서리</string>
-    <string name="rounded_type_extra_round_corners_pastels">둥근 글꼴, 아주 둥근 모서리, 파스텔</string>
     <string name="studio">스튜디오</string>
-    <string name="black_and_white_nothing_extra">흑백, 단순한 플레이어, 음악의 색 외에는 색이 없음</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, 강조 색상 없음, 촘촘하게, 클래식 컨트롤</string>
-    <string name="a_record_on_the_player_warm">플레이어 위의 레코드, 따뜻한 호박색, 세리프 제목</string>
-    <string name="aurix_1_6_s_look_its">Aurix.Studio 1.6의 모양: 그때의 아이콘, 굵은 글자, 단순한 컨트롤, 유리 효과 없음</string>
     <string name="your_light_s_colors">Halo의 색상</string>
     <string name="spectrum_in_bands">띠 모양 스펙트럼</string>
     <string name="background_strength">배경 강도</string>

@@ -1109,7 +1109,6 @@
     <string name="still">นิ่ง</string>
     <string name="slow_drift">ลอยช้าๆ</string>
     <string name="drifting">ลอยไปมา</string>
-    <string name="soft">นุ่มนวล</string>
     <string name="as_the_cover">ตามปก</string>
     <string name="rich">สด</string>
     <string name="gestures">ท่าทางสัมผัส</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">แกลเลอรีต้องใช้ Aurix.Studio เวอร์ชันใหม่กว่านี้</string>
     <string name="by_2">โดย %1$s</string>
     <string name="a_look">Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">แบบที่มาให้: ฟอนต์ของ Aurix.Studio เอง แสงสีฟ้าอมเขียว มุมคมชัด</string>
     <string name="paper">กระดาษ</string>
-    <string name="light_serif_type_ink_instead_of">สว่าง ตัวอักษรมีเชิง หมึกแทนสี กระดาษโทนอุ่น</string>
     <string name="midnight">เที่ยงคืน</string>
-    <string name="pure_black_thin_icons_a_deep">ดำสนิท ไอคอนเส้นบาง สีน้ำเงินเข้ม</string>
     <string name="neon">นีออน</string>
-    <string name="mono_type_neon_light_sharp_corners">ตัวอักษรโมโน แสงนีออน มุมเหลี่ยม</string>
-    <string name="rounded_type_extra_round_corners_pastels">ตัวอักษรมน มุมมนมาก สีพาสเทล</string>
     <string name="studio">สตูดิโอ</string>
-    <string name="black_and_white_nothing_extra">ขาวดำ เพลเยอร์เรียบง่าย ไม่มีสีอื่นนอกจากสีของเพลง</string>
-    <string name="white_light_no_accent_compact_classic">Pearl ไม่มีสีเน้น กะทัดรัด ปุ่มควบคุมคลาสสิก</string>
-    <string name="a_record_on_the_player_warm">แผ่นเสียงบนเพลเยอร์ สีอำพันโทนอุ่น หัวข้อแบบมีเชิง</string>
-    <string name="aurix_1_6_s_look_its">หน้าตาของ Aurix.Studio 1.6: ไอคอน ตัวอักษรหนา ปุ่มควบคุมเรียบๆ ไม่มีกระจก</string>
     <string name="your_light_s_colors">สีของ Halo</string>
     <string name="spectrum_in_bands">สเปกตรัมแบบแถบ</string>
     <string name="background_strength">ความเข้มของพื้นหลัง</string>

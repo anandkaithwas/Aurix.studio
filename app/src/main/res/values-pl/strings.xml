@@ -1109,7 +1109,6 @@
     <string name="still">Nieruchome</string>
     <string name="slow_drift">Powolny dryf</string>
     <string name="drifting">Dryfujące</string>
-    <string name="soft">Delikatne</string>
     <string name="as_the_cover">Jak okładka</string>
     <string name="rich">Nasycone</string>
     <string name="gestures">Gesty</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">Galeria wymaga nowszego Aurix.Studio</string>
     <string name="by_2">autor: %1$s</string>
     <string name="a_look">Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">Domyślnie: własne czcionki Aurix.Studio, cyjanowe światło, wyraźne rogi</string>
     <string name="paper">Papier</string>
-    <string name="light_serif_type_ink_instead_of">Jasny, szeryfowe pismo, atrament zamiast koloru, ciepły papier</string>
     <string name="midnight">Północ</string>
-    <string name="pure_black_thin_icons_a_deep">Czysta czerń, cienkie ikony, głęboki błękit</string>
     <string name="neon">Neon</string>
-    <string name="mono_type_neon_light_sharp_corners">Pismo mono, neonowe światło, ostre rogi</string>
-    <string name="rounded_type_extra_round_corners_pastels">Zaokrąglone pismo, bardzo okrągłe rogi, pastele</string>
     <string name="studio">Studio</string>
-    <string name="black_and_white_nothing_extra">Czerń i biel, prosty odtwarzacz, żadnych kolorów poza tymi z muzyki</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, bez akcentu, kompaktowo, klasyczne przyciski</string>
-    <string name="a_record_on_the_player_warm">Płyta w odtwarzaczu, ciepły bursztyn, szeryfowe tytuły</string>
-    <string name="aurix_1_6_s_look_its">Wygląd Aurix.Studio 1.6: jego ikony, pogrubione pismo, proste przyciski, bez szkła</string>
     <string name="your_light_s_colors">Kolory Halo</string>
     <string name="spectrum_in_bands">Widmo w pasach</string>
     <string name="background_strength">Siła tła</string>

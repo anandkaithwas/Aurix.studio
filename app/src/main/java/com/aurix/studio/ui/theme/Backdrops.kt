@@ -79,6 +79,8 @@ enum class BackdropKind {
     CONSTELLATION, CONTOURS, MOSAIC, BOKEH, SILK, HORIZON,
     /** The seasonal scenes (1.8.0, [SeasonalDesigns]): Thanksgiving's harvest and Christmas. */
     HARVEST, HOLIDAY,
+    /** Aurix.Studio's own, one for each of its Vibes ([vibeDesign]). */
+    SKYLINE, REELS, GHAT, SARSON, GARLAND, SAWAN, JAALI, AKHADA,
 }
 
 /** Which row of the picker a background sits in. */
@@ -149,6 +151,23 @@ enum class Backdrop(
     SCALES(tr(R.string.scales), BackdropKind.SCALES, BackdropGroup.SIMPLE),
     CONFETTI(tr(R.string.confetti), BackdropKind.CONFETTI, BackdropGroup.SIMPLE),
 
+    // Aurix.Studio's own, each named after its Vibe: the page, then three inks (VibeDesigns.kt).
+    NIGHT_SESSION(tr(R.string.vibe_night_session), BackdropKind.SKYLINE, BackdropGroup.DESIGNS,
+        listOf(0xFF0A1020, 0xFFFFD27A, 0xFF1B2A47, 0xFFDDE6F5), listOf(0xFFE9EEF6, 0xFFFFF6DA, 0xFFA9BAD3, 0xFFFFFFFF)),
+    TAPE_ROOM(tr(R.string.vibe_tape_room), BackdropKind.REELS, BackdropGroup.DESIGNS,
+        listOf(0xFF1C1712, 0xFF5E5245, 0xFF3A2A1E, 0xFFD9663C), listOf(0xFFF1E9DA, 0xFFC9BBA2, 0xFFA98B6D, 0xFFC04F27)),
+    GANGA_GHAT(tr(R.string.vibe_ganga_ghat), BackdropKind.GHAT, BackdropGroup.DESIGNS,
+        listOf(0xFF1C1424, 0xFFF08A3C, 0xFF7D6C9C, 0xFF35263F), listOf(0xFFFFEBD6, 0xFFFF9B4A, 0xFFD39A86, 0xFFC98567)),
+    SARSON(tr(R.string.vibe_sarson), BackdropKind.SARSON, BackdropGroup.DESIGNS,
+        listOf(0xFF121A0C, 0xFFE3BC23, 0xFF3F5A1E, 0xFFE5603A), listOf(0xFFF7F8E3, 0xFFF0C414, 0xFF93B04A, 0xFFE2573A)),
+    BARAAT(tr(R.string.vibe_baraat), BackdropKind.GARLAND, BackdropGroup.DESIGNS,
+        listOf(0xFF2A0714, 0xFFF47A1C, 0xFFFFC02E, 0xFF3F7A3A), listOf(0xFFFFF1EC, 0xFFF58A35, 0xFFFFC94F, 0xFF7BA45E)),
+    SAWAN(tr(R.string.vibe_sawan), BackdropKind.SAWAN, BackdropGroup.DESIGNS,
+        listOf(0xFF0D1B20, 0xFFB9D4E8, 0xFF294650, 0xFF9CC3D8), listOf(0xFFE6EFF1, 0xFF6E93A8, 0xFFBCD0D6, 0xFF6E93A8)),
+    MEHFIL(tr(R.string.vibe_mehfil), BackdropKind.JAALI, BackdropGroup.DESIGNS,
+        listOf(0xFF1B0D22, 0xFFB8566E, 0xFF7C4A80, 0xFFFFD0A8), listOf(0xFFFAEFF4, 0xFFF3B3BC, 0xFFC79BC4, 0xFFB5607F)),
+    AKHADA(tr(R.string.vibe_akhada), BackdropKind.AKHADA, BackdropGroup.DESIGNS,
+        listOf(0xFF1F110A, 0xFF9A4A22, 0xFF6B3519, 0xFFF1DCC2), listOf(0xFFF8E9DC, 0xFFE2A076, 0xFFD69C74, 0xFFFFFFFF)),
     CONSTELLATION(tr(R.string.constellation), BackdropKind.CONSTELLATION, BackdropGroup.DESIGNS,
         listOf(0xFF070B1A, 0xFFA9C6FF, 0xFF6B4CFF, 0xFF00C2D1), listOf(0xFFF3F5FC, 0xFF3D4F8A, 0xFFB8A8FF, 0xFF8EE3EA)),
     CONTOURS(tr(R.string.contours), BackdropKind.CONTOURS, BackdropGroup.DESIGNS,

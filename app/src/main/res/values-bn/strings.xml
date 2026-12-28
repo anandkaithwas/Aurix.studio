@@ -1109,7 +1109,6 @@
     <string name="still">স্থির</string>
     <string name="slow_drift">ধীরে ভাসা</string>
     <string name="drifting">ভাসমান</string>
-    <string name="soft">নরম</string>
     <string name="as_the_cover">কভারের মতো</string>
     <string name="rich">গাঢ় রঙিন</string>
     <string name="gestures">জেসচার</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">গ্যালারির জন্য Aurix.Studio-এর নতুন সংস্করণ লাগবে</string>
     <string name="by_2">%1$s-এর</string>
     <string name="a_look">একটি Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">যেমন আসে: Aurix.Studio-এর নিজের ফন্ট, সায়ান আলো, দৃঢ় কোণ</string>
     <string name="paper">Paper</string>
-    <string name="light_serif_type_ink_instead_of">লাইট, সেরিফ লেখা, রঙের বদলে কালি, উষ্ণ কাগজ</string>
     <string name="midnight">Midnight</string>
-    <string name="pure_black_thin_icons_a_deep">একদম কালো, সরু আইকন, গাঢ় নীল</string>
     <string name="neon">Neon</string>
-    <string name="mono_type_neon_light_sharp_corners">মনো লেখা, নিয়ন আলো, তীক্ষ্ণ কোণ</string>
-    <string name="rounded_type_extra_round_corners_pastels">গোলাকার লেখা, বাড়তি গোল কোণ, প্যাস্টেল</string>
     <string name="studio">Studio</string>
-    <string name="black_and_white_nothing_extra">সাদা-কালো, সাদামাটা প্লেয়ার, গানের রং ছাড়া আর কোনো রং নেই</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, অ্যাকসেন্ট নেই, ছোট, ক্লাসিক কন্ট্রোল</string>
-    <string name="a_record_on_the_player_warm">প্লেয়ারে একটি রেকর্ড, উষ্ণ অ্যাম্বার, সেরিফ শিরোনাম</string>
-    <string name="aurix_1_6_s_look_its">Aurix.Studio 1.6-এর চেহারা: এর আইকন, বোল্ড লেখা, সাধারণ কন্ট্রোল, কাচ নেই</string>
     <string name="your_light_s_colors">Halo রং</string>
     <string name="spectrum_in_bands">ব্যান্ডে বর্ণালি</string>
     <string name="background_strength">ব্যাকগ্রাউন্ডের তীব্রতা</string>

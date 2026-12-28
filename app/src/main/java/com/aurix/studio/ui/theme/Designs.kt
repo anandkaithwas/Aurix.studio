@@ -41,13 +41,16 @@ internal fun Design(kind: BackdropKind, colors: List<Color>, dark: Boolean, moti
         BackdropKind.CONSTELLATION -> 9_000
         BackdropKind.BOKEH -> 60_000
         BackdropKind.HORIZON -> 6_000
+        // The rain takes this long down the page (its fastest drops a third of it); the river's light drifts to and fro.
+        BackdropKind.SAWAN -> 5_000
+        BackdropKind.GHAT -> 12_000
         BackdropKind.CONTOURS -> 40_000
         // Leaves drift down slowly; snow a little faster.
         BackdropKind.HARVEST -> 48_000
         BackdropKind.HOLIDAY -> 40_000
         else -> 30_000
     }
-    val animated = motion && kind != BackdropKind.MOSAIC
+    val animated = motion && kind != BackdropKind.MOSAIC && (kind !in VIBE_KINDS || kind in VIBE_MOVING)
     val t = drift(animated, periodMs, 0.3f)
     val density = LocalDensity.current.density
     if (kind == BackdropKind.HARVEST || kind == BackdropKind.HOLIDAY) {
@@ -77,6 +80,7 @@ internal fun DrawScope.drawDesign(kind: BackdropKind, colors: List<Color>, dark:
     // The seasonal scenes are built once per size, page color included, and keep their own randoms (nothing made per frame).
     if (kind == BackdropKind.HARVEST) return harvest(colors, dark, t, density)
     if (kind == BackdropKind.HOLIDAY) return holiday(colors, dark, t, density)
+    if (kind in VIBE_KINDS) return vibeDesign(kind, colors, dark, t, density)
     val (base, a, b, c) = colors
     drawRect(base)
     // A fresh generator with the same seed every frame: stars and facets stay put.

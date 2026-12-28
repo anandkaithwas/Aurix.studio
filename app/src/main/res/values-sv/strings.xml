@@ -1109,7 +1109,6 @@
     <string name="still">Stilla</string>
     <string name="slow_drift">Långsam drift</string>
     <string name="drifting">Drivande</string>
-    <string name="soft">Mjuk</string>
     <string name="as_the_cover">Som omslaget</string>
     <string name="rich">Fyllig</string>
     <string name="gestures">Gester</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">Galleriet kräver en nyare Aurix.Studio</string>
     <string name="by_2">av %1$s</string>
     <string name="a_look">En Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">Som den levereras: Aurix.Studios egna typsnitt, cyanblått ljus, fasta hörn</string>
     <string name="paper">Papper</string>
-    <string name="light_serif_type_ink_instead_of">Ljus, typsnitt med serifer, bläck i stället för färg, varmt papper</string>
     <string name="midnight">Midnatt</string>
-    <string name="pure_black_thin_icons_a_deep">Helsvart, tunna ikoner, en djup blå</string>
     <string name="neon">Neon</string>
-    <string name="mono_type_neon_light_sharp_corners">Monospace-typsnitt, neonljus, skarpa hörn</string>
-    <string name="rounded_type_extra_round_corners_pastels">Rundat typsnitt, extra rundade hörn, pasteller</string>
     <string name="studio">Studio</string>
-    <string name="black_and_white_nothing_extra">Svartvitt, en enkel spelare, ingen färg utom musikens</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, ingen accent, kompakt, klassiska kontroller</string>
-    <string name="a_record_on_the_player_warm">En skiva i spelaren, varm bärnsten, titlar med serifer</string>
-    <string name="aurix_1_6_s_look_its">Aurix.Studio 1.6:s utseende: dess ikoner, feta typografi, enkla kontroller, inget glas</string>
     <string name="your_light_s_colors">Halo färger</string>
     <string name="spectrum_in_bands">Spektrum i band</string>
     <string name="background_strength">Bakgrundens styrka</string>

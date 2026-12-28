@@ -1109,7 +1109,6 @@
     <string name="still">Klid</string>
     <string name="slow_drift">Pomalé plynutí</string>
     <string name="drifting">Plynutí</string>
-    <string name="soft">Jemné</string>
     <string name="as_the_cover">Jako obal</string>
     <string name="rich">Syté</string>
     <string name="gestures">Gesta</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">Galerie potřebuje novější Aurix.Studio</string>
     <string name="by_2">od %1$s</string>
     <string name="a_look">Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">Jak přichází: vlastní písma Aurix.Studio, azurové světlo, pevné rohy</string>
     <string name="paper">Paper</string>
-    <string name="light_serif_type_ink_instead_of">Světlý, patkové písmo, inkoust místo barvy, teplý papír</string>
     <string name="midnight">Midnight</string>
-    <string name="pure_black_thin_icons_a_deep">Čistě černá, tenké ikony, sytá modrá</string>
     <string name="neon">Neon</string>
-    <string name="mono_type_neon_light_sharp_corners">Neproporcionální písmo, neonové světlo, ostré rohy</string>
-    <string name="rounded_type_extra_round_corners_pastels">Zaoblené písmo, extra zaoblené rohy, pastely</string>
     <string name="studio">Studio</string>
-    <string name="black_and_white_nothing_extra">Černobílé, jednoduchý přehrávač, žádná barva kromě té z hudby</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, bez zvýraznění, kompaktní, klasické ovládání</string>
-    <string name="a_record_on_the_player_warm">Deska v přehrávači, teplá jantarová, patkové nadpisy</string>
-    <string name="aurix_1_6_s_look_its">Vzhled Aurix.Studiou 1.6: jeho ikony, tučné písmo, jednoduché ovládání, bez skla</string>
     <string name="your_light_s_colors">Barvy Halo</string>
     <string name="spectrum_in_bands">Spektrum v pruzích</string>
     <string name="background_strength">Síla pozadí</string>

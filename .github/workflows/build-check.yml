@@ -74,10 +74,10 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: The AI DJ's page and Home's top, seen in the log
+      - name: The AI DJ's page and Home's top and the Vibes, seen in the log
         continue-on-error: true
         run: |
-          ./gradlew :app:testDebugUnitTest --tests '*DjScreenTest*' --tests '*HomeFrontTest*' --no-daemon --continue || true
+          ./gradlew :app:testDebugUnitTest --tests '*DjScreenTest*' --tests '*HomeFrontTest*' --tests '*StyleStudioTest*' --no-daemon --continue || true
           pip install -q pillow
           python3 - <<'PY'
           import base64, glob, io, os
@@ -85,8 +85,8 @@ jobs:
           for f in sorted(glob.glob('app/build/dj-screen/*')):
               n = os.path.basename(f)
               print('SEEN', n)
-              if not n.startswith(('home-', 'wide-', 'on-320-', 'ready-', 'on-light')): continue
-              im = Image.open(f).convert('RGB'); im.thumbnail((560, 4000)); im = im.crop((0, 0, im.width, min(im.height, 1000)))
+              if not n.startswith(('vibe-', 'home-', 'wide-', 'on-320-', 'ready-', 'on-light')): continue
+              im = Image.open(f).convert('RGB'); im.thumbnail((560, 4000) if not n.startswith('vibe-back') else (560, 1250)); im = im.crop((0, 0, im.width, min(im.height, 1250 if n.startswith('vibe-') else 1000)))
               b = io.BytesIO(); im.save(b, 'JPEG', quality=72)
               t = base64.b64encode(b.getvalue()).decode()
               for i in range(0, len(t), 4000): print(f'PIC {n} {t[i:i+4000]}')

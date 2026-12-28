@@ -1109,7 +1109,6 @@
     <string name="still">静止</string>
     <string name="slow_drift">缓慢漂移</string>
     <string name="drifting">漂移</string>
-    <string name="soft">柔和</string>
     <string name="as_the_cover">与封面一致</string>
     <string name="rich">浓郁</string>
     <string name="gestures">手势</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">风格库需要更新版本的 Aurix.Studio</string>
     <string name="by_2">作者：%1$s</string>
     <string name="a_look">一个Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">默认样子：Aurix.Studio 自带字体、青色灯光、利落边角</string>
     <string name="paper">纸张</string>
-    <string name="light_serif_type_ink_instead_of">浅色、衬线字体、以墨色代替彩色、温暖的纸张</string>
     <string name="midnight">午夜</string>
-    <string name="pure_black_thin_icons_a_deep">纯黑、细图标、深蓝色</string>
     <string name="neon">霓虹</string>
-    <string name="mono_type_neon_light_sharp_corners">等宽字体、霓虹光线、锐利转角</string>
-    <string name="rounded_type_extra_round_corners_pastels">圆润字体、超圆转角、粉彩色</string>
     <string name="studio">工作室</string>
-    <string name="black_and_white_nothing_extra">黑白、简洁的播放器、除了音乐本身的色彩外别无其他</string>
-    <string name="white_light_no_accent_compact_classic">Pearl、无强调色、紧凑、经典控件</string>
-    <string name="a_record_on_the_player_warm">播放器上的唱片、温暖的琥珀色、衬线标题</string>
-    <string name="aurix_1_6_s_look_its">Aurix.Studio 1.6 的外观：它的图标、粗体文字、朴素控件、无玻璃效果</string>
     <string name="your_light_s_colors">Halo颜色</string>
     <string name="spectrum_in_bands">光谱色带</string>
     <string name="background_strength">背景强度</string>

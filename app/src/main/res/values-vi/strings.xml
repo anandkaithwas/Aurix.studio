@@ -1109,7 +1109,6 @@
     <string name="still">Đứng yên</string>
     <string name="slow_drift">Trôi chậm</string>
     <string name="drifting">Trôi</string>
-    <string name="soft">Dịu</string>
     <string name="as_the_cover">Theo ảnh bìa</string>
     <string name="rich">Đậm đà</string>
     <string name="gestures">Cử chỉ</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">Thư viện Phong cách cần Aurix.Studio mới hơn</string>
     <string name="by_2">bởi %1$s</string>
     <string name="a_look">Một Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">Mặc định: các phông chữ riêng của Aurix.Studio, ánh sáng lục lam, góc dứt khoát</string>
     <string name="paper">Giấy</string>
-    <string name="light_serif_type_ink_instead_of">Sáng, chữ có chân, mực thay cho màu, giấy ấm</string>
     <string name="midnight">Nửa đêm</string>
-    <string name="pure_black_thin_icons_a_deep">Đen tuyền, biểu tượng mảnh, xanh dương đậm</string>
     <string name="neon">Neon</string>
-    <string name="mono_type_neon_light_sharp_corners">Chữ đơn cách, ánh sáng neon, góc sắc cạnh</string>
-    <string name="rounded_type_extra_round_corners_pastels">Chữ bo tròn, góc rất tròn, màu pastel</string>
     <string name="studio">Studio</string>
-    <string name="black_and_white_nothing_extra">Đen trắng, trình phát đơn giản, không màu nào ngoài màu của âm nhạc</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, không màu nhấn, gọn, nút điều khiển cổ điển</string>
-    <string name="a_record_on_the_player_warm">Đĩa than trên trình phát, màu hổ phách ấm, tiêu đề chữ có chân</string>
-    <string name="aurix_1_6_s_look_its">Giao diện Aurix.Studio 1.6: biểu tượng, chữ đậm, nút điều khiển trơn, không kính</string>
     <string name="your_light_s_colors">Màu Halo</string>
     <string name="spectrum_in_bands">Quang phổ theo dải</string>
     <string name="background_strength">Độ đậm hình nền</string>

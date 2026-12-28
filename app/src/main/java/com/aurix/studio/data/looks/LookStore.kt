@@ -55,7 +55,7 @@ data class UndoNote(val label: String, val id: Long, val undo: (() -> Unit)? = n
 data class LookSchedule(
     val on: Boolean = false,
     val day: String = "prism",
-    val night: String = "midnight",
+    val night: String = "night_session",
     val sun: Boolean = true,
     val dayAt: Int = 7 * 60,
     val nightAt: Int = 20 * 60,
@@ -527,7 +527,10 @@ class LookStore(private val app: Context, private val settings: SettingsReposito
 
     // ---------------------------------------------------------------- Schedule
 
-    private val _schedule = MutableStateFlow(runCatching { json.decodeFromString(LookSchedule.serializer(), File(dir, SCHEDULE).readText()) }.getOrDefault(LookSchedule()))
+    private val _schedule = MutableStateFlow(runCatching { json.decodeFromString(LookSchedule.serializer(), File(dir, SCHEDULE).readText()) }.getOrDefault(LookSchedule()).let { s ->
+        // The Vibes of before 1.9.1 by the ones that took their place.
+        s.copy(day = BuiltInLooks.of(s.day)?.id ?: s.day, night = BuiltInLooks.of(s.night)?.id ?: s.night)
+    })
     val schedule: StateFlow<LookSchedule> = _schedule.asStateFlow()
 
     fun setSchedule(s: LookSchedule) {

@@ -98,7 +98,11 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 - A crossfade is made for its two songs (`playback/PairBlend.kt`): the listener's curve, evened out for a song's own fade-out or
   quiet intro, and one bass at a time where both have one. The player's bar draws the same (`BlendMark.pair`, `BlendIn.pair`).
 - A mood is more than a name: its recipe, its speed (`DjPersonality.pace`) and songs of its own (`SuggestLanguages.moodSet`).
-- Every Vibe of the app's own has its own page, light or dark, accent and type (`LookTest.everyVibeIsItsOwn`).
+- The app's own Vibes (28 December 2026) are the studio and the places its music comes from: Night Session, Tape Room, Ganga
+  Ghat, Sarson, Baraat, Sawan, Mehfil, Akhada and Lights Out (`BuiltInLooks`). Each has its own page, light or dark, accent
+  and type, and a background drawn for it (`ui/theme/VibeDesigns.kt`). Don't bring Prism's back (Paper, Midnight, Neon, Soft,
+  Studio, Minimal, Vinyl, Classic); their ids only lead to the nearest one.
+- Style Studio opens on the rack: the Vibe worn now and every other's sleeve, worn by a tap. The desks are under it.
 - A mashup is made of two to ten songs. Mashup asks for the first song, then the second with suggestions (`playback/mashup/MashupPicks.kt`, ranked by
   `MashupMatch.kt`). It never picks a song by itself, and search and the listener's own songs are always there.
 - Beat Loop (`playback/LoopCore.kt`, `LoopProcessor.kt`, `BeatLoop.kt`) gives a stretch of the song again inside the effects

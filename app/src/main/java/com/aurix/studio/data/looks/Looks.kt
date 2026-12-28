@@ -170,88 +170,85 @@ object LookCode {
     }
 }
 
-/** Prism's own Looks, each showing off what can be changed. The Prism Look is how Prism ships. */
+/**
+ * Aurix.Studio's own Vibes: the studio (as it comes, at night, its tape room, with the lights out) and the places its four
+ * languages' music comes from. Each has a background drawn for it ([com.aurix.studio.ui.theme.vibeDesign]), one lit color
+ * and a player and type of its own. Their names are the same in all languages; what one is made of is told from its settings.
+ */
 object BuiltInLooks {
     private fun color(argb: Long) = "i:${argb.toInt()}"
     private fun everywhere(style: String) = Backgrounds.tag(listOf("HOME", "SEARCH", "LIBRARY", "SETTINGS").associateWith { style })
 
+    /** What every one of them sets: light or dark, its one lit color ([accent]), the page's color and its background. */
+    private fun vibe(id: String, name: String, mode: String, accent: Long, page: Long, backdrop: String, vararg more: Pair<String, String>, icons: LookIcons = LookIcons()) = Look(
+        id, name, builtIn = true, icons = icons,
+        values = mapOf(
+            "theme_mode" to "s:$mode", "color_source" to "s:CUSTOM", "accent" to color(accent), "light_style" to "s:WHITE",
+            "surface_tint" to "s:CUSTOM", "surface_color" to color(page), "surface_tint_strength" to "f:1.4", "backdrops" to everywhere(backdrop),
+        ) + more,
+    )
+
     val all: List<Look> = listOf(
-        Look("prism", tr(R.string.app_name), builtIn = true, note = tr(R.string.how_aurix_comes_outfit_the_split)),
-        Look(
-            "paper", tr(R.string.paper), builtIn = true, note = tr(R.string.light_serif_type_ink_instead_of),
-            values = mapOf(
-                "theme_mode" to "s:LIGHT", "font_choice" to "s:SERIF", "light_style" to "s:WHITE", "color_source" to "s:CUSTOM",
-                "accent" to color(0xFF8A5A3B), "surface_tint" to "s:CUSTOM", "surface_color" to color(0xFFD9B98C),
-                "surface_tint_strength" to "f:1.6", "corners" to "s:SUBTLE", "backdrops" to everywhere("SAND"), "player_background" to "s:THEME",
-                "nav_style" to "s:DOCKED",
-            ),
+        Look("prism", tr(R.string.app_name), builtIn = true),
+        // The studio after hours: the city from its window.
+        vibe(
+            "night_session", tr(R.string.vibe_night_session), "DARK", 0xFFFFD166, 0xFF2B4470, "NIGHT_SESSION",
+            "font_choice" to "s:SPACE_GROTESK", "corners" to "s:SUBTLE", "nav_style" to "s:DOCKED", "scrubber_style" to "s:WAVE",
+            "player_background" to "s:APPEARANCE", "visualizer" to "s:BARS", "button_shape" to "s:ROUNDED",
         ),
-        Look(
-            "midnight", tr(R.string.midnight), builtIn = true, note = tr(R.string.pure_black_thin_icons_a_deep),
-            values = mapOf(
-                "theme_mode" to "s:DARK", "pure_black" to "b:1", "color_source" to "s:CUSTOM", "accent" to color(0xFF2F5BFF),
-                "spectrum_preset" to "s:OCEAN", "backdrops" to everywhere("MIDNIGHT"), "font_choice" to "s:AIRY", "player_background" to "s:APPEARANCE",
-                "scrubber_style" to "s:WAVE",
-            ),
+        // Reels, typed labels, the cassette player.
+        vibe(
+            "tape_room", tr(R.string.vibe_tape_room), "LIGHT", 0xFFB5441C, 0xFFD6BE94, "TAPE_ROOM",
+            "font_choice" to "s:MONO", "corners" to "s:SUBTLE", "nav_style" to "s:DOCKED", "player_layout" to "s:CASSETTE",
+            "player_background" to "s:BLUR", "button_shape" to "s:SQUARE", "scrubber_style" to "s:THUMB", "ui_density" to "s:COMPACT",
+        ),
+        // The river at sunrise.
+        vibe(
+            "ganga_ghat", tr(R.string.vibe_ganga_ghat), "LIGHT", 0xFFC24A0E, 0xFFFFB67A, "GANGA_GHAT",
+            "font_choice" to "s:GEOMETRIC", "title_font" to "s:SERIF", "corners" to "s:ROUND", "player_background" to "s:APPEARANCE",
+            "player_title_align" to "s:CENTER", "scrubber_style" to "s:RIBBONS",
+        ),
+        // Punjab's mustard fields.
+        vibe(
+            "sarson", tr(R.string.vibe_sarson), "LIGHT", 0xFF55720B, 0xFFE9D24A, "SARSON",
+            "font_choice" to "s:ROUNDED", "corners" to "s:EXTRA", "button_shape" to "s:PILL", "mini_player_style" to "s:PILL",
+            "cover_shape_albums" to "s:SQUIRCLE", "player_background" to "s:GRADIENT", "scrubber_style" to "s:BOLD",
+        ),
+        // A wedding procession: marigolds, brass and a band.
+        vibe(
+            "baraat", tr(R.string.vibe_baraat), "DARK", 0xFFFF9A2E, 0xFF8A1538, "BARAAT",
+            "font_choice" to "s:PLAYFAIR_DISPLAY", "corners" to "s:ROUND", "cover_shape_albums" to "s:FLOWER", "transport_style" to "s:OUTLINE",
+            "player_background" to "s:APPEARANCE", "player_title_align" to "s:CENTER", "scrubber_style" to "s:RIBBONS", "visualizer" to "s:RING",
+        ),
+        // The monsoon month: thin lines, a big cover, little else.
+        vibe(
+            "sawan", tr(R.string.vibe_sawan), "DARK", 0xFF9DBEFF, 0xFF2C5866, "SAWAN",
+            "font_choice" to "s:AIRY", "corners" to "s:EXTRA", "nav_style" to "s:MINIMAL", "player_layout" to "s:COVER",
+            "player_background" to "s:APPEARANCE", "lyrics_style" to "s:CALM", "mini_player_style" to "s:SLIM",
             icons = LookIcons(weight = "THIN"),
         ),
-        Look(
-            "neon", tr(R.string.neon), builtIn = true, note = tr(R.string.mono_type_neon_light_sharp_corners),
-            values = mapOf(
-                "theme_mode" to "s:DARK", "font_choice" to "s:MONO", "spectrum_preset" to "s:NEON", "corners" to "s:SHARP",
-                "color_source" to "s:CUSTOM", "accent" to color(0xFFFF2E93), "accent_exact" to "b:1", "backdrops" to everywhere("NEON"),
-                "surface_tint" to "s:CUSTOM", "surface_color" to color(0xFF6A00FF), "surface_tint_strength" to "f:1.5", "button_shape" to "s:SQUARE", "scrubber_style" to "s:BOLD",
-            ),
+        // An evening of ghazals by lamplight, and the record they're on.
+        vibe(
+            "mehfil", tr(R.string.vibe_mehfil), "DARK", 0xFFF2A7B5, 0xFF5E2C6B, "MEHFIL",
+            "font_choice" to "s:SERIF", "corners" to "s:ROUND", "player_layout" to "s:VINYL", "vinyl_tonearm" to "b:1",
+            "player_background" to "s:BLUR", "player_title_align" to "s:CENTER", "cover_shape_albums" to "s:CIRCLE", "scrubber_color" to "s:ACCENT",
+            "transport_style" to "s:OUTLINE",
         ),
-        Look(
-            "soft", tr(R.string.soft), builtIn = true, note = tr(R.string.rounded_type_extra_round_corners_pastels),
-            values = mapOf(
-                "theme_mode" to "s:LIGHT", "font_choice" to "s:ROUNDED", "corners" to "s:EXTRA", "spectrum_preset" to "s:CANDY", "color_source" to "s:CUSTOM",
-                "accent" to color(0xFFD94F8C), "backdrops" to everywhere("ROSE"), "surface_tint" to "s:CUSTOM", "surface_color" to color(0xFFFF9EC4),
-                "surface_tint_strength" to "f:1.5", "button_shape" to "s:PILL", "cover_shape_albums" to "s:SQUIRCLE", "mini_player_style" to "s:PILL",
-            ),
+        // Haryana's wrestling ground: heavy type, hard corners.
+        vibe(
+            "akhada", tr(R.string.vibe_akhada), "DARK", 0xFFFF6038, 0xFF8C4A26, "AKHADA",
+            "font_choice" to "s:MONTSERRAT", "type_weight" to "s:BOLD", "corners" to "s:SHARP", "button_shape" to "s:SQUARE", "nav_style" to "s:DOCKED",
+            "scrubber_style" to "s:BOLD", "ui_density" to "s:COMPACT", "player_background" to "s:APPEARANCE", "player_title_size" to "s:LARGE",
         ),
+        // Black and white only: any color is the music's own (covers, Live Loops), never the app's.
         Look(
-            "studio", tr(R.string.studio), builtIn = true, note = tr(R.string.white_light_no_accent_compact_classic),
-            values = mapOf(
-                "theme_mode" to "s:DARK", "light_style" to "s:WHITE", "color_source" to "s:CUSTOM", "accent" to color(0xFFFFFFFF), "ui_density" to "s:COMPACT",
-                "backdrops" to everywhere("GRAPHITE"), "surface_tint" to "s:CUSTOM", "surface_color" to color(0xFF7D8896), "surface_tint_strength" to "f:1.4", "nav_style" to "s:DOCKED",
-                "transport_style" to "s:GLYPHS", "font_choice" to "s:CLEAN", "corners" to "s:SUBTLE",
-            ),
-        ),
-        // 1.8.6: the look the Canvas launch film was shot in. Black and white only: any colour is the music's own
-        // (covers, Canvas), never Prism's.
-        Look(
-            "minimal", tr(R.string.minimal), builtIn = true, note = tr(R.string.black_and_white_nothing_extra),
+            "lights_out", tr(R.string.vibe_lights_out), builtIn = true,
             values = mapOf(
                 "theme_mode" to "s:DARK", "pure_black" to "b:1", "light_style" to "s:WHITE", "color_source" to "s:CUSTOM",
                 "accent" to color(0xFFFFFFFF), "surface_tint" to "s:NEUTRAL", "play_ring" to "b:0", "player_background" to "s:BLACK",
-                "font_choice" to "s:INTER", "corners" to "s:SHARP", "title_size" to "s:SMALL", "nav_style" to "s:MINIMAL", "mini_player_style" to "s:SLIM",
+                "player_layout" to "s:MINIMAL", "font_choice" to "s:SORA", "corners" to "s:SHARP", "title_size" to "s:LARGE", "nav_style" to "s:MINIMAL",
+                "nav_labels" to "s:WORDS", "mini_player_style" to "s:SLIM",
             ),
-        ),
-        // Waited for 1.7.4's Vinyl player (planned with the Looks in 1.7.3).
-        Look(
-            "vinyl", tr(R.string.vinyl), builtIn = true, note = tr(R.string.a_record_on_the_player_warm),
-            values = mapOf(
-                "theme_mode" to "s:DARK", "font_choice" to "s:SERIF", "spectrum_preset" to "s:GOLD", "color_source" to "s:CUSTOM",
-                "accent" to color(0xFFE0A15A), "player_layout" to "s:VINYL", "vinyl_tonearm" to "b:1", "player_background" to "s:BLUR",
-                "player_title_align" to "s:CENTER", "scrubber_color" to "s:ACCENT", "transport_style" to "s:OUTLINE", "player_times" to "s:BOTH",
-                "backdrops" to everywhere("EMBER"), "surface_tint" to "s:CUSTOM", "surface_color" to color(0xFFA8652A), "surface_tint_strength" to "f:1.6", "cover_shape_albums" to "s:CIRCLE",
-            ),
-        ),
-        // Prism 1.6 (#155): its icons, type, controls and plain color on today's screens, with every 1.7 feature.
-        // White light with the accent puts the accent where the split light would be (progress, play, the tab).
-        Look(
-            "classic", tr(R.string.classic), builtIn = true, note = tr(R.string.aurix_1_6_s_look_its),
-            values = mapOf(
-                "theme_mode" to "s:LIGHT", "color_source" to "s:CUSTOM", "accent" to color(0xFF00897B), "surface_tint" to "s:CUSTOM", "surface_color" to color(0xFF4DB6AC),
-                "surface_tint_strength" to "f:1.2", "font_choice" to "s:SYSTEM", "type_classic" to "b:1", "controls_classic" to "b:1", "corners" to "s:ROUND",
-                "light_style" to "s:WHITE", "liquid_glass" to "b:0", "frosted_glass" to "b:0", "frosted_pages" to "b:0",
-                "nav_style" to "s:DOCKED", "nav_labels" to "s:ALWAYS", "mini_player_style" to "s:CARD", "mini_progress" to "s:LINE",
-                "transport_style" to "s:BUTTON", "scrubber_style" to "s:HAIRLINE", "scrubber_color" to "s:ACCENT", "player_art_corners" to "i:8",
-                "player_buttons_pill" to "b:0",
-            ),
-            icons = LookIcons(pack = "CLASSIC"),
         ),
         // Seasonal (1.8.0, [Seasons]): only offered in their month, and put away when it ends.
         Look(
@@ -272,7 +269,16 @@ object BuiltInLooks {
         ),
     )
 
-    fun of(id: String): Look? = all.firstOrNull { it.id == id }
+    /**
+     * The Vibes up to 1.9.0, and the one nearest each now: a day or night they were picked for goes on with that. Someone
+     * wearing one keeps every setting of it, as a mix of their own.
+     */
+    private val until190 = mapOf(
+        "paper" to "tape_room", "midnight" to "night_session", "neon" to "baraat", "soft" to "sarson",
+        "studio" to "lights_out", "minimal" to "lights_out", "vinyl" to "mehfil", "classic" to "prism",
+    )
+
+    fun of(id: String): Look? = (until190[id] ?: id).let { now -> all.firstOrNull { it.id == now } }
 
     /** Prism's Looks to offer on [date]: all but a seasonal one outside its month. */
     fun shown(date: java.time.LocalDate = Seasons.today()): List<Look> = all.filter { Seasons.shown(it.id, date) }

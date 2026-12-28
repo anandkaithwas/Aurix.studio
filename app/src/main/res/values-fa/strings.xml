@@ -1109,7 +1109,6 @@
     <string name="still">ثابت</string>
     <string name="slow_drift">شناور آهسته</string>
     <string name="drifting">شناور</string>
-    <string name="soft">ملایم</string>
     <string name="as_the_cover">مثل کاور</string>
     <string name="rich">پررنگ</string>
     <string name="gestures">ژست‌ها</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">گالری به نسخه جدیدتر Aurix.Studio نیاز دارد</string>
     <string name="by_2">از %1$s</string>
     <string name="a_look">یک Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">ظاهر پیش‌فرض: فونت‌های خود Aurix.Studio، نور فیروزه‌ای، گوشه‌های محکم</string>
     <string name="paper">کاغذ</string>
-    <string name="light_serif_type_ink_instead_of">روشن، حروف سریف، جوهر به‌جای رنگ، کاغذ گرم</string>
     <string name="midnight">نیمه‌شب</string>
-    <string name="pure_black_thin_icons_a_deep">سیاه خالص، آیکون‌های نازک، آبی عمیق</string>
     <string name="neon">نئون</string>
-    <string name="mono_type_neon_light_sharp_corners">حروف تک‌فاصله، نور نئونی، گوشه‌های تیز</string>
-    <string name="rounded_type_extra_round_corners_pastels">حروف گرد، گوشه‌های خیلی گرد، رنگ‌های پاستلی</string>
     <string name="studio">استودیو</string>
-    <string name="black_and_white_nothing_extra">سیاه و سفید، پخش‌کننده ساده، بدون رنگی جز رنگ موسیقی</string>
-    <string name="white_light_no_accent_compact_classic">Pearl، بدون رنگ شاخص، فشرده، کنترل‌های کلاسیک</string>
-    <string name="a_record_on_the_player_warm">صفحه گرامافون روی پخش‌کننده، کهربایی گرم، عنوان‌های سریف</string>
-    <string name="aurix_1_6_s_look_its">ظاهر Aurix.Studio 1.6: آیکون‌هایش، حروف پررنگ، کنترل‌های ساده، بدون شیشه</string>
     <string name="your_light_s_colors">رنگ‌های Halo</string>
     <string name="spectrum_in_bands">طیف نواری</string>
     <string name="background_strength">شدت پس‌زمینه</string>

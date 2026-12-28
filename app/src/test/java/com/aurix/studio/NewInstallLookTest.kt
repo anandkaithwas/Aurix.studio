@@ -88,8 +88,8 @@ class NewInstallLookTest {
     @Test fun anotherLookKeepsTheNewInstallsDefaults(): Unit = runBlocking {
         val looks = LookStore(app, settings, scope)
         onboard()
-        looks.apply(BuiltInLooks.of("paper")!!)
-        withTimeout(5_000) { looks.currentId.first { it == "paper" } }
+        looks.apply(BuiltInLooks.of("tape_room")!!)
+        withTimeout(5_000) { looks.currentId.first { it == "tape_room" } }
         val s = withTimeout(5_000) { settings.stored.first { it.themeMode.name == "LIGHT" } }
         assertTrue("Canvas still fills the player", s.behavior.canvas.fillsBackground)
         assertEquals(listOf(true, true, true, true, true), fiveOf(s))
@@ -192,7 +192,7 @@ class NewInstallLookTest {
         delay(500)
         assertEquals("their own mix stays their own", null, looks.currentId.value)
         // Paper doesn't turn on what they never had.
-        looks.apply(BuiltInLooks.of("paper")!!)
+        looks.apply(BuiltInLooks.of("tape_room")!!)
         val s = withTimeout(5_000) { settings.stored.first { it.themeMode.name == "LIGHT" } }
         assertEquals(listOf(false, false, false, false, false), fiveOf(s))
         looks.delete(LookStore.BEFORE_ID)

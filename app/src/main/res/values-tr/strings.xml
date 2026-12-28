@@ -1109,7 +1109,6 @@
     <string name="still">Sabit</string>
     <string name="slow_drift">Yavaş süzülme</string>
     <string name="drifting">Süzülen</string>
-    <string name="soft">Yumuşak</string>
     <string name="as_the_cover">Kapak gibi</string>
     <string name="rich">Zengin</string>
     <string name="gestures">Hareketler</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">Galeri için Aurix.Studio\'in daha yeni bir sürümü gerekiyor</string>
     <string name="by_2">yapan: %1$s</string>
     <string name="a_look">Bir Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">Varsayılan hâli: Aurix.Studio\'in kendi yazı tipleri, camgöbeği ışık, net köşeler</string>
     <string name="paper">Kâğıt</string>
-    <string name="light_serif_type_ink_instead_of">Açık, serifli yazı, renk yerine mürekkep, sıcak kâğıt</string>
     <string name="midnight">Gece Yarısı</string>
-    <string name="pure_black_thin_icons_a_deep">Saf siyah, ince simgeler, derin bir mavi</string>
     <string name="neon">Neon</string>
-    <string name="mono_type_neon_light_sharp_corners">Mono yazı, neon ışık, keskin köşeler</string>
-    <string name="rounded_type_extra_round_corners_pastels">Yuvarlak yazı, ekstra yuvarlak köşeler, pasteller</string>
     <string name="studio">Stüdyo</string>
-    <string name="black_and_white_nothing_extra">Siyah beyaz, sade oynatıcı, müziğin renginden başka renk yok</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, vurgu yok, kompakt, klasik kontroller</string>
-    <string name="a_record_on_the_player_warm">Oynatıcıda bir plak, sıcak kehribar, serifli başlıklar</string>
-    <string name="aurix_1_6_s_look_its">Aurix.Studio 1.6\'nın görünümü: simgeleri, kalın yazısı, sade kontrolleri, cam yok</string>
     <string name="your_light_s_colors">Halo renkleri</string>
     <string name="spectrum_in_bands">Bantlı spektrum</string>
     <string name="background_strength">Arka plan gücü</string>

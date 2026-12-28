@@ -39,7 +39,7 @@ class LooksTest {
     /** Settings → Looks (1.8.4: a page of the root; it was Customize Prism → Looks), scrolled to Prism's Looks. */
     private fun openLooks() {
         compose.openSettingsPage(SettingsPageId.LOOKS)
-        compose.scrollSettingsTo(clickLabel("Use Midnight"))
+        compose.scrollSettingsTo(clickLabel("Use Lights Out"))
     }
 
     @Test fun aLookChangesEverythingAndUndoPutsItBack() {
@@ -49,10 +49,10 @@ class LooksTest {
         assertEquals(false, settings.current.pureBlack)
         val before = Fixture.container.settings.lookValues.value
         android.util.Log.i("PrismTest", "fresh install: Look ${looks.currentId.value}, look values $before")
-        compose.clickWhenFound(clickLabel("Use Midnight"))
-        compose.waitUntil(10_000) { looks.currentId.value == "midnight" }
-        assertEquals("Midnight's pure black", true, settings.current.pureBlack)
-        assertEquals("Midnight's theme", com.aurix.studio.data.prefs.ThemeMode.DARK, settings.current.themeMode)
+        compose.clickWhenFound(clickLabel("Use Lights Out"))
+        compose.waitUntil(10_000) { looks.currentId.value == "lights_out" }
+        assertEquals("Lights Out's pure black", true, settings.current.pureBlack)
+        assertEquals("Lights Out's theme", com.aurix.studio.data.prefs.ThemeMode.DARK, settings.current.themeMode)
         // The bar under the page: "Undo" puts back exactly the look the listener had.
         compose.waitForText("Undo")
         compose.onAllNodes(hasText("Undo") and hasClickAction()).onFirst().performClick()
@@ -85,8 +85,8 @@ class LooksTest {
             kotlinx.coroutines.withTimeout(5_000) { while ("pure_black" !in Fixture.container.settings.lookValues.value) kotlinx.coroutines.delay(20) }
             looks.saveCurrent("Test look", id = "my-test")
         }
-        compose.clickWhenFound(clickLabel("Use Paper"))
-        compose.waitUntil(10_000) { looks.currentId.value == "paper" }
+        compose.clickWhenFound(clickLabel("Use Tape Room"))
+        compose.waitUntil(10_000) { looks.currentId.value == "tape_room" }
         assertEquals(false, Fixture.container.settings.current.pureBlack)
         compose.clickWhenFound(clickLabel("Use Test look"))
         compose.waitUntil(10_000) { looks.currentId.value == "my-test" }
@@ -135,5 +135,5 @@ fun androidx.compose.ui.test.junit4.ComposeTestRule.clickSelectionAction(label: 
     )
 }
 
-/** A node whose tap is labelled [label] (what TalkBack says: "Use Midnight"). */
+/** A node whose tap is labelled [label] (what TalkBack says: "Use Lights Out"). */
 fun clickLabel(label: String) = SemanticsMatcher("click label '$label'") { it.config.getOrNull(SemanticsActions.OnClick)?.label == label }

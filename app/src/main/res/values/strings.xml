@@ -1187,7 +1187,6 @@
     <string name="still">Still</string>
     <string name="slow_drift">Slow drift</string>
     <string name="drifting">Drifting</string>
-    <string name="soft">Soft</string>
     <string name="as_the_cover">As the cover</string>
     <string name="rich">Rich</string>
     <string name="gestures">Gestures</string>
@@ -3228,19 +3227,10 @@
     <string name="the_gallery_needs_a_newer_aurix">The gallery needs a newer Aurix.Studio</string>
     <string name="by_2">by %1$s</string>
     <string name="a_look">A Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">As it comes: Aurix.Studio\'s own fonts, cyan light, firm corners</string>
     <string name="paper">Paper</string>
-    <string name="light_serif_type_ink_instead_of">Light, serif type, ink instead of color, warm paper</string>
     <string name="midnight">Midnight</string>
-    <string name="pure_black_thin_icons_a_deep">Pure black, thin icons, a deep blue</string>
     <string name="neon">Neon</string>
-    <string name="mono_type_neon_light_sharp_corners">Mono type, neon light, sharp corners</string>
-    <string name="rounded_type_extra_round_corners_pastels">Rounded type, extra-round corners, pastels</string>
     <string name="studio">Studio</string>
-    <string name="black_and_white_nothing_extra">Black and white, a plain player, no color but the music\'s</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, no accent, compact, classic controls</string>
-    <string name="a_record_on_the_player_warm">A record on the player, warm amber, serif titles</string>
-    <string name="aurix_1_6_s_look_its">Aurix.Studio 1.6\'s look: its icons, bold type, plain controls, no glass</string>
     <string name="your_light_s_colors">Halo\'s colors</string>
     <string name="spectrum_in_bands">Spectrum in bands</string>
     <string name="background_strength">Background strength</string>
@@ -5625,4 +5615,14 @@
     <string name="home_remixes">Remixes</string>
     <string name="home_mashups">Mashups</string>
     <string name="home_nonstop">DJ mixes &amp; nonstop</string>
+    <!-- The Vibes' names: the same in all languages, like the features'. -->
+    <string name="vibe_night_session" translatable="false">Night Session</string>
+    <string name="vibe_tape_room" translatable="false">Tape Room</string>
+    <string name="vibe_ganga_ghat" translatable="false">Ganga Ghat</string>
+    <string name="vibe_sarson" translatable="false">Sarson</string>
+    <string name="vibe_baraat" translatable="false">Baraat</string>
+    <string name="vibe_sawan" translatable="false">Sawan</string>
+    <string name="vibe_mehfil" translatable="false">Mehfil</string>
+    <string name="vibe_akhada" translatable="false">Akhada</string>
+    <string name="vibe_lights_out" translatable="false">Lights Out</string>
 </resources>

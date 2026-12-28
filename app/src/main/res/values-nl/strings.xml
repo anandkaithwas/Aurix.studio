@@ -1109,7 +1109,6 @@
     <string name="still">Stil</string>
     <string name="slow_drift">Langzaam drijven</string>
     <string name="drifting">Drijvend</string>
-    <string name="soft">Zacht</string>
     <string name="as_the_cover">Zoals de cover</string>
     <string name="rich">Vol</string>
     <string name="gestures">Gebaren</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">De galerij heeft een nieuwere Aurix.Studio nodig</string>
     <string name="by_2">door %1$s</string>
     <string name="a_look">Een Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">Zoals het komt: de eigen lettertypen van Aurix.Studio, cyaan licht, strakke hoeken</string>
     <string name="paper">Paper</string>
-    <string name="light_serif_type_ink_instead_of">Licht, schreefletters, inkt in plaats van kleur, warm papier</string>
     <string name="midnight">Midnight</string>
-    <string name="pure_black_thin_icons_a_deep">Puur zwart, dunne iconen, een diep blauw</string>
     <string name="neon">Neon</string>
-    <string name="mono_type_neon_light_sharp_corners">Monoletters, neonlicht, scherpe hoeken</string>
-    <string name="rounded_type_extra_round_corners_pastels">Afgeronde letters, extra ronde hoeken, pastelkleuren</string>
     <string name="studio">Studio</string>
-    <string name="black_and_white_nothing_extra">Zwart-wit, een eenvoudige speler, geen kleur behalve die van de muziek</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, geen accent, compact, klassieke bediening</string>
-    <string name="a_record_on_the_player_warm">Een plaat in de speler, warm amber, schreeftitels</string>
-    <string name="aurix_1_6_s_look_its">De stijl van Aurix.Studio 1.6: de iconen, vette letters, gewone bediening, geen glas</string>
     <string name="your_light_s_colors">Kleuren van Halo</string>
     <string name="spectrum_in_bands">Spectrum in banden</string>
     <string name="background_strength">Sterkte van de achtergrond</string>

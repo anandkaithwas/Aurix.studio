@@ -1109,7 +1109,6 @@
     <string name="still">Mozdulatlan</string>
     <string name="slow_drift">Lassú sodródás</string>
     <string name="drifting">Sodródó</string>
-    <string name="soft">Lágy</string>
     <string name="as_the_cover">Mint a borító</string>
     <string name="rich">Telt</string>
     <string name="gestures">Mozdulatok</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">A galériához újabb Aurix.Studio kell</string>
     <string name="by_2">készítette: %1$s</string>
     <string name="a_look">Egy Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">Alapból: a Aurix.Studio saját betűtípusai, ciánkék fény, határozott sarkok</string>
     <string name="paper">Papír</string>
-    <string name="light_serif_type_ink_instead_of">Világos, talpas betűk, tinta szín helyett, meleg papír</string>
     <string name="midnight">Éjfél</string>
-    <string name="pure_black_thin_icons_a_deep">Tiszta fekete, vékony ikonok, mélykék</string>
     <string name="neon">Neon</string>
-    <string name="mono_type_neon_light_sharp_corners">Mono betűk, neonfény, éles sarkok</string>
-    <string name="rounded_type_extra_round_corners_pastels">Lekerekített betűk, extra kerek sarkok, pasztellek</string>
     <string name="studio">Stúdió</string>
-    <string name="black_and_white_nothing_extra">Fekete-fehér, egyszerű lejátszó, a zenén kívül nincs más szín</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, kiemelőszín nélkül, kompakt, klasszikus vezérlők</string>
-    <string name="a_record_on_the_player_warm">Egy lemez a lejátszón, meleg borostyán, talpas címek</string>
-    <string name="aurix_1_6_s_look_its">A Aurix.Studio 1.6 megjelenése: az ikonjai, félkövér betűk, egyszerű vezérlők, üveg nélkül</string>
     <string name="your_light_s_colors">Halo színei</string>
     <string name="spectrum_in_bands">Spektrum sávokban</string>
     <string name="background_strength">Háttér erőssége</string>

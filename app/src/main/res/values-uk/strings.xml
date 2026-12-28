@@ -1109,7 +1109,6 @@
     <string name="still">Нерухомо</string>
     <string name="slow_drift">Повільний дрейф</string>
     <string name="drifting">Дрейф</string>
-    <string name="soft">М\'яко</string>
     <string name="as_the_cover">Як обкладинка</string>
     <string name="rich">Насичено</string>
     <string name="gestures">Жести</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">Для галереї потрібна новіша версія Aurix.Studio</string>
     <string name="by_2">від %1$s</string>
     <string name="a_look">Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">Як є: власні шрифти Aurix.Studio, бірюзове світло, чіткі кути</string>
     <string name="paper">Папір</string>
-    <string name="light_serif_type_ink_instead_of">Світлий, шрифт із засічками, чорнило замість кольору, теплий папір</string>
     <string name="midnight">Північ</string>
-    <string name="pure_black_thin_icons_a_deep">Чистий чорний, тонкі значки, глибокий синій</string>
     <string name="neon">Неон</string>
-    <string name="mono_type_neon_light_sharp_corners">Моноширинний шрифт, неонове світло, гострі кути</string>
-    <string name="rounded_type_extra_round_corners_pastels">Округлий шрифт, дуже округлі кути, пастель</string>
     <string name="studio">Студія</string>
-    <string name="black_and_white_nothing_extra">Чорно-білий, простий програвач, жодних кольорів, окрім кольорів музики</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, без акценту, компактно, класичні елементи керування</string>
-    <string name="a_record_on_the_player_warm">Платівка в плеєрі, теплий бурштин, заголовки із засічками</string>
-    <string name="aurix_1_6_s_look_its">Вигляд Aurix.Studio 1.6: його значки, жирний шрифт, прості елементи керування, без скла</string>
     <string name="your_light_s_colors">Кольори Halo</string>
     <string name="spectrum_in_bands">Спектр смугами</string>
     <string name="background_strength">Сила фону</string>

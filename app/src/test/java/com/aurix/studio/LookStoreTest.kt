@@ -26,10 +26,10 @@ class LookStoreTest {
         settings.applyLook(emptyMap())
         withTimeout(5_000) { settings.lookValues.first { it.isEmpty() } }
         val looks = LookStore(app, settings, scope)
-        val neon = BuiltInLooks.of("neon")!!
+        val neon = BuiltInLooks.of("akhada")!!
 
         looks.apply(neon)
-        withTimeout(5_000) { looks.steps.first { it.firstOrNull()?.label == "Vibe → Neon" } }
+        withTimeout(5_000) { looks.steps.first { it.firstOrNull()?.label == "Vibe → Akhada" } }
 
         // Picked again: nothing changes, so the next real change mustn't be taken for the switch.
         looks.apply(neon)
@@ -41,21 +41,21 @@ class LookStoreTest {
         // Undo puts Neon's corners back, and leaves no step for itself.
         looks.undo()
         withTimeout(5_000) { settings.lookValues.first { it["corners"] == "s:SHARP" } }
-        assertEquals("Vibe → Neon", looks.steps.value.first().label)
+        assertEquals("Vibe → Akhada", looks.steps.value.first().label)
 
-        // Your own mix (Neon with round corners isn't any Look) is kept as "Before Paper" when Paper goes on.
+        // Your own mix (Neon with round corners isn't any Look) is kept as "Before Tape Room" when Paper goes on.
         settings.setCorners(Corners.EXTRA)
         withTimeout(5_000) { settings.lookValues.first { it["corners"] == "s:EXTRA" } }
-        val paper = BuiltInLooks.of("paper")!!
+        val paper = BuiltInLooks.of("tape_room")!!
         assertEquals(true, looks.changes(paper)?.startsWith("Changes your theme, colors, type, backgrounds, layout and player"))
         looks.apply(paper)
         val before = looks.mine.value.single { it.id == LookStore.BEFORE_ID }
-        assertEquals("Before Paper", before.name)
+        assertEquals("Before Tape Room", before.name)
         assertEquals("s:EXTRA", before.values["corners"])
-        assertEquals("s:MONO", before.values["font_choice"])
+        assertEquals("s:MONTSERRAT", before.values["font_choice"])
         // Switching from a Look (Paper) to another keeps nothing new.
         looks.apply(neon)
-        assertEquals("Before Paper", looks.mine.value.single { it.id == LookStore.BEFORE_ID }.name)
+        assertEquals("Before Tape Room", looks.mine.value.single { it.id == LookStore.BEFORE_ID }.name)
         looks.delete(LookStore.BEFORE_ID)
     }
 
@@ -88,7 +88,7 @@ class LookStoreTest {
         assertEquals(1, looks.mine.value.count { it.id == mine.id })
 
         // Picking a Look that isn't yours means later changes aren't offered to Mine.
-        looks.apply(BuiltInLooks.of("paper")!!)
+        looks.apply(BuiltInLooks.of("tape_room")!!)
         settings.setCorners(Corners.EXTRA)
         withTimeout(5_000) { settings.lookValues.first { it["corners"] == "s:EXTRA" } }
         delay(300)
@@ -114,11 +114,11 @@ class LookStoreTest {
             val looks = LookStore(app, settings, scope)
             looks.mine.value.forEach { looks.delete(it.id) }
             val harvest = BuiltInLooks.of("harvest")!!
-            val paper = BuiltInLooks.of("paper")!!
+            val paper = BuiltInLooks.of("tape_room")!!
 
             // On Paper, then Harvest in November.
             looks.apply(paper)
-            withTimeout(5_000) { looks.currentId.first { it == "paper" } }
+            withTimeout(5_000) { looks.currentId.first { it == "tape_room" } }
             looks.apply(harvest)
             withTimeout(5_000) { looks.currentId.first { it == "harvest" } }
             // Still November: nothing ends.
@@ -126,8 +126,8 @@ class LookStoreTest {
             assertEquals("harvest", looks.currentId.value)
             // December 1st: Paper comes back.
             assertEquals(true, looks.endSeasons(java.time.LocalDate.of(2026, 12, 1)))
-            withTimeout(5_000) { looks.currentId.first { it == "paper" } }
-            withTimeout(5_000) { looks.steps.first { it.firstOrNull()?.label == "Harvest is over: back to Paper" } }
+            withTimeout(5_000) { looks.currentId.first { it == "tape_room" } }
+            withTimeout(5_000) { looks.steps.first { it.firstOrNull()?.label == "Harvest is over: back to Tape Room" } }
             // Only once a turn: put back on (by hand) in December, it's left alone the rest of that season.
             looks.apply(harvest)
             withTimeout(5_000) { looks.currentId.first { it == "harvest" } }
@@ -176,11 +176,11 @@ class LookStoreTest {
         withTimeout(5_000) { settings.lookValues.first { it["corners"] == "s:EXTRA" } }
         // apply() reads the settings as Prism holds them, which can trail the store by a moment.
         withTimeout(5_000) { settings.flow.first { it.corners == Corners.EXTRA } }
-        val midnight = BuiltInLooks.of("midnight")!!
-        looks.apply(midnight, "Midnight for the night", scheduled = true)
-        assertEquals("Midnight", looks.keptBySchedule.value)
+        val midnight = BuiltInLooks.of("night_session")!!
+        looks.apply(midnight, "Night Session for the night", scheduled = true)
+        assertEquals("Night Session", looks.keptBySchedule.value)
         val before = looks.mine.value.single { it.id == LookStore.BEFORE_ID }
-        assertEquals("Before Midnight", before.name)
+        assertEquals("Before Night Session", before.name)
         assertEquals(true, before.note.contains("Day and night"))
 
         // A switch you make yourself says nothing; the notice brings your settings back.

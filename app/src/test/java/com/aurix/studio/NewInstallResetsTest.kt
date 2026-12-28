@@ -156,7 +156,7 @@ class NewInstallResetsTest {
         withTimeout(5_000) { settings.flow.first { it.performanceMode } }
         delay(500)
         assertEquals("Aurix.Studio's Look is still the one in use", "prism", looks.currentId.value)
-        looks.apply(BuiltInLooks.of("paper")!!)
-        withTimeout(5_000) { looks.currentId.first { it == "paper" } }
+        looks.apply(BuiltInLooks.of("tape_room")!!)
+        withTimeout(5_000) { looks.currentId.first { it == "tape_room" } }
     }
 }

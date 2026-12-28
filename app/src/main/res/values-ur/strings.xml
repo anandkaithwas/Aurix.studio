@@ -1109,7 +1109,6 @@
     <string name="still">ساکن</string>
     <string name="slow_drift">آہستہ بہاؤ</string>
     <string name="drifting">بہتا ہوا</string>
-    <string name="soft">نرم</string>
     <string name="as_the_cover">کور کے مطابق</string>
     <string name="rich">گہرے رنگ</string>
     <string name="gestures">اشارے</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">گیلری کے لیے نیا Aurix.Studio درکار ہے</string>
     <string name="by_2">از %1$s</string>
     <string name="a_look">ایک Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">جیسا آتا ہے: Aurix.Studio کے اپنے فونٹ، سیان روشنی، مضبوط کونے</string>
     <string name="paper">کاغذ</string>
-    <string name="light_serif_type_ink_instead_of">ہلکا، سیرف فونٹ، رنگ کی بجائے سیاہی، گرم کاغذ</string>
     <string name="midnight">آدھی رات</string>
-    <string name="pure_black_thin_icons_a_deep">خالص سیاہ، پتلے آئیکنز، گہرا نیلا</string>
     <string name="neon">نیون</string>
-    <string name="mono_type_neon_light_sharp_corners">مونو فونٹ، نیون روشنی، نوکیلے کونے</string>
-    <string name="rounded_type_extra_round_corners_pastels">گول فونٹ، بہت گول کونے، پیسٹل رنگ</string>
     <string name="studio">اسٹوڈیو</string>
-    <string name="black_and_white_nothing_extra">سیاہ و سفید، سادہ پلیئر، موسیقی کے رنگوں کے سوا کوئی رنگ نہیں</string>
-    <string name="white_light_no_accent_compact_classic">Pearl، کوئی ایکسنٹ نہیں، مختصر، کلاسک کنٹرولز</string>
-    <string name="a_record_on_the_player_warm">پلیئر پر ریکارڈ، گرم عنبری رنگ، سیرف عنوانات</string>
-    <string name="aurix_1_6_s_look_its">Aurix.Studio 1.6 کی شکل: اس کے آئیکنز، موٹا فونٹ، سادہ کنٹرولز، شیشہ نہیں</string>
     <string name="your_light_s_colors">Halo کے رنگ</string>
     <string name="spectrum_in_bands">پٹیوں میں اسپیکٹرم</string>
     <string name="background_strength">پس منظر کی شدت</string>

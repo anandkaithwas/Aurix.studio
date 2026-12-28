@@ -1109,7 +1109,6 @@
     <string name="still">Nemișcat</string>
     <string name="slow_drift">Plutire lentă</string>
     <string name="drifting">Plutire</string>
-    <string name="soft">Delicat</string>
     <string name="as_the_cover">Ca coperta</string>
     <string name="rich">Intens</string>
     <string name="gestures">Gesturi</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">Galeria are nevoie de un Aurix.Studio mai nou</string>
     <string name="by_2">de %1$s</string>
     <string name="a_look">Un Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">Cum vine: fonturile proprii Aurix.Studio, lumină cyan, colțuri ferme</string>
     <string name="paper">Hârtie</string>
-    <string name="light_serif_type_ink_instead_of">Luminos, font serif, cerneală în loc de culoare, hârtie caldă</string>
     <string name="midnight">Miezul nopții</string>
-    <string name="pure_black_thin_icons_a_deep">Negru pur, pictograme subțiri, un albastru profund</string>
     <string name="neon">Neon</string>
-    <string name="mono_type_neon_light_sharp_corners">Font mono, lumină neon, colțuri ascuțite</string>
-    <string name="rounded_type_extra_round_corners_pastels">Font rotunjit, colțuri foarte rotunde, pasteluri</string>
     <string name="studio">Studio</string>
-    <string name="black_and_white_nothing_extra">Alb-negru, player simplu, nicio culoare în afară de cea a muzicii</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, fără accent, compact, controale clasice</string>
-    <string name="a_record_on_the_player_warm">Un disc pe player, chihlimbar cald, titluri serif</string>
-    <string name="aurix_1_6_s_look_its">Aspectul Aurix.Studio 1.6: pictogramele lui, scris îngroșat, controale simple, fără sticlă</string>
     <string name="your_light_s_colors">Culorile Halo</string>
     <string name="spectrum_in_bands">Spectru în benzi</string>
     <string name="background_strength">Intensitatea fundalului</string>

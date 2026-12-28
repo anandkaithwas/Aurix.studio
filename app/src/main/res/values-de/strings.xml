@@ -1109,7 +1109,6 @@
     <string name="still">Still</string>
     <string name="slow_drift">Langsames Treiben</string>
     <string name="drifting">Treibend</string>
-    <string name="soft">Weich</string>
     <string name="as_the_cover">Wie das Cover</string>
     <string name="rich">Satt</string>
     <string name="gestures">Gesten</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">Die Galerie braucht ein neueres Aurix.Studio</string>
     <string name="by_2">von %1$s</string>
     <string name="a_look">Ein Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">So kommt es: Aurix.Studios eigene Schriften, cyanfarbenes Licht, klare Ecken</string>
     <string name="paper">Papier</string>
-    <string name="light_serif_type_ink_instead_of">Hell, Serifenschrift, Tinte statt Farbe, warmes Papier</string>
     <string name="midnight">Mitternacht</string>
-    <string name="pure_black_thin_icons_a_deep">Reines Schwarz, dünne Symbole, ein tiefes Blau</string>
     <string name="neon">Neon</string>
-    <string name="mono_type_neon_light_sharp_corners">Monospace-Schrift, Neonlicht, scharfe Ecken</string>
-    <string name="rounded_type_extra_round_corners_pastels">Abgerundete Schrift, extra runde Ecken, Pastelltöne</string>
     <string name="studio">Studio</string>
-    <string name="black_and_white_nothing_extra">Schwarzweiß, ein schlichter Player, keine Farbe außer der der Musik</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, kein Akzent, kompakt, klassische Bedienelemente</string>
-    <string name="a_record_on_the_player_warm">Eine Schallplatte im Player, warmes Bernstein, Serifentitel</string>
-    <string name="aurix_1_6_s_look_its">Das Aussehen von Aurix.Studio 1.6: seine Symbole, fette Schrift, schlichte Bedienelemente, kein Glas</string>
     <string name="your_light_s_colors">Farben Halo</string>
     <string name="spectrum_in_bands">Spektrum in Streifen</string>
     <string name="background_strength">Stärke des Hintergrunds</string>

@@ -1109,7 +1109,6 @@
     <string name="still">סטטי</string>
     <string name="slow_drift">סחיפה איטית</string>
     <string name="drifting">סחיפה</string>
-    <string name="soft">רך</string>
     <string name="as_the_cover">כמו העטיפה</string>
     <string name="rich">עשיר</string>
     <string name="gestures">מחוות</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">הגלריה דורשת גרסה חדשה יותר של Aurix.Studio</string>
     <string name="by_2">מאת %1$s</string>
     <string name="a_look">Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">כברירת מחדל: הגופנים של Aurix.Studio, אור ציאן, פינות מוצקות</string>
     <string name="paper">נייר</string>
-    <string name="light_serif_type_ink_instead_of">בהיר, כתב עם סריפים, דיו במקום צבע, נייר חמים</string>
     <string name="midnight">חצות</string>
-    <string name="pure_black_thin_icons_a_deep">שחור מלא, סמלים דקים, כחול עמוק</string>
     <string name="neon">ניאון</string>
-    <string name="mono_type_neon_light_sharp_corners">כתב ברוחב קבוע, אור ניאון, פינות חדות</string>
-    <string name="rounded_type_extra_round_corners_pastels">כתב מעוגל, פינות עגולות במיוחד, פסטלים</string>
     <string name="studio">סטודיו</string>
-    <string name="black_and_white_nothing_extra">שחור-לבן, נגן פשוט, בלי צבע מלבד זה של המוזיקה</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, בלי צבע הדגשה, קומפקטי, פקדים קלאסיים</string>
-    <string name="a_record_on_the_player_warm">תקליט בנגן, ענבר חמים, כותרות עם סריפים</string>
-    <string name="aurix_1_6_s_look_its">המראה של Aurix.Studio 1.6: הסמלים שלו, כתב מודגש, פקדים פשוטים, בלי זכוכית</string>
     <string name="your_light_s_colors">צבעי Halo</string>
     <string name="spectrum_in_bands">ספקטרום בפסים</string>
     <string name="background_strength">עוצמת הרקע</string>

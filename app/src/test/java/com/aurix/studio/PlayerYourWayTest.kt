@@ -101,7 +101,7 @@ class PlayerYourWayTest {
 
     @Test
     fun theVinylLookPutsTheRecordOn() {
-        val vinyl = BuiltInLooks.of("vinyl")!!
+        val vinyl = BuiltInLooks.of("mehfil")!!
         assertEquals("s:VINYL", vinyl.values["player_layout"])
         // Every value it sets is a look setting, of the right kind.
         val kinds = settings().lookKinds

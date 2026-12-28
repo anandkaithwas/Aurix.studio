@@ -399,7 +399,7 @@ val looksOldGroups: Map<String, String> by lazy {
 val looksIndex: List<SettingEntry> by lazy {
     val history = tr(R.string.tl_history_and_editing)
     listOf(
-        SettingEntry(page, tr(R.string.aurix_s_looks), tr(R.string.aurix_s_looks), tr(R.string.theme_preset_paper_midnight_neon_soft)),
+        SettingEntry(page, tr(R.string.aurix_s_looks), tr(R.string.aurix_s_looks), tr(R.string.theme_preset_paper_midnight_neon_soft) + " " + BuiltInLooks.all.joinToString(" ") { it.name }),
         SettingEntry(page, tr(R.string.your_looks), tr(R.string.your_looks), tr(R.string.saved_theme_preset_save_rename_duplicate)),
         SettingEntry(page, tr(R.string.from_the_community), tr(R.string.browse_community_looks), tr(R.string.gallery_github_themes_shared_download_others)),
         SettingEntry(page, tr(R.string.from_the_community), tr(R.string.couldn_t_load_the_gallery), tr(R.string.gallery_offline)),

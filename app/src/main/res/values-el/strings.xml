@@ -1109,7 +1109,6 @@
     <string name="still">Ακίνητο</string>
     <string name="slow_drift">Αργή κίνηση</string>
     <string name="drifting">Σε κίνηση</string>
-    <string name="soft">Απαλό</string>
     <string name="as_the_cover">Όπως το εξώφυλλο</string>
     <string name="rich">Πλούσιο</string>
     <string name="gestures">Κινήσεις</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">Η συλλογή χρειάζεται νεότερο Aurix.Studio</string>
     <string name="by_2">από %1$s</string>
     <string name="a_look">Ένα Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">Όπως έρχεται: γραμματοσειρές του Aurix.Studio, κυανό φως, καθαρές γωνίες</string>
     <string name="paper">Χαρτί</string>
-    <string name="light_serif_type_ink_instead_of">Ανοιχτό, γράμματα serif, μελάνι αντί για χρώμα, ζεστό χαρτί</string>
     <string name="midnight">Μεσάνυχτα</string>
-    <string name="pure_black_thin_icons_a_deep">Καθαρό μαύρο, λεπτά εικονίδια, ένα βαθύ μπλε</string>
     <string name="neon">Νέον</string>
-    <string name="mono_type_neon_light_sharp_corners">Γράμματα mono, φως νέον, αιχμηρές γωνίες</string>
-    <string name="rounded_type_extra_round_corners_pastels">Στρογγυλά γράμματα, πολύ στρογγυλές γωνίες, παστέλ</string>
     <string name="studio">Στούντιο</string>
-    <string name="black_and_white_nothing_extra">Ασπρόμαυρο, απλή αναπαραγωγή, χωρίς άλλο χρώμα πέρα από της μουσικής</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, χωρίς έμφαση, συμπαγές, κλασικά χειριστήρια</string>
-    <string name="a_record_on_the_player_warm">Ένας δίσκος στην οθόνη αναπαραγωγής, ζεστό κεχριμπάρι, τίτλοι serif</string>
-    <string name="aurix_1_6_s_look_its">Η εμφάνιση του Aurix.Studio 1.6: τα εικονίδιά του, έντονα γράμματα, απλά χειριστήρια, χωρίς γυαλί</string>
     <string name="your_light_s_colors">Χρώματα Halo</string>
     <string name="spectrum_in_bands">Φάσμα σε λωρίδες</string>
     <string name="background_strength">Ένταση φόντου</string>

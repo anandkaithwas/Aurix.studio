@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -70,7 +71,7 @@ import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.LocalUi
 import com.aurix.studio.ui.theme.AurixIcons
-import com.aurix.studio.ui.theme.AurixTokens
+import com.aurix.studio.ui.theme.signal
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -92,7 +93,44 @@ internal fun LookGrid(looks: List<Look>, current: String?, onPick: (Look) -> Uni
     }
 }
 
-/** A Look as a card: its Home and player, its name and what it is, a ⋯ for more. Tapping it switches to it. */
+/** What a Vibe is made of, in its settings' own words: light or dark, its type, and its player or corners. */
+internal fun vibeFacts(s: com.aurix.studio.data.prefs.AppSettings): String = listOf(
+    s.themeMode.label, s.fontChoice.face ?: s.fontChoice.label,
+    if (s.player.layout != com.aurix.studio.data.prefs.PlayerLayout.STANDARD) s.player.layout.label else s.corners.label,
+).distinct().joinToString(" · ")
+
+/**
+ * A Vibe's sleeve: its own page with its background, its name in its own type, the colors it's made of, and its player
+ * coming up at the corner. The same on its card and on Style Studio's rack.
+ */
+@Composable
+internal fun VibeSleeve(look: Look, s: com.aurix.studio.data.prefs.AppSettings, modifier: Modifier = Modifier) {
+    val c = LocalContainer.current
+    val song by c.player.currentSong.collectAsState()
+    LookTheme(s, com.aurix.studio.ui.theme.isAppDark(s)) { colors ->
+        val scheme = colors.scheme
+        BoxWithConstraints(modifier) {
+            PageGround(colors, Modifier.fillMaxSize())
+            val phone = maxWidth * 0.36f
+            PreviewPhone(phone, Modifier.align(Alignment.BottomEnd).offset(x = (-10).dp, y = phone * 0.62f)) {
+                LookTheme(s, true) { player -> MiniPlayerScreen(player, song) }
+            }
+            // Read over the drawing: the name stands on the page's own color, fading out toward the picture.
+            Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.horizontalGradient(0f to scheme.background.copy(alpha = 0.72f), 0.75f to Color.Transparent)))
+            Text(
+                look.name, Modifier.align(Alignment.TopStart).padding(start = 12.dp, top = 11.dp, end = 12.dp),
+                style = MaterialTheme.typography.titleLarge, color = scheme.onBackground, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            )
+            Row(Modifier.align(Alignment.BottomStart).padding(12.dp), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                listOf(scheme.signal, scheme.surfaceContainerHighest, scheme.onBackground).forEach {
+                    Box(Modifier.size(13.dp).clip(RoundedCornerShape(50)).background(it).border(1.dp, scheme.onBackground.copy(alpha = 0.22f), RoundedCornerShape(50)))
+                }
+            }
+        }
+    }
+}
+
+/** A Vibe as a card: its sleeve ([VibeSleeve]), what it's made of, a ⋯ for more. Tapping it switches to it; the one worn is lit. */
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun LookCard(look: Look, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit, onMore: (() -> Unit)? = null, changed: Boolean = false) {
@@ -101,36 +139,28 @@ fun LookCard(look: Look, selected: Boolean, modifier: Modifier = Modifier, onCli
     val ui = LocalUi.current
     val scheme = MaterialTheme.colorScheme
     val s = remember(look, app) { c.looks.preview(look) }
-    val song by c.player.currentSong.collectAsState()
     Column(
-        modifier.clip(ui.tile).background(frostFill(if (selected) 2.6f else 1f))
-            .then(if (selected) Modifier.border(2.dp, AurixTokens.spectrum, ui.tile) else Modifier.border(1.dp, scheme.onSurface.copy(alpha = 0.08f), ui.tile))
+        modifier.clip(ui.tile).background(scheme.surfaceContainerHigh)
+            .border(if (selected) 2.dp else 1.dp, if (selected) scheme.signal else scheme.onSurface.copy(alpha = 0.08f), ui.tile)
             .semantics { role = Role.RadioButton; this.selected = selected }
-            // A long press opens the card's ⋯ too, as every other card in Prism does.
-            .combinedClickable(onClickLabel = tr(R.string.use, look.name), onLongClickLabel = onMore?.let { tr(R.string.more_for, look.name) }, onLongClick = onMore, onClick = onClick)
-            .padding(8.dp),
+            // A long press opens the card's ⋯ too, as every other card in Aurix.Studio does.
+            .combinedClickable(onClickLabel = tr(R.string.use, look.name), onLongClickLabel = onMore?.let { tr(R.string.more_for, look.name) }, onLongClick = onMore, onClick = onClick),
     ) {
-        BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-            val w = ((maxWidth - 8.dp) / 2).coerceAtMost(80.dp)
-            val dark = com.aurix.studio.ui.theme.isAppDark(s)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                PreviewPhone(w) { LookTheme(s, dark) { colors -> MiniHome(colors, song) } }
-                PreviewPhone(w) { LookTheme(s, true) { colors -> MiniPlayerScreen(colors, song) } }
-            }
-        }
-        Spacer(Modifier.height(8.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(look.name, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (selected) Icon(AurixIcons.CheckCircle, tr(R.string.in_use), Modifier.size(18.dp))
+        VibeSleeve(look, s, Modifier.fillMaxWidth().aspectRatio(1.12f))
+        Row(Modifier.padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                look.note.ifBlank { vibeFacts(s) }, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall,
+                color = scheme.onSurfaceVariant, minLines = 2, maxLines = 3, overflow = TextOverflow.Ellipsis,
+            )
+            if (selected) Icon(AurixIcons.CheckCircle, tr(R.string.in_use), Modifier.size(18.dp), tint = scheme.onSurface)
             // Yours, in use with changes not saved into it yet.
             if (changed) Icon(AurixIcons.Edit, tr(R.string.in_use_changed_since_saved), Modifier.size(16.dp), tint = scheme.onSurfaceVariant)
             if (onMore != null) Icon(
                 AurixIcons.More, tr(R.string.more_for, look.name),
-                Modifier.padding(start = 2.dp).size(32.dp).clip(RoundedCornerShape(50)).clickable(onClick = onMore).padding(6.dp),
+                Modifier.size(40.dp).clip(RoundedCornerShape(50)).clickable(onClick = onMore).padding(10.dp),
                 tint = scheme.onSurfaceVariant,
             )
         }
-        if (look.note.isNotBlank()) Text(look.note, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, minLines = 2, maxLines = 3)
     }
 }
 

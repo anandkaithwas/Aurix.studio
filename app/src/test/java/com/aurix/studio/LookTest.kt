@@ -128,7 +128,7 @@ class LookTest {
         val own = BuiltInLooks.all.filter { it.id !in setOf("prism", "harvest", "holiday") }
         fun page(l: com.aurix.studio.data.looks.Look) = listOf("theme_mode", "surface_color", "surface_tint", "backdrops").map { l.values[it] }
         assertEquals(own.size, own.map(::page).toSet().size)
-        assertEquals("each its own accent, but the two without color", own.size - 1, own.map { it.values["accent"] }.toSet().size)
+        assertEquals("each its own accent", own.size, own.map { it.values["accent"] }.toSet().size)
         assertTrue("each says whether it's light or dark", own.all { it.values["theme_mode"] in setOf("s:LIGHT", "s:DARK") })
         assertEquals(3, own.count { it.values["theme_mode"] == "s:LIGHT" })
         // Any two differ in at least four things that are seen: the page, the accent, the type, the corners, the tab bar…
@@ -136,10 +136,26 @@ class LookTest {
         for (a in own) for (b in own) if (a.id < b.id) assertTrue("${a.id} and ${b.id}", seen.count { a.values[it] != b.values[it] } >= 4)
     }
 
-    /** 1.8.6: the Minimal Look (the launch film's) is black and white, with no colour of Prism's own anywhere. */
+    /** Each has a background drawn for it alone, and says what it's made of; a Vibe of before 1.9.1 leads to the nearest. */
     @Test
-    fun theMinimalLookHasNoColourOfItsOwn() {
-        val look = BuiltInLooks.of("minimal")!!
+    fun theVibesAreAurixsOwn() {
+        val own = BuiltInLooks.all.filter { it.id !in setOf("prism", "harvest", "holiday") }
+        val drawn = own.filter { it.id != "lights_out" }.map { l -> Backgrounds.parse(l.values[Look.BACKDROPS]).values.toSet().single() }
+        assertEquals(com.aurix.studio.ui.theme.VIBE_KINDS, drawn.map { com.aurix.studio.ui.theme.Backdrop.valueOf(it).kind }.toSet())
+        assertEquals(drawn.size, drawn.toSet().size)
+        for (old in listOf("paper", "midnight", "neon", "soft", "studio", "minimal", "vinyl", "classic")) {
+            assertTrue(old, BuiltInLooks.all.none { it.id == old })
+            assertNotNull(old, BuiltInLooks.of(old))
+        }
+        val r = repo()
+        val facts = own.map { com.aurix.studio.ui.screens.vibeFacts(r.previewLook(it.values)) }
+        assertEquals("no two say the same", facts.size, facts.toSet().size)
+    }
+
+    /** Lights Out is black and white, with no colour of the app's own anywhere. */
+    @Test
+    fun lightsOutHasNoColourOfItsOwn() {
+        val look = BuiltInLooks.of("lights_out")!!
         assertEquals("s:DARK", look.values["theme_mode"])
         assertEquals("b:1", look.values["pure_black"])
         assertEquals("White light, not the spectrum", "s:WHITE", look.values["light_style"])
@@ -149,7 +165,7 @@ class LookTest {
         assertEquals("No ring of light on Play", "b:0", look.values["play_ring"])
         assertEquals("A black player, no colour mesh", "s:BLACK", look.values["player_background"])
         assertEquals("It survives the check every shared Look gets", look.values, LookCode.sanitized(look, repo().lookKinds).values)
-        assertTrue("It is offered all year", BuiltInLooks.shown(LocalDate.of(2026, 3, 1)).any { it.id == "minimal" })
+        assertTrue("It is offered all year", BuiltInLooks.shown(LocalDate.of(2026, 3, 1)).any { it.id == "lights_out" })
     }
 
     @Test

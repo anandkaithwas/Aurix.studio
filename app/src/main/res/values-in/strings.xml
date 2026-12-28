@@ -1109,7 +1109,6 @@
     <string name="still">Diam</string>
     <string name="slow_drift">Melayang pelan</string>
     <string name="drifting">Melayang</string>
-    <string name="soft">Lembut</string>
     <string name="as_the_cover">Seperti sampulnya</string>
     <string name="rich">Pekat</string>
     <string name="gestures">Gestur</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">Galeri butuh Aurix.Studio versi lebih baru</string>
     <string name="by_2">oleh %1$s</string>
     <string name="a_look">Sebuah Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">Bawaan: font Aurix.Studio sendiri, cahaya sian, sudut tegas</string>
     <string name="paper">Paper</string>
-    <string name="light_serif_type_ink_instead_of">Terang, huruf serif, tinta sebagai ganti warna, kertas hangat</string>
     <string name="midnight">Midnight</string>
-    <string name="pure_black_thin_icons_a_deep">Hitam pekat, ikon tipis, biru tua</string>
     <string name="neon">Neon</string>
-    <string name="mono_type_neon_light_sharp_corners">Huruf mono, cahaya neon, sudut tajam</string>
-    <string name="rounded_type_extra_round_corners_pastels">Huruf bulat, sudut ekstra bulat, pastel</string>
     <string name="studio">Studio</string>
-    <string name="black_and_white_nothing_extra">Hitam putih, pemutar polos, tanpa warna selain warna musiknya</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, tanpa aksen, ringkas, kontrol klasik</string>
-    <string name="a_record_on_the_player_warm">Piringan hitam di pemutar, kuning amber hangat, judul serif</string>
-    <string name="aurix_1_6_s_look_its">Tampilan Aurix.Studio 1.6: ikonnya, huruf tebal, kontrol polos, tanpa kaca</string>
     <string name="your_light_s_colors">Warna Halo</string>
     <string name="spectrum_in_bands">Spektrum dalam blok</string>
     <string name="background_strength">Kekuatan latar</string>

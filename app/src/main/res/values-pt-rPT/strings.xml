@@ -1109,7 +1109,6 @@
     <string name="still">Parado</string>
     <string name="slow_drift">Deriva lenta</string>
     <string name="drifting">A derivar</string>
-    <string name="soft">Suave</string>
     <string name="as_the_cover">Como a capa</string>
     <string name="rich">Intenso</string>
     <string name="gestures">Gestos</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">A galeria precisa de um Aurix.Studio mais recente</string>
     <string name="by_2">de %1$s</string>
     <string name="a_look">Um Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">Tal como vem: tipos de letra próprios do Aurix.Studio, luz ciano, cantos firmes</string>
     <string name="paper">Papel</string>
-    <string name="light_serif_type_ink_instead_of">Claro, letra serifada, tinta em vez de cor, papel quente</string>
     <string name="midnight">Meia-noite</string>
-    <string name="pure_black_thin_icons_a_deep">Preto puro, ícones finos, um azul profundo</string>
     <string name="neon">Néon</string>
-    <string name="mono_type_neon_light_sharp_corners">Letra monoespaçada, luz néon, cantos retos</string>
-    <string name="rounded_type_extra_round_corners_pastels">Letra arredondada, cantos muito redondos, tons pastel</string>
     <string name="studio">Estúdio</string>
-    <string name="black_and_white_nothing_extra">Preto e branco, leitor simples, sem cor além da música</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, sem destaque, compacto, controlos clássicos</string>
-    <string name="a_record_on_the_player_warm">Um disco no leitor, âmbar quente, títulos serifados</string>
-    <string name="aurix_1_6_s_look_its">O aspeto do Aurix.Studio 1.6: os ícones, o texto em negrito, os controlos simples, sem vidro</string>
     <string name="your_light_s_colors">Cores do Halo</string>
     <string name="spectrum_in_bands">Espectro em faixas</string>
     <string name="background_strength">Intensidade do fundo</string>

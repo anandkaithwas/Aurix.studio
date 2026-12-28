@@ -1109,7 +1109,6 @@
     <string name="still">Immobile</string>
     <string name="slow_drift">Dérive lente</string>
     <string name="drifting">Dérive</string>
-    <string name="soft">Doux</string>
     <string name="as_the_cover">Comme la pochette</string>
     <string name="rich">Riche</string>
     <string name="gestures">Gestes</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">La galerie nécessite une version plus récente de Aurix.Studio</string>
     <string name="by_2">par %1$s</string>
     <string name="a_look">Un Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">Tel qu’il est livré : les polices propres à Aurix.Studio, lumière cyan, coins nets</string>
     <string name="paper">Papier</string>
-    <string name="light_serif_type_ink_instead_of">Clair, police à empattements, de l’encre au lieu de la couleur, un papier chaleureux</string>
     <string name="midnight">Minuit</string>
-    <string name="pure_black_thin_icons_a_deep">Noir pur, icônes fines, un bleu profond</string>
     <string name="neon">Néon</string>
-    <string name="mono_type_neon_light_sharp_corners">Police mono, lumière néon, coins anguleux</string>
-    <string name="rounded_type_extra_round_corners_pastels">Police arrondie, coins très arrondis, pastels</string>
     <string name="studio">Studio</string>
-    <string name="black_and_white_nothing_extra">Noir et blanc, lecteur sobre, aucune couleur hors celles de la musique</string>
-    <string name="white_light_no_accent_compact_classic">Pearl, sans accent, compact, commandes classiques</string>
-    <string name="a_record_on_the_player_warm">Un disque sur le lecteur, ambre chaleureux, titres à empattements</string>
-    <string name="aurix_1_6_s_look_its">L’apparence de Aurix.Studio 1.6 : ses icônes, le texte en gras, des commandes sobres, pas de verre</string>
     <string name="your_light_s_colors">Les couleurs de Halo</string>
     <string name="spectrum_in_bands">Spectre en bandes</string>
     <string name="background_strength">Intensité de l’arrière-plan</string>

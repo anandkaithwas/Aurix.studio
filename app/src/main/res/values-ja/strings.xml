@@ -1109,7 +1109,6 @@
     <string name="still">静止</string>
     <string name="slow_drift">ゆっくり漂う</string>
     <string name="drifting">漂う</string>
-    <string name="soft">ソフト</string>
     <string name="as_the_cover">ジャケットどおり</string>
     <string name="rich">リッチ</string>
     <string name="gestures">ジェスチャー</string>
@@ -2973,19 +2972,10 @@
     <string name="the_gallery_needs_a_newer_aurix">ギャラリーには新しい Aurix.Studio が必要です</string>
     <string name="by_2">%1$s</string>
     <string name="a_look">Vibe</string>
-    <string name="how_aurix_comes_outfit_the_split">初期状態：Aurix.Studio 独自のフォント、シアンの光、引き締まった角</string>
     <string name="paper">ペーパー</string>
-    <string name="light_serif_type_ink_instead_of">ライト、セリフ体、色の代わりにインク、温かみのある紙</string>
     <string name="midnight">ミッドナイト</string>
-    <string name="pure_black_thin_icons_a_deep">純粋な黒、細いアイコン、深い青</string>
     <string name="neon">ネオン</string>
-    <string name="mono_type_neon_light_sharp_corners">等幅の文字、ネオンの光、シャープな角</string>
-    <string name="rounded_type_extra_round_corners_pastels">丸みのある文字、とても丸い角、パステル</string>
     <string name="studio">スタジオ</string>
-    <string name="black_and_white_nothing_extra">モノクロ、シンプルなプレーヤー、色は音楽から来るものだけ</string>
-    <string name="white_light_no_accent_compact_classic">Pearl、アクセントなし、コンパクト、クラシックなコントロール</string>
-    <string name="a_record_on_the_player_warm">プレーヤーにレコード、温かみのあるアンバー、セリフ体のタイトル</string>
-    <string name="aurix_1_6_s_look_its">Aurix.Studio 1.6 の見た目：当時のアイコン、太字、シンプルなコントロール、ガラスなし</string>
     <string name="your_light_s_colors">Haloの色</string>
     <string name="spectrum_in_bands">帯状のスペクトル</string>
     <string name="background_strength">背景の強さ</string>
