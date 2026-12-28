@@ -44,6 +44,7 @@ internal fun Design(kind: BackdropKind, colors: List<Color>, dark: Boolean, moti
         // The rain takes this long down the page (its fastest drops a third of it); the river's light drifts to and fro.
         BackdropKind.SAWAN -> 5_000
         BackdropKind.GHAT -> 12_000
+        BackdropKind.JUGNU -> 16_000
         BackdropKind.CONTOURS -> 40_000
         // Leaves drift down slowly; snow a little faster.
         BackdropKind.HARVEST -> 48_000

@@ -81,6 +81,8 @@ enum class BackdropKind {
     HARVEST, HOLIDAY,
     /** Aurix.Studio's own, one for each of its Vibes ([vibeDesign]). */
     SKYLINE, REELS, GHAT, SARSON, GARLAND, SAWAN, JAALI, AKHADA,
+    /** And for each of its own in the Vibe Crate. */
+    TRUCK_ART, PHULKARI, JUGNU, KOHRA, CHAI_TAPRI, DHABA,
 }
 
 /** Which row of the picker a background sits in. */
@@ -168,6 +170,19 @@ enum class Backdrop(
         listOf(0xFF1B0D22, 0xFFB8566E, 0xFF7C4A80, 0xFFFFD0A8), listOf(0xFFFAEFF4, 0xFFF3B3BC, 0xFFC79BC4, 0xFFB5607F)),
     AKHADA(tr(R.string.vibe_akhada), BackdropKind.AKHADA, BackdropGroup.DESIGNS,
         listOf(0xFF1F110A, 0xFF9A4A22, 0xFF6B3519, 0xFFF1DCC2), listOf(0xFFF8E9DC, 0xFFE2A076, 0xFFD69C74, 0xFFFFFFFF)),
+    // The Vibe Crate's (themes/).
+    TRUCK_ART(tr(R.string.vibe_truck_art), BackdropKind.TRUCK_ART, BackdropGroup.DESIGNS,
+        listOf(0xFF06262B, 0xFFE8488F, 0xFFF7B92E, 0xFF1FA6A0), listOf(0xFFEAF6F4, 0xFFEE6FA6, 0xFFF9C64F, 0xFF55BDB6)),
+    PHULKARI(tr(R.string.vibe_phulkari), BackdropKind.PHULKARI, BackdropGroup.DESIGNS,
+        listOf(0xFF2A0A1A, 0xFFE0427F, 0xFFF39A2D, 0xFFF4CF52), listOf(0xFFFFF0F2, 0xFFE5558C, 0xFFF59B4B, 0xFFF0BE3C)),
+    JUGNU(tr(R.string.vibe_jugnu), BackdropKind.JUGNU, BackdropGroup.DESIGNS,
+        listOf(0xFF0B1F1A, 0xFFDDF56B, 0xFF040F0D, 0xFF21473B), listOf(0xFFEDF4E6, 0xFFE3B81E, 0xFFA9C3A4, 0xFFCFE0C6)),
+    KOHRA(tr(R.string.vibe_kohra), BackdropKind.KOHRA, BackdropGroup.DESIGNS,
+        listOf(0xFF161C22, 0xFF4B5B68, 0xFF35424D, 0xFFB9A98F), listOf(0xFFEEF2F4, 0xFF7D93A3, 0xFFA4B5C1, 0xFFFFDDA8)),
+    CHAI_TAPRI(tr(R.string.vibe_chai_tapri), BackdropKind.CHAI_TAPRI, BackdropGroup.DESIGNS,
+        listOf(0xFF20140D, 0xFFB5663A, 0xFFE0C4A4, 0xFF8A5026), listOf(0xFFFBEEDD, 0xFFCB7A4A, 0xFFB79274, 0xFFB06A33)),
+    DHABA(tr(R.string.vibe_dhaba), BackdropKind.DHABA, BackdropGroup.DESIGNS,
+        listOf(0xFF100B20, 0xFFFF4F58, 0xFF231A3C, 0xFFFFC978), listOf(0xFFF3EEFA, 0xFFF0666C, 0xFFD5CBE6, 0xFFF0A93C)),
     CONSTELLATION(tr(R.string.constellation), BackdropKind.CONSTELLATION, BackdropGroup.DESIGNS,
         listOf(0xFF070B1A, 0xFFA9C6FF, 0xFF6B4CFF, 0xFF00C2D1), listOf(0xFFF3F5FC, 0xFF3D4F8A, 0xFFB8A8FF, 0xFF8EE3EA)),
     CONTOURS(tr(R.string.contours), BackdropKind.CONTOURS, BackdropGroup.DESIGNS,

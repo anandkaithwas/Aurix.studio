@@ -72,13 +72,7 @@
     <string name="rename">名前を変更</string>
     <string name="you_re_offline">オフラインです</string>
     <string name="couldn_t_reach_github">GitHub に接続できませんでした</string>
-    <string name="from_the_community">コミュニティ</string>
-    <string name="browse_community_looks">コミュニティのVibesを見る</string>
-    <string name="looks_people_shared_on_github">GitHub で共有されたVibes</string>
-    <string name="the_list_is_downloaded_from_aurix">一覧は開いたときに Aurix.Studio の GitHub リポジトリからダウンロードされます（GitHub にはダウンロードがわかるだけで、ほかには何も送信されません）。各Vibeはまずプレビューで表示され、変えられるのは Aurix.Studio の見た目だけです。</string>
-    <string name="couldn_t_load_the_gallery">ギャラリーを読み込めませんでした</string>
-    <string name="tap_to_try_again">%1$s · タップして再試行</string>
-    <string name="no_community_looks_yet_yours_could">コミュニティのVibesはまだありません。あなたのルックが最初になるかもしれません。</string>
+    <string name="the_list_is_downloaded_from_aurix">これらはアプリに含まれています。更新すると、Aurix.Studio の GitHub リポジトリから新しい一覧がダウンロードされます（GitHub にはダウンロードがわかるだけで、ほかには何も送信されません）。各Vibeはまずプレビューで表示され、変えられるのは Aurix.Studio の見た目だけです。</string>
     <string name="couldn_t_download_that_look">そのVibeをダウンロードできませんでした</string>
     <string name="downloading_its_photos">写真をダウンロード中…</string>
     <string name="refresh_the_list">一覧を更新</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">テーマ プリセット ペーパー ミッドナイト ネオン ソフト スタジオ 内蔵 paper midnight neon soft studio</string>
     <string name="saved_theme_preset_save_rename_duplicate">保存済み テーマ プリセット 保存 名前変更 複製 削除 共有 QR コード</string>
     <string name="gallery_github_themes_shared_download_others">ギャラリー github テーマ 共有 ダウンロード ほかの人 コミュニティ</string>
-    <string name="gallery_offline">ギャラリー オフライン</string>
     <string name="gallery_github_themes">ギャラリー github テーマ</string>
     <string name="gallery_github_pull_request_contribute_share">ギャラリー github プルリクエスト 投稿 共有 テーマ</string>
     <string name="camera_theme_share_friend">カメラ テーマ 共有 友達</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">どの曲のメニューからも曲のクレジットを表示</string>
     <string name="see_which_downloads_failed_and_why">失敗したダウンロードとその理由を確認</string>
     <string name="settings_customize_aurix_looks_your_whole">設定 → Style Studio → Vibes：見た目全体をワンタップで保存、切り替え、共有。</string>
-    <string name="try_aurix_s_own_paper_midnight">Aurix.Studio のルックを試しましょう：ペーパー、ミッドナイト、ネオン、ソフト、スタジオ、レコード</string>
+    <string name="try_aurix_s_own_vibes">Aurix.Studio のルックを試しましょう：Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">自分のルックを保存し、変更したら更新し、QR コード、コード、ファイルで共有</string>
-    <string name="browse_looks_people_shared_under_from">「コミュニティから」で、みんなが共有したVibesを見る</string>
+    <string name="more_in_the_vibe_crate">Vibe CrateでほかのVibesを探す</string>
     <string name="one_look_by_day_and_another">日の出と日の入りで、昼と夜に別のVibeを</string>
     <string name="every_look_page_shows_home_the">見た目のページでは、変更に合わせてホーム、プレーヤー、歌詞が表示され、元に戻すで変更を取り消せます</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up：設定タブを長押しするかVibesでオンにして、ミニプレーヤー、タブバー、プレーヤー、ホームのセクションをタップ</string>

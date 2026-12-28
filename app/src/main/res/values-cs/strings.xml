@@ -72,13 +72,7 @@
     <string name="rename">Přejmenovat</string>
     <string name="you_re_offline">Jsi offline</string>
     <string name="couldn_t_reach_github">Nepodařilo se spojit s GitHubem</string>
-    <string name="from_the_community">Komunita</string>
-    <string name="browse_community_looks">Procházet Vibes komunity</string>
-    <string name="looks_people_shared_on_github">Vibes, které lidé sdíleli na GitHubu</string>
-    <string name="the_list_is_downloaded_from_aurix">Seznam se stáhne z repozitáře Aurix.Studiou na GitHubu, když ho otevřeš (GitHub vidí stažení, nic dalšího se neodesílá). Každý Vibe se nejdřív ukáže jako náhled a může změnit jen to, jak Aurix.Studio vypadá.</string>
-    <string name="couldn_t_load_the_gallery">Galerii se nepodařilo načíst</string>
-    <string name="tap_to_try_again">%1$s · klepni a zkus to znovu</string>
-    <string name="no_community_looks_yet_yours_could">Zatím žádné Vibes komunity. Tvůj může být první.</string>
+    <string name="the_list_is_downloaded_from_aurix">Tyto jsou součástí aplikace. Obnovení stáhne novější seznam z repozitáře Aurix.Studiou na GitHubu (GitHub vidí stažení, nic dalšího se neodesílá). Každý Vibe se nejdřív ukáže jako náhled a může změnit jen to, jak Aurix.Studio vypadá.</string>
     <string name="couldn_t_download_that_look">Ten Vibe se nepodařilo stáhnout</string>
     <string name="downloading_its_photos">Stahování fotek…</string>
     <string name="refresh_the_list">Obnovit seznam</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">motiv předvolba papír půlnoc neon jemný studio vestavěné</string>
     <string name="saved_theme_preset_save_rename_duplicate">uložený motiv předvolba uložit přejmenovat duplikovat smazat sdílet qr kód</string>
     <string name="gallery_github_themes_shared_download_others">galerie github motivy sdílené stáhnout ostatní komunita</string>
-    <string name="gallery_offline">galerie offline</string>
     <string name="gallery_github_themes">galerie github motivy</string>
     <string name="gallery_github_pull_request_contribute_share">galerie github pull request přispět sdílet motiv</string>
     <string name="camera_theme_share_friend">fotoaparát motiv sdílet kamarád</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">Autoři skladby v nabídce kterékoli skladby</string>
     <string name="see_which_downloads_failed_and_why">Zjisti, která stahování selhala a proč</string>
     <string name="settings_customize_aurix_looks_your_whole">Nastavení → Style Studio → Vibes: celý tvůj vzhled uložený, přepnutý a sdílený jedním klepnutím.</string>
-    <string name="try_aurix_s_own_paper_midnight">Vyzkoušej ty od Aurix.Studiou: Paper, Midnight, Neon, Soft, Studio a Vinyl</string>
+    <string name="try_aurix_s_own_vibes">Vyzkoušej ty od Aurix.Studiou: Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">Ulož si svůj, aktualizuj ho, když ho změníš, a sdílej ho jako QR kód, kód nebo soubor</string>
-    <string name="browse_looks_people_shared_under_from">Procházej Vibes, které lidé sdíleli, v části Od komunity</string>
+    <string name="more_in_the_vibe_crate">Další Vibes najdeš ve Vibe Crate</string>
     <string name="one_look_by_day_and_another">Jeden Vibe přes den a jiný v noci, při východu a západu slunce</string>
     <string name="every_look_page_shows_home_the">Každá stránka vzhledu ukazuje Domů, přehrávač a texty, jak je měníš; Zpět změnu vrátí</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up: podrž kartu Nastavení nebo to zapni ve Vibes, pak klepni na minipřehrávač, lištu karet, přehrávač nebo sekci Domů</string>

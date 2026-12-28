@@ -72,13 +72,7 @@
     <string name="rename">שינוי שם</string>
     <string name="you_re_offline">אין חיבור לאינטרנט</string>
     <string name="couldn_t_reach_github">אין גישה ל-GitHub</string>
-    <string name="from_the_community">קהילה</string>
-    <string name="browse_community_looks">עיון ב-Vibes מהקהילה</string>
-    <string name="looks_people_shared_on_github">Vibes שאנשים שיתפו ב-GitHub</string>
-    <string name="the_list_is_downloaded_from_aurix">הרשימה מורדת ממאגר ה-GitHub של Aurix.Studio כשפותחים אותה (GitHub רואה את ההורדה, שום דבר אחר לא נשלח). כל Vibe מוצג קודם בתצוגה מקדימה, והוא יכול לשנות רק את המראה של Aurix.Studio.</string>
-    <string name="couldn_t_load_the_gallery">לא ניתן לטעון את הגלריה</string>
-    <string name="tap_to_try_again">%1$s · הקש כדי לנסות שוב</string>
-    <string name="no_community_looks_yet_yours_could">עדיין אין Vibes מהקהילה. שלך יכול להיות הראשון.</string>
+    <string name="the_list_is_downloaded_from_aurix">אלה מגיעים עם האפליקציה. רענון מוריד רשימה חדשה יותר ממאגר ה-GitHub של Aurix.Studio (GitHub רואה את ההורדה, שום דבר אחר לא נשלח). כל Vibe מוצג קודם בתצוגה מקדימה, והוא יכול לשנות רק את המראה של Aurix.Studio.</string>
     <string name="couldn_t_download_that_look">לא ניתן להוריד את ה-Vibe הזה</string>
     <string name="downloading_its_photos">מוריד את התמונות שלו…</string>
     <string name="refresh_the_list">רענון הרשימה</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">ערכת נושא מראה מובנה נייר חצות ניאון רך סטודיו paper midnight neon soft studio</string>
     <string name="saved_theme_preset_save_rename_duplicate">מראה שמור שמירה שינוי שם שכפול מחיקה שיתוף קוד QR</string>
     <string name="gallery_github_themes_shared_download_others">גלריה github ערכות נושא שיתוף הורדה אחרים קהילה</string>
-    <string name="gallery_offline">גלריה אופליין</string>
     <string name="gallery_github_themes">גלריה github ערכות נושא</string>
     <string name="gallery_github_pull_request_contribute_share">גלריה github pull request תרומה שיתוף ערכת נושא</string>
     <string name="camera_theme_share_friend">מצלמה ערכת נושא שיתוף חבר</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">קרדיטים לשיר בתפריט של כל שיר</string>
     <string name="see_which_downloads_failed_and_why">ראה אילו הורדות נכשלו, ולמה</string>
     <string name="settings_customize_aurix_looks_your_whole">הגדרות ← Style Studio ← Vibes: כל המראה שלך, שמור, מוחלף ומשותף בהקשה אחת.</string>
-    <string name="try_aurix_s_own_paper_midnight">נסה את אלה של Aurix.Studio: נייר, חצות, ניאון, רך, סטודיו וויניל</string>
+    <string name="try_aurix_s_own_vibes">נסה את אלה של Aurix.Studio: Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">שמור את שלך, עדכן אותו כשאתה משנה אותו, ושתף אותו כקוד QR, כקוד או כקובץ</string>
-    <string name="browse_looks_people_shared_under_from">עיין ב-Vibes שאנשים שיתפו, תחת ״מהקהילה״</string>
+    <string name="more_in_the_vibe_crate">אפשר למצוא עוד Vibes ב-Vibe Crate</string>
     <string name="one_look_by_day_and_another">Vibe אחד ביום ואחר בלילה, בזריחה ובשקיעה</string>
     <string name="every_look_page_shows_home_the">כל דף מראה מציג את דף הבית, הנגן והמילים תוך כדי השינוי; ״בטל״ מחזיר שינוי</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up: לחיצה ארוכה על כרטיסיית ההגדרות, או הפעלה ב-Vibes, ואז הקשה על המיני-נגן, סרגל הכרטיסיות, הנגן או קטע בדף הבית</string>

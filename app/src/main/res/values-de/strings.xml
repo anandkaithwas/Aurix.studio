@@ -72,13 +72,7 @@
     <string name="rename">Umbenennen</string>
     <string name="you_re_offline">Du bist offline</string>
     <string name="couldn_t_reach_github">GitHub nicht erreichbar</string>
-    <string name="from_the_community">Community</string>
-    <string name="browse_community_looks">Community-Vibes ansehen</string>
-    <string name="looks_people_shared_on_github">Vibes, die andere auf GitHub geteilt haben</string>
-    <string name="the_list_is_downloaded_from_aurix">Die Liste wird aus dem GitHub-Repository von Aurix.Studio geladen, wenn du sie öffnest (GitHub sieht den Download, sonst wird nichts gesendet). Jeder Vibe wird zuerst als Vorschau gezeigt und kann nur ändern, wie Aurix.Studio aussieht.</string>
-    <string name="couldn_t_load_the_gallery">Galerie konnte nicht geladen werden</string>
-    <string name="tap_to_try_again">%1$s · zum Wiederholen tippen</string>
-    <string name="no_community_looks_yet_yours_could">Noch keine Community-Vibes. Deiner könnte der erste sein.</string>
+    <string name="the_list_is_downloaded_from_aurix">Diese sind in der App enthalten. Beim Aktualisieren wird eine neuere Liste aus dem GitHub-Repository von Aurix.Studio geladen (GitHub sieht den Download, sonst wird nichts gesendet). Jeder Vibe wird zuerst als Vorschau gezeigt und kann nur ändern, wie Aurix.Studio aussieht.</string>
     <string name="couldn_t_download_that_look">Dieser Vibe konnte nicht geladen werden</string>
     <string name="downloading_its_photos">Fotos werden geladen…</string>
     <string name="refresh_the_list">Liste aktualisieren</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">design vorlage papier mitternacht neon weich studio eingebaut</string>
     <string name="saved_theme_preset_save_rename_duplicate">gespeichert design vorlage speichern umbenennen duplizieren löschen teilen qr-code</string>
     <string name="gallery_github_themes_shared_download_others">galerie github designs geteilt herunterladen andere community</string>
-    <string name="gallery_offline">galerie offline</string>
     <string name="gallery_github_themes">galerie github designs</string>
     <string name="gallery_github_pull_request_contribute_share">galerie github pull request beitragen teilen design</string>
     <string name="camera_theme_share_friend">kamera design teilen freunde scannen</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">Song-Credits im Menü jedes Songs</string>
     <string name="see_which_downloads_failed_and_why">Sieh, welche Downloads fehlgeschlagen sind, und warum</string>
     <string name="settings_customize_aurix_looks_your_whole">Einstellungen → Style Studio → Vibes: dein ganzes Aussehen, mit einem Tippen gespeichert, gewechselt und geteilt.</string>
-    <string name="try_aurix_s_own_paper_midnight">Probier die von Aurix.Studio: Papier, Mitternacht, Neon, Weich, Studio und Vinyl</string>
+    <string name="try_aurix_s_own_vibes">Probier die von Aurix.Studio: Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">Speichere deinen, aktualisiere ihn, wenn du ihn änderst, und teile ihn als QR-Code, Code oder Datei</string>
-    <string name="browse_looks_people_shared_under_from">Sieh dir unter „Aus der Community“ Vibes an, die andere geteilt haben</string>
+    <string name="more_in_the_vibe_crate">Weitere Vibes findest du in der Vibe Crate</string>
     <string name="one_look_by_day_and_another">Ein Vibe am Tag und ein anderer in der Nacht, bei Sonnenaufgang und -untergang</string>
     <string name="every_look_page_shows_home_the">Jede Aussehen-Seite zeigt Startseite, Player und Songtext, während du sie änderst; Rückgängig nimmt eine Änderung zurück</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up: Halte den Einstellungen-Tab gedrückt oder schalte es unter Vibes ein, dann tippe auf Miniplayer, Tableiste, Player oder einen Bereich der Startseite</string>

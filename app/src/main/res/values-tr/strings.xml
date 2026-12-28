@@ -72,13 +72,7 @@
     <string name="rename">Yeniden adlandır</string>
     <string name="you_re_offline">Çevrimdışısın</string>
     <string name="couldn_t_reach_github">GitHub\'a ulaşılamadı</string>
-    <string name="from_the_community">Topluluk</string>
-    <string name="browse_community_looks">Topluluk Vibes göz at</string>
-    <string name="looks_people_shared_on_github">İnsanların GitHub\'da paylaştığı Vibes</string>
-    <string name="the_list_is_downloaded_from_aurix">Liste, açtığında Aurix.Studio\'in GitHub deposundan indirilir (GitHub indirmeyi görür, başka bir şey gönderilmez). Her Vibe önce önizleme olarak gösterilir ve yalnızca Aurix.Studio\'in görünüşünü değiştirebilir.</string>
-    <string name="couldn_t_load_the_gallery">Galeri yüklenemedi</string>
-    <string name="tap_to_try_again">%1$s · tekrar denemek için dokun</string>
-    <string name="no_community_looks_yet_yours_could">Henüz topluluk Vibes yok. İlki seninki olabilir.</string>
+    <string name="the_list_is_downloaded_from_aurix">Bunlar uygulamayla birlikte gelir. Yenilediğinde Aurix.Studio\'in GitHub deposundan daha yeni bir liste indirilir (GitHub indirmeyi görür, başka bir şey gönderilmez). Her Vibe önce önizleme olarak gösterilir ve yalnızca Aurix.Studio\'in görünüşünü değiştirebilir.</string>
     <string name="couldn_t_download_that_look">Bu Vibe indirilemedi</string>
     <string name="downloading_its_photos">Fotoğrafları indiriliyor…</string>
     <string name="refresh_the_list">Listeyi yenile</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">tema ön ayar kâğıt gece yarısı neon yumuşak stüdyo yerleşik hazır</string>
     <string name="saved_theme_preset_save_rename_duplicate">kaydedilmiş tema ön ayar kaydet yeniden adlandır çoğalt sil paylaş qr kod</string>
     <string name="gallery_github_themes_shared_download_others">galeri github temalar paylaşılan indir diğerleri topluluk</string>
-    <string name="gallery_offline">galeri çevrimdışı</string>
     <string name="gallery_github_themes">galeri github temalar</string>
     <string name="gallery_github_pull_request_contribute_share">galeri github pull request katkı paylaş tema</string>
     <string name="camera_theme_share_friend">kamera tema paylaş arkadaş</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">Her şarkının menüsünde şarkı künyesi</string>
     <string name="see_which_downloads_failed_and_why">Hangi indirmelerin neden başarısız olduğunu gör</string>
     <string name="settings_customize_aurix_looks_your_whole">Ayarlar → Style Studio → Vibes: tüm görünümün tek dokunuşla kaydedilir, değiştirilir ve paylaşılır.</string>
-    <string name="try_aurix_s_own_paper_midnight">Aurix.Studio\'in kendilerini dene: Kâğıt, Gece Yarısı, Neon, Yumuşak, Stüdyo ve Plak</string>
+    <string name="try_aurix_s_own_vibes">Aurix.Studio\'in kendilerini dene: Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">Kendininkini kaydet, değiştirdiğinde güncelle ve QR kod, kod ya da dosya olarak paylaş</string>
-    <string name="browse_looks_people_shared_under_from">İnsanların paylaştığı Vibes Topluluktan altında göz at</string>
+    <string name="more_in_the_vibe_crate">Vibe Crate içinde daha fazla Vibes bul</string>
     <string name="one_look_by_day_and_another">Gün doğumunda ve gün batımında: gündüz bir Vibe, gece başka bir Görünüm</string>
     <string name="every_look_page_shows_home_the">Her görünüm sayfası sen değiştirdikçe Ana sayfayı, oynatıcıyı ve sözleri gösterir; Geri al bir değişikliği geri alır</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up: Ayarlar sekmesini basılı tut ya da Vibes\'de aç, sonra mini oynatıcıya, sekme çubuğuna, oynatıcıya ya da bir Ana sayfa bölümüne dokun</string>

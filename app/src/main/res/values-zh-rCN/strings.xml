@@ -72,13 +72,7 @@
     <string name="rename">重命名</string>
     <string name="you_re_offline">你已离线</string>
     <string name="couldn_t_reach_github">无法连接 GitHub</string>
-    <string name="from_the_community">社区</string>
-    <string name="browse_community_looks">浏览社区Vibes</string>
-    <string name="looks_people_shared_on_github">大家在 GitHub 上分享的Vibes</string>
-    <string name="the_list_is_downloaded_from_aurix">打开时会从 Aurix.Studio 的 GitHub 仓库下载列表（GitHub 只知道有一次下载，不会发送其他任何信息）。每个Vibe都会先显示预览，而且只能改变 Aurix.Studio 的外观。</string>
-    <string name="couldn_t_load_the_gallery">无法加载风格库</string>
-    <string name="tap_to_try_again">%1$s · 点按重试</string>
-    <string name="no_community_looks_yet_yours_could">还没有社区Vibes。你的可能会是第一个。</string>
+    <string name="the_list_is_downloaded_from_aurix">这些随应用附带。刷新时会从 Aurix.Studio 的 GitHub 仓库下载更新的列表（GitHub 只知道有一次下载，不会发送其他任何信息）。每个Vibe都会先显示预览，而且只能改变 Aurix.Studio 的外观。</string>
     <string name="couldn_t_download_that_look">无法下载该Vibe</string>
     <string name="downloading_its_photos">正在下载其中的照片…</string>
     <string name="refresh_the_list">刷新列表</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">主题 预设 纸张 午夜 霓虹 柔和 工作室 内置</string>
     <string name="saved_theme_preset_save_rename_duplicate">已保存 主题 预设 保存 重命名 副本 删除 分享 二维码 qr</string>
     <string name="gallery_github_themes_shared_download_others">风格库 github 主题 分享 下载 他人 社区</string>
-    <string name="gallery_offline">风格库 离线</string>
     <string name="gallery_github_themes">风格库 github 主题</string>
     <string name="gallery_github_pull_request_contribute_share">风格库 github 拉取请求 贡献 分享 主题 pull request</string>
     <string name="camera_theme_share_friend">相机 主题 分享 朋友 扫描</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">任意歌曲的菜单中都有歌曲制作人员信息</string>
     <string name="see_which_downloads_failed_and_why">查看哪些下载失败以及原因</string>
     <string name="settings_customize_aurix_looks_your_whole">设置 → Style Studio → Vibes：你的整体外观，一键保存、切换和分享。</string>
-    <string name="try_aurix_s_own_paper_midnight">试试 Aurix.Studio 自带的：纸张、午夜、霓虹、柔和、工作室和黑胶</string>
+    <string name="try_aurix_s_own_vibes">试试 Aurix.Studio 自带的：Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">保存你自己的风格，修改后随时更新，并以二维码、代码或文件分享</string>
-    <string name="browse_looks_people_shared_under_from">在“来自社区”中浏览大家分享的Vibes</string>
+    <string name="more_in_the_vibe_crate">在 Vibe Crate 中查找更多Vibes</string>
     <string name="one_look_by_day_and_another">白天一种Vibe，夜晚另一种，在日出和日落时切换</string>
     <string name="every_look_page_shows_home_the">每个外观页面都会随你的更改展示首页、播放器和歌词；“撤销”可以收回更改</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up：按住“设置”标签，或在“Vibes”中开启，然后点按迷你播放器、标签栏、播放器或首页版块</string>

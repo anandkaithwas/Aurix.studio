@@ -72,13 +72,7 @@
     <string name="rename">Đổi tên</string>
     <string name="you_re_offline">Bạn đang ngoại tuyến</string>
     <string name="couldn_t_reach_github">Không kết nối được GitHub</string>
-    <string name="from_the_community">Từ cộng đồng</string>
-    <string name="browse_community_looks">Duyệt Vibes cộng đồng</string>
-    <string name="looks_people_shared_on_github">Vibes mọi người chia sẻ trên GitHub</string>
-    <string name="the_list_is_downloaded_from_aurix">Danh sách được tải từ kho GitHub của Aurix.Studio khi bạn mở (GitHub chỉ thấy lượt tải, không gì khác được gửi đi). Mỗi Vibe đều hiện bản xem trước, và chỉ có thể thay đổi giao diện của Aurix.Studio.</string>
-    <string name="couldn_t_load_the_gallery">Không tải được thư viện Phong cách</string>
-    <string name="tap_to_try_again">%1$s · nhấn để thử lại</string>
-    <string name="no_community_looks_yet_yours_could">Chưa có Vibes cộng đồng nào. Của bạn có thể là cái đầu tiên.</string>
+    <string name="the_list_is_downloaded_from_aurix">Các Vibe này có sẵn trong ứng dụng. Làm mới sẽ tải danh sách mới hơn từ kho GitHub của Aurix.Studio (GitHub chỉ thấy lượt tải, không gì khác được gửi đi). Mỗi Vibe đều hiện bản xem trước, và chỉ có thể thay đổi giao diện của Aurix.Studio.</string>
     <string name="couldn_t_download_that_look">Không tải được Vibe đó</string>
     <string name="downloading_its_photos">Đang tải ảnh…</string>
     <string name="refresh_the_list">Làm mới danh sách</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">chủ đề cài đặt sẵn paper midnight neon soft studio có sẵn</string>
     <string name="saved_theme_preset_save_rename_duplicate">đã lưu chủ đề cài đặt sẵn lưu đổi tên nhân bản xóa chia sẻ mã qr</string>
     <string name="gallery_github_themes_shared_download_others">thư viện github chủ đề chia sẻ tải xuống người khác cộng đồng</string>
-    <string name="gallery_offline">thư viện ngoại tuyến</string>
     <string name="gallery_github_themes">thư viện github chủ đề</string>
     <string name="gallery_github_pull_request_contribute_share">thư viện github pull request đóng góp chia sẻ chủ đề</string>
     <string name="camera_theme_share_friend">máy ảnh chủ đề chia sẻ bạn bè</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">Thông tin ghi công trong trình đơn của mọi bài hát</string>
     <string name="see_which_downloads_failed_and_why">Xem nội dung tải xuống nào thất bại, và vì sao</string>
     <string name="settings_customize_aurix_looks_your_whole">Cài đặt → Style Studio → Vibes: toàn bộ giao diện của bạn, lưu, chuyển và chia sẻ chỉ với một lần nhấn.</string>
-    <string name="try_aurix_s_own_paper_midnight">Thử các Phong cách của Aurix.Studio: Giấy, Nửa đêm, Neon, Dịu, Studio và Đĩa than</string>
+    <string name="try_aurix_s_own_vibes">Thử các Phong cách của Aurix.Studio: Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">Lưu của bạn, cập nhật khi bạn thay đổi, và chia sẻ dạng mã QR, mã hoặc tệp</string>
-    <string name="browse_looks_people_shared_under_from">Duyệt các Vibes mọi người chia sẻ, trong Từ cộng đồng</string>
+    <string name="more_in_the_vibe_crate">Tìm thêm Vibes trong Vibe Crate</string>
     <string name="one_look_by_day_and_another">Một Vibe ban ngày và một ban đêm, đổi lúc bình minh và hoàng hôn</string>
     <string name="every_look_page_shows_home_the">Mọi trang giao diện đều hiện Trang chủ, trình phát và lời bài hát khi bạn thay đổi; Hoàn tác sẽ trả lại thay đổi</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up: giữ thẻ Cài đặt, hoặc bật trong Vibes, rồi nhấn vào trình phát thu nhỏ, thanh thẻ, trình phát hoặc một mục Trang chủ</string>

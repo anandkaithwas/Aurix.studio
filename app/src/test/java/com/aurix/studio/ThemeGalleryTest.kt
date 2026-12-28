@@ -14,15 +14,14 @@ import java.io.File
 import java.util.zip.ZipFile
 
 /**
- * The community gallery (themes/ in the repository, see its README): everything in index.json has to be usable, since
- * Prism quietly skips entries it can't use. Run it before adding a Look.
+ * The Vibe Crate (themes/ in the repository, see its README): everything in index.json has to be usable, since
+ * the app quietly skips entries it can't use. Run it before adding a Look.
  */
 @org.junit.runner.RunWith(org.robolectric.RobolectricTestRunner::class)
 @org.robolectric.annotation.Config(sdk = [34], application = android.app.Application::class)
 class ThemeGalleryTest {
-    private val kinds by lazy {
-        SettingsRepository(org.robolectric.RuntimeEnvironment.getApplication(), CoroutineScope(SupervisorJob() + Dispatchers.Default)).lookKinds
-    }
+    private val repo by lazy { SettingsRepository(org.robolectric.RuntimeEnvironment.getApplication(), CoroutineScope(SupervisorJob() + Dispatchers.Default)) }
+    private val kinds by lazy { repo.lookKinds }
     private val folder = File("../themes")
 
     @Test
@@ -45,6 +44,37 @@ class ThemeGalleryTest {
                 ZipFile(f).use { z -> assertTrue("${g.entry.id}: $name has no look.txt", z.getEntry("look.txt") != null) }
             }
         }
+    }
+
+    /** Each choice is one its setting knows (a typo would quietly read as the default), and each background is drawn. */
+    @Test
+    fun everyChoiceIsARealOne() {
+        val labels = com.aurix.studio.data.looks.LookLabels
+        LookGallery.parse(File(folder, "index.json").readText(), kinds).forEach { g ->
+            val previewed = repo.lookAfter(g.look.values)
+            for ((k, v) in g.look.values) {
+                assertEquals("${g.entry.id} $k", v, previewed[k])
+                if (k == com.aurix.studio.data.looks.Look.BACKDROPS) com.aurix.studio.data.looks.Backgrounds.parse(v).values.filter { '|' !in it }.forEach { b ->
+                    assertTrue("${g.entry.id}: no background $b", com.aurix.studio.ui.theme.Backdrop.entries.any { it.name == b })
+                } else if (v.startsWith("s:")) assertTrue("${g.entry.id} $k: '${v.drop(2)}' isn't one of its choices", labels.value(k, v) != v.drop(2))
+            }
+        }
+    }
+
+    /** The list in the app is this folder's, and a download only takes its place when it isn't older. */
+    @Test
+    fun theAppBringsTheListAndKeepsTheNewerOne() {
+        val packed = org.robolectric.RuntimeEnvironment.getApplication().assets.open("looks/crate.json").use { it.readBytes().decodeToString() }
+        assertEquals(File(folder, "index.json").readText(), packed)
+        fun index(edition: Int, looks: Int) = """{"format": 1, "edition": $edition, "looks": [${(1..looks).joinToString { """{"id": "l$it", "name": "L", "code": "x"}""" }}]}"""
+        val app = index(2, 3)
+        assertEquals(app, LookGallery.newer(app, null))
+        assertEquals(app, LookGallery.newer(app, "not a list"))
+        // Prism's old list had no edition.
+        assertEquals(app, LookGallery.newer(app, """{"format": 1, "looks": []}"""))
+        assertEquals(app, LookGallery.newer(app, index(1, 9)))
+        assertEquals(app, LookGallery.newer(app, index(2, 2)))
+        for (later in listOf(index(2, 4), index(3, 1))) assertEquals(later, LookGallery.newer(app, later))
     }
 
     @Test

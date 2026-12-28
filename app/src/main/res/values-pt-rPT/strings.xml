@@ -72,13 +72,7 @@
     <string name="rename">Mudar o nome</string>
     <string name="you_re_offline">Estás offline</string>
     <string name="couldn_t_reach_github">Não foi possível aceder ao GitHub</string>
-    <string name="from_the_community">Comunidade</string>
-    <string name="browse_community_looks">Explorar Vibes da comunidade</string>
-    <string name="looks_people_shared_on_github">Vibes partilhados no GitHub</string>
-    <string name="the_list_is_downloaded_from_aurix">A lista é transferida do repositório do Aurix.Studio no GitHub quando a abres (o GitHub vê a transferência, nada mais é enviado). Cada Vibe aparece primeiro como pré-visualização e só pode mudar o aspeto do Aurix.Studio.</string>
-    <string name="couldn_t_load_the_gallery">Não foi possível carregar a galeria</string>
-    <string name="tap_to_try_again">%1$s · toca para tentar de novo</string>
-    <string name="no_community_looks_yet_yours_could">Ainda não há Vibes da comunidade. O teu pode ser o primeiro.</string>
+    <string name="the_list_is_downloaded_from_aurix">Estes vêm com a aplicação. Atualizar transfere uma lista mais recente do repositório do Aurix.Studio no GitHub (o GitHub vê a transferência, nada mais é enviado). Cada Vibe aparece primeiro como pré-visualização e só pode mudar o aspeto do Aurix.Studio.</string>
     <string name="couldn_t_download_that_look">Não foi possível transferir esse Vibe</string>
     <string name="downloading_its_photos">A transferir as fotos…</string>
     <string name="refresh_the_list">Atualizar a lista</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">tema predefinição papel meia-noite néon suave estúdio incluídos</string>
     <string name="saved_theme_preset_save_rename_duplicate">guardado tema predefinição guardar mudar nome duplicar eliminar partilhar código qr</string>
     <string name="gallery_github_themes_shared_download_others">galeria github temas partilhados transferir outros comunidade</string>
-    <string name="gallery_offline">galeria offline</string>
     <string name="gallery_github_themes">galeria github temas</string>
     <string name="gallery_github_pull_request_contribute_share">galeria github pull request contribuir partilhar tema</string>
     <string name="camera_theme_share_friend">câmara tema partilhar amigo</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">Créditos no menu de qualquer música</string>
     <string name="see_which_downloads_failed_and_why">Vê que transferências falharam e porquê</string>
     <string name="settings_customize_aurix_looks_your_whole">Definições → Style Studio → Vibes: o teu aspeto completo, guardado, mudado e partilhado com um toque.</string>
-    <string name="try_aurix_s_own_paper_midnight">Experimenta os do Aurix.Studio: Papel, Meia-noite, Néon, Suave, Estúdio e Vinil</string>
+    <string name="try_aurix_s_own_vibes">Experimenta os do Aurix.Studio: Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">Guarda o teu, atualiza-o quando o alterares e partilha-o como código QR, código ou ficheiro</string>
-    <string name="browse_looks_people_shared_under_from">Explora os Vibes partilhados por outras pessoas, em Da comunidade</string>
+    <string name="more_in_the_vibe_crate">Encontra mais Vibes na Vibe Crate</string>
     <string name="one_look_by_day_and_another">Um Vibe de dia e outro de noite, ao nascer e ao pôr do sol</string>
     <string name="every_look_page_shows_home_the">Cada página de aspeto mostra o Início, o leitor e a letra à medida que os alteras; Anular desfaz uma alteração</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up: mantém premido o separador Definições, ou ativa-o em Vibes, e depois toca no minileitor, na barra de separadores, no leitor ou numa secção do Início</string>

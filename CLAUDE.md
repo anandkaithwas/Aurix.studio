@@ -102,6 +102,9 @@ for that reason, and a few depend on timing. Run a failed one again alone before
   Ghat, Sarson, Baraat, Sawan, Mehfil, Akhada and Lights Out (`BuiltInLooks`). Each has its own page, light or dark, accent
   and type, and a background drawn for it (`ui/theme/VibeDesigns.kt`). Don't bring Prism's back (Paper, Midnight, Neon, Soft,
   Studio, Minimal, Vinyl, Classic); their ids only lead to the nearest one.
+- The Vibe Crate (`themes/`, `LookGallery`; Prism's community gallery until 28 December 2026) has more of our own (Truck Art,
+  Phulkari, Jugnu, Kohra, Chai Tapri, Dhaba: `tools/vibe_crate.py` writes them) and listeners' Vibes by pull request. The list is
+  packed into the app; only Refresh asks GitHub. Never credit a Vibe to someone who didn't make it.
 - Style Studio opens on the rack: the Vibe worn now and every other's sleeve, worn by a tap. The desks are under it.
 - A mashup is made of two to ten songs. Mashup asks for the first song, then the second with suggestions (`playback/mashup/MashupPicks.kt`, ranked by
   `MashupMatch.kt`). It never picks a song by itself, and search and the listener's own songs are always there.
@@ -130,6 +133,7 @@ The code keeps the old names (`sing/`, `LookStore`, `Canvas`); only the text on 
 | New to you | First Listen | Deep cuts | Hidden Gems |
 | On this day | Time Machine | Best part | Peak Moment |
 | Look | Vibe | Canvas | Live Loops |
+| Community gallery | Vibe Crate | | |
 | Blend | Duo Mix | Listen together | Sync Party |
 | Connect | Aurix Link | Spatial | Aurix Surround |
 | Handoff | Device Switch | Bring your history | History Import |

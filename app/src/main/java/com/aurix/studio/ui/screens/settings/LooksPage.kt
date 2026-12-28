@@ -21,6 +21,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,7 +53,6 @@ import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.AurixButton
 import com.aurix.studio.ui.components.AurixOutlinedButton
-import com.aurix.studio.ui.components.AurixSpinner
 import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.screens.InfoMark
 import com.aurix.studio.ui.screens.InfoText
@@ -85,23 +85,12 @@ private val page = SettingsPageId.LOOKS
 internal const val LOOKS_NOW_TAG = "settings:looks:now"
 internal const val LOOKS_STATE_TAG = "settings:looks:state"
 
-/** What the community gallery is showing: nothing asked yet, loading, its Looks, or why it couldn't load. */
-private sealed interface Gallery {
-    data object Closed : Gallery
-    data object Loading : Gallery
-    data class Shown(val looks: List<GalleryLook>) : Gallery
-    data class Failed(val why: String) : Gallery
-}
-
-/** Kept while Prism runs, so the list doesn't close every time the page is left. */
-private val gallery = mutableStateOf<Gallery>(Gallery.Closed)
-
 /**
  * Settings → Looks (1.8.4's map, plan §2.3), rebuilt with the kit. This file is the only place for the page: its
  * composable, its lines in Settings' search ([looksIndex]), its "Reset this page" keys ([looksLookKeys]), its line on
  * the root ([looksValue]) and the old group names it answers to ([looksOldGroups]).
  *
- * Six groups: Prism's Looks · Your Looks · From the community · Get a Look · Day and night · History and editing,
+ * Six groups: Prism's Looks · Your Looks · the Vibe Crate · Get a Look · Day and night · History and editing,
  * under the pinned preview (Home, the player and the lyrics as they are now) and a card that says which Look is on,
  * with saving and sharing it. The Looks themselves are the page's content, not choices of a setting: their grids stay
  * as cards (`LookGrid` in `LookSettings.kt`) inside the groups. Everything else is one of the five rows; the day's
@@ -131,18 +120,20 @@ fun LooksPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true,
     var clearing by remember { mutableStateOf(false) }
     var resetting by remember { mutableStateOf(false) }
     var opening by remember { mutableStateOf<String?>(null) }
-    var shown by gallery
+    var crate by remember { mutableStateOf(emptyList<GalleryLook>()) }
+    var refreshing by remember { mutableStateOf(false) }
 
     fun apply(look: Look) = scope.launch { c.looks.apply(look) }
     fun take(look: Look?) {
         if (look == null) Toast.makeText(context, tr(R.string.that_isn_t_a_aurix_look), Toast.LENGTH_SHORT).show() else c.looks.pending.value = look
     }
-    fun load(refresh: Boolean) = scope.launch {
-        shown = Gallery.Loading
-        shown = runCatching { c.lookGallery.looks(refresh) }.fold(
-            { Gallery.Shown(it) },
-            { Gallery.Failed(if (it is java.net.UnknownHostException) tr(R.string.you_re_offline) else it.message ?: tr(R.string.couldn_t_reach_github)) },
-        )
+    LaunchedEffect(Unit) { runCatching { c.lookGallery.looks() }.onSuccess { crate = it } }
+    fun refresh() = scope.launch {
+        refreshing = true
+        runCatching { c.lookGallery.looks(refresh = true) }.onSuccess { crate = it }.onFailure {
+            Toast.makeText(context, if (it is java.net.UnknownHostException) tr(R.string.you_re_offline) else it.message ?: tr(R.string.couldn_t_reach_github), Toast.LENGTH_SHORT).show()
+        }
+        refreshing = false
     }
     val openFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { file ->
         if (file != null) scope.launch {
@@ -181,34 +172,27 @@ fun LooksPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true,
             if (mine.isEmpty()) StateLine(tr(R.string.looks_you_save_show_here_save))
             else LookGrid(mine, current, onPick = { apply(it) }, onMore = { acting = it })
         }
-        group(tr(R.string.from_the_community)) {
-            when (val g = shown) {
-                Gallery.Closed -> LinkRow(
-                    tr(R.string.browse_community_looks), value = tr(R.string.looks_people_shared_on_github), icon = AurixIcons.Globe,
-                    info = tr(R.string.the_list_is_downloaded_from_aurix), action = true,
-                ) { load(false) }
-                Gallery.Loading -> Row(Modifier.fillMaxWidth().padding(24.dp), horizontalArrangement = Arrangement.Center) { AurixSpinner(Modifier.size(28.dp)) }
-                is Gallery.Failed -> LinkRow(tr(R.string.couldn_t_load_the_gallery), value = tr(R.string.tap_to_try_again, g.why), icon = AurixIcons.Globe, action = true) { load(true) }
-                is Gallery.Shown -> {
-                    if (g.looks.isEmpty()) StateLine(tr(R.string.no_community_looks_yet_yours_could))
-                    else LookGrid(
-                        g.looks.map { it.look }, current,
-                        onPick = { look ->
-                            val picked = g.looks.first { it.look.id == look.id }
-                            if (opening == null) scope.launch {
-                                opening = picked.entry.id
-                                runCatching { c.lookGallery.fetch(picked, c.looks) }
-                                    .onSuccess { c.looks.pending.value = it }
-                                    .onFailure { Toast.makeText(context, it.message ?: tr(R.string.couldn_t_download_that_look), Toast.LENGTH_SHORT).show() }
-                                opening = null
-                            }
-                        },
-                        onMore = null,
-                    )
-                    if (opening != null) StateLine(tr(R.string.downloading_its_photos))
-                    LinkRow(tr(R.string.refresh_the_list), value = tr(R.string.from_github), icon = AurixIcons.Refresh, action = true) { load(true) }
-                }
-            }
+        group(tr(R.string.vibe_crate)) {
+            if (crate.isNotEmpty()) LookGrid(
+                crate.map { it.look }, current,
+                onPick = { look ->
+                    val picked = crate.first { it.look.id == look.id }
+                    if (opening == null) scope.launch {
+                        opening = picked.entry.id
+                        runCatching { c.lookGallery.fetch(picked, c.looks) }
+                            .onSuccess { c.looks.pending.value = it }
+                            .onFailure { Toast.makeText(context, it.message ?: tr(R.string.couldn_t_download_that_look), Toast.LENGTH_SHORT).show() }
+                        opening = null
+                    }
+                },
+                onMore = null,
+            )
+            // Only one with photos of its own has something to download.
+            if (crate.any { it.entry.id == opening && it.entry.file != null }) StateLine(tr(R.string.downloading_its_photos))
+            LinkRow(
+                tr(R.string.refresh_the_list), value = tr(R.string.from_github), icon = AurixIcons.Refresh,
+                info = tr(R.string.the_list_is_downloaded_from_aurix), enabled = !refreshing, action = true,
+            ) { refresh() }
             LinkRow(
                 tr(R.string.add_your_look), value = tr(R.string.by_pull_request_on_github), icon = AurixIcons.Add,
                 info = tr(R.string.save_your_look_share_it_as), external = true,
@@ -401,10 +385,9 @@ val looksIndex: List<SettingEntry> by lazy {
     listOf(
         SettingEntry(page, tr(R.string.aurix_s_looks), tr(R.string.aurix_s_looks), tr(R.string.theme_preset_paper_midnight_neon_soft) + " " + BuiltInLooks.all.joinToString(" ") { it.name }),
         SettingEntry(page, tr(R.string.your_looks), tr(R.string.your_looks), tr(R.string.saved_theme_preset_save_rename_duplicate)),
-        SettingEntry(page, tr(R.string.from_the_community), tr(R.string.browse_community_looks), tr(R.string.gallery_github_themes_shared_download_others)),
-        SettingEntry(page, tr(R.string.from_the_community), tr(R.string.couldn_t_load_the_gallery), tr(R.string.gallery_offline)),
-        SettingEntry(page, tr(R.string.from_the_community), tr(R.string.refresh_the_list), tr(R.string.gallery_github_themes)),
-        SettingEntry(page, tr(R.string.from_the_community), tr(R.string.add_your_look), tr(R.string.gallery_github_pull_request_contribute_share)),
+        SettingEntry(page, tr(R.string.vibe_crate), tr(R.string.vibe_crate), tr(R.string.gallery_github_themes_shared_download_others)),
+        SettingEntry(page, tr(R.string.vibe_crate), tr(R.string.refresh_the_list), tr(R.string.gallery_github_themes)),
+        SettingEntry(page, tr(R.string.vibe_crate), tr(R.string.add_your_look), tr(R.string.gallery_github_pull_request_contribute_share)),
         SettingEntry(page, tr(R.string.get_a_look), tr(R.string.scan_a_look_s_qr_code), tr(R.string.camera_theme_share_friend)),
         SettingEntry(page, tr(R.string.get_a_look), tr(R.string.paste_a_look_code), tr(R.string.clipboard_theme_share)),
         SettingEntry(page, tr(R.string.get_a_look), tr(R.string.open_a_look_file), tr(R.string.aurixlook_file_import_theme)),

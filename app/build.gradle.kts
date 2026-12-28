@@ -750,6 +750,25 @@ androidComponents {
     }
 }
 
+/** The Vibe Crate's list (themes/index.json) goes into the app as assets/looks/crate.json: one file, for the app and GitHub. */
+abstract class PackVibeCrate : DefaultTask() {
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val index: RegularFileProperty
+    @get:OutputDirectory abstract val assetsDir: DirectoryProperty
+
+    @TaskAction fun pack() {
+        val out = assetsDir.get().asFile.apply { deleteRecursively() }.resolve("looks").apply { mkdirs() }
+        index.get().asFile.copyTo(out.resolve("crate.json"))
+    }
+}
+
+val packVibeCrate = tasks.register<PackVibeCrate>("packVibeCrate") {
+    index.set(rootProject.layout.projectDirectory.file("themes/index.json"))
+    assetsDir.set(layout.buildDirectory.dir("generated/vibeCrate/assets"))
+}
+androidComponents {
+    onVariants { variant -> variant.sources.assets?.addGeneratedSourceDirectory(packVibeCrate, PackVibeCrate::assetsDir) }
+}
+
 tasks.withType<Test>().configureEach {
     // Conscrypt (the phone's TLS, made the JVM's default by Robolectric) reads InetAddress's internals for its handshake.
     jvmArgs("--add-opens=java.base/java.net=ALL-UNNAMED")

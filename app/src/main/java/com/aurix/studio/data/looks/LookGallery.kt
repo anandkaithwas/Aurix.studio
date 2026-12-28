@@ -11,49 +11,50 @@ import okhttp3.Request
 import java.io.File
 import java.io.IOException
 
-/** One Look in the community gallery's index (themes/index.json in Prism's GitHub repository). */
+/** One Look in the Vibe Crate's index (themes/index.json in Aurix.Studio's GitHub repository). */
 @Serializable
 data class GalleryEntry(
     val id: String,
     val name: String,
-    /** Who made it (their GitHub name). */
+    /** Who made it (their GitHub name); empty for Aurix.Studio's own. */
     val by: String = "",
     val note: String = "",
     /** The Look as a code (`PRISMLOOK1:…`): every entry has one, so its card can be drawn without a download. */
     val code: String,
-    /** A `.prismlook` file beside the index, for a Look with its own photos or font; downloaded only when it's used. */
+    /** A `.aurixlook` file beside the index, for a Look with its own photos or font; downloaded only when it's used. */
     val file: String? = null,
 )
 
 @Serializable
-private data class GalleryIndex(val format: Int = 1, val looks: List<GalleryEntry> = emptyList())
+private data class GalleryIndex(val format: Int = 1, val edition: Int = 0, val looks: List<GalleryEntry> = emptyList())
 
 /** A gallery Look: its entry, and the Look its code makes (checked like any shared Look). */
 data class GalleryLook(val entry: GalleryEntry, val look: Look)
 
 /**
- * The community gallery (1.7.3): Looks people add to Prism's GitHub repository (themes/, by pull request, each one
- * looked at before it's added). Prism downloads the index only when the listener opens the gallery (and again after
- * [MAX_AGE_MS]); GitHub sees a download, nothing else is sent. Each Look is checked exactly as a shared one is.
+ * The Vibe Crate: more Vibes than the app's own nine, by Aurix.Studio and by listeners (themes/, by pull request, each one
+ * looked at before it's added). The list comes with the app ([packed], assets/looks/crate.json), so it's there offline
+ * and nothing is asked of anyone; only Refresh asks GitHub for a newer one, which sees a download and nothing else.
+ * Each Look is checked exactly as a shared one is.
  */
-class LookGallery(private val http: OkHttpClient, private val dir: File, private val kinds: () -> Map<String, Char>) {
-    private val file get() = File(dir, "gallery.json")
+class LookGallery(private val http: OkHttpClient, private val dir: File, private val kinds: () -> Map<String, Char>, private val packed: () -> String) {
+    private val file get() = File(dir, "crate.json")
     @Volatile private var cached: List<GalleryLook>? = null
 
-    /** The gallery's Looks; [refresh] asks GitHub even when the copy on the phone is recent. */
+    /** The crate's Looks. [refresh] asks GitHub first, and throws when that fails (what was there stays). */
     suspend fun looks(refresh: Boolean = false): List<GalleryLook> = withContext(Dispatchers.IO) {
         if (!refresh) cached?.let { return@withContext it }
-        val stale = refresh || !file.isFile || System.currentTimeMillis() - file.lastModified() > MAX_AGE_MS
-        if (stale) runCatching {
+        if (refresh) {
             val text = get("$RAW/index.json", MAX_INDEX)
             parse(text, kinds()) // only a readable index replaces the one kept
             dir.mkdirs()
             file.writeText(text)
-        }.onFailure { if (!file.isFile) throw it }
-        parse(file.readText(), kinds()).also { cached = it }
+        }
+        val kept = runCatching { file.takeIf { it.isFile }?.readText() }.getOrNull()
+        parse(newer(packed(), kept), kinds()).also { cached = it }
     }
 
-    /** [g]'s whole Look: from its code, or its .prismlook file (with photos and font) when it has one. */
+    /** [g]'s whole Look: from its code, or its .aurixlook file (with photos and font) when it has one. */
     suspend fun fetch(g: GalleryLook, store: LookStore): Look = withContext(Dispatchers.IO) {
         val name = g.entry.file ?: return@withContext g.look
         val bytes = getBytes("$RAW/$name", LookStore.MAX_FILE + 64 * 1024)
@@ -85,14 +86,24 @@ class LookGallery(private val http: OkHttpClient, private val dir: File, private
         const val RAW = "https://raw.githubusercontent.com/anandkaithwas/Aurix.studio/main/themes"
         /** Where to read how to add a Look. */
         const val ADD_YOURS = "https://github.com/anandkaithwas/Aurix.studio/tree/main/themes"
-        const val MAX_AGE_MS = 6L * 3600 * 1000
         private const val MAX_INDEX = 1L * 1024 * 1024
         private val json = Json { ignoreUnknownKeys = true }
         private val ID = Regex("[a-z0-9][a-z0-9-]{0,39}")
 
         /**
+         * The list to show: the one that came with the app ([packed]), or the one downloaded ([kept]) when that is a later
+         * edition, or the same with as many Looks or more. An older download never hides what an update brought.
+         */
+        fun newer(packed: String, kept: String?): String {
+            if (kept == null) return packed
+            val b = runCatching { json.decodeFromString(GalleryIndex.serializer(), kept) }.getOrNull() ?: return packed
+            val a = json.decodeFromString(GalleryIndex.serializer(), packed)
+            return if (b.format == 1 && compareValuesBy(b, a, { it.edition }, { it.looks.size }) >= 0) kept else packed
+        }
+
+        /**
          * The index's Looks that can be used: a sensible id (once), a code that reads as a Look, and a file (if any) named
-         * `<id>.prismlook`. Names and notes are kept short; anything else is skipped rather than failing the gallery.
+         * `<id>.aurixlook`. Names and notes are kept short; anything else is skipped rather than failing the gallery.
          */
         fun parse(text: String, kinds: Map<String, Char>): List<GalleryLook> {
             val index = json.decodeFromString(GalleryIndex.serializer(), text)

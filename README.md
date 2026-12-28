@@ -117,7 +117,7 @@ Big lyrics, music videos and Open Mic, with screens made for a remote. Your phon
 
 | | |
 |---|---|
-| **Make it yours** | Colors, fonts, icons, backgrounds, and layouts for the player and lyrics. Save them as a Vibe, share it, or try one from the community. |
+| **Make it yours** | Colors, fonts, icons, backgrounds, and layouts for the player and lyrics. Save them as a Vibe, share it, or pick one from the Vibe Crate. |
 | **Lock screen player** | Turn it on to see the cover, controls and lyrics on your lock screen. |
 | **Offline** | Download songs with their lyrics and covers. Aurix.Studio can also download songs you'll likely play next, and it plays your own music files. Artist pages work offline too. |
 | **Sound** | Equalizer, headphone correction, even volume between songs, crossfades, speed and pitch, and lossless playback of your own files. |

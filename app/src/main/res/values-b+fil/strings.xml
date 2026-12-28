@@ -72,13 +72,7 @@
     <string name="rename">Palitan ang pangalan</string>
     <string name="you_re_offline">Offline ka</string>
     <string name="couldn_t_reach_github">Hindi maabot ang GitHub</string>
-    <string name="from_the_community">Komunidad</string>
-    <string name="browse_community_looks">Tingnan ang mga Vibes ng komunidad</string>
-    <string name="looks_people_shared_on_github">Mga Vibes na ibinahagi ng iba sa GitHub</string>
-    <string name="the_list_is_downloaded_from_aurix">Dina-download ang listahan mula sa GitHub repository ng Aurix.Studio kapag binuksan mo ito (nakikita ng GitHub ang download, wala nang ibang ipinapadala). Preview muna ang bawat Vibe, at itsura lang ng Aurix.Studio ang kaya nitong baguhin.</string>
-    <string name="couldn_t_load_the_gallery">Hindi ma-load ang gallery</string>
-    <string name="tap_to_try_again">%1$s · i-tap para subukan ulit</string>
-    <string name="no_community_looks_yet_yours_could">Wala pang Vibes mula sa komunidad. Puwedeng ikaw ang mauna.</string>
+    <string name="the_list_is_downloaded_from_aurix">Kasama na ang mga ito sa app. Kapag nag-refresh ka, mada-download ang mas bagong listahan mula sa GitHub repository ng Aurix.Studio (nakikita ng GitHub ang download, wala nang ibang ipinapadala). Preview muna ang bawat Vibe, at itsura lang ng Aurix.Studio ang kaya nitong baguhin.</string>
     <string name="couldn_t_download_that_look">Hindi ma-download ang Vibe na iyan</string>
     <string name="downloading_its_photos">Dina-download ang mga larawan nito…</string>
     <string name="refresh_the_list">I-refresh ang listahan</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">theme preset paper midnight neon soft studio built in kasama na</string>
     <string name="saved_theme_preset_save_rename_duplicate">naka-save theme preset i-save palitan ang pangalan kopya burahin i-share qr code</string>
     <string name="gallery_github_themes_shared_download_others">gallery github themes ibinahagi i-download iba komunidad community</string>
-    <string name="gallery_offline">gallery offline</string>
     <string name="gallery_github_themes">gallery github themes</string>
     <string name="gallery_github_pull_request_contribute_share">gallery github pull request mag-ambag i-share theme</string>
     <string name="camera_theme_share_friend">camera theme i-share kaibigan</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">Credits ng kanta sa menu ng kahit anong kanta</string>
     <string name="see_which_downloads_failed_and_why">Tingnan kung aling mga download ang nabigo, at bakit</string>
     <string name="settings_customize_aurix_looks_your_whole">Mga Setting → Style Studio → Mga Vibes: ang buong itsura mo, naka-save, napapalitan at naibabahagi sa isang tap.</string>
-    <string name="try_aurix_s_own_paper_midnight">Subukan ang mga sa Aurix.Studio: Paper, Midnight, Neon, Soft, Studio at Vinyl</string>
+    <string name="try_aurix_s_own_vibes">Subukan ang mga sa Aurix.Studio: Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">I-save ang sa iyo, i-update ito kapag binago mo, at i-share ito bilang QR code, code o file</string>
-    <string name="browse_looks_people_shared_under_from">Tingnan ang mga Vibes na ibinahagi ng iba, sa Mula sa komunidad</string>
+    <string name="more_in_the_vibe_crate">Maghanap ng iba pang Vibes sa Vibe Crate</string>
     <string name="one_look_by_day_and_another">Isang Vibe sa araw at iba sa gabi, sa pagsikat at paglubog ng araw</string>
     <string name="every_look_page_shows_home_the">Ipinapakita ng bawat page ng itsura ang Home, player at lyrics habang binabago mo sila; binabawi ng I-undo ang isang pagbabago</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up: pindutin nang matagal ang tab ng Mga Setting, o i-on ito sa Mga Vibes, tapos i-tap ang mini player, tab bar, player o isang seksyon sa Home</string>

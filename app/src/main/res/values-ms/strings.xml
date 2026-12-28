@@ -72,13 +72,7 @@
     <string name="rename">Namakan semula</string>
     <string name="you_re_offline">Anda di luar talian</string>
     <string name="couldn_t_reach_github">Tidak dapat menghubungi GitHub</string>
-    <string name="from_the_community">Komuniti</string>
-    <string name="browse_community_looks">Layari Vibes komuniti</string>
-    <string name="looks_people_shared_on_github">Vibes yang dikongsi orang di GitHub</string>
-    <string name="the_list_is_downloaded_from_aurix">Senarai ini dimuat turun daripada repositori GitHub Aurix.Studio apabila anda membukanya (GitHub nampak muat turun itu, tiada apa-apa lagi yang dihantar). Setiap Vibe dipaparkan sebagai pratonton dahulu, dan hanya boleh mengubah rupa Aurix.Studio.</string>
-    <string name="couldn_t_load_the_gallery">Tidak dapat memuatkan galeri</string>
-    <string name="tap_to_try_again">%1$s · ketik untuk mencuba lagi</string>
-    <string name="no_community_looks_yet_yours_could">Belum ada Vibes komuniti. Gaya anda boleh jadi yang pertama.</string>
+    <string name="the_list_is_downloaded_from_aurix">Ini disertakan dengan aplikasi. Muat semula akan memuat turun senarai yang lebih baharu daripada repositori GitHub Aurix.Studio (GitHub nampak muat turun itu, tiada apa-apa lagi yang dihantar). Setiap Vibe dipaparkan sebagai pratonton dahulu, dan hanya boleh mengubah rupa Aurix.Studio.</string>
     <string name="couldn_t_download_that_look">Tidak dapat memuat turun Vibe itu</string>
     <string name="downloading_its_photos">Memuat turun fotonya…</string>
     <string name="refresh_the_list">Muat semula senarai</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">tema pratetap kertas tengah malam neon lembut studio vinil terbina dalam paper midnight soft</string>
     <string name="saved_theme_preset_save_rename_duplicate">disimpan tema pratetap simpan namakan semula salin padam kongsi kod qr</string>
     <string name="gallery_github_themes_shared_download_others">galeri github tema dikongsi muat turun orang lain komuniti</string>
-    <string name="gallery_offline">galeri luar talian</string>
     <string name="gallery_github_themes">galeri github tema</string>
     <string name="gallery_github_pull_request_contribute_share">galeri github pull request sumbang kongsi tema</string>
     <string name="camera_theme_share_friend">kamera tema kongsi rakan</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">Kredit lagu dalam menu mana-mana lagu</string>
     <string name="see_which_downloads_failed_and_why">Lihat muat turun yang gagal, dan sebabnya</string>
     <string name="settings_customize_aurix_looks_your_whole">Tetapan → Style Studio → Vibes: keseluruhan rupa anda, disimpan, ditukar dan dikongsi dengan satu ketikan.</string>
-    <string name="try_aurix_s_own_paper_midnight">Cuba gaya Aurix.Studio sendiri: Kertas, Tengah Malam, Neon, Lembut, Studio dan Vinil</string>
+    <string name="try_aurix_s_own_vibes">Cuba gaya Aurix.Studio sendiri: Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">Simpan gaya anda, kemas kininya apabila anda mengubahnya, dan kongsinya sebagai kod QR, kod atau fail</string>
-    <string name="browse_looks_people_shared_under_from">Layari Vibes yang dikongsi orang, di bawah Daripada komuniti</string>
+    <string name="more_in_the_vibe_crate">Cari lebih banyak Vibes dalam Vibe Crate</string>
     <string name="one_look_by_day_and_another">Satu Vibe pada siang hari dan satu lagi pada malam hari, ketika matahari terbit dan terbenam</string>
     <string name="every_look_page_shows_home_the">Setiap halaman rupa memaparkan Laman Utama, pemain dan lirik semasa anda mengubahnya; Buat asal mengundurkan perubahan</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up: tahan tab Tetapan, atau hidupkannya dalam Vibes, kemudian ketik pemain mini, bar tab, pemain atau bahagian Laman Utama</string>

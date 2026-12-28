@@ -72,13 +72,7 @@
     <string name="rename">إعادة التسمية</string>
     <string name="you_re_offline">أنت غير متصل بالإنترنت</string>
     <string name="couldn_t_reach_github">تعذّر الوصول إلى GitHub</string>
-    <string name="from_the_community">المجتمع</string>
-    <string name="browse_community_looks">تصفّح Vibes المجتمع</string>
-    <string name="looks_people_shared_on_github">Vibes شاركها الناس على GitHub</string>
-    <string name="the_list_is_downloaded_from_aurix">يتم تنزيل القائمة من مستودع Aurix.Studio على GitHub عند فتحها (يرى GitHub عملية التنزيل، ولا يُرسل أي شيء آخر). يظهر كل Vibe كمعاينة أولًا، ولا يمكنه إلا تغيير شكل Aurix.Studio.</string>
-    <string name="couldn_t_load_the_gallery">تعذّر تحميل المعرض</string>
-    <string name="tap_to_try_again">%1$s · انقر للمحاولة مرة أخرى</string>
-    <string name="no_community_looks_yet_yours_could">لا توجد Vibes من المجتمع بعد. قد يكون مظهرك الأول.</string>
+    <string name="the_list_is_downloaded_from_aurix">تأتي هذه مع التطبيق. يؤدي التحديث إلى تنزيل قائمة أحدث من مستودع Aurix.Studio على GitHub (يرى GitHub عملية التنزيل، ولا يُرسل أي شيء آخر). يظهر كل Vibe كمعاينة أولًا، ولا يمكنه إلا تغيير شكل Aurix.Studio.</string>
     <string name="couldn_t_download_that_look">تعذّر تنزيل هذا Vibe</string>
     <string name="downloading_its_photos">جارٍ تنزيل صوره…</string>
     <string name="refresh_the_list">تحديث القائمة</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">سمة إعداد مسبق ورق منتصف الليل نيون هادئ استوديو مدمج paper midnight neon soft studio</string>
     <string name="saved_theme_preset_save_rename_duplicate">محفوظ سمة إعداد مسبق حفظ إعادة تسمية تكرار حذف مشاركة رمز qr</string>
     <string name="gallery_github_themes_shared_download_others">معرض github سمات مشاركة تنزيل آخرون المجتمع</string>
-    <string name="gallery_offline">معرض دون اتصال</string>
     <string name="gallery_github_themes">معرض github سمات</string>
     <string name="gallery_github_pull_request_contribute_share">معرض github طلب سحب مساهمة مشاركة سمة pull request</string>
     <string name="camera_theme_share_friend">كاميرا سمة مشاركة صديق</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">شارة الأغنية في قائمة أي أغنية</string>
     <string name="see_which_downloads_failed_and_why">اعرف أي التنزيلات فشلت، ولماذا</string>
     <string name="settings_customize_aurix_looks_your_whole">الإعدادات ← Style Studio ← Vibes: مظهرك كله، يُحفظ ويُبدَّل ويُشارك بنقرة واحدة.</string>
-    <string name="try_aurix_s_own_paper_midnight">جرّب مظاهر Aurix.Studio: ورق، ومنتصف الليل، ونيون، وهادئ، واستوديو، وفينيل</string>
+    <string name="try_aurix_s_own_vibes">جرّب مظاهر Aurix.Studio: Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">احفظ مظهرك، وحدّثه عندما تغيّره، وشاركه كرمز QR أو رمز أو ملف</string>
-    <string name="browse_looks_people_shared_under_from">تصفّح Vibes شاركها الناس، ضمن «من المجتمع»</string>
+    <string name="more_in_the_vibe_crate">اعثر على المزيد من Vibes في Vibe Crate</string>
     <string name="one_look_by_day_and_another">Vibe في النهار وآخر في الليل، عند الشروق والغروب</string>
     <string name="every_look_page_shows_home_the">كل صفحة مظهر تعرض الرئيسية والمشغّل والكلمات أثناء تغييرها، والتراجع يلغي التغيير</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up: اضغط مطولًا على علامة تبويب الإعدادات، أو فعّله من Vibes، ثم انقر على المشغّل المصغّر أو شريط علامات التبويب أو المشغّل أو قسم في الرئيسية</string>

@@ -47,7 +47,7 @@ class LooksPageTest : ThemeLooksPageHarness() {
     private fun page() = show { LooksPage(0.dp, onSearch = {}) }
 
     private val history = "History and editing"
-    private val groupNames = listOf("Aurix.Studio's Vibes", "Your Vibes", "Community", "Get a Vibe", "Day and night", history)
+    private val groupNames = listOf("Aurix.Studio's Vibes", "Your Vibes", "Vibe Crate", "Get a Vibe", "Day and night", history)
 
     private fun listed() = textsOf(compose.onNodeWithTag(SettingsTags.PAGE_LIST, useUnmergedTree = true).fetchSemanticsNode())
 
@@ -60,7 +60,7 @@ class LooksPageTest : ThemeLooksPageHarness() {
         assertEquals(
             listOf(
                 emptyList(), emptyList(),
-                listOf("Browse community Vibes", "Add your Vibe"),
+                listOf("Refresh the list", "Add your Vibe"),
                 listOf("Scan a Vibe's QR code", "Paste a Vibe code", "Open a Vibe file"),
                 listOf("Change Vibe by time of day"),
                 listOf("Touch Up"),
@@ -73,6 +73,8 @@ class LooksPageTest : ThemeLooksPageHarness() {
         val today = com.aurix.studio.data.looks.Seasons.today()
         val season = com.aurix.studio.data.looks.Seasons.current(today)?.let { BuiltInLooks.of(it.lookId) }
         for (look in BuiltInLooks.all.filter { com.aurix.studio.data.looks.Seasons.shown(it.id, today) && it.id != season?.id }) assertTrue(look.name, look.name in drawn)
+        // The Vibe Crate is open, with nothing to download first.
+        await("the crate") { "Truck Art" in listed() && "Dhaba" in listed() }
         // W7 (1.8.7.6): the season's Look, in its month, is on its own card only, not in the grid as well.
         if (season != null) {
             assertTrue(tr(R.string.for_the_season, season.name) in drawn)

@@ -81,12 +81,21 @@ class StyleStudioTest : ThemeLooksPageHarness() {
         shot("vibe-cards")
     }
 
+    /** The Vibe Crate's cards, as the Vibes page has them. */
+    @Test fun theCratesCards() {
+        container.settings.setThemeMode(ThemeMode.DARK); await { stored.themeMode == ThemeMode.DARK }
+        val crate = kotlinx.coroutines.runBlocking { container.lookGallery.looks() }.map { it.look }
+        assertTrue(crate.map { it.name }.containsAll(listOf("Truck Art", "Phulkari", "Jugnu", "Kohra", "Chai Tapri", "Dhaba")))
+        show { Column { LookGrid(crate.take(6), null, onPick = {}, onMore = null) } }
+        shot("vibe-crate")
+    }
+
     /** Each background in dark and in light, on one sheet, and none of them loud: its page color is what's seen most. */
     @Test fun theBackgrounds() {
         val own = Backdrop.entries.filter { it.kind in VIBE_KINDS }
-        assertEquals(8, own.size)
+        assertEquals(14, own.size)
         val w = 270; val h = 585
-        val sheet = Bitmap.createBitmap(w * 4, h * 4, Bitmap.Config.ARGB_8888)
+        val sheet = Bitmap.createBitmap(w * 7, h * 4, Bitmap.Config.ARGB_8888)
         val on = android.graphics.Canvas(sheet)
         for ((row, dark) in listOf(true, false).withIndex()) own.forEachIndexed { i, b ->
             val one = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
@@ -95,7 +104,7 @@ class StyleStudioTest : ThemeLooksPageHarness() {
             }
             val seen = IntArray(w * h).also { one.getPixels(it, 0, w, 0, 0, w, h) }
             assertTrue("${b.name} draws something", seen.toSet().size > 8)
-            on.drawBitmap(one, (i % 4) * w.toFloat(), (row * 2 + i / 4) * h.toFloat(), null)
+            on.drawBitmap(one, (i % 7) * w.toFloat(), (row * 2 + i / 7) * h.toFloat(), null)
         }
         write("vibe-backgrounds", sheet)
     }

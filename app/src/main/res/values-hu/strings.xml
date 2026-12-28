@@ -72,13 +72,7 @@
     <string name="rename">Átnevezés</string>
     <string name="you_re_offline">Offline vagy</string>
     <string name="couldn_t_reach_github">Nem sikerült elérni a GitHubot</string>
-    <string name="from_the_community">Közösség</string>
-    <string name="browse_community_looks">Közösségi Vibes böngészése</string>
-    <string name="looks_people_shared_on_github">Vibes, amelyeket mások osztottak meg a GitHubon</string>
-    <string name="the_list_is_downloaded_from_aurix">A lista a Aurix.Studio GitHub-tárolójából töltődik le, amikor megnyitod (a GitHub csak a letöltést látja, más nem kerül elküldésre). Minden Vibe először előnézetként jelenik meg, és csak a Aurix.Studio megjelenését változtathatja meg.</string>
-    <string name="couldn_t_load_the_gallery">Nem sikerült betölteni a galériát</string>
-    <string name="tap_to_try_again">%1$s · koppints az újrapróbáláshoz</string>
-    <string name="no_community_looks_yet_yours_could">Még nincsenek közösségi Vibes. A tiéd lehet az első.</string>
+    <string name="the_list_is_downloaded_from_aurix">Ezek az alkalmazással együtt érkeznek. A frissítés újabb listát tölt le a Aurix.Studio GitHub-tárolójából (a GitHub csak a letöltést látja, más nem kerül elküldésre). Minden Vibe először előnézetként jelenik meg, és csak a Aurix.Studio megjelenését változtathatja meg.</string>
     <string name="couldn_t_download_that_look">Nem sikerült letölteni ezt az Vibe</string>
     <string name="downloading_its_photos">Fotók letöltése…</string>
     <string name="refresh_the_list">Lista frissítése</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">téma készlet papír éjfél neon lágy stúdió beépített</string>
     <string name="saved_theme_preset_save_rename_duplicate">mentett téma készlet mentés átnevezés másolat törlés megosztás qr kód</string>
     <string name="gallery_github_themes_shared_download_others">galéria github témák megosztott letöltés mások közösség</string>
-    <string name="gallery_offline">galéria offline</string>
     <string name="gallery_github_themes">galéria github témák</string>
     <string name="gallery_github_pull_request_contribute_share">galéria github pull request hozzájárulás megosztás téma</string>
     <string name="camera_theme_share_friend">kamera téma megosztás barát</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">A dal közreműködői bármely dal menüjében</string>
     <string name="see_which_downloads_failed_and_why">Nézd meg, mely letöltések hiúsultak meg, és miért</string>
     <string name="settings_customize_aurix_looks_your_whole">Beállítások → Style Studio → Vibes: a teljes megjelenésed, egy koppintással mentve, váltva és megosztva.</string>
-    <string name="try_aurix_s_own_paper_midnight">Próbáld ki a Aurix.Studio sajátjait: Papír, Éjfél, Neon, Lágy, Stúdió és Bakelit</string>
+    <string name="try_aurix_s_own_vibes">Próbáld ki a Aurix.Studio sajátjait: Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">Mentsd el a tiédet, frissítsd, amikor módosítod, és oszd meg QR-kódként, kódként vagy fájlként</string>
-    <string name="browse_looks_people_shared_under_from">Böngészd a mások által megosztott Vibes A közösségtől alatt</string>
+    <string name="more_in_the_vibe_crate">További Vibes a Vibe Crate alatt</string>
     <string name="one_look_by_day_and_another">Egy Vibe nappalra, egy másik éjszakára, napkeltekor és napnyugtakor</string>
     <string name="every_look_page_shows_home_the">Minden megjelenési oldal mutatja a kezdőlapot, a lejátszót és a dalszöveget, ahogy módosítod őket; a Visszavonás visszavon egy módosítást</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up: tartsd lenyomva a Beállítások lapot, vagy kapcsold be az Vibes, aztán koppints a minilejátszóra, a lapsávra, a lejátszóra vagy egy kezdőlap-szakaszra</string>

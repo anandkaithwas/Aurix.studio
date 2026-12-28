@@ -72,13 +72,7 @@
     <string name="rename">नाम बदलें</string>
     <string name="you_re_offline">आप ऑफ़लाइन हैं</string>
     <string name="couldn_t_reach_github">GitHub तक नहीं पहुंच सके</string>
-    <string name="from_the_community">कम्युनिटी से</string>
-    <string name="browse_community_looks">कम्युनिटी के Vibes देखें</string>
-    <string name="looks_people_shared_on_github">लोगों के GitHub पर शेयर किए Vibes</string>
-    <string name="the_list_is_downloaded_from_aurix">खोलने पर यह सूची Aurix.Studio की GitHub रिपॉज़िटरी से डाउनलोड होती है (GitHub को सिर्फ़ डाउनलोड दिखता है, और कुछ नहीं भेजा जाता)। हर Vibe पहले प्रीव्यू के रूप में दिखता है, और सिर्फ़ यह बदल सकता है कि Aurix.Studio कैसा दिखे।</string>
-    <string name="couldn_t_load_the_gallery">गैलरी लोड नहीं हो सकी</string>
-    <string name="tap_to_try_again">%1$s · फिर से कोशिश करने के लिए टैप करें</string>
-    <string name="no_community_looks_yet_yours_could">अभी कम्युनिटी का कोई Vibe नहीं है। आपका पहला हो सकता है।</string>
+    <string name="the_list_is_downloaded_from_aurix">ये ऐप के साथ ही आते हैं। रीफ़्रेश करने पर Aurix.Studio की GitHub रिपॉज़िटरी से नई सूची डाउनलोड होती है (GitHub को सिर्फ़ डाउनलोड दिखता है, और कुछ नहीं भेजा जाता)। हर Vibe पहले प्रीव्यू के रूप में दिखता है, और सिर्फ़ यह बदल सकता है कि Aurix.Studio कैसा दिखे।</string>
     <string name="couldn_t_download_that_look">वह Vibe डाउनलोड नहीं हो सका</string>
     <string name="downloading_its_photos">इसकी फ़ोटो डाउनलोड हो रही हैं…</string>
     <string name="refresh_the_list">सूची रीफ़्रेश करें</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">थीम प्रीसेट paper midnight neon soft studio बिल्ट इन</string>
     <string name="saved_theme_preset_save_rename_duplicate">सेव थीम प्रीसेट नाम बदलें डुप्लिकेट मिटाएं शेयर qr कोड</string>
     <string name="gallery_github_themes_shared_download_others">गैलरी github थीम शेयर डाउनलोड दूसरे कम्युनिटी</string>
-    <string name="gallery_offline">गैलरी ऑफ़लाइन</string>
     <string name="gallery_github_themes">गैलरी github थीम</string>
     <string name="gallery_github_pull_request_contribute_share">गैलरी github pull request योगदान शेयर थीम</string>
     <string name="camera_theme_share_friend">कैमरा थीम शेयर दोस्त</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">किसी भी गाने के मेन्यू में गाने के क्रेडिट</string>
     <string name="see_which_downloads_failed_and_why">देखें कि कौन से डाउनलोड नहीं हुए, और क्यों</string>
     <string name="settings_customize_aurix_looks_your_whole">सेटिंग → Style Studio → Vibes: आपका पूरा रूप, एक टैप में सेव, बदलें और शेयर करें।</string>
-    <string name="try_aurix_s_own_paper_midnight">Aurix.Studio के अपने आज़माएं: पेपर, मिडनाइट, नियॉन, सॉफ़्ट, स्टूडियो और विनाइल</string>
+    <string name="try_aurix_s_own_vibes">Aurix.Studio के अपने आज़माएं: Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">अपना सेव करें, बदलने पर अपडेट करें, और QR कोड, कोड या फ़ाइल के रूप में शेयर करें</string>
-    <string name="browse_looks_people_shared_under_from">कम्युनिटी से में लोगों के शेयर किए Vibes देखें</string>
+    <string name="more_in_the_vibe_crate">Vibe Crate में और Vibes देखें</string>
     <string name="one_look_by_day_and_another">दिन में एक Vibe और रात में दूसरा, सूर्योदय और सूर्यास्त पर</string>
     <string name="every_look_page_shows_home_the">हर लुक पेज होम, प्लेयर और बोल को आपके बदलने के साथ दिखाता है; पहले जैसा करें कोई बदलाव वापस लेता है</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up: सेटिंग टैब दबाकर रखें, या Vibes में इसे चालू करें, फिर मिनी प्लेयर, टैब बार, प्लेयर या होम के किसी सेक्शन पर टैप करें</string>

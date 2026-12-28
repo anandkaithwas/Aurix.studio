@@ -72,13 +72,7 @@
     <string name="rename">이름 바꾸기</string>
     <string name="you_re_offline">오프라인 상태예요</string>
     <string name="couldn_t_reach_github">GitHub에 연결할 수 없어요</string>
-    <string name="from_the_community">커뮤니티</string>
-    <string name="browse_community_looks">커뮤니티 Vibes 둘러보기</string>
-    <string name="looks_people_shared_on_github">사람들이 GitHub에 공유한 Vibes</string>
-    <string name="the_list_is_downloaded_from_aurix">목록은 열 때 Aurix.Studio의 GitHub 저장소에서 다운로드돼요(GitHub는 다운로드만 볼 수 있고, 다른 정보는 전송되지 않아요). 각 Vibe은 먼저 미리 보기로 표시되며, Aurix.Studio의 모양만 바꿀 수 있어요.</string>
-    <string name="couldn_t_load_the_gallery">갤러리를 불러올 수 없어요</string>
-    <string name="tap_to_try_again">%1$s · 탭하여 다시 시도</string>
-    <string name="no_community_looks_yet_yours_could">아직 커뮤니티 Vibes이 없어요. 내 룩이 첫 번째가 될 수 있어요.</string>
+    <string name="the_list_is_downloaded_from_aurix">앱에 기본으로 들어 있어요. 새로고침하면 Aurix.Studio의 GitHub 저장소에서 최신 목록을 다운로드해요(GitHub는 다운로드만 볼 수 있고, 다른 정보는 전송되지 않아요). 각 Vibe은 먼저 미리 보기로 표시되며, Aurix.Studio의 모양만 바꿀 수 있어요.</string>
     <string name="couldn_t_download_that_look">Vibe을 다운로드할 수 없어요</string>
     <string name="downloading_its_photos">사진 다운로드 중…</string>
     <string name="refresh_the_list">목록 새로고침</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">테마 프리셋 페이퍼 미드나잇 네온 소프트 스튜디오 기본 제공</string>
     <string name="saved_theme_preset_save_rename_duplicate">저장된 테마 프리셋 저장 이름 바꾸기 복제 삭제 공유 QR 코드</string>
     <string name="gallery_github_themes_shared_download_others">갤러리 깃허브 테마 공유 다운로드 커뮤니티 github</string>
-    <string name="gallery_offline">갤러리 오프라인</string>
     <string name="gallery_github_themes">갤러리 깃허브 테마 github</string>
     <string name="gallery_github_pull_request_contribute_share">갤러리 깃허브 풀 리퀘스트 기여 공유 테마 github</string>
     <string name="camera_theme_share_friend">카메라 테마 공유 친구</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">모든 곡의 메뉴에서 곡 크레딧 보기</string>
     <string name="see_which_downloads_failed_and_why">어떤 다운로드가 왜 실패했는지 확인</string>
     <string name="settings_customize_aurix_looks_your_whole">설정 → Style Studio → Vibes: 전체 모양을 한 번의 탭으로 저장, 전환, 공유해요.</string>
-    <string name="try_aurix_s_own_paper_midnight">Aurix.Studio 기본 룩을 써 보세요: 페이퍼, 미드나잇, 네온, 소프트, 스튜디오, 바이닐</string>
+    <string name="try_aurix_s_own_vibes">Aurix.Studio 기본 룩을 써 보세요: Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">내 룩을 저장하고, 바꾸면 업데이트하고, QR 코드나 코드, 파일로 공유하세요</string>
-    <string name="browse_looks_people_shared_under_from">커뮤니티에서 사람들이 공유한 Vibes을 둘러보세요</string>
+    <string name="more_in_the_vibe_crate">Vibe Crate에서 더 많은 Vibes를 찾아보세요</string>
     <string name="one_look_by_day_and_another">일출과 일몰에 맞춰 낮에는 이 Vibe, 밤에는 저 룩</string>
     <string name="every_look_page_shows_home_the">모든 모양 설정 페이지에서 바꾸는 대로 홈, 플레이어, 가사가 보이고, 실행취소로 되돌릴 수 있어요</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up: 설정 탭을 길게 누르거나 Vibes에서 켠 다음, 미니 플레이어, 탭 바, 플레이어, 홈 섹션을 탭하세요</string>

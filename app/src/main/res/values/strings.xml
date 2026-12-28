@@ -73,13 +73,7 @@
     <string name="rename">Rename</string>
     <string name="you_re_offline">You\'re offline</string>
     <string name="couldn_t_reach_github">Couldn\'t reach GitHub</string>
-    <string name="from_the_community">Community</string>
-    <string name="browse_community_looks">Browse community Vibes</string>
-    <string name="looks_people_shared_on_github">Vibes people shared on GitHub</string>
-    <string name="the_list_is_downloaded_from_aurix">The list is downloaded from Aurix.Studio\'s GitHub repository when you open it (GitHub sees the download, nothing else is sent). Each Vibe shows as a preview first, and can only change how Aurix.Studio looks.</string>
-    <string name="couldn_t_load_the_gallery">Couldn\'t load the gallery</string>
-    <string name="tap_to_try_again">%1$s · tap to try again</string>
-    <string name="no_community_looks_yet_yours_could">No community Vibes yet. Yours could be the first.</string>
+    <string name="the_list_is_downloaded_from_aurix">These come with the app. Refresh downloads a newer list from Aurix.Studio\'s GitHub repository (GitHub sees the download, nothing else is sent). Each Vibe shows as a preview first, and can only change how Aurix.Studio looks.</string>
     <string name="couldn_t_download_that_look">Couldn\'t download that Vibe</string>
     <string name="downloading_its_photos">Downloading its photos…</string>
     <string name="refresh_the_list">Refresh the list</string>
@@ -1346,7 +1340,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">theme preset paper midnight neon soft studio built in</string>
     <string name="saved_theme_preset_save_rename_duplicate">saved theme preset save rename duplicate delete share qr code</string>
     <string name="gallery_github_themes_shared_download_others">gallery github themes shared download others community</string>
-    <string name="gallery_offline">gallery offline</string>
     <string name="gallery_github_themes">gallery github themes</string>
     <string name="gallery_github_pull_request_contribute_share">gallery github pull request contribute share theme</string>
     <string name="camera_theme_share_friend">camera theme share friend</string>
@@ -2630,9 +2623,9 @@
     <string name="song_credits_in_any_song_s">Song credits in any song\'s menu</string>
     <string name="see_which_downloads_failed_and_why">See which downloads failed, and why</string>
     <string name="settings_customize_aurix_looks_your_whole">Settings → Style Studio → Vibes: your whole look, saved, switched and shared in one tap.</string>
-    <string name="try_aurix_s_own_paper_midnight">Try Aurix.Studio\'s own: Paper, Midnight, Neon, Soft, Studio and Vinyl</string>
+    <string name="try_aurix_s_own_vibes">Try Aurix.Studio\'s own: Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">Save yours, update it when you change it, and share it as a QR code, a code or a file</string>
-    <string name="browse_looks_people_shared_under_from">Browse Vibes people shared, under From the community</string>
+    <string name="more_in_the_vibe_crate">Find more Vibes in the Vibe Crate</string>
     <string name="one_look_by_day_and_another">One Vibe by day and another by night, at sunrise and sunset</string>
     <string name="every_look_page_shows_home_the">Every look page shows Home, the player and lyrics as you change them; Undo takes a change back</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up: hold the Settings tab, or turn it on in Vibes, then tap the mini player, tab bar, player or a Home section</string>
@@ -5625,4 +5618,11 @@
     <string name="vibe_mehfil" translatable="false">Mehfil</string>
     <string name="vibe_akhada" translatable="false">Akhada</string>
     <string name="vibe_lights_out" translatable="false">Lights Out</string>
+    <string name="vibe_truck_art" translatable="false">Truck Art</string>
+    <string name="vibe_phulkari" translatable="false">Phulkari</string>
+    <string name="vibe_jugnu" translatable="false">Jugnu</string>
+    <string name="vibe_kohra" translatable="false">Kohra</string>
+    <string name="vibe_chai_tapri" translatable="false">Chai Tapri</string>
+    <string name="vibe_dhaba" translatable="false">Dhaba</string>
+    <string name="vibe_crate" translatable="false">Vibe Crate</string>
 </resources>

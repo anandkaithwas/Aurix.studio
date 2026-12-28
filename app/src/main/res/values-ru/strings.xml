@@ -72,13 +72,7 @@
     <string name="rename">Переименовать</string>
     <string name="you_re_offline">Нет подключения к интернету</string>
     <string name="couldn_t_reach_github">Не удалось подключиться к GitHub</string>
-    <string name="from_the_community">Сообщество</string>
-    <string name="browse_community_looks">Vibes от сообщества</string>
-    <string name="looks_people_shared_on_github">Vibes, которыми поделились на GitHub</string>
-    <string name="the_list_is_downloaded_from_aurix">Список скачивается из репозитория Aurix.Studio на GitHub, когда ты его открываешь (GitHub видит только загрузку, больше ничего не отправляется). Каждый Vibe сначала показывается как превью и может менять только внешний вид Aurix.Studio.</string>
-    <string name="couldn_t_load_the_gallery">Не удалось загрузить галерею</string>
-    <string name="tap_to_try_again">%1$s · нажми, чтобы повторить</string>
-    <string name="no_community_looks_yet_yours_could">Vibes от сообщества пока нет. Твой может стать первым.</string>
+    <string name="the_list_is_downloaded_from_aurix">Они уже есть в приложении. При обновлении скачивается более новый список из репозитория Aurix.Studio на GitHub (GitHub видит только загрузку, больше ничего не отправляется). Каждый Vibe сначала показывается как превью и может менять только внешний вид Aurix.Studio.</string>
     <string name="couldn_t_download_that_look">Не удалось скачать этот Vibe</string>
     <string name="downloading_its_photos">Скачиваем фото…</string>
     <string name="refresh_the_list">Обновить список</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">тема пресет бумага полночь неон мягкий студия встроенные</string>
     <string name="saved_theme_preset_save_rename_duplicate">сохранённые тема пресет сохранить переименовать дублировать удалить поделиться qr-код</string>
     <string name="gallery_github_themes_shared_download_others">галерея github темы общие скачать чужие сообщество</string>
-    <string name="gallery_offline">галерея офлайн</string>
     <string name="gallery_github_themes">галерея github темы</string>
     <string name="gallery_github_pull_request_contribute_share">галерея github pull request внести вклад поделиться тема</string>
     <string name="camera_theme_share_friend">камера тема поделиться друг</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">Авторы песни — в меню любой песни</string>
     <string name="see_which_downloads_failed_and_why">Смотри, какие загрузки не удались и почему</string>
     <string name="settings_customize_aurix_looks_your_whole">Настройки → Style Studio → Vibes: весь твой вид — сохраняй, переключай и делись одним нажатием.</string>
-    <string name="try_aurix_s_own_paper_midnight">Попробуй стили Aurix.Studio: «Бумага», «Полночь», «Неон», «Мягкий», «Студия» и «Винил»</string>
+    <string name="try_aurix_s_own_vibes">Попробуй стили Aurix.Studio: Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">Сохрани свой, обновляй его, когда меняешь, и делись им как QR-кодом, кодом или файлом</string>
-    <string name="browse_looks_people_shared_under_from">Смотри Vibes, которыми поделились другие, в разделе «От сообщества»</string>
+    <string name="more_in_the_vibe_crate">Больше Vibes — в Vibe Crate</string>
     <string name="one_look_by_day_and_another">Один Vibe днём, другой ночью — на восходе и закате</string>
     <string name="every_look_page_shows_home_the">Каждая страница оформления показывает главную, плеер и текст по мере изменений; «Отменить» возвращает изменение</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up: удерживай вкладку «Настройки» или включи её в разделе «Vibes», а затем нажимай на мини-плеер, панель вкладок, плеер или раздел главной</string>

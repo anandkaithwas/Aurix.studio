@@ -311,9 +311,9 @@ const val V1_8_9 = 71
             V1_7_3, AurixIcons.Looks, tr(R.string.looks),
             tr(R.string.settings_customize_aurix_looks_your_whole),
             listOf(
-                tr(R.string.try_aurix_s_own_paper_midnight),
+                tr(R.string.try_aurix_s_own_vibes),
                 tr(R.string.save_yours_update_it_when_you),
-                tr(R.string.browse_looks_people_shared_under_from),
+                tr(R.string.more_in_the_vibe_crate),
                 tr(R.string.one_look_by_day_and_another),
                 tr(R.string.every_look_page_shows_home_the),
                 tr(R.string.customize_by_tapping_hold_the_settings),

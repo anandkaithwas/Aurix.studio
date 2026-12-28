@@ -72,13 +72,7 @@
     <string name="rename">Redenumește</string>
     <string name="you_re_offline">Ești offline</string>
     <string name="couldn_t_reach_github">GitHub nu a putut fi accesat</string>
-    <string name="from_the_community">Comunitate</string>
-    <string name="browse_community_looks">Răsfoiește Vibes-urile comunității</string>
-    <string name="looks_people_shared_on_github">Vibes-uri distribuite de alții pe GitHub</string>
-    <string name="the_list_is_downloaded_from_aurix">Lista se descarcă din depozitul GitHub al Aurix.Studio când o deschizi (GitHub vede descărcarea, nu se trimite nimic altceva). Fiecare Vibe apare întâi ca previzualizare și poate schimba doar cum arată Aurix.Studio.</string>
-    <string name="couldn_t_load_the_gallery">Galeria nu s-a putut încărca</string>
-    <string name="tap_to_try_again">%1$s · atinge ca să încerci din nou</string>
-    <string name="no_community_looks_yet_yours_could">Încă nu există Vibes-uri ale comunității. Al tău poate fi primul.</string>
+    <string name="the_list_is_downloaded_from_aurix">Acestea vin odată cu aplicația. Reîmprospătarea descarcă o listă mai nouă din depozitul GitHub al Aurix.Studio (GitHub vede descărcarea, nu se trimite nimic altceva). Fiecare Vibe apare întâi ca previzualizare și poate schimba doar cum arată Aurix.Studio.</string>
     <string name="couldn_t_download_that_look">Vibe-ul nu s-a putut descărca</string>
     <string name="downloading_its_photos">Se descarcă fotografiile…</string>
     <string name="refresh_the_list">Reîmprospătează lista</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">temă presetare hârtie miezul nopții neon delicat studio integrat</string>
     <string name="saved_theme_preset_save_rename_duplicate">salvate temă presetare salvează redenumește duplică șterge distribuie cod qr</string>
     <string name="gallery_github_themes_shared_download_others">galerie github teme distribuite descarcă alții comunitate</string>
-    <string name="gallery_offline">galerie offline</string>
     <string name="gallery_github_themes">galerie github teme</string>
     <string name="gallery_github_pull_request_contribute_share">galerie github pull request contribuie distribuie temă</string>
     <string name="camera_theme_share_friend">cameră temă distribuie prieten</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">Creditele melodiei în meniul oricărei melodii</string>
     <string name="see_which_downloads_failed_and_why">Vezi ce descărcări au eșuat și de ce</string>
     <string name="settings_customize_aurix_looks_your_whole">Setări → Style Studio → Vibes-uri: tot aspectul tău, salvat, schimbat și distribuit dintr-o atingere.</string>
-    <string name="try_aurix_s_own_paper_midnight">Încearcă-le pe cele Aurix.Studio: Hârtie, Miezul nopții, Neon, Delicat, Studio și Vinil</string>
+    <string name="try_aurix_s_own_vibes">Încearcă-le pe cele Aurix.Studio: Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">Salvează-l pe al tău, actualizează-l când îl schimbi și distribuie-l ca un cod QR, un cod sau un fișier</string>
-    <string name="browse_looks_people_shared_under_from">Răsfoiește Vibes-urile distribuite de alții, la De la comunitate</string>
+    <string name="more_in_the_vibe_crate">Găsește mai multe Vibes în Vibe Crate</string>
     <string name="one_look_by_day_and_another">Un Vibe ziua și altul noaptea, la răsărit și la apus</string>
     <string name="every_look_page_shows_home_the">Fiecare pagină de aspect arată Acasă, playerul și versurile pe măsură ce le schimbi; Anulează retrage o modificare</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up: ține apăsat pe fila Setări sau pornește opțiunea în Vibes-uri, apoi atinge mini playerul, bara de file, playerul sau o secțiune Acasă</string>

@@ -17,7 +17,7 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /*
- * Aurix.Studio's own backgrounds, one for each of its Vibes ([com.aurix.studio.data.looks.BuiltInLooks]): the studio at
+ * Aurix.Studio's own backgrounds, one for each of its Vibes ([com.aurix.studio.data.looks.BuiltInLooks], and the Vibe Crate's in themes/): the studio at
  * night and its tape room, and the places its music comes from. Flat shapes in a few inks, strongest at the top, where a
  * page has its title and not its lists. Each has a dark and a light palette: the page, then three inks.
  */
@@ -26,10 +26,11 @@ import kotlin.random.Random
 internal val VIBE_KINDS = setOf(
     BackdropKind.SKYLINE, BackdropKind.REELS, BackdropKind.GHAT, BackdropKind.SARSON,
     BackdropKind.GARLAND, BackdropKind.SAWAN, BackdropKind.JAALI, BackdropKind.AKHADA,
+    BackdropKind.TRUCK_ART, BackdropKind.PHULKARI, BackdropKind.JUGNU, BackdropKind.KOHRA, BackdropKind.CHAI_TAPRI, BackdropKind.DHABA,
 )
 
-/** The ones with something that moves: the rain falls, the river's light drifts. */
-internal val VIBE_MOVING = setOf(BackdropKind.GHAT, BackdropKind.SAWAN)
+/** The ones with something that moves: the rain falls, the river's light drifts, the fireflies come and go. */
+internal val VIBE_MOVING = setOf(BackdropKind.GHAT, BackdropKind.SAWAN, BackdropKind.JUGNU)
 
 /** Draws one of [VIBE_KINDS] at animation time [t] (0..1), always the same but for what moves. */
 internal fun DrawScope.vibeDesign(kind: BackdropKind, colors: List<Color>, dark: Boolean, t: Float, density: Float) {
@@ -47,6 +48,12 @@ internal fun DrawScope.vibeDesign(kind: BackdropKind, colors: List<Color>, dark:
         BackdropKind.SAWAN -> sawan(r, a, b, c, t, d)
         BackdropKind.JAALI -> jaali(a, b, c, d)
         BackdropKind.AKHADA -> akhada(r, a, b, c, d)
+        BackdropKind.TRUCK_ART -> truckArt(a, b, c, d)
+        BackdropKind.PHULKARI -> phulkari(a, b, c)
+        BackdropKind.JUGNU -> jugnu(r, base, a, b, c, t, d)
+        BackdropKind.KOHRA -> kohra(r, base, a, b, c, d)
+        BackdropKind.CHAI_TAPRI -> chaiTapri(base, a, b, c, d)
+        BackdropKind.DHABA -> dhaba(base, a, b, c, d)
         else -> {}
     }
 }
@@ -279,5 +286,213 @@ private fun DrawScope.akhada(r: Random, clay: Color, ridge: Color, chalk: Color,
     repeat(150) {
         val y = r.nextFloat(); val s = (0.8f + r.nextFloat() * 1.6f) * d
         drawRoundRect(chalk.copy(alpha = 0.30f * (1f - y * 0.8f)), Offset(r.nextFloat() * w, y * h), Size(s, s), CornerRadius(s / 2))
+    }
+}
+
+/** Truck Art: a lorry's painted board, a great flower on it and scallops along its top. */
+private fun DrawScope.truckArt(pink: Color, yellow: Color, teal: Color, d: Float) {
+    val w = size.width; val h = size.height
+    light(teal, 0.35f, Offset(w * 0.75f, h * 0.14f), w * 0.8f)
+    fun flower(at: Offset, s: Float, petals: Int, alpha: Float) {
+        fun ring(n: Int, long: Float, wide: Float, turn: Float, ink: Color) {
+            for (k in 0 until n) {
+                val an = turn + k * 2f * PI.toFloat() / n
+                val ux = cos(an); val uy = sin(an)
+                fun p(along: Float, side: Float) = Offset(at.x + ux * along - uy * side, at.y + uy * along + ux * side)
+                val tip = p(long, 0f); val l = p(long * 0.62f, wide); val m = p(long * 0.62f, -wide)
+                drawPath(Path().apply { moveTo(at.x, at.y); quadraticTo(l.x, l.y, tip.x, tip.y); quadraticTo(m.x, m.y, at.x, at.y); close() }, ink.copy(alpha = alpha))
+            }
+        }
+        ring(petals, s, s * 0.30f, 0f, pink)
+        ring(petals, s * 0.80f, s * 0.20f, PI.toFloat() / petals, yellow)
+        ring(petals, s * 0.52f, s * 0.15f, 0f, teal)
+        drawCircle(yellow.copy(alpha = alpha), s * 0.17f, at)
+        drawCircle(pink.copy(alpha = alpha), s * 0.09f, at)
+        // Dots round it, one off each petal.
+        for (k in 0 until petals * 2) {
+            val an = k * PI.toFloat() / petals
+            drawCircle((if (k % 2 == 0) teal else yellow).copy(alpha = alpha), s * 0.035f, Offset(at.x + cos(an) * s * 1.13f, at.y + sin(an) * s * 1.13f))
+        }
+    }
+    flower(Offset(w * 0.78f, h * 0.18f), w * 0.27f, 12, 0.92f)
+    flower(Offset(w * 0.15f, h * 0.27f), w * 0.105f, 8, 0.70f)
+    // The scallops over it all, as on the board over a cab.
+    val n = 9; val s = w / n / 2f
+    for (k in 0 until n) {
+        val at = Offset(s + k * s * 2f, h * 0.012f)
+        drawCircle(teal, s, at); drawCircle(yellow, s * 0.72f, at); drawCircle(pink, s * 0.42f, at)
+    }
+    drawRect(pink, Offset.Zero, Size(w, h * 0.012f))
+    // A painted chain under it, nearly gone where the lists are.
+    val y = h * 0.40f; val q = w / 34f
+    for (k in 0..11) {
+        val x = w * (k + 0.5f) / 12f
+        drawPath(Path().apply { moveTo(x, y - q); lineTo(x + q, y); lineTo(x, y + q); lineTo(x - q, y); close() }, (if (k % 2 == 0) pink else yellow).copy(alpha = 0.34f), style = Stroke(1.6f * d))
+    }
+}
+
+/** Phulkari: diamonds of floss, each quarter stitched the other way so it catches the light. */
+private fun DrawScope.phulkari(rose: Color, orange: Color, gold: Color) {
+    val w = size.width; val h = size.height
+    val cell = w / 5f; val inks = listOf(rose, gold, orange)
+    var row = 0
+    while (row * cell * 0.5f < h + cell) {
+        val y = row * cell * 0.5f
+        val fade = (1f - y / (h * 0.55f)).coerceIn(0.13f, 1f)
+        val stitches = Path()
+        val from = if (row % 2 == 0) 0f else cell / 2
+        for (col in 0..5) {
+            val x = from + col * cell
+            // Four small diamonds make the large one.
+            for (k in 0 until 4) {
+                val q = cell * 0.225f
+                val cx = x + (if (k == 0) -q else if (k == 1) q else 0f); val cy = y + (if (k == 2) -q else if (k == 3) q else 0f)
+                val half = cell * 0.195f; val lines = 6
+                for (i in -lines..lines) {
+                    val off = half * i / lines; val long = half - kotlin.math.abs(off)
+                    if (k < 2) { stitches.moveTo(cx - long, cy + off); stitches.lineTo(cx + long, cy + off) } else { stitches.moveTo(cx + off, cy - long); stitches.lineTo(cx + off, cy + long) }
+                }
+            }
+        }
+        drawPath(stitches, inks[row % 3].copy(alpha = 0.85f * fade), style = Stroke(w * 0.0042f, cap = StrokeCap.Round))
+        row++
+    }
+    light(gold, 0.16f, Offset(w * 0.8f, 0f), w * 0.8f)
+}
+
+/** Jugnu: fireflies over the tall grass, each with its own slow light. */
+private fun DrawScope.jugnu(r: Random, base: Color, glow: Color, grass: Color, haze: Color, t: Float, d: Float) {
+    val w = size.width; val h = size.height
+    val ground = h * 0.36f
+    light(haze, 0.95f, Offset(w * 0.55f, ground), w * 0.95f)
+    // Trees far off, then the grass in front of them.
+    for (k in 0..9) drawCircle(lerp(base, grass, 0.55f), w * (0.05f + r.nextFloat() * 0.06f), Offset(w * k / 9f, ground - h * 0.012f))
+    drawRect(Brush.verticalGradient(0f to grass, 0.45f to lerp(grass, base, 0.75f), 1f to base, startY = ground, endY = h), Offset(0f, ground), Size(w, h - ground))
+    repeat(70) {
+        val x = r.nextFloat() * w; val long = h * (0.03f + r.nextFloat() * 0.075f); val lean = (r.nextFloat() - 0.5f) * w * 0.09f
+        drawPath(Path().apply { moveTo(x, ground + 2 * d); quadraticTo(x, ground - long * 0.6f, x + lean, ground - long) }, grass, style = Stroke((1.2f + r.nextFloat() * 1.4f) * d, cap = StrokeCap.Round))
+    }
+    val turn = 2f * PI.toFloat()
+    repeat(30) {
+        val x = r.nextFloat() * w; val y = h * (0.03f + r.nextFloat() * 0.40f)
+        val phase = r.nextFloat(); val times = 1 + r.nextInt(3); val wide = (6f + r.nextFloat() * 12f) * d; val s = (1.5f + r.nextFloat() * 1.7f) * d
+        // Whole turns only, so the loop has no seam.
+        val on = 0.5f + 0.5f * sin((t * times + phase) * turn)
+        val at = Offset(x + cos((t + phase) * turn) * wide, y + sin((t + phase) * 2f * turn) * wide * 0.4f)
+        drawCircle(glow.copy(alpha = 0.07f + 0.07f * on), s * 6f, at)
+        drawCircle(glow.copy(alpha = 0.10f + 0.20f * on), s * 2.8f, at)
+        drawCircle(glow.copy(alpha = 0.30f + 0.70f * on), s, at)
+    }
+}
+
+/** Kohra: rows of trees going into the fog, and a sun that hardly gets through. */
+private fun DrawScope.kohra(r: Random, base: Color, near: Color, far: Color, sun: Color, d: Float) {
+    val w = size.width; val h = size.height
+    val at = Offset(w * 0.72f, h * 0.12f)
+    light(sun, 0.55f, at, w * 0.50f)
+    drawCircle(sun.copy(alpha = 0.80f), w * 0.075f, at)
+    for (row in 0..2) {
+        val foot = h * (0.23f + row * 0.075f)
+        val ink = lerp(base, lerp(far, near, row / 2f), 0.38f + row * 0.24f)
+        val n = 11 - row * 3; val tall = h * (0.060f + row * 0.032f)
+        for (k in 0..n) {
+            val x = w * (k + (r.nextFloat() - 0.5f) * 0.8f) / n; val high = tall * (0.65f + r.nextFloat() * 0.5f)
+            // Poplars, and here and there a round one.
+            val wide = if (r.nextFloat() < 0.7f) high * 0.24f else high * 0.62f
+            drawLine(ink, Offset(x, foot), Offset(x, foot - high * 0.5f), (1f + row * 0.7f) * d)
+            drawOval(ink, Offset(x - wide / 2, foot - high), Size(wide, high * 0.86f))
+        }
+        // The fog lies at each row's foot.
+        val top = foot - tall * 0.75f; val end = foot + h * 0.02f
+        drawRect(Brush.verticalGradient(listOf(base.copy(alpha = 0f), base), top, end), Offset(0f, top), Size(w, end - top))
+    }
+    // Two birds.
+    for ((x, y, s) in listOf(Triple(0.30f, 0.085f, 0.022f), Triple(0.385f, 0.110f, 0.015f))) drawPath(Path().apply {
+        moveTo(w * (x - s), h * y - w * s * 0.35f); quadraticTo(w * (x - s * 0.4f), h * y - w * s * 0.55f, w * x, h * y); quadraticTo(w * (x + s * 0.4f), h * y - w * s * 0.55f, w * (x + s), h * y - w * s * 0.35f)
+    }, near, style = Stroke(1.5f * d, cap = StrokeCap.Round))
+}
+
+/** Chai Tapri: two clay cups on the stall's shelf, their steam, and the rings they leave. */
+private fun DrawScope.chaiTapri(base: Color, clay: Color, steam: Color, chai: Color, d: Float) {
+    val w = size.width; val h = size.height
+    val shelf = h * 0.335f
+    light(clay, 0.28f, Offset(w * 0.72f, h * 0.20f), w * 0.75f)
+    fun cup(x: Float, s: Float) {
+        val top = shelf - s * 1.05f
+        // Steam first, behind the rim.
+        for (k in -1..1) {
+            val sx = x + k * s * 0.27f; val up = s * (0.85f + 0.35f * (1 - k * k))
+            drawPath(Path().apply {
+                moveTo(sx, top - s * 0.10f)
+                cubicTo(sx + s * 0.24f, top - up * 0.35f, sx - s * 0.24f, top - up * 0.65f, sx + s * 0.06f, top - up)
+            }, steam.copy(alpha = 0.50f), style = Stroke(s * 0.045f, cap = StrokeCap.Round))
+        }
+        drawPath(Path().apply {
+            moveTo(x - s * 0.50f, top); lineTo(x - s * 0.31f, shelf - s * 0.05f); quadraticTo(x, shelf + s * 0.06f, x + s * 0.31f, shelf - s * 0.05f); lineTo(x + s * 0.50f, top); close()
+        }, clay)
+        // The potter's turns.
+        for (k in 1..3) {
+            val y = top + s * 0.25f * k; val half = s * (0.50f - 0.047f * k)
+            drawPath(Path().apply { moveTo(x - half, y); quadraticTo(x, y + s * 0.12f, x + half, y) }, lerp(clay, Color.Black, 0.22f).copy(alpha = 0.55f), style = Stroke(s * 0.022f))
+        }
+        drawOval(lerp(clay, Color.White, 0.22f), Offset(x - s * 0.53f, top - s * 0.13f), Size(s * 1.06f, s * 0.26f))
+        drawOval(chai, Offset(x - s * 0.43f, top - s * 0.085f), Size(s * 0.86f, s * 0.19f))
+    }
+    drawRect(lerp(base, clay, 0.38f), Offset(0f, shelf - h * 0.004f), Size(w, h * 0.010f))
+    cup(w * 0.55f, w * 0.18f); cup(w * 0.80f, w * 0.26f)
+    // The checked cloth hanging from the shelf.
+    val q = w / 18f
+    for (row in 0..2) for (col in 0 until 18) if ((row + col) % 2 == 0) drawRect(clay.copy(alpha = 0.20f - row * 0.055f), Offset(col * q, shelf + h * 0.006f + row * q), Size(q, q))
+    for ((x, y, s) in listOf(Triple(0.16f, 0.60f, 0.13f), Triple(0.27f, 0.655f, 0.13f), Triple(0.86f, 0.86f, 0.16f))) {
+        drawCircle(chai.copy(alpha = 0.13f), w * s, Offset(w * x, h * y), style = Stroke(3.5f * d)); drawCircle(chai.copy(alpha = 0.08f), w * s * 0.93f, Offset(w * x, h * y), style = Stroke(1.2f * d))
+    }
+}
+
+/** Dhaba: the highway at night, bulbs strung over the yard and a neon arrow that says stop here. */
+private fun DrawScope.dhaba(base: Color, neon: Color, road: Color, bulb: Color, d: Float) {
+    val w = size.width; val h = size.height
+    val far = Offset(w * 0.24f, h * 0.31f)
+    light(neon, 0.30f, Offset(w * 0.74f, h * 0.18f), w * 0.70f)
+    light(bulb, 0.22f, far, w * 0.45f)
+    // The road, its line broken up and longer toward you.
+    drawPath(Path().apply { moveTo(far.x - w * 0.008f, far.y); lineTo(far.x + w * 0.008f, far.y); lineTo(w * 1.05f, h); lineTo(-w * 0.15f, h); close() }, road)
+    drawRect(road, Offset(0f, far.y - 1f * d), Size(w, 2f * d))
+    val foot = Offset(w * 0.45f, h)
+    var q = 0.03f
+    while (q < 1f) {
+        val e = (q + 0.02f + q * 0.10f).coerceAtMost(1f)
+        drawLine(bulb.copy(alpha = 0.55f - 0.38f * q), Offset(far.x + (foot.x - far.x) * q, far.y + (foot.y - far.y) * q), Offset(far.x + (foot.x - far.x) * e, far.y + (foot.y - far.y) * e), (1f + 6f * q) * d)
+        q = e + 0.03f + q * 0.14f
+    }
+    // Somebody's tail lights.
+    for (x in listOf(0.252f, 0.276f)) { drawCircle(neon.copy(alpha = 0.30f), 5f * d, Offset(w * x, h * 0.328f)); drawCircle(neon, 1.8f * d, Offset(w * x, h * 0.328f)) }
+    // Neon: the same line three times, wide and faint to thin and white-hot.
+    fun tube(p: Path, ink: Color) {
+        drawPath(p, ink.copy(alpha = 0.16f), style = Stroke(13f * d, cap = StrokeCap.Round))
+        drawPath(p, ink.copy(alpha = 0.90f), style = Stroke(4.2f * d, cap = StrokeCap.Round))
+        drawPath(p, lerp(ink, Color.White, 0.65f), style = Stroke(1.4f * d, cap = StrokeCap.Round))
+    }
+    val x0 = w * 0.56f; val x1 = w * 0.93f; val y0 = h * 0.125f; val y1 = h * 0.225f; val k = w * 0.045f
+    tube(Path().apply {
+        moveTo(x0 + k, y0); lineTo(x1 - k, y0); quadraticTo(x1, y0, x1, y0 + k); lineTo(x1, y1 - k); quadraticTo(x1, y1, x1 - k, y1)
+        lineTo(x0 + k, y1); quadraticTo(x0, y1, x0, y1 - k); lineTo(x0, y0 + k); quadraticTo(x0, y0, x0 + k, y0)
+    }, neon)
+    // On the sign, a note; beside it, the arrow round to the door.
+    val mid = (y0 + y1) / 2
+    tube(Path().apply { moveTo(w * 0.725f, mid + h * 0.018f); lineTo(w * 0.725f, mid - h * 0.026f); lineTo(w * 0.795f, mid - h * 0.032f); lineTo(w * 0.795f, mid + h * 0.012f) }, bulb)
+    for ((x, y) in listOf(w * 0.709f to mid + h * 0.018f, w * 0.779f to mid + h * 0.012f)) { drawCircle(bulb.copy(alpha = 0.18f), w * 0.034f, Offset(x, y)); drawCircle(bulb, w * 0.018f, Offset(x, y)) }
+    tube(Path().apply {
+        moveTo(w * 0.80f, y1 + h * 0.022f); quadraticTo(w * 0.80f, y1 + h * 0.052f, w * 0.66f, y1 + h * 0.052f)
+        moveTo(w * 0.70f, y1 + h * 0.036f); lineTo(w * 0.655f, y1 + h * 0.052f); lineTo(w * 0.70f, y1 + h * 0.068f)
+    }, neon)
+    // Two strings of bulbs across the top.
+    for ((from, to, sag) in listOf(Triple(Offset(-w * 0.02f, h * 0.030f), Offset(w * 0.52f, h * 0.022f), h * 0.050f), Triple(Offset(w * 0.52f, h * 0.022f), Offset(w * 1.02f, h * 0.040f), h * 0.042f))) {
+        val m = Offset((from.x + to.x) / 2, (from.y + to.y) / 2 + sag * 2)
+        drawPath(Path().apply { moveTo(from.x, from.y); quadraticTo(m.x, m.y, to.x, to.y) }, lerp(road, bulb, 0.30f), style = Stroke(1.2f * d))
+        for (i in 1..8) {
+            val s = i / 9f; val o = 1 - s
+            val at = Offset(o * o * from.x + 2 * o * s * m.x + s * s * to.x, o * o * from.y + 2 * o * s * m.y + s * s * to.y + 4f * d)
+            drawCircle(bulb.copy(alpha = 0.14f), 10f * d, at); drawCircle(bulb.copy(alpha = 0.30f), 5.5f * d, at); drawCircle(lerp(bulb, Color.White, 0.35f), 2.8f * d, at)
+        }
     }
 }

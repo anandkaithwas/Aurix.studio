@@ -72,13 +72,7 @@
     <string name="rename">Μετονομασία</string>
     <string name="you_re_offline">Είσαι εκτός σύνδεσης</string>
     <string name="couldn_t_reach_github">Δεν ήταν δυνατή η σύνδεση με το GitHub</string>
-    <string name="from_the_community">Κοινότητα</string>
-    <string name="browse_community_looks">Περιήγηση στα Vibes της κοινότητας</string>
-    <string name="looks_people_shared_on_github">Vibes που μοιράστηκαν χρήστες στο GitHub</string>
-    <string name="the_list_is_downloaded_from_aurix">Η λίστα κατεβαίνει από το αποθετήριο του Aurix.Studio στο GitHub όταν την ανοίγεις (το GitHub βλέπει τη λήψη, τίποτα άλλο δεν στέλνεται). Κάθε Vibe εμφανίζεται πρώτα ως προεπισκόπηση και μπορεί να αλλάξει μόνο την εμφάνιση του Aurix.Studio.</string>
-    <string name="couldn_t_load_the_gallery">Δεν ήταν δυνατή η φόρτωση της συλλογής</string>
-    <string name="tap_to_try_again">%1$s · πάτα για να ξαναδοκιμάσεις</string>
-    <string name="no_community_looks_yet_yours_could">Δεν υπάρχουν ακόμα Vibes της κοινότητας. Το δικό σου μπορεί να είναι το πρώτο.</string>
+    <string name="the_list_is_downloaded_from_aurix">Αυτά έρχονται μαζί με την εφαρμογή. Η ανανέωση κατεβάζει νεότερη λίστα από το αποθετήριο του Aurix.Studio στο GitHub (το GitHub βλέπει τη λήψη, τίποτα άλλο δεν στέλνεται). Κάθε Vibe εμφανίζεται πρώτα ως προεπισκόπηση και μπορεί να αλλάξει μόνο την εμφάνιση του Aurix.Studio.</string>
     <string name="couldn_t_download_that_look">Δεν ήταν δυνατή η λήψη αυτού του Vibe</string>
     <string name="downloading_its_photos">Λήψη των φωτογραφιών του…</string>
     <string name="refresh_the_list">Ανανέωση της λίστας</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">θέμα προρύθμιση χαρτί μεσάνυχτα νέον απαλό στούντιο ενσωματωμένα</string>
     <string name="saved_theme_preset_save_rename_duplicate">αποθηκευμένο θέμα προρύθμιση αποθήκευση μετονομασία αντίγραφο διαγραφή κοινοποίηση κωδικός qr</string>
     <string name="gallery_github_themes_shared_download_others">συλλογή github θέματα κοινόχρηστα λήψη άλλων κοινότητα</string>
-    <string name="gallery_offline">συλλογή εκτός σύνδεσης</string>
     <string name="gallery_github_themes">συλλογή github θέματα</string>
     <string name="gallery_github_pull_request_contribute_share">συλλογή github pull request συνεισφορά κοινοποίηση θέμα</string>
     <string name="camera_theme_share_friend">κάμερα θέμα κοινοποίηση φίλος</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">Συντελεστές τραγουδιού στο μενού κάθε τραγουδιού</string>
     <string name="see_which_downloads_failed_and_why">Δες ποιες λήψεις απέτυχαν και γιατί</string>
     <string name="settings_customize_aurix_looks_your_whole">Ρυθμίσεις → Style Studio → Vibes: όλη η εμφάνισή σου, αποθηκευμένη, εναλλασσόμενη και κοινοποιημένη με ένα πάτημα.</string>
-    <string name="try_aurix_s_own_paper_midnight">Δοκίμασε τα στυλ του Aurix.Studio: Χαρτί, Μεσάνυχτα, Νέον, Απαλό, Στούντιο και Βινύλιο</string>
+    <string name="try_aurix_s_own_vibes">Δοκίμασε τα στυλ του Aurix.Studio: Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">Αποθήκευσε το δικό σου, ενημέρωσέ το όταν το αλλάζεις και μοιράσου το ως κωδικό QR, κωδικό ή αρχείο</string>
-    <string name="browse_looks_people_shared_under_from">Δες Vibes που μοιράστηκαν άλλοι, στο Από την κοινότητα</string>
+    <string name="more_in_the_vibe_crate">Βρες κι άλλα Vibes στο Vibe Crate</string>
     <string name="one_look_by_day_and_another">Ένα Vibe τη μέρα και άλλο τη νύχτα, με την ανατολή και τη δύση</string>
     <string name="every_look_page_shows_home_the">Κάθε σελίδα εμφάνισης δείχνει την Αρχική, την οθόνη αναπαραγωγής και τους στίχους όπως τα αλλάζεις· η Αναίρεση παίρνει πίσω μια αλλαγή</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up: κράτα πατημένη την καρτέλα Ρυθμίσεις ή ενεργοποίησέ την στα Vibes, και μετά πάτα το μίνι player, τη γραμμή καρτελών, την οθόνη αναπαραγωγής ή μια ενότητα της Αρχικής</string>

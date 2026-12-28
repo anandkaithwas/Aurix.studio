@@ -72,13 +72,7 @@
     <string name="rename">重新命名</string>
     <string name="you_re_offline">你目前處於離線狀態</string>
     <string name="couldn_t_reach_github">無法連線到 GitHub</string>
-    <string name="from_the_community">社群</string>
-    <string name="browse_community_looks">瀏覽社群Vibes</string>
-    <string name="looks_people_shared_on_github">大家在 GitHub 上分享的Vibes</string>
-    <string name="the_list_is_downloaded_from_aurix">開啟時會從 Aurix.Studio 的 GitHub 存放區下載清單（GitHub 只會知道這次下載，不會傳送其他資料）。每個Vibe都會先顯示預覽，而且只能改變 Aurix.Studio 的外觀。</string>
-    <string name="couldn_t_load_the_gallery">無法載入風格庫</string>
-    <string name="tap_to_try_again">%1$s · 輕觸即可重試</string>
-    <string name="no_community_looks_yet_yours_could">目前還沒有社群Vibes。你的可以成為第一個。</string>
+    <string name="the_list_is_downloaded_from_aurix">這些隨應用程式附帶。重新整理時會從 Aurix.Studio 的 GitHub 存放區下載較新的清單（GitHub 只會知道這次下載，不會傳送其他資料）。每個Vibe都會先顯示預覽，而且只能改變 Aurix.Studio 的外觀。</string>
     <string name="couldn_t_download_that_look">無法下載這個Vibe</string>
     <string name="downloading_its_photos">正在下載相片…</string>
     <string name="refresh_the_list">重新整理清單</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">主題 預設 紙張 午夜 霓虹 柔和 錄音室 黑膠 內建 paper midnight neon soft studio</string>
     <string name="saved_theme_preset_save_rename_duplicate">已儲存 主題 預設 儲存 重新命名 建立副本 刪除 分享 QR 圖碼</string>
     <string name="gallery_github_themes_shared_download_others">風格庫 github 主題 分享 下載 其他人 社群</string>
-    <string name="gallery_offline">風格庫 離線</string>
     <string name="gallery_github_themes">風格庫 github 主題</string>
     <string name="gallery_github_pull_request_contribute_share">風格庫 github pull request 貢獻 分享 主題</string>
     <string name="camera_theme_share_friend">相機 主題 分享 朋友</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">任何歌曲的選單中都有歌曲製作人員</string>
     <string name="see_which_downloads_failed_and_why">查看哪些下載失敗以及原因</string>
     <string name="settings_customize_aurix_looks_your_whole">「設定」→「Style Studio」→「Vibes」：只要輕觸一下，就能儲存、切換和分享你的整體外觀。</string>
-    <string name="try_aurix_s_own_paper_midnight">試試 Aurix.Studio 內建的風格：紙張、午夜、霓虹、柔和、錄音室和黑膠</string>
+    <string name="try_aurix_s_own_vibes">試試 Aurix.Studio 內建的風格：Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">儲存你的風格，變更時更新它，並以 QR 圖碼、代碼或檔案分享</string>
-    <string name="browse_looks_people_shared_under_from">在「來自社群」中瀏覽大家分享的Vibes</string>
+    <string name="more_in_the_vibe_crate">在 Vibe Crate 中尋找更多Vibes</string>
     <string name="one_look_by_day_and_another">在日出和日落時切換，白天一個Vibe，晚上另一個風格</string>
     <string name="every_look_page_shows_home_the">每個外觀頁面都會即時顯示首頁、播放器和歌詞的變化；按「復原」即可撤銷變更</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up：按住「設定」分頁，或在「Vibes」中開啟，然後輕觸迷你播放器、分頁列、播放器或首頁區塊</string>

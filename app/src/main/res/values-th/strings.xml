@@ -72,13 +72,7 @@
     <string name="rename">เปลี่ยนชื่อ</string>
     <string name="you_re_offline">คุณออฟไลน์อยู่</string>
     <string name="couldn_t_reach_github">เชื่อมต่อ GitHub ไม่ได้</string>
-    <string name="from_the_community">จากชุมชน</string>
-    <string name="browse_community_looks">เรียกดูVibesจากชุมชน</string>
-    <string name="looks_people_shared_on_github">Vibesที่ผู้คนแชร์ไว้บน GitHub</string>
-    <string name="the_list_is_downloaded_from_aurix">รายการจะดาวน์โหลดจากที่เก็บ GitHub ของ Aurix.Studio เมื่อคุณเปิด (GitHub เห็นแค่การดาวน์โหลด ไม่มีข้อมูลอื่นถูกส่งไป) แต่ละVibeจะแสดงตัวอย่างก่อน และเปลี่ยนได้แค่หน้าตาของ Aurix.Studio เท่านั้น</string>
-    <string name="couldn_t_load_the_gallery">โหลดแกลเลอรีไม่ได้</string>
-    <string name="tap_to_try_again">%1$s · แตะเพื่อลองอีกครั้ง</string>
-    <string name="no_community_looks_yet_yours_could">ยังไม่มีVibesจากชุมชน ลุคของคุณอาจเป็นลุคแรก</string>
+    <string name="the_list_is_downloaded_from_aurix">รายการเหล่านี้มาพร้อมกับแอป การรีเฟรชจะดาวน์โหลดรายการที่ใหม่กว่าจากที่เก็บ GitHub ของ Aurix.Studio (GitHub เห็นแค่การดาวน์โหลด ไม่มีข้อมูลอื่นถูกส่งไป) แต่ละVibeจะแสดงตัวอย่างก่อน และเปลี่ยนได้แค่หน้าตาของ Aurix.Studio เท่านั้น</string>
     <string name="couldn_t_download_that_look">ดาวน์โหลดVibeนั้นไม่ได้</string>
     <string name="downloading_its_photos">กำลังดาวน์โหลดรูปภาพ…</string>
     <string name="refresh_the_list">รีเฟรชรายการ</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">ธีม พรีเซ็ต กระดาษ เที่ยงคืน นีออน นุ่มนวล สตูดิโอ ในตัว paper midnight neon soft studio</string>
     <string name="saved_theme_preset_save_rename_duplicate">ธีมที่บันทึก พรีเซ็ต บันทึก เปลี่ยนชื่อ ทำสำเนา ลบ แชร์ คิวอาร์โค้ด qr</string>
     <string name="gallery_github_themes_shared_download_others">แกลเลอรี github ธีม แชร์ ดาวน์โหลด คนอื่น ชุมชน community</string>
-    <string name="gallery_offline">แกลเลอรี ออฟไลน์</string>
     <string name="gallery_github_themes">แกลเลอรี github ธีม</string>
     <string name="gallery_github_pull_request_contribute_share">แกลเลอรี github pull request ร่วมสร้าง แชร์ ธีม</string>
     <string name="camera_theme_share_friend">กล้อง ธีม แชร์ เพื่อน</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">เครดิตเพลงในเมนูของทุกเพลง</string>
     <string name="see_which_downloads_failed_and_why">ดูว่าการดาวน์โหลดใดล้มเหลว และเพราะอะไร</string>
     <string name="settings_customize_aurix_looks_your_whole">การตั้งค่า → Style Studio → Vibes: หน้าตาทั้งหมดของคุณ บันทึก สลับ และแชร์ได้ในแตะเดียว</string>
-    <string name="try_aurix_s_own_paper_midnight">ลองลุคของ Aurix.Studio: กระดาษ เที่ยงคืน นีออน นุ่มนวล สตูดิโอ และไวนิล</string>
+    <string name="try_aurix_s_own_vibes">ลองลุคของ Aurix.Studio: Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">บันทึกลุคของคุณ อัปเดตเมื่อคุณเปลี่ยน และแชร์เป็นคิวอาร์โค้ด รหัส หรือไฟล์</string>
-    <string name="browse_looks_people_shared_under_from">เรียกดูVibesที่ผู้คนแชร์ ในหัวข้อจากชุมชน</string>
+    <string name="more_in_the_vibe_crate">ค้นหาVibesเพิ่มเติมใน Vibe Crate</string>
     <string name="one_look_by_day_and_another">Vibeหนึ่งตอนกลางวันและอีกลุคตอนกลางคืน สลับตอนพระอาทิตย์ขึ้นและตก</string>
     <string name="every_look_page_shows_home_the">ทุกหน้าปรับหน้าตาจะแสดงหน้าแรก เพลเยอร์ และเนื้อเพลงตามที่คุณเปลี่ยน กดเลิกทำเพื่อย้อนการเปลี่ยนแปลง</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up: กดค้างที่แท็บการตั้งค่า หรือเปิดในVibes แล้วแตะมินิเพลเยอร์ แถบแท็บ เพลเยอร์ หรือส่วนในหน้าแรก</string>

@@ -72,13 +72,7 @@
     <string name="rename">Naam wijzigen</string>
     <string name="you_re_offline">Je bent offline</string>
     <string name="couldn_t_reach_github">Kan GitHub niet bereiken</string>
-    <string name="from_the_community">Community</string>
-    <string name="browse_community_looks">Community-Vibes bekijken</string>
-    <string name="looks_people_shared_on_github">Vibes die mensen op GitHub deelden</string>
-    <string name="the_list_is_downloaded_from_aurix">De lijst wordt gedownload uit de GitHub-repository van Aurix.Studio als je hem opent (GitHub ziet de download, verder wordt er niets verstuurd). Elke Vibe verschijnt eerst als voorbeeld en kan alleen veranderen hoe Aurix.Studio eruitziet.</string>
-    <string name="couldn_t_load_the_gallery">Kan de galerij niet laden</string>
-    <string name="tap_to_try_again">%1$s · tik om het opnieuw te proberen</string>
-    <string name="no_community_looks_yet_yours_could">Nog geen community-Vibes. De jouwe kan de eerste zijn.</string>
+    <string name="the_list_is_downloaded_from_aurix">Deze zitten in de app. Vernieuwen downloadt een nieuwere lijst uit de GitHub-repository van Aurix.Studio (GitHub ziet de download, verder wordt er niets verstuurd). Elke Vibe verschijnt eerst als voorbeeld en kan alleen veranderen hoe Aurix.Studio eruitziet.</string>
     <string name="couldn_t_download_that_look">Kan die Vibe niet downloaden</string>
     <string name="downloading_its_photos">De foto\'s downloaden…</string>
     <string name="refresh_the_list">Lijst vernieuwen</string>
@@ -1238,7 +1232,6 @@
     <string name="theme_preset_paper_midnight_neon_soft">thema preset paper midnight neon soft studio ingebouwd</string>
     <string name="saved_theme_preset_save_rename_duplicate">opgeslagen thema preset opslaan naam wijzigen dupliceren verwijderen delen qr-code</string>
     <string name="gallery_github_themes_shared_download_others">galerij github thema\'s gedeeld downloaden anderen community</string>
-    <string name="gallery_offline">galerij offline</string>
     <string name="gallery_github_themes">galerij github thema\'s</string>
     <string name="gallery_github_pull_request_contribute_share">galerij github pull request bijdragen delen thema</string>
     <string name="camera_theme_share_friend">camera thema delen vriend</string>
@@ -2389,9 +2382,9 @@
     <string name="song_credits_in_any_song_s">Credits in het menu van elk nummer</string>
     <string name="see_which_downloads_failed_and_why">Bekijk welke downloads mislukt zijn, en waarom</string>
     <string name="settings_customize_aurix_looks_your_whole">Instellingen → Style Studio → Vibes: je hele stijl, opgeslagen, gewisseld en gedeeld met één tik.</string>
-    <string name="try_aurix_s_own_paper_midnight">Probeer die van Aurix.Studio: Paper, Midnight, Neon, Soft, Studio en Vinyl</string>
+    <string name="try_aurix_s_own_vibes">Probeer die van Aurix.Studio: Night Session, Ganga Ghat, Baraat, Sawan, Mehfil</string>
     <string name="save_yours_update_it_when_you">Sla de jouwe op, werk hem bij als je hem verandert, en deel hem als QR-code, code of bestand</string>
-    <string name="browse_looks_people_shared_under_from">Bekijk Vibes die mensen deelden, onder Uit de community</string>
+    <string name="more_in_the_vibe_crate">Vind meer Vibes in de Vibe Crate</string>
     <string name="one_look_by_day_and_another">Overdag de ene Vibe en \'s nachts een andere, bij zonsopgang en zonsondergang</string>
     <string name="every_look_page_shows_home_the">Elke stijlpagina toont Home, de speler en songteksten terwijl je ze aanpast; Ongedaan maken draait een wijziging terug</string>
     <string name="customize_by_tapping_hold_the_settings">Touch Up: houd het tabblad Instellingen ingedrukt, of zet het aan in Vibes, en tik dan op de minispeler, tabbalk, speler of een Home-sectie</string>
