@@ -39,22 +39,21 @@ import com.aurix.studio.tr
 import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.AurixButton
 import com.aurix.studio.ui.components.AurixTextButton
-import com.aurix.studio.ui.screens.settings.SettingsPageId
 import com.aurix.studio.ui.theme.AurixIcons
 
 /*
  * First steps (1.8.8, plan-tour.md §3 B): a new install's tour, five things done for real on the coach ([Coach]), about a
- * minute: play a song, open the player, its lyrics, like it, Looks. Then one closing card, "That's the start…", with Open
+ * minute: play a song, open the player, its lyrics, the AI DJ, Style Studio. Then one closing card, "That's the start…", with Open
  * the Guide and Done. Shown once, after the first Home, to a new install only (D9); done whether finished or skipped.
  * While it's pending the Home offer cards wait (D11, [offersWait]).
  */
 object FirstSteps {
     const val COUNT = 5
-    /** The step on the Settings tab, which opens Looks ([redirect]). */
+    /** The step on the Settings tab, which opens Style Studio ([redirect]). */
     const val LOOKS_STEP = 4
 
-    /** Where the last step is done: Settings → Looks. */
-    val looksRoute: String get() = Routes.settings(SettingsPageId.LOOKS.key)
+    /** Where the last step is done: Style Studio, with its rack of Vibes. */
+    val looksRoute: String get() = Routes.STYLE_STUDIO
 
     /** The closing card's "Open the Guide" (plan §3 D). */
     val guideRoute: String get() = Routes.GUIDE
@@ -119,7 +118,7 @@ object FirstSteps {
         return run
     }
 
-    /** Settings tapped during the last step opens Looks (the step is "Everything can look your way"): where to go, or null. */
+    /** Settings tapped during the last step opens Style Studio (the step is "Everything can look your way"): where to go, or null. */
     fun redirect(route: String?): String? {
         val run = current ?: return null
         if (Coach.run !== run || run.index != LOOKS_STEP) return null
@@ -128,11 +127,9 @@ object FirstSteps {
 
     /** The five steps. [loadPick] (D12): called by a step that needs a song when none is in the player. */
     fun steps(loadPick: (TourState) -> Unit): List<CoachStep> {
-        // What was there as a step began, so a song already playing or liked (First steps taken again) isn't taken as done.
+        // What was there as a step began, so a song already playing (First steps taken again) isn't taken as done.
         var startSong: String? = null
         var startPlaying = false
-        var likedSong: String? = null
-        var likedBefore = false
         return listOf(
             CoachStep(
                 TourAnchor.QUICK_PICK, tr(R.string.first_steps_play),
@@ -159,16 +156,11 @@ object FirstSteps {
                 prep = { s -> if (s.song == null) loadPick(s); setPlayerOpen(true) },
             ),
             CoachStep(
-                TourAnchor.PLAYER_LIKE, tr(R.string.first_steps_like),
-                done = { s ->
-                    if (!s.songLiked) likedBefore = false // unliked since: liking it again counts
-                    s.songLiked && (!likedBefore || s.song?.id != likedSong)
-                },
-                prep = { s ->
-                    likedSong = s.song?.id; likedBefore = s.songLiked
-                    if (s.song == null) loadPick(s)
-                    setPlayerOpen(true)
-                },
+                TourAnchor.DJ_TAB, tr(R.string.first_steps_dj),
+                done = { it.route == Routes.DJ },
+                // Someone who took the tab off their bar isn't sent looking for it.
+                passOver = { com.aurix.studio.data.prefs.NavTab.DJ !in it.settings.navTabs },
+                prep = { setPlayerOpen(false) },
             ),
             CoachStep(
                 TourAnchor.SETTINGS_TAB, tr(R.string.first_steps_looks),

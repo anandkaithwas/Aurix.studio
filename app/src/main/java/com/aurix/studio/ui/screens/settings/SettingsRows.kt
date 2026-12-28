@@ -171,6 +171,13 @@ private fun RowFrame(
     val ui = LocalUi.current
     val scheme = MaterialTheme.colorScheme
     var open by rememberSaveable(title, type) { mutableStateOf(false) }
+    // On a desk, the lamp of the unit this row is in is lit while the row isn't as the app comes.
+    LocalUnitLamp.current?.let { lamp ->
+        androidx.compose.runtime.DisposableEffect(lamp, changed) {
+            if (changed) lamp.changed++
+            onDispose { if (changed) lamp.changed-- }
+        }
+    }
     // The page-spacing setting still scales rows; never under a finger's reach.
     val min = if (stacked) 44.dp else ui.gap(if (value != null) 64.dp else 56.dp).coerceAtLeast(48.dp)
     Column(
@@ -219,7 +226,7 @@ fun SwitchRow(
     RowFrame(
         SettingsTags.ROW_SWITCH, title, value, value.orEmpty(), info, changed, enabled, modifier,
         interaction = Modifier.toggleable(checked, enabled = enabled, role = Role.Switch, onValueChange = onChange), icon = icon,
-        trailing = { AurixSwitch(checked, null, enabled = enabled) },
+        trailing = { if (deskControls()) DeskSwitch(checked) else AurixSwitch(checked, null, enabled = enabled) },
     )
 }
 
@@ -296,11 +303,12 @@ fun SliderRow(
             if (changed) ChangedDot()
         },
         below = {
-            AurixSlider(
-                v, { v = it; dragging = true },
-                // TalkBack reads the row's name and its value as the row writes it ("Overlap, 8 s"), not a bare
-                // percentage (1.8.8 check).
-                Modifier.padding(start = 16.dp, end = 16.dp, bottom = 6.dp).semantics { contentDescription = title; stateDescription = shown },
+            // TalkBack reads the row's name and its value as the row writes it ("Overlap, 8 s"), not a bare
+            // percentage (1.8.8 check).
+            val said = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 6.dp).semantics { contentDescription = title; stateDescription = shown }
+            if (deskControls()) DeskFader(v, { v = it; dragging = true }, said, enabled, range, steps) { dragging = false; onSave(v); saves++ }
+            else AurixSlider(
+                v, { v = it; dragging = true }, said,
                 enabled = enabled,
                 valueRange = range, steps = steps, onValueChangeFinished = { dragging = false; onSave(v); saves++ },
             )
@@ -330,6 +338,7 @@ fun <T> ChoiceRow(
     val pick: (T) -> Unit = { if (enabled) onSelect(it) }
     val words = MaterialTheme.typography.labelLarge
     val measurer = rememberTextMeasurer()
+    val desk = deskControls()
     RowFrame(
         SettingsTags.ROW_CHOICE, title, null, label(selected), info, changed, enabled, modifier, stacked = true,
         below = {
@@ -338,10 +347,11 @@ fun <T> ChoiceRow(
                 // rim, 6 dp beside each word), or the row falls back to chips that wrap.
                 val labels = options.map(label)
                 val capsule = short && remember(labels, maxWidth, words, density) {
-                    val share = with(density) { ((maxWidth - 6.dp) / labels.size - 12.dp).toPx() }
+                    val share = with(density) { ((maxWidth - (if (desk) 4.dp + 4.dp * labels.size else 6.dp)) / labels.size - 12.dp).toPx() }
                     labels.all { measurer.measure(it, words, maxLines = 1, softWrap = false).size.width + 1 <= share }
                 }
-                if (capsule) Segmented(options, selected, label, Modifier, pick)
+                if (capsule && desk) DeskKeys(options, selected, label, pick)
+                else if (capsule) Segmented(options, selected, label, Modifier, pick)
                 else KitChips { options.forEach { o -> KitChip(o == selected, label(o)) { pick(o) } } }
             }
         },
@@ -365,6 +375,7 @@ private fun KitChips(modifier: Modifier = Modifier, chips: @Composable () -> Uni
  */
 @Composable
 private fun KitChip(selected: Boolean, label: String, modifier: Modifier = Modifier, icon: ImageVector? = null, onClick: () -> Unit) {
+    if (deskControls()) return DeskChip(selected, label, modifier, icon, onClick)
     val scheme = MaterialTheme.colorScheme
     // The pill's round ends at one line; a rounded box when it grows.
     val shape = RoundedCornerShape(18.dp)

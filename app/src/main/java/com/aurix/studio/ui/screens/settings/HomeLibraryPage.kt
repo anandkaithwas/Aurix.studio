@@ -129,7 +129,7 @@ fun HomeLibraryPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
     var arranging by rememberSaveable { mutableStateOf(false) }
     var editingTiles by rememberSaveable { mutableStateOf(false) }
 
-    SettingsPageScaffold(page.title, bottomPadding, showBack = showBack, onSearch = onSearch, find = find, reset = reset.pageReset()) {
+    SettingsPageScaffold(page.title, bottomPadding, desk = page, showBack = showBack, onSearch = onSearch, find = find, reset = reset.pageReset()) {
         group(HlGroups.home) {
             // Sections, the top of Home, the shortcut tiles and Home's options: a screen of its own (plan §2.6).
             LinkRow(tr(R.string.customize_home), value = tr(R.string.sections_the_top_of_home_shortcuts), icon = AurixIcons.Customize) { nav.go(Routes.CATALOGUE) }

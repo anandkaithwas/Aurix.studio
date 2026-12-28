@@ -124,7 +124,7 @@ fun Note(text: String) {
  * as well, the content under the title (a card, a row of choices) took part of it (Compose's accessibility checks, 1.8.9).
  */
 @Composable
-fun InfoMark(open: Boolean, about: String, onClick: () -> Unit) {
+fun InfoMark(open: Boolean, about: String, ink: androidx.compose.ui.graphics.Color = androidx.compose.ui.graphics.Color.Unspecified, onClick: () -> Unit) {
     val press = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     val says = if (open) tr(R.string.hide_details) else tr(R.string.more_about, about)
     Box(
@@ -144,7 +144,7 @@ fun InfoMark(open: Boolean, about: String, onClick: () -> Unit) {
             AurixIcons.Info, null,
             Modifier.size(28.dp).clip(androidx.compose.foundation.shape.CircleShape)
                 .indication(press, androidx.compose.material3.ripple()).padding(6.dp),
-            tint = if (open) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.ink3,
+            tint = if (ink != androidx.compose.ui.graphics.Color.Unspecified) ink else if (open) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.ink3,
         )
     }
 }

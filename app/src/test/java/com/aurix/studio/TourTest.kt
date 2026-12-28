@@ -158,6 +158,19 @@ class TourTest {
         )
     }
 
+    /** 1.9.0, the first of Aurix.Studio's own: what it is, pointing at the AI DJ, then the studio's tools by their names. */
+    @Test
+    fun the190CardsAreAurixsOwn() {
+        val (head, also) = Tour.allSteps.filter { it.since == Tour.V1_9_0 }
+        assertEquals(com.aurix.studio.ui.tour.TourAnchor.DJ_TAB, head.coach!!.anchor)
+        for ((card, names) in listOf(head to listOf("AI DJ", "Mashup", "Open Mic", "Bhojpuri"), also to listOf("Style Studio", "AI Equalizer", "Beat Loop", "Queue Rack")))
+            card.points.zip(names).forEach { (p, n) -> assertTrue("$n: $p", n in p) }
+        assertEquals("someone updating to it sees these first", listOf(head, also), whatsNewPlan(71, returning = true)!!.steps)
+        // What's gone from the app is gone from the tour.
+        val words = Tour.allSteps.flatMap { it.points + it.title + it.body }
+        for (gone in listOf("Classic Vibe", "Paper", "Midnight", "Prism")) assertTrue(gone, words.none { gone in it })
+    }
+
     /** Every release with cards has its name for the Guide's "Since …". */
     @Test
     fun everyReleaseHasItsName() {
@@ -427,7 +440,7 @@ class TourTest {
             com.aurix.studio.ui.Routes.SETTINGS, com.aurix.studio.ui.Routes.SEARCH, com.aurix.studio.ui.Routes.CATALOGUE,
             com.aurix.studio.ui.Routes.BRING_HISTORY, com.aurix.studio.ui.Routes.LIBRARY, com.aurix.studio.ui.Routes.librarySearch(),
                 // 1.8.9's headline: Home, then the coach opens the player on its Lyrics button.
-            com.aurix.studio.ui.Routes.HOME,
+            com.aurix.studio.ui.Routes.HOME, com.aurix.studio.ui.Routes.STYLE_STUDIO,
         )
         for (route in Tour.steps.mapNotNull { it.showMe }) {
             if (route.startsWith("settings/")) {

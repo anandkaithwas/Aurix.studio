@@ -4,6 +4,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.scrollable
@@ -36,6 +37,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
@@ -49,6 +51,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.BlendMode
@@ -84,6 +87,7 @@ import com.aurix.studio.ui.components.pageTitleStyle
 import com.aurix.studio.ui.theme.LocalUi
 import com.aurix.studio.ui.theme.AurixIcons
 import com.aurix.studio.ui.theme.AurixTokens
+import com.aurix.studio.ui.theme.Studio
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -225,8 +229,33 @@ fun SettingsPageScaffold(
     preview: (@Composable (strip: Boolean) -> Unit)? = null,
     previewHeight: Dp = PreviewMaxHeight,
     listState: LazyListState = rememberSettingsListState(),
+    /** Style Studio's desk this page is: drawn as equipment (DeskParts.kt). */
+    desk: SettingsPageId? = null,
     content: SettingsPageScope.() -> Unit,
 ) {
+    CompositionLocalProvider(LocalDesk provides desk) {
+        PageFrame(title, bottomPadding, modifier, showBack, onBack, onSearch, reset, menu, find, preview, previewHeight, listState, content)
+    }
+}
+
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@Composable
+private fun PageFrame(
+    title: String,
+    bottomPadding: Dp,
+    modifier: Modifier,
+    showBack: Boolean,
+    onBack: (() -> Unit)?,
+    onSearch: (() -> Unit)?,
+    reset: PageReset?,
+    menu: List<PageMenuItem>,
+    find: String?,
+    preview: (@Composable (strip: Boolean) -> Unit)?,
+    previewHeight: Dp,
+    listState: LazyListState,
+    content: SettingsPageScope.() -> Unit,
+) {
+    val desk = LocalDesk.current
     val entries = SettingsPageScope().apply(content).entries
     val jump = entries.filter { it.isGroup && !it.title.isNullOrBlank() }
     val showJump = jump.size >= 4
@@ -284,7 +313,7 @@ fun SettingsPageScaffold(
             contentPadding = PaddingValues(start = side, end = side, top = statusTop + BAR, bottom = bottomPadding + 28.dp),
         ) {
             item(key = TITLE_KEY) {
-                Text(
+                if (desk != null) DeskHead(desk, title) else Text(
                     title, Modifier.padding(start = 4.dp, end = 4.dp, bottom = 14.dp).testTag(SettingsTags.PAGE_TITLE).semantics { heading() },
                     style = pageTitleStyle(),
                 )
@@ -293,20 +322,22 @@ fun SettingsPageScaffold(
             if (showJump) item(key = JUMP_KEY) {
                 val chipScroll = rememberScrollState()
                 Row(
-                    Modifier.keepsTouchRoom().padding(bottom = 14.dp).fadeEndWhile { chipScroll.canScrollForward }
+                    Modifier.keepsTouchRoom().padding(bottom = 14.dp)
+                        .then(if (desk != null) Modifier.fillMaxWidth().clip(ui.tile).background(Studio.PANEL).padding(5.dp) else Modifier).fadeEndWhile { chipScroll.canScrollForward }
                         .horizontalScroll(chipScroll).testTag(SettingsTags.JUMP_CHIPS),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     jump.forEach { e ->
                         val at = entries.indexOf(e)
-                        AurixChip(current.value == at, { goTo(at) }, e.title.orEmpty())
+                        if (desk != null) DeskKey(current.value == at, e.title.orEmpty()) { goTo(at) }
+                        else AurixChip(current.value == at, { goTo(at) }, e.title.orEmpty())
                     }
                 }
             }
             items(entries.size, key = { "entry:" + entries[it].key }) { i ->
                 val e = entries[i]
                 Box(Modifier.padding(bottom = 18.dp)) {
-                    if (e.isGroup) SettingsGroup(e.title, info = e.info, highlight = mayGlow && found == i, content = e.content) else e.content()
+                    if (e.isGroup) SettingsGroup(e.title, info = e.info, highlight = mayGlow && found == i, unit = if (desk != null) jump.indexOf(e) + 1 else 0, content = e.content) else e.content()
                 }
             }
         }
@@ -462,6 +493,8 @@ private fun PinnedPreview(
                     layout(p.width, h) { p.place(0, 0) }
                 }
                 .settingsCard(ui.shape(22.dp), SettingsTags.PREVIEW)
+                // On a desk it's the monitor: the same picture, in a frame.
+                .then(if (LocalDesk.current != null) Modifier.border(1.dp, Studio.EDGE, ui.shape(22.dp)).border(4.dp, Studio.PANEL, ui.shape(22.dp)) else Modifier)
                 // A button only while it's the strip: a clickable that is merely off is still a control to a screen
                 // reader, and an unnamed one over a sample it can't read.
                 .then(

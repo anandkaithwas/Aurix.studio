@@ -251,7 +251,7 @@ fun ThemeColorsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
     var picking by remember { mutableStateOf<ThemePicking?>(null) }
 
     SettingsPageScaffold(
-        page.title, bottomPadding, showBack = showBack, onSearch = onSearch, find = find,
+        page.title, bottomPadding, desk = page, showBack = showBack, onSearch = onSearch, find = find,
         reset = PageReset(themeColorsChanges(s, dark)) {
             val player = s.backdrops[PLAYER_BACKDROP]
             prefs.resetLookKeys(themeColorsLookKeys)

@@ -139,7 +139,7 @@ fun TextIconsPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = t
     }
 
     SettingsPageScaffold(
-        page.title, bottomPadding, showBack = showBack, onSearch = onSearch, reset = reset, find = find,
+        page.title, bottomPadding, desk = page, showBack = showBack, onSearch = onSearch, reset = reset, find = find,
         preview = { strip -> TextIconsPreview(s, icons, strip) }, previewHeight = 164.dp,
     ) {
         group(tr(R.string.text)) {

@@ -58,14 +58,15 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.aurix.studio.ui.theme.Studio
+import com.aurix.studio.ui.theme.LocalUi
+import androidx.compose.foundation.layout.heightIn
 import com.aurix.studio.BuildConfig
 import com.aurix.studio.data.Notifications
-import com.aurix.studio.ui.components.AurixButton
 import com.aurix.studio.ui.components.AurixOutlinedButton
 import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.AurixIcons
-import com.aurix.studio.ui.theme.AurixTokens
 import kotlin.math.absoluteValue
 import kotlinx.coroutines.launch
 
@@ -231,23 +232,23 @@ fun TourOverlay(plan: TourPlan, onOpen: (String) -> Unit, onDone: () -> Unit) {
 
     Box(
         Modifier.fillMaxSize().graphicsLayer { alpha = shown }
-            .background(Color(0xF20B0A10))
+            .background(ROOM)
             // Taps on the dimmed app behind do nothing while the tour is up.
             .clickable(remember { MutableInteractionSource() }, indication = null) {},
     ) {
-        // The split light, faint, behind the cards.
+        // The console's lamp, faint, from above.
         Box(
             Modifier.fillMaxSize().background(
-                Brush.radialGradient(AurixTokens.spectrumColors.map { (_, c) -> c.copy(alpha = 0.10f) }, radius = 1400f),
+                Brush.verticalGradient(0f to Studio.lamp(MaterialTheme.colorScheme.primary).copy(alpha = 0.16f), 0.45f to Color.Transparent),
             ),
         )
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     if (pager.currentPage == 0) "" else tr(R.string.of_2, pager.currentPage, pages - 1),
-                    color = Color.White.copy(alpha = 0.6f), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f).padding(start = 12.dp),
+                    color = Studio.QUIET, style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f).padding(start = 12.dp),
                 )
-                AurixTextButton(onClick = ::skip) { Text(tr(R.string.skip_tour), color = Color.White.copy(alpha = 0.8f)) }
+                AurixTextButton(onClick = ::skip) { Text(tr(R.string.skip_tour), color = Studio.INK) }
             }
             HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth()) { page ->
                 val offset = ((pager.currentPage - page) + pager.currentPageOffsetFraction).absoluteValue.coerceIn(0f, 1f)
@@ -272,15 +273,13 @@ fun TourOverlay(plan: TourPlan, onOpen: (String) -> Unit, onDone: () -> Unit) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f)) {
                     if (pager.currentPage > 0) AurixTextButton(onClick = { scope.launch { pager.animateScrollToPage(pager.currentPage - 1) } }) {
-                        Text(tr(R.string.back), color = Color.White.copy(alpha = 0.8f))
+                        Text(tr(R.string.back), color = Studio.INK)
                     }
                 }
                 Dots(pages, pager.currentPage)
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
                     val last = pager.currentPage == pages - 1
-                    AurixButton(onClick = { if (last) finish(WhatsNewClose.DONE) else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } }) {
-                        Text(if (last) tr(R.string.done) else if (pager.currentPage == 0) tr(R.string.start) else tr(R.string.widget_next))
-                    }
+                    TourKey(if (last) tr(R.string.done) else if (pager.currentPage == 0) tr(R.string.start) else tr(R.string.widget_next), lit = true) { if (last) finish(WhatsNewClose.DONE) else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } }
                 }
             }
         }
@@ -296,13 +295,18 @@ private fun Opening(plan: TourPlan) {
         else -> tr(R.string.welcome_to_the_new_aurix) to tr(R.string.aurix_is_redrawn_from_the_ground, BuildConfig.VERSION_NAME)
     }
     PageColumn {
-        Halo(AurixIcons.Spatial, big = true)
+        // The record from the first screen, at rest, with the app's own mark for its label.
+        Box(Modifier.size(168.dp).border(4.dp, Studio.lamp(MaterialTheme.colorScheme.primary), CircleShape).padding(7.dp)) {
+            com.aurix.studio.ui.components.Record(cover = null, turning = false, Modifier.fillMaxSize()) {
+                androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(R.drawable.ic_launcher_foreground), null, Modifier.fillMaxSize().graphicsLayer { scaleX = 1.35f; scaleY = 1.35f })
+            }
+        }
         Spacer(Modifier.height(30.dp))
-        Text(title, color = Color.White, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
+        Text(title, color = Studio.INK, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
         Spacer(Modifier.height(12.dp))
-        Text(body, color = Color.White.copy(alpha = 0.78f), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+        Text(body, color = Studio.INK, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
         Spacer(Modifier.height(18.dp))
-        Text(tr(R.string.whats_new_in_the_guide), color = Color.White.copy(alpha = 0.5f), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+        Text(tr(R.string.whats_new_in_the_guide), color = Studio.QUIET, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
     }
 }
 
@@ -318,21 +322,21 @@ private fun StepPage(step: TourStep, current: Boolean, more: Int, onShowMe: () -
             }
         }
         Spacer(Modifier.height(26.dp))
-        Text(step.title, color = Color.White, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
+        Text(step.title, color = Studio.INK, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
         Spacer(Modifier.height(10.dp))
-        Text(step.body, color = Color.White.copy(alpha = 0.78f), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+        Text(step.body, color = Studio.INK, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
         if (step.points.isNotEmpty()) {
             Spacer(Modifier.height(20.dp))
             Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color.White.copy(alpha = 0.07f))
-                    .border(1.dp, Color.White.copy(alpha = 0.10f), RoundedCornerShape(20.dp)).padding(horizontal = 18.dp, vertical = 14.dp),
+                Modifier.fillMaxWidth().clip(LocalUi.current.card).background(Studio.PANEL)
+                    .border(1.dp, Studio.EDGE, LocalUi.current.card).padding(horizontal = 18.dp, vertical = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                step.points.forEachIndexed { i, p ->
+                step.points.forEach { p ->
                     Row(verticalAlignment = Alignment.Top) {
-                        Box(Modifier.padding(top = 7.dp).size(7.dp).clip(CircleShape).background(AurixTokens.hue(i % 7)))
+                        Box(Modifier.padding(top = 8.dp).size(width = 10.dp, height = 4.dp).clip(CircleShape).background(Studio.lamp(MaterialTheme.colorScheme.primary)))
                         Spacer(Modifier.width(12.dp))
-                        Text(p, color = Color.White.copy(alpha = 0.9f), style = MaterialTheme.typography.bodyMedium)
+                        Text(p, color = Studio.INK, style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }
@@ -343,16 +347,16 @@ private fun StepPage(step: TourStep, current: Boolean, more: Int, onShowMe: () -
             // After Android's prompt answers, look again (it shows over the app, and Prism resumes under it).
             val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
             LaunchedEffect(lifecycle) { lifecycle.tickWhileShown(700) { allowed = Notifications.allowed(context) } }
-            if (allowed) Text(tr(R.string.notifications_are_on), color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.bodyMedium)
+            if (allowed) Text(tr(R.string.notifications_are_on), color = Studio.QUIET, style = MaterialTheme.typography.bodyMedium)
             else if (Build.VERSION.SDK_INT >= 33) AurixOutlinedButton(onClick = {
                 context.getSharedPreferences("prompts", Context.MODE_PRIVATE).edit().putBoolean("notifications_asked", true).apply()
                 c.notificationPrompt?.invoke()
-            }) { Text(tr(R.string.allow_notifications), color = Color.White) }
-            else Text(tr(R.string.turn_them_on_in_android_s), color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.bodyMedium)
+            }) { Text(tr(R.string.allow_notifications), color = Studio.INK) }
+            else Text(tr(R.string.turn_them_on_in_android_s), color = Studio.QUIET, style = MaterialTheme.typography.bodyMedium)
         }
         if (step.showMe != null) {
             Spacer(Modifier.height(18.dp))
-            AurixOutlinedButton(onClick = onShowMe, modifier = Modifier.testTag(WHATS_NEW_SHOW_ME_TAG)) { Text(tr(R.string.show_me), color = Color.White) }
+            TourKey(tr(R.string.show_me), lit = false, Modifier.testTag(WHATS_NEW_SHOW_ME_TAG), onShowMe)
         }
         // 1.8.7.6: the release's last card may end with one quiet line to support Prism (once per release).
         if (step.support) {
@@ -363,7 +367,7 @@ private fun StepPage(step: TourStep, current: Boolean, more: Int, onShowMe: () -
         if (more > 0) {
             Spacer(Modifier.height(14.dp))
             AurixTextButton(onClick = onMore, modifier = Modifier.testTag(WHATS_NEW_MORE_TAG)) {
-                Text(trp(R.plurals.n_more_things_since, more), color = Color.White.copy(alpha = 0.85f), textAlign = TextAlign.Center)
+                Text(trp(R.plurals.n_more_things_since, more), color = Studio.INK, textAlign = TextAlign.Center)
             }
         }
     }
@@ -378,17 +382,29 @@ private fun PageColumn(content: @Composable () -> Unit) {
     ) { content() }
 }
 
-/** An icon on frosted glass ringed with the split light. */
+/** The tour's room: the first screen's, near enough opaque that the app behind doesn't show through the words. */
+private val ROOM = Color(0xFA071318)
+
+/** A card's sign, on a key of the console. */
 @Composable
 private fun Halo(icon: ImageVector, big: Boolean) {
-    val size = if (big) 112.dp else 46.dp
+    val shape = RoundedCornerShape(if (big) 26.dp else 13.dp)
     Box(
-        Modifier.size(size).clip(CircleShape).background(Color.White.copy(alpha = 0.08f))
-            .border(if (big) 2.dp else 1.5.dp, AurixTokens.spectrumRing(), CircleShape),
+        Modifier.size(if (big) 104.dp else 46.dp).clip(shape).background(if (big) Studio.PANEL else Studio.KEY).border(1.dp, if (big) Studio.KEY_LIT else Studio.EDGE, shape),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, null, tint = Color.White, modifier = Modifier.size(if (big) 48.dp else 22.dp))
+        Icon(icon, null, tint = if (big) Studio.lamp(MaterialTheme.colorScheme.primary) else Studio.INK, modifier = Modifier.size(if (big) 48.dp else 22.dp))
     }
+}
+
+/** A key of the tour: [lit] is the way on. */
+@Composable
+private fun TourKey(text: String, lit: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val fill = if (lit) Studio.lamp(MaterialTheme.colorScheme.primary) else Studio.KEY_LIT
+    Box(
+        modifier.heightIn(min = 48.dp).clip(LocalUi.current.tile).background(fill).clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick).padding(horizontal = 22.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center,
+    ) { Text(text, color = if (lit) Studio.inkOn(fill) else Studio.INK, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center) }
 }
 
 @Composable
@@ -397,8 +413,8 @@ private fun Dots(count: Int, current: Int) {
         // Many pages: a short run around the current one, so the dots never crowd the buttons.
         val shown = if (count <= 9) 0 until count else (current - 4).coerceIn(0, count - 9).let { it until it + 9 }
         for (i in shown) Box(
-            Modifier.size(if (i == current) 8.dp else 6.dp).clip(CircleShape)
-                .background(if (i == current) Color.White else Color.White.copy(alpha = 0.3f)),
+            Modifier.size(width = if (i == current) 18.dp else 8.dp, height = 5.dp).clip(CircleShape)
+                .background(if (i == current) Studio.lamp(MaterialTheme.colorScheme.primary) else Studio.KEY_LIT),
         )
     }
 }

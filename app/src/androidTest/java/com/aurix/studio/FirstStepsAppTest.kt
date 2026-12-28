@@ -121,14 +121,14 @@ class FirstStepsAppTest {
         awaitStep(R.string.first_steps_player, 30_000)
         Fixture.screenshot("firststeps-2")
         tap(TourAnchor.MINI_PLAYER)
-        until(20_000, "lyrics or like") { caption() == tr(R.string.first_steps_lyrics) || caption() == tr(R.string.first_steps_like) }
+        until(20_000, "lyrics or the AI DJ") { caption() == tr(R.string.first_steps_lyrics) || caption() == tr(R.string.first_steps_dj) }
         if (Coach.run?.step?.caption == tr(R.string.first_steps_lyrics)) {
             Fixture.screenshot("firststeps-3")
             tap(TourAnchor.PLAYER_LYRICS)
         }
-        awaitStep(R.string.first_steps_like)
+        awaitStep(R.string.first_steps_dj)
         Fixture.screenshot("firststeps-4")
-        tap(TourAnchor.PLAYER_LIKE)
+        tap(TourAnchor.DJ_TAB)
         awaitStep(R.string.first_steps_looks)
         Fixture.screenshot("firststeps-5")
         tap(TourAnchor.SETTINGS_TAB)

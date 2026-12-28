@@ -155,7 +155,7 @@ fun LooksPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true,
     }
 
     SettingsPageScaffold(
-        page.title, bottomPadding, showBack = showBack, onSearch = onSearch, find = find,
+        page.title, bottomPadding, desk = page, showBack = showBack, onSearch = onSearch, find = find,
         // A Look is every look setting: there is no "this page" to reset, only everything.
         menu = listOf(PageMenuItem(tr(R.string.tl_reset_everything)) { resetting = true }),
         preview = { strip -> LooksPreview(strip) },

@@ -26,7 +26,6 @@ import com.aurix.studio.data.model.Song
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Navigator
 import com.aurix.studio.ui.Routes
-import com.aurix.studio.ui.screens.settings.SettingsPageId
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.theme.AurixTheme
@@ -152,7 +151,8 @@ class GuidePageTest {
         // Newest first: 1.8.7's card above 1.7's "Lyrics".
         assertTrue(cards.first().since > cards.last().since)
         assertTrue(top(cards.first().body) < top(cards.last().body))
-        assertTrue(shown(tr(R.string.guide_since, "1.7")) >= 1)
+        // The numbers before Aurix.Studio's own releases aren't shown: they were Prism's.
+        assertEquals(0, shown(tr(R.string.guide_since, "1.7")) + shown(tr(R.string.guide_since, "1.8.9")))
         // Its points are there, word for word.
         for (p in cards.flatMap { it.points }) assertTrue(p, shown(p) >= 1)
         // "Show me how", above the cards.
@@ -238,8 +238,8 @@ class GuidePageTest {
         val looks = GuideTours.of(TourTopic.LOOKS).single()
         assertTrue(looks.done(TourState(route = Routes.SETTINGS)) && looks.done(TourState(route = "settings/{section}?find={find}")))
         assertFalse(looks.done(TourState(route = Routes.GUIDE)))
-        // Looks' tour leaves the person on Looks; the others where they are.
-        assertEquals(Routes.settings(SettingsPageId.LOOKS.key), GuideTours.after(TourTopic.LOOKS))
+        // Looks' tour leaves the person in Style Studio; the others where they are.
+        assertEquals(Routes.STYLE_STUDIO, GuideTours.after(TourTopic.LOOKS))
         assertNull(GuideTours.after(TourTopic.LIBRARY))
     }
 }

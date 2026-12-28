@@ -106,6 +106,10 @@ for that reason, and a few depend on timing. Run a failed one again alone before
   Phulkari, Jugnu, Kohra, Chai Tapri, Dhaba: `tools/vibe_crate.py` writes them) and listeners' Vibes by pull request. The list is
   packed into the app; only Refresh asks GitHub. Never credit a Vibe to someone who didn't make it.
 - Style Studio opens on the rack: the Vibe worn now and every other's sleeve, worn by a tap. The desks are under it.
+- A desk's page is equipment (`settings/DeskParts.kt`; `SettingsPageScaffold(desk = …)`): each group a numbered unit whose lamp is
+  lit only while a row in it differs from how the app comes, with keys, faders and switches. Rows and what they store are the kit's.
+- The tour is Aurix.Studio's (`ui/tour/`): Quick Start is a song, the player, lyrics, the AI DJ and Style Studio; release numbers
+  before 1.9.0 (Prism's) aren't shown in the Handbook, and nothing it tells of may be gone from the app.
 - A mashup is made of two to ten songs. Mashup asks for the first song, then the second with suggestions (`playback/mashup/MashupPicks.kt`, ranked by
   `MashupMatch.kt`). It never picks a song by itself, and search and the listener's own songs are always there.
 - Beat Loop (`playback/LoopCore.kt`, `LoopProcessor.kt`, `BeatLoop.kt`) gives a stretch of the song again inside the effects

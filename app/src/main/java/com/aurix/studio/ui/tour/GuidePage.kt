@@ -37,11 +37,11 @@ import com.aurix.studio.ui.components.AurixButton
 import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.components.SearchField
 import com.aurix.studio.ui.screens.settings.LinkRow
-import com.aurix.studio.ui.screens.settings.SettingsPageId
 import com.aurix.studio.ui.screens.settings.SettingsPageScaffold
 import com.aurix.studio.ui.screens.settings.settingsCard
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.AurixTokens
+import com.aurix.studio.ui.theme.Studio
+import com.aurix.studio.ui.theme.signal
 
 /*
  * The Guide (1.8.8, plan-tour.md §3 D, D6): where the tour's cards live now. Settings → Backup & about → Guide opens a
@@ -135,8 +135,8 @@ object GuideTours {
         else -> emptyList()
     }
 
-    /** Where a finished tour leaves the person: Looks' tour opens Looks itself, as First steps' last step does. */
-    fun after(topic: TourTopic): String? = if (topic == TourTopic.LOOKS) Routes.settings(SettingsPageId.LOOKS.key) else null
+    /** Where a finished tour leaves the person: Looks' tour opens Style Studio itself, as First steps' last step does. */
+    fun after(topic: TourTopic): String? = if (topic == TourTopic.LOOKS) Routes.STYLE_STUDIO else null
 
     /** Runs [topic]'s tour; [go] opens where it leaves off. */
     fun start(topic: TourTopic, go: (String) -> Unit): CoachRun? =
@@ -229,21 +229,22 @@ internal fun GuideCard(step: TourStep, onShowMe: (String) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(40.dp).clip(CircleShape).background(scheme.primaryContainer), contentAlignment = Alignment.Center) {
-                Icon(step.icon, null, tint = scheme.onPrimaryContainer, modifier = Modifier.size(22.dp))
+            Box(Modifier.size(40.dp).clip(LocalUi.current.key).background(Studio.PANEL), contentAlignment = Alignment.Center) {
+                Icon(step.icon, null, tint = Studio.lamp(scheme.primary), modifier = Modifier.size(22.dp))
             }
             Spacer(Modifier.width(12.dp))
             Column {
                 Text(step.title, style = MaterialTheme.typography.titleMedium, color = scheme.onSurface, modifier = Modifier.semantics { heading() })
-                Tour.versionNames[step.since]?.let {
+                // Aurix.Studio's own releases only: the numbers before 1.9.0 are Prism's, and mean nothing here.
+                Tour.versionNames[step.since]?.takeIf { step.since >= Tour.V1_9_0 }?.let {
                     Text(tr(R.string.guide_since, it), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
                 }
             }
         }
         Text(step.body, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface)
-        step.points.forEachIndexed { i, p ->
+        step.points.forEach { p ->
             Row(verticalAlignment = Alignment.Top) {
-                Box(Modifier.padding(top = 7.dp).size(7.dp).clip(CircleShape).background(AurixTokens.hue(i % 7)))
+                Box(Modifier.padding(top = 8.dp).size(width = 10.dp, height = 4.dp).clip(CircleShape).background(scheme.signal))
                 Spacer(Modifier.width(12.dp))
                 Text(p, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
             }

@@ -90,7 +90,7 @@ fun PlayerPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = true
     val prefs = LocalContainer.current.settings
     val changed = playerSettings.filter { it.changed(s) }
     SettingsPageScaffold(
-        page.title, bottomPadding, showBack = showBack, onSearch = onSearch,
+        page.title, bottomPadding, desk = page, showBack = showBack, onSearch = onSearch,
         reset = PageReset(changed.map { it.line(s) }) { resetPlayerPage(prefs, s) },
         find = find?.let { playerOldGroups[it] ?: it },
         preview = { strip -> PlayerPagePreview(strip) },

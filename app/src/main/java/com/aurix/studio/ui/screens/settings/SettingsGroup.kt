@@ -73,6 +73,8 @@ fun SettingsGroup(
     modifier: Modifier = Modifier,
     info: String? = null,
     highlight: Boolean = false,
+    /** On a desk: which unit of its rack this is, from 1 (0: a plain group). */
+    unit: Int = 0,
     content: @Composable () -> Unit,
 ) {
     val ui = LocalUi.current
@@ -85,14 +87,26 @@ fun SettingsGroup(
         kotlinx.coroutines.delay(1100)
         if (ui.reduceMotion) glow.snapTo(0f) else glow.animateTo(0f, tween(800))
     }
+    val ring = if (glow.value > 0.02f) Modifier.border((2.5f * glow.value).dp, AurixTokens.spectrum, shape) else Modifier
+    if (unit > 0 && !title.isNullOrBlank()) {
+        val lamp = remember { UnitLamp() }
+        val flat = androidx.compose.foundation.shape.CornerSize(0.dp)
+        Column(modifier.fillMaxWidth().testTag(SettingsTags.GROUP).semantics { settingsUnitLit = lamp.changed > 0 }.then(ring)) {
+            UnitPlate(title, unit, lamp.changed > 0, shape.copy(bottomStart = flat, bottomEnd = flat), open, if (info != null) ({ open = !open }) else null)
+            Column(Modifier.fillMaxWidth().settingsCard(shape.copy(topStart = flat, topEnd = flat))) {
+                InfoText(open && info != null, info, Modifier.padding(horizontal = 16.dp, vertical = 10.dp))
+                androidx.compose.runtime.CompositionLocalProvider(LocalUnitLamp provides lamp) { HairlineColumn(content) }
+            }
+        }
+        return
+    }
     Column(modifier.fillMaxWidth().testTag(SettingsTags.GROUP)) {
         if (!title.isNullOrBlank()) Row(Modifier.padding(start = 8.dp, end = 8.dp, bottom = if (info != null) 1.dp else 7.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(title, Modifier.weight(1f, fill = false).semantics { heading() }, style = MaterialTheme.typography.labelLarge, color = scheme.onSurfaceVariant)
             if (info != null) InfoMark(open, title) { open = !open }
         }
         Column(
-            Modifier.fillMaxWidth().settingsCard(shape)
-                .then(if (glow.value > 0.02f) Modifier.border((2.5f * glow.value).dp, AurixTokens.spectrum, shape) else Modifier),
+            Modifier.fillMaxWidth().settingsCard(shape).then(ring),
         ) {
             InfoText(open && info != null, info, Modifier.padding(horizontal = 16.dp, vertical = 10.dp))
             HairlineColumn(content)

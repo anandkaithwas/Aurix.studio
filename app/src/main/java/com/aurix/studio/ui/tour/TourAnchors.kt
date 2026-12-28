@@ -35,6 +35,8 @@ enum class TourAnchor {
     SETTINGS_TAB,
     /** The Library tab (bar, minimal bar, rail). */
     LIBRARY_TAB,
+    /** The AI DJ tab (bar, minimal bar, rail). */
+    DJ_TAB,
     /** Settings → Playback → Song to song: the Crossfade row (What's new's "Show me"). */
     CROSSFADE,
     /** Settings → Playback → Queue and shuffle: the "Add to queue puts songs" row (1.8.8.5's "Show me"). */

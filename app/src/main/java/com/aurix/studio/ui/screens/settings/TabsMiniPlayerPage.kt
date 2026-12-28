@@ -171,7 +171,7 @@ fun TabsMiniPlayerPage(bottomPadding: Dp, find: String? = null, showBack: Boolea
         if (s.behavior.tabBarPosition != d.behavior.tabBarPosition) prefs.setTabBarPosition(d.behavior.tabBarPosition)
     }
 
-    SettingsPageScaffold(page.title, bottomPadding, showBack = showBack, onSearch = onSearch, reset = reset, find = find) {
+    SettingsPageScaffold(page.title, bottomPadding, desk = page, showBack = showBack, onSearch = onSearch, reset = reset, find = find) {
         group(tr(R.string.navigation_bar)) { TabsMiniPlayerBarRows() }
         group(tr(R.string.tabs), info = tr(R.string.tick_up_to_tabs_and_hold, NavTab.MAX)) {
             TabsList()

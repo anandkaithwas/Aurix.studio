@@ -46,7 +46,7 @@ fun LyricsSingPage(bottomPadding: Dp, find: String? = null, showBack: Boolean = 
     // The sample's lines grow with the text size; never past what a preview may take.
     val previewHeight = (150 * LocalDensity.current.fontScale).dp.coerceAtMost(PreviewMaxHeight)
     SettingsPageScaffold(
-        page.title, bottomPadding, showBack = showBack, onSearch = onSearch, find = find,
+        page.title, bottomPadding, desk = page, showBack = showBack, onSearch = onSearch, find = find,
         reset = PageReset(lyricsSingChanges(s, d)) { resetLyricsSing(prefs, d) },
         preview = { strip -> LsPreview(strip) }, previewHeight = previewHeight,
     ) {
