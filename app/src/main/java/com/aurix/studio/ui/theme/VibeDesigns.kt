@@ -392,19 +392,24 @@ private fun DrawScope.kohra(r: Random, base: Color, near: Color, far: Color, sun
     light(sun, 0.55f, at, w * 0.50f)
     drawCircle(sun.copy(alpha = 0.80f), w * 0.075f, at)
     for (row in 0..2) {
-        val foot = h * (0.23f + row * 0.075f)
-        val ink = lerp(base, lerp(far, near, row / 2f), 0.38f + row * 0.24f)
-        val n = 11 - row * 3; val tall = h * (0.060f + row * 0.032f)
+        val foot = h * (0.235f + row * 0.060f)
+        val ink = lerp(base, lerp(far, near, row / 2f), 0.40f + row * 0.25f)
+        val n = 24 - row * 6; val tall = h * (0.055f + row * 0.026f)
+        // A row of poplars, close together: pointed, widest low down, their feet in the undergrowth.
+        val trees = Path()
         for (k in 0..n) {
-            val x = w * (k + (r.nextFloat() - 0.5f) * 0.8f) / n; val high = tall * (0.65f + r.nextFloat() * 0.5f)
-            // Poplars, and here and there a round one.
-            val wide = if (r.nextFloat() < 0.7f) high * 0.24f else high * 0.62f
-            drawLine(ink, Offset(x, foot), Offset(x, foot - high * 0.5f), (1f + row * 0.7f) * d)
-            drawOval(ink, Offset(x - wide / 2, foot - high), Size(wide, high * 0.86f))
+            val x = w * (k + (r.nextFloat() - 0.5f) * 0.7f) / n; val high = tall * (0.55f + r.nextFloat() * 0.6f); val half = high * (0.13f + r.nextFloat() * 0.05f)
+            trees.moveTo(x, foot - high)
+            trees.cubicTo(x + half * 0.7f, foot - high * 0.70f, x + half * 1.3f, foot - high * 0.25f, x + half * 0.5f, foot)
+            trees.lineTo(x - half * 0.5f, foot)
+            trees.cubicTo(x - half * 1.3f, foot - high * 0.25f, x - half * 0.7f, foot - high * 0.70f, x, foot - high)
+            trees.close()
         }
+        drawPath(trees, ink)
+        drawRect(ink, Offset(0f, foot - tall * 0.16f), Size(w, tall * 0.16f + h * 0.012f))
         // The fog lies at each row's foot.
-        val top = foot - tall * 0.75f; val end = foot + h * 0.02f
-        drawRect(Brush.verticalGradient(listOf(base.copy(alpha = 0f), base), top, end), Offset(0f, top), Size(w, end - top))
+        val top = foot - tall * 0.42f; val end = foot + h * 0.013f
+        drawRect(Brush.verticalGradient(listOf(base.copy(alpha = 0f), base), top, end), Offset(0f, top), Size(w, end - top + 1f))
     }
     // Two birds.
     for ((x, y, s) in listOf(Triple(0.30f, 0.085f, 0.022f), Triple(0.385f, 0.110f, 0.015f))) drawPath(Path().apply {

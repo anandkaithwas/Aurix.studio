@@ -141,7 +141,11 @@ class LookTest {
     fun theVibesAreAurixsOwn() {
         val own = BuiltInLooks.all.filter { it.id !in setOf("prism", "harvest", "holiday") }
         val drawn = own.filter { it.id != "lights_out" }.map { l -> Backgrounds.parse(l.values[Look.BACKDROPS]).values.toSet().single() }
-        assertEquals(com.aurix.studio.ui.theme.VIBE_KINDS, drawn.map { com.aurix.studio.ui.theme.Backdrop.valueOf(it).kind }.toSet())
+        // Each background is one Vibe's: these, and the Vibe Crate's.
+        val crate = com.aurix.studio.data.looks.LookGallery.parse(java.io.File("../themes/index.json").readText(), repo().lookKinds).filter { it.entry.by.isBlank() }
+            .map { Backgrounds.parse(it.look.values[Look.BACKDROPS]).values.toSet().single() }
+        assertEquals((drawn + crate).size, (drawn + crate).toSet().size)
+        assertEquals(com.aurix.studio.ui.theme.VIBE_KINDS, (drawn + crate).map { com.aurix.studio.ui.theme.Backdrop.valueOf(it).kind }.toSet())
         assertEquals(drawn.size, drawn.toSet().size)
         for (old in listOf("paper", "midnight", "neon", "soft", "studio", "minimal", "vinyl", "classic")) {
             assertTrue(old, BuiltInLooks.all.none { it.id == old })

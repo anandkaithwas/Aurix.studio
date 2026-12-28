@@ -131,7 +131,7 @@ class SettingsDesignTest {
         mapOf(
             SettingsPageId.LOOKS.title to mapOf(
                 tr(R.string.aurix_s_looks) to "Aurix.Studio's own looks, as cards to pick from",
-                tr(R.string.your_looks) to "the looks you saved, as cards to pick from",
+                tr(R.string.your_looks) to "the looks you saved, as cards to pick from", tr(R.string.vibe_crate) to "the crate's Vibes as cards",
             ),
         )
     }
