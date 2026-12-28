@@ -85,7 +85,7 @@ internal fun StyleStudioContent(
     SettingsPageScaffold(tr(R.string.style_studio), bottomPadding, showBack = showBack, onBack = onBack) {
         if (rack != null) item("rack") { rack() }
         item("desks") {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 stylePages.forEach { p -> DeskRow(p, p.value(settings, dark)) { onOpen(p) } }
             }
         }
@@ -109,7 +109,7 @@ internal fun VibeRack() {
     val now = vibes.firstOrNull { it.id == current }
     // The one worn is in sight when the page opens.
     val list = rememberLazyListState(vibes.indexOfFirst { it.id == current }.coerceAtLeast(0))
-    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp).clip(ui.card).background(Studio.PANEL).padding(vertical = 16.dp).testTag(VIBE_RACK_TAG)) {
+    Column(Modifier.fillMaxWidth().clip(ui.card).background(Studio.PANEL).padding(vertical = 16.dp).testTag(VIBE_RACK_TAG)) {
         Text(
             now?.let { tr(R.string.you_re_on, it.name) } ?: tr(R.string.you_re_on_your_own_mix), Modifier.padding(horizontal = 16.dp),
             style = MaterialTheme.typography.titleLarge, color = Studio.INK,

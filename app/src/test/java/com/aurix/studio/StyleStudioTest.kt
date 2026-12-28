@@ -77,7 +77,7 @@ class StyleStudioTest : ThemeLooksPageHarness() {
     @Test fun everyVibesCard() {
         container.settings.setThemeMode(ThemeMode.DARK); await { stored.themeMode == ThemeMode.DARK }
         show { Column { LookGrid(BuiltInLooks.all.filter { it.id !in setOf("harvest", "holiday") }, "baraat", onPick = {}, onMore = {}) } }
-        for (l in BuiltInLooks.all.take(10)) compose.onNode(hasText(l.name, substring = true)).assertExists()
+        for (l in BuiltInLooks.all.take(10)) assertTrue(l.name, compose.onAllNodes(isSelectable() and hasText(l.name)).fetchSemanticsNodes().isNotEmpty())
         shot("vibe-cards")
     }
 

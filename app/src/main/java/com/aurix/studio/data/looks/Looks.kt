@@ -194,7 +194,7 @@ object BuiltInLooks {
         vibe(
             "night_session", tr(R.string.vibe_night_session), "DARK", 0xFFFFD166, 0xFF2B4470, "NIGHT_SESSION",
             "font_choice" to "s:SPACE_GROTESK", "corners" to "s:SUBTLE", "nav_style" to "s:DOCKED", "scrubber_style" to "s:WAVE",
-            "player_background" to "s:APPEARANCE", "visualizer" to "s:BARS", "button_shape" to "s:ROUNDED",
+            "player_background" to "s:APPEARANCE", "player_backdrop_show" to "f:0.9", "visualizer" to "s:BARS", "button_shape" to "s:ROUNDED",
         ),
         // Reels, typed labels, the cassette player.
         vibe(
@@ -205,7 +205,7 @@ object BuiltInLooks {
         // The river at sunrise.
         vibe(
             "ganga_ghat", tr(R.string.vibe_ganga_ghat), "LIGHT", 0xFFC24A0E, 0xFFFFB67A, "GANGA_GHAT",
-            "font_choice" to "s:GEOMETRIC", "title_font" to "s:SERIF", "corners" to "s:ROUND", "player_background" to "s:APPEARANCE",
+            "font_choice" to "s:GEOMETRIC", "title_font" to "s:SERIF", "corners" to "s:ROUND", "player_background" to "s:APPEARANCE", "player_backdrop_show" to "f:0.9",
             "player_title_align" to "s:CENTER", "scrubber_style" to "s:RIBBONS",
         ),
         // Punjab's mustard fields.
@@ -218,13 +218,13 @@ object BuiltInLooks {
         vibe(
             "baraat", tr(R.string.vibe_baraat), "DARK", 0xFFFF9A2E, 0xFF8A1538, "BARAAT",
             "font_choice" to "s:PLAYFAIR_DISPLAY", "corners" to "s:ROUND", "cover_shape_albums" to "s:FLOWER", "transport_style" to "s:OUTLINE",
-            "player_background" to "s:APPEARANCE", "player_title_align" to "s:CENTER", "scrubber_style" to "s:RIBBONS", "visualizer" to "s:RING",
+            "player_background" to "s:APPEARANCE", "player_backdrop_show" to "f:0.9", "player_title_align" to "s:CENTER", "scrubber_style" to "s:RIBBONS", "visualizer" to "s:RING",
         ),
         // The monsoon month: thin lines, a big cover, little else.
         vibe(
             "sawan", tr(R.string.vibe_sawan), "DARK", 0xFF9DBEFF, 0xFF2C5866, "SAWAN",
             "font_choice" to "s:AIRY", "corners" to "s:EXTRA", "nav_style" to "s:MINIMAL", "player_layout" to "s:COVER",
-            "player_background" to "s:APPEARANCE", "lyrics_style" to "s:CALM", "mini_player_style" to "s:SLIM",
+            "player_background" to "s:APPEARANCE", "player_backdrop_show" to "f:0.9", "lyrics_style" to "s:CALM", "mini_player_style" to "s:SLIM",
             icons = LookIcons(weight = "THIN"),
         ),
         // An evening of ghazals by lamplight, and the record they're on.
@@ -238,7 +238,7 @@ object BuiltInLooks {
         vibe(
             "akhada", tr(R.string.vibe_akhada), "DARK", 0xFFFF6038, 0xFF8C4A26, "AKHADA",
             "font_choice" to "s:MONTSERRAT", "type_weight" to "s:BOLD", "corners" to "s:SHARP", "button_shape" to "s:SQUARE", "nav_style" to "s:DOCKED",
-            "scrubber_style" to "s:BOLD", "ui_density" to "s:COMPACT", "player_background" to "s:APPEARANCE", "player_title_size" to "s:LARGE",
+            "scrubber_style" to "s:BOLD", "ui_density" to "s:COMPACT", "player_background" to "s:APPEARANCE", "player_backdrop_show" to "f:0.9", "player_title_size" to "s:LARGE",
         ),
         // Black and white only: any color is the music's own (covers, Live Loops), never the app's.
         Look(

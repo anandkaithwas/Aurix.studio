@@ -32,7 +32,9 @@ internal val VIBE_KINDS = setOf(
 internal val VIBE_MOVING = setOf(BackdropKind.GHAT, BackdropKind.SAWAN)
 
 /** Draws one of [VIBE_KINDS] at animation time [t] (0..1), always the same but for what moves. */
-internal fun DrawScope.vibeDesign(kind: BackdropKind, colors: List<Color>, dark: Boolean, t: Float, d: Float) {
+internal fun DrawScope.vibeDesign(kind: BackdropKind, colors: List<Color>, dark: Boolean, t: Float, density: Float) {
+    // Lines and lamps as large as the picture is: on a small sleeve the same scene, not a corner of it in close-up.
+    val d = maxOf(minOf(size.width, size.height) / 390f, density * 0.55f)
     val (base, a, b, c) = colors
     drawRect(base)
     val r = Random(kind.name.length * 7919 + 31)
