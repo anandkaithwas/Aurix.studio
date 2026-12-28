@@ -261,6 +261,8 @@ class PlayerPageTest {
         else -> error("no other value for $v")
     }
 
+    // With all of it on, the page is taller than the others' window.
+    @Config(qualifiers = "w360dp-h6000dp-xhdpi")
     @Test fun everySettingsRowIsOnThePage() {
         // Everything that shows rows only under a condition, on: Crossfade, the lock screen, Immersive, the visualizer,
         // an edge-to-edge cover, the volume bar, Vinyl.

@@ -90,10 +90,12 @@ fun SettingsGroup(
     val ring = if (glow.value > 0.02f) Modifier.border((2.5f * glow.value).dp, AurixTokens.spectrum, shape) else Modifier
     if (unit > 0 && !title.isNullOrBlank()) {
         val lamp = remember { UnitLamp() }
-        val flat = androidx.compose.foundation.shape.CornerSize(0.dp)
-        Column(modifier.fillMaxWidth().testTag(SettingsTags.GROUP).semantics { settingsUnitLit = lamp.changed > 0 }.then(ring)) {
-            UnitPlate(title, unit, lamp.changed > 0, shape.copy(bottomStart = flat, bottomEnd = flat), open, if (info != null) ({ open = !open }) else null)
-            Column(Modifier.fillMaxWidth().settingsCard(shape.copy(topStart = flat, topEnd = flat))) {
+        // One clip for the whole unit, its corners all alike: a shape with some corners square is clipped by a path, which
+        // costs on every frame of a fling.
+        val flat = androidx.compose.ui.graphics.RectangleShape
+        Column(modifier.fillMaxWidth().testTag(SettingsTags.GROUP).semantics { settingsUnitLit = lamp.changed > 0 }.then(ring).clip(shape).border(1.dp, scheme.hairline, shape)) {
+            UnitPlate(title, unit, lamp.changed > 0, open, if (info != null) ({ open = !open }) else null)
+            Column(Modifier.fillMaxWidth().settingsCard(flat)) {
                 InfoText(open && info != null, info, Modifier.padding(horizontal = 16.dp, vertical = 10.dp))
                 androidx.compose.runtime.CompositionLocalProvider(LocalUnitLamp provides lamp) { HairlineColumn(content) }
             }

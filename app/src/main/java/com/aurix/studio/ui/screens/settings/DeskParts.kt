@@ -35,10 +35,11 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -99,24 +100,24 @@ internal fun DeskHead(desk: SettingsPageId, title: String) {
 
 /** A unit's faceplate: its lamp, its name, and its number at the end (drawn, not read out: it only orders the rack). */
 @Composable
-internal fun UnitPlate(title: String, number: Int, lit: Boolean, shape: Shape, open: Boolean, onInfo: (() -> Unit)?) {
+internal fun UnitPlate(title: String, number: Int, lit: Boolean, open: Boolean, onInfo: (() -> Unit)?) {
     val lamp by animateColorAsState(if (lit) Studio.lamp(MaterialTheme.colorScheme.primary) else Studio.LED_OFF, tween(AurixTokens.Motion.STANDARD), label = "unitLamp")
     val measurer = rememberTextMeasurer()
     val digits = MaterialTheme.typography.labelMedium.copy(color = Studio.QUIET)
     val words = measurer.measure(number.toString().padStart(2, '0'), digits, maxLines = 1)
-    val size = with(androidx.compose.ui.platform.LocalDensity.current) { words.size.width.toDp() to words.size.height.toDp() }
+    val room = with(androidx.compose.ui.platform.LocalDensity.current) { words.size.width.toDp() to words.size.height.toDp() }
     Row(
-        Modifier.fillMaxWidth().background(Studio.PANEL, shape).border(1.dp, Studio.EDGE, shape).heightIn(min = 46.dp).padding(horizontal = 16.dp, vertical = 8.dp),
+        Modifier.fillMaxWidth().drawBehind { drawRect(Studio.PANEL) }.heightIn(min = 46.dp).padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(width = 16.dp, height = 5.dp).background(lamp, RoundedCornerShape(50)))
+        Spacer(Modifier.size(width = 16.dp, height = 5.dp).drawBehind { drawRoundRect(lamp, cornerRadius = CornerRadius(size.height / 2)) })
         Spacer(Modifier.width(12.dp))
         Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
             Text(title, Modifier.weight(1f, fill = false).semantics { heading() }, style = MaterialTheme.typography.titleMedium, color = Studio.INK)
             if (onInfo != null) InfoMark(open, title, ink = if (open) Studio.INK else Studio.QUIET, onClick = onInfo)
         }
         Spacer(Modifier.width(12.dp))
-        Canvas(Modifier.size(size.first, size.second)) { drawText(words) }
+        Canvas(Modifier.size(room.first, room.second)) { drawText(words) }
     }
 }
 
