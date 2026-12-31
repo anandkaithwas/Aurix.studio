@@ -5479,4 +5479,13 @@
     <string name="home_remixes">รีมิกซ์</string>
     <string name="home_mashups">แมชอัป</string>
     <string name="home_nonstop">ดีเจมิกซ์และนอนสต็อป</string>
+    <string name="mode_title">เพลงหรือวิดีโอ?</string>
+    <string name="mode_music">เพลง</string>
+    <string name="mode_music_info">เพลง, AI DJ และแมชอัป</string>
+    <string name="mode_video_info">วิดีโอจาก YouTube</string>
+    <string name="mode_remember">จำตัวเลือกของฉัน</string>
+    <string name="mode_opens">เมื่อเปิดแอป</string>
+    <string name="mode_ask">ถาม</string>
+    <string name="mode_to_video">สลับไปวิดีโอ</string>
+    <string name="mode_to_music">สลับไปเพลง</string>
 </resources>

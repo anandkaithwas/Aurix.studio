@@ -29,6 +29,8 @@ object Fixture {
             for (name in com.aurix.studio.data.prefs.NewInstall.on + com.aurix.studio.data.prefs.NewInstall.motion) {
                 booleanPreferencesKey(name).let { k -> if (it[k] == null) it[k] = false }
             }
+            // "Music or video?" answered: tests start on the music side.
+            it[androidx.datastore.preferences.core.stringPreferencesKey("open_in")] = "MUSIC"
             // A TV's welcome (1.8.0) seen too: tests start where a listener's day does.
             it[booleanPreferencesKey("tv_welcomed")] = true
         }

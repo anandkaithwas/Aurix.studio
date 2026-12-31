@@ -5549,4 +5549,13 @@
     <string name="home_remixes">Remiksler</string>
     <string name="home_mashups">Mashup’lar</string>
     <string name="home_nonstop">DJ miksleri ve nonstop</string>
+    <string name="mode_title">Müzik mi, video mu?</string>
+    <string name="mode_music">Müzik</string>
+    <string name="mode_music_info">Şarkılar, AI DJ ve mashup’lar</string>
+    <string name="mode_video_info">YouTube videoları</string>
+    <string name="mode_remember">Seçimimi hatırla</string>
+    <string name="mode_opens">Uygulama açılınca</string>
+    <string name="mode_ask">Sor</string>
+    <string name="mode_to_video">Videoya geç</string>
+    <string name="mode_to_music">Müziğe geç</string>
 </resources>

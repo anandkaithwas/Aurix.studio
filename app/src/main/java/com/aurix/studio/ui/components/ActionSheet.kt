@@ -1,6 +1,21 @@
 package com.aurix.studio.ui.components
 
 import com.aurix.studio.ui.theme.AurixIcons
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import com.aurix.studio.ui.theme.Studio
+import com.aurix.studio.ui.theme.onStudio
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,7 +39,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -37,21 +51,19 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalIsDark
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.hairline
 
 /**
  * One choice in an [ActionSheet], as a tile ([QuickActions]) or a row ([ActionGroup]).
  * [value] is shown on the right of a row (a timer, a percentage); [active] lights it up (a mode
  * that's on); [keepOpen] runs it without closing the sheet; [danger] is for deleting things. [toggle], when set, makes it
- * a switch for a screen reader: it says the item's name, "On" or "Off", and that a tap changes it.
+ * a switch for a screen reader: it says the item's name, "On" or "Off", and that a tap changes it. [chip], when set, is
+ * the short name of one of several like it (a song's artists), shown side by side as chips.
  */
 @Immutable
 class ActionItem(
@@ -62,12 +74,13 @@ class ActionItem(
     val keepOpen: Boolean = false,
     val danger: Boolean = false,
     val toggle: Boolean? = null,
+    val chip: String? = null,
     val onClick: () -> Unit,
 )
 
 /** A tap on [a]: a switch ([ActionItem.toggle]) says its state to a screen reader; anything else is a plain button. */
 private fun Modifier.actionTap(a: ActionItem, onClick: () -> Unit): Modifier {
-    val on = a.toggle ?: return clickable(onClickLabel = a.label, onClick = onClick)
+    val on = a.toggle ?: return clickable(onClickLabel = a.label, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
     val state = com.aurix.studio.tr(if (on) com.aurix.studio.R.string.on_2 else com.aurix.studio.R.string.off)
     return toggleable(on, role = androidx.compose.ui.semantics.Role.Switch) { onClick() }
         .semantics { stateDescription = state }
@@ -76,9 +89,9 @@ private fun Modifier.actionTap(a: ActionItem, onClick: () -> Unit): Modifier {
 fun SheetItem.toAction() = ActionItem(icon, label, danger = danger, onClick = onClick)
 
 /**
- * The menus behind ⋯ and a long press, in the app's frosted look: the sheet wears the
- * artwork ([art]) as frosted glass, as the artist and album pages do, with its accent taken from
- * the picture. [content] gets a `close { … }` that slides the sheet away and then runs the action.
+ * The menus behind ⋯ and a long press: a studio panel ([Studio]), dark on every page like the DJ console, so nothing on it
+ * depends on the cover behind (a white one used to wash the words out). The artwork ([art]) gives only the lamp's color.
+ * [content] gets a `close { … }` that slides the sheet away and then runs the action.
  */
 @Composable
 fun ActionSheet(
@@ -86,35 +99,32 @@ fun ActionSheet(
     onDismiss: () -> Unit,
     content: @Composable ColumnScope.(close: (then: () -> Unit) -> Unit) -> Unit,
 ) {
-    val settings = LocalAppSettings.current
-    val dark = LocalIsDark.current
-    val frosted = settings.frostedPages
     val palette = rememberArtPalette(art)
-    val frost = rememberFrost(art)
-    val scheme = MaterialTheme.colorScheme
-    ArtworkAccent(palette) {
-        AurixSheet(
-            onDismiss,
-            containerColor = if (frosted) palette?.settle(dark) ?: scheme.surfaceContainerLow else scheme.surfaceContainerLow,
-            contentColor = scheme.onSurface,
-            dragHandle = null,
-        ) { close ->
-            Box {
-                if (frosted) FrostedBackdrop(frost, palette, 200.dp, { 0f }, Modifier.matchParentSize(), parallax = 0f)
-                CompositionLocalProvider(LocalFrosted provides frosted) {
-                    // Never the whole screen tall: a menu that reached the top (the player's, with an animated cover's two
-                    // extra rows) didn't follow the finger when pulled down, and stuck. Longer menus scroll inside.
-                    val maxHeight = LocalConfiguration.current.screenHeightDp.dp * 0.86f
-                    Column(Modifier.fillMaxWidth().heightIn(max = maxHeight).nestedScroll(KeepUpwardScroll).verticalScroll(rememberScrollState())) {
-                        Box(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 14.dp), contentAlignment = Alignment.Center) {
-                            Box(Modifier.size(36.dp, 4.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)))
-                        }
-                        content(close)
-                        Spacer(Modifier.height(22.dp))
-                    }
+    StudioInk {
+        ArtworkAccent(palette) {
+            AurixSheet(onDismiss, containerColor = Studio.PANEL, contentColor = Studio.INK, dragHandle = null) { close ->
+                // Never the whole screen tall: a menu that reached the top (the player's, with an animated cover's two
+                // extra rows) didn't follow the finger when pulled down, and stuck. Longer menus scroll inside.
+                val maxHeight = LocalConfiguration.current.screenHeightDp.dp * 0.86f
+                // The handle stays put while a long menu scrolls under it.
+                Box(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 12.dp), contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(40.dp, 4.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
+                }
+                Column(Modifier.fillMaxWidth().heightIn(max = maxHeight).nestedScroll(KeepUpwardScroll).verticalScroll(rememberScrollState())) {
+                    content(close)
+                    Spacer(Modifier.height(22.dp))
                 }
             }
         }
+    }
+}
+
+/** [content] as on a studio panel: dark, in the hardware's own colors, whatever the page's theme. */
+@Composable
+internal fun StudioInk(content: @Composable () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    MaterialTheme(colorScheme = remember(scheme) { scheme.onStudio() }, typography = MaterialTheme.typography, shapes = MaterialTheme.shapes) {
+        CompositionLocalProvider(LocalIsDark provides true, LocalFrosted provides false, LocalContentColor provides Studio.INK, content = content)
     }
 }
 
@@ -134,7 +144,7 @@ internal val KeepUpwardScroll = object : androidx.compose.ui.input.nestedscroll.
 /** Runs [a]: straight away when it keeps the sheet open, else once the sheet has slid away. */
 fun runAction(a: ActionItem, close: (() -> Unit) -> Unit) = if (a.keepOpen) a.onClick() else close(a.onClick)
 
-/** What the sheet is about: its artwork, title and a quiet line, with round [actions] (like, share) on the right. */
+/** What the sheet is about: its record looking out of its sleeve, its title and a quiet line, with keys ([actions]: like, share) on the right. */
 @Composable
 fun ActionHeader(
     art: String?,
@@ -144,106 +154,158 @@ fun ActionHeader(
     placeholderIcon: ImageVector = AurixIcons.Song,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
-    Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-        Artwork(art, Modifier.size(38.dp), shape, size = 544, placeholderIcon = placeholderIcon)
-        Spacer(Modifier.width(14.dp))
+    // An artist's picture or an app's icon (another shape) is no record sleeve.
+    val sleeve = shape == LocalUi.current.art
+    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.width(if (sleeve) 74.dp else 56.dp)) {
+            if (sleeve) Record(art, turning = false, Modifier.align(Alignment.CenterEnd).size(50.dp))
+            Artwork(art, Modifier.size(56.dp), shape, size = 544, placeholderIcon = placeholderIcon)
+        }
+        Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(title, style = MaterialTheme.typography.titleMedium, color = Studio.INK, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (!subtitle.isNullOrBlank()) Text(
-                subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                subtitle, style = MaterialTheme.typography.bodySmall, color = Studio.QUIET, maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
         }
-        Spacer(Modifier.width(4.dp))
         Row(verticalAlignment = Alignment.CenterVertically, content = actions)
     }
 }
 
-/** A round glass button for the header; [active] (a liked heart, its filled twin passed in) shows in full ink. */
+/** A key for the header; [active] (a liked heart, its filled twin passed in) lights it. */
 @Composable
 fun SheetIconButton(icon: ImageVector, description: String, active: Boolean = false, onClick: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
+    val lamp = Studio.lamp(MaterialTheme.colorScheme.primary)
+    val fill by animateColorAsState(if (active) lamp else Studio.KEY, tween(if (LocalUi.current.reduceMotion) 0 else 180), label = "sheetKey")
     Box(
-        Modifier.padding(start = 6.dp).size(42.dp).clip(CircleShape).background(glassFill(1.4f)).border(1.dp, glassEdge(), CircleShape)
-            .clickable(onClickLabel = description, onClick = onClick),
+        Modifier.padding(start = 8.dp).size(48.dp).clip(LocalUi.current.key).background(fill)
+            .clickable(onClickLabel = description, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) { Icon(icon, description, Modifier.size(21.dp), tint = if (active) scheme.onSurface else scheme.onSurfaceVariant) }
+    ) { Icon(icon, description, Modifier.size(22.dp), tint = if (active) Studio.inkOn(lamp) else Studio.INK) }
 }
 
-/**
- * The sheet's main actions in one row, each on a round tile tinted with one of the spectrum's hues (red, yellow, blue,
- * violet for four), its label under it.
- */
+/** A lamp under a pad: lit when what it stands for is on. */
+@Composable
+private fun Led(on: Boolean, lamp: Color) {
+    val color by animateColorAsState(if (on) lamp else Studio.LED_OFF, tween(if (LocalUi.current.reduceMotion) 0 else 180), label = "led")
+    Box(Modifier.size(18.dp, 3.dp).clip(CircleShape).background(color))
+}
+
+/** The sheet's main actions side by side, as the pads of a sampler: icon, name, and a lamp that's lit while it's on. */
 @Composable
 fun QuickActions(items: List<ActionItem>, onPick: (ActionItem) -> Unit) {
     if (items.isEmpty()) return
-    val scheme = MaterialTheme.colorScheme
-    val step = if (items.size <= 4) 2 else 1
-    Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp)) {
-        items.forEachIndexed { i, a ->
-            val hue = com.aurix.studio.ui.theme.AurixTokens.hue(i * step)
+    val ui = LocalUi.current
+    val lamp = Studio.lamp(MaterialTheme.colorScheme.primary)
+    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        items.forEach { a ->
             Column(
-                Modifier.weight(1f).clip(LocalUi.current.tile).actionTap(a) { onPick(a) }
-                    .padding(horizontal = 4.dp, vertical = 10.dp),
+                Modifier.weight(1f).heightIn(min = 88.dp).fillMaxHeight().clip(ui.tile).background(if (a.active) Studio.KEY_LIT else Studio.KEY)
+                    .border(1.dp, if (a.active) lamp else Studio.EDGE, ui.tile).actionTap(a) { onPick(a) }
+                    .padding(start = 4.dp, end = 4.dp, top = 12.dp, bottom = 9.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
             ) {
-                Box(
-                    Modifier.size(46.dp).clip(CircleShape).background(hue.copy(alpha = if (a.active) 0.42f else 0.22f))
-                        .then(if (a.active) Modifier.spectrumRing(CircleShape) else Modifier),
-                    contentAlignment = Alignment.Center,
-                ) { Icon(a.icon, null, Modifier.size(23.dp), tint = if (com.aurix.studio.ui.theme.LocalIsDark.current) hue else hue.copy(red = hue.red * 0.75f, green = hue.green * 0.75f, blue = hue.blue * 0.75f)) }
+                Icon(a.icon, null, Modifier.size(24.dp), tint = if (a.active) lamp else Studio.INK)
+                Spacer(Modifier.height(6.dp))
+                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                    Text(
+                        a.value ?: a.label, style = MaterialTheme.typography.labelMedium, color = Studio.INK,
+                        // Two lines: "Remove download" (#471) and longer words in other languages weren't cut short.
+                        maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
+                    )
+                }
                 Spacer(Modifier.height(7.dp))
-                Text(
-                    a.value ?: a.label, style = MaterialTheme.typography.labelMedium, color = if (a.active) scheme.onSurface else scheme.onSurfaceVariant,
-                    // Two lines: "Remove download" (#471) and longer words in other languages weren't cut short.
-                    maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
-                )
+                Led(a.active, lamp)
             }
         }
     }
 }
 
-/** A titled pane of glass with rows in it, like a settings group. */
+/** Narrower than this (in units of the text's size) and the pads go one under another. */
+private val TWO_PADS = 300.dp
+
+/**
+ * A group of actions as pads, two by two (one by one where large text leaves no room), so a long menu is half as long.
+ * Several of a kind ([ActionItem.chip]: a song's artists) are chips in one place; a delete has a line of its own.
+ */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ActionGroup(title: String?, items: List<ActionItem>, onPick: (ActionItem) -> Unit) {
     if (items.isEmpty()) return
     val ui = LocalUi.current
-    Column(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 14.dp)) {
-        if (title != null) Eyebrow(title, Modifier.padding(start = 8.dp, bottom = 8.dp))
-        Column(Modifier.fillMaxWidth().pane(ui.card)) {
-            items.forEachIndexed { i, a ->
-                if (i > 0) HorizontalDivider(Modifier.padding(start = 54.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f))
-                ActionRow(a) { onPick(a) }
+    val lamp = Studio.lamp(MaterialTheme.colorScheme.primary)
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = if (title != null) 20.dp else 12.dp)) {
+        val across = if (maxWidth / LocalDensity.current.fontScale < TWO_PADS) 1 else 2
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (title != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(Modifier.size(3.dp, 14.dp).clip(CircleShape).background(lamp))
+                Text(title, style = MaterialTheme.typography.titleSmall, color = Studio.INK)
+            }
+            padRows(items, across).forEach { row ->
+                if (row.first().chip != null && row.size > 1) FlowRow(
+                    Modifier.fillMaxWidth().clip(ui.tile).background(Studio.WELL).padding(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) { row.forEach { a -> ActionChip(a) { onPick(a) } } }
+                else Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { a -> ActionPad(a, lamp, Modifier.weight(1f).fillMaxHeight()) { onPick(a) } }
+                }
             }
         }
     }
 }
 
-@Composable
-private fun ActionRow(a: ActionItem, onClick: () -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    val ink = when {
-        a.danger -> scheme.error
-        else -> scheme.onSurface
+/** How a group's [items] lie: in their order, [across] pads a line; several chips together where the first of them is; a delete alone. */
+internal fun padRows(items: List<ActionItem>, across: Int): List<List<ActionItem>> {
+    val chips = items.filter { it.chip != null }.takeIf { it.size > 1 }.orEmpty()
+    val rows = ArrayList<List<ActionItem>>()
+    var line = ArrayList<ActionItem>()
+    // The chips wait for the line they fall in to be full, so they leave no gap in it.
+    var waiting = false
+    fun end() {
+        if (line.isNotEmpty()) rows += line
+        line = ArrayList()
+        if (waiting) rows += chips
+        waiting = false
     }
+    for (a in items) when {
+        a in chips -> if (a === chips.first()) { waiting = true; if (line.isEmpty()) end() }
+        a.danger -> { end(); rows += listOf(a) }
+        else -> { line += a; if (line.size == across) end() }
+    }
+    end()
+    return rows
+}
+
+@Composable
+private fun ActionChip(a: ActionItem, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().then(if (a.toggle != null) Modifier.actionTap(a, onClick) else Modifier.clickable(onClick = onClick))
-            .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        Modifier.heightIn(min = 48.dp).clip(LocalUi.current.key).background(Studio.KEY)
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = a.label, onClick = onClick)
+            .semantics(mergeDescendants = true) { contentDescription = a.label }.padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Icon(
-            a.icon, null, Modifier.size(22.dp),
-            tint = when { a.danger -> scheme.error; a.active -> scheme.onSurface; else -> scheme.onSurfaceVariant },
-        )
-        Spacer(Modifier.width(16.dp))
-        Text(
-            a.label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge,
-            color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis,
-        )
-        if (a.value != null) Text(
-            a.value, style = MaterialTheme.typography.bodyMedium, maxLines = 1,
-            color = if (a.active) scheme.onSurface else scheme.onSurfaceVariant, modifier = Modifier.padding(start = 8.dp),
-        ) else if (a.active) Icon(AurixIcons.Check, null, Modifier.size(20.dp), tint = scheme.onSurface)
+        Icon(a.icon, null, Modifier.size(18.dp), tint = Studio.QUIET)
+        Text(a.chip ?: a.label, Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.labelLarge, color = Studio.INK, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+@Composable
+private fun ActionPad(a: ActionItem, lamp: Color, modifier: Modifier, onClick: () -> Unit) {
+    val shape = LocalUi.current.tile
+    val ink = if (a.danger) Studio.HOT else Studio.INK
+    Row(
+        modifier.heightIn(min = 56.dp).clip(shape).background(if (a.active) Studio.KEY_LIT else Studio.KEY)
+            .border(1.dp, if (a.active) lamp else Studio.EDGE, shape).actionTap(a, onClick)
+            .padding(start = 12.dp, end = 10.dp, top = 9.dp, bottom = 9.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Icon(a.icon, null, Modifier.size(20.dp), tint = when { a.danger -> Studio.HOT; a.active -> lamp; else -> Studio.QUIET })
+        Column(Modifier.weight(1f)) {
+            Text(a.label, style = MaterialTheme.typography.labelLarge, color = ink, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            if (a.value != null) Text(
+                a.value, style = MaterialTheme.typography.bodySmall, color = if (a.active) lamp else Studio.QUIET, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+        }
+        if (a.value == null && a.active) Icon(AurixIcons.Check, null, Modifier.size(18.dp), tint = lamp)
     }
 }

@@ -5479,4 +5479,13 @@
     <string name="home_remixes">Remix</string>
     <string name="home_mashups">Mashup</string>
     <string name="home_nonstop">Campuran DJ tanpa henti</string>
+    <string name="mode_title">Muzik atau video?</string>
+    <string name="mode_music">Muzik</string>
+    <string name="mode_music_info">Lagu, AI DJ dan mashup</string>
+    <string name="mode_video_info">Video daripada YouTube</string>
+    <string name="mode_remember">Ingat pilihan saya</string>
+    <string name="mode_opens">Apabila apl dibuka</string>
+    <string name="mode_ask">Tanya</string>
+    <string name="mode_to_video">Tukar ke video</string>
+    <string name="mode_to_music">Tukar ke muzik</string>
 </resources>

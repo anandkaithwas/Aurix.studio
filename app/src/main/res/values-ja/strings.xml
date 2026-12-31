@@ -5479,4 +5479,13 @@
     <string name="home_remixes">リミックス</string>
     <string name="home_mashups">マッシュアップ</string>
     <string name="home_nonstop">DJミックス・ノンストップ</string>
+    <string name="mode_title">音楽？ それとも動画？</string>
+    <string name="mode_music">音楽</string>
+    <string name="mode_music_info">曲、AI DJ、マッシュアップ</string>
+    <string name="mode_video_info">YouTubeの動画</string>
+    <string name="mode_remember">選択を記憶する</string>
+    <string name="mode_opens">アプリを開いたとき</string>
+    <string name="mode_ask">確認する</string>
+    <string name="mode_to_video">動画に切り替え</string>
+    <string name="mode_to_music">音楽に切り替え</string>
 </resources>

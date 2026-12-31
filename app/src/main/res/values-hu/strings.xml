@@ -5549,4 +5549,13 @@
     <string name="home_remixes">Remixek</string>
     <string name="home_mashups">Mashupok</string>
     <string name="home_nonstop">DJ-mixek megállás nélkül</string>
+    <string name="mode_title">Zene vagy videó?</string>
+    <string name="mode_music">Zene</string>
+    <string name="mode_music_info">Dalok, AI DJ és mashupok</string>
+    <string name="mode_video_info">Videók a YouTube-ról</string>
+    <string name="mode_remember">Jegyezze meg a választásom</string>
+    <string name="mode_opens">Az alkalmazás megnyitásakor</string>
+    <string name="mode_ask">Kérdezzen rá</string>
+    <string name="mode_to_video">Váltás videóra</string>
+    <string name="mode_to_music">Váltás zenére</string>
 </resources>

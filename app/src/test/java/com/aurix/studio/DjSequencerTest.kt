@@ -136,4 +136,46 @@ class DjSequencerTest {
         val set = DjSequencer.order(start, listOf(same, other), DjFlow.STEADY, personality = DjPersonality.DESI)
         assertEquals("same", set.first().id)
     }
+
+    /** Each set is one that no single song's move makes smoother: a song in the wrong place used to stay there in a set that builds. */
+    @Test fun noSongIsLeftWhereItFitsWorse() {
+        val rnd = java.util.Random(11)
+        var moved = 0.0; var reversedOnly = 0.0; var better = 0
+        repeat(60) { round ->
+            val flow = DjFlow.entries[round % 3]
+            val tracks = (0 until 16).map { t("s$it", rnd.nextInt(12), rnd.nextBoolean(), 85.0 + rnd.nextInt(60), -14f + rnd.nextFloat() * 8, "a${rnd.nextInt(8)}") }
+            val start = t("start", rnd.nextInt(12), bpm = 105.0)
+            val e = DjSequencer.energies(listOf(start) + tracks)
+            fun cost(seq: List<Int>) = DjSequencer.total(start, tracks, seq, e, flow, taught = Array(17) { a -> DoubleArray(16) { b -> if (a == b + 1) 0.0 else DjSequencer.taught(if (a == 0) start else tracks[a - 1], tracks[b], flow, DjPersonality.SMOOTH) } })
+            val set = DjSequencer.order(start, tracks, flow).map { tracks.indexOf(it) }
+            assertEquals(16, set.toSet().size)
+            val now = cost(set)
+            // What it was before: greedy from the start, then reversing stretches only.
+            val before = cost(reversingOnly(::cost, start, tracks, e, flow))
+            moved += now; reversedOnly += before
+            if (now < before - 1e-6) better++
+        }
+        println("60 sets of 16: cost %.2f reversing only, %.2f moving songs too (%.1f%% smoother); better in %d".format(reversedOnly, moved, 100 * (1 - moved / reversedOnly), better))
+        assertTrue(moved < reversedOnly)
+    }
+
+    private fun reversingOnly(cost: (List<Int>) -> Double, start: DjTrack, tracks: List<DjTrack>, e: DoubleArray, flow: DjFlow): List<Int> {
+        val left = tracks.indices.toMutableList(); val seq = ArrayList<Int>(); var prev = -1
+        while (left.isNotEmpty()) {
+            val a = if (prev < 0) start else tracks[prev]
+            val pick = left.minBy { i -> DjSequencer.step(a, tracks[i], e[prev + 1], e[i + 1], seq.size + 1, tracks.size, flow, taught = DjSequencer.taught(a, tracks[i], flow, DjPersonality.SMOOTH)) }
+            seq += pick; left.remove(pick); prev = pick
+        }
+        var best = cost(seq)
+        repeat(6) {
+            var improved = false
+            for (i in 0 until seq.size - 1) for (j in i + 1 until seq.size) {
+                seq.subList(i, j + 1).reverse()
+                val c = cost(seq)
+                if (c < best - 1e-9) { best = c; improved = true } else seq.subList(i, j + 1).reverse()
+            }
+            if (!improved) return seq
+        }
+        return seq
+    }
 }

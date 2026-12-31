@@ -5549,4 +5549,13 @@
     <string name="home_remixes">ریمیکس‌ها</string>
     <string name="home_mashups">مش‌آپ‌ها</string>
     <string name="home_nonstop">میکس‌های دی‌جی بی‌وقفه</string>
+    <string name="mode_title">موسیقی یا ویدیو؟</string>
+    <string name="mode_music">موسیقی</string>
+    <string name="mode_music_info">آهنگ‌ها، AI DJ و مش‌آپ‌ها</string>
+    <string name="mode_video_info">ویدیوهای YouTube</string>
+    <string name="mode_remember">انتخابم را به خاطر بسپار</string>
+    <string name="mode_opens">هنگام باز شدن برنامه</string>
+    <string name="mode_ask">پرسیدن</string>
+    <string name="mode_to_video">رفتن به ویدیو</string>
+    <string name="mode_to_music">رفتن به موسیقی</string>
 </resources>

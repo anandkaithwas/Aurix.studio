@@ -5689,4 +5689,13 @@
     <string name="home_remixes">Remixy</string>
     <string name="home_mashups">Mashupy</string>
     <string name="home_nonstop">DJ mixy a nonstop</string>
+    <string name="mode_title">Hudba, nebo video?</string>
+    <string name="mode_music">Hudba</string>
+    <string name="mode_music_info">Skladby, AI DJ a mashupy</string>
+    <string name="mode_video_info">Videa z YouTube</string>
+    <string name="mode_remember">Zapamatovat volbu</string>
+    <string name="mode_opens">Při otevření aplikace</string>
+    <string name="mode_ask">Zeptat se</string>
+    <string name="mode_to_video">Přepnout na video</string>
+    <string name="mode_to_music">Přepnout na hudbu</string>
 </resources>

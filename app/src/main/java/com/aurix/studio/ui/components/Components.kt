@@ -1262,7 +1262,7 @@ fun artistSpans(text: String, artists: List<com.aurix.studio.data.model.ArtistRe
 
 /** "Go to …" for each of a song's artists (#42): a song with features lists every one, not only the first. */
 fun goToArtists(song: Song, go: (String) -> Unit): List<ActionItem> =
-    openableArtists(song).take(5).map { a -> ActionItem(AurixIcons.Person, tr(R.string.go_to, a.name)) { go(com.aurix.studio.ui.Routes.artist(a)) } }
+    openableArtists(song).take(5).map { a -> ActionItem(AurixIcons.Person, tr(R.string.go_to, a.name), chip = a.name) { go(com.aurix.studio.ui.Routes.artist(a)) } }
 
 /** A list's count on the left and its [SortButton] on the right. */
 @Composable

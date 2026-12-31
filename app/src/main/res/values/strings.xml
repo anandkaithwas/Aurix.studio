@@ -5625,4 +5625,13 @@
     <string name="vibe_chai_tapri" translatable="false">Chai Tapri</string>
     <string name="vibe_dhaba" translatable="false">Dhaba</string>
     <string name="vibe_crate" translatable="false">Vibe Crate</string>
+    <string name="mode_title">Music or video?</string>
+    <string name="mode_music">Music</string>
+    <string name="mode_music_info">Songs, AI DJ and mashups</string>
+    <string name="mode_video_info">Videos from YouTube</string>
+    <string name="mode_remember">Remember my choice</string>
+    <string name="mode_opens">When the app opens</string>
+    <string name="mode_ask">Ask</string>
+    <string name="mode_to_video">Switch to video</string>
+    <string name="mode_to_music">Switch to music</string>
 </resources>

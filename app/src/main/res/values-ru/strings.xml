@@ -5689,4 +5689,13 @@
     <string name="home_remixes">Ремиксы</string>
     <string name="home_mashups">Мэшапы</string>
     <string name="home_nonstop">DJ-миксы и нон-стоп</string>
+    <string name="mode_title">Музыка или видео?</string>
+    <string name="mode_music">Музыка</string>
+    <string name="mode_music_info">Песни, AI DJ и мэшапы</string>
+    <string name="mode_video_info">Видео с YouTube</string>
+    <string name="mode_remember">Запомнить мой выбор</string>
+    <string name="mode_opens">При открытии приложения</string>
+    <string name="mode_ask">Спрашивать</string>
+    <string name="mode_to_video">Перейти к видео</string>
+    <string name="mode_to_music">Перейти к музыке</string>
 </resources>

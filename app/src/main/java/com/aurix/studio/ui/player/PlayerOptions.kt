@@ -59,7 +59,7 @@ import com.aurix.studio.ui.theme.LocalUi
 import kotlinx.coroutines.launch
 
 /**
- * The player's ⋯ menu, in the app's frosted look (the song's cover as frosted glass): like and share up top, four quick
+ * The player's ⋯ menu, on a studio panel: like and share up top, four quick
  * tiles, then This song, Lyrics, Playing and Help (1.8.0). What the listener hid with "Edit this menu" folds under "More"
  * at the end, never gone; "Player settings" and "Edit this menu" always stay. What the player's hidden parts did (its
  * lyrics and queue buttons, previous / next…) shows under Playing, so hiding a part never takes a feature away.
@@ -393,7 +393,7 @@ private fun ActionItem.tile(a: MenuAction): ActionItem {
         MenuAction.SLEEP -> tr(R.string.sleep)
         else -> return this
     }
-    return ActionItem(icon, short, value, active, keepOpen, danger, toggle, onClick)
+    return ActionItem(icon, short, value, active, keepOpen, danger, toggle, onClick = onClick)
 }
 
 /**

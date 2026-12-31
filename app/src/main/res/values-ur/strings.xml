@@ -5549,4 +5549,13 @@
     <string name="home_remixes">ریمکس</string>
     <string name="home_mashups">میش اپ</string>
     <string name="home_nonstop">ڈی جے مکس اور نان اسٹاپ</string>
+    <string name="mode_title">موسیقی یا ویڈیو؟</string>
+    <string name="mode_music">موسیقی</string>
+    <string name="mode_music_info">گانے، AI DJ اور میش اپ</string>
+    <string name="mode_video_info">YouTube کی ویڈیوز</string>
+    <string name="mode_remember">میرا انتخاب یاد رکھیں</string>
+    <string name="mode_opens">ایپ کھلنے پر</string>
+    <string name="mode_ask">پوچھیں</string>
+    <string name="mode_to_video">ویڈیو پر جائیں</string>
+    <string name="mode_to_music">موسیقی پر جائیں</string>
 </resources>

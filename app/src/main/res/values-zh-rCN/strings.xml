@@ -5479,4 +5479,13 @@
     <string name="home_remixes">混音版</string>
     <string name="home_mashups">混搭</string>
     <string name="home_nonstop">DJ 混音不停歇</string>
+    <string name="mode_title">听音乐还是看视频？</string>
+    <string name="mode_music">音乐</string>
+    <string name="mode_music_info">歌曲、AI DJ 和混搭</string>
+    <string name="mode_video_info">YouTube 视频</string>
+    <string name="mode_remember">记住我的选择</string>
+    <string name="mode_opens">打开应用时</string>
+    <string name="mode_ask">询问</string>
+    <string name="mode_to_video">切换到视频</string>
+    <string name="mode_to_music">切换到音乐</string>
 </resources>

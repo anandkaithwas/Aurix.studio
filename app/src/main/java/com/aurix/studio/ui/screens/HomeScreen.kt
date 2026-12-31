@@ -821,6 +821,9 @@ private fun HomeTopRow(greeting: String, today: String, showGreeting: Boolean) {
                 name, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         } else Spacer(Modifier.weight(1f))
+        // The app's other side.
+        com.aurix.studio.ui.components.RoundAction(AurixIcons.Video, tr(R.string.mode_to_video)) { nav.go(Routes.VIDEO_HOME) }
+        Spacer(Modifier.width(8.dp))
         // The AI DJ is a tab; with that tab turned off it's a tap away up here.
         if (com.aurix.studio.data.prefs.NavTab.DJ !in settings.navTabs) {
             com.aurix.studio.ui.components.RoundAction(AurixIcons.Turntable, tr(R.string.dj_screen_title)) { nav.go(Routes.DJ) }

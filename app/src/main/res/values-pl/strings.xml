@@ -5689,4 +5689,13 @@
     <string name="home_remixes">Remiksy</string>
     <string name="home_mashups">Mashupy</string>
     <string name="home_nonstop">Miksy DJ-skie non stop</string>
+    <string name="mode_title">Muzyka czy wideo?</string>
+    <string name="mode_music">Muzyka</string>
+    <string name="mode_music_info">Utwory, AI DJ i mashupy</string>
+    <string name="mode_video_info">Filmy z YouTube</string>
+    <string name="mode_remember">Zapamiętaj mój wybór</string>
+    <string name="mode_opens">Po otwarciu aplikacji</string>
+    <string name="mode_ask">Pytaj</string>
+    <string name="mode_to_video">Przełącz na wideo</string>
+    <string name="mode_to_music">Przełącz na muzykę</string>
 </resources>

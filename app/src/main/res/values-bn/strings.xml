@@ -5549,4 +5549,13 @@
     <string name="home_remixes">রিমিক্স</string>
     <string name="home_mashups">ম্যাশআপ</string>
     <string name="home_nonstop">ডিজে মিক্স ও ননস্টপ</string>
+    <string name="mode_title">সংগীত না ভিডিও?</string>
+    <string name="mode_music">সংগীত</string>
+    <string name="mode_music_info">গান, AI DJ ও ম্যাশআপ</string>
+    <string name="mode_video_info">YouTube-এর ভিডিও</string>
+    <string name="mode_remember">আমার পছন্দ মনে রাখুন</string>
+    <string name="mode_opens">অ্যাপ খুললে</string>
+    <string name="mode_ask">জিজ্ঞাসা করুন</string>
+    <string name="mode_to_video">ভিডিওতে যান</string>
+    <string name="mode_to_music">সংগীতে যান</string>
 </resources>

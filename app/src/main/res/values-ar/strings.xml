@@ -5829,4 +5829,13 @@
     <string name="home_remixes">ريمكسات</string>
     <string name="home_mashups">ماش أب</string>
     <string name="home_nonstop">ميكسات دي جي بلا توقف</string>
+    <string name="mode_title">موسيقى أم فيديو؟</string>
+    <string name="mode_music">موسيقى</string>
+    <string name="mode_music_info">أغانٍ وAI DJ ومزيج أغانٍ</string>
+    <string name="mode_video_info">فيديوهات من YouTube</string>
+    <string name="mode_remember">تذكّر اختياري</string>
+    <string name="mode_opens">عند فتح التطبيق</string>
+    <string name="mode_ask">اسأل</string>
+    <string name="mode_to_video">الانتقال إلى الفيديو</string>
+    <string name="mode_to_music">الانتقال إلى الموسيقى</string>
 </resources>

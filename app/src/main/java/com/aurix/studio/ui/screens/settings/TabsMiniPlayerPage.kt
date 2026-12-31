@@ -151,6 +151,7 @@ fun TabsMiniPlayerPage(bottomPadding: Dp, find: String? = null, showBack: Boolea
         Triple(tr(R.string.hide_the_tab_line), onOff(s.shapes.tabLineHidden), onOff(d.shapes.tabLineHidden)),
         Triple(tr(R.string.shrink_while_scrolling), onOff(s.navHideOnScroll), onOff(d.navHideOnScroll)),
         Triple(tr(R.string.tabs), tabs.joinToString(" · ") { name(it) }, d.navTabs.joinToString(" · ") { it.label }),
+        Triple(tr(R.string.mode_opens), s.behavior.openIn.label, d.behavior.openIn.label),
         Triple(tr(R.string.open_aurix_on), start.label, d.startTab.label),
         Triple(tr(R.string.mini_player), s.miniPlayerStyle.label, d.miniPlayerStyle.label),
         Triple(tr(R.string.larger_cover), onOff(s.view.miniLargeCover), onOff(d.view.miniLargeCover)),
@@ -169,12 +170,17 @@ fun TabsMiniPlayerPage(bottomPadding: Dp, find: String? = null, showBack: Boolea
         prefs.resetLookKeys(tabsMiniPlayerLookKeys)
         // Not part of a Look: put back by its own setter.
         if (s.behavior.tabBarPosition != d.behavior.tabBarPosition) prefs.setTabBarPosition(d.behavior.tabBarPosition)
+        if (s.behavior.openIn != d.behavior.openIn) prefs.setOpenIn(d.behavior.openIn)
     }
 
     SettingsPageScaffold(page.title, bottomPadding, showBack = showBack, onSearch = onSearch, reset = reset, find = find) {
         group(tr(R.string.navigation_bar)) { TabsMiniPlayerBarRows() }
         group(tr(R.string.tabs), info = tr(R.string.tick_up_to_tabs_and_hold, NavTab.MAX)) {
             TabsList()
+            ChoiceRow(
+                tr(R.string.mode_opens), com.aurix.studio.data.prefs.OpenIn.entries, s.behavior.openIn, { it.label },
+                info = tr(R.string.from_aurix_s_next_start), changed = s.behavior.openIn != d.behavior.openIn,
+            ) { prefs.setOpenIn(it) }
             ChoiceRow(
                 tr(R.string.open_aurix_on), tabs, start, { name(it) }, info = tr(R.string.from_aurix_s_next_start), changed = start != d.startTab,
             ) { prefs.setStartTab(it) }

@@ -42,8 +42,9 @@ data class DjTrack(val id: String, val key: MusicKey?, val bpm: Double?, val lou
 /**
  * Orders songs into a DJ set, the way a DJ picks the next record: in a key that blends (the Camelot wheel), at a
  * tempo close enough to beat-match (octave-free, so 85 and 170 BPM sit together), along an energy curve ([DjFlow]),
- * and not the same artist twice running. A greedy pass from the playing song, then 2-opt (reversing stretches of
- * the set while that makes it smoother overall). Pure, so it's unit-tested.
+ * and not the same artist twice running. A greedy pass from the playing song, then the set is worked over while that makes
+ * it smoother overall: stretches reversed (2-opt), and single songs lifted out and put where they fit better. Pure, so
+ * it's unit-tested.
  */
 object DjSequencer {
     /** Tempos up to this far apart (8%) can be beat-matched: cheap. */
@@ -77,7 +78,9 @@ object DjSequencer {
             val pick = left.minBy { i -> step(trackOf(start, tracks, prev), tracks[i], energyOf(energy, prev), energy[i + 1], pos, n, flow, personality, lessons[prev + 1][i]) }
             seq += pick; left.remove(pick); prev = pick
         }
-        // 2-opt: reverse any stretch that lowers the whole set's cost, until none does (a few passes at most). Steps
+        // 2-opt: reverse any stretch that lowers the whole set's cost, until none does (a few passes at most). A reversed
+        // stretch runs the energy backwards, so with a set that builds or winds down it rarely helps: there, one song in
+        // the wrong place is what's left, and moving just that one puts it right. Steps
         // count squared, so one clash costs more than a few small compromises: a set is judged by its worst blends.
         var best = total(start, tracks, seq, energy, flow, personality, lessons)
         repeat(6) {
@@ -86,6 +89,12 @@ object DjSequencer {
                 seq.subList(i, j + 1).reverse()
                 val c = total(start, tracks, seq, energy, flow, personality, lessons)
                 if (c < best - 1e-9) { best = c; improved = true } else seq.subList(i, j + 1).reverse()
+            }
+            for (i in 0 until n) for (j in 0 until n) if (j != i && j != i - 1 && j != i + 1) {
+                val song = seq.removeAt(i)
+                seq.add(j, song)
+                val c = total(start, tracks, seq, energy, flow, personality, lessons)
+                if (c < best - 1e-9) { best = c; improved = true } else { seq.removeAt(j); seq.add(i, song) }
             }
             if (!improved) return seq.map { tracks[it] }
         }

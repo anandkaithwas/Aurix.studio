@@ -5619,4 +5619,13 @@
     <string name="home_remixes">רמיקסים</string>
     <string name="home_mashups">מאשאפים</string>
     <string name="home_nonstop">מיקסים של די־ג׳יי ונון־סטופ</string>
+    <string name="mode_title">מוזיקה או וידאו?</string>
+    <string name="mode_music">מוזיקה</string>
+    <string name="mode_music_info">שירים, AI DJ ומאשאפים</string>
+    <string name="mode_video_info">סרטונים מ-YouTube</string>
+    <string name="mode_remember">זכירת הבחירה שלי</string>
+    <string name="mode_opens">כשהאפליקציה נפתחת</string>
+    <string name="mode_ask">לשאול</string>
+    <string name="mode_to_video">מעבר לווידאו</string>
+    <string name="mode_to_music">מעבר למוזיקה</string>
 </resources>

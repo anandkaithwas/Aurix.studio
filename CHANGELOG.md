@@ -4,6 +4,12 @@
 
 What changed in each release. Older releases are described on the [Releases page](https://github.com/Yigder/Prism/releases).
 
+## Next
+
+- **Music or video?** The app asks as it opens, and can remember the answer (Settings → Tabs & mini player). Video has a home of its own; a key at the top of each side goes to the other.
+- **New menus.** The song, queue and player menus are studio panels: always readable, whatever the cover, and about half as long, with their actions as pads and a song's artists side by side.
+- **The AI DJ orders a set better.** A song that ended up in the wrong place in a set that builds or winds down is now lifted out and put where it fits.
+
 ## Aurix.Studio 1.9.0
 
 - **A crossfade made for its two songs.** A song that fades out by itself is no longer faded twice, a quiet intro gets room, and with two bass-heavy songs only one bass plays at a time. The Gentle curve keeps its loudness in the middle, and the player's bar shows the blend as it's played.

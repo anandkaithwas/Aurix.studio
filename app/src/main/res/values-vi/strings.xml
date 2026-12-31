@@ -5479,4 +5479,13 @@
     <string name="home_remixes">Bản phối lại</string>
     <string name="home_mashups">Mashup</string>
     <string name="home_nonstop">DJ mix và nonstop</string>
+    <string name="mode_title">Nhạc hay video?</string>
+    <string name="mode_music">Nhạc</string>
+    <string name="mode_music_info">Bài hát, AI DJ và mashup</string>
+    <string name="mode_video_info">Video từ YouTube</string>
+    <string name="mode_remember">Ghi nhớ lựa chọn của tôi</string>
+    <string name="mode_opens">Khi mở ứng dụng</string>
+    <string name="mode_ask">Hỏi</string>
+    <string name="mode_to_video">Chuyển sang video</string>
+    <string name="mode_to_music">Chuyển sang nhạc</string>
 </resources>

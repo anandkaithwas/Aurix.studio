@@ -5619,4 +5619,13 @@
     <string name="home_remixes">Remixes</string>
     <string name="home_mashups">Mashups</string>
     <string name="home_nonstop">Mezclas de DJ sin parar</string>
+    <string name="mode_title">¿Música o video?</string>
+    <string name="mode_music">Música</string>
+    <string name="mode_music_info">Canciones, AI DJ y mashups</string>
+    <string name="mode_video_info">Videos de YouTube</string>
+    <string name="mode_remember">Recordar mi elección</string>
+    <string name="mode_opens">Al abrir la app</string>
+    <string name="mode_ask">Preguntar</string>
+    <string name="mode_to_video">Cambiar a video</string>
+    <string name="mode_to_music">Cambiar a música</string>
 </resources>

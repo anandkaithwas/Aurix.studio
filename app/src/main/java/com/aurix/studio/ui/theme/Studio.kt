@@ -59,3 +59,21 @@ object Studio {
 /** What's lit on a page: the tab you're on, the main action. The accent as a lamp, with [onSignal] on it. */
 val ColorScheme.signal: Color get() = if (isNeutralSeed(primary.toArgb())) onSurface else Studio.lamp(primary)
 val ColorScheme.onSignal: Color get() = if (isNeutralSeed(primary.toArgb())) surface else Studio.inkOn(signal)
+
+/**
+ * This theme on a studio panel: its accent as the lamp, everything else in the hardware's own colors, so what's written for
+ * a page reads the same on [Studio.PANEL], whatever the page behind it is.
+ */
+fun ColorScheme.onStudio(): ColorScheme {
+    val lamp = Studio.lamp(primary)
+    return copy(
+        primary = lamp, onPrimary = Studio.inkOn(lamp), surfaceTint = lamp,
+        primaryContainer = Studio.KEY_LIT, onPrimaryContainer = Studio.INK,
+        secondaryContainer = Studio.KEY_LIT, onSecondaryContainer = Studio.INK,
+        background = Studio.PANEL, onBackground = Studio.INK, surface = Studio.PANEL, onSurface = Studio.INK,
+        surfaceVariant = Studio.KEY, onSurfaceVariant = Studio.QUIET,
+        surfaceContainerLowest = Studio.VINYL, surfaceContainerLow = Studio.PANEL, surfaceContainer = Studio.WELL,
+        surfaceContainerHigh = Studio.KEY, surfaceContainerHighest = Studio.KEY_LIT,
+        outline = Studio.QUIET, outlineVariant = Studio.EDGE, error = Studio.HOT, onError = Studio.PANEL,
+    )
+}

@@ -49,6 +49,7 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 | Suggestions and their language rule | `data/foryou/`, `data/lang/` |
 | Mashups (2 to 10 songs) | `playback/mashup/`; `ui/screens/MashupScreen.kt` |
 | Database | `data/db/`, schemas in `app/schemas/` |
+| Music or video | `ui/ModeChooser.kt`; video home in `ui/screens/YouTubeScreen.kt` |
 | Screens, theme, TV | `ui/`, `ui/theme/`, `ui/tv/` |
 
 ## Product rules from the owner
@@ -80,6 +81,11 @@ for that reason, and a few depend on timing. Run a failed one again alone before
   A language picked there keeps Home to it until the app is opened again; what can't be told by language waits.
 - There is no Video DJ: it was removed at the owner's wish.
 - Songs play as songs: a music video in any queue plays as its song until the listener presses Video (`songsEverywhere`).
+- The app opens with "Music or video?" (`ui/ModeChooser.kt`; `behavior.openIn` remembers an answer, asked again in Tabs & mini
+  player). Not while something plays or before it's set up. The video side's home is `Routes.VIDEO_HOME`, without the music
+  tabs. No VLC anywhere: the plan for our own player is `docs/AURIX_VIDEO_ENGINE.md`.
+- Menus (`ui/components/ActionSheet.kt`) are studio panels, dark on every page, their actions pads two by two: never the
+  cover's frost behind words again (a white cover washed them out).
 - The app opens in other colors each time (`ui/theme/ThemeShuffle.kt`), never touching light or dark or the stored colors.
 - The AI DJ's hand-overs are its own (`playback/DjMoves.kt`): on bar lines, out of one excerpt into the next.
 - Beats are kept together by each song's own beats, never by one tempo for the whole song: `playback/BeatTracker.kt` hears

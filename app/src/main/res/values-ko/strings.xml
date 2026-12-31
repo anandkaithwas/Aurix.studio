@@ -5479,4 +5479,13 @@
     <string name="home_remixes">리믹스</string>
     <string name="home_mashups">매시업</string>
     <string name="home_nonstop">DJ 믹스 &amp; 논스톱</string>
+    <string name="mode_title">음악 또는 동영상?</string>
+    <string name="mode_music">음악</string>
+    <string name="mode_music_info">노래, AI DJ, 매시업</string>
+    <string name="mode_video_info">YouTube 동영상</string>
+    <string name="mode_remember">내 선택 기억하기</string>
+    <string name="mode_opens">앱을 열 때</string>
+    <string name="mode_ask">묻기</string>
+    <string name="mode_to_video">동영상으로 전환</string>
+    <string name="mode_to_music">음악으로 전환</string>
 </resources>

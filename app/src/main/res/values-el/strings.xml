@@ -5549,4 +5549,13 @@
     <string name="home_remixes">Remix</string>
     <string name="home_mashups">Mashup</string>
     <string name="home_nonstop">DJ mix χωρίς διακοπή</string>
+    <string name="mode_title">Μουσική ή βίντεο;</string>
+    <string name="mode_music">Μουσική</string>
+    <string name="mode_music_info">Τραγούδια, AI DJ και mashup</string>
+    <string name="mode_video_info">Βίντεο από το YouTube</string>
+    <string name="mode_remember">Να θυμάσαι την επιλογή μου</string>
+    <string name="mode_opens">Όταν ανοίγει η εφαρμογή</string>
+    <string name="mode_ask">Ερώτηση</string>
+    <string name="mode_to_video">Μετάβαση στα βίντεο</string>
+    <string name="mode_to_music">Μετάβαση στη μουσική</string>
 </resources>

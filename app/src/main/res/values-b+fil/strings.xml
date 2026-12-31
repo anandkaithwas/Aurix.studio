@@ -5549,4 +5549,13 @@
     <string name="home_remixes">Mga remix</string>
     <string name="home_mashups">Mga mashup</string>
     <string name="home_nonstop">Mga DJ mix at nonstop</string>
+    <string name="mode_title">Musika o video?</string>
+    <string name="mode_music">Musika</string>
+    <string name="mode_music_info">Mga kanta, AI DJ at mashup</string>
+    <string name="mode_video_info">Mga video mula sa YouTube</string>
+    <string name="mode_remember">Tandaan ang pinili ko</string>
+    <string name="mode_opens">Kapag binuksan ang app</string>
+    <string name="mode_ask">Magtanong</string>
+    <string name="mode_to_video">Lumipat sa video</string>
+    <string name="mode_to_music">Lumipat sa musika</string>
 </resources>

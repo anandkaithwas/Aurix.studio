@@ -32,6 +32,8 @@ object Routes {
     /** The AI DJ's mashups: two songs made into one. */
     const val MASHUP = "mashup"
     const val YOUTUBE = "youtube"
+    /** The app's video side: its own home, with no music tabs under it. */
+    const val VIDEO_HOME = "video_home"
     /** Video DJ: clips and photos cut to a mashup. */
     const val CATALOGUE = "catalogue"
     const val LOGIN = "login"

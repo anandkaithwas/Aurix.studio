@@ -516,6 +516,10 @@ private fun AurixRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
         // the effective one, so Performance mode reads it as off; battery saver does too.
         com.aurix.studio.ui.SmoothScrollingEffect(settings.behavior.smoothScrolling)
         val navController = rememberNavController()
+        // "Music or video?" (ModeChooser): asked as the app is opened by hand, once it's set up, unless one is remembered.
+        // Not while something plays: that's coming back to it.
+        var choosing by rememberSaveable { mutableStateOf(welcoming && (settings.onboarded || settings.isLoggedIn) && settings.behavior.openIn == com.aurix.studio.data.prefs.OpenIn.ASK) }
+        val toVideo: () -> Unit = { navController.navigate(Routes.VIDEO_HOME) { launchSingleTop = true } }
         var playerOpen by rememberSaveable { mutableStateOf(false) }
         val navigator = remember(navController) {
             Navigator(navController, openPlayer = { playerOpen = true }, playMix = { mix ->
@@ -547,6 +551,8 @@ private fun AurixRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
             backStack?.arguments?.getBoolean("onboarding") == true
         val showChrome = route != Routes.LOGIN && route != Routes.LOGIN_ADD &&
             route != Routes.WELCOME && !settingUp
+        // The video side has a home of its own, without the music tabs; the mini player stays.
+        val onVideoSide = route == Routes.VIDEO_HOME
         val tabs = settings.navTabs.map { it.tab(settings.tabNames[it]) }
 
         val together by c.together.state.collectAsState()
@@ -554,14 +560,14 @@ private fun AurixRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
         // Wide windows (tablets, foldables, a phone on its side) put the tabs in a rail down the start edge.
         val window = com.aurix.studio.ui.theme.LocalWindowLayout.current
         // #264 (1.8.0): on a tablet the listener picks bottom or side; phones (compact) always have the tabs at the bottom.
-        val useRail = showChrome && window.rail && settings.behavior.tabBarPosition != com.aurix.studio.data.prefs.TabBarPosition.BOTTOM
+        val useRail = showChrome && !onVideoSide && window.rail && settings.behavior.tabBarPosition != com.aurix.studio.data.prefs.TabBarPosition.BOTTOM
         val layoutDirection = androidx.compose.ui.platform.LocalLayoutDirection.current
         val cutoutStart = WindowInsets.displayCutout.union(WindowInsets.navigationBars).asPaddingValues().calculateStartPadding(layoutDirection)
         val railInset = if (useRail) cutoutStart + RAIL_MARGIN + RAIL_WIDTH + 4.dp else 0.dp
         // Room the pages leave at the bottom for the bar, the mini player and the system's own bar.
         val navInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
         val bottomPadding = navInset +
-            (if (useRail) 16.dp else navHeight(settings.navStyle, settings.navBarSize) + (if (settings.navStyle == NavBarStyle.DOCKED) 0.dp else 16.dp)) +
+            (if (useRail || onVideoSide) 16.dp else navHeight(settings.navStyle, settings.navBarSize) + (if (settings.navStyle == NavBarStyle.DOCKED) 0.dp else 16.dp)) +
             (if (song != null) miniHeight(settings.miniPlayerStyle) + 8.dp else 0.dp) +
             (if (inSession) 42.dp else 0.dp)
 
@@ -666,7 +672,7 @@ private fun AurixRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
             // While the full player is open it covers everything else, so TalkBack shouldn't reach the screen, tabs and
             // mini player under it (they're only drawn, not hidden, to keep the player's slide smooth).
             val covered = playerOpen && song != null
-            val underPlayer = Modifier.coveredByPlayer(covered)
+            val underPlayer = Modifier.coveredByPlayer(covered || choosing)
             // "Hide it on the player" (Reddit, 1.7.9.1): the status bar goes as the player opens and comes back as it closes.
             LaunchedEffect(covered, settings.hideStatusBarPlayer) {
                 val bars = com.aurix.studio.ui.components.SystemBars
@@ -773,6 +779,9 @@ private fun AurixRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                         composable(Routes.EQ) { ScreenBackdrop(BackdropScreen.SETTINGS) { EqualizerScreen(bottomPadding) } }
                         composable(Routes.DJ) { ScreenBackdrop(BackdropScreen.HOME) { DjScreen(bottomPadding) } }
                         composable(Routes.MASHUP) { ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.MashupScreen(bottomPadding) } }
+                        composable(Routes.VIDEO_HOME) {
+                            ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.YouTubeScreen(bottomPadding, onMusic = { if (!navController.popBackStack(root, inclusive = false)) goRoot() }) }
+                        }
                         composable(Routes.YOUTUBE) { ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.YouTubeScreen(bottomPadding) } }
                         composable(Routes.CATALOGUE + "?find={find}", listOf(navArgument("find") { type = NavType.StringType; nullable = true; defaultValue = null })) { ScreenBackdrop(BackdropScreen.HOME) { CatalogueScreen(bottomPadding) } }
                         composable(Routes.MOODS) { ScreenBackdrop(BackdropScreen.SEARCH) { com.aurix.studio.ui.screens.MoodsScreen(bottomPadding) } }
@@ -881,7 +890,7 @@ private fun AurixRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                 )
                 // Floating chrome: mini player + tab bar
                 if (showChrome && !useRail && !picking) {
-                    val docked = settings.navStyle == NavBarStyle.DOCKED
+                    val docked = settings.navStyle == NavBarStyle.DOCKED && !onVideoSide
                     val keyboard = WindowInsets.ime
                     Column(
                         Modifier.align(Alignment.BottomCenter).fillMaxWidth().then(underPlayer)
@@ -892,10 +901,10 @@ private fun AurixRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                             TogetherPill(together, Modifier.padding(bottom = 8.dp)) { navigator.go(Routes.TOGETHER) }
                         }
                         // "Joined to the tab bar" (1.7.6): one piece of glass, the mini player on top of the tabs.
-                        val joined = settings.miniPlayerJoined && settings.navStyle == NavBarStyle.FLOATING
+                        val joined = !onVideoSide && settings.miniPlayerJoined && settings.navStyle == NavBarStyle.FLOATING
                         if (!joined) AnimatedVisibility(song != null && !playerOpen, enter = slideInVertically { it } + fadeIn(), exit = slideOutVertically { it } + fadeOut()) {
                             // The Card style over the docked tab bar is the deck's upper half: right on the tabs, edge to edge.
-                            val flush = com.aurix.studio.ui.player.miniDeck(settings)
+                            val flush = !onVideoSide && com.aurix.studio.ui.player.miniDeck(settings)
                             MiniPlayer(
                                 (if (flush) Modifier else Modifier.padding(bottom = 8.dp).then(if (docked) Modifier.padding(horizontal = 10.dp) else Modifier))
                                     .customizable(com.aurix.studio.ui.components.CustomizeTarget.MINI_PLAYER),
@@ -907,7 +916,7 @@ private fun AurixRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                                 MiniPlayer(Modifier.customizable(com.aurix.studio.ui.components.CustomizeTarget.MINI_PLAYER), bare = true) { playerOpen = true }
                             }
                         })
-                        Box(Modifier.customizable(com.aurix.studio.ui.components.CustomizeTarget.TAB_BAR)) { TabBar(tabs, route, barT, settings, joinedMini, selectTab) }
+                        if (!onVideoSide) Box(Modifier.customizable(com.aurix.studio.ui.components.CustomizeTarget.TAB_BAR)) { TabBar(tabs, route, barT, settings, joinedMini, selectTab) }
                     }
                 }
                 }
@@ -1010,7 +1019,18 @@ private fun AurixRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                 com.aurix.studio.ui.tour.BackToWhatsNew { tour = it }
             }
         }
-        if (welcoming) com.aurix.studio.ui.WelcomeMoment(still = settings.reduceMotion, onDone = onWelcomed)
+        if (choosing) com.aurix.studio.ui.ModeChooser { what, remember ->
+            if (remember) c.settings.setOpenIn(what)
+            if (what == com.aurix.studio.data.prefs.OpenIn.VIDEO) toVideo()
+            choosing = false
+        }
+        if (welcoming) com.aurix.studio.ui.WelcomeMoment(still = settings.reduceMotion, onDone = {
+            if (choosing && c.player.isPlaying.value) choosing = false
+            onWelcomed()
+        })
+        // Video remembered: straight to it, behind the welcome.
+        var straight by rememberSaveable { mutableStateOf(welcoming && (settings.onboarded || settings.isLoggedIn) && settings.behavior.openIn == com.aurix.studio.data.prefs.OpenIn.VIDEO) }
+        LaunchedEffect(Unit) { if (straight) { straight = false; if (!c.player.isPlaying.value) toVideo() } }
     }
 }
 

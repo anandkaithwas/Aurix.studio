@@ -5619,4 +5619,13 @@
     <string name="home_remixes">Remixuri</string>
     <string name="home_mashups">Mashup-uri</string>
     <string name="home_nonstop">Mixuri DJ non-stop</string>
+    <string name="mode_title">Muzică sau video?</string>
+    <string name="mode_music">Muzică</string>
+    <string name="mode_music_info">Melodii, AI DJ și mashupuri</string>
+    <string name="mode_video_info">Videoclipuri de pe YouTube</string>
+    <string name="mode_remember">Ține minte alegerea mea</string>
+    <string name="mode_opens">La deschiderea aplicației</string>
+    <string name="mode_ask">Întreabă</string>
+    <string name="mode_to_video">Treci la video</string>
+    <string name="mode_to_music">Treci la muzică</string>
 </resources>
