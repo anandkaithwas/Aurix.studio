@@ -21,6 +21,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.data.prefs.AppSettings
@@ -131,6 +132,34 @@ class ActionSheetTest {
         compose.onNode(androidx.compose.ui.test.hasText("Clear everything after this") and hasClickAction()).assertHeightIsAtLeast(48.dp).performClick()
         assertEquals("Clear everything after this", taps.last())
     }
+
+    /** "Downloaded" was broken before its last letter: no word is, on the narrowest phone or with large text. */
+    @Config(qualifiers = "w320dp-h900dp-xhdpi")
+    @Test fun noQuickPadBreaksAWordInTwo() {
+        for (words in listOf(listOf("Radio", "Downloaded", "Playlist", "Sleep"), listOf("Zur Warteschlange", "Wiedergabeliste", "Radio", "Herunterladen"))) for (scale in listOf(1f, 1.5f)) {
+            taps.clear()
+            shown.value = words to scale
+            if (!started) {
+                started = true
+                compose.setContent {
+                    val d = LocalDensity.current
+                    val (labels, by) = shown.value
+                    AurixTheme(AppSettings(reduceMotion = true), artworkColor = null) {
+                        CompositionLocalProvider(LocalDensity provides Density(d.density, by)) { StudioInk { QuickActions(labels.map { a(it) }) { it.onClick() } } }
+                    }
+                }
+            }
+            compose.waitForIdle()
+            for (w in words) {
+                val lines = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+                compose.onNode(androidx.compose.ui.test.hasText(w), useUnmergedTree = true).performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult) { it(lines) }
+                val t = lines.single()
+                for (l in 0 until t.lineCount - 1) assertTrue("$w at $scale is broken in line ${l + 1}", w[t.getLineEnd(l) - 1] == ' ' || w.getOrNull(t.getLineEnd(l)) == ' ')
+            }
+        }
+    }
+    private val shown = androidx.compose.runtime.mutableStateOf(listOf("x") to 1f)
+    private var started = false
 
     @Config(qualifiers = "w320dp-h2400dp-xhdpi")
     @Test fun aSmallPhoneWithLargeText() = show(ThemeMode.DARK, 1.5f, "menu-320-large-text")

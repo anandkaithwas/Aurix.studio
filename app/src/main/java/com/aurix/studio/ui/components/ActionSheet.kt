@@ -51,6 +51,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -191,33 +193,55 @@ private fun Led(on: Boolean, lamp: Color) {
     Box(Modifier.size(18.dp, 3.dp).clip(CircleShape).background(color))
 }
 
-/** The sheet's main actions side by side, as the pads of a sampler: icon, name, and a lamp that's lit while it's on. */
+/** The gap between pads, and a quick pad's own margin at its sides. */
+private val PAD_GAP = 8.dp
+private val QUICK_SIDE = 3.dp
+/** The quick pads' words may shrink to this so that none is broken in two; past it they go two by two instead. */
+private const val LEAST_WORD = 0.84f
+
+/**
+ * The sheet's main actions side by side, as the pads of a sampler: icon, name, and a lamp that's lit while it's on. A word is
+ * never broken in two: where the longest doesn't fit, they're all set a little smaller, or the pads lie two by two.
+ */
 @Composable
 fun QuickActions(items: List<ActionItem>, onPick: (ActionItem) -> Unit) {
     if (items.isEmpty()) return
-    val ui = LocalUi.current
     val lamp = Studio.lamp(MaterialTheme.colorScheme.primary)
-    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        items.forEach { a ->
-            Column(
-                Modifier.weight(1f).heightIn(min = 88.dp).fillMaxHeight().clip(ui.tile).background(Studio.KEY)
-                    .border(1.dp, if (a.active) lamp else Studio.EDGE, ui.tile).actionTap(a) { onPick(a) }
-                    .padding(start = 4.dp, end = 4.dp, top = 12.dp, bottom = 9.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Icon(a.icon, null, Modifier.size(24.dp), tint = if (a.active) lamp else Studio.INK)
-                Spacer(Modifier.height(6.dp))
-                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                    Text(
-                        a.value ?: a.label, style = MaterialTheme.typography.labelMedium, color = Studio.INK,
-                        // Two lines: "Remove download" (#471) and longer words in other languages weren't cut short.
-                        maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
-                    )
+    val style = MaterialTheme.typography.labelMedium
+    val measurer = rememberTextMeasurer()
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+        val density = LocalDensity.current
+        val words = items.flatMap { (it.value ?: it.label).split(' ') }
+        val longest = remember(words, style, density) { with(density) { words.maxOf { measurer.measure(it, style, softWrap = false).size.width }.toDp() + 1.dp } }
+        fun fits(across: Int) = ((maxWidth - PAD_GAP * (across - 1)) / across - QUICK_SIDE * 2) / longest
+        val across = if (items.size > 2 && fits(items.size) < LEAST_WORD) 2 else items.size
+        val small = fits(across).coerceIn(LEAST_WORD, 1f)
+        Column(verticalArrangement = Arrangement.spacedBy(PAD_GAP)) {
+            items.chunked(across).forEach { row ->
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(PAD_GAP)) {
+                    row.forEach { a -> QuickPad(a, lamp, style.copy(fontSize = style.fontSize * small), Modifier.weight(1f).fillMaxHeight()) { onPick(a) } }
                 }
-                Spacer(Modifier.height(7.dp))
-                Led(a.active, lamp)
             }
         }
+    }
+}
+
+@Composable
+private fun QuickPad(a: ActionItem, lamp: Color, style: TextStyle, modifier: Modifier, onClick: () -> Unit) {
+    val shape = LocalUi.current.tile
+    Column(
+        modifier.heightIn(min = 88.dp).clip(shape).background(Studio.KEY).border(1.dp, if (a.active) lamp else Studio.EDGE, shape)
+            .actionTap(a, onClick).padding(start = QUICK_SIDE, end = QUICK_SIDE, top = 12.dp, bottom = 9.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Icon(a.icon, null, Modifier.size(24.dp), tint = if (a.active) lamp else Studio.INK)
+        Spacer(Modifier.height(6.dp))
+        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+            // Two lines: "Remove download" (#471) and longer words in other languages weren't cut short.
+            Text(a.value ?: a.label, style = style, color = Studio.INK, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+        }
+        Spacer(Modifier.height(7.dp))
+        Led(a.active, lamp)
     }
 }
 

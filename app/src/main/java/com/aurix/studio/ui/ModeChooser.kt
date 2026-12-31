@@ -154,7 +154,7 @@ private fun Deck(title: String, info: String, tag: String, lamp: Color, modifier
         val high = maxHeight
         Box(Modifier.fillMaxSize().clearAndSetSemantics { }) { picture(across, high) }
         // The words stand on the panel itself, never on the picture.
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.40f to Color.Transparent, 0.82f to Studio.PANEL)))
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.34f to Color.Transparent, 0.70f to Studio.PANEL)))
         Row(
             Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(start = 18.dp, end = 16.dp, bottom = 16.dp),
             verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -184,8 +184,8 @@ private fun RecordOnDeck(wide: Dp, high: Dp, lamp: Color, turning: Boolean) {
 /** A lit screen, partly off the deck: scan lines, the light it throws, and a Play mark. */
 @Composable
 private fun ScreenOnDeck(wide: Dp, high: Dp, lamp: Color) {
-    val across = minOf(wide * 0.82f, high * 1.5f)
-    Canvas(Modifier.offset(x = wide - across * 0.90f, y = -across * 0.06f).requiredSize(across, across * 9f / 16f)) {
+    val across = minOf(wide * 1.04f, high * 1.6f)
+    Canvas(Modifier.offset(x = wide - across * 0.88f, y = -across * 0.05f).requiredSize(across, across * 9f / 16f)) {
         val r = CornerRadius(16.dp.toPx())
         val edge = 3.dp.toPx()
         drawRoundRect(Studio.VINYL, cornerRadius = r)
