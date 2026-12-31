@@ -200,7 +200,7 @@ fun QuickActions(items: List<ActionItem>, onPick: (ActionItem) -> Unit) {
     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items.forEach { a ->
             Column(
-                Modifier.weight(1f).heightIn(min = 88.dp).fillMaxHeight().clip(ui.tile).background(if (a.active) Studio.KEY_LIT else Studio.KEY)
+                Modifier.weight(1f).heightIn(min = 88.dp).fillMaxHeight().clip(ui.tile).background(Studio.KEY)
                     .border(1.dp, if (a.active) lamp else Studio.EDGE, ui.tile).actionTap(a) { onPick(a) }
                     .padding(start = 4.dp, end = 4.dp, top = 12.dp, bottom = 9.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -294,7 +294,7 @@ private fun ActionPad(a: ActionItem, lamp: Color, modifier: Modifier, onClick: (
     val shape = LocalUi.current.tile
     val ink = if (a.danger) Studio.HOT else Studio.INK
     Row(
-        modifier.heightIn(min = 56.dp).clip(shape).background(if (a.active) Studio.KEY_LIT else Studio.KEY)
+        modifier.heightIn(min = 56.dp).clip(shape).background(Studio.KEY)
             .border(1.dp, if (a.active) lamp else Studio.EDGE, shape).actionTap(a, onClick)
             .padding(start = 12.dp, end = 10.dp, top = 9.dp, bottom = 9.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -303,7 +303,7 @@ private fun ActionPad(a: ActionItem, lamp: Color, modifier: Modifier, onClick: (
         Column(Modifier.weight(1f)) {
             Text(a.label, style = MaterialTheme.typography.labelLarge, color = ink, maxLines = 3, overflow = TextOverflow.Ellipsis)
             if (a.value != null) Text(
-                a.value, style = MaterialTheme.typography.bodySmall, color = if (a.active) lamp else Studio.QUIET, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                a.value, style = MaterialTheme.typography.bodySmall, color = if (a.active) Studio.INK else Studio.QUIET, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
         if (a.value == null && a.active) Icon(AurixIcons.Check, null, Modifier.size(18.dp), tint = lamp)

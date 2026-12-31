@@ -57,7 +57,7 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         "Navigation bar › Style", "Navigation bar › Labels", "Navigation bar › Height", "Navigation bar › Background",
         "Navigation bar › The tab you're on", "Navigation bar › Don't light the tab", "Navigation bar › Shrink while scrolling",
         // The tabs' list starts with its first tab.
-        "Tabs › Home", "Tabs › Open Aurix.Studio on",
+        "Tabs › Home", "Tabs › When the app opens", "Tabs › Open Aurix.Studio on",
         // "Larger cover" and "Joined to the tab bar" are for the floating bar ([miniPlayerRowsChangeWhatIsStored]).
         "Mini player › Style", "Mini player › Mini player buttons", "Mini player › Progress",
         "Mini player › Mini player progress color", "Mini player › Tint with the cover's color",
@@ -68,8 +68,8 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         show()
         assertEquals(expected, rowNames())
         assertBudgets()
-        // The ledger's counts: Navigation bar 7 (1.8.8.5: Don't light the tab) · Tabs 2 · Mini player 5 · Pages 4.
-        assertEquals(listOf(7, 2, 5, 4),groups().map { it.rows.size })
+        // The ledger's counts: Navigation bar 7 (1.8.8.5: Don't light the tab) · Tabs 3 · Mini player 5 · Pages 4.
+        assertEquals(listOf(7, 3, 5, 4),groups().map { it.rows.size })
         assertEquals(1, compose.onAllNodes(hasTestTag(SettingsTags.JUMP_CHIPS)).fetchSemanticsNodes().size)
         // The old page has no bar-and-mini-player sample to reuse: no pinned preview.
         assertEquals(0, compose.onAllNodes(hasTestTag(SettingsTags.PREVIEW)).fetchSemanticsNodes().size)
@@ -84,7 +84,7 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         fun type(group: String, title: String) = typeOf(rowNode(group, title))
         for ((g, t) in listOf(
             bar to "Style", bar to "Height", bar to "Background", bar to "The tab you're on",
-            tabs to "Open Aurix.Studio on", mini to "Style", mini to "Mini player buttons", mini to "Progress", mini to "Mini player progress color",
+            tabs to "When the app opens", tabs to "Open Aurix.Studio on", mini to "Style", mini to "Mini player buttons", mini to "Progress", mini to "Mini player progress color",
             pages to "Spacing", pages to "Page titles", pages to "Album & playlist cards", pages to "Status bar",
         )) assertEquals("$g › $t", SettingsTags.ROW_CHOICE, type(g, t))
         // Four choices in words: a Pick with its list (as one capsule of chips, "Words only" was cut short at 360 dp).
@@ -96,6 +96,7 @@ class TabsMiniPlayerPageTest : TextTabsPageHarness(SettingsPageId.TABS_MINI_PLAY
         assertEquals(listTag, type(tabs, "Home"))
         assertEquals("Docked", valueOf(rowNode(bar, "Style")))
         assertEquals("Plain", valueOf(rowNode(bar, "The tab you're on")))
+        assertEquals("Ask", valueOf(rowNode(tabs, "When the app opens")))
         assertEquals("Home", valueOf(rowNode(tabs, "Open Aurix.Studio on")))
         assertEquals("Play/pause · Next", valueOf(rowNode(mini, "Mini player buttons")))
         assertEquals("Halo", valueOf(rowNode(mini, "Mini player progress color")))

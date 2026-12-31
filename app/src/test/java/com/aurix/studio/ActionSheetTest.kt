@@ -80,7 +80,7 @@ class ActionSheetTest {
         // The lamp takes any accent, a white cover's or a black one's too.
         for (c in listOf(Color.White, Color.Black, Color(0xFFB71C1C), Color(0xFF1A237E), Color(0xFFFFEB3B))) {
             val lamp = Studio.lamp(c)
-            assertTrue("$c", contrastRatio(lamp, Studio.KEY_LIT) >= 3f)
+            assertTrue("$c", contrastRatio(lamp, Studio.KEY) >= 3f)
             assertTrue("$c", contrastRatio(Studio.inkOn(lamp), lamp) >= 4.5f)
         }
     }

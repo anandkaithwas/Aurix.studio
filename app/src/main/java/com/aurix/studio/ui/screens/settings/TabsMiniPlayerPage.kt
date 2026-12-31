@@ -396,6 +396,7 @@ val tabsMiniPlayerIndex: List<SettingEntry> by lazy {
             needs = Needs(tr(R.string.hide_the_tab_line_needs)) { it.navStyle != NavBarStyle.MINIMAL && it.navLabels == com.aurix.studio.data.prefs.NavLabels.ALWAYS }),
         SettingEntry(page, bar, tr(R.string.shrink_while_scrolling), tr(R.string.tab_bar_hide)),
         SettingEntry(page, tabs, tabs, tr(R.string.tab_bar_order_home_search_library)),
+        SettingEntry(page, tabs, tr(R.string.mode_opens), tr(R.string.mode_title)),
         SettingEntry(page, tabs, tr(R.string.open_aurix_on), tr(R.string.start_tab_first_screen)),
         SettingEntry(page, mini, tr(R.string.style), tr(R.string.style_card_slim_pill)),
         SettingEntry(page, mini, tr(R.string.larger_cover), tr(R.string.larger_cover_keywords),
