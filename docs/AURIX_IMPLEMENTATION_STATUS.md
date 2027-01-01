@@ -47,8 +47,6 @@ screen exists.
 - `CastNoRunAheadTest` and occasional `PlayerEditorTest`/`SolidColorBackdropTest`
   timing flakes under full-suite load; both pass on isolated rerun (workflow
   reruns failures alone).
-- Models for Sing/beats download from Prism's GitHub releases
-  (`ModelStore.BASE`) — mirror to Aurix releases pending.
 - `.prismlook` naming and `PRISMLOOK1` codes still in use by Look sharing
   (rename planned with legacy decode).
 - Deep-link schemes `prism://` retained for auth-return compatibility.

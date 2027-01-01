@@ -59,9 +59,9 @@ updater (now pointed at Aurix releases), widget system, lock-screen player.
   historical schema fixtures under `com.prism.music…`), preference keys,
   enum names already stored on devices, deep-link schemes (`prism://`),
   look codes in the wild. Legacy reads must keep working.
-- Models currently download from Prism's GitHub releases
-  (`ModelStore.BASE`); mirror to Aurix releases before calling the product
-  fully independent.
+- Models download from Aurix.Studio's own GitHub release `models-v1`
+  (`ModelStore.BASE`, since 1 January 2027). Never delete that release: the
+  app in people's hands needs it. Only the beat finder comes from its makers.
 - Application ID (`com.aurix.studio`) and signing key never change.
 - Nothing is taken from Prism any more: the daily merge (`sync-upstream.yml`)
   was removed on 1 January 2027 at the owner's wish. Aurix goes its own way.

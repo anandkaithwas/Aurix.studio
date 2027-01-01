@@ -22,7 +22,7 @@ import java.util.zip.ZipInputStream
 
 /**
  * Big data files some features need, downloaded the first time they're used rather than carried in every APK:
- * each one a zip attached to Prism's own GitHub release `models-v1`, checked against its SHA-256 before use, and kept
+ * each one a zip attached to Aurix.Studio's own GitHub release `models-v1`, checked against its SHA-256 before use, and kept
  * in `filesDir/models` (left out of backups; it can always be downloaded again).
  */
 class ModelStore(private val context: Context, private val http: OkHttpClient) {
@@ -178,8 +178,8 @@ class ModelStore(private val context: Context, private val http: OkHttpClient) {
         File(dir, READY).writeText(m.sha256)
     }
 
-    private companion object {
-        const val BASE = "https://github.com/Yigder/Prism/releases/download/models-v1"
-        const val READY = ".ready"
+    companion object {
+        internal const val BASE = "https://github.com/${UpdateChecker.REPO}/releases/download/models-v1"
+        private const val READY = ".ready"
     }
 }
