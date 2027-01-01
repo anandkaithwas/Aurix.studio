@@ -70,6 +70,21 @@ jobs:
           awk -v v="## Aurix.Studio $VERSION" '$0 == v {on=1; next} /^## /{on=0} on' CHANGELOG.md > notes.md
           test -s notes.md
 
+      # Signed with another key, or not newer, no phone that has the app could update to it: nothing is published then.
+      - name: Check its signature and version
+        env:
+          SIGNER: ad97c4ca8fba7b14047d11cddbf33436ca59b65719fa40116eb37e6214a7f65b
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          T=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$T/apksigner" verify --print-certs dist/Aurix.Studio.apk | tee certs.txt
+          grep -q "$SIGNER" certs.txt
+          "$T/aapt2" dump badging dist/Aurix.Studio.apk | grep '^package' | tee badge.txt
+          grep -q "name='com.aurix.studio'" badge.txt
+          grep -q "versionName='$VERSION'" badge.txt
+          case "$GITHUB_REF" in refs/tags/*) test "$GITHUB_REF" = "refs/tags/v$VERSION";; esac
+          ls -l dist
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
