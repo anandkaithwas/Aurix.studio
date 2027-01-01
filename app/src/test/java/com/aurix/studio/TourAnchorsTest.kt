@@ -18,9 +18,10 @@ class TourAnchorsTest {
 
     /**
      * Anchors with a second home that never shows at the same time as the first: Home's profile picture carries
-     * SETTINGS_TAB only when the bar has no Settings tab (1.8.8, a fresh install's bar has none).
+     * SETTINGS_TAB only when the bar has no Settings tab (1.8.8, a fresh install's bar has none), and the key beside it
+     * DJ_TAB only when the AI DJ's tab is turned off.
      */
-    private val alsoOn = mapOf(TourAnchor.SETTINGS_TAB to "HomeScreen.kt")
+    private val alsoOn = mapOf(TourAnchor.SETTINGS_TAB to "HomeScreen.kt", TourAnchor.DJ_TAB to "HomeScreen.kt")
 
     @Test fun everyAnchorIsAttachedExactlyOnce() {
         val app = kotlin(src).filter { !it.startsWith(tour) }.toList()

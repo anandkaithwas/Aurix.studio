@@ -5131,7 +5131,7 @@
     <string name="guide_search_hint">Buscar en la Handbook</string>
     <string name="guide_nothing_found">Nada en la Handbook coincide con eso.</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">Cinco cosas, en un minuto.</string>
+    <string name="guide_first_steps_line">Seis cosas, un minuto más o menos.</string>
     <string name="guide_first_steps_again">Repetir los Quick Start</string>
     <string name="guide_show_me_how">Muéstrame cómo</string>
     <string name="guide_show_me_how_line">Un recorrido corto, en la app de verdad.</string>
@@ -5675,4 +5675,19 @@
     <string name="section_playlists">Listas para ti</string>
     <string name="playlists_line">De los artistas que escuchas</string>
     <string name="ov_because">Porque viste</string>
+    <string name="first_steps_dj">El AI DJ pone y mezcla música por ti. Ábrelo.</string>
+    <string name="first_steps_video">Aquí están los vídeos de tu móvil y todo YouTube.</string>
+    <string name="tour_110_title">Música y vídeo en una sola app</string>
+    <string name="tour_110_body">Aurix.Studio también reproduce películas y vídeos, en su propio reproductor.</string>
+    <string name="tour_110_phone">Los vídeos de tu móvil, en casi todos los formatos, siguen donde los dejaste</string>
+    <string name="tour_110_youtube">Todo YouTube: noticias, comedia, películas, críquet, directos y más</string>
+    <string name="tour_110_while">Elige la calidad, los subtítulos o más como este mientras lo ves</string>
+    <string name="tour_110_coach">Toca aquí para ver vídeo. El botón de allí te devuelve a la música.</string>
+    <string name="tour_110_because">Porque escuchaste: canciones nuevas cercanas a las que te gustan</string>
+    <string name="tour_110_playlists">Listas para ti, de los artistas que escuchas</string>
+    <string name="tour_110_dj">El AI DJ mezcla con más limpieza y dice qué viene después</string>
+    <string name="tour_110_menus">Menús nuevos: botones grandes, fáciles de leer sobre cualquier portada</string>
+    <string name="tour_190_decks">Separa las canciones en voz, melodía, música y ritmo, y las mezcla en directo</string>
+    <string name="tour_190_mashup">Mashup: una pista hecha de dos a diez canciones</string>
+    <string name="tour_190_equalizer">AI Equalizer: ajusta el sonido a cada canción</string>
 </resources>

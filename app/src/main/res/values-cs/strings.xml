@@ -5192,7 +5192,7 @@
     <string name="guide_search_hint">Hledat v Handbook</string>
     <string name="guide_nothing_found">V Handbook tomu nic neodpovídá.</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">Pět věcí, asi minuta.</string>
+    <string name="guide_first_steps_line">Šest věcí, asi minuta.</string>
     <string name="guide_first_steps_again">Projít Quick Start znovu</string>
     <string name="guide_show_me_how">Ukaž mi jak</string>
     <string name="guide_show_me_how_line">Krátká prohlídka, přímo v aplikaci.</string>
@@ -5745,4 +5745,19 @@
     <string name="section_playlists">Playlisty pro vás</string>
     <string name="playlists_line">Od interpretů, které posloucháte</string>
     <string name="ov_because">Protože jste sledovali</string>
+    <string name="first_steps_dj">AI DJ hraje a míchá za vás. Otevřete ho.</string>
+    <string name="first_steps_video">Tady jsou videa z telefonu i celý YouTube.</string>
+    <string name="tour_110_title">Hudba a video v jedné aplikaci</string>
+    <string name="tour_110_body">Aurix.Studio teď přehrává i filmy a videa, ve vlastním přehrávači.</string>
+    <string name="tour_110_phone">Videa v telefonu, skoro v každém formátu, pokračují, kde jste skončili</string>
+    <string name="tour_110_youtube">Celý YouTube: zprávy, komedie, filmy, kriket, živě a další</string>
+    <string name="tour_110_while">Při sledování si vyberte kvalitu, titulky nebo podobná videa</string>
+    <string name="tour_110_coach">Klepněte sem pro video. Tlačítko tam vás vrátí k hudbě.</string>
+    <string name="tour_110_because">Protože jste poslouchali: nové skladby podobné těm oblíbeným</string>
+    <string name="tour_110_playlists">Playlisty pro vás od interpretů, které posloucháte</string>
+    <string name="tour_110_dj">AI DJ míchá čistěji a řekne, co přijde dál</string>
+    <string name="tour_110_menus">Nové nabídky: velká tlačítka, čitelná přes každý obal</string>
+    <string name="tour_190_decks">Rozdělí skladby na hlas, melodii, hudbu a rytmus a míchá je živě</string>
+    <string name="tour_190_mashup">Mashup: jedna stopa ze dvou až deseti skladeb</string>
+    <string name="tour_190_equalizer">AI Equalizer: ladí zvuk pro každou skladbu</string>
 </resources>

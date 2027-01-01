@@ -5131,7 +5131,7 @@
     <string name="guide_search_hint">Cerca nella Handbook</string>
     <string name="guide_nothing_found">Nessun risultato nella Handbook.</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">Cinque cose, circa un minuto.</string>
+    <string name="guide_first_steps_line">Sei cose, circa un minuto.</string>
     <string name="guide_first_steps_again">Rifai i Quick Start</string>
     <string name="guide_show_me_how">Mostrami come</string>
     <string name="guide_show_me_how_line">Un breve tour, fatto davvero.</string>
@@ -5675,4 +5675,19 @@
     <string name="section_playlists">Playlist per te</string>
     <string name="playlists_line">Dagli artisti che ascolti</string>
     <string name="ov_because">Perché hai guardato</string>
+    <string name="first_steps_dj">L\'AI DJ suona e mixa per te. Aprilo.</string>
+    <string name="first_steps_video">Qui ci sono i video del telefono e tutto YouTube.</string>
+    <string name="tour_110_title">Musica e video in un\'unica app</string>
+    <string name="tour_110_body">Aurix.Studio ora riproduce anche film e video, in un lettore tutto suo.</string>
+    <string name="tour_110_phone">I video del telefono, in quasi ogni formato, riprendono da dove li hai lasciati</string>
+    <string name="tour_110_youtube">Tutto YouTube: notizie, commedia, film, cricket, dirette e altro</string>
+    <string name="tour_110_while">Scegli qualità, sottotitoli o video simili mentre guardi</string>
+    <string name="tour_110_coach">Tocca qui per i video. Il tasto lì ti riporta alla musica.</string>
+    <string name="tour_110_because">Perché hai ascoltato: brani nuovi vicini a quelli che ami</string>
+    <string name="tour_110_playlists">Playlist per te, dagli artisti che ascolti</string>
+    <string name="tour_110_dj">L\'AI DJ mixa in modo più pulito e dice cosa viene dopo</string>
+    <string name="tour_110_menus">Nuovi menu: tasti grandi, leggibili su ogni copertina</string>
+    <string name="tour_190_decks">Divide i brani in voce, melodia, musica e ritmo e li mixa dal vivo</string>
+    <string name="tour_190_mashup">Mashup: una traccia fatta di due-dieci brani</string>
+    <string name="tour_190_equalizer">AI Equalizer: adatta il suono a ogni brano</string>
 </resources>

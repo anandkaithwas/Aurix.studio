@@ -94,6 +94,9 @@ for that reason, and a few depend on timing. Run a failed one again alone before
   four languages, search shows everything, and it plays in the same player. The music side's page (`YouTubeScreen.kt`) stays music.
 - "Because you played" and "Playlists for you" (`data/foryou/Because.kt`) are on Home from what was really listened to, in the four
   languages only. Deezer and Last.fm are told a singer's name and nothing else. The video side's "Because you watched" goes by `VideoPlaces.watched`.
+- The tour (`ui/tour/`) is six steps done for real (play, player, lyrics, AI DJ, Vibes, video), What's new with at most two cards a
+  release, and the Handbook. It wears the first screen's stages (`TwoStages`, `StageLight`). A release with something new gets its cards,
+  and a card about something taken out goes.
 - Every format plays in that one player: the phone's decoder first, then our engine's (`ui/video/engine/`, FFmpeg in
   `libaurixvideo.so`). Its library is built by `tools/video-engine/build.sh` and committed; never swap in a ready-made player.
 - Menus (`ui/components/ActionSheet.kt`) are studio panels, dark on every page, their actions pads two by two: never the

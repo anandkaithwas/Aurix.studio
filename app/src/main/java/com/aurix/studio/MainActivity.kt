@@ -1116,7 +1116,7 @@ private fun NavRail(tabs: List<Tab>, route: String?, settings: AppSettings, onSe
 
 /** The coach's marks on the tabs it points at (1.8.8), in the bar, the minimal bar and the rail alike. */
 private fun tabMark(route: String): Modifier = Modifier.tourAnchor(
-    when (route) { Routes.SETTINGS -> TourAnchor.SETTINGS_TAB; Routes.LIBRARY -> TourAnchor.LIBRARY_TAB; else -> null },
+    when (route) { Routes.SETTINGS -> TourAnchor.SETTINGS_TAB; Routes.LIBRARY -> TourAnchor.LIBRARY_TAB; Routes.DJ -> TourAnchor.DJ_TAB; else -> null },
 )
 
 private fun isSelected(tab: Tab, route: String?): Boolean =

@@ -5009,7 +5009,7 @@
     <string name="guide_search_hint">Cari dalam Handbook</string>
     <string name="guide_nothing_found">Tiada apa-apa dalam Handbook yang sepadan.</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">Lima perkara, kira-kira seminit.</string>
+    <string name="guide_first_steps_line">Enam perkara, kira-kira seminit.</string>
     <string name="guide_first_steps_again">Ikuti Quick Start sekali lagi</string>
     <string name="guide_show_me_how">Tunjukkan caranya</string>
     <string name="guide_show_me_how_line">Lawatan ringkas, dibuat sungguh-sungguh.</string>
@@ -5535,4 +5535,19 @@
     <string name="section_playlists">Senarai main untuk anda</string>
     <string name="playlists_line">Daripada artis yang anda mainkan</string>
     <string name="ov_because">Kerana anda menonton</string>
+    <string name="first_steps_dj">AI DJ memainkan dan mengadun untuk anda. Bukanya.</string>
+    <string name="first_steps_video">Video telefon anda dan seluruh YouTube ada di sini.</string>
+    <string name="tour_110_title">Muzik dan video dalam satu apl</string>
+    <string name="tour_110_body">Aurix.Studio kini turut memainkan filem dan video, dalam pemain sendiri.</string>
+    <string name="tour_110_phone">Video di telefon, hampir semua format, bersambung di tempat anda berhenti</string>
+    <string name="tour_110_youtube">Seluruh YouTube: berita, komedi, filem, kriket, langsung dan lagi</string>
+    <string name="tour_110_while">Pilih kualiti, sari kata atau yang serupa sambil menonton</string>
+    <string name="tour_110_coach">Ketik di sini untuk video. Butang di sana membawa anda kembali ke muzik.</string>
+    <string name="tour_110_because">Kerana anda memainkan: lagu baharu sekitar lagu kegemaran anda</string>
+    <string name="tour_110_playlists">Senarai main untuk anda, daripada artis yang anda mainkan</string>
+    <string name="tour_110_dj">AI DJ mengadun lebih kemas dan memberitahu lagu seterusnya</string>
+    <string name="tour_110_menus">Menu baharu: butang besar, mudah dibaca atas mana-mana kulit</string>
+    <string name="tour_190_decks">Lagu dipisahkan kepada suara, melodi, muzik dan rentak, lalu diadun secara langsung</string>
+    <string name="tour_190_mashup">Mashup: satu trek daripada dua hingga sepuluh lagu</string>
+    <string name="tour_190_equalizer">AI Equalizer: menala bunyi untuk setiap lagu</string>
 </resources>

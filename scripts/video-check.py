@@ -136,6 +136,7 @@ if not tap("Continue without an account", 90):
         print("the emulator is gone")
         sys.exit(1)
 time.sleep(10)
+shot("quick-start")
 for _ in range(4):
     tap("Switch to video", 30)
     time.sleep(4)

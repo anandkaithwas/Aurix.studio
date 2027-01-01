@@ -10,6 +10,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,12 +19,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -81,6 +82,9 @@ import com.aurix.studio.ui.components.AurixButton
 import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.theme.LocalAppSettings
 import com.aurix.studio.ui.theme.LocalContainer
+import com.aurix.studio.ui.theme.LocalUi
+import com.aurix.studio.ui.theme.Studio
+import com.aurix.studio.ui.theme.onStudio
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 
@@ -292,8 +296,7 @@ fun CoachLayer(
     // this one is registered again whenever the step or the place it's on changes, and so stays the last one.
     key(i, state.playerOpen, state.lyricsOpen, state.route) { BackHandler { run.back() } }
 
-    val scheme = MaterialTheme.colorScheme
-    val glow = lerp(scheme.primary, Color.White, 0.4f)
+    val glow = lerp(Studio.lamp(MaterialTheme.colorScheme.primary), Color.White, 0.25f)
     val pulse = if (reduceMotion) null else rememberInfiniteTransition(label = "coachPulse").animateFloat(
         0f, 1f, infiniteRepeatable(tween(1_800, easing = LinearEasing), RepeatMode.Restart), label = "coachPulse",
     )
@@ -336,27 +339,36 @@ fun CoachLayer(
 
 @Composable
 private fun Caption(run: CoachRun, step: CoachStep, i: Int) {
-    val scheme = MaterialTheme.colorScheme
+    val ui = LocalUi.current
+    val lamp = Studio.lamp(MaterialTheme.colorScheme.primary)
     val n = run.steps.size
     val count = if (n > 1) tr(R.string.of_2, i + 1, n) else run.label
-    val shape = RoundedCornerShape(22.dp)
-    Column(
-        Modifier.fillMaxWidth().shadow(16.dp, shape).clip(shape).background(scheme.surfaceContainerHigh)
-            .padding(start = 18.dp, end = 12.dp, top = 14.dp, bottom = 8.dp).testTag(COACH_CAPTION_TAG)
-            .semantics { paneTitle = step.caption },
-    ) {
-        if (!count.isNullOrEmpty()) Text(count, style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
-        Text(
-            step.caption, style = MaterialTheme.typography.titleMedium, color = scheme.onSurface,
-            modifier = Modifier.padding(top = 2.dp, bottom = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },
-        )
-        Row(Modifier.fillMaxWidth().heightIn(min = 40.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            if (i > 0) AurixTextButton(onClick = run::back, modifier = Modifier.testTag(COACH_BACK_TAG)) {
-                Text(tr(R.string.back), color = scheme.onSurfaceVariant)
-            } else Spacer(Modifier)
-            if (run.nextOffered) AurixButton(onClick = run::next, modifier = Modifier.testTag(COACH_NEXT_TAG)) { Text(tr(R.string.widget_next)) }
+    MaterialTheme(MaterialTheme.colorScheme.onStudio(), typography = MaterialTheme.typography) {
+        Column(
+            Modifier.fillMaxWidth().shadow(16.dp, ui.card).clip(ui.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card)
+                .padding(start = 18.dp, end = 12.dp, top = 16.dp, bottom = 8.dp).testTag(COACH_CAPTION_TAG)
+                .semantics { paneTitle = step.caption },
+        ) {
+            if (n > 1) Lamps(n, i, lamp, Modifier.fillMaxWidth().padding(end = 6.dp, bottom = 10.dp))
+            if (!count.isNullOrEmpty()) Text(count, style = MaterialTheme.typography.labelMedium, color = Studio.QUIET)
+            Text(
+                step.caption, style = MaterialTheme.typography.titleLarge, color = Studio.INK,
+                modifier = Modifier.padding(top = 2.dp, bottom = 6.dp).semantics { liveRegion = LiveRegionMode.Polite },
+            )
+            Row(Modifier.fillMaxWidth().heightIn(min = 40.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                if (i > 0) AurixTextButton(onClick = run::back, modifier = Modifier.testTag(COACH_BACK_TAG)) {
+                    Text(tr(R.string.back), color = Studio.QUIET)
+                } else Spacer(Modifier)
+                if (run.nextOffered) AurixButton(onClick = run::next, modifier = Modifier.testTag(COACH_NEXT_TAG)) { Text(tr(R.string.widget_next)) }
+            }
         }
     }
+}
+
+/** How far a tour is: a lamp for each of its [n] steps, lit up to step [at]. */
+@Composable
+internal fun Lamps(n: Int, at: Int, lamp: Color, modifier: Modifier = Modifier) = Row(modifier, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+    repeat(n) { k -> Box(Modifier.weight(1f).height(4.dp).clip(CircleShape).background(if (k <= at) lamp else Studio.LED_OFF)) }
 }
 
 /** The caption beside the hole: below it when the hole is in the top half, above it otherwise, always on screen. */

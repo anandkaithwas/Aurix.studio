@@ -5009,7 +5009,7 @@
     <string name="guide_search_hint">Handbookを検索</string>
     <string name="guide_nothing_found">一致する内容がHandbookにありません。</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">5 つのこと、約 1 分。</string>
+    <string name="guide_first_steps_line">6つのことを、約1分で。</string>
     <string name="guide_first_steps_again">Quick Startをもう一度</string>
     <string name="guide_show_me_how">やり方を見る</string>
     <string name="guide_show_me_how_line">実際に操作する短いツアー。</string>
@@ -5535,4 +5535,19 @@
     <string name="section_playlists">あなたへのプレイリスト</string>
     <string name="playlists_line">よく聴くアーティストから</string>
     <string name="ov_because">これを見たあなたに</string>
+    <string name="first_steps_dj">AI DJが選曲してミックスします。開いてみましょう。</string>
+    <string name="first_steps_video">端末の動画とYouTubeのすべてがここに。</string>
+    <string name="tour_110_title">音楽と動画をひとつのアプリで</string>
+    <string name="tour_110_body">Aurix.Studioは映画や動画も、専用プレーヤーで再生できます。</string>
+    <string name="tour_110_phone">端末の動画をほぼすべての形式で、続きから再生</string>
+    <string name="tour_110_youtube">YouTubeのすべて：ニュース、コメディ、映画、クリケット、ライブなど</string>
+    <string name="tour_110_while">見ながら画質、字幕、似た動画を選べます</string>
+    <string name="tour_110_coach">動画はここをタップ。移動先のボタンで音楽に戻れます。</string>
+    <string name="tour_110_because">これを聴いたあなたに：好きな曲に近い新しい曲</string>
+    <string name="tour_110_playlists">よく聴くアーティストから、あなたへのプレイリスト</string>
+    <string name="tour_110_dj">AI DJのつなぎがよりなめらかに。次の曲も教えてくれます</string>
+    <string name="tour_110_menus">新しいメニュー：大きなボタンで、どのジャケットでも読みやすい</string>
+    <string name="tour_190_decks">曲を声、メロディ、演奏、リズムに分けて生でミックス</string>
+    <string name="tour_190_mashup">Mashup：2〜10曲からひとつのトラックを作成</string>
+    <string name="tour_190_equalizer">AI Equalizer：曲ごとに音を調整</string>
 </resources>

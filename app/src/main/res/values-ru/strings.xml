@@ -5192,7 +5192,7 @@
     <string name="guide_search_hint">Поиск по Handbook</string>
     <string name="guide_nothing_found">В Handbook ничего не нашлось.</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">Пять пунктов, около минуты.</string>
+    <string name="guide_first_steps_line">Шесть шагов, около минуты.</string>
     <string name="guide_first_steps_again">Пройти Quick Start снова</string>
     <string name="guide_show_me_how">Покажи, как</string>
     <string name="guide_show_me_how_line">Короткий тур, по-настоящему.</string>
@@ -5745,4 +5745,19 @@
     <string name="section_playlists">Плейлисты для вас</string>
     <string name="playlists_line">От исполнителей, которых вы слушаете</string>
     <string name="ov_because">Потому что вы смотрели</string>
+    <string name="first_steps_dj">AI DJ играет и сводит за вас. Откройте его.</string>
+    <string name="first_steps_video">Здесь видео с телефона и весь YouTube.</string>
+    <string name="tour_110_title">Музыка и видео в одном приложении</string>
+    <string name="tour_110_body">Aurix.Studio теперь играет и фильмы с видео, в собственном плеере.</string>
+    <string name="tour_110_phone">Видео с телефона почти в любом формате продолжаются с того же места</string>
+    <string name="tour_110_youtube">Весь YouTube: новости, юмор, фильмы, крикет, эфиры и не только</string>
+    <string name="tour_110_while">Во время просмотра выбирайте качество, субтитры или похожее</string>
+    <string name="tour_110_coach">Нажмите здесь для видео. Кнопка там вернёт вас к музыке.</string>
+    <string name="tour_110_because">Потому что вы слушали: новые песни рядом с любимыми</string>
+    <string name="tour_110_playlists">Плейлисты для вас от исполнителей, которых вы слушаете</string>
+    <string name="tour_110_dj">AI DJ сводит чище и говорит, что будет дальше</string>
+    <string name="tour_110_menus">Новые меню: крупные кнопки, читаемые на любой обложке</string>
+    <string name="tour_190_decks">Он делит песни на голос, мелодию, музыку и ритм и сводит их вживую</string>
+    <string name="tour_190_mashup">Mashup: один трек из двух–десяти песен</string>
+    <string name="tour_190_equalizer">AI Equalizer: настраивает звук под каждую песню</string>
 </resources>

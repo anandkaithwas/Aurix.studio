@@ -3,18 +3,18 @@ package com.aurix.studio.ui.tour
 import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,16 +40,18 @@ import com.aurix.studio.ui.Routes
 import com.aurix.studio.ui.components.AurixButton
 import com.aurix.studio.ui.components.AurixTextButton
 import com.aurix.studio.ui.screens.settings.SettingsPageId
-import com.aurix.studio.ui.theme.AurixIcons
+import com.aurix.studio.ui.theme.LocalUi
+import com.aurix.studio.ui.theme.Studio
+import com.aurix.studio.ui.theme.onStudio
 
 /*
- * First steps (1.8.8, plan-tour.md §3 B): a new install's tour, five things done for real on the coach ([Coach]), about a
- * minute: play a song, open the player, its lyrics, like it, Looks. Then one closing card, "That's the start…", with Open
+ * First steps (1.8.8, plan-tour.md §3 B): a new install's tour, six things done for real on the coach ([Coach]), about a
+ * minute: play a song, open the player, its lyrics, the AI DJ, Looks, and the video side (1.10.0). Then one closing card, "That's the start…", with Open
  * the Guide and Done. Shown once, after the first Home, to a new install only (D9); done whether finished or skipped.
  * While it's pending the Home offer cards wait (D11, [offersWait]).
  */
 object FirstSteps {
-    const val COUNT = 5
+    const val COUNT = 6
     /** The step on the Settings tab, which opens Looks ([redirect]). */
     const val LOOKS_STEP = 4
 
@@ -126,13 +128,11 @@ object FirstSteps {
         return if (route == Routes.SETTINGS) looksRoute else null
     }
 
-    /** The five steps. [loadPick] (D12): called by a step that needs a song when none is in the player. */
+    /** The six steps. [loadPick] (D12): called by a step that needs a song when none is in the player. */
     fun steps(loadPick: (TourState) -> Unit): List<CoachStep> {
         // What was there as a step began, so a song already playing or liked (First steps taken again) isn't taken as done.
         var startSong: String? = null
         var startPlaying = false
-        var likedSong: String? = null
-        var likedBefore = false
         return listOf(
             CoachStep(
                 TourAnchor.QUICK_PICK, tr(R.string.first_steps_play),
@@ -159,22 +159,21 @@ object FirstSteps {
                 prep = { s -> if (s.song == null) loadPick(s); setPlayerOpen(true) },
             ),
             CoachStep(
-                TourAnchor.PLAYER_LIKE, tr(R.string.first_steps_like),
-                done = { s ->
-                    if (!s.songLiked) likedBefore = false // unliked since: liking it again counts
-                    s.songLiked && (!likedBefore || s.song?.id != likedSong)
-                },
-                prep = { s ->
-                    likedSong = s.song?.id; likedBefore = s.songLiked
-                    if (s.song == null) loadPick(s)
-                    setPlayerOpen(true)
-                },
+                TourAnchor.DJ_TAB, tr(R.string.first_steps_dj),
+                done = { it.route == Routes.DJ },
+                // No AI DJ tab in the bar: its key is at the top of Home then.
+                prep = { s -> setPlayerOpen(false); if (com.aurix.studio.data.prefs.NavTab.DJ !in s.settings.navTabs && s.route != Routes.HOME) tab(Routes.HOME) },
             ),
             CoachStep(
                 TourAnchor.SETTINGS_TAB, tr(R.string.first_steps_looks),
                 done = { it.route == looksRoute },
                 // No Settings tab in the bar: Home's profile picture opens Settings, and carries this step's mark then.
                 prep = { s -> setPlayerOpen(false); if (!settingsTabShown(s) && s.route != Routes.HOME) tab(Routes.HOME) },
+            ),
+            CoachStep(
+                TourAnchor.VIDEO_KEY, tr(R.string.first_steps_video),
+                done = { it.route == Routes.VIDEO_HOME },
+                prep = { s -> setPlayerOpen(false); if (s.route != Routes.HOME) tab(Routes.HOME) },
             ),
         )
     }
@@ -201,29 +200,28 @@ const val FIRST_STEPS_DONE_TAG = "firstSteps:done"
 @Composable
 fun FirstStepsClosing(onGuide: () -> Unit, onDone: () -> Unit) {
     BackHandler(onBack = onDone)
-    val scheme = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(24.dp)
+    val ui = LocalUi.current
     val text = tr(R.string.first_steps_closing)
-    Box(
-        Modifier.fillMaxSize().background(Color(0xBD09080E))
-            // Taps on the dimmed app behind do nothing while the card is up (taken here, without merging the card's words).
-            .pointerInput(Unit) { detectTapGestures {} }
-            .testTag(FIRST_STEPS_CLOSING_TAG),
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(
-            Modifier.padding(horizontal = 24.dp).widthIn(max = 380.dp).fillMaxWidth().shadow(16.dp, shape).clip(shape)
-                .background(scheme.surfaceContainerHigh).padding(horizontal = 20.dp, vertical = 20.dp)
-                .semantics { paneTitle = text },
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+    MaterialTheme(MaterialTheme.colorScheme.onStudio(), typography = MaterialTheme.typography) {
+        Box(
+            Modifier.fillMaxSize().background(Color(0xBD09080E))
+                // Taps on the dimmed app behind do nothing while the card is up (taken here, without merging the card's words).
+                .pointerInput(Unit) { detectTapGestures {} }
+                .testTag(FIRST_STEPS_CLOSING_TAG),
+            contentAlignment = Alignment.Center,
         ) {
-            Box(Modifier.size(56.dp).clip(CircleShape).background(scheme.primary.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
-                Icon(AurixIcons.Spatial, null, tint = scheme.primary)
+            Column(
+                Modifier.padding(horizontal = 24.dp).widthIn(max = 380.dp).fillMaxWidth().shadow(16.dp, ui.card).clip(ui.card)
+                    .background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card).verticalScroll(rememberScrollState()).semantics { paneTitle = text },
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                com.aurix.studio.ui.TwoStages(Modifier.fillMaxWidth().height(150.dp))
+                Column(Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(text, style = MaterialTheme.typography.titleMedium, color = Studio.INK, textAlign = TextAlign.Center)
+                    AurixButton(onClick = onGuide, modifier = Modifier.fillMaxWidth().testTag(FIRST_STEPS_GUIDE_TAG)) { Text(tr(R.string.first_steps_open_guide)) }
+                    AurixTextButton(onClick = onDone, modifier = Modifier.fillMaxWidth().testTag(FIRST_STEPS_DONE_TAG)) { Text(tr(R.string.done), color = Studio.QUIET) }
+                }
             }
-            Text(text, style = MaterialTheme.typography.titleMedium, color = scheme.onSurface, textAlign = TextAlign.Center)
-            AurixButton(onClick = onGuide, modifier = Modifier.fillMaxWidth().testTag(FIRST_STEPS_GUIDE_TAG)) { Text(tr(R.string.first_steps_open_guide)) }
-            AurixTextButton(onClick = onDone, modifier = Modifier.fillMaxWidth().testTag(FIRST_STEPS_DONE_TAG)) { Text(tr(R.string.done), color = scheme.onSurfaceVariant) }
         }
     }
 }

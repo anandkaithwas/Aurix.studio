@@ -5070,7 +5070,7 @@
     <string name="guide_search_hint">Handbook میں تلاش کریں</string>
     <string name="guide_nothing_found">Handbook میں اس سے ملتی کوئی چیز نہیں۔</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">پانچ چیزیں، تقریباً ایک منٹ۔</string>
+    <string name="guide_first_steps_line">چھ چیزیں، تقریباً ایک منٹ۔</string>
     <string name="guide_first_steps_again">Quick Start دوبارہ اپنائیں</string>
     <string name="guide_show_me_how">مجھے طریقہ دکھائیں</string>
     <string name="guide_show_me_how_line">ایک مختصر ٹور، عملی طور پر۔</string>
@@ -5605,4 +5605,19 @@
     <string name="section_playlists">آپ کے لیے پلے لسٹس</string>
     <string name="playlists_line">ان فنکاروں سے جنہیں آپ سنتے ہیں</string>
     <string name="ov_because">کیونکہ آپ نے یہ دیکھا</string>
+    <string name="first_steps_dj">AI DJ آپ کے لیے گانے چلاتا اور مکس کرتا ہے۔ اسے کھولیں۔</string>
+    <string name="first_steps_video">آپ کے فون کی ویڈیوز اور پورا YouTube یہاں ہے۔</string>
+    <string name="tour_110_title">ایک ہی ایپ میں موسیقی اور ویڈیو</string>
+    <string name="tour_110_body">Aurix.Studio اب فلمیں اور ویڈیوز بھی اپنے پلیئر میں چلاتا ہے۔</string>
+    <string name="tour_110_phone">فون کی تقریباً ہر فارمیٹ کی ویڈیوز، وہیں سے جہاں چھوڑی تھیں</string>
+    <string name="tour_110_youtube">پورا YouTube: خبریں، کامیڈی، فلمیں، کرکٹ، لائیو اور بہت کچھ</string>
+    <string name="tour_110_while">دیکھتے ہوئے کوالٹی، کیپشن یا ایسی مزید ویڈیوز چنیں</string>
+    <string name="tour_110_coach">ویڈیو کے لیے یہاں ٹیپ کریں۔ وہاں کا بٹن واپس موسیقی پر لاتا ہے۔</string>
+    <string name="tour_110_because">کیونکہ آپ نے یہ سنا: آپ کے پسندیدہ گانوں جیسے نئے گانے</string>
+    <string name="tour_110_playlists">آپ کے لیے پلے لسٹس، ان فنکاروں سے جنہیں آپ سنتے ہیں</string>
+    <string name="tour_110_dj">AI DJ زیادہ صفائی سے مکس کرتا ہے اور بتاتا ہے آگے کیا ہے</string>
+    <string name="tour_110_menus">نئے مینو: بڑے بٹن، ہر کور پر پڑھنے میں آسان</string>
+    <string name="tour_190_decks">گانوں کو آواز، دھن، موسیقی اور تال میں بانٹ کر لائیو مکس کرتا ہے</string>
+    <string name="tour_190_mashup">Mashup: دو سے دس گانوں کا ایک ٹریک</string>
+    <string name="tour_190_equalizer">AI Equalizer: ہر گانے کے مطابق آواز سیٹ کرتا ہے</string>
 </resources>

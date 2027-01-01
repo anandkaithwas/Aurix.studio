@@ -5070,7 +5070,7 @@
     <string name="guide_search_hint">Handbook\'de ara</string>
     <string name="guide_nothing_found">Handbook\'de buna uyan bir şey yok.</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">Beş şey, yaklaşık bir dakika.</string>
+    <string name="guide_first_steps_line">Altı şey, yaklaşık bir dakika.</string>
     <string name="guide_first_steps_again">Quick Start yeniden yap</string>
     <string name="guide_show_me_how">Nasıl yapılır, göster</string>
     <string name="guide_show_me_how_line">Kısa bir tur, gerçekten yaparak.</string>
@@ -5605,4 +5605,19 @@
     <string name="section_playlists">Sana özel çalma listeleri</string>
     <string name="playlists_line">Dinlediğin sanatçılardan</string>
     <string name="ov_because">Bunu izlediğin için</string>
+    <string name="first_steps_dj">AI DJ senin için çalar ve mikser. Aç.</string>
+    <string name="first_steps_video">Telefonundaki videolar ve tüm YouTube burada.</string>
+    <string name="tour_110_title">Müzik ve video tek uygulamada</string>
+    <string name="tour_110_body">Aurix.Studio artık film ve video da oynatıyor, kendi oynatıcısında.</string>
+    <string name="tour_110_phone">Telefonundaki videolar, neredeyse her biçimde, kaldığın yerden sürer</string>
+    <string name="tour_110_youtube">Tüm YouTube: haberler, komedi, filmler, kriket, canlı ve fazlası</string>
+    <string name="tour_110_while">İzlerken kalite, altyazı veya benzerlerini seç</string>
+    <string name="tour_110_coach">Video için buraya dokun. Oradaki düğme seni müziğe geri getirir.</string>
+    <string name="tour_110_because">Bunu dinlediğin için: sevdiklerine yakın yeni şarkılar</string>
+    <string name="tour_110_playlists">Dinlediğin sanatçılardan sana özel çalma listeleri</string>
+    <string name="tour_110_dj">AI DJ daha temiz miksliyor ve sırada ne olduğunu söylüyor</string>
+    <string name="tour_110_menus">Yeni menüler: her kapakta kolay okunan büyük düğmeler</string>
+    <string name="tour_190_decks">Şarkıları ses, melodi, müzik ve ritme ayırıp canlı miksler</string>
+    <string name="tour_190_mashup">Mashup: iki ila on şarkıdan tek parça</string>
+    <string name="tour_190_equalizer">AI Equalizer: sesi her şarkıya göre ayarlar</string>
 </resources>

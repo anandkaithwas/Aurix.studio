@@ -5070,7 +5070,7 @@
     <string name="guide_search_hint">Sök i Handbook</string>
     <string name="guide_nothing_found">Inget i Handbook matchar det.</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">Fem saker, ungefär en minut.</string>
+    <string name="guide_first_steps_line">Sex saker, ungefär en minut.</string>
     <string name="guide_first_steps_again">Gör Quick Start igen</string>
     <string name="guide_show_me_how">Visa mig hur</string>
     <string name="guide_show_me_how_line">En kort tur, på riktigt.</string>
@@ -5605,4 +5605,19 @@
     <string name="section_playlists">Spellistor för dig</string>
     <string name="playlists_line">Från artisterna du spelar</string>
     <string name="ov_because">För att du tittade på</string>
+    <string name="first_steps_dj">AI DJ:n spelar och mixar åt dig. Öppna den.</string>
+    <string name="first_steps_video">Här finns telefonens videor och hela YouTube.</string>
+    <string name="tour_110_title">Musik och video i en app</string>
+    <string name="tour_110_body">Aurix.Studio spelar nu också filmer och videor, i en egen spelare.</string>
+    <string name="tour_110_phone">Videor på telefonen, i nästan alla format, fortsätter där du slutade</string>
+    <string name="tour_110_youtube">Hela YouTube: nyheter, komedi, filmer, cricket, live och mer</string>
+    <string name="tour_110_while">Välj kvalitet, undertexter eller liknande medan du tittar</string>
+    <string name="tour_110_coach">Tryck här för video. Knappen där tar dig tillbaka till musiken.</string>
+    <string name="tour_110_because">För att du spelade: nya låtar nära dina favoriter</string>
+    <string name="tour_110_playlists">Spellistor för dig, från artisterna du spelar</string>
+    <string name="tour_110_dj">AI DJ:n mixar renare och säger vad som kommer</string>
+    <string name="tour_110_menus">Nya menyer: stora knappar, lättlästa på alla omslag</string>
+    <string name="tour_190_decks">Den delar låtar i röst, melodi, musik och rytm och mixar dem live</string>
+    <string name="tour_190_mashup">Mashup: ett spår av två till tio låtar</string>
+    <string name="tour_190_equalizer">AI Equalizer: ställer in ljudet för varje låt</string>
 </resources>

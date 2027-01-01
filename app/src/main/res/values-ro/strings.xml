@@ -5131,7 +5131,7 @@
     <string name="guide_search_hint">Caută în Handbook</string>
     <string name="guide_nothing_found">Nimic din Handbook nu se potrivește.</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">Cinci lucruri, cam un minut.</string>
+    <string name="guide_first_steps_line">Șase lucruri, cam un minut.</string>
     <string name="guide_first_steps_again">Refă Quick Start</string>
     <string name="guide_show_me_how">Arată-mi cum</string>
     <string name="guide_show_me_how_line">Un tur scurt, făcut pe bune.</string>
@@ -5675,4 +5675,19 @@
     <string name="section_playlists">Playlisturi pentru tine</string>
     <string name="playlists_line">De la artiștii pe care îi asculți</string>
     <string name="ov_because">Pentru că ai urmărit</string>
+    <string name="first_steps_dj">AI DJ cântă și mixează pentru tine. Deschide-l.</string>
+    <string name="first_steps_video">Aici sunt videoclipurile din telefon și tot YouTube.</string>
+    <string name="tour_110_title">Muzică și video într-o singură aplicație</string>
+    <string name="tour_110_body">Aurix.Studio redă acum și filme și videoclipuri, într-un player propriu.</string>
+    <string name="tour_110_phone">Videoclipurile din telefon, aproape în orice format, continuă de unde ai rămas</string>
+    <string name="tour_110_youtube">Tot YouTube: știri, comedie, filme, cricket, live și altele</string>
+    <string name="tour_110_while">Alege calitatea, subtitrările sau ceva similar în timp ce te uiți</string>
+    <string name="tour_110_coach">Atinge aici pentru video. Butonul de acolo te aduce înapoi la muzică.</string>
+    <string name="tour_110_because">Pentru că ai ascultat: piese noi apropiate de cele preferate</string>
+    <string name="tour_110_playlists">Playlisturi pentru tine, de la artiștii pe care îi asculți</string>
+    <string name="tour_110_dj">AI DJ mixează mai curat și spune ce urmează</string>
+    <string name="tour_110_menus">Meniuri noi: butoane mari, ușor de citit pe orice copertă</string>
+    <string name="tour_190_decks">Separă piesele în voce, melodie, muzică și ritm și le mixează live</string>
+    <string name="tour_190_mashup">Mashup: o piesă din două până la zece melodii</string>
+    <string name="tour_190_equalizer">AI Equalizer: reglează sunetul pentru fiecare piesă</string>
 </resources>

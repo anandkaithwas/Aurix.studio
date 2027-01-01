@@ -5009,7 +5009,7 @@
     <string name="guide_search_hint">搜尋Handbook</string>
     <string name="guide_nothing_found">Handbook中沒有相符的內容。</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">五件事，大約一分鐘。</string>
+    <string name="guide_first_steps_line">六件事，大約一分鐘。</string>
     <string name="guide_first_steps_again">重新進行「Quick Start」</string>
     <string name="guide_show_me_how">帶我看看</string>
     <string name="guide_show_me_how_line">一段簡短的導覽，實際動手做。</string>
@@ -5535,4 +5535,19 @@
     <string name="section_playlists">為你推薦的播放清單</string>
     <string name="playlists_line">來自你常聽的藝人</string>
     <string name="ov_because">因為你看過</string>
+    <string name="first_steps_dj">AI DJ 為你播放並混音。打開看看。</string>
+    <string name="first_steps_video">手機裡的影片和整個 YouTube 都在這裡。</string>
+    <string name="tour_110_title">音樂和影片，一個應用程式搞定</string>
+    <string name="tour_110_body">Aurix.Studio 現在也能用自己的播放器播放電影和影片。</string>
+    <string name="tour_110_phone">手機影片幾乎支援所有格式，從上次停下的地方繼續</string>
+    <string name="tour_110_youtube">整個 YouTube：新聞、喜劇、電影、板球、直播等</string>
+    <string name="tour_110_while">觀看時可選畫質、字幕或類似影片</string>
+    <string name="tour_110_coach">點這裡看影片。那邊的按鈕會帶你回到音樂。</string>
+    <string name="tour_110_because">因為你聽過：與你喜愛歌曲相近的新歌</string>
+    <string name="tour_110_playlists">為你推薦的播放清單，來自你常聽的藝人</string>
+    <string name="tour_110_dj">AI DJ 混音更乾淨，還會告訴你接下來是什麼</string>
+    <string name="tour_110_menus">全新選單：大按鈕，在任何封面上都清楚</string>
+    <string name="tour_190_decks">把歌曲拆成人聲、旋律、伴奏和節奏，現場混音</string>
+    <string name="tour_190_mashup">Mashup：用兩到十首歌做成一首</string>
+    <string name="tour_190_equalizer">AI Equalizer：為每首歌調好聲音</string>
 </resources>

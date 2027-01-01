@@ -5070,7 +5070,7 @@
     <string name="guide_search_hint">Αναζήτηση στον Handbook</string>
     <string name="guide_nothing_found">Τίποτα στον Handbook δεν ταιριάζει.</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">Πέντε πράγματα, περίπου ένα λεπτό.</string>
+    <string name="guide_first_steps_line">Έξι πράγματα, περίπου ένα λεπτό.</string>
     <string name="guide_first_steps_again">Επανάληψη των Quick Start</string>
     <string name="guide_show_me_how">Δείξε μου πώς</string>
     <string name="guide_show_me_how_line">Μια σύντομη περιήγηση, στην πράξη.</string>
@@ -5605,4 +5605,19 @@
     <string name="section_playlists">Λίστες για εσάς</string>
     <string name="playlists_line">Από τους καλλιτέχνες που ακούτε</string>
     <string name="ov_because">Επειδή παρακολουθήσατε</string>
+    <string name="first_steps_dj">Ο AI DJ παίζει και μιξάρει για εσάς. Ανοίξτε τον.</string>
+    <string name="first_steps_video">Εδώ είναι τα βίντεο του τηλεφώνου και όλο το YouTube.</string>
+    <string name="tour_110_title">Μουσική και βίντεο σε μία εφαρμογή</string>
+    <string name="tour_110_body">Το Aurix.Studio παίζει πλέον και ταινίες και βίντεο, σε δικό του player.</string>
+    <string name="tour_110_phone">Βίντεο στο τηλέφωνο, σχεδόν σε κάθε μορφή, συνεχίζουν από εκεί που μείνατε</string>
+    <string name="tour_110_youtube">Όλο το YouTube: ειδήσεις, κωμωδία, ταινίες, κρίκετ, ζωντανά και άλλα</string>
+    <string name="tour_110_while">Επιλέξτε ποιότητα, υπότιτλους ή παρόμοια όσο βλέπετε</string>
+    <string name="tour_110_coach">Πατήστε εδώ για βίντεο. Το κουμπί εκεί σας φέρνει πίσω στη μουσική.</string>
+    <string name="tour_110_because">Επειδή ακούσατε: νέα τραγούδια κοντά σε όσα αγαπάτε</string>
+    <string name="tour_110_playlists">Λίστες για εσάς, από τους καλλιτέχνες που ακούτε</string>
+    <string name="tour_110_dj">Ο AI DJ μιξάρει πιο καθαρά και λέει τι ακολουθεί</string>
+    <string name="tour_110_menus">Νέα μενού: μεγάλα κουμπιά, ευανάγνωστα σε κάθε εξώφυλλο</string>
+    <string name="tour_190_decks">Χωρίζει τα τραγούδια σε φωνή, μελωδία, μουσική και ρυθμό και τα μιξάρει ζωντανά</string>
+    <string name="tour_190_mashup">Mashup: ένα κομμάτι από δύο έως δέκα τραγούδια</string>
+    <string name="tour_190_equalizer">AI Equalizer: ρυθμίζει τον ήχο για κάθε τραγούδι</string>
 </resources>

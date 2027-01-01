@@ -92,7 +92,7 @@ class GuidePageTest {
         show { GuideContent(0.dp, onFirstSteps = { firstSteps++ }) { opened += it } }
         assertEquals(TourTopic.entries.size, count(GuideTags.TOPIC))
         val names = listOf(
-            R.string.guide_topic_playing, R.string.guide_topic_lyrics, R.string.guide_topic_library, R.string.guide_topic_finding,
+            R.string.guide_topic_playing, R.string.video, R.string.guide_topic_lyrics, R.string.guide_topic_library, R.string.guide_topic_finding,
             R.string.guide_topic_sound, R.string.guide_topic_looks, R.string.guide_topic_devices,
         ).map { tr(it) }
         assertEquals(names, TourTopic.entries.map { it.title })
@@ -212,7 +212,7 @@ class GuidePageTest {
 
     /** The four tours (plan D13 and the mockup): their steps, the controls they point at, and when each is done. */
     @Test fun theShowMeHowTours() {
-        assertEquals(setOf(TourTopic.PLAYING, TourTopic.LYRICS, TourTopic.LIBRARY, TourTopic.LOOKS), GuideTours.topics)
+        assertEquals(setOf(TourTopic.PLAYING, TourTopic.VIDEO, TourTopic.LYRICS, TourTopic.LIBRARY, TourTopic.LOOKS), GuideTours.topics)
         for (t in TourTopic.entries) assertEquals(t.name, t in GuideTours.topics, GuideTours.of(t).isNotEmpty())
         assertEquals(listOf(TourAnchor.QUICK_PICK, TourAnchor.MINI_PLAYER), GuideTours.of(TourTopic.PLAYING).map { it.anchor })
         assertEquals(listOf(TourAnchor.PLAYER_LYRICS), GuideTours.of(TourTopic.LYRICS).map { it.anchor })

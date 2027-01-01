@@ -5070,7 +5070,7 @@
     <string name="guide_search_hint">جستجو در Handbook</string>
     <string name="guide_nothing_found">چیزی در Handbook با این مطابقت ندارد.</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">پنج مورد، حدود یک دقیقه.</string>
+    <string name="guide_first_steps_line">شش چیز، حدود یک دقیقه.</string>
     <string name="guide_first_steps_again">دوباره Quick Start</string>
     <string name="guide_show_me_how">نشانم بده چطور</string>
     <string name="guide_show_me_how_line">یک تور کوتاه، روی خود برنامه.</string>
@@ -5605,4 +5605,19 @@
     <string name="section_playlists">فهرست‌های پخش برای شما</string>
     <string name="playlists_line">از هنرمندانی که گوش می‌دهید</string>
     <string name="ov_because">چون این را تماشا کردید</string>
+    <string name="first_steps_dj">AI DJ برایتان پخش و میکس می‌کند. بازش کنید.</string>
+    <string name="first_steps_video">ویدیوهای گوشی شما و تمام YouTube اینجاست.</string>
+    <string name="tour_110_title">موسیقی و ویدیو در یک برنامه</string>
+    <string name="tour_110_body">Aurix.Studio حالا فیلم و ویدیو هم پخش می‌کند، در پخش‌کنندهٔ خودش.</string>
+    <string name="tour_110_phone">ویدیوهای گوشی، تقریباً در هر قالبی، از همان‌جا که رها کردید ادامه می‌یابند</string>
+    <string name="tour_110_youtube">تمام YouTube: اخبار، کمدی، فیلم، کریکت، زنده و بیشتر</string>
+    <string name="tour_110_while">هنگام تماشا کیفیت، زیرنویس یا موارد مشابه را انتخاب کنید</string>
+    <string name="tour_110_coach">برای ویدیو اینجا بزنید. دکمهٔ آنجا شما را به موسیقی برمی‌گرداند.</string>
+    <string name="tour_110_because">چون گوش دادید: آهنگ‌های تازه نزدیک به محبوب‌هایتان</string>
+    <string name="tour_110_playlists">فهرست‌های پخش برای شما، از هنرمندانی که گوش می‌دهید</string>
+    <string name="tour_110_dj">AI DJ تمیزتر میکس می‌کند و می‌گوید بعد چه می‌آید</string>
+    <string name="tour_110_menus">منوهای تازه: دکمه‌های بزرگ و خوانا روی هر جلدی</string>
+    <string name="tour_190_decks">آهنگ‌ها را به صدا، ملودی، موسیقی و ریتم جدا و زنده میکس می‌کند</string>
+    <string name="tour_190_mashup">Mashup: یک قطعه از دو تا ده آهنگ</string>
+    <string name="tour_190_equalizer">AI Equalizer: صدا را برای هر آهنگ تنظیم می‌کند</string>
 </resources>

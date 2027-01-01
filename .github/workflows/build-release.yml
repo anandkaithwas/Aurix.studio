@@ -30,7 +30,14 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Run Gradle unit tests
-        run: ./gradlew :app:testDebugUnitTest --no-daemon
+        id: tests
+        continue-on-error: true
+        run: ./gradlew :app:testDebugUnitTest --no-daemon --continue
+
+      # A test that depends on timing gets one more go, as in "Build check"; a broken one stops the release.
+      - name: Run failed tests again, on their own
+        if: ${{ steps.tests.outcome == 'failure' }}
+        run: scripts/rerun-failed-tests.sh
 
       - name: Configure release keystore (if secrets provided)
         env:
@@ -59,6 +66,9 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           mkdir -p dist
           cp app/build/outputs/apk/release/*.apk dist/Aurix.Studio.apk
+          # What the changelog says of this version is what the release says.
+          awk -v v="## Aurix.Studio $VERSION" '$0 == v {on=1; next} /^## /{on=0} on' CHANGELOG.md > notes.md
+          test -s notes.md
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -73,4 +83,4 @@ jobs:
           tag_name: v${{ steps.meta.outputs.version }}
           name: Aurix.Studio v${{ steps.meta.outputs.version }}
           files: dist/Aurix.Studio.apk
-          generate_release_notes: true
+          body_path: notes.md

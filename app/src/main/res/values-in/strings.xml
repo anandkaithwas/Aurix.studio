@@ -5009,7 +5009,7 @@
     <string name="guide_search_hint">Cari di Handbook</string>
     <string name="guide_nothing_found">Tidak ada yang cocok di Handbook.</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">Lima hal, sekitar satu menit.</string>
+    <string name="guide_first_steps_line">Enam hal, sekitar satu menit.</string>
     <string name="guide_first_steps_again">Ulangi Quick Start</string>
     <string name="guide_show_me_how">Tunjukkan caranya</string>
     <string name="guide_show_me_how_line">Tur singkat, langsung dipraktikkan.</string>
@@ -5535,4 +5535,19 @@
     <string name="section_playlists">Playlist untuk Anda</string>
     <string name="playlists_line">Dari artis yang Anda putar</string>
     <string name="ov_because">Karena Anda menonton</string>
+    <string name="first_steps_dj">AI DJ memutar dan me-mix untuk Anda. Buka.</string>
+    <string name="first_steps_video">Video di ponsel Anda dan seluruh YouTube ada di sini.</string>
+    <string name="tour_110_title">Musik dan video dalam satu aplikasi</string>
+    <string name="tour_110_body">Aurix.Studio kini juga memutar film dan video, di pemutarnya sendiri.</string>
+    <string name="tour_110_phone">Video di ponsel, hampir semua format, lanjut dari tempat Anda berhenti</string>
+    <string name="tour_110_youtube">Seluruh YouTube: berita, komedi, film, kriket, live, dan lainnya</string>
+    <string name="tour_110_while">Pilih kualitas, teks, atau yang serupa sambil menonton</string>
+    <string name="tour_110_coach">Ketuk di sini untuk video. Tombol di sana membawa Anda kembali ke musik.</string>
+    <string name="tour_110_because">Karena Anda memutar: lagu baru di sekitar lagu favorit Anda</string>
+    <string name="tour_110_playlists">Playlist untuk Anda, dari artis yang Anda putar</string>
+    <string name="tour_110_dj">AI DJ me-mix lebih rapi dan memberi tahu lagu berikutnya</string>
+    <string name="tour_110_menus">Menu baru: tombol besar, mudah dibaca di atas sampul apa pun</string>
+    <string name="tour_190_decks">Lagu dipisah menjadi vokal, melodi, musik, dan ritme, lalu di-mix langsung</string>
+    <string name="tour_190_mashup">Mashup: satu trek dari dua sampai sepuluh lagu</string>
+    <string name="tour_190_equalizer">AI Equalizer: menyetel suara untuk tiap lagu</string>
 </resources>

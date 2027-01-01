@@ -27,8 +27,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * First steps in the app (1.8.8, plan-tour.md §5): a new install is walked through the five steps by really doing them
- * (a Quick pick, the mini player, Lyrics, the heart, Settings → Looks) to the closing card; Skip at step 1 ends it for
+ * First steps in the app (1.8.8, plan-tour.md §5): a new install is walked through the six steps by really doing them
+ * (a Quick pick, the mini player, Lyrics, the AI DJ, Settings → Looks, the videos) to the closing card; Skip at step 1 ends it for
  * good with nothing else up; Next at step 1 puts the first Quick pick in the mini player, paused (D12); at text size 2.0
  * the caption is on screen. Needs YouTube's Quick picks (network). Right to left is CoachTest's (Robolectric).
  */
@@ -109,7 +109,7 @@ class FirstStepsAppTest {
 
     /** Live: step 1 is done only once the song really plays, and the recordings hold no audio (left out of normal runs). */
     @Live
-    @Test fun aNewInstallIsWalkedThroughTheFiveStepsByDoingThem() {
+    @Test fun aNewInstallIsWalkedThroughTheSixStepsByDoingThem() {
         newInstall()
         Fixture.launch()
         awaitCaption(R.string.first_steps_play, 30_000)
@@ -121,19 +121,22 @@ class FirstStepsAppTest {
         awaitStep(R.string.first_steps_player, 30_000)
         Fixture.screenshot("firststeps-2")
         tap(TourAnchor.MINI_PLAYER)
-        until(20_000, "lyrics or like") { caption() == tr(R.string.first_steps_lyrics) || caption() == tr(R.string.first_steps_like) }
+        until(20_000, "lyrics or like") { caption() == tr(R.string.first_steps_lyrics) || caption() == tr(R.string.first_steps_dj) }
         if (Coach.run?.step?.caption == tr(R.string.first_steps_lyrics)) {
             Fixture.screenshot("firststeps-3")
             tap(TourAnchor.PLAYER_LYRICS)
         }
-        awaitStep(R.string.first_steps_like)
+        awaitStep(R.string.first_steps_dj)
         Fixture.screenshot("firststeps-4")
-        tap(TourAnchor.PLAYER_LIKE)
+        tap(TourAnchor.DJ_TAB)
         awaitStep(R.string.first_steps_looks)
         Fixture.screenshot("firststeps-5")
         tap(TourAnchor.SETTINGS_TAB)
+        awaitStep(R.string.first_steps_video)
+        Fixture.screenshot("firststeps-6")
+        tap(TourAnchor.VIDEO_KEY)
         until(15_000, "the tour over") { Coach.run == null }
-        android.util.Log.i("FirstStepsAppTest", "five steps in ${System.currentTimeMillis() - started} ms")
+        android.util.Log.i("FirstStepsAppTest", "six steps in ${System.currentTimeMillis() - started} ms")
         pause()
         compose.waitUntil(15_000) { compose.onAllNodes(hasTestTag(FIRST_STEPS_CLOSING_TAG)).fetchSemanticsNodes().isNotEmpty() }
         Fixture.screenshot("firststeps-closing")

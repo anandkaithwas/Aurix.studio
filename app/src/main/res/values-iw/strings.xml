@@ -5131,7 +5131,7 @@
     <string name="guide_search_hint">חיפוש ב-Handbook</string>
     <string name="guide_nothing_found">אין ב-Handbook שום דבר שמתאים לזה.</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">חמישה דברים, בערך דקה.</string>
+    <string name="guide_first_steps_line">שישה דברים, בערך דקה.</string>
     <string name="guide_first_steps_again">Quick Start שוב</string>
     <string name="guide_show_me_how">הראו לי איך</string>
     <string name="guide_show_me_how_line">סיור קצר, בפועל.</string>
@@ -5675,4 +5675,19 @@
     <string name="section_playlists">פלייליסטים בשבילכם</string>
     <string name="playlists_line">מהאמנים שאתם שומעים</string>
     <string name="ov_because">כי צפיתם בזה</string>
+    <string name="first_steps_dj">ה-AI DJ מנגן ומערבב בשבילכם. פתחו אותו.</string>
+    <string name="first_steps_video">כאן נמצאים הסרטונים בטלפון וכל YouTube.</string>
+    <string name="tour_110_title">מוזיקה ווידאו באפליקציה אחת</string>
+    <string name="tour_110_body">Aurix.Studio מנגן עכשיו גם סרטים וסרטונים, בנגן משלו.</string>
+    <string name="tour_110_phone">סרטונים בטלפון, כמעט בכל פורמט, ממשיכים מאיפה שהפסקתם</string>
+    <string name="tour_110_youtube">כל YouTube: חדשות, קומדיה, סרטים, קריקט, שידורים חיים ועוד</string>
+    <string name="tour_110_while">בחרו איכות, כתוביות או סרטונים דומים תוך כדי צפייה</string>
+    <string name="tour_110_coach">הקישו כאן לווידאו. הכפתור שם מחזיר אתכם למוזיקה.</string>
+    <string name="tour_110_because">כי האזנתם: שירים חדשים סביב האהובים עליכם</string>
+    <string name="tour_110_playlists">פלייליסטים בשבילכם, מהאמנים שאתם שומעים</string>
+    <string name="tour_110_dj">ה-AI DJ מערבב נקי יותר ואומר מה הבא בתור</string>
+    <string name="tour_110_menus">תפריטים חדשים: כפתורים גדולים וקריאים על כל עטיפה</string>
+    <string name="tour_190_decks">הוא מפריד שירים לקול, מנגינה, מוזיקה וקצב ומערבב אותם בשידור חי</string>
+    <string name="tour_190_mashup">Mashup: רצועה אחת משניים עד עשרה שירים</string>
+    <string name="tour_190_equalizer">AI Equalizer: מכוון את הצליל לכל שיר</string>
 </resources>

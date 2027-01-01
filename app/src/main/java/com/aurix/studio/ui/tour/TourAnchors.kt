@@ -35,6 +35,10 @@ enum class TourAnchor {
     SETTINGS_TAB,
     /** The Library tab (bar, minimal bar, rail). */
     LIBRARY_TAB,
+    /** The AI DJ's tab; with that tab turned off, its key at the top of Home. */
+    DJ_TAB,
+    /** The key at the top of Home that goes to the video side. */
+    VIDEO_KEY,
     /** Settings → Playback → Song to song: the Crossfade row (What's new's "Show me"). */
     CROSSFADE,
     /** Settings → Playback → Queue and shuffle: the "Add to queue puts songs" row (1.8.8.5's "Show me"). */

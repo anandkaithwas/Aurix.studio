@@ -177,7 +177,7 @@ class TourTest {
         freshInstall()
         com.aurix.studio.ui.tour.FirstSteps.load(context, returning = false)
         assertTrue(com.aurix.studio.ui.tour.FirstSteps.pending)
-        assertEquals(5, com.aurix.studio.ui.tour.FirstSteps.steps {}.size)
+        assertEquals(com.aurix.studio.ui.tour.FirstSteps.COUNT, com.aurix.studio.ui.tour.FirstSteps.steps {}.size)
         assertNull("no history pager for a new install", com.aurix.studio.ui.tour.pendingTour(context, returning = false))
         // Prism closed before First steps came up: the next start (set up by then) still gives First steps, no pager.
         com.aurix.studio.ui.tour.FirstSteps.load(context, returning = true)

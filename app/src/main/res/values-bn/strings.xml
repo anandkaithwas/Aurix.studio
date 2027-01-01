@@ -5070,7 +5070,7 @@
     <string name="guide_search_hint">Handbook খুঁজুন</string>
     <string name="guide_nothing_found">Handbook এর সাথে মেলে এমন কিছু নেই।</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">পাঁচটি জিনিস, প্রায় এক মিনিট।</string>
+    <string name="guide_first_steps_line">ছয়টি জিনিস, প্রায় এক মিনিট।</string>
     <string name="guide_first_steps_again">Quick Start আবার দেখুন</string>
     <string name="guide_show_me_how">দেখিয়ে দিন</string>
     <string name="guide_show_me_how_line">ছোট একটি ট্যুর, সত্যিকারের অ্যাপেই।</string>
@@ -5605,4 +5605,19 @@
     <string name="section_playlists">আপনার জন্য প্লেলিস্ট</string>
     <string name="playlists_line">যে শিল্পীদের আপনি শোনেন</string>
     <string name="ov_because">আপনি এটি দেখেছেন বলে</string>
+    <string name="first_steps_dj">AI DJ আপনার জন্য গান চালায় ও মেশায়। এটি খুলুন।</string>
+    <string name="first_steps_video">আপনার ফোনের ভিডিও আর পুরো YouTube এখানে।</string>
+    <string name="tour_110_title">এক অ্যাপেই গান আর ভিডিও</string>
+    <string name="tour_110_body">Aurix.Studio এখন সিনেমা ও ভিডিওও চালায়, নিজস্ব প্লেয়ারে।</string>
+    <string name="tour_110_phone">ফোনের প্রায় সব ফরম্যাটের ভিডিও, যেখানে ছেড়েছিলেন সেখান থেকেই</string>
+    <string name="tour_110_youtube">পুরো YouTube: খবর, কমেডি, সিনেমা, ক্রিকেট, লাইভ ও আরও</string>
+    <string name="tour_110_while">দেখতে দেখতে কোয়ালিটি, ক্যাপশন বা এরকম আরও বেছে নিন</string>
+    <string name="tour_110_coach">ভিডিওর জন্য এখানে চাপুন। ওখানকার বোতাম আবার গানে ফেরায়।</string>
+    <string name="tour_110_because">আপনি শুনেছেন বলে: প্রিয় গানের কাছাকাছি নতুন গান</string>
+    <string name="tour_110_playlists">আপনার শোনা শিল্পীদের থেকে আপনার জন্য প্লেলিস্ট</string>
+    <string name="tour_110_dj">AI DJ আরও পরিষ্কার মেশায়, আর পরে কী আসছে বলে</string>
+    <string name="tour_110_menus">নতুন মেনু: বড় বোতাম, যেকোনো কভারে সহজে পড়া যায়</string>
+    <string name="tour_190_decks">গানকে কণ্ঠ, সুর, বাজনা ও তালে ভাগ করে লাইভ মেশায়</string>
+    <string name="tour_190_mashup">Mashup: দুই থেকে দশটি গান মিলিয়ে একটি ট্র্যাক</string>
+    <string name="tour_190_equalizer">AI Equalizer: প্রতিটি গানের জন্য শব্দ ঠিক করে</string>
 </resources>

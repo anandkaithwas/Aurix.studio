@@ -48,7 +48,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * First steps (1.8.8, plan-tour.md §3 B): the five steps walked by the app's state with the real coach over a stand-in
+ * First steps (1.8.8, plan-tour.md §3 B): the six steps walked by the app's state with the real coach over a stand-in
  * app (Quick pick, mini player, the player's Lyrics and heart, the Settings tab): play, open the player, lyrics, like,
  * Looks. Next at step 1 without playing puts the first Quick pick in the mini player, paused (D12); a song without lyrics
  * passes the Lyrics step over; Settings during the last step opens Looks; finishing shows the closing card, skipping
@@ -101,6 +101,8 @@ class FirstStepsTest {
                     Box(Modifier.align(Alignment.BottomStart).padding(24.dp).size(48.dp).tourAnchor(TourAnchor.PLAYER_LYRICS))
                 }
                 Box(Modifier.align(Alignment.BottomEnd).padding(8.dp).size(64.dp, 56.dp).tourAnchor(TourAnchor.SETTINGS_TAB))
+                Box(Modifier.align(Alignment.BottomCenter).padding(8.dp).size(64.dp, 56.dp).tourAnchor(TourAnchor.DJ_TAB))
+                Box(Modifier.align(Alignment.TopEnd).padding(top = 80.dp, end = 8.dp).size(42.dp).tourAnchor(TourAnchor.VIDEO_KEY))
                 Coach.run?.let { CoachLayer(it, state, actions, reduceMotion = true) }
             }
         }
@@ -162,7 +164,7 @@ class FirstStepsTest {
         assertNull(FirstSteps.firstShown(com.aurix.studio.data.prefs.ExplicitContent.HIDE, listOf(explicit)))
     }
 
-    @Test fun theFiveStepsAreWalkedByDoingThem() {
+    @Test fun theSixStepsAreWalkedByDoingThem() {
         begin()
         assertEquals(FirstSteps.COUNT, Coach.run!!.steps.size)
         compose.onNodeWithText(tr(R.string.first_steps_play)).assertExists()
@@ -180,16 +182,20 @@ class FirstStepsTest {
         assertEquals("lyrics known but not shown yet", 2, index())
         state = state.copy(lyricsOpen = true); settle()
         assertEquals(3, index())
-        compose.onNodeWithText(tr(R.string.first_steps_like)).assertExists()
-        assertTrue("the heart is in the player, which stays open", state.playerOpen)
-        // 4: liked.
-        state = state.copy(liked = setOf(other.id)); settle()
+        compose.onNodeWithText(tr(R.string.first_steps_dj)).assertExists()
+        assertFalse("the AI DJ's tab is outside the player: it closed", state.playerOpen)
+        // 4: the AI DJ's page.
+        state = state.copy(route = Routes.DJ); settle()
         assertEquals(4, index())
-        assertFalse("the Settings tab is outside the player: it closed", state.playerOpen)
         // 5: Settings opens Looks.
         assertEquals(FirstSteps.looksRoute, FirstSteps.redirect(Routes.SETTINGS))
         assertNull("only Settings itself is sent on", FirstSteps.redirect(Routes.LIBRARY))
         state = state.copy(route = FirstSteps.looksRoute); settle()
+        assertEquals(5, index())
+        compose.onNodeWithText(tr(R.string.first_steps_video)).assertExists()
+        assertEquals("the key to the videos is on Home", Routes.HOME, state.route)
+        // 6: the video side.
+        state = state.copy(route = Routes.VIDEO_HOME); settle()
         assertNull("finished", Coach.run)
         assertTrue("the closing card", FirstSteps.closing)
         assertFalse(FirstSteps.pending)
@@ -216,9 +222,9 @@ class FirstStepsTest {
         begin()
         state = state.copy(song = other, playing = true); settle()
         state = state.copy(playerOpen = true, songHasLyrics = false); settle()
-        assertEquals("from the player straight to the heart", 3, index())
-        compose.onNodeWithText(tr(R.string.first_steps_like)).assertExists()
-        // And Back from the heart passes it over too.
+        assertEquals("from the player straight to the AI DJ", 3, index())
+        compose.onNodeWithText(tr(R.string.first_steps_dj)).assertExists()
+        // And Back from there passes it over too.
         compose.runOnIdle { Coach.run!!.back() }; settle()
         assertEquals(1, index())
         assertFalse("step 2's place is outside the player", state.playerOpen)
@@ -232,16 +238,15 @@ class FirstStepsTest {
         assertEquals("a song already playing doesn't end step 1 by itself", 0, index())
     }
 
-    @Test fun aSongAlreadyLikedDoesNotEndTheLikeStep() {
-        state = state.copy(song = other, liked = setOf(other.id))
-        begin()
-        compose.runOnIdle { repeat(3) { Coach.run!!.next() } }; settle()
-        assertEquals(3, index())
-        compose.mainClock.advanceTimeBy(1_000); compose.waitForIdle()
-        assertEquals(3, index())
-        state = state.copy(liked = emptySet()); settle()
-        state = state.copy(liked = setOf(other.id)); settle()
-        assertEquals(4, index())
+    /** With the AI DJ's tab turned off its key is at the top of Home: the step goes there. */
+    @Test fun withoutAnAiDjTabItsKeyIsOnHome() {
+        val step = FirstSteps.steps { }[3]
+        val went = ArrayList<String>()
+        val acts = CoachActions(tab = { went += it })
+        step.prep!!.invoke(acts, TourState(route = Routes.LIBRARY, settings = AppSettings()))
+        assertEquals("the tab is in the bar on every page", emptyList<String>(), went)
+        step.prep!!.invoke(acts, TourState(route = Routes.LIBRARY, settings = AppSettings(navTabs = listOf(com.aurix.studio.data.prefs.NavTab.HOME))))
+        assertEquals(listOf(Routes.HOME), went)
     }
 
     @Test fun skipEndsItForGoodWithoutTheClosingCard() {
@@ -264,7 +269,7 @@ class FirstStepsTest {
     @Test fun theCaptionsAreShortSentences() {
         val steps = FirstSteps.steps {}
         assertEquals(
-            listOf(TourAnchor.QUICK_PICK, TourAnchor.MINI_PLAYER, TourAnchor.PLAYER_LYRICS, TourAnchor.PLAYER_LIKE, TourAnchor.SETTINGS_TAB),
+            listOf(TourAnchor.QUICK_PICK, TourAnchor.MINI_PLAYER, TourAnchor.PLAYER_LYRICS, TourAnchor.DJ_TAB, TourAnchor.SETTINGS_TAB, TourAnchor.VIDEO_KEY),
             steps.map { it.anchor },
         )
         for (s in steps) assertTrue("\"${s.caption}\": 12 words at most", s.caption.split(' ').size <= 12)

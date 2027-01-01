@@ -5314,7 +5314,7 @@
     <string name="guide_search_hint">ابحث في Handbook</string>
     <string name="guide_nothing_found">لا شيء في Handbook يطابق ذلك.</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">خمسة أشياء، في نحو دقيقة.</string>
+    <string name="guide_first_steps_line">ستة أشياء في دقيقة تقريبًا.</string>
     <string name="guide_first_steps_again">أعد Quick Start</string>
     <string name="guide_show_me_how">أرني كيف</string>
     <string name="guide_show_me_how_line">جولة قصيرة، على التطبيق فعلًا.</string>
@@ -5885,4 +5885,19 @@
     <string name="section_playlists">قوائم تشغيل لك</string>
     <string name="playlists_line">من الفنانين الذين تستمع إليهم</string>
     <string name="ov_because">لأنك شاهدت</string>
+    <string name="first_steps_dj">يشغّل AI DJ الأغاني ويمزجها لك. افتحه.</string>
+    <string name="first_steps_video">فيديوهات هاتفك وكل YouTube هنا.</string>
+    <string name="tour_110_title">الموسيقى والفيديو في تطبيق واحد</string>
+    <string name="tour_110_body">يشغّل Aurix.Studio الأفلام والفيديوهات أيضًا، في مشغّل خاص به.</string>
+    <string name="tour_110_phone">فيديوهات هاتفك بكل الصيغ تقريبًا تكمل من حيث توقفت</string>
+    <string name="tour_110_youtube">كل YouTube: أخبار وكوميديا وأفلام وكريكيت وبث مباشر والمزيد</string>
+    <string name="tour_110_while">اختر الجودة أو الترجمة أو فيديوهات مشابهة أثناء المشاهدة</string>
+    <string name="tour_110_coach">اضغط هنا للفيديو. الزر هناك يعيدك إلى الموسيقى.</string>
+    <string name="tour_110_because">لأنك استمعت إلى: أغانٍ جديدة قريبة مما تحب</string>
+    <string name="tour_110_playlists">قوائم تشغيل لك من الفنانين الذين تسمعهم</string>
+    <string name="tour_110_dj">يمزج AI DJ بسلاسة أكبر ويخبرك بما يلي</string>
+    <string name="tour_110_menus">قوائم جديدة: أزرار كبيرة سهلة القراءة فوق أي غلاف</string>
+    <string name="tour_190_decks">يقسم الأغاني إلى صوت ولحن وموسيقى وإيقاع ويمزجها مباشرة</string>
+    <string name="tour_190_mashup">Mashup: مقطع واحد من أغنيتين إلى عشر</string>
+    <string name="tour_190_equalizer">AI Equalizer: يضبط الصوت لكل أغنية</string>
 </resources>

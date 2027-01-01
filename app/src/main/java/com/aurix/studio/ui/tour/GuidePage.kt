@@ -41,7 +41,7 @@ import com.aurix.studio.ui.screens.settings.SettingsPageId
 import com.aurix.studio.ui.screens.settings.SettingsPageScaffold
 import com.aurix.studio.ui.screens.settings.settingsCard
 import com.aurix.studio.ui.theme.LocalUi
-import com.aurix.studio.ui.theme.AurixTokens
+import com.aurix.studio.ui.theme.signal
 
 /*
  * The Guide (1.8.8, plan-tour.md §3 D, D6): where the tour's cards live now. Settings → Backup & about → Guide opens a
@@ -119,11 +119,16 @@ object GuideTours {
         prep = { s -> setPlayerOpen(false); if (!FirstSteps.settingsTabShown(s) && s.route != Routes.HOME) tab(Routes.HOME) },
     )
 
+    private val video get() = CoachStep(
+        TourAnchor.VIDEO_KEY, tr(R.string.first_steps_video), done = { it.route == Routes.VIDEO_HOME },
+        prep = { s -> setPlayerOpen(false); if (s.route != Routes.HOME) tab(Routes.HOME) },
+    )
+
     /** Settings, its first page or any page of it. */
     internal fun isSettings(route: String?) = route == Routes.SETTINGS || route?.startsWith("settings/") == true
 
     /** The topics that have one. */
-    val topics: Set<TourTopic> = setOf(TourTopic.PLAYING, TourTopic.LYRICS, TourTopic.LIBRARY, TourTopic.LOOKS)
+    val topics: Set<TourTopic> = setOf(TourTopic.PLAYING, TourTopic.VIDEO, TourTopic.LYRICS, TourTopic.LIBRARY, TourTopic.LOOKS)
 
     /** [topic]'s steps, none for a topic without a tour. */
     fun of(topic: TourTopic): List<CoachStep> = when (topic) {
@@ -132,6 +137,7 @@ object GuideTours {
         // D13: the heart, then the Library tab.
         TourTopic.LIBRARY -> listOf(like, libraryTab)
         TourTopic.LOOKS -> listOf(looks)
+        TourTopic.VIDEO -> listOf(video)
         else -> emptyList()
     }
 
@@ -241,9 +247,9 @@ internal fun GuideCard(step: TourStep, onShowMe: (String) -> Unit) {
             }
         }
         Text(step.body, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface)
-        step.points.forEachIndexed { i, p ->
+        step.points.forEach { p ->
             Row(verticalAlignment = Alignment.Top) {
-                Box(Modifier.padding(top = 7.dp).size(7.dp).clip(CircleShape).background(AurixTokens.hue(i % 7)))
+                Box(Modifier.padding(top = 7.dp).size(7.dp).clip(CircleShape).background(scheme.signal))
                 Spacer(Modifier.width(12.dp))
                 Text(p, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
             }

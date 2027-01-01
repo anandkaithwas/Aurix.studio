@@ -5070,7 +5070,7 @@
     <string name="guide_search_hint">Zoek in de Handbook</string>
     <string name="guide_nothing_found">Niets in de Handbook komt hiermee overeen.</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">Vijf dingen, ongeveer een minuut.</string>
+    <string name="guide_first_steps_line">Zes dingen, ongeveer een minuut.</string>
     <string name="guide_first_steps_again">Quick Start opnieuw doen</string>
     <string name="guide_show_me_how">Laat me zien hoe</string>
     <string name="guide_show_me_how_line">Een korte rondleiding, echt uitgevoerd.</string>
@@ -5605,4 +5605,19 @@
     <string name="section_playlists">Playlists voor jou</string>
     <string name="playlists_line">Van de artiesten die je draait</string>
     <string name="ov_because">Omdat je keek naar</string>
+    <string name="first_steps_dj">De AI DJ draait en mixt voor je. Open hem.</string>
+    <string name="first_steps_video">Hier staan de video\'s op je telefoon en heel YouTube.</string>
+    <string name="tour_110_title">Muziek en video in één app</string>
+    <string name="tour_110_body">Aurix.Studio speelt nu ook films en video\'s, in een eigen speler.</string>
+    <string name="tour_110_phone">Video\'s op je telefoon, in bijna elk formaat, gaan verder waar je was</string>
+    <string name="tour_110_youtube">Heel YouTube: nieuws, comedy, films, cricket, live en meer</string>
+    <string name="tour_110_while">Kies tijdens het kijken kwaliteit, ondertitels of meer zoals dit</string>
+    <string name="tour_110_coach">Tik hier voor video. De knop daar brengt je terug naar muziek.</string>
+    <string name="tour_110_because">Omdat je luisterde: nieuwe nummers rond je favorieten</string>
+    <string name="tour_110_playlists">Playlists voor jou, van de artiesten die je draait</string>
+    <string name="tour_110_dj">De AI DJ mixt netter en zegt wat er komt</string>
+    <string name="tour_110_menus">Nieuwe menu\'s: grote knoppen, leesbaar op elke hoes</string>
+    <string name="tour_190_decks">Hij splitst nummers in stem, melodie, muziek en ritme en mixt ze live</string>
+    <string name="tour_190_mashup">Mashup: één track van twee tot tien nummers</string>
+    <string name="tour_190_equalizer">AI Equalizer: stemt het geluid af op elk nummer</string>
 </resources>

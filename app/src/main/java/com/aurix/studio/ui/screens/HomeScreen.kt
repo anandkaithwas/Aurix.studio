@@ -824,11 +824,11 @@ private fun HomeTopRow(greeting: String, today: String, showGreeting: Boolean) {
             )
         } else Spacer(Modifier.weight(1f))
         // The app's other side.
-        com.aurix.studio.ui.components.RoundAction(AurixIcons.Video, tr(R.string.mode_to_video)) { nav.go(Routes.VIDEO_HOME) }
+        com.aurix.studio.ui.components.RoundAction(AurixIcons.Video, tr(R.string.mode_to_video), com.aurix.studio.ui.tour.TourAnchor.VIDEO_KEY.mark) { nav.go(Routes.VIDEO_HOME) }
         Spacer(Modifier.width(8.dp))
         // The AI DJ is a tab; with that tab turned off it's a tap away up here.
         if (com.aurix.studio.data.prefs.NavTab.DJ !in settings.navTabs) {
-            com.aurix.studio.ui.components.RoundAction(AurixIcons.Turntable, tr(R.string.dj_screen_title)) { nav.go(Routes.DJ) }
+            com.aurix.studio.ui.components.RoundAction(AurixIcons.Turntable, tr(R.string.dj_screen_title), com.aurix.studio.ui.tour.TourAnchor.DJ_TAB.mark) { nav.go(Routes.DJ) }
             if (settings.home.customizeTopButton) Spacer(Modifier.width(8.dp))
         }
         // No Podcasts button for now (to revisit in a later update): the top of Home is Customize and the account.

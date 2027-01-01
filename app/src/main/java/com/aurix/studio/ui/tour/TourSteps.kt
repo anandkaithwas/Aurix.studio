@@ -15,6 +15,7 @@ import com.aurix.studio.ui.theme.AurixIcons
  */
 enum class TourTopic(val icon: ImageVector) {
     PLAYING(AurixIcons.Play),
+    VIDEO(AurixIcons.Video),
     LYRICS(AurixIcons.Lyrics),
     LIBRARY(AurixIcons.Library),
     FINDING(AurixIcons.Search),
@@ -26,6 +27,7 @@ enum class TourTopic(val icon: ImageVector) {
     val title: String get() = tr(
         when (this) {
             PLAYING -> R.string.guide_topic_playing
+            VIDEO -> R.string.video
             LYRICS -> R.string.guide_topic_lyrics
             LIBRARY -> R.string.guide_topic_library
             FINDING -> R.string.guide_topic_finding
@@ -39,6 +41,7 @@ enum class TourTopic(val icon: ImageVector) {
     val line: String get() = tr(
         when (this) {
             PLAYING -> R.string.guide_topic_playing_line
+            VIDEO -> R.string.mode_video_info
             LYRICS -> R.string.guide_topic_lyrics_line
             LIBRARY -> R.string.guide_topic_library_line
             FINDING -> R.string.guide_topic_finding_line
@@ -138,6 +141,10 @@ const val V1_8_8 = 68
 const val V1_8_8_5 = 70
 /** Prism 1.8.9 (build 71): lyrics, from everyone (sync them yourself, share them to LRCLIB). */
 const val V1_8_9 = 71
+/** Aurix.Studio 1.9.0 (build 72): the AI DJ's decks, mashups, the AI Equalizer. */
+const val V1_9_0 = 72
+/** Aurix.Studio 1.10.0 (build 73): the video side. */
+const val V1_10_0 = 73
 
     /**
      * 1.8.8's headline card (`tour_188_mix_*`) is worded from what Mix ships (2026-11-22, in all languages). Its Show me
@@ -152,7 +159,7 @@ const val V1_8_9 = 71
         V1_7 to "1.7", V1_7_2 to "1.7.2", V1_7_3 to "1.7.3", V1_7_4 to "1.7.4", V1_7_5 to "1.7.5", V1_7_6 to "1.7.6",
         V1_7_7 to "1.7.7", V1_7_8 to "1.7.8", V1_7_9 to "1.7.9", V1_7_9_2 to "1.7.9.2", V1_8_0 to "1.8.0", V1_8_1 to "1.8.1",
         V1_8_2 to "1.8.2", V1_8_3 to "1.8.3", V1_8_4 to "1.8.4", V1_8_5 to "1.8.5", V1_8_6 to "1.8.6", V1_8_7 to "1.8.7",
-        V1_8_7_5 to "1.8.7.5", V1_8_7_6 to "1.8.7.6", V1_8_8 to "1.8.8", V1_8_8_5 to "1.8.8.5", V1_8_9 to "1.8.9",
+        V1_8_7_5 to "1.8.7.5", V1_8_7_6 to "1.8.7.6", V1_8_8 to "1.8.8", V1_8_8_5 to "1.8.8.5", V1_8_9 to "1.8.9", V1_9_0 to "1.9.0", V1_10_0 to "1.10.0",
     )
 
     /**
@@ -160,6 +167,31 @@ const val V1_8_9 = 71
      * build stays out of [steps] (it could never be marked seen) until the versionCode reaches it.
      */
     val allSteps: List<TourStep> = listOf(
+        TourStep(
+            V1_10_0, AurixIcons.Video, tr(R.string.tour_110_title),
+            tr(R.string.tour_110_body),
+            listOf(tr(R.string.tour_110_phone), tr(R.string.tour_110_youtube), tr(R.string.tour_110_while)),
+            listOf(AurixIcons.PlayCircle, AurixIcons.Folder),
+            showMe = Routes.HOME,
+            topic = TourTopic.VIDEO,
+            coach = ShowMeCoach(TourAnchor.VIDEO_KEY, tr(R.string.tour_110_coach)),
+        ),
+        TourStep(
+            V1_10_0, AurixIcons.StarFilled, tr(R.string.also_new),
+            tr(R.string.smaller_things_that_make_aurix_yours),
+            listOf(tr(R.string.tour_110_because), tr(R.string.tour_110_playlists), tr(R.string.tour_110_dj), tr(R.string.tour_110_menus)),
+            listOf(AurixIcons.Turntable, AurixIcons.PlaylistPlay),
+            topic = TourTopic.FINDING,
+        ),
+        TourStep(
+            V1_9_0, AurixIcons.Turntable, tr(R.string.dj_screen_title),
+            tr(R.string.let_aurix_mix_your_music_songs),
+            listOf(tr(R.string.tour_190_decks), tr(R.string.tour_190_mashup), tr(R.string.tour_190_equalizer)),
+            listOf(AurixIcons.Equalizer, AurixIcons.Shuffle),
+            showMe = Routes.HOME,
+            topic = TourTopic.PLAYING,
+            coach = ShowMeCoach(TourAnchor.DJ_TAB, tr(R.string.first_steps_dj)),
+        ),
         TourStep(
             V1_7, AurixIcons.Home, tr(R.string.home),
             tr(R.string.your_starting_point_made_from_what),
@@ -239,7 +271,6 @@ const val V1_8_9 = 71
                 tr(R.string.on_this_phone_searches_your_own),
                 tr(R.string.the_waveform_button_in_the_search),
                 tr(R.string.add_the_recognize_widget_or_quick),
-                tr(R.string.podcasts_the_button_at_the_top),
             ),
             listOf(AurixIcons.Recognize),
             topic = TourTopic.FINDING,
@@ -471,18 +502,6 @@ const val V1_8_9 = 71
             listOf(AurixIcons.Speed, AurixIcons.Equalizer),
             showMe = Routes.settings("sound"),
             topic = TourTopic.SOUND,
-        ),
-        TourStep(
-            V1_7_8, AurixIcons.Looks, tr(R.string.classic_aurix),
-            tr(R.string.liked_how_aurix_1_6_looked),
-            listOf(
-                tr(R.string.the_classic_look_customize_aurix_looks),
-                tr(R.string.or_only_its_icons_its_bold),
-                tr(R.string.the_player_s_buttons_apart_instead),
-            ),
-            listOf(AurixIcons.Looks, AurixIcons.Category),
-            showMe = Routes.settings("looks"),
-            topic = TourTopic.LOOKS,
         ),
         TourStep(
             V1_7_8, AurixIcons.QueueMusic, tr(R.string.also_new),

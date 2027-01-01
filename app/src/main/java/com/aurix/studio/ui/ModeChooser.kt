@@ -114,7 +114,7 @@ private val FOOT = 60.dp
 internal const val CHOOSER_TAG = "modeChooser"
 
 /** A side's light: its lamp's hue at three strengths. */
-private class Light(lamp: Color, ifGrey: Float) {
+internal class StageLight(lamp: Color, ifGrey: Float) {
     private val hue = if (isNeutralSeed(lamp.toArgb())) ifGrey else lamp.toHsl().first
     private fun at(turn: Float, s: Float, l: Float) = Color.hsl(((hue + turn) % 360f + 360f) % 360f, s, l)
     val deep = at(-22f, 0.85f, 0.10f)
@@ -152,9 +152,9 @@ internal fun ModeChooser(onPick: (OpenIn, remember: Boolean) -> Unit) {
         }
     }
     val lamp = Studio.lamp(MaterialTheme.colorScheme.primary)
-    val warm = remember(lamp) { Light(lamp, 14f) }
+    val warm = remember(lamp) { StageLight(lamp, 14f) }
     val second = Studio.secondLamp(MaterialTheme.colorScheme.primary)
-    val cool = remember(second) { Light(second, 190f) }
+    val cool = remember(second) { StageLight(second, 190f) }
     // It takes every tap: what's under it isn't open yet.
     BoxWithConstraints(
         Modifier.fillMaxSize().testTag(CHOOSER_TAG).graphicsLayer { alpha = page.value }.background(warm.deep)
@@ -242,7 +242,7 @@ private fun Stage(color: Color, modifier: Modifier, content: @Composable android
 
 /** One of the two, over its stage: its name as large as it goes, and a key to say it opens. */
 @Composable
-private fun Side(title: String, info: String, tag: String, light: Light, shape: Shape, modifier: Modifier, inside: PaddingValues, keyUp: Dp = 0.dp, onClick: () -> Unit) {
+private fun Side(title: String, info: String, tag: String, light: StageLight, shape: Shape, modifier: Modifier, inside: PaddingValues, keyUp: Dp = 0.dp, onClick: () -> Unit) {
     val ui = LocalUi.current
     val touch = remember { MutableInteractionSource() }
     val pressed by touch.collectIsPressedAsState()
@@ -269,9 +269,23 @@ private fun Side(title: String, info: String, tag: String, light: Light, shape: 
     }
 }
 
+/** The two stages side by side, meeting at the slash: the head of the tour, as of the first screen. They stand still. */
+@Composable
+internal fun TwoStages(modifier: Modifier = Modifier) {
+    val accent = MaterialTheme.colorScheme.primary
+    val warm = remember(accent) { StageLight(Studio.lamp(accent), 14f) }
+    val cool = remember(accent) { StageLight(Studio.secondLamp(accent), 190f) }
+    BoxWithConstraints(modifier.clearAndSetSemantics { }) {
+        val part = Modifier.width(maxWidth / 2 + SLANT / 2).height(maxHeight)
+        MusicStage(part, warm, { 1f }, turning = false)
+        Box(Modifier.fillMaxSize().graphicsLayer { clip = true; shape = Slash(0.5f, true) }.background(cool.body)) { FilmStage(part.align(Alignment.TopEnd), cool) { 1f } }
+        Canvas(Modifier.fillMaxSize()) { slashLine(0.5f, true, warm.glow) }
+    }
+}
+
 /** Stage lights from behind a record, its sound going out in rings, and the arm on it. */
 @Composable
-private fun MusicStage(modifier: Modifier, light: Light, show: () -> Float, turning: Boolean) = BoxWithConstraints(modifier.clip(androidx.compose.ui.graphics.RectangleShape).background(Brush.verticalGradient(listOf(light.body, light.deep)))) {
+private fun MusicStage(modifier: Modifier, light: StageLight, show: () -> Float, turning: Boolean) = BoxWithConstraints(modifier.clip(androidx.compose.ui.graphics.RectangleShape).background(Brush.verticalGradient(listOf(light.body, light.deep)))) {
     val disc = minOf(maxWidth * 0.86f, maxHeight * 0.92f)
     val x = maxWidth - disc * 0.40f
     val y = maxHeight * 0.40f
@@ -307,7 +321,7 @@ private fun MusicStage(modifier: Modifier, light: Light, show: () -> Float, turn
 
 /** A film running through, slanted like the slash: a sunset on the ghats, a city at night, hills; Play on the one in the middle. */
 @Composable
-private fun FilmStage(modifier: Modifier, light: Light, show: () -> Float) = BoxWithConstraints(modifier.background(Brush.verticalGradient(listOf(light.body, light.deep)))) {
+private fun FilmStage(modifier: Modifier, light: StageLight, show: () -> Float) = BoxWithConstraints(modifier.background(Brush.verticalGradient(listOf(light.body, light.deep)))) {
     val high = minOf(maxHeight * 0.52f, maxWidth * 0.50f)
     // Drawn past its own half: as it sweeps up over the other it has to be there already.
     Canvas(Modifier.fillMaxSize()) {
@@ -348,7 +362,7 @@ private fun FilmStage(modifier: Modifier, light: Light, show: () -> Float) = Box
 
 /** Under a side's words, so that they read on any light. */
 @Composable
-private fun Foot(light: Light) = Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.36f to Color.Transparent, 0.70f to light.deep.copy(alpha = 0.86f), 1f to light.deep)))
+private fun Foot(light: StageLight) = Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.36f to Color.Transparent, 0.70f to light.deep.copy(alpha = 0.86f), 1f to light.deep)))
 
 /** One picture of the film. */
 private fun DrawScope.scene(which: Int, at: Rect) = clipRect(at.left, at.top, at.right, at.bottom) {

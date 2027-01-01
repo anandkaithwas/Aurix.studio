@@ -4,7 +4,7 @@
 
 What changed in each release. Older releases are described on the [Releases page](https://github.com/Yigder/Prism/releases).
 
-## Next
+## Aurix.Studio 1.10.0
 
 - **Music or video?** The app asks as it opens, on two stages of light (a record on one, a running film on the other), and can remember the answer (Settings → Tabs & mini player). Video has a home of its own; a key at the top of each side goes to the other.
 - **New menus.** The song, queue and player menus are studio panels: always readable, whatever the cover, and about half as long, with their actions as pads and a song's artists side by side.
@@ -14,6 +14,8 @@ What changed in each release. Older releases are described on the [Releases page
 - **Nearly every video format.** Our own engine reads and decodes what the phone can't: WMV, RealMedia, old AVI and DivX, DVD and MPEG files, Flash video, and Dolby Digital, DTS and TrueHD sound. The phone's own decoder still goes first, to spare the battery. A folder key opens any video file by hand.
 - **All of YouTube on the video side.** Its page opens on news, comedy, films, cricket, devotional, cooking, tech, learning, gaming, music and what's live, in Hindi, Punjabi, Bhojpuri and Haryanvi; search finds everything, with suggestions. Videos play in our own player: pick the quality (up to 4K where there is one), captions, More like this, and go on where you left off.
 - **Because you played.** Home has two shelves of new songs, each from one you listened to, and your artists' playlists from YouTube, played as songs. New songs now also come from the artists Deezer and your Last.fm account put beside the singer. The video side has "Because you watched".
+- **A new tour.** Quick Start now shows the AI DJ and the video side too, in six steps. What's new and the Handbook have the new features, a Video topic, and the look of the first screen.
+- Add-on files (Open Mic's voice model, the Japanese dictionary) come from Aurix.Studio's own GitHub.
 
 ## Aurix.Studio 1.9.0
 

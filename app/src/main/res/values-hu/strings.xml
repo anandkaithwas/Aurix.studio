@@ -5070,7 +5070,7 @@
     <string name="guide_search_hint">Keresés az Handbook</string>
     <string name="guide_nothing_found">Nincs találat az Handbook.</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">Öt dolog, nagyjából egy perc.</string>
+    <string name="guide_first_steps_line">Hat dolog, körülbelül egy perc.</string>
     <string name="guide_first_steps_again">Quick Start újra</string>
     <string name="guide_show_me_how">Mutasd meg</string>
     <string name="guide_show_me_how_line">Rövid bemutató, élesben.</string>
@@ -5605,4 +5605,19 @@
     <string name="section_playlists">Lejátszási listák neked</string>
     <string name="playlists_line">Az általad hallgatott előadóktól</string>
     <string name="ov_because">Mert ezt nézted</string>
+    <string name="first_steps_dj">Az AI DJ játszik és kever helyetted. Nyisd meg.</string>
+    <string name="first_steps_video">Itt vannak a telefonod videói és a teljes YouTube.</string>
+    <string name="tour_110_title">Zene és videó egy alkalmazásban</string>
+    <string name="tour_110_body">Az Aurix.Studio már filmeket és videókat is lejátszik, saját lejátszóban.</string>
+    <string name="tour_110_phone">A telefonod videói szinte minden formátumban onnan folytatódnak, ahol abbahagytad</string>
+    <string name="tour_110_youtube">A teljes YouTube: hírek, humor, filmek, krikett, élő és még több</string>
+    <string name="tour_110_while">Nézés közben válassz minőséget, feliratot vagy hasonlókat</string>
+    <string name="tour_110_coach">Koppints ide a videóért. Az ottani gomb visszavisz a zenéhez.</string>
+    <string name="tour_110_because">Mert ezt hallgattad: új dalok a kedvenceid köréből</string>
+    <string name="tour_110_playlists">Lejátszási listák neked, az általad hallgatott előadóktól</string>
+    <string name="tour_110_dj">Az AI DJ tisztábban kever, és megmondja, mi jön</string>
+    <string name="tour_110_menus">Új menük: nagy gombok, minden borítón jól olvashatók</string>
+    <string name="tour_190_decks">Énekre, dallamra, zenére és ritmusra bontja a dalokat, és élőben keveri</string>
+    <string name="tour_190_mashup">Mashup: egy szám két–tíz dalból</string>
+    <string name="tour_190_equalizer">AI Equalizer: minden dalhoz beállítja a hangzást</string>
 </resources>

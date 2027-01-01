@@ -5009,7 +5009,7 @@
     <string name="guide_search_hint">Handbook 검색</string>
     <string name="guide_nothing_found">Handbook에 일치하는 내용이 없어요.</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">다섯 가지, 약 1분.</string>
+    <string name="guide_first_steps_line">여섯 가지, 약 1분.</string>
     <string name="guide_first_steps_again">Quick Start 다시 보기</string>
     <string name="guide_show_me_how">방법 보여주기</string>
     <string name="guide_show_me_how_line">직접 해 보는 짧은 둘러보기.</string>
@@ -5535,4 +5535,19 @@
     <string name="section_playlists">나를 위한 플레이리스트</string>
     <string name="playlists_line">즐겨 듣는 아티스트에서</string>
     <string name="ov_because">이 동영상을 보셨기에</string>
+    <string name="first_steps_dj">AI DJ가 알아서 틀고 믹스해요. 열어 보세요.</string>
+    <string name="first_steps_video">휴대폰 동영상과 YouTube 전체가 여기 있어요.</string>
+    <string name="tour_110_title">음악과 동영상을 한 앱에서</string>
+    <string name="tour_110_body">Aurix.Studio가 이제 영화와 동영상도 전용 플레이어로 재생해요.</string>
+    <string name="tour_110_phone">휴대폰 동영상을 거의 모든 형식으로, 보던 곳부터 이어서</string>
+    <string name="tour_110_youtube">YouTube 전체: 뉴스, 코미디, 영화, 크리켓, 라이브 등</string>
+    <string name="tour_110_while">보면서 화질, 자막, 비슷한 동영상을 고르세요</string>
+    <string name="tour_110_coach">동영상은 여기를 누르세요. 그곳의 버튼을 누르면 음악으로 돌아와요.</string>
+    <string name="tour_110_because">이 곡을 들으셨기에: 좋아하는 곡과 가까운 새 노래</string>
+    <string name="tour_110_playlists">자주 듣는 아티스트의 나를 위한 플레이리스트</string>
+    <string name="tour_110_dj">AI DJ가 더 깔끔하게 이어 주고 다음 곡을 알려 줘요</string>
+    <string name="tour_110_menus">새 메뉴: 어떤 커버 위에서도 읽기 쉬운 큰 버튼</string>
+    <string name="tour_190_decks">노래를 보컬, 멜로디, 반주, 리듬으로 나눠 실시간으로 믹스해요</string>
+    <string name="tour_190_mashup">Mashup: 2~10곡으로 만드는 한 트랙</string>
+    <string name="tour_190_equalizer">AI Equalizer: 노래마다 소리를 맞춰 줘요</string>
 </resources>

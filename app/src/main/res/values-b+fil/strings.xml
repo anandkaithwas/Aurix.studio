@@ -5070,7 +5070,7 @@
     <string name="guide_search_hint">Maghanap sa Handbook</string>
     <string name="guide_nothing_found">Walang tumutugma roon sa Handbook.</string>
     <string name="guide_first_steps">Quick Start</string>
-    <string name="guide_first_steps_line">Limang bagay, mga isang minuto.</string>
+    <string name="guide_first_steps_line">Anim na bagay, mga isang minuto.</string>
     <string name="guide_first_steps_again">Ulitin ang Quick Start</string>
     <string name="guide_show_me_how">Ipakita kung paano</string>
     <string name="guide_show_me_how_line">Maikling tour, sa mismong app.</string>
@@ -5605,4 +5605,19 @@
     <string name="section_playlists">Mga playlist para sa iyo</string>
     <string name="playlists_line">Mula sa mga artist na pinapatugtog mo</string>
     <string name="ov_because">Dahil pinanood mo ang</string>
+    <string name="first_steps_dj">Nagpapatugtog at naghahalo ang AI DJ para sa iyo. Buksan ito.</string>
+    <string name="first_steps_video">Nandito ang mga video sa telepono mo at ang buong YouTube.</string>
+    <string name="tour_110_title">Musika at video sa iisang app</string>
+    <string name="tour_110_body">Nagpe-play na rin ang Aurix.Studio ng mga pelikula at video, sa sarili nitong player.</string>
+    <string name="tour_110_phone">Mga video sa telepono mo, sa halos lahat ng format, tuloy kung saan ka huminto</string>
+    <string name="tour_110_youtube">Buong YouTube: balita, komedya, pelikula, cricket, live at iba pa</string>
+    <string name="tour_110_while">Pumili ng quality, caption o katulad nito habang nanonood</string>
+    <string name="tour_110_coach">Mag-tap dito para sa video. Ibabalik ka sa musika ng button doon.</string>
+    <string name="tour_110_because">Dahil pinatugtog mo: mga bagong kantang malapit sa paborito mo</string>
+    <string name="tour_110_playlists">Mga playlist para sa iyo, mula sa mga artist na pinapatugtog mo</string>
+    <string name="tour_110_dj">Mas malinis maghalo ang AI DJ, at sinasabi kung ano ang susunod</string>
+    <string name="tour_110_menus">Mga bagong menu: malalaking button, madaling basahin sa anumang cover</string>
+    <string name="tour_190_decks">Hinahati nito ang kanta sa boses, melodiya, musika at ritmo, at live na hinahalo</string>
+    <string name="tour_190_mashup">Mashup: isang track mula sa dalawa hanggang sampung kanta</string>
+    <string name="tour_190_equalizer">AI Equalizer: inaayos ang tunog sa bawat kanta</string>
 </resources>
