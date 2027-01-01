@@ -269,7 +269,12 @@ class PhoneVideosScreenTest {
     @Config(qualifiers = "w320dp-h533dp-xhdpi")
     @Test fun aVideoOfYouTubesOnASmallPhoneWithLargeText() = show("player-youtube-320-large-text", fontScale = 1.5f) { VideoPlayerContent(tube, { 60_000 }, VideoActions()) { Sky() } }
 
-    @Test fun onAirThereIsNoSeeking() = show("player-live") { VideoPlayerContent(tube.copy(live = true, playing = true), { 0 }, VideoActions()) { Sky() } }
+    @Config(qualifiers = "w780dp-h360dp-land-xhdpi")
+    @Test fun onAirThereIsNoSeeking() {
+        show("player-live") { VideoPlayerContent(tube.copy(live = true), { 0 }, VideoActions()) { Sky() } }
+        compose.onNodeWithText(tr(R.string.live)).assertIsDisplayed()
+        compose.onNodeWithTag("videoQuality").assertDoesNotExist()
+    }
 
     @Config(qualifiers = "w780dp-h360dp-land-xhdpi")
     @Test fun whenYouTubeDoesNotGiveIt() {

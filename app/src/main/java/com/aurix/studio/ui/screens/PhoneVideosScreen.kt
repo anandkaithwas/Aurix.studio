@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -98,12 +99,12 @@ fun VideoHome(bottomPadding: Dp, onMusic: () -> Unit) {
 internal fun VideoSides(youtube: Boolean, set: (Boolean) -> Unit) {
     val ui = LocalUi.current
     val lamp = Studio.lamp(MaterialTheme.colorScheme.primary)
-    Row(Modifier.fillMaxWidth().clip(ui.tile).background(Studio.PANEL).padding(5.dp), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+    Row(Modifier.fillMaxWidth().clip(ui.tile).background(Studio.PANEL).padding(5.dp).height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
         listOf(Triple(false, R.string.pv_on_phone, AurixIcons.Phone), Triple(true, R.string.youtube, AurixIcons.Globe)).forEach { (side, label, icon) ->
             val on = youtube == side
             val ink = if (on) Studio.inkOn(lamp) else Studio.INK
             Row(
-                Modifier.weight(1f).heightIn(min = 48.dp).clip(ui.key).background(if (on) lamp else Studio.KEY).selectable(on, role = Role.Tab) { set(side) }
+                Modifier.weight(1f).heightIn(min = 48.dp).fillMaxHeight().clip(ui.key).background(if (on) lamp else Studio.KEY).selectable(on, role = Role.Tab) { set(side) }
                     .testTag(if (side) "videoSide:youtube" else "videoSide:phone").padding(horizontal = 8.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically,
             ) {

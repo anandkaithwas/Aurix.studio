@@ -290,7 +290,7 @@ private fun Controls(s: VideoShown, position: () -> Long, act: VideoActions, onL
     val shade = Color.Black
     Box(Modifier.fillMaxSize()) {
         Box(Modifier.fillMaxWidth().height(120.dp).background(Brush.verticalGradient(listOf(shade.copy(alpha = 0.72f), Color.Transparent))))
-        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(200.dp).background(Brush.verticalGradient(listOf(Color.Transparent, shade.copy(alpha = 0.82f)))))
+        if (s.problem == null) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(200.dp).background(Brush.verticalGradient(listOf(Color.Transparent, shade.copy(alpha = 0.82f)))))
         Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 12.dp, vertical = 8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Key(AurixIcons.ArrowBack, tr(R.string.back), Modifier.size(48.dp).testTag("videoBack"), onClick = act.back)
