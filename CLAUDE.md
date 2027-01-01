@@ -16,8 +16,8 @@ before changing product behaviour. The implementation report and reference audit
   is its ancestor.
 - `dev/build-env-setup` (Phase 3: lint fixes + its own CI workflow) is **not** joined into this line yet; don't cherry-pick
   from it without checking what it touches.
-- `sync-upstream.yml` merges Prism into `main` daily and will conflict with the Aurix renames: after a sync, check that
-  Spotify, Discord, Replay, the artist picker, the Prism name and its feature names did not come back.
+- Nothing comes from Prism any more: the daily merge was taken out at the owner's wish (1 January 2027). Don't merge, fetch or
+  cherry-pick from it, and don't bring the workflow back.
 
 Say which branch you are on before changing anything. Don't merge one into another unless asked.
 
@@ -199,8 +199,6 @@ floating glass pills or pastel tiles.
 - A new library needs a GPL-compatible licence and an entry in `ui/screens/LicensesPage.kt`.
 - No tracking or analytics. Never send the YouTube session to another service.
 - Never change the application ID or the signing key: installed apps could no longer update.
-- `sync-upstream.yml` merges Prism into `main` every day by itself. After a sync, check that Spotify, Discord, Replay,
-  the artist picker, the Prism name or its feature names did not come back.
 
 ## Finishing a change
 

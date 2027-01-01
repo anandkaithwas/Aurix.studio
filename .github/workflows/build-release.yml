@@ -2,10 +2,6 @@ name: Build & Release Aurix.Studio APK
 
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Sync upstream source into Aurix.Studio"]
-    types: [completed]
-    branches: [main]
   push:
     branches:
       - aurix-rebrand-ai-dj
@@ -19,7 +15,6 @@ permissions:
 
 jobs:
   build:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -72,7 +67,7 @@ jobs:
           path: dist/Aurix.Studio.apk
 
       - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_run'
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.meta.outputs.version }}
