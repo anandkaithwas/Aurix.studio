@@ -5654,4 +5654,6 @@
     <string name="dj_plan_drums">Prochain mix : %1$d temps, passage par la batterie</string>
     <string name="dj_plan_clean">Prochain mix : un changement net, les rythmes ne collent pas</string>
     <string name="pv_open_file">Ouvrir un fichier vidéo</string>
+    <string name="ffmpeg">FFmpeg</string>
+    <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
 </resources>

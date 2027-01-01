@@ -5584,4 +5584,6 @@
     <string name="dj_plan_drums">পরের ব্লেন্ড: %1$d বিট, ড্রামের উপর দিয়ে</string>
     <string name="dj_plan_clean">পরের ব্লেন্ড: সরাসরি বদল, বিট মেলে না</string>
     <string name="pv_open_file">একটি ভিডিও ফাইল খুলুন</string>
+    <string name="ffmpeg">FFmpeg</string>
+    <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
 </resources>

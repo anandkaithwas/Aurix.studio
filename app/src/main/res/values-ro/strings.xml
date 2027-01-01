@@ -5654,4 +5654,6 @@
     <string name="dj_plan_drums">Următorul mix: %1$d bătăi, trecând pe tobe</string>
     <string name="dj_plan_clean">Următorul mix: o schimbare curată, ritmurile nu se potrivesc</string>
     <string name="pv_open_file">Deschide un fișier video</string>
+    <string name="ffmpeg">FFmpeg</string>
+    <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
 </resources>

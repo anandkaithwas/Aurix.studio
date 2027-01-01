@@ -5584,4 +5584,6 @@
     <string name="dj_plan_drums">Επόμενη μίξη: %1$d χτύποι, πέρασμα στα τύμπανα</string>
     <string name="dj_plan_clean">Επόμενη μίξη: καθαρή αλλαγή, οι ρυθμοί δεν ταιριάζουν</string>
     <string name="pv_open_file">Άνοιγμα αρχείου βίντεο</string>
+    <string name="ffmpeg">FFmpeg</string>
+    <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
 </resources>

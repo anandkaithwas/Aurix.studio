@@ -5514,4 +5514,6 @@
     <string name="dj_plan_drums">다음 블렌드: %1$d비트, 드럼으로 연결</string>
     <string name="dj_plan_clean">다음 블렌드: 깔끔한 전환, 비트가 맞지 않음</string>
     <string name="pv_open_file">동영상 파일 열기</string>
+    <string name="ffmpeg">FFmpeg</string>
+    <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
 </resources>

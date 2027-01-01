@@ -5584,4 +5584,6 @@
     <string name="dj_plan_drums">Nästa övergång: %1$d taktslag, över trummorna</string>
     <string name="dj_plan_clean">Nästa övergång: ett rent byte, takterna passar inte</string>
     <string name="pv_open_file">Öppna en videofil</string>
+    <string name="ffmpeg">FFmpeg</string>
+    <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
 </resources>

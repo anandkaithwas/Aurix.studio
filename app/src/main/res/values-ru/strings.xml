@@ -5724,4 +5724,6 @@
     <string name="dj_plan_drums">Следующее сведение: %1$d долей, переход на ударных</string>
     <string name="dj_plan_clean">Следующее сведение: чистая смена, ритмы не совпадают</string>
     <string name="pv_open_file">Открыть видеофайл</string>
+    <string name="ffmpeg">FFmpeg</string>
+    <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
 </resources>

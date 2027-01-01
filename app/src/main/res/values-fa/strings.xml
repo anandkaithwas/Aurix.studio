@@ -5584,4 +5584,6 @@
     <string name="dj_plan_drums">میکس بعدی: %1$d ضرب، گذر روی درامز</string>
     <string name="dj_plan_clean">میکس بعدی: تغییر ساده، ضرب‌ها یکی نیستند</string>
     <string name="pv_open_file">باز کردن فایل ویدیو</string>
+    <string name="ffmpeg">FFmpeg</string>
+    <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
 </resources>

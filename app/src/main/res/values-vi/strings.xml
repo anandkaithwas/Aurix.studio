@@ -5514,4 +5514,6 @@
     <string name="dj_plan_drums">Lần trộn tiếp theo: %1$d nhịp, chuyển qua tiếng trống</string>
     <string name="dj_plan_clean">Lần trộn tiếp theo: chuyển bài gọn gàng, nhịp không khớp</string>
     <string name="pv_open_file">Mở tệp video</string>
+    <string name="ffmpeg">FFmpeg</string>
+    <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
 </resources>

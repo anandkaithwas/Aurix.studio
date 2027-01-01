@@ -5724,4 +5724,6 @@
     <string name="dj_plan_drums">Następne przejście: %1$d uderzeń, przez perkusję</string>
     <string name="dj_plan_clean">Następne przejście: czysta zmiana, rytmy nie pasują</string>
     <string name="pv_open_file">Otwórz plik wideo</string>
+    <string name="ffmpeg">FFmpeg</string>
+    <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
 </resources>

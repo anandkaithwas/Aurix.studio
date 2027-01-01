@@ -5584,4 +5584,6 @@
     <string name="dj_plan_drums">Sonraki geçiş: %1$d vuruş, davul üzerinden</string>
     <string name="dj_plan_clean">Sonraki geçiş: temiz bir değişim, ritimler uyuşmuyor</string>
     <string name="pv_open_file">Video dosyası aç</string>
+    <string name="ffmpeg">FFmpeg</string>
+    <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
 </resources>

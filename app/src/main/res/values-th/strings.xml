@@ -5514,4 +5514,6 @@
     <string name="dj_plan_drums">การผสมถัดไป: %1$d จังหวะ ผ่านเสียงกลอง</string>
     <string name="dj_plan_clean">การผสมถัดไป: เปลี่ยนเพลงแบบตัดตรง จังหวะไม่เข้ากัน</string>
     <string name="pv_open_file">เปิดไฟล์วิดีโอ</string>
+    <string name="ffmpeg">FFmpeg</string>
+    <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
 </resources>

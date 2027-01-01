@@ -5514,4 +5514,6 @@
     <string name="dj_plan_drums">Adunan seterusnya: %1$d rentak, melalui dram</string>
     <string name="dj_plan_clean">Adunan seterusnya: pertukaran bersih, rentaknya tidak sepadan</string>
     <string name="pv_open_file">Buka fail video</string>
+    <string name="ffmpeg">FFmpeg</string>
+    <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
 </resources>

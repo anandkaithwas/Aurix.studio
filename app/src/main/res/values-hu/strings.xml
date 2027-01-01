@@ -5584,4 +5584,6 @@
     <string name="dj_plan_drums">Következő átkeverés: %1$d ütés, a dobokon át</string>
     <string name="dj_plan_clean">Következő átkeverés: tiszta váltás, az ütemek nem egyeznek</string>
     <string name="pv_open_file">Videófájl megnyitása</string>
+    <string name="ffmpeg">FFmpeg</string>
+    <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
 </resources>

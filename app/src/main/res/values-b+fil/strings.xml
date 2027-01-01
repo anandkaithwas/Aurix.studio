@@ -5584,4 +5584,6 @@
     <string name="dj_plan_drums">Susunod na blend: %1$d beat, tatawid sa drums</string>
     <string name="dj_plan_clean">Susunod na blend: malinis na lipat, hindi tugma ang mga beat</string>
     <string name="pv_open_file">Magbukas ng video file</string>
+    <string name="ffmpeg">FFmpeg</string>
+    <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
 </resources>

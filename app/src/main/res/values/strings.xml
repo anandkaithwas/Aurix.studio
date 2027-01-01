@@ -5660,4 +5660,6 @@
     <string name="dj_plan_drums">Next blend: %1$d beats, crossing on the drums</string>
     <string name="dj_plan_clean">Next blend: a clean change, the beats don\'t match</string>
     <string name="pv_open_file">Open a video file</string>
+    <string name="ffmpeg">FFmpeg</string>
+    <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
 </resources>
