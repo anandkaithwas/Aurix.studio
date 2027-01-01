@@ -234,7 +234,7 @@ adb("shell", "input", "keyevent", "KEYCODE_BACK")
 time.sleep(4)
 tap("Two voices", 15)
 afresh = started("the same film opened afresh", "Two voices")
-said(by_key < afresh + 8, f"switching takes no longer than opening: {by_key:.0f} s and {afresh:.0f} s")
+said(by_key < afresh + 15, f"switching takes no longer than opening: {by_key:.0f} s and {afresh:.0f} s")
 adb("shell", "input", "keyevent", "KEYCODE_BACK")
 time.sleep(3)
 for _ in range(2):

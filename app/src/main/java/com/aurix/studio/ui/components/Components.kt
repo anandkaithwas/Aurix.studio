@@ -640,7 +640,8 @@ fun SearchField(query: String, hint: String, onChange: (String) -> Unit, modifie
                 cursorBrush = androidx.compose.ui.graphics.SolidColor(scheme.primary),
                 keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
                 keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { focus.clearFocus(); onSearch?.invoke() }),
-                modifier = Modifier.fillMaxWidth(),
+                // What the field is for, also to TalkBack: the words above lie under it.
+                modifier = Modifier.fillMaxWidth().semantics { contentDescription = hint },
             )
         }
         if (query.isNotEmpty()) IconButton(onClick = { onChange(""); focus.clearFocus() }) {
