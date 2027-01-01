@@ -33,6 +33,11 @@ class BecauseLiveTest {
     @After fun close() = made.closeAfterTest()
 
     @Test fun realShelves() = runBlocking {
+        org.robolectric.shadows.ShadowLog.stream = System.out
+        val cm = RuntimeEnvironment.getApplication().getSystemService(android.net.ConnectivityManager::class.java)
+        val caps = org.robolectric.shadows.ShadowNetworkCapabilities.newInstance().also { org.robolectric.Shadows.shadowOf(it).addCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET) }
+        org.robolectric.Shadows.shadowOf(cm).setNetworkCapabilities(cm.activeNetwork, caps)
+        assertTrue("the test's phone is online", c.network.isOnline())
         c.languages.start()
         val played = listOf("Kesariya Arijit Singh", "Lover Diljit Dosanjh", "Lollipop Lagelu Pawan Singh", "52 Gaj Ka Daman Renuka Panwar", "Raataan Lambiyan Jubin Nautiyal").map { q ->
             c.ytm.search(q, SearchFilter.SONGS).items.filterIsInstance<SongItem>().first().song
