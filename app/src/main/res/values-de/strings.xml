@@ -5586,4 +5586,19 @@
     <string name="pv_open_file">Videodatei öffnen</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">Ganz YouTube durchsuchen</string>
+    <string name="ov_news">Nachrichten</string>
+    <string name="ov_comedy">Comedy</string>
+    <string name="ov_movies">Filme</string>
+    <string name="ov_cricket">Cricket</string>
+    <string name="ov_devotional">Spirituelles</string>
+    <string name="ov_cooking">Kochen</string>
+    <string name="ov_tech">Technik</string>
+    <string name="ov_learning">Lernen</string>
+    <string name="ov_gaming">Gaming</string>
+    <string name="ov_views">%1$s Aufrufe</string>
+    <string name="ov_like_this">Mehr davon</string>
+    <string name="ov_failed">YouTube hat nicht geantwortet. Prüfe die Verbindung und versuche es erneut.</string>
+    <string name="ov_none">Keine Videos gefunden</string>
+    <string name="ov_automatic_captions">%1$s (automatisch)</string>
 </resources>

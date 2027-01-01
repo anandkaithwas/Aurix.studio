@@ -5726,4 +5726,19 @@
     <string name="pv_open_file">Otevřít videosoubor</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">Hledat na celém YouTube</string>
+    <string name="ov_news">Zprávy</string>
+    <string name="ov_comedy">Komedie</string>
+    <string name="ov_movies">Filmy</string>
+    <string name="ov_cricket">Kriket</string>
+    <string name="ov_devotional">Duchovní</string>
+    <string name="ov_cooking">Vaření</string>
+    <string name="ov_tech">Technika</string>
+    <string name="ov_learning">Vzdělávání</string>
+    <string name="ov_gaming">Hry</string>
+    <string name="ov_views">Zhlédnutí: %1$s</string>
+    <string name="ov_like_this">Další podobné</string>
+    <string name="ov_failed">YouTube neodpověděl. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="ov_none">Nenalezena žádná videa</string>
+    <string name="ov_automatic_captions">%1$s (automaticky)</string>
 </resources>

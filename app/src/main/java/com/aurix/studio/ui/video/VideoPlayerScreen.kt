@@ -67,6 +67,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.R
+import com.aurix.studio.data.video.OnlineVideo
 import com.aurix.studio.tr
 import com.aurix.studio.ui.components.AurixSpinner
 import com.aurix.studio.ui.player.formatTime
@@ -76,7 +77,7 @@ import com.aurix.studio.ui.theme.Studio
 import kotlinx.coroutines.delay
 
 /** Why a video can't be played. */
-enum class VideoProblem { GONE, DAMAGED, NO_DECODER }
+enum class VideoProblem { GONE, DAMAGED, NO_DECODER, /** YouTube didn't give it, or the network. */ ONLINE }
 
 /** One of a video's subtitles or sound tracks. */
 class TrackChoice(val label: String, val selected: Boolean, val pick: () -> Unit)
@@ -99,6 +100,15 @@ data class VideoShown(
     val hasPrevious: Boolean = false,
     val hasNext: Boolean = false,
     val canFloat: Boolean = false,
+    /** One of YouTube's: on air or not, by whom, the heights it comes in and the one picked (null: the setting's), and what's like it. */
+    val online: Boolean = false,
+    val live: Boolean = false,
+    val channel: String = "",
+    val heights: List<Int> = emptyList(),
+    val height: Int? = null,
+    val like: List<OnlineVideo> = emptyList(),
+    /** Why it won't play, in YouTube's words. */
+    val said: String? = null,
 )
 
 /** What can be done in the player. Levels go from 0 to 1. */
@@ -118,9 +128,12 @@ class VideoActions(
     val setBrightness: (Float) -> Unit = {},
     val volume: () -> Float = { 0.5f },
     val setVolume: (Float) -> Unit = {},
+    val setHeight: (Int?) -> Unit = {},
+    val again: () -> Unit = {},
+    val play: (OnlineVideo) -> Unit = {},
 )
 
-private enum class Panel { SUBTITLES, SOUND, SPEED }
+private enum class Panel { SUBTITLES, SOUND, SPEED, QUALITY, LIKE }
 
 /** What a gesture is doing, for the middle of the screen. */
 private sealed interface Hint {
@@ -166,7 +179,7 @@ fun VideoPlayerContent(s: VideoShown, position: () -> Long, act: VideoActions, p
             )
             hint?.let { HintView(it, Modifier.align(Alignment.Center)) }
             if (s.buffering && s.problem == null) AurixSpinner(Modifier.size(44.dp).align(Alignment.Center))
-            if (s.problem != null) Problem(s, Modifier.align(Alignment.Center))
+            if (s.problem != null) Problem(s, Modifier.align(Alignment.Center), act.again)
             val still = LocalUi.current.reduceMotion
             AnimatedVisibility(
                 controls && hint == null || s.problem != null, Modifier.fillMaxSize(),
@@ -281,7 +294,15 @@ private fun Controls(s: VideoShown, position: () -> Long, act: VideoActions, onL
         Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 12.dp, vertical = 8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Key(AurixIcons.ArrowBack, tr(R.string.back), Modifier.size(48.dp).testTag("videoBack"), onClick = act.back)
-                Text(s.title, Modifier.weight(1f).padding(horizontal = 12.dp), style = MaterialTheme.typography.titleMedium, color = Studio.INK, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                    Text(s.title, style = MaterialTheme.typography.titleMedium, color = Studio.INK, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (s.channel.isNotBlank()) Text(s.channel, style = MaterialTheme.typography.bodySmall, color = Studio.QUIET, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                if (s.heights.size > 1 && !s.live) Key(AurixIcons.Settings, tr(R.string.quality), Modifier.size(48.dp).testTag("videoQuality")) { onPanel(Panel.QUALITY) }
+                if (s.like.isNotEmpty()) {
+                    Spacer(Modifier.width(8.dp))
+                    Key(AurixIcons.PlaylistPlay, tr(R.string.ov_like_this), Modifier.size(48.dp).testTag("videoLike")) { onPanel(Panel.LIKE) }
+                }
             }
             if (s.problem == null && s.undecoded != null) Text(
                 tr(R.string.pv_no_decoder, s.undecoded),
@@ -290,7 +311,7 @@ private fun Controls(s: VideoShown, position: () -> Long, act: VideoActions, onL
             )
             Spacer(Modifier.weight(1f))
             if (s.problem == null) {
-                SeekBar(s.durationMs, position, { act.seekTo(it); onTouch() }, onTouch)
+                if (s.live) OnAir() else SeekBar(s.durationMs, position, { act.seekTo(it); onTouch() }, onTouch)
                 Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                     Small(AurixIcons.Lock, tr(R.string.pv_lock), "videoLock") { onLock() }
                     Small(AurixIcons.Lyrics, tr(R.string.pv_subtitles), "videoSubtitles", lit = s.subtitles.any { it.selected }) { onPanel(Panel.SUBTITLES) }
@@ -373,8 +394,15 @@ private fun SeekBar(durationMs: Long, position: () -> Long, onSeek: (Long) -> Un
     }
 }
 
+/** In the seek bar's place while it's on air: there's no going on or back in it. */
 @Composable
-private fun Problem(s: VideoShown, modifier: Modifier) {
+private fun OnAir() = Row(Modifier.height(48.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Box(Modifier.size(10.dp).clip(CircleShape).background(Studio.HOT))
+    Text(tr(R.string.live), style = MaterialTheme.typography.labelLarge, color = Studio.INK)
+}
+
+@Composable
+private fun Problem(s: VideoShown, modifier: Modifier, again: () -> Unit) {
     Column(
         modifier.padding(24.dp).widthIn(max = 420.dp).clip(LocalUi.current.card).background(Studio.PANEL).padding(24.dp).testTag("videoProblem").semantics { liveRegion = LiveRegionMode.Assertive },
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -383,11 +411,18 @@ private fun Problem(s: VideoShown, modifier: Modifier) {
         Text(
             when (s.problem) {
                 VideoProblem.GONE -> tr(R.string.pv_gone)
+                VideoProblem.ONLINE -> s.said?.takeIf { it.isNotBlank() } ?: tr(R.string.ov_failed)
                 VideoProblem.NO_DECODER -> tr(R.string.pv_no_decoder, s.undecoded ?: tr(R.string.video))
                 else -> tr(R.string.pv_damaged)
             },
             style = MaterialTheme.typography.bodyLarge, color = Studio.INK, textAlign = TextAlign.Center,
         )
+        if (s.problem == VideoProblem.ONLINE) {
+            val lamp = Studio.lamp(MaterialTheme.colorScheme.primary)
+            Box(Modifier.heightIn(min = 48.dp).clip(LocalUi.current.key).background(lamp).clickable(role = Role.Button, onClick = again).padding(horizontal = 20.dp, vertical = 8.dp).testTag("videoAgain"), contentAlignment = Alignment.Center) {
+                Text(tr(R.string.try_again), style = MaterialTheme.typography.labelLarge, color = Studio.inkOn(lamp))
+            }
+        }
     }
 }
 
@@ -401,7 +436,7 @@ private fun PanelView(p: Panel, s: VideoShown, act: VideoActions, close: () -> U
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                tr(when (p) { Panel.SUBTITLES -> R.string.pv_subtitles; Panel.SOUND -> R.string.pv_audio_track; Panel.SPEED -> R.string.playback_speed_2 }),
+                tr(when (p) { Panel.SUBTITLES -> R.string.pv_subtitles; Panel.SOUND -> R.string.pv_audio_track; Panel.SPEED -> R.string.playback_speed_2; Panel.QUALITY -> R.string.quality; Panel.LIKE -> R.string.ov_like_this }),
                 Modifier.weight(1f).padding(start = 8.dp), style = MaterialTheme.typography.titleMedium, color = Studio.INK,
             )
             Key(AurixIcons.Close, tr(R.string.close), Modifier.size(48.dp), onClick = close)
@@ -420,6 +455,22 @@ private fun PanelView(p: Panel, s: VideoShown, act: VideoActions, close: () -> U
                     }
                 }
                 Panel.SOUND -> s.sounds.forEach { t -> Choice(t.label, t.selected) { t.pick(); close() } }
+                Panel.QUALITY -> {
+                    Choice(tr(R.string.automatic_plain), s.height == null) { act.setHeight(null); close() }
+                    s.heights.forEach { h -> Choice("${h}p", s.height == h) { act.setHeight(h); close() } }
+                }
+                Panel.LIKE -> s.like.forEach { v ->
+                    Row(
+                        Modifier.fillMaxWidth().clip(ui.key).clickable(role = Role.Button) { close(); act.play(v) }.padding(4.dp),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        com.aurix.studio.ui.components.Artwork(v.picture, Modifier.width(104.dp).height(59.dp), ui.key, size = 320, placeholderIcon = AurixIcons.Video)
+                        Column(Modifier.weight(1f)) {
+                            Text(v.title, style = MaterialTheme.typography.bodyMedium, color = Studio.INK, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            Text(listOf(v.channel, if (v.seconds > 0) formatTime(v.seconds * 1000) else "").filter { it.isNotBlank() }.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = Studio.QUIET, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
+                }
                 Panel.SPEED -> SPEEDS.forEach { v -> Choice(speedText(v), s.speed == v) { act.setSpeed(v); close() } }
             }
         }

@@ -5516,4 +5516,19 @@
     <string name="pv_open_file">Mở tệp video</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">Tìm trên toàn YouTube</string>
+    <string name="ov_news">Tin tức</string>
+    <string name="ov_comedy">Hài</string>
+    <string name="ov_movies">Phim</string>
+    <string name="ov_cricket">Cricket</string>
+    <string name="ov_devotional">Tâm linh</string>
+    <string name="ov_cooking">Nấu ăn</string>
+    <string name="ov_tech">Công nghệ</string>
+    <string name="ov_learning">Học tập</string>
+    <string name="ov_gaming">Trò chơi</string>
+    <string name="ov_views">%1$s lượt xem</string>
+    <string name="ov_like_this">Video tương tự</string>
+    <string name="ov_failed">YouTube không phản hồi. Hãy kiểm tra kết nối rồi thử lại.</string>
+    <string name="ov_none">Không tìm thấy video</string>
+    <string name="ov_automatic_captions">%1$s (tự động)</string>
 </resources>

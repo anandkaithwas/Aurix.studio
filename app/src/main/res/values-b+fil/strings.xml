@@ -5586,4 +5586,19 @@
     <string name="pv_open_file">Magbukas ng video file</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">Maghanap sa buong YouTube</string>
+    <string name="ov_news">Balita</string>
+    <string name="ov_comedy">Komedya</string>
+    <string name="ov_movies">Mga pelikula</string>
+    <string name="ov_cricket">Cricket</string>
+    <string name="ov_devotional">Debosyonal</string>
+    <string name="ov_cooking">Pagluluto</string>
+    <string name="ov_tech">Teknolohiya</string>
+    <string name="ov_learning">Pag-aaral</string>
+    <string name="ov_gaming">Gaming</string>
+    <string name="ov_views">%1$s view</string>
+    <string name="ov_like_this">Higit pang katulad nito</string>
+    <string name="ov_failed">Hindi sumagot ang YouTube. Tingnan ang koneksyon at subukang muli.</string>
+    <string name="ov_none">Walang nahanap na video</string>
+    <string name="ov_automatic_captions">%1$s (awtomatiko)</string>
 </resources>

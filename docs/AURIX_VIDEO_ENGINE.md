@@ -14,8 +14,8 @@ Branch `fix/music-video-mode`, started 1 January 2027.
 | 1 | Chooser, the switch between the two sides, the video home (YouTube videos) | Built |
 | 2 | Videos on the phone: folders, resume, subtitles, gestures | Built |
 | 3 | The engine: every format in the same player | Built |
-| 4 | YouTube search and home for videos of every kind | Next |
-| 5 | Playlist shelf and "Because you played" | Planned |
+| 4 | YouTube search and home for videos of every kind | Built |
+| 5 | Playlist shelf and "Because you played" | Next |
 
 ## The phone's videos (step 2)
 
@@ -25,6 +25,17 @@ Branch `fix/music-video-mode`, started 1 January 2027.
 - `ui/video/`: the player. `VideoPlayerActivity` has an ExoPlayer and a media session of its own; audio focus keeps it and the
   music apart. `VideoPlayerContent` is the screen without a player (pictures in `PhoneVideosScreenTest`), `VideoGestures` the sums.
 - `scripts/video-check.py` plays made-up files of ten formats on an emulator ("Videos and AI DJ on a device").
+
+## YouTube (step 4)
+
+- `data/video/OnlineVideo.kt`: a video of YouTube's, the kinds the page opens on and the searches behind each (in the four
+  languages), and the lists' rules. `OnlineVideos.kt`: asks YouTube through NewPipe's extractor, signed out; Shorts are left out.
+- `ui/screens/OnlineVideosScreen.kt`: the page. What's searched for is shown as YouTube has it, in any language.
+- The player is the same: a video is a `PhoneVideo` at `prism://watch/<id>`, its picture and sound from
+  `AppContainer.watchDataSourceFactory` (streamed, never cached), one on air by its playlist. `StreamResolver.watchPicture`
+  picks the tallest picture allowed: the setting's, or what was picked in the player, kept while the app runs.
+- After the list's last video, Next goes on with what YouTube has like it. Nothing starts by itself when a video ends.
+- YouTube refuses some networks (servers, VPNs). The player says so, with Try again.
 
 ## The engine (step 3)
 

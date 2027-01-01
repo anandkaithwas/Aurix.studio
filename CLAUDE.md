@@ -49,7 +49,7 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 | Suggestions and their language rule | `data/foryou/`, `data/lang/` |
 | Mashups (2 to 10 songs) | `playback/mashup/`; `ui/screens/MashupScreen.kt` |
 | Database | `data/db/`, schemas in `app/schemas/` |
-| Music or video | `ui/ModeChooser.kt`; video home in `ui/screens/PhoneVideosScreen.kt` (`VideoHome`), its YouTube side in `YouTubeScreen.kt` |
+| Music or video | `ui/ModeChooser.kt`; video home in `ui/screens/PhoneVideosScreen.kt` (`VideoHome`), its YouTube side in `OnlineVideosScreen.kt` |
 | The phone's videos | `data/local/PhoneVideos.kt`, `VideoPlaces.kt`; player in `ui/video/` |
 | Screens, theme, TV | `ui/`, `ui/theme/`, `ui/tv/` |
 
@@ -88,6 +88,8 @@ for that reason, and a few depend on timing. Run a failed one again alone before
   tabs. No VLC anywhere: the plan for our own player is `docs/AURIX_VIDEO_ENGINE.md`.
 - The phone's videos have a player of their own (`ui/video/VideoPlayerActivity.kt`), never the music's: nothing of the DJ or the
   equalizer touches a film. What can't be decoded is said, never hidden. Their files are never changed.
+- The video side's YouTube (`ui/screens/OnlineVideosScreen.kt`, `data/video/`) is all of YouTube, not only music: it opens on kinds in the
+  four languages, search shows everything, and it plays in the same player. The music side's page (`YouTubeScreen.kt`) stays music.
 - Every format plays in that one player: the phone's decoder first, then our engine's (`ui/video/engine/`, FFmpeg in
   `libaurixvideo.so`). Its library is built by `tools/video-engine/build.sh` and committed; never swap in a ready-made player.
 - Menus (`ui/components/ActionSheet.kt`) are studio panels, dark on every page, their actions pads two by two: never the

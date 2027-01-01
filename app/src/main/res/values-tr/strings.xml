@@ -5586,4 +5586,19 @@
     <string name="pv_open_file">Video dosyası aç</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">Tüm YouTube\'da ara</string>
+    <string name="ov_news">Haberler</string>
+    <string name="ov_comedy">Komedi</string>
+    <string name="ov_movies">Filmler</string>
+    <string name="ov_cricket">Kriket</string>
+    <string name="ov_devotional">Dini</string>
+    <string name="ov_cooking">Yemek</string>
+    <string name="ov_tech">Teknoloji</string>
+    <string name="ov_learning">Öğrenme</string>
+    <string name="ov_gaming">Oyun</string>
+    <string name="ov_views">%1$s görüntüleme</string>
+    <string name="ov_like_this">Buna benzer videolar</string>
+    <string name="ov_failed">YouTube yanıt vermedi. Bağlantıyı kontrol edip yeniden dene.</string>
+    <string name="ov_none">Video bulunamadı</string>
+    <string name="ov_automatic_captions">%1$s (otomatik)</string>
 </resources>

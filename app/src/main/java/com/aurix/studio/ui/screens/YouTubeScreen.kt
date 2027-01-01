@@ -48,11 +48,10 @@ private val YOUTUBE_KINDS = listOf(
 
 /**
  * The YouTube page (Home's YouTube tile): music videos in a two-column feed, like YouTube's own home.
- * A tap plays the song with its video where there is one. [onMusic]: it's the home of the app's video side
- * ([com.aurix.studio.ui.Routes.VIDEO_HOME]), whose key goes back to the music, under the keys between its [sides].
+ * A tap plays the song with its video where there is one.
  */
 @Composable
-fun YouTubeScreen(bottomPadding: Dp, onMusic: (() -> Unit)? = null, sides: (@Composable () -> Unit)? = null) {
+fun YouTubeScreen(bottomPadding: Dp) {
     val c = LocalContainer.current
     val scope = rememberCoroutineScope()
     var kind by remember { mutableStateOf(YOUTUBE_KINDS.first()) }
@@ -67,12 +66,7 @@ fun YouTubeScreen(bottomPadding: Dp, onMusic: (() -> Unit)? = null, sides: (@Com
     val videos = rememberLoad("youtube:" + kind.first) {
         c.languages.videos(tr(kind.second), kind.third)
     }
-    SubPage(
-        tr(if (onMusic != null) R.string.video else R.string.youtube), bottomPadding, Modifier.testTag(if (onMusic != null) "videoHome" else "youTubeScreen"),
-        horizontalPadding = 16.dp, spacing = 12.dp, showBack = onMusic == null,
-        actions = { if (onMusic != null) com.aurix.studio.ui.components.RoundAction(com.aurix.studio.ui.theme.AurixIcons.Song, tr(R.string.mode_to_music), onClick = onMusic) },
-    ) {
-        if (sides != null) item(key = "sides") { sides() }
+    SubPage(tr(R.string.youtube), bottomPadding, Modifier.testTag("youTubeScreen"), horizontalPadding = 16.dp, spacing = 12.dp) {
         item(key = "kinds") {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 YOUTUBE_KINDS.forEach { k ->

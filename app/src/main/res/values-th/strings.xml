@@ -5516,4 +5516,19 @@
     <string name="pv_open_file">เปิดไฟล์วิดีโอ</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">ค้นหาทั่วทั้ง YouTube</string>
+    <string name="ov_news">ข่าว</string>
+    <string name="ov_comedy">ตลก</string>
+    <string name="ov_movies">ภาพยนตร์</string>
+    <string name="ov_cricket">คริกเก็ต</string>
+    <string name="ov_devotional">ธรรมะและศรัทธา</string>
+    <string name="ov_cooking">ทำอาหาร</string>
+    <string name="ov_tech">เทคโนโลยี</string>
+    <string name="ov_learning">การเรียนรู้</string>
+    <string name="ov_gaming">เกม</string>
+    <string name="ov_views">ดู %1$s ครั้ง</string>
+    <string name="ov_like_this">วิดีโอที่คล้ายกัน</string>
+    <string name="ov_failed">YouTube ไม่ตอบสนอง โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <string name="ov_none">ไม่พบวิดีโอ</string>
+    <string name="ov_automatic_captions">%1$s (อัตโนมัติ)</string>
 </resources>

@@ -5516,4 +5516,19 @@
     <string name="pv_open_file">동영상 파일 열기</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">YouTube 전체에서 검색</string>
+    <string name="ov_news">뉴스</string>
+    <string name="ov_comedy">코미디</string>
+    <string name="ov_movies">영화</string>
+    <string name="ov_cricket">크리켓</string>
+    <string name="ov_devotional">신앙</string>
+    <string name="ov_cooking">요리</string>
+    <string name="ov_tech">기술</string>
+    <string name="ov_learning">학습</string>
+    <string name="ov_gaming">게임</string>
+    <string name="ov_views">조회수 %1$s회</string>
+    <string name="ov_like_this">비슷한 동영상</string>
+    <string name="ov_failed">YouTube가 응답하지 않습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="ov_none">동영상을 찾을 수 없음</string>
+    <string name="ov_automatic_captions">%1$s (자동)</string>
 </resources>

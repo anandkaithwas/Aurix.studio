@@ -90,7 +90,7 @@ fun VideoHome(bottomPadding: Dp, onMusic: () -> Unit) {
     val prefs = remember { context.getSharedPreferences("video_home", Context.MODE_PRIVATE) }
     var youtube by rememberSaveable { mutableStateOf(prefs.getBoolean("youtube", false)) }
     val sides: @Composable () -> Unit = { VideoSides(youtube) { youtube = it; prefs.edit().putBoolean("youtube", it).apply() } }
-    if (youtube) YouTubeScreen(bottomPadding, onMusic, sides) else PhoneVideosScreen(bottomPadding, onMusic, sides)
+    if (youtube) OnlineVideosScreen(bottomPadding, onMusic, sides) else PhoneVideosScreen(bottomPadding, onMusic, sides)
 }
 
 /** "On this phone" and "YouTube", as a two-way switch on a studio panel. */
@@ -289,7 +289,7 @@ private fun VideoRow(v: PhoneVideo, place: VideoPlaces.Place?, modifier: Modifie
 
 /** How much of it has been watched: a lit line along the picture's foot. */
 @Composable
-private fun Watched(share: Float, modifier: Modifier) {
+internal fun Watched(share: Float, modifier: Modifier) {
     val lamp = Studio.lamp(MaterialTheme.colorScheme.primary)
     Box(modifier.fillMaxWidth().height(4.dp).background(Studio.VINYL.copy(alpha = 0.7f))) { Box(Modifier.fillMaxWidth(share).height(4.dp).background(lamp)) }
 }

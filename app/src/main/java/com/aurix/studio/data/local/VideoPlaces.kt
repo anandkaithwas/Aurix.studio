@@ -8,9 +8,9 @@ import kotlinx.serialization.Serializable
 
 /** How far into each of the phone's videos it was watched, kept on the phone: a film goes on where it was left. */
 class VideoPlaces(context: Context) {
-    /** [key]: [PhoneVideo.key]. [subtitle]: the subtitle file the viewer opened for it. */
+    /** [key]: [PhoneVideo.key]. [subtitle]: the subtitle file the viewer opened for it. The rest: what one of YouTube's is, which no list on the phone says. */
     @Serializable
-    data class Place(val key: String, val positionMs: Long, val durationMs: Long, val at: Long, val subtitle: String? = null) {
+    data class Place(val key: String, val positionMs: Long, val durationMs: Long, val at: Long, val subtitle: String? = null, val title: String? = null, val channel: String? = null, val picture: String? = null) {
         val share: Float get() = if (durationMs > 0) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
     }
 
@@ -23,7 +23,13 @@ class VideoPlaces(context: Context) {
 
     fun of(key: String): Place? = _places.value.firstOrNull { it.key == key }
 
-    fun save(key: String, positionMs: Long, durationMs: Long) = put(Place(key, worthKeeping(positionMs, durationMs), durationMs, System.currentTimeMillis(), of(key)?.subtitle))
+    fun save(v: PhoneVideo, positionMs: Long, durationMs: Long) {
+        val p = Place(v.key, worthKeeping(positionMs, durationMs), durationMs, System.currentTimeMillis(), of(v.key)?.subtitle)
+        put(if (v.online == null) p else p.copy(title = v.title, channel = v.channel, picture = v.picture))
+    }
+
+    /** Takes it off "Continue watching". */
+    fun forget(key: String) { of(key)?.let { put(it.copy(positionMs = 0)) } }
 
     fun subtitle(key: String, uri: String) = put((of(key) ?: Place(key, 0, 0, System.currentTimeMillis())).copy(subtitle = uri))
 

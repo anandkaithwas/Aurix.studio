@@ -39,6 +39,7 @@ import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
+import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionOverride
@@ -46,6 +47,10 @@ import androidx.media3.common.Tracks
 import androidx.media3.common.VideoSize
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.hls.HlsMediaSource
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.exoplayer.source.MediaSource
+import androidx.media3.exoplayer.source.MergingMediaSource
 import androidx.media3.session.MediaSession
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
@@ -55,6 +60,10 @@ import com.aurix.studio.data.local.PhoneVideo
 import com.aurix.studio.data.local.SubtitleFile
 import com.aurix.studio.data.local.SubtitleFiles
 import com.aurix.studio.data.prefs.PipMode
+import com.aurix.studio.data.stream.LiveStreamException
+import com.aurix.studio.data.stream.SongStreamException
+import com.aurix.studio.data.video.OnlineVideo
+import com.aurix.studio.data.video.VideoExtras
 import com.aurix.studio.ui.theme.AurixTheme
 import com.aurix.studio.ui.theme.LocalContainer
 import com.aurix.studio.ui.video.engine.EngineCodecs
@@ -62,9 +71,13 @@ import com.aurix.studio.ui.video.engine.EngineRenderers
 import com.aurix.studio.ui.video.engine.FileExtractor
 import com.aurix.studio.ui.video.engine.NativeVideo
 import java.util.Locale
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** What the player makes of a file it can't play, or can only play in part. */
 internal object VideoProblems {
@@ -87,7 +100,7 @@ internal object VideoProblems {
 }
 
 /**
- * The player of the phone's own videos: a screen and a player of its own, apart from the music's, so nothing of the DJ,
+ * The player of the phone's own videos and of YouTube's: a screen and a player of its own, apart from the music's, so nothing of the DJ,
  * the equalizer or the crossfade touches a film. Android's audio focus lets only one of the two be heard. It goes on where
  * a video was left ([com.aurix.studio.data.local.VideoPlaces]), and floats over other apps.
  */
@@ -106,6 +119,11 @@ class VideoPlayerActivity : ComponentActivity() {
     private val sound by lazy { getSystemService(AUDIO_SERVICE) as AudioManager }
 
     private var video: PhoneVideo? = null
+    /** One of YouTube's: what goes with it, whether it's on air, and whether its links were asked for a second time. */
+    private var extras: VideoExtras? = null
+    private var onAir = false
+    private var askedAgain = false
+    private var alongside: Job? = null
     private var subtitles: List<SubtitleFile> = emptyList()
     private var opening: Job? = null
     private var turned = false
@@ -128,13 +146,13 @@ class VideoPlayerActivity : ComponentActivity() {
         volumeControlStream = AudioManager.STREAM_MUSIC
         player = ExoPlayer.Builder(this, renderers)
             .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)
-            .setHandleAudioBecomingNoisy(true).setWakeMode(C.WAKE_MODE_LOCAL).build()
+            .setHandleAudioBecomingNoisy(true).setWakeMode(C.WAKE_MODE_NETWORK).build()
         player.addListener(listener)
         // The headset's key is for what's being watched, not for the music behind it.
         session = MediaSession.Builder(this, player).setId("aurix-video").build()
         open(intent)
         // In case Android ends the app without a word.
-        lifecycleScope.launch { while (true) { delay(10_000); if (player.isPlaying) keepPlace() } }
+        lifecycleScope.launch { while (true) { delay(10_000); if (player.isPlaying) { keepPlace(); askedAgain = false } } }
         setContent {
             val settings by c.settings.flow.collectAsState()
             CompositionLocalProvider(LocalContainer provides c) {
@@ -168,12 +186,13 @@ class VideoPlayerActivity : ComponentActivity() {
         val id = intent.getLongExtra(EXTRA_ID, -1)
         opening?.cancel()
         opening = lifecycleScope.launch {
-            if (videos.playlist.none { it.id == id }) {
+            val online = intent.data?.toString()?.let(OnlineVideo::idOf)
+            if (videos.playlist.none { it.id == id } && online == null) {
                 if (videos.videos.value == null) videos.scan()
                 val all = videos.videos.value.orEmpty()
                 videos.playlist = all.firstOrNull { it.id == id }?.let { v -> all.filter { it.folder == v.folder } }.orEmpty()
             }
-            val v = videos.playlist.firstOrNull { it.id == id } ?: intent.data?.let { opened(it) }?.also { videos.playlist = listOf(it) }
+            val v = videos.playlist.firstOrNull { it.id == id } ?: (if (online != null) PhoneVideo.of(OnlineVideo(online, intent.getStringExtra(EXTRA_TITLE).orEmpty())) else intent.data?.let { opened(it) })?.also { videos.playlist = listOf(it) }
             if (v == null) shown = shown.copy(problem = VideoProblem.GONE, buffering = false) else load(v)
         }
     }
@@ -189,14 +208,48 @@ class VideoPlayerActivity : ComponentActivity() {
     private suspend fun load(v: PhoneVideo) {
         video = v
         turned = false
-        byEngine = EngineCodecs.readsFirst(v.fileName) && NativeVideo.available
+        alongside?.cancel()
+        extras = null; onAir = v.live; askedAgain = false
+        byEngine = v.online == null && EngineCodecs.readsFirst(v.fileName) && NativeVideo.available
         renderers.picturesByEngine = false
         val list = videos.playlist; val i = list.indexOf(v)
-        shown = VideoShown(title = v.title, buffering = true, durationMs = v.durationMs, speed = shown.speed, fills = shown.fills, hasPrevious = i > 0, hasNext = i in 0 until list.size - 1, canFloat = canFloat)
+        shown = VideoShown(title = v.title, buffering = true, durationMs = v.durationMs, speed = shown.speed, fills = shown.fills, hasPrevious = i > 0, hasNext = i in 0 until list.size - 1, canFloat = canFloat, online = v.online != null, live = v.live, channel = v.channel, height = height)
         val kept = videos.places.of(v.key)
         val own = kept?.subtitle?.let(Uri::parse)?.let { u -> fileName(u)?.let { SubtitleFile(u, it, null) } }
-        subtitles = listOfNotNull(own) + videos.subtitles(v)
+        subtitles = listOfNotNull(own) + (if (v.online == null) videos.subtitles(v) else emptyList())
         prepare(kept?.positionMs ?: 0, play = true)
+        v.online?.let { id -> alongside = lifecycleScope.launch { goWith(v, id) } }
+    }
+
+    /** What the player asks about a video of YouTube's once it has begun: the heights it comes in, its captions, and what's like it. */
+    private suspend fun goWith(v: PhoneVideo, id: String) {
+        runCatching { withContext(Dispatchers.IO) { c.streams.watch(id) } }.onFailure { if (it is CancellationException) throw it }.getOrNull()?.let { shown = shown.copy(heights = it.heights) }
+        // Not in the way of the video itself: its extractor asks for several things at once.
+        withTimeoutOrNull(15_000) { while (!shown.playing && shown.problem == null) delay(250) }
+        val got = c.onlineVideos.extras(id) ?: return
+        if (video != v) return
+        extras = got
+        shown = shown.copy(like = got.like, hasNext = shown.hasNext || got.like.isNotEmpty(), subtitles = choices(player.currentTracks, C.TRACK_TYPE_TEXT) + captions())
+    }
+
+    /** YouTube's captions not loaded yet: picking one loads it. */
+    private fun captions(): List<TrackChoice> = extras?.captions.orEmpty().filter { c -> subtitles.none { it.uri.toString() == c.url } }.map { c ->
+        val name = Locale.forLanguageTag(c.language).displayName.ifBlank { c.name }
+        TrackChoice(if (c.automatic) com.aurix.studio.tr(com.aurix.studio.R.string.ov_automatic_captions, name) else name, false) {
+            subtitles = listOf(SubtitleFile(Uri.parse(c.url), "captions.vtt", name))
+            prepare(player.currentPosition, play = player.playWhenReady)
+        }
+    }
+
+    /** A video of YouTube's, its picture and its sound each by a link of its own; one on air by its playlist. */
+    private fun online(id: String, item: MediaItem): MediaSource {
+        if (onAir) return HlsMediaSource.Factory(c.liveDataSourceFactory()).createMediaSource(item.buildUpon().setUri("prism://live/$id").setMimeType(MimeTypes.APPLICATION_M3U8).setSubtitleConfigurations(emptyList()).build())
+        val from = DefaultMediaSourceFactory(c.watchDataSourceFactory())
+        return MergingMediaSource(
+            true, false,
+            from.createMediaSource(item.buildUpon().setUri(OnlineVideo.ADDRESS + id + "/picture" + (height?.let { "?h=$it" } ?: "")).build()),
+            from.createMediaSource(MediaItem.fromUri(OnlineVideo.ADDRESS + id + "/sound")),
+        )
     }
 
     private fun prepare(atMs: Long, play: Boolean) {
@@ -208,7 +261,9 @@ class VideoPlayerActivity : ComponentActivity() {
                         // The first one is shown by itself: a subtitle file beside a film is there to be read.
                         .setSelectionFlags(if (i == 0) C.SELECTION_FLAG_DEFAULT else 0).build()
                 }).build()
-        if (byEngine) player.setMediaSource(FileExtractor.source(this, item, v.fileName), atMs) else player.setMediaItem(item, atMs)
+        val id = v.online
+        if (id != null) online(id, item).let { if (onAir) player.setMediaSource(it) else player.setMediaSource(it, atMs) }
+        else if (byEngine) player.setMediaSource(FileExtractor.source(this, item, v.fileName), atMs) else player.setMediaItem(item, atMs)
         player.setPlaybackSpeed(shown.speed)
         player.prepare()
         player.playWhenReady = play
@@ -243,17 +298,25 @@ class VideoPlayerActivity : ComponentActivity() {
 
         override fun onPlayerError(error: PlaybackException) {
             Log.w("AurixVideos", "can't play ${video?.fileName}: ${error.errorCodeName}", error)
-            val problem = VideoProblems.of(error.errorCode)
+            val problem = VideoProblems.of(error.errorCode).let { if (video?.online != null && it != VideoProblem.NO_DECODER) VideoProblem.ONLINE else it }
+            val causes = generateSequence(error.cause) { it.cause }.take(8).toList()
+            if (problem == VideoProblem.ONLINE) {
+                // It went on air since the list was made; or its link ran out or was turned away: a new one, once.
+                val live = causes.any { it is LiveStreamException } && !onAir
+                if (live || !askedAgain) { if (live) { onAir = true; shown = shown.copy(live = true) } else askedAgain = true; prepare(player.currentPosition, player.playWhenReady); return }
+            }
             // What Media3 can't read, and what the phone can't decode after all, is the engine's: from the same place on.
             val again = NativeVideo.available && when (problem) {
                 VideoProblem.DAMAGED -> !byEngine.also { byEngine = true }
                 VideoProblem.NO_DECODER -> !renderers.picturesByEngine.also { renderers.picturesByEngine = true }
-                VideoProblem.GONE -> false
+                VideoProblem.GONE, VideoProblem.ONLINE -> false
             }
             if (again) { prepare(player.currentPosition, player.playWhenReady); return }
             keepPlace()
             val format = (error as? androidx.media3.exoplayer.ExoPlaybackException)?.rendererFormat
-            shown = shown.copy(problem = problem, undecoded = format?.let { VideoProblems.name(it.sampleMimeType) }, buffering = false, playing = false)
+            shown = shown.copy(problem = problem, undecoded = format?.let { VideoProblems.name(it.sampleMimeType) }, buffering = false, playing = false,
+                // Why YouTube won't play it, in its own words, where it says.
+                said = causes.filterIsInstance<SongStreamException>().firstOrNull()?.message)
         }
 
         override fun onTracksChanged(tracks: Tracks) {
@@ -261,7 +324,7 @@ class VideoPlayerActivity : ComponentActivity() {
             val picture = missing(C.TRACK_TYPE_VIDEO); val noise = missing(C.TRACK_TYPE_AUDIO)
             val nothing = tracks.groups.isNotEmpty() && tracks.groups.none { (it.type == C.TRACK_TYPE_VIDEO || it.type == C.TRACK_TYPE_AUDIO) && it.isSupported }
             shown = shown.copy(
-                subtitles = choices(tracks, C.TRACK_TYPE_TEXT), sounds = choices(tracks, C.TRACK_TYPE_AUDIO),
+                subtitles = choices(tracks, C.TRACK_TYPE_TEXT) + captions(), sounds = choices(tracks, C.TRACK_TYPE_AUDIO),
                 undecoded = listOfNotNull(picture, noise).takeIf { it.isNotEmpty() }?.joinToString(", ") { VideoProblems.name(it.sampleMimeType) },
                 problem = if (nothing) VideoProblem.NO_DECODER else shown.problem,
             )
@@ -300,6 +363,9 @@ class VideoPlayerActivity : ComponentActivity() {
             requestedOrientation = if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT else ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         },
         float = { float() },
+        setHeight = { h -> height = h; shown = shown.copy(height = h); prepare(player.currentPosition, player.playWhenReady) },
+        again = { askedAgain = false; shown = shown.copy(problem = null, said = null, buffering = true); prepare(player.currentPosition, play = true) },
+        play = { v -> goOnTo(v) },
         brightness = {
             window.attributes.screenBrightness.takeIf { it >= 0 } ?: runCatching { Settings.System.getInt(contentResolver, Settings.System.SCREEN_BRIGHTNESS) / 255f }.getOrDefault(0.5f).coerceIn(0f, 1f)
         },
@@ -309,14 +375,28 @@ class VideoPlayerActivity : ComponentActivity() {
         setVolume = { v -> runCatching { sound.setStreamVolume(AudioManager.STREAM_MUSIC, Math.round(v * sound.getStreamMaxVolume(AudioManager.STREAM_MUSIC)), 0) } },
     )
 
-    private fun step(by: Int) { val list = videos.playlist; list.getOrNull(list.indexOf(video) + by)?.let(::show) }
+    private fun step(by: Int) {
+        val list = videos.playlist
+        val to = list.getOrNull(list.indexOf(video) + by)
+        // After the list's last one: what YouTube has like it.
+        if (to != null) show(to) else if (by > 0) shown.like.firstOrNull()?.let(::goOnTo)
+    }
+
+    /** [v], from what's like the one that plays: the list goes on with it, and Previous comes back. */
+    private fun goOnTo(v: OnlineVideo) {
+        val now = video ?: return
+        val to = PhoneVideo.of(v)
+        videos.playlist = videos.playlist.takeWhile { it != now }.filter { it.key != to.key } + now + to
+        show(to)
+    }
 
     private fun keepPlace() {
         val v = video ?: return
+        if (onAir) return
         // Another one may be on its way in.
         if (player.currentMediaItem?.mediaId != v.key || player.playbackState == Player.STATE_IDLE && player.currentPosition == 0L) return
         val length = player.duration.takeIf { it > 0 } ?: v.durationMs
-        videos.places.save(v.key, if (player.playbackState == Player.STATE_ENDED) length else player.currentPosition, length)
+        videos.places.save(v, if (player.playbackState == Player.STATE_ENDED) length else player.currentPosition, length)
     }
 
     // ---- The floating window
@@ -357,6 +437,17 @@ class VideoPlayerActivity : ComponentActivity() {
 
     companion object {
         private const val EXTRA_ID = "video"
+        private const val EXTRA_TITLE = "title"
+
+        /** How high the viewer wants the picture, while the app runs (null: as the settings say). */
+        private var height: Int? = null
+
+        /** Plays [video] of YouTube's; Previous and Next go through [list], and after it through what's like its last. */
+        fun play(context: Context, video: OnlineVideo, list: List<OnlineVideo>) {
+            val v = PhoneVideo.of(video)
+            context.container.phoneVideos.playlist = list.map(PhoneVideo::of).ifEmpty { listOf(v) }
+            context.startActivity(Intent(context, VideoPlayerActivity::class.java).putExtra(EXTRA_ID, v.id).putExtra(EXTRA_TITLE, video.title).setData(Uri.parse(video.address)))
+        }
 
         /** Opens [video]; Previous and Next go through [list]. */
         fun play(context: Context, video: PhoneVideo, list: List<PhoneVideo>) {

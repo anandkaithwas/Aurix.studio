@@ -5516,4 +5516,19 @@
     <string name="pv_open_file">動画ファイルを開く</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">YouTube全体を検索</string>
+    <string name="ov_news">ニュース</string>
+    <string name="ov_comedy">コメディ</string>
+    <string name="ov_movies">映画</string>
+    <string name="ov_cricket">クリケット</string>
+    <string name="ov_devotional">信仰</string>
+    <string name="ov_cooking">料理</string>
+    <string name="ov_tech">テクノロジー</string>
+    <string name="ov_learning">学習</string>
+    <string name="ov_gaming">ゲーム</string>
+    <string name="ov_views">%1$s回視聴</string>
+    <string name="ov_like_this">似た動画</string>
+    <string name="ov_failed">YouTubeから応答がありません。接続を確認してもう一度お試しください。</string>
+    <string name="ov_none">動画が見つかりません</string>
+    <string name="ov_automatic_captions">%1$s（自動生成）</string>
 </resources>

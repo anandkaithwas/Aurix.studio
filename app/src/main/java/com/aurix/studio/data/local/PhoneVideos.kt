@@ -11,6 +11,7 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.MediaStore
 import android.util.Log
+import com.aurix.studio.data.video.OnlineVideo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -34,17 +35,28 @@ data class PhoneVideo(
     val height: Int,
     /** Seconds. */
     val addedAt: Long,
-    /** Where it is, for one opened by hand: it's in no list of Android's. */
+    /** Where it is, for one opened by hand (it's in no list of Android's) and for one of YouTube's ([OnlineVideo.address]). */
     val address: String? = null,
+    /** One of YouTube's: by whom, its picture, and whether it's on air. */
+    val channel: String = "",
+    val picture: String? = null,
+    val live: Boolean = false,
 ) {
     val uri: Uri get() = address?.let(Uri::parse) ?: ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, id)
-    val title: String get() = fileName.substringBeforeLast('.', fileName).ifBlank { fileName }
+    /** Its id where it's one of YouTube's, not a file. */
+    val online: String? get() = OnlineVideo.idOf(address)
+    val title: String get() = if (online != null) fileName else fileName.substringBeforeLast('.', fileName).ifBlank { fileName }
     /** What its place is kept under: Android gives a deleted file's number to another one some day. */
     val key: String get() = address ?: "$id:$size"
     /** "1080p", by its shorter side; null where Android doesn't know. */
     val quality: String? get() = minOf(width, height).takeIf { it > 0 }?.let { "${it}p" }
 
-    companion object { fun opened(uri: Uri, name: String) = PhoneVideo(-1, name, "", 0, 0, 0, 0, 0, uri.toString()) }
+    companion object {
+        fun opened(uri: Uri, name: String) = PhoneVideo(-1, name, "", 0, 0, 0, 0, 0, uri.toString())
+
+        /** One of YouTube's, for the same player. Its number is its id's, apart from Android's own (which go up from 0). */
+        fun of(v: OnlineVideo) = PhoneVideo(-2L - (v.id.hashCode().toLong() and 0xffffffffL), v.title, "", v.seconds * 1000, 0, 0, 0, v.at, v.address, v.channel, v.picture, v.live)
+    }
 }
 
 /** One folder with videos in it. */

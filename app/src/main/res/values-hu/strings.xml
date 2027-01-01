@@ -5586,4 +5586,19 @@
     <string name="pv_open_file">Videófájl megnyitása</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">Keresés a teljes YouTube-on</string>
+    <string name="ov_news">Hírek</string>
+    <string name="ov_comedy">Humor</string>
+    <string name="ov_movies">Filmek</string>
+    <string name="ov_cricket">Krikett</string>
+    <string name="ov_devotional">Vallási</string>
+    <string name="ov_cooking">Főzés</string>
+    <string name="ov_tech">Technika</string>
+    <string name="ov_learning">Tanulás</string>
+    <string name="ov_gaming">Játékok</string>
+    <string name="ov_views">%1$s megtekintés</string>
+    <string name="ov_like_this">Továbbiak ehhez hasonlóan</string>
+    <string name="ov_failed">A YouTube nem válaszolt. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="ov_none">Nem található videó</string>
+    <string name="ov_automatic_captions">%1$s (automatikus)</string>
 </resources>

@@ -5586,4 +5586,19 @@
     <string name="pv_open_file">باز کردن فایل ویدیو</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">جستجو در تمام YouTube</string>
+    <string name="ov_news">اخبار</string>
+    <string name="ov_comedy">کمدی</string>
+    <string name="ov_movies">فیلم‌ها</string>
+    <string name="ov_cricket">کریکت</string>
+    <string name="ov_devotional">مذهبی</string>
+    <string name="ov_cooking">آشپزی</string>
+    <string name="ov_tech">فناوری</string>
+    <string name="ov_learning">آموزش</string>
+    <string name="ov_gaming">بازی</string>
+    <string name="ov_views">%1$s بازدید</string>
+    <string name="ov_like_this">موارد مشابه</string>
+    <string name="ov_failed">YouTube پاسخ نداد. اتصال را بررسی کنید و دوباره امتحان کنید.</string>
+    <string name="ov_none">ویدیویی پیدا نشد</string>
+    <string name="ov_automatic_captions">%1$s (خودکار)</string>
 </resources>

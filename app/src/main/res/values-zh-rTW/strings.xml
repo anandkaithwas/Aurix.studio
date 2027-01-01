@@ -5516,4 +5516,19 @@
     <string name="pv_open_file">開啟影片檔案</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">搜尋整個 YouTube</string>
+    <string name="ov_news">新聞</string>
+    <string name="ov_comedy">喜劇</string>
+    <string name="ov_movies">電影</string>
+    <string name="ov_cricket">板球</string>
+    <string name="ov_devotional">信仰</string>
+    <string name="ov_cooking">烹飪</string>
+    <string name="ov_tech">科技</string>
+    <string name="ov_learning">學習</string>
+    <string name="ov_gaming">遊戲</string>
+    <string name="ov_views">觀看次數：%1$s</string>
+    <string name="ov_like_this">更多類似影片</string>
+    <string name="ov_failed">YouTube 沒有回應。請檢查連線後再試一次。</string>
+    <string name="ov_none">找不到影片</string>
+    <string name="ov_automatic_captions">%1$s（自動）</string>
 </resources>

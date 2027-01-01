@@ -5656,4 +5656,19 @@
     <string name="pv_open_file">Abrir um ficheiro de vídeo</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">Pesquisar em todo o YouTube</string>
+    <string name="ov_news">Notícias</string>
+    <string name="ov_comedy">Comédia</string>
+    <string name="ov_movies">Filmes</string>
+    <string name="ov_cricket">Críquete</string>
+    <string name="ov_devotional">Devocional</string>
+    <string name="ov_cooking">Culinária</string>
+    <string name="ov_tech">Tecnologia</string>
+    <string name="ov_learning">Aprender</string>
+    <string name="ov_gaming">Jogos</string>
+    <string name="ov_views">%1$s visualizações</string>
+    <string name="ov_like_this">Mais como este</string>
+    <string name="ov_failed">O YouTube não respondeu. Verifique a ligação e tente novamente.</string>
+    <string name="ov_none">Nenhum vídeo encontrado</string>
+    <string name="ov_automatic_captions">%1$s (automático)</string>
 </resources>

@@ -1436,6 +1436,30 @@ class StreamResolver(
     /** The version the listener picked to hear for a song ([com.aurix.studio.data.SongVersions]), or null for its own. */
     @Volatile var versionOf: (String) -> String? = { null }
 
+    /** What a video can be watched in (the video side's player): its pictures' heights, the tallest first. */
+    class Watch(val heights: List<Int>, val live: Boolean)
+
+    /** Blocking. */
+    fun watch(videoId: String): Watch = formats(videoId, forVideo = true).let { f -> Watch(com.aurix.studio.data.video.VideoRules.heights((f.videoOnly.ifEmpty { f.muxed }).map { it.height }), f.live) }
+
+    /** The height watched at where the viewer hasn't picked one: the setting's, and less on mobile data with Data saver. */
+    fun usualHeight(): Int = if (settings.current.dataSaver && isMetered()) minOf(480, settings.current.videoMaxHeight) else settings.current.videoMaxHeight
+
+    /**
+     * The address of [videoId]'s picture at most [maxHeight] high, for the video side's player. Unlike a music video's
+     * ([pickVideo]) the tallest counts first, whatever it's coded in (YouTube has more than 1080 lines only in VP9 and
+     * AV1), then what every phone decodes. Blocking.
+     */
+    fun watchPicture(videoId: String, maxHeight: Int): String {
+        val f = formats(videoId, forVideo = true)
+        if (f.live) throw LiveStreamException(videoId)
+        fun ease(x: Fmt) = when { x.codec?.startsWith("avc") == true -> 3; x.codec?.startsWith("vp") == true || x.mime == "video/webm" && x.codec?.startsWith("av01") != true -> 2; else -> 1 }
+        val all = f.videoOnly.ifEmpty { f.muxed }.filter { it.height > 0 }
+        val best = (all.filter { it.height <= maxHeight }.ifEmpty { listOfNotNull(all.minByOrNull { it.height }) }).maxWithOrNull(compareBy<Fmt> { it.height }.thenBy { ease(it) }.thenBy { it.fps })
+            ?: throw StreamException("No video stream available")
+        return handOut(videoId, f, best.url)
+    }
+
     /** The picture last picked for each music video (its itag, client and length), for the player's diagnostics (#411). */
     private val pictures = ConcurrentHashMap<String, String>()
 

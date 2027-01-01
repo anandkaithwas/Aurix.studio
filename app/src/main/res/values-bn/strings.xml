@@ -5586,4 +5586,19 @@
     <string name="pv_open_file">একটি ভিডিও ফাইল খুলুন</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">পুরো YouTube-এ খুঁজুন</string>
+    <string name="ov_news">খবর</string>
+    <string name="ov_comedy">কমেডি</string>
+    <string name="ov_movies">সিনেমা</string>
+    <string name="ov_cricket">ক্রিকেট</string>
+    <string name="ov_devotional">ভক্তিমূলক</string>
+    <string name="ov_cooking">রান্না</string>
+    <string name="ov_tech">প্রযুক্তি</string>
+    <string name="ov_learning">শিক্ষা</string>
+    <string name="ov_gaming">গেমিং</string>
+    <string name="ov_views">%1$s ভিউ</string>
+    <string name="ov_like_this">এরকম আরও</string>
+    <string name="ov_failed">YouTube সাড়া দেয়নি। সংযোগ দেখে আবার চেষ্টা করুন।</string>
+    <string name="ov_none">কোনো ভিডিও পাওয়া যায়নি</string>
+    <string name="ov_automatic_captions">%1$s (স্বয়ংক্রিয়)</string>
 </resources>

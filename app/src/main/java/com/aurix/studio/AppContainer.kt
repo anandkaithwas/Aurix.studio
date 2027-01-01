@@ -526,6 +526,10 @@ class AppContainer(val app: Application) {
     }
     /** The videos on the phone; nothing is read until the video side asks. */
     val phoneVideos by lazy { com.aurix.studio.data.local.PhoneVideos(app, scope) }
+    /** All of YouTube's videos, for the video side; nothing is asked until it's opened. */
+    val onlineVideos by lazy {
+        com.aurix.studio.data.video.OnlineVideos(com.aurix.studio.data.video.NewPipeVideos { streams }, CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate), com.aurix.studio.data.video.OnlineVideos.KeptRecents(app))
+    }
     val losslessSync by lazy { com.aurix.studio.download.LosslessSync(app, this) }
     // Started only after localLossless exists: a launch from an earlier init block can run on a
     // background thread before this property is assigned.
@@ -1185,6 +1189,28 @@ class AppContainer(val app: Application) {
     private fun resolveVideoUrl(id: String): android.net.Uri {
         val s = try { streams.resolve(id, withVideo = true) } catch (e: Exception) { throw com.aurix.studio.data.stream.SongStreamException(id, e.message ?: tr(R.string.couldn_t_resolve_stream), e) }
         return android.net.Uri.parse(s.videoUrl ?: throw com.aurix.studio.data.stream.SongStreamException(id, "No video stream available"))
+    }
+
+    /**
+     * The video side's YouTube videos ([com.aurix.studio.data.video.OnlineVideo.address]): `prism://watch/<id>/picture?h=<lines>` and
+     * `prism://watch/<id>/sound`. Streamed and never cached, and nothing of the songs' own (versions, downloads) plays into it.
+     */
+    fun watchDataSourceFactory(): DataSource.Factory {
+        val http = OkHttpDataSource.Factory(streamHttp)
+        val upstream = DataSource.Factory { ForgetOnForbidden(http.createDataSource()) { id, code -> streams.invalidate(id, refused = code == 403) } }
+        return ResolvingDataSource.Factory(upstream) { spec ->
+            val id = spec.uri.pathSegments.firstOrNull()
+            if (spec.uri.scheme != "prism" || id == null) spec
+            else {
+                val url = try {
+                    if (spec.uri.lastPathSegment == "sound") streams.resolve(id, withVideo = true).audioUrl
+                    else streams.watchPicture(id, spec.uri.getQueryParameter("h")?.toIntOrNull() ?: streams.usualHeight())
+                } catch (e: com.aurix.studio.data.stream.LiveStreamException) { throw e } catch (e: Exception) {
+                    throw com.aurix.studio.data.stream.SongStreamException(id, e.message ?: tr(R.string.couldn_t_resolve_stream), e)
+                }
+                spec.buildUpon().setUri(url).setKey(id).build()
+            }
+        }
     }
 
     /**

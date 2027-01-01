@@ -5726,4 +5726,19 @@
     <string name="pv_open_file">Відкрити відеофайл</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">Пошук у всьому YouTube</string>
+    <string name="ov_news">Новини</string>
+    <string name="ov_comedy">Гумор</string>
+    <string name="ov_movies">Фільми</string>
+    <string name="ov_cricket">Крикет</string>
+    <string name="ov_devotional">Духовне</string>
+    <string name="ov_cooking">Кулінарія</string>
+    <string name="ov_tech">Техніка</string>
+    <string name="ov_learning">Навчання</string>
+    <string name="ov_gaming">Ігри</string>
+    <string name="ov_views">Перегляди: %1$s</string>
+    <string name="ov_like_this">Більше схожих</string>
+    <string name="ov_failed">YouTube не відповів. Перевірте з’єднання й спробуйте ще раз.</string>
+    <string name="ov_none">Відео не знайдено</string>
+    <string name="ov_automatic_captions">%1$s (автоматично)</string>
 </resources>

@@ -5656,4 +5656,19 @@
     <string name="pv_open_file">פתיחת קובץ וידאו</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">חיפוש בכל YouTube</string>
+    <string name="ov_news">חדשות</string>
+    <string name="ov_comedy">קומדיה</string>
+    <string name="ov_movies">סרטים</string>
+    <string name="ov_cricket">קריקט</string>
+    <string name="ov_devotional">רוחני</string>
+    <string name="ov_cooking">בישול</string>
+    <string name="ov_tech">טכנולוגיה</string>
+    <string name="ov_learning">לימוד</string>
+    <string name="ov_gaming">גיימינג</string>
+    <string name="ov_views">%1$s צפיות</string>
+    <string name="ov_like_this">עוד כאלה</string>
+    <string name="ov_failed">YouTube לא הגיב. בדקו את החיבור ונסו שוב.</string>
+    <string name="ov_none">לא נמצאו סרטונים</string>
+    <string name="ov_automatic_captions">%1$s (אוטומטי)</string>
 </resources>

@@ -5866,4 +5866,19 @@
     <string name="pv_open_file">فتح ملف فيديو</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">ابحث في كل YouTube</string>
+    <string name="ov_news">الأخبار</string>
+    <string name="ov_comedy">كوميديا</string>
+    <string name="ov_movies">أفلام</string>
+    <string name="ov_cricket">كريكيت</string>
+    <string name="ov_devotional">روحانيات</string>
+    <string name="ov_cooking">طبخ</string>
+    <string name="ov_tech">تقنية</string>
+    <string name="ov_learning">تعلّم</string>
+    <string name="ov_gaming">ألعاب</string>
+    <string name="ov_views">%1$s مشاهدة</string>
+    <string name="ov_like_this">المزيد من هذا النوع</string>
+    <string name="ov_failed">لم يستجب YouTube. تحقق من الاتصال وحاول مجددًا.</string>
+    <string name="ov_none">لم يُعثر على فيديوهات</string>
+    <string name="ov_automatic_captions">%1$s (تلقائي)</string>
 </resources>

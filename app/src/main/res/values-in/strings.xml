@@ -5516,4 +5516,19 @@
     <string name="pv_open_file">Buka file video</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">Cari di seluruh YouTube</string>
+    <string name="ov_news">Berita</string>
+    <string name="ov_comedy">Komedi</string>
+    <string name="ov_movies">Film</string>
+    <string name="ov_cricket">Kriket</string>
+    <string name="ov_devotional">Rohani</string>
+    <string name="ov_cooking">Memasak</string>
+    <string name="ov_tech">Teknologi</string>
+    <string name="ov_learning">Belajar</string>
+    <string name="ov_gaming">Game</string>
+    <string name="ov_views">%1$s kali ditonton</string>
+    <string name="ov_like_this">Lainnya seperti ini</string>
+    <string name="ov_failed">YouTube tidak menjawab. Periksa koneksi dan coba lagi.</string>
+    <string name="ov_none">Tidak ada video ditemukan</string>
+    <string name="ov_automatic_captions">%1$s (otomatis)</string>
 </resources>

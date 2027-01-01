@@ -5586,4 +5586,19 @@
     <string name="pv_open_file">Öppna en videofil</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">Sök på hela YouTube</string>
+    <string name="ov_news">Nyheter</string>
+    <string name="ov_comedy">Komedi</string>
+    <string name="ov_movies">Filmer</string>
+    <string name="ov_cricket">Cricket</string>
+    <string name="ov_devotional">Andligt</string>
+    <string name="ov_cooking">Matlagning</string>
+    <string name="ov_tech">Teknik</string>
+    <string name="ov_learning">Lärande</string>
+    <string name="ov_gaming">Spel</string>
+    <string name="ov_views">%1$s visningar</string>
+    <string name="ov_like_this">Mer som detta</string>
+    <string name="ov_failed">YouTube svarade inte. Kontrollera anslutningen och försök igen.</string>
+    <string name="ov_none">Inga videor hittades</string>
+    <string name="ov_automatic_captions">%1$s (automatiskt)</string>
 </resources>

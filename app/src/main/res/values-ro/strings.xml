@@ -5656,4 +5656,19 @@
     <string name="pv_open_file">Deschide un fișier video</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">Caută în tot YouTube</string>
+    <string name="ov_news">Știri</string>
+    <string name="ov_comedy">Comedie</string>
+    <string name="ov_movies">Filme</string>
+    <string name="ov_cricket">Cricket</string>
+    <string name="ov_devotional">Religios</string>
+    <string name="ov_cooking">Gătit</string>
+    <string name="ov_tech">Tehnologie</string>
+    <string name="ov_learning">Învățare</string>
+    <string name="ov_gaming">Jocuri</string>
+    <string name="ov_views">%1$s vizualizări</string>
+    <string name="ov_like_this">Mai multe ca acesta</string>
+    <string name="ov_failed">YouTube nu a răspuns. Verifică conexiunea și încearcă din nou.</string>
+    <string name="ov_none">Niciun videoclip găsit</string>
+    <string name="ov_automatic_captions">%1$s (automat)</string>
 </resources>

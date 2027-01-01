@@ -5586,4 +5586,19 @@
     <string name="pv_open_file">वीडियो फ़ाइल खोलें</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">पूरे YouTube में खोजें</string>
+    <string name="ov_news">समाचार</string>
+    <string name="ov_comedy">कॉमेडी</string>
+    <string name="ov_movies">फ़िल्में</string>
+    <string name="ov_cricket">क्रिकेट</string>
+    <string name="ov_devotional">भक्ति</string>
+    <string name="ov_cooking">खाना बनाना</string>
+    <string name="ov_tech">टेक</string>
+    <string name="ov_learning">सीखें</string>
+    <string name="ov_gaming">गेमिंग</string>
+    <string name="ov_views">%1$s बार देखा गया</string>
+    <string name="ov_like_this">ऐसे और वीडियो</string>
+    <string name="ov_failed">YouTube से जवाब नहीं मिला। कनेक्शन देखकर फिर कोशिश करें।</string>
+    <string name="ov_none">कोई वीडियो नहीं मिला</string>
+    <string name="ov_automatic_captions">%1$s (अपने-आप बने)</string>
 </resources>

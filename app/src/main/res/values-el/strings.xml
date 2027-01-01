@@ -5586,4 +5586,19 @@
     <string name="pv_open_file">Άνοιγμα αρχείου βίντεο</string>
     <string name="ffmpeg">FFmpeg</string>
     <string name="lgpl_2_1_or_later">LGPL-2.1-or-later</string>
+    <string name="ov_search">Αναζήτηση σε όλο το YouTube</string>
+    <string name="ov_news">Ειδήσεις</string>
+    <string name="ov_comedy">Κωμωδία</string>
+    <string name="ov_movies">Ταινίες</string>
+    <string name="ov_cricket">Κρίκετ</string>
+    <string name="ov_devotional">Θρησκευτικά</string>
+    <string name="ov_cooking">Μαγειρική</string>
+    <string name="ov_tech">Τεχνολογία</string>
+    <string name="ov_learning">Μάθηση</string>
+    <string name="ov_gaming">Παιχνίδια</string>
+    <string name="ov_views">%1$s προβολές</string>
+    <string name="ov_like_this">Περισσότερα παρόμοια</string>
+    <string name="ov_failed">Το YouTube δεν απάντησε. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.</string>
+    <string name="ov_none">Δεν βρέθηκαν βίντεο</string>
+    <string name="ov_automatic_captions">%1$s (αυτόματα)</string>
 </resources>

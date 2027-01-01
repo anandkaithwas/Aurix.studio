@@ -19,6 +19,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -33,9 +34,15 @@ import com.aurix.studio.data.local.VideoAccess
 import com.aurix.studio.data.local.VideoPlaces
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.data.prefs.ThemeMode
+import com.aurix.studio.data.video.OnlineVideo
+import com.aurix.studio.data.video.VideoFeed
+import com.aurix.studio.data.video.VideoKind
 import androidx.navigation.compose.rememberNavController
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Navigator
+import com.aurix.studio.ui.screens.OnlineActions
+import com.aurix.studio.ui.screens.OnlineState
+import com.aurix.studio.ui.screens.OnlineVideosContent
 import com.aurix.studio.ui.screens.PhoneVideosActions
 import com.aurix.studio.ui.screens.PhoneVideosContent
 import com.aurix.studio.ui.screens.PhoneVideosState
@@ -189,4 +196,87 @@ class PhoneVideosScreenTest {
     }
 
     @Test fun whileItOpens() = show("player-opening") { VideoPlayerContent(film.copy(buffering = true), { 0 }, VideoActions()) { } }
+
+    // ---- YouTube, on the same side
+
+    private val online = listOf(
+        OnlineVideo("aaaaaaaaaaa", "आज की बड़ी ख़बरें: देश और दुनिया की पूरी जानकारी एक साथ, सुबह से शाम तक", "Aaj Samachar", seconds = 1_325, views = 1_240_000, age = "3 hours ago"),
+        OnlineVideo("bbbbbbbbbbb", "Live: evening aarti from the ghat", "Kashi Darshan", live = true, views = 8_210),
+        OnlineVideo("ccccccccccc", "Ghar ki dal tadka", "Rasoi", seconds = 412, views = 53_000, age = "2 weeks ago"),
+    )
+
+    @Composable private fun Tube(s: OnlineState, act: OnlineActions = OnlineActions()) = OnlineVideosContent(s, act, 0.dp, {}) { VideoSides(true) {} }
+
+    private val front = OnlineState(VideoFeed(videos = online, ended = true), begun = listOf(online[2] to 0.4f, online[0] to 0.7f))
+
+    @Test fun youTubesFront() {
+        var played: Pair<OnlineVideo, List<OnlineVideo>>? = null; var kind: VideoKind? = null
+        show("youtube") { Tube(front, OnlineActions(play = { v, l -> played = v to l }, kind = { kind = it })) }
+        compose.onNodeWithTag("onlineBegun").assertIsDisplayed()
+        compose.onNodeWithTag("videoKind:COMEDY").performScrollTo().performClick()
+        assertEquals(VideoKind.COMEDY, kind)
+        compose.onNodeWithTag("onlineVideo:aaaaaaaaaaa").performClick()
+        assertEquals(online[0] to online, played)
+    }
+
+    @Test fun youTubesFrontInTheLight() = show("youtube-light", ThemeMode.LIGHT) { Tube(front.copy(begun = emptyList())) }
+
+    @Config(qualifiers = "w320dp-h640dp-xhdpi")
+    @Test fun youTubeOnASmallPhoneWithLargeText() = show("youtube-320-large-text", fontScale = 1.5f) { Tube(front) }
+
+    @Config(qualifiers = "w1000dp-h640dp-land-xhdpi")
+    @Test fun youTubeOnATablet() = show("youtube-tablet") { Tube(front) }
+
+    @Test fun whatWasSearchedForLiesUnderTheField() {
+        var searched: String? = null; var forgotten: String? = null
+        show("youtube-searches") { Tube(front.copy(typing = true, searches = listOf("dal tadka", "ganga aarti live")), OnlineActions(search = { searched = it }, forget = { forgotten = it })) }
+        compose.onNodeWithText("dal tadka").performClick()
+        compose.onNodeWithContentDescription(tr(R.string.remove) + ": ganga aarti live").performClick()
+        assertEquals("dal tadka" to "ganga aarti live", searched to forgotten)
+    }
+
+    @Test fun whatYouTubeSuggests() = show("youtube-suggestions") { Tube(front.copy(typing = true, text = "ganga", suggestions = listOf("ganga aarti", "ganga song", "ganga river documentary in hindi"))) }
+
+    @Test fun whatWasFound() = show("youtube-found") { Tube(OnlineState(VideoFeed(query = "aarti", videos = online, ended = true), text = "aarti")) }
+
+    @Test fun youTubeOnItsWay() = show("youtube-loading") { Tube(OnlineState(VideoFeed())) }
+
+    @Test fun youTubeWithoutAnAnswer() {
+        var again = 0
+        show("youtube-failed") { Tube(OnlineState(VideoFeed(failed = true)), OnlineActions(again = { again++ })) }
+        compose.onNodeWithText(tr(R.string.try_again)).performClick()
+        assertEquals(1, again)
+    }
+
+    @Test fun nothingOfYouTubes() { show("youtube-none") { Tube(OnlineState(VideoFeed(query = "zzz", videos = emptyList()), text = "zzz")) }; compose.onNodeWithText(tr(R.string.ov_none)).assertIsDisplayed() }
+
+    private val tube = film.copy(title = online[0].title, channel = "Aaj Samachar", online = true, heights = listOf(2160, 1080, 720, 360), like = online)
+
+    @Config(qualifiers = "w780dp-h360dp-land-xhdpi")
+    @Test fun aVideoOfYouTubesAndWhatIsLikeIt() {
+        var picked: Int? = null; var next: OnlineVideo? = null
+        show("player-youtube") { VideoPlayerContent(tube, { 60_000 }, VideoActions(setHeight = { picked = it }, play = { next = it })) { Sky() } }
+        compose.onNodeWithTag("videoQuality").performClick()
+        shot("player-quality")
+        compose.onNodeWithText("720p").performScrollTo().performClick()
+        assertEquals(720, picked)
+        compose.onNodeWithTag("videoLike").performClick()
+        shot("player-like")
+        compose.onNodeWithText("Ghar ki dal tadka").performScrollTo().performClick()
+        assertEquals(online[2], next)
+    }
+
+    @Config(qualifiers = "w320dp-h533dp-xhdpi")
+    @Test fun aVideoOfYouTubesOnASmallPhoneWithLargeText() = show("player-youtube-320-large-text", fontScale = 1.5f) { VideoPlayerContent(tube, { 60_000 }, VideoActions()) { Sky() } }
+
+    @Test fun onAirThereIsNoSeeking() = show("player-live") { VideoPlayerContent(tube.copy(live = true, playing = true), { 0 }, VideoActions()) { Sky() } }
+
+    @Config(qualifiers = "w780dp-h360dp-land-xhdpi")
+    @Test fun whenYouTubeDoesNotGiveIt() {
+        var again = 0
+        show("player-youtube-problem") { VideoPlayerContent(tube.copy(problem = VideoProblem.ONLINE, said = "This video is private"), { 0 }, VideoActions(again = { again++ })) { } }
+        compose.onNodeWithText("This video is private").assertIsDisplayed()
+        compose.onNodeWithTag("videoAgain").performClick()
+        assertEquals(1, again)
+    }
 }
