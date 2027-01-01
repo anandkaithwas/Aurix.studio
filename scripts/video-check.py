@@ -199,30 +199,42 @@ for _ in range(3):
 time.sleep(9)
 def switched(name, way):
     """On to [name] by its key: how long until it plays, and what the system said where it doesn't."""
-    adb("logcat", "-c")
     key(way)
+    return started(f"{'on' if way > 0 else 'back'} to {name} without leaving the player", name)
+
+
+def started(what, name, most=30):
     begun = time.time()
     first = None
-    while time.time() - begun < 25:
+    busy = ""
+    while time.time() - begun < most + 10:
         time.sleep(1)
+        if not busy and time.time() - begun > 5:
+            pid = adb("shell", "pidof", PKG).strip()
+            busy = "; ".join(" ".join(l.split()[8:9] + l.split()[11:12]) for l in adb("shell", "top", "-H", "-b", "-n", "1", "-m", "8", "-p", pid).splitlines()[-8:] if len(l.split()) > 11)
         playing, at = place()
         if playing and first is not None and at != first:
             break
         first = at if playing else None
     took = time.time() - begun
-    shot(f"next-{way > 0 and 'on' or 'back'}-{name.replace(' ', '-').lower()}")
-    if not said(playing and took < 15, f"{'on' if way > 0 else 'back'} to {name} without leaving the player: after {took:.0f} s ({at} ms)"):
-        log = adb("logcat", "-d", "-v", "time")
-        print("\n".join(l[:220] for l in log.splitlines() if re.search(r"AurixVideos|ExoPlayer|MediaCodec|CCodec|BufferQueue|EGL|Codec2|native_window", l))[-9000:])
+    shot(f"start-{name.replace(' ', '-').lower()}")
+    said(playing and took < most, f"{what}: after {took:.0f} s ({at} ms); busy at 5 s: {busy}")
     time.sleep(5)
+    return took
 
 
 for name in ("Old Xvid", "Two voices", "VP9 clip", "Windows"):
     switched(name, 86)
 for name in ("VP9 clip", "Two voices", "Old Xvid"):
     switched(name, -86)
-for name in ("Two voices", "VP9 clip", "Windows"):
-    switched(name, 86)
+# The same film from the same kind of place, switched to and opened afresh: an emulator goes slowly from the key frame before
+# to where it was left, and switching must not make it slower.
+by_key = switched("Two voices", 86)
+adb("shell", "input", "keyevent", "KEYCODE_BACK")
+time.sleep(4)
+tap("Two voices", 15)
+afresh = started("the same film opened afresh", "Two voices")
+said(by_key < afresh + 8, f"switching takes no longer than opening: {by_key:.0f} s and {afresh:.0f} s")
 adb("shell", "input", "keyevent", "KEYCODE_BACK")
 time.sleep(3)
 for _ in range(2):
