@@ -204,6 +204,8 @@ floating glass pills or pastel tiles.
 - A new library needs a GPL-compatible licence and an entry in `ui/screens/LicensesPage.kt`.
 - No tracking or analytics. Never send the YouTube session to another service.
 - Never change the application ID or the signing key: installed apps could no longer update.
+- A release: raise `versionCode` and `versionName`, name the changelog's section `## Aurix.Studio <version>`, then the owner runs "Build &
+  Release Aurix.Studio APK" on GitHub with Publish ticked. It checks the signature and never replaces a version that's out.
 
 ## Finishing a change
 
