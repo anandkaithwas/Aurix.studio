@@ -2,6 +2,7 @@ package com.aurix.studio.playback.stem
 
 import com.aurix.studio.playback.BeatClock
 import com.aurix.studio.playback.DjMoves
+import com.aurix.studio.playback.PhraseMap
 import kotlin.math.abs
 import kotlin.math.ln
 import kotlin.math.roundToLong
@@ -55,21 +56,26 @@ class DeckTimeline private constructor(
         /**
          * The time plan for leaving [ending] at about [leaveMs] for [next], whose part to play starts at [comeInMs]: over
          * [wanted] beats (half as many where that's too long). The next song's own part starts as the mix ends, if it has
-         * enough before it to be mixed in under. Null when either song is too short for it.
+         * enough before it to be mixed in under. [endingLines], [nextLines]: where each song's musical lines start; clear in
+         * both or either, the mix ends where a line of the one ends and its part of the other begins. Null when either song is
+         * too short for it.
          */
-        fun of(ending: BeatClock?, leaveMs: Double, endingLengthMs: Double, next: BeatClock?, comeInMs: Double, nextLengthMs: Double, wanted: Int): DeckTimeline? {
+        fun of(ending: BeatClock?, leaveMs: Double, endingLengthMs: Double, next: BeatClock?, comeInMs: Double, nextLengthMs: Double, wanted: Int, endingLines: PhraseMap? = null, nextLines: PhraseMap? = null): DeckTimeline? {
             val b = next?.takeIf { it.trustOver(comeInMs, comeInMs + LONGEST_MS) >= BeatClock.TRUSTED }
             // Where the ending song's beat isn't clear just there (a break, a held note), a little sooner may do: better a
             // few bars less of it than two songs that only pass each other.
             val made = (if (ending != null && b != null) SOONER.firstNotNullOfOrNull { sooner ->
                 val leave = leaveMs - sooner
                 if (ending.trustOver(leave - LONGEST_MS, leave) < BeatClock.TRUSTED) null
-                else together(ending, leave, endingLengthMs, b, comeInMs, wanted)?.takeIf { it.startMs >= 0 }
+                else {
+                    fun on(a: PhraseMap?, c: PhraseMap?) = together(ending, leave, endingLengthMs, b, comeInMs, wanted, a, c)?.takeIf { it.startMs >= 0 && it.nextAt(0.0) >= 0 }
+                    on(endingLines?.takeIf { it.sure }, nextLines?.takeIf { it.sure }) ?: on(null, null)
+                }
             } else null) ?: apart(ending, leaveMs, endingLengthMs, next, comeInMs)
             return made?.takeIf { it.startMs >= 0 && it.nextAt(0.0) >= 0 && it.startMs + it.totalMs + 500 <= endingLengthMs && it.nextAt(it.totalMs) + 15_000 <= nextLengthMs }
         }
 
-        private fun together(a: BeatClock, leaveMs: Double, lengthMs: Double, b: BeatClock, comeInMs: Double, wanted: Int): DeckTimeline? {
+        private fun together(a: BeatClock, leaveMs: Double, lengthMs: Double, b: BeatClock, comeInMs: Double, wanted: Int, aLines: PhraseMap?, bLines: PhraseMap?): DeckTimeline? {
             val period = a.periodAt(leaveMs - LONGEST_MS / 2)
             val own = b.periodAt(comeInMs)
             // Beats of the next song to one of the ending song's: a song counted at half or double the speed goes along too.
@@ -78,10 +84,14 @@ class DeckTimeline private constructor(
             var n = wanted
             while (n * period > LONGEST_MS && n > 8) n /= 2
             var start = a.beatAt(a.barAt(leaveMs - n * period))
+            // Over where a line of the ending song is, when one is within three bars before.
+            var back = BeatClock.BAR
+            aLines?.startAt(leaveMs)?.let { a.beatAt(it) - n }?.takeIf { start - it in -0.5..12.5 }?.let { start = Math.rint(it); back = PhraseMap.BEATS }
             // On bar lines both: the ending song's, and the next one's so that its part starts as the mix is over.
             // (The ending song plays on underneath till the player takes over, so it can't be over before.)
-            while (a.timeOf(start + n + EASE_BEATS * 1.15) + OWN_MS + 1_000 > lengthMs && start >= BeatClock.BAR) start -= BeatClock.BAR
-            val drop = b.beatAt(b.barAt(comeInMs, near = true))
+            while (a.timeOf(start + n + EASE_BEATS * 1.15) + OWN_MS + 1_000 > lengthMs && start >= back) start -= back
+            val bar = b.beatAt(b.barAt(comeInMs, near = true))
+            val drop = bLines?.startAt(comeInMs, near = true)?.let { Math.rint(b.beatAt(it)) }?.takeIf { it >= 0 && abs(it - bar) <= PhraseMap.BEATS / 2 } ?: bar
             val from = if (b.timeOf(drop - n * per) >= 0) drop - n * per else drop
             val zero = a.timeOf(start)
             val beats = DoubleArray(n + 1) { a.timeOf(start + it) - zero }

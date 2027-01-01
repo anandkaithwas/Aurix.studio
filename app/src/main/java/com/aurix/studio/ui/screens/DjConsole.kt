@@ -84,7 +84,15 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** What's been read of a song: its tempo and its key on the Camelot wheel ("8A"). Null: not read, or not clear. */
-data class DjReading(val bpm: Int? = null, val key: String? = null)
+data class DjReading(val bpm: Int? = null, val key: String? = null, /** From 1, calm, to 10. */ val energy: Int? = null) {
+    /** Whether the two keys go together; null when either isn't known. */
+    fun goesWith(o: DjReading): Boolean? {
+        val a = key ?: return null; val b = o.key ?: return null
+        val apart = Math.floorMod((a.dropLast(1).toIntOrNull() ?: return null) - (b.dropLast(1).toIntOrNull() ?: return null), 12)
+        // On the Camelot wheel: the same hour, or the next one on the same ring.
+        return apart == 0 || (apart == 1 || apart == 11) && a.last() == b.last()
+    }
+}
 
 /**
  * The console's moving parts. The lambdas are read while drawing only, so a moving needle or lamp redraws itself and
@@ -100,6 +108,8 @@ class DjLive(
     val played: () -> Float = { 0f },
     /** How loud each layer is while the decks mix two songs: the left deck's vocals, melody, music and rhythm, then the right one's. Null: they aren't. */
     val layers: () -> FloatArray? = { null },
+    /** Where in the song playing it's heard (ms). */
+    val placeMs: () -> Long = { 0L },
 )
 
 /**

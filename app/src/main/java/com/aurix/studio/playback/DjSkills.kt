@@ -62,6 +62,8 @@ class DjAdvice(
     val playMs: Long? = null,
     /** [DjTask.EXCERPT]: play whole phrases, so the song is left where one ends. */
     val wholePhrases: Boolean = false,
+    /** Where lines of both songs can be told, one ends as the other begins. */
+    val onPhrase: Boolean = false,
 )
 
 /**
@@ -117,6 +119,11 @@ enum class DjSkill(val lesson: String, val tasks: Set<DjTask>, internal val teac
 
     // ---- Mixing
 
+    MEET_ON_THE_PHRASE(
+        "Bring the next song in where a line of it begins, as a line of the old one ends. On the beat but off the phrase still sounds like a mistake.",
+        setOf(DjTask.HAND_OVER, DjTask.LAYERS),
+        { s -> if (s.ending.bpm != null && s.next.bpm != null) DjAdvice(onPhrase = true) else null },
+    ),
     LIFT_QUICKLY(
         "Going up, be quick: a harder song brought in slowly spends its power under the old one.",
         setOf(DjTask.HAND_OVER, DjTask.LAYERS),
@@ -170,7 +177,7 @@ private fun turn(a: Double?, b: Double?): Double? {
 /** What the skills that had something to say come to together, and which they were ([skills]: also for the diagnostics). */
 class DjCall(
     val skills: List<DjSkill> = emptyList(), val cost: Double = 0.0, val hurry: Boolean = false, val linger: Boolean = false,
-    val sweep: Boolean = false, val sounds: Float = 1f, val playMs: Long? = null, val wholePhrases: Boolean = false,
+    val sweep: Boolean = false, val sounds: Float = 1f, val playMs: Long? = null, val wholePhrases: Boolean = false, val onPhrase: Boolean = false,
 ) {
     /** How many beats the mix takes, [usual] ones where nothing else is said: in whole bars, and never past [mostMs] at [beatMs] a beat. */
     fun beats(usual: Int, beatMs: Double?, mostMs: Double): Int = when {
@@ -204,17 +211,17 @@ object DjSkillBook {
 
     fun ask(task: DjTask, scene: DjScene): DjCall {
         var used: ArrayList<DjSkill>? = null
-        var cost = 0.0; var hurry = false; var linger = false; var sweep = false; var sounds = 1f; var play: Long? = null; var phrases = false
+        var cost = 0.0; var hurry = false; var linger = false; var sweep = false; var sounds = 1f; var play: Long? = null; var phrases = false; var line = false
         for (skill in skillsFor(task)) {
             val a = skill.teach(scene) ?: continue
             (used ?: ArrayList<DjSkill>().also { used = it }) += skill
             cost += a.cost
-            hurry = hurry || a.hurry; linger = linger || a.linger; sweep = sweep || a.sweep; phrases = phrases || a.wholePhrases
+            hurry = hurry || a.hurry; linger = linger || a.linger; sweep = sweep || a.sweep; phrases = phrases || a.wholePhrases; line = line || a.onPhrase
             // The most careful of them is listened to.
             sounds = minOf(sounds, a.sounds)
             play = a.playMs ?: play
         }
         // A reason to be brief counts for more than one to stay.
-        return used?.let { DjCall(it, cost, hurry, linger && !hurry, sweep, sounds, play, phrases) } ?: DjCall.USUAL
+        return used?.let { DjCall(it, cost, hurry, linger && !hurry, sweep, sounds, play, phrases, line) } ?: DjCall.USUAL
     }
 }

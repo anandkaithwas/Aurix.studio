@@ -18,6 +18,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- Recording an AI DJ mix (only when asked for; Android asks each time): this app's own sound, nothing else's. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
      Blend: scanning a friend's code (asked for only then). Phones without a camera can still paste one. 
     <uses-permission android:name="android.permission.CAMERA" />
@@ -261,6 +263,16 @@
 
          The playback service, once per app icon (Android Auto shows the media service's icon); only the one for the
              chosen icon is enabled (PlaybackServices.target). 
+        <activity
+            android:name=".record.MixRecordAskActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <service
+            android:name=".record.MixRecordService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
         <service
             android:name=".playback.PlaybackService"
             android:exported="true"

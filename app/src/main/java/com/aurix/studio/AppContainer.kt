@@ -727,6 +727,8 @@ class AppContainer(val app: Application) {
     /** The AI DJ and Mashup may fetch songs to read their key and tempo now: on Wi-Fi, or on mobile data where that's chosen (the AI DJ's page). */
     fun djMayRead(): Boolean = network.online.value && (settings.current.djOnCellular || !network.metered.value)
     val dj = com.aurix.studio.playback.DjMode()
+    val djCues by lazy { com.aurix.studio.data.DjCues(app) }
+    val mixRecorder by lazy { com.aurix.studio.record.MixRecorder(app) }
     /** Queues moved on from, to go back to. */
     val queueRack by lazy { com.aurix.studio.playback.QueueRack(java.io.File(app.filesDir, "queues"), scope) }
     /** Suggestions in Hindi, Punjabi, Bhojpuri and Haryanvi only; everything else by searching. */

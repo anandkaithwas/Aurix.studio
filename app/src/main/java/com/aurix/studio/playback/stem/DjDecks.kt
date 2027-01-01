@@ -13,6 +13,7 @@ import com.aurix.studio.playback.DjSegment
 import com.aurix.studio.playback.DjSkillBook
 import com.aurix.studio.playback.DjTask
 import com.aurix.studio.playback.MixMoves
+import com.aurix.studio.playback.PhraseMap
 import com.aurix.studio.playback.mashup.Stretch
 import com.aurix.studio.playback.sing.PcmDecoder
 import kotlinx.coroutines.CancellationException
@@ -229,9 +230,11 @@ class DjDecks(private val c: AppContainer, private val scope: CoroutineScope, /*
             // The mood says how it mixes; what a DJ knows of two songs like these, how long and how loudly.
             val call = DjSkillBook.ask(DjTask.LAYERS, DjScene(mood, c.settings.current.djFlow, asDeck(a.id), asDeck(b.id)))
             val beats = call.beats(DjRecipe.beats(mood), clockA?.periodAt(leave - DeckTimeline.LONGEST_MS / 2), DeckTimeline.LONGEST_MS).coerceAtLeast(DjRecipe.least(mood))
+            val clockB = BeatClock.of(c.waves.beats(b.id), tb)
             val time = DeckTimeline.of(
-                clockA, leave, lengthA, BeatClock.of(c.waves.beats(b.id), tb),
+                clockA, leave, lengthA, clockB,
                 (comes?.startMs ?: (tb?.firstSoundMs ?: 0L).coerceIn(0, 10_000)).toDouble(), lengthB, beats,
+                if (call.onPhrase) PhraseMap.of(clockA, c.waves.shape(a.id)) else null, if (call.onPhrase) PhraseMap.of(clockB, c.waves.shape(b.id)) else null,
             ) ?: return@withContext null
             // Unknown keys count as clashing: better no two tunes at once than two that hurt.
             val apart = MixMoves.clash(c.mixTempo.key(a.id), c.mixTempo.key(b.id))

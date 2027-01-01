@@ -386,6 +386,40 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
         service?.endLoop()
     }
 
+    // ------------------------------------------------------------ The AI DJ's pads
+
+    /** Jumps [beats] beats on (or back), so that the beat goes on where it was. False: no clear beat here, or nowhere to go. */
+    suspend fun beatJump(beats: Int): Boolean {
+        val id = _current.value?.id ?: return false
+        val clock = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { beatClock(id) }
+        if (!canLoop() || _current.value?.id != id) return false
+        val to = BeatLoop.jump(clock, position.toDouble(), beats, duration.toDouble()) ?: return false
+        endLoop()
+        seekTo(Math.round(to))
+        return true
+    }
+
+    /** Cue pad [pad]: marks this place (on its beat, where that's clear), or goes to where it was marked. */
+    suspend fun cue(pad: Int) {
+        val id = _current.value?.id ?: return
+        if (!canLoop()) return
+        val kept = c.djCues.of(id).getOrNull(pad)
+        if (kept != null) { endLoop(); seekTo(kept.coerceAtMost((duration - 1_000).coerceAtLeast(0))); return }
+        val here = position.toDouble()
+        val clock = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { beatClock(id) }
+        c.djCues.set(id, pad, Math.round(BeatLoop.onBeat(clock, here)))
+    }
+
+    /** Brings the next song in now. False: there's none, or too little of this one is left. */
+    suspend fun djMixNow(): Boolean = service?.djMixNow() ?: false
+
+    /** The listener's own say in the blend out of the song playing, or ([change] null) back to the AI DJ. */
+    fun djTake(change: ((DjHands) -> DjHands)?) {
+        val id = _current.value?.id ?: return
+        if (change == null) c.dj.letGo() else c.dj.take(id, change)
+        service?.djPlanAgain()
+    }
+
     /** The loop's sound was lost (the listener moved in the song): taken up again from its start when they're still about it. */
     internal fun loopLost(song: Any?) {
         val l = _loop.value ?: return

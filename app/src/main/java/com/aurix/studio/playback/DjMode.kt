@@ -35,10 +35,18 @@ class DjMode {
     val decks: StateFlow<com.aurix.studio.playback.stem.DeckProgress?> = _decks
     internal fun setDecks(p: com.aurix.studio.playback.stem.DeckProgress?) { _decks.value = p }
 
+    private val _hands = MutableStateFlow(DjHands())
+    /** What the listener decides themselves about the song playing and the blend out of it. */
+    val hands: StateFlow<DjHands> = _hands
+    /** [change] to what's decided for [songId]; what was decided for another song is over. */
+    fun take(songId: String, change: (DjHands) -> DjHands) = _hands.update { change(if (it.songId == songId) it else DjHands(songId)).copy(songId = songId) }
+    /** Back to the AI DJ: all of it, or only what was for a song other than [songId]. */
+    fun letGo(songId: String? = null) = _hands.update { if (songId != null && it.songId == songId) it else DjHands() }
+
     fun setOn(v: Boolean) {
         onNow = v
         _on.value = v
-        if (!v) _progress.value = null
+        if (!v) { _progress.value = null; letGo() }
     }
 
     /** Looks at the songs ahead again: what they may be read over has changed. */

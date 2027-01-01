@@ -37,7 +37,7 @@ class DjSkillBookTest {
 
     @Test fun songsThatFitStayInTheMixWhereThereIsRoom() {
         val call = ask(DjTask.LAYERS, SMOOTH, DjDeck(110.0, c, -10.0), DjDeck(111.0, g, -10.5))
-        assertEquals(listOf(DjSkill.LET_IT_RIDE), call.skills)
+        assertEquals(listOf(DjSkill.MEET_ON_THE_PHRASE, DjSkill.LET_IT_RIDE), call.skills)
         assertEquals(48, call.beats(32, 60_000 / 110.0, 27_000.0))
         assertEquals("no room: as usual, never cut in half", 32, call.beats(32, 60_000 / 90.0, 27_000.0))
         assertFalse("a party moves on", ask(DjTask.LAYERS, PARTY, DjDeck(110.0, c, -10.0), DjDeck(111.0, g, -10.5)).linger)
@@ -49,7 +49,7 @@ class DjSkillBookTest {
         val usual = place(100.0, g, DjCall.USUAL)
         assertEquals(Move.BASS_SWAP, usual.move)
         val stretched = ask(DjTask.HAND_OVER, a = DjDeck(100.0, c), b = DjDeck(107.0, g))
-        assertEquals(listOf(DjSkill.SHORT_WHEN_STRETCHED), stretched.skills)
+        assertEquals(listOf(DjSkill.MEET_ON_THE_PHRASE, DjSkill.SHORT_WHEN_STRETCHED), stretched.skills)
         assertEquals("two bars for four", 4_800, place(107.0, g, stretched).lengthMs)
         val thin = ask(DjTask.HAND_OVER, a = DjDeck(100.0, c, bass = 0.5f), b = DjDeck(100.0, g, bass = 0.01f))
         assertEquals(Move.FILTER_OUT, place(100.0, g, thin).move)

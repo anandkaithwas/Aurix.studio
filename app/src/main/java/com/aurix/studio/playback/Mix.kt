@@ -123,6 +123,8 @@ class MixEngine(
     private val deckGain: (from: MediaItem, to: MediaItem) -> Float = { _, _ -> 1f },
     /** How far the DJ personality stretches/cuts automatic blends (1 = as worked out); 1 unless DJ mode is on. */
     private val blendScale: () -> Double = { 1.0 },
+    /** What the listener decided themselves about the song playing and the blend out of it ([DjHands]), in DJ mode. */
+    private val hands: () -> DjHands = { DjHands() },
 ) {
     /** Wakes the loop early (a skip-blend just started: its first steps can't wait out a long idle look). */
     private val wakes = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
@@ -135,8 +137,17 @@ class MixEngine(
 
     /** The song playing is left at its excerpt's end, wherever it started (the set's first song, from its top); gone past that, it plays out. */
     private fun outgoingDjSegment(id: String): DjSegment? {
-        if (!djMode()) return null
+        if (!djMode() || handsOn(id).stay) return null
         return djSegment(id)?.takeIf { main.currentPosition < it.endMs - 1_000L }
+    }
+
+    private fun handsOn(id: String): DjHands = if (djMode()) hands().takeIf { it.songId == id } ?: NO_HANDS else NO_HANDS
+
+    /** The listener wants the blend out of this song otherwise: one still being got ready is planned again. (One that's heard already goes on.) */
+    fun planAgain() {
+        if (phase == Phase.PREPARED || phase == Phase.SYNCING) abort("planned again, as the listener asked", null, again = true)
+        refusal = null
+        wakes.trySend(Unit)
     }
 
     /** The main player at [speed], in the music's key. */
@@ -603,6 +614,8 @@ class MixEngine(
      * ahead with time to get the second player going, at the songs' own speed and key. Null: mixed the plain way.
      */
     private fun deckNext(item: MediaItem): Pair<DeckReady, Int>? {
+        // Made for where and how the AI DJ would have left this song: not for the listener's own way.
+        if (handsOn(item.mediaId).any) return null
         if (!decksOn || !djMode() || main.repeatMode == Player.REPEAT_MODE_ONE || main.playbackParameters.speed != 1f || pitch() != 1f) return null
         val at = main.nextMediaItemIndex.takeIf { it != C.INDEX_UNSET } ?: return null
         val next = main.getMediaItemAt(at)
@@ -749,10 +762,10 @@ class MixEngine(
     private fun djPlan(item: MediaItem, next: MediaItem, toIndex: Int, ending: MixSide, coming: MixSide): Plan? {
         val from = outgoingDjSegment(item.mediaId); val into = djSegment(next.mediaId)
         val call = DjSkillBook.ask(DjTask.HAND_OVER, DjScene(djMood(), ending = asDeck(item.mediaId, ending, (from?.endMs ?: ending.durationMs) - DjMoves.LONGEST_MS), next = asDeck(next.mediaId, coming, into?.startMs ?: 0L)))
-        val pl = DjMoves.place(ending, from, coming, into, recent, call) ?: return null
+        val pl = DjMoves.place(ending, from, coming, into, recent, call, handsOn(item.mediaId)) ?: return null
         val fx = MixMoves.scripts(pl)
         if (mainFx == null && fx.second.ramps.isNotEmpty()) return null
-        val beats = pl.beatMs > 0 && pl.move != Move.ECHO_OUT
+        val beats = pl.beatMs > 0 && pl.move != Move.ECHO_OUT && pl.move != Move.CUT
         return Plan(item.mediaId, next.mediaId, toIndex, pl.startMs, pl.inMs, pl.lengthMs, pl.ratio, beats,
             if (beats) pl.beatMs * pl.ratio else 0.0, move = pl.move, pivot = pl.pivot, fx = fx.takeIf { it.first.ramps.isNotEmpty() || it.second.ramps.isNotEmpty() }, call = call)
     }
@@ -1479,6 +1492,7 @@ class MixEngine(
 
     companion object {
         private const val TAG = "PrismMix"
+        private val NO_HANDS = DjHands()
         /** The decks: when the player takes over before their end, and at the very latest. */
         private const val DECK_SPARE_MS = 1_500L
         private const val DECK_LAST_MS = 300L

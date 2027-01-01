@@ -476,6 +476,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         scope.launch { c.queue.smartOn.collect { on -> if (on) smartAhead() else dropSmartPicks() } }
         // DJ mode: the set is worked out when it's turned on, and again when its energy curve changes.
         scope.launch { c.dj.on.collect { on ->
+            // Its songs are kept at one level (and a song on its own as the listener has it set).
+            applyNormalization()
             if (on) {
                 djAhead()
                 prefetchNext()
@@ -614,6 +616,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             djSegment = { id -> djSegments[id] },
             djMode = { c.dj.onNow },
             djMood = { c.settings.current.djPersonality },
+            hands = { c.dj.hands.value },
             blendScale = { if (c.dj.onNow) c.settings.current.djPersonality.lengthScale else 1.0 },
             decks = { from, to -> djDecks.ready(from, to) },
             buildDeckTail = { shift, decks -> buildTailPlayer(shift, normalizeGainDb, decks = decks) },
@@ -1000,6 +1003,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // Next pressed (or a song picked) before this one had its say: a skip, for recommendations' sake.
         flushPlayTime(skipped = reason == Player.MEDIA_ITEM_TRANSITION_REASON_SEEK)
         applyLiveVideo()
+        // What the listener decided was for the song before.
+        c.dj.letGo(mediaItem?.mediaId)
         val song = mediaItem?.toSong() ?: return
         // Disliked songs are passed over when the queue reaches them on its own (tapping one still plays it), and so are
         // artists the listener doesn't want played when a radio or autoplay brought them (a playlist they picked plays as it is).
@@ -1760,7 +1765,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         // The level picked (A2; -14 LUFS unless changed), and with "Albums as they are" one level for a whole album.
         val target = c.settings.current.sound.normalizeTarget.toFloat()
         return when {
-            !c.settings.current.normalize -> 0f
+            // The AI DJ keeps its songs at one level whatever the setting says: two at once at different levels is no mix.
+            !c.settings.current.normalize && !c.dj.onNow -> 0f
             album != null -> NormalizerProcessor.gainFor(target, album.first, album.second)
             measured != null -> NormalizerProcessor.gainFor(target, measured, id.let { c.mixTempo.peak(it) })
             yt != null -> NormalizerProcessor.gainForYouTube(target, yt, TARGET_LUFS)
@@ -2747,6 +2753,43 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     }
     private var djDecksSoon: kotlinx.coroutines.Job? = null
 
+    /**
+     * "Mix now": the next song comes in as soon as it can, on the next line or bar of this one ([DjHands.startMs]). False:
+     * there's none next, or too little of this one left.
+     */
+    internal suspend fun djMixNow(): Boolean {
+        val id = player.currentMediaItem?.mediaId ?: return false
+        if (!c.dj.onNow || mix.blending || looper.busy || player.nextMediaItemIndex == C.INDEX_UNSET) return false
+        val (clock, phrases) = withContext(Dispatchers.IO) { BeatClock.of(c.waves.beats(id), c.mixTempo.cached(id)).let { it to PhraseMap.of(it, c.waves.shape(id)) } }
+        if (player.currentMediaItem?.mediaId != id) return false
+        val next = player.getMediaItemAt(player.nextMediaItemIndex).mediaId
+        val start = DjHands.startMs(player.currentPosition, clock, phrases)
+        val hands = c.dj.hands.value.takeIf { it.songId == id }
+        val apart = DjSequencer.tempoGap(c.mixTempo.djBpm(id), c.mixTempo.djBpm(next))?.let { it > kotlin.math.ln(1 + DjMoves.MAX_STRETCH) } != false
+        // An echo and a cut go off where they're put; the others need their length after it.
+        val long = when {
+            hands?.move == Move.ECHO_OUT || hands?.move == Move.CUT || clock != null && apart && hands?.move == null -> 20L
+            clock == null || apart -> DjMoves.NO_BEAT_MS
+            else -> Math.round((hands?.beats ?: DjHands.NOW_BEATS) * clock.periodAt(start.toDouble())) + 20
+        }
+        if (start + maxOf(long, 4_000L) > player.duration) return false
+        djSegments[id] = DjSegment(0, start + long, 1.0)
+        djNowFor = id
+        c.dj.take(id) { it.copy(now = true, stay = false) }
+        mix.planAgain()
+        AudioDiagnostics.log("dj", "$id: mix now, asked at ${player.currentPosition} ms, from $start ms")
+        return true
+    }
+
+    /** What's in the listener's hands has changed: the blend coming up is planned by it. */
+    internal fun djPlanAgain() {
+        // "Mix now" taken back: the part that's played is the AI DJ's to pick again.
+        val song = player.currentMediaItem?.toSong()
+        if (song != null && djNowFor == song.id && !c.dj.hands.value.now) { djNowFor = null; djSegments.remove(song.id); scope.launch { keepDjSegment(song); mix.planAgain() } }
+        if (::mix.isInitialized) mix.planAgain()
+    }
+    private var djNowFor: String? = null
+
     /** Gets the decks ready for the song playing and the two after it, once the queue has settled. */
     private fun djDecksAhead() {
         djDecksSoon?.cancel()
@@ -2781,6 +2824,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
      */
     private suspend fun keepDjSegment(song: Song) {
         if (!c.dj.onNow || song.isLive || song.isEpisode || song.isRss) return
+        // "Mix now" says where it's left.
+        if (c.dj.hands.value.let { it.now && it.songId == song.id }) return
         fun playing() = player.currentMediaItem?.mediaId == song.id
         val duration = (song.durationSec * 1000L).takeIf { it > 0 } ?: player.duration.takeIf { playing() && it > 0 } ?: return
         val marker = if (!song.isLocal) runCatching { c.bestParts.automaticMs(song) }.getOrNull() else null

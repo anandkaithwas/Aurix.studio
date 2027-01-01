@@ -103,6 +103,8 @@ data class DjScreenState(
     val personality: com.aurix.studio.playback.DjPersonality = com.aurix.studio.playback.DjPersonality.SMOOTH,
     /** How many of the next songs are split into their layers and ready for the decks (null: none asked for). */
     val decks: com.aurix.studio.playback.stem.DeckProgress? = null,
+    /** The desk under the console: the decks' lanes, and the blend, the pads and the set by hand. */
+    val desk: DjDeskState? = null,
 ) {
     /** Nothing on the decks: the console offers to start instead of its transport. */
     val idle: Boolean get() = current == null
@@ -122,6 +124,7 @@ class DjScreenActions(
     val next: () -> Unit = {},
     val mashup: () -> Unit = {},
     val setPersonality: (com.aurix.studio.playback.DjPersonality) -> Unit = {},
+    val desk: DjDeskActions = DjDeskActions(),
 )
 
 /** The AI DJ's own page: its console ([DjConsole]), what DJ mode is doing, and the whole set to come. */
@@ -190,7 +193,7 @@ fun DjScreen(bottomPadding: Dp) {
     val readings by produceState(emptyMap<String, DjReading>(), current?.id, upcoming, revision) {
         val ids = (listOfNotNull(current?.id, other?.id) + upcoming.map { it.song.id }).distinct()
         value = withContext(Dispatchers.IO) {
-            ids.associateWith { id -> DjReading(c.mixTempo.djBpm(id)?.roundToInt(), c.mixTempo.key(id)?.takeIf { it.sure }?.camelot) }
+            ids.associateWith { id -> DjReading(c.mixTempo.djBpm(id)?.roundToInt(), c.mixTempo.key(id)?.takeIf { it.sure }?.camelot, energyOf(c, id)) }
         }
     }
     val position = rememberPositionState(fast = false)
@@ -209,10 +212,13 @@ fun DjScreen(bottomPadding: Dp) {
             val endingLeft = if (b == null) leftPlays else (player.currentSong.value?.id == b.fromId) == leftPlays
             if (heard == null || endingLeft) heard else heard.copyOfRange(4, 8) + heard.copyOfRange(0, 4)
         },
+        placeMs = { player.position },
     )
+    val (desk, deskActions) = rememberDesk(c, current, other, revision, mood, settings.djFlow, first?.songs.orEmpty(), onFailed = { start = DjStart.FAILED })
     DjScreenContent(
-        DjScreenState(on, progress, settings.djFlow, queue.size, current, playing, upcoming, first?.songs.orEmpty(), first?.title.orEmpty(), start, other, leftPlays, readings, settings.djOnCellular, settings.djPersonality, decks),
+        DjScreenState(on, progress, settings.djFlow, queue.size, current, playing, upcoming, first?.songs.orEmpty(), first?.title.orEmpty(), start, other, leftPlays, readings, settings.djOnCellular, settings.djPersonality, decks, desk),
         DjScreenActions(
+            desk = deskActions,
             // Its switch starts it too: there's no other "on" with nothing queued.
             setOn = { if (it && queue.size < MIN_SET) begin() else player.setDjMode(it) },
             setFlow = { c.settings.setDjFlow(it) },
@@ -265,6 +271,7 @@ internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPaddi
             // From one side of the screen to the other, past the page's own margins.
             DjConsole(s, act, live, Modifier.bleed(PAGE_MARGIN), look)
         }
+        s.desk?.let { d -> item(key = "desk") { DjDesk(s, d, act.desk, live, look, Modifier.bleed(PAGE_MARGIN)) } }
         item(key = "set") { SetControls(s, act, Modifier.padding(horizontal = 8.dp)) }
         item(key = "make") { MakeKeys(act, Modifier.padding(horizontal = 8.dp)) }
         if (!s.idle) item(key = "next") { Heading(tr(R.string.up_next)) }

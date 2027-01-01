@@ -55,6 +55,9 @@ class BeatClock private constructor(private val times: DoubleArray, private val 
         return i + (ms - times[i]) / (times[i + 1] - times[i])
     }
 
+    /** The beat its first bar starts on. */
+    val firstBar: Int get() = bar
+
     fun timeOf(beat: Double): Double {
         val i = floor(beat).toInt().coerceIn(0, times.size - 2)
         return times[i] + (beat - i) * (times[i + 1] - times[i])

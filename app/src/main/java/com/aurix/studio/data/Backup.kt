@@ -384,7 +384,8 @@ class Backup(private val c: AppContainer) {
             put(STORE_DIR, null)
             // The playback diagnostics and crash logs name songs and the account's state; Canvas clips and their index
             // are a cache of videos, fetched again.
-            listOf("diagnostics", "crashes", "canvas_clips", "canvas_index.json").forEach { put(it, null) }
+            // Recorded mixes are hours of sound: kept by saving or sharing each.
+            listOf("diagnostics", "crashes", "canvas_clips", "canvas_index.json", "mixes").forEach { put(it, null) }
             // 1.8.7 §3.2: the music videos' songs as YouTube and Prism's matches paired them, learned again when missing.
             // (The listener's picks go with the Library, download stand-ins with the Downloads, in their own files.)
             put(com.aurix.studio.data.meta.PlaysAs.DIR, null)

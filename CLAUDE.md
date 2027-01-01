@@ -120,6 +120,11 @@ for that reason, and a few depend on timing. Run a failed one again alone before
   singer breathes (`DjRecipe.sung`), levels cross at equal power, and peaks are turned down, never clipped (`DeckMixer`).
 - A crossfade is made for its two songs (`playback/PairBlend.kt`): the listener's curve, evened out for a song's own fade-out or
   quiet intro, and one bass at a time where both have one. The player's bar draws the same (`BlendMark.pair`, `BlendIn.pair`).
+- Lines of music (sixteen beats) are heard from where the song's energy turns (`playback/PhraseMap.kt`); nothing is moved for
+  them where they aren't clear. The AI DJ keeps its songs at one level whatever Normalize says.
+- The desk under the console (`ui/screens/DjDesk.kt`) is the AI DJ by hand: what's picked there (`playback/DjHands.kt`) is for
+  the song playing only and comes before the skills; the decks made ready aren't played then, as they were made for the AI DJ's way.
+- Mix recording (`record/`) is Android's playback capture of this app alone: asked for each time, kept on the phone, never in a backup.
 - A mood is more than a name: its recipe, its speed (`DjPersonality.pace`) and songs of its own (`SuggestLanguages.moodSet`).
 - The app's own Vibes (28 December 2026) are the studio and the places its music comes from: Night Session, Tape Room, Ganga
   Ghat, Sarson, Baraat, Sawan, Mehfil, Akhada and Lights Out (`BuiltInLooks`). Each has its own page, light or dark, accent
