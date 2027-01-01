@@ -107,8 +107,9 @@ internal fun VideoSides(youtube: Boolean, set: (Boolean) -> Unit) {
                     .testTag(if (side) "videoSide:youtube" else "videoSide:phone").padding(horizontal = 8.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(icon, null, Modifier.size(20.dp), tint = ink)
-                Text(tr(label), style = MaterialTheme.typography.labelLarge, color = ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                // Large letters need the picture's room: a word is never cut in two.
+                if (androidx.compose.ui.platform.LocalDensity.current.fontScale < 1.3f) Icon(icon, null, Modifier.size(20.dp), tint = ink)
+                Text(tr(label), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelLarge, color = ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }
