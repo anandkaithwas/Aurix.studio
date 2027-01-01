@@ -2,6 +2,9 @@ package com.aurix.studio
 
 import com.aurix.studio.data.local.PhoneVideo
 import com.aurix.studio.data.local.VideoPlaces
+import com.aurix.studio.data.stream.LiveStreamException
+import com.aurix.studio.data.stream.SongStreamException
+import com.aurix.studio.data.stream.StreamException
 import com.aurix.studio.data.video.OnlineVideo
 import com.aurix.studio.data.video.OnlineVideos
 import com.aurix.studio.data.video.VideoExtras
@@ -10,6 +13,7 @@ import com.aurix.studio.data.video.VideoPage
 import com.aurix.studio.data.video.VideoRules
 import com.aurix.studio.data.video.VideoSource
 import com.aurix.studio.ui.screens.begunOnline
+import com.aurix.studio.ui.video.VideoProblems
 import java.io.IOException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -159,6 +163,14 @@ class OnlineVideosTest {
         source.like = listOf(v("b"))
         videos.becauseOf(listOf("other" to "T"))
         assertNull("too few", videos.because.value)
+    }
+
+    @Test fun whatYouTubeRefusesIsntAskedAgainButTheNetworkIs() {
+        fun refused(e: Throwable) = VideoProblems.refused(generateSequence(e) { it.cause }.toList())
+        assertTrue(refused(SongStreamException("x", "private", StreamException("private"))))
+        assertTrue("it's on air", refused(IOException(LiveStreamException("x"))))
+        assertFalse("the connection", refused(SongStreamException("x", "offline", StreamException("offline", IOException("no route")))))
+        assertFalse(refused(IOException("timeout")))
     }
 
     @Test fun heightsAreOfferedOnceTheTallestFirst() = assertEquals(listOf(2160, 1080, 360), VideoRules.heights(listOf(360, 1080, 1080, 0, 2160)))

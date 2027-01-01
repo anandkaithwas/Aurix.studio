@@ -81,6 +81,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 /** What the player makes of a file it can't play, or can only play in part. */
 internal object VideoProblems {
+    /** YouTube's own answer, not the connection's: asking again right away brings the same. */
+    fun refused(causes: List<Throwable>): Boolean = causes.any { it is LiveStreamException || it is com.aurix.studio.data.stream.StreamException && it.cause !is java.io.IOException }
+
     fun of(code: Int): VideoProblem = when (code) {
         PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND, PlaybackException.ERROR_CODE_IO_NO_PERMISSION -> VideoProblem.GONE
         PlaybackException.ERROR_CODE_DECODER_INIT_FAILED, PlaybackException.ERROR_CODE_DECODER_QUERY_FAILED, PlaybackException.ERROR_CODE_DECODING_FAILED,
@@ -97,6 +100,13 @@ internal object VideoProblems {
         "audio/vnd.dts", "audio/vnd.dts.hd", "audio/vnd.dts.hd;profile=lbr" -> "DTS"
         else -> mime.substringAfter('/').removePrefix("x-aurix-").uppercase()
     }
+}
+
+/** What YouTube refused, or has on air, is refused again: said at once rather than asked four times over. The network's own failures are tried again as usual. */
+@androidx.annotation.OptIn(UnstableApi::class)
+private object AskOnce : androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy() {
+    override fun getRetryDelayMsFor(info: androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy.LoadErrorInfo): Long =
+        if (VideoProblems.refused(generateSequence<Throwable>(info.exception) { it.cause }.take(8).toList())) C.TIME_UNSET else super.getRetryDelayMsFor(info)
 }
 
 /**
@@ -244,7 +254,7 @@ class VideoPlayerActivity : ComponentActivity() {
     /** A video of YouTube's, its picture and its sound each by a link of its own; one on air by its playlist. */
     private fun online(id: String, item: MediaItem): MediaSource {
         if (onAir) return HlsMediaSource.Factory(c.liveDataSourceFactory()).createMediaSource(item.buildUpon().setUri("prism://live/$id").setMimeType(MimeTypes.APPLICATION_M3U8).setSubtitleConfigurations(emptyList()).build())
-        val from = DefaultMediaSourceFactory(c.watchDataSourceFactory())
+        val from = DefaultMediaSourceFactory(c.watchDataSourceFactory()).setLoadErrorHandlingPolicy(AskOnce)
         return MergingMediaSource(
             true, false,
             from.createMediaSource(item.buildUpon().setUri(OnlineVideo.ADDRESS + id + "/picture" + (height?.let { "?h=$it" } ?: "")).build()),
@@ -303,7 +313,7 @@ class VideoPlayerActivity : ComponentActivity() {
             if (problem == VideoProblem.ONLINE) {
                 // It went on air since the list was made; or its link ran out or was turned away: a new one, once.
                 val live = causes.any { it is LiveStreamException } && !onAir
-                if (live || !askedAgain) { if (live) { onAir = true; shown = shown.copy(live = true) } else askedAgain = true; prepare(player.currentPosition, player.playWhenReady); return }
+                if (live || !askedAgain && !VideoProblems.refused(causes)) { if (live) { onAir = true; shown = shown.copy(live = true) } else askedAgain = true; prepare(player.currentPosition, player.playWhenReady); return }
             }
             // What Media3 can't read, and what the phone can't decode after all, is the engine's: from the same place on.
             val again = NativeVideo.available && when (problem) {
