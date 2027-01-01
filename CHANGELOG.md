@@ -6,7 +6,7 @@ What changed in each release. Older releases are described on the [Releases page
 
 ## Next
 
-- **Music or video?** The app asks as it opens, and can remember the answer (Settings → Tabs & mini player). Video has a home of its own; a key at the top of each side goes to the other.
+- **Music or video?** The app asks as it opens, on two stages of light (a record on one, a running film on the other), and can remember the answer (Settings → Tabs & mini player). Video has a home of its own; a key at the top of each side goes to the other.
 - **New menus.** The song, queue and player menus are studio panels: always readable, whatever the cover, and about half as long, with their actions as pads and a song's artists side by side.
 - **The AI DJ orders a set better.** A song that ended up in the wrong place in a set that builds or winds down is now lifted out and put where it fits. An artist isn't heard again within three songs where others will do.
 - **The AI DJ blends cleanly.** Two loud songs together are turned down for the moment instead of being cut off at the top (the crunch), drums and bass change over without a dip, a voice goes where the singer breathes rather than in the middle of a word, and songs in clashing keys meet on the drums alone. Blends no longer shrink until their rolls and scratches are over in a blink, and where a song's beat is lost just at its end the AI DJ leaves it a few bars sooner. Its page says what the next blend will be.

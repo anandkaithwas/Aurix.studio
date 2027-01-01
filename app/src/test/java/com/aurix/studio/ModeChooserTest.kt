@@ -39,14 +39,18 @@ class ModeChooserTest {
     @get:Rule val compose = createComposeRule()
     private val picked = mutableListOf<Pair<OpenIn, Boolean>>()
 
-    private fun show(name: String, fontScale: Float = 1f, mode: ThemeMode = ThemeMode.DARK) {
+    private fun show(name: String, fontScale: Float = 1f, mode: ThemeMode = ThemeMode.DARK, accent: Long? = null, still: Boolean = true) {
         compose.setContent {
             val d = LocalDensity.current
-            AurixTheme(AppSettings(themeMode = mode, reduceMotion = true), artworkColor = null) {
+            AurixTheme(AppSettings(themeMode = mode, reduceMotion = still).let { if (accent == null) it else it.copy(accent = accent.toInt()) }, artworkColor = null) {
                 CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale)) { ModeChooser { what, keep -> picked += what to keep } }
             }
         }
-        compose.waitForIdle()
+        if (still) shot(name)
+    }
+
+    private fun shot(name: String) {
+        if (compose.mainClock.autoAdvance) compose.waitForIdle()
         val dir = File("build/dj-screen").apply { mkdirs() }
         File(dir, "mode-$name.png").outputStream().use { compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
@@ -59,6 +63,35 @@ class ModeChooserTest {
         compose.onNodeWithTag("mode:music").performClick()
         compose.waitForIdle()
         assertEquals("the first tap counts", listOf(OpenIn.VIDEO to false), picked)
+    }
+
+    @Test fun inTheOwnersOrange() = show("chooser-orange", accent = 0xFFFF4713)
+    @Test fun inPurple() = show("chooser-purple", accent = 0xFF8B3DFF)
+    @Test fun inGrey() = show("chooser-grey", accent = 0xFF9E9E9E)
+
+    /** The two come apart as the page opens, and the one picked sweeps over the other before it opens. */
+    @Test fun thePickedSideSweepsOverTheOther() {
+        compose.mainClock.autoAdvance = false
+        show("", accent = 0xFFFF4713, still = false)
+        compose.mainClock.advanceTimeBy(180)
+        shot("chooser-moving-in")
+        compose.mainClock.advanceTimeBy(1_500)
+        compose.onNodeWithTag("mode:video").performClick()
+        compose.mainClock.advanceTimeBy(260)
+        shot("chooser-moving-out")
+        assertEquals("not before it's over", 0, picked.size)
+        compose.mainClock.advanceTimeBy(600)
+        assertEquals(listOf(OpenIn.VIDEO to false), picked)
+    }
+
+    /** What moves comes to rest: a page that draws without an end takes its time from the music. */
+    @Test fun afterAWhileNothingMoves() {
+        show("", still = false)
+        compose.mainClock.advanceTimeBy(12_000)
+        compose.waitForIdle()
+        compose.onNodeWithTag("mode:music").performClick()
+        compose.mainClock.advanceTimeBy(1_000)
+        assertEquals(OpenIn.MUSIC, picked.single().first)
     }
 
     @Test fun aTickedBoxIsRemembered() {

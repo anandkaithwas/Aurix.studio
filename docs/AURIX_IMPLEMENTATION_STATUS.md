@@ -47,9 +47,6 @@ screen exists.
 - `CastNoRunAheadTest` and occasional `PlayerEditorTest`/`SolidColorBackdropTest`
   timing flakes under full-suite load; both pass on isolated rerun (workflow
   reruns failures alone).
-- Daily upstream sync (`sync-upstream.yml`) merges Prism into `main` and will
-  conflict with the Aurix rename/regroup — expect manual resolution; check
-  Spotify/Discord/Replay do not return (CLAUDE.md rules).
 - Models for Sing/beats download from Prism's GitHub releases
   (`ModelStore.BASE`) — mirror to Aurix releases pending.
 - `.prismlook` naming and `PRISMLOOK1` codes still in use by Look sharing

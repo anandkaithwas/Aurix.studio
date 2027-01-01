@@ -82,6 +82,8 @@ for that reason, and a few depend on timing. Run a failed one again alone before
   A language picked there keeps Home to it until the app is opened again; what can't be told by language waits.
 - There is no Video DJ: it was removed at the owner's wish.
 - Songs play as songs: a music video in any queue plays as its song until the listener presses Video (`songsEverywhere`).
+- "Music or video?" is two stages of colored light meeting at a slash, a record and a running film, not boxes (the owner found the
+  dark decks dull); the one picked sweeps over the other. Its colors come from the accent.
 - The app opens with "Music or video?" (`ui/ModeChooser.kt`; `behavior.openIn` remembers an answer, asked again in Tabs & mini
   player). Not while something plays or before it's set up. Nothing on it moves for longer than a few seconds: a page that
   draws without an end takes its time from the music ("Videos and AI DJ on a device" compares the set with main's). The video side's home is `Routes.VIDEO_HOME`, without the music

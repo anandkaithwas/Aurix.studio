@@ -63,6 +63,5 @@ updater (now pointed at Aurix releases), widget system, lock-screen player.
   (`ModelStore.BASE`); mirror to Aurix releases before calling the product
   fully independent.
 - Application ID (`com.aurix.studio`) and signing key never change.
-- Upstream sync (`sync-upstream.yml`) merges Prism into `main` daily and
-  **will** conflict with renames/regroups; after any sync, re-check the
-  CLAUDE.md rules (no Spotify/Discord/Replay reappearing).
+- Nothing is taken from Prism any more: the daily merge (`sync-upstream.yml`)
+  was removed on 1 January 2027 at the owner's wish. Aurix goes its own way.
