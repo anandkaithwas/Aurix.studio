@@ -33,6 +33,9 @@ import com.aurix.studio.data.local.VideoAccess
 import com.aurix.studio.data.local.VideoPlaces
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.data.prefs.ThemeMode
+import androidx.navigation.compose.rememberNavController
+import com.aurix.studio.ui.LocalNavigator
+import com.aurix.studio.ui.Navigator
 import com.aurix.studio.ui.screens.PhoneVideosActions
 import com.aurix.studio.ui.screens.PhoneVideosContent
 import com.aurix.studio.ui.screens.PhoneVideosState
@@ -73,7 +76,7 @@ class PhoneVideosScreenTest {
         compose.setContent {
             val d = LocalDensity.current
             AurixTheme(AppSettings(themeMode = mode, reduceMotion = true), artworkColor = null) {
-                CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale)) { Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { content() } }
+                CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale), LocalNavigator provides Navigator(rememberNavController(), openPlayer = {})) { Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { content() } }
             }
         }
         shot(name)

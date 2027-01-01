@@ -53,6 +53,8 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          # The compiler stays on after a build and holds gigabytes the emulator needs.
+          pkill java || true; free -m
           mkdir -p "$ANDROID_AVD_HOME"
           T="$ANDROID_HOME/cmdline-tools/latest/bin"
           yes | "$T/sdkmanager" --install 'system-images;android-34;google_apis;x86_64' emulator platform-tools > /dev/null
@@ -70,3 +72,9 @@ jobs:
         if: ${{ !cancelled() }}
         # Not for ever: with the emulator gone, adb waits for another one.
         run: timeout 60 adb logcat -d -v time | grep -iE 'ClassNotFound|NoSuchMethod|NoSuchField|NoClassDef|VerifyError|AbstractMethod|ExceptionInInitializer|Aurix|Prism|AndroidRuntime' | tail -150 || true
+
+      - name: What the emulator said
+        if: ${{ !cancelled() }}
+        run: |
+          tail -60 emulator.log; free -m; pgrep -af qemu | cut -c1-120 || echo "the emulator is gone"
+          sudo dmesg | grep -iE 'killed process|out of memory|segfault' | tail -10 || true

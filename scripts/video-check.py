@@ -81,6 +81,10 @@ def place():
     return ((m.group(2) or m.group(1)) in ("3", "PLAYING"), int(m.group(3))) if m else (False, -1)
 
 
+if not adb("get-state", t=20).startswith("device"):
+    print("FAILED: no device to check on")
+    sys.exit(1)
+
 FILES = {
     # name: how it's made, and whether every Android plays it
     "H264 film.mp4": (["-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac"], True),

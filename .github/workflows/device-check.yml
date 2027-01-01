@@ -39,6 +39,8 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          # The compiler stays on after a build and holds gigabytes the emulator needs.
+          pkill java || true; free -m
           mkdir -p "$ANDROID_AVD_HOME"; df -h / | tail -1; ls -l /dev/kvm
           T="$ANDROID_HOME/cmdline-tools/latest/bin"
           yes | "$T/sdkmanager" --install 'system-images;android-34;google_apis;x86_64' emulator platform-tools > /dev/null
@@ -66,5 +68,11 @@ jobs:
           timeout 1500 python3 scripts/video-check.py "$(timeout 30 adb shell pm list packages com.aurix.studio | head -1 | tr -d '\r' | sed 's/package://')"
 
       - name: The set's result
-        if: ${{ steps.dj.outcome != 'success' }}
+        if: ${{ !cancelled() && steps.dj.outcome != 'success' }}
         run: exit 1
+
+      - name: What the emulator said
+        if: ${{ !cancelled() }}
+        run: |
+          tail -60 emulator.log; free -m; pgrep -af qemu | cut -c1-120 || echo "the emulator is gone"
+          sudo dmesg | grep -iE 'killed process|out of memory|segfault' | tail -10 || true

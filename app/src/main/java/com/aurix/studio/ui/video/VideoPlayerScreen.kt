@@ -160,7 +160,8 @@ fun VideoPlayerContent(s: VideoShown, position: () -> Long, act: VideoActions, p
             picture()
             Gestures(
                 s, position, act, locked,
-                onTap = { if (panel != null) panel = null else controls = !controls; touched++ },
+                // Locked, any touch brings the key that unlocks it, and never puts it away.
+                onTap = { if (panel != null) panel = null else controls = locked || !controls; touched++ },
                 onHint = { h, drag -> dragging = drag; if (h != null) hint = h },
             )
             hint?.let { HintView(it, Modifier.align(Alignment.Center)) }
