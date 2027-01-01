@@ -31,6 +31,13 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # Robolectric fetches its Androids by itself, one test at a time, and Maven Central turns busy machines away.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('app/build.gradle.kts') }}
+          restore-keys: robolectric-
+
       # The test copy's key (never the real one) is kept between runs, so that the next copy installs over the last; if
       # GitHub has dropped it, the old copy has to be removed first.
       - name: Keep the test copy's key

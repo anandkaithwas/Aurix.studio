@@ -22,10 +22,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { how: guest, api: 34, more: '-gpu guest' }
-          - { how: swangle, api: 34, more: '-gpu swangle_indirect' }
-          - { how: api-31, api: 31, more: '-gpu swiftshader_indirect' }
-          - { how: older-emulator, api: 34, more: '-gpu swiftshader_indirect', emulator: 12414864 }
+          # The newest emulator's usual software graphics end it (139) as soon as the app draws; these stay up.
+          - { what: videos, more: '-gpu swangle_indirect' }
+          - { what: dj, more: '-gpu swangle_indirect' }
     env:
       ANDROID_AVD_HOME: /home/runner/avd
     steps:
@@ -51,13 +50,8 @@ jobs:
           pkill java || true; free -m
           mkdir -p "$ANDROID_AVD_HOME"; df -h / | tail -1; ls -l /dev/kvm
           T="$ANDROID_HOME/cmdline-tools/latest/bin"
-          yes | "$T/sdkmanager" --install 'system-images;android-${{ matrix.api }};google_apis;x86_64' emulator platform-tools > /dev/null
-          echo no | "$T/avdmanager" create avd -n check -k 'system-images;android-${{ matrix.api }};google_apis;x86_64' -d pixel_6 --force
-          if [ -n "${{ matrix.emulator }}" ]; then
-            curl -fsSL -o /tmp/emu.zip "https://dl.google.com/android/repository/emulator-linux_x64-${{ matrix.emulator }}.zip"
-            cp "$ANDROID_HOME/emulator/package.xml" /tmp/ && rm -rf "$ANDROID_HOME/emulator" && unzip -q /tmp/emu.zip -d "$ANDROID_HOME" && cp /tmp/package.xml "$ANDROID_HOME/emulator/"
-          fi
-          "$ANDROID_HOME/emulator/emulator" -version | head -1 || true
+          yes | "$T/sdkmanager" --install 'system-images;android-34;google_apis;x86_64' emulator platform-tools > /dev/null
+          echo no | "$T/avdmanager" create avd -n check -k 'system-images;android-34;google_apis;x86_64' -d pixel_6 --force
           nohup sh -c '"$0" "$@"; echo "the emulator ended with $?"' "$ANDROID_HOME/emulator/emulator" -avd check -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 -cores 4 ${{ matrix.more }} > emulator.log 2>&1 &
           timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -50 emulator.log; exit 1; }
 
@@ -69,14 +63,16 @@ jobs:
           adb logcat -G 16M
 
       - name: Play videos of many formats
-        if: ${{ !cancelled() }}
+        if: ${{ matrix.what == 'videos' }}
         run: |
           sudo apt-get install -y ffmpeg > /dev/null; python3 -m pip install --quiet pillow
           timeout 1500 python3 scripts/video-check.py com.aurix.studio
 
       - name: Play an AI DJ set
-        if: ${{ !cancelled() }}
+        if: ${{ matrix.what == 'dj' }}
         run: |
+          # Drawn without a graphics chip, a whole screen leaves the music no time, and what's timed says nothing of the app.
+          adb shell wm size 320x640; adb shell wm density 120
           PKG="$(adb shell pm list instrumentation | grep -m1 'AurixTestRunner' | sed 's/instrumentation:\([^ ]*\).*/\1/')"
           timeout 2400 adb shell am instrument -w -e record true -e class com.aurix.studio.DjBlendAppTest "$PKG" | tee result.txt
           timeout 60 adb logcat -d -v time -s DjBlendAppTest PrismMix AurixDecks AndroidRuntime | grep -v 'in step?' | tail -200

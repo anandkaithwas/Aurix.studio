@@ -131,8 +131,16 @@ if not tap("Continue without an account", 90):
         print("the emulator is gone")
         sys.exit(1)
 time.sleep(10)
-said(tap("Switch to video", 60), "the key to the video side")
-time.sleep(4)
+for _ in range(4):
+    tap("Switch to video", 30)
+    time.sleep(4)
+    if "On this phone" in words():
+        break
+    # Quick Start lies over Home on a first start, and isn't in what's read from the screen: its Skip key.
+    w, h = map(int, re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size"))[-1])
+    adb("shell", "input", "tap", str(int(w * 0.905)), str(int(h * 0.087)))
+    time.sleep(3)
+said("On this phone" in words(), "the key to the video side")
 shot("allow")
 said("See the videos on this phone" in words(), "it asks before it looks")
 adb("shell", "pm", "grant", PKG, "android.permission.READ_MEDIA_VIDEO")
