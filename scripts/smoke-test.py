@@ -131,6 +131,10 @@ check("after a song")
 adb("shell", "am", "force-stop", PKG)
 adb("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity")
 time.sleep(4)
+# "Music or video?" comes up as the app opens.
+if "Music or video?" in words():
+    tap("Music")
+    time.sleep(4)
 if tap("AI DJ", 30, lowest=True):
     time.sleep(6)
     print("  AI DJ shows:", words())

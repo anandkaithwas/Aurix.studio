@@ -77,6 +77,15 @@ class LiveDecksTest {
         return BeatClock.of(BeatMap(FloatArray(n) { ((first + it * 60 / bpm) * 1000).toFloat() }, FloatArray(n) { trust }, 0, true), null)!!
     }
 
+    /** A break without drums just where the song was to be left: a little sooner there's a beat to mix on. */
+    @Test fun aBreakAtTheEndIsLeftBeforeRatherThanNotMixedAtAll() {
+        val n = 400
+        val a = BeatClock.of(BeatMap(FloatArray(n) { it * 600f }, FloatArray(n) { if (it * 600 in 84_000..96_000) 0.05f else 1f }, 0, true), null)!!
+        val t = DeckTimeline.of(a, 90_000.0, 240_000.0, clock(100.0, 240.0), 60_000.0, 240_000.0, 32)!!
+        assertTrue("on one beat", t.matched)
+        assertTrue("over before the break: ${t.startMs + t.mixMs}", t.startMs + t.mixMs <= 84_000.0)
+    }
+
     @Test fun beatsMeetAllThroughTheMixThenTheNextSongEasesBackToItsOwnSpeed() {
         val a = clock(100.0, 240.0); val b = clock(104.0, 240.0, first = 0.3)
         val t = DeckTimeline.of(a, 90_000.0, 240_000.0, b, 60_000.0, 240_000.0, 32)!!
@@ -141,7 +150,76 @@ class LiveDecksTest {
         }
     }
 
+    /** A voice over another key's bass is as sour as two tunes: nothing with a pitch in the one is heard over the other's. */
+    @Test fun whereKeysClashTheyOnlyMeetOnTheDrums() {
+        val x = FloatArray(8)
+        val pitched = listOf(Layer.VOCALS, Layer.MELODY, Layer.MUSIC).map { it.ordinal }
+        for (m in DjPersonality.entries) for (i in 0..1_000) {
+            DjRecipe.of(m, true).levels(i / 1_000.0, x)
+            for (a in pitched) for (b in pitched) assertTrue("$m at $i: ${Layer.entries[a]} over ${Layer.entries[b]}", x[a] * x[4 + b] < 0.02f)
+        }
+    }
+
+    @Test fun aChangeOfDrumsOrBassLeavesNoDip() {
+        val down = Fader(.25 to 1f, .5 to 0f); val up = Fader(.25 to 0f, .5 to 1f)
+        for (i in 0..100) { val a = down.at(i / 100.0); val b = up.at(i / 100.0); assertEquals("at $i", 1.0, sqrt((a * a + b * b).toDouble()), 1e-3) }
+    }
+
+    /** Sung in lines of four beats with a beat's breath after each. */
+    private fun lines(beats: Int, shift: Int) = VoiceLine(FloatArray(beats * 8) { if (Math.floorMod(it / 8 + shift, 5) == 4) 0.001f else 0.2f })
+
+    @Test fun aVoiceIsCutWhereItBreathesAndNeverInAWord() {
+        var words = 0; var moved = 0
+        for (m in DjPersonality.entries) for (clash in listOf(false, true)) for (shift in 0 until 5) {
+            val beats = DjRecipe.beats(m)
+            val plain = DjRecipe.of(m, clash)
+            val sung = plain.sung(lines(beats, shift), lines(beats, shift + 2), beats, early = clash)
+            fun cuts(r: DjRecipe) = r.ending[Layer.VOCALS.ordinal].points.toList().zipWithNext().filter { (p, q) -> q.second < p.second }.map { it.first.first }
+            fun inAWord(x: Double) = Math.floorMod((x * beats + 1e-6).toInt() + shift, 5) != 4
+            words += cuts(plain).count(::inAWord); moved += cuts(sung).count(::inAWord)
+            // And it's still a mix: from the one song to the other, each place after the last.
+            for (f in sung.ending + sung.next + sung.echo) assertTrue("$m: ${f.points.toList()}", f.points.toList().zipWithNext().all { (p, q) -> p.first <= q.first } && f.points.all { it.first in 0.0..1.0 })
+            val x = FloatArray(8)
+            sung.levels(0.0, x); assertEquals(listOf(1f, 1f, 1f, 1f, 0f, 0f, 0f, 0f), x.toList())
+            sung.levels(1.0, x); assertEquals(listOf(0f, 0f, 0f, 0f, 1f, 1f, 1f, 1f), x.toList())
+            if (clash) for (i in 0..400) { sung.levels(i / 400.0, x); for (l in 0..2) assertTrue("$m, $shift at $i", x[0] * x[4 + l] < 0.02f) }
+        }
+        println("voices cut inside a word: $words on a count, $moved by the breath")
+        assertTrue("$words before, $moved now", moved * 4 <= words)
+    }
+
+    @Test fun aVoiceThatNeverBreathesIsMixedAsBefore() {
+        val on = VoiceLine(FloatArray(256) { 0.2f }); val none = VoiceLine(FloatArray(256))
+        for (m in DjPersonality.entries) for (v in listOf(on, none, null)) {
+            val a = FloatArray(8); val b = FloatArray(8)
+            for (i in 0..100) { DjRecipe.of(m, false).levels(i / 100.0, a); DjRecipe.of(m, false).sung(v, v, 32).levels(i / 100.0, b); assertEquals(a.toList(), b.toList()) }
+        }
+    }
+
     // ---- What's heard
+
+    /** Two loud songs at once: turned down, not cut off at the top. What cutting adds is heard as a crunch at pitches neither song has. */
+    @Test fun twoLoudSongsAreTurnedDownNotCrunched() {
+        fun loud(hz: Double) = { f: Long, l: Layer -> if (l == Layer.MUSIC) (0.8 * sin(2 * PI * hz * f / rate)).toFloat() else 0f }
+        val up = List(Layer.COUNT) { Fader(0.0 to 1f) }
+        val both = DeckSet(time, DjRecipe(up, up, Fader(0.0 to 0f), emptyList()), Made(rate, 30L * rate, loud(200.0)), Made(rate, time.framesAt(time.totalMs, rate), loud(330.0)))
+        DeckMixer(both).whenReady().use { m ->
+            val n = rate / 2
+            val x = FloatArray(rate * 2)
+            var at = 0
+            while (at < rate) { while (!m.ready) Thread.sleep(1); val k = minOf(1_000, rate - at); val o = FloatArray(k * 2); m.next(k, o); o.copyInto(x, at * 2); at += k }
+            fun at(hz: Double, y: (Int) -> Double): Double { var c = 0.0; var s = 0.0; for (i in 0 until n) { val v = y(i); c += v * kotlin.math.cos(2 * PI * hz * i / rate); s += v * sin(2 * PI * hz * i / rate) }; return sqrt(c * c + s * s) * 2 / n }
+            val now = { i: Int -> x[(rate - n + i) * 2].toDouble() }
+            // As it was until now: everything over 0.95 pressed into what's left up to 1.
+            val cut = { i: Int -> val v = 0.8 * sin(2 * PI * 200 * i / rate) + 0.8 * sin(2 * PI * 330 * i / rate); if (abs(v) > 0.95) Math.copySign(0.95 + 0.05 * kotlin.math.tanh((abs(v) - 0.95) / 0.05), v) else v }
+            fun crunch(y: (Int) -> Double) = listOf(460.0, 70.0, 600.0, 990.0, 860.0, 730.0).sumOf { h -> at(h, y).let { it * it } }.let { sqrt(it) } / at(200.0, y)
+            val before = crunch(cut); val after = crunch(now)
+            println("crunch of two loud songs: %.1f%% before, %.2f%% now".format(before * 100, after * 100))
+            assertTrue("$before, then $after", after < before / 8 && after < 0.02)
+            assertTrue("and still loud", x.maxOf { abs(it) } > 0.9f)
+        }
+    }
+
 
     private class Made(override val rate: Int, override val totalFrames: Long, val sound: (Long, Layer) -> Float) : LayerSource {
         override fun read(start: Long, frames: Int, out: FloatArray) {

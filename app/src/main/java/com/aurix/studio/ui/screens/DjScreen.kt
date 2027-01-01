@@ -298,6 +298,7 @@ private fun SetControls(s: DjScreenState, act: DjScreenActions, modifier: Modifi
             if (s.decks != null) Quiet(
                 if (s.decks.ready == 0) tr(R.string.dj_decks_working) else tr(R.string.dj_decks_ready, s.decks.ready, s.decks.of), Modifier.testTag("aiDjDecks"),
             )
+            s.decks?.next?.takeIf { it.fromId == s.current?.id && it.toId == s.upcoming.firstOrNull()?.song?.id }?.let { Text(blendText(it), Modifier.testTag("aiDjPlan"), style = MaterialTheme.typography.bodyMedium) }
             if (s.upcoming.size >= MIN_SET) AurixOutlinedButton(onClick = act.newSet) { Label(AurixIcons.Shuffle, tr(R.string.dj_screen_new_set)) }
         }
         // Who holds the decks: picked here, steering the set's choices and its blends' lengths. All of them in view.
@@ -311,6 +312,13 @@ private fun SetControls(s: DjScreenState, act: DjScreenActions, modifier: Modifi
         }
         ReadOver(s.mobileData, act.setMobileData)
     }
+}
+
+/** What the next blend will be, as it lies ready on the decks. */
+private fun blendText(p: com.aurix.studio.playback.stem.BlendPlan): String = when {
+    p.beats == null -> tr(R.string.dj_plan_clean)
+    p.inKey == true -> tr(R.string.dj_plan_in_key, p.beats)
+    else -> tr(R.string.dj_plan_drums, p.beats)
 }
 
 /** What songs may be fetched over to read their keys and tempos: the one choice, for the AI DJ and Mashup alike. */

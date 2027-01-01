@@ -524,6 +524,8 @@ class AppContainer(val app: Application) {
         // #207, #249: folders ticked or unticked (or brought back by a restored backup).
         scope.launch { settings.flow.map { it.behavior.localSkipFolders }.distinctUntilChanged().drop(1).collect { music.rescan() } }
     }
+    /** The videos on the phone; nothing is read until the video side asks. */
+    val phoneVideos by lazy { com.aurix.studio.data.local.PhoneVideos(app, scope) }
     val losslessSync by lazy { com.aurix.studio.download.LosslessSync(app, this) }
     // Started only after localLossless exists: a launch from an earlier init block can run on a
     // background thread before this property is assigned.

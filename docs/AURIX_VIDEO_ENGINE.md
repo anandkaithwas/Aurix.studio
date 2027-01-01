@@ -12,10 +12,19 @@ Branch `fix/music-video-mode`, started 1 January 2027.
 | Step | What | State |
 |---|---|---|
 | 1 | Chooser, the switch between the two sides, the video home (YouTube videos) | Built |
-| 2 | Videos on the phone: folders, resume, subtitles, gestures | Next |
-| 3 | The engine: every format in the same player | Planned |
+| 2 | Videos on the phone: folders, resume, subtitles, gestures | Built |
+| 3 | The engine: every format in the same player | Next |
 | 4 | YouTube search and home for videos of every kind | Planned |
 | 5 | Playlist shelf and "Because you played" | Planned |
+
+## The phone's videos (step 2)
+
+- `data/local/PhoneVideos.kt`: Android's list of the videos, by folder; asks for videos only, and works with "only some" on
+  Android 14. `VideoPlaces.kt`: where each was left (not its last seconds). Files are never changed.
+- `ui/screens/PhoneVideosScreen.kt`: the video home with its two sides, this phone and YouTube.
+- `ui/video/`: the player. `VideoPlayerActivity` has an ExoPlayer and a media session of its own; audio focus keeps it and the
+  music apart. `VideoPlayerContent` is the screen without a player (pictures in `PhoneVideosScreenTest`), `VideoGestures` the sums.
+- `scripts/video-check.py` plays made-up files of seven formats on an emulator ("Videos and AI DJ on a device").
 
 ## The engine (step 3)
 

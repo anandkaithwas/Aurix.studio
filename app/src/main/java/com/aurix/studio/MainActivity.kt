@@ -780,7 +780,7 @@ private fun AurixRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                         composable(Routes.DJ) { ScreenBackdrop(BackdropScreen.HOME) { DjScreen(bottomPadding) } }
                         composable(Routes.MASHUP) { ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.MashupScreen(bottomPadding) } }
                         composable(Routes.VIDEO_HOME) {
-                            ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.YouTubeScreen(bottomPadding, onMusic = { if (!navController.popBackStack(root, inclusive = false)) goRoot() }) }
+                            ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.VideoHome(bottomPadding, onMusic = { if (!navController.popBackStack(root, inclusive = false)) goRoot() }) }
                         }
                         composable(Routes.YOUTUBE) { ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.YouTubeScreen(bottomPadding) } }
                         composable(Routes.CATALOGUE + "?find={find}", listOf(navArgument("find") { type = NavType.StringType; nullable = true; defaultValue = null })) { ScreenBackdrop(BackdropScreen.HOME) { CatalogueScreen(bottomPadding) } }

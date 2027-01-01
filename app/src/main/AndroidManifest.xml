@@ -4,6 +4,9 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <!-- The phone's own videos, for the video side (asked for there). Android 14: or only those the viewer picks. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
      Saving lyrics into your music files on Android 9 and older (newer ones ask per change instead). 
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
@@ -142,6 +145,15 @@
          App icons (Settings → Appearance → App icon, #20): exactly one of these launcher entries is enabled
              (`AppIcons`). The classic one keeps the old ".MainActivity" name, so home-screen icons from before
              1.6.7 still point at it. 
+        <!-- The player of the phone's own videos: a screen and a player apart from the music's. -->
+        <activity
+            android:name=".ui.video.VideoPlayerActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|uiMode|navigation"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true" />
+
         <activity-alias android:name=".MainActivity" android:targetActivity=".AurixActivity" android:exported="true"
             android:enabled="true" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>

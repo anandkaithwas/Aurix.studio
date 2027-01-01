@@ -49,7 +49,8 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 | Suggestions and their language rule | `data/foryou/`, `data/lang/` |
 | Mashups (2 to 10 songs) | `playback/mashup/`; `ui/screens/MashupScreen.kt` |
 | Database | `data/db/`, schemas in `app/schemas/` |
-| Music or video | `ui/ModeChooser.kt`; video home in `ui/screens/YouTubeScreen.kt` |
+| Music or video | `ui/ModeChooser.kt`; video home in `ui/screens/PhoneVideosScreen.kt` (`VideoHome`), its YouTube side in `YouTubeScreen.kt` |
+| The phone's videos | `data/local/PhoneVideos.kt`, `VideoPlaces.kt`; player in `ui/video/` |
 | Screens, theme, TV | `ui/`, `ui/theme/`, `ui/tv/` |
 
 ## Product rules from the owner
@@ -84,6 +85,8 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 - The app opens with "Music or video?" (`ui/ModeChooser.kt`; `behavior.openIn` remembers an answer, asked again in Tabs & mini
   player). Not while something plays or before it's set up. The video side's home is `Routes.VIDEO_HOME`, without the music
   tabs. No VLC anywhere: the plan for our own player is `docs/AURIX_VIDEO_ENGINE.md`.
+- The phone's videos have a player of their own (`ui/video/VideoPlayerActivity.kt`), never the music's: nothing of the DJ or the
+  equalizer touches a film. What can't be decoded is said, never hidden. Their files are never changed.
 - Menus (`ui/components/ActionSheet.kt`) are studio panels, dark on every page, their actions pads two by two: never the
   cover's frost behind words again (a white cover washed them out).
 - The app opens in other colors each time (`ui/theme/ThemeShuffle.kt`), never touching light or dark or the stored colors.
@@ -101,6 +104,8 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 - What the AI DJ knows of DJing is its skill book (`playback/DjSkills.kt`): each `DjSkill` is a lesson in words and the same as
   a rule. Every decision asks it afresh (`DjSkillBook.ask`): the set's order, how much of a song is played, the hand-over and
   the decks' layers. Teach it by adding a skill there, with a test; one that knows too little about a song says nothing.
+- On the decks nothing of one song that has a pitch is heard over another key's (`DjRecipe.clashing`), voices are cut where the
+  singer breathes (`DjRecipe.sung`), levels cross at equal power, and peaks are turned down, never clipped (`DeckMixer`).
 - A crossfade is made for its two songs (`playback/PairBlend.kt`): the listener's curve, evened out for a song's own fade-out or
   quiet intro, and one bass at a time where both have one. The player's bar draws the same (`BlendMark.pair`, `BlendIn.pair`).
 - A mood is more than a name: its recipe, its speed (`DjPersonality.pace`) and songs of its own (`SuggestLanguages.moodSet`).

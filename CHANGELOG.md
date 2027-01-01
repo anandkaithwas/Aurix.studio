@@ -8,7 +8,9 @@ What changed in each release. Older releases are described on the [Releases page
 
 - **Music or video?** The app asks as it opens, and can remember the answer (Settings → Tabs & mini player). Video has a home of its own; a key at the top of each side goes to the other.
 - **New menus.** The song, queue and player menus are studio panels: always readable, whatever the cover, and about half as long, with their actions as pads and a song's artists side by side.
-- **The AI DJ orders a set better.** A song that ended up in the wrong place in a set that builds or winds down is now lifted out and put where it fits.
+- **The AI DJ orders a set better.** A song that ended up in the wrong place in a set that builds or winds down is now lifted out and put where it fits. An artist isn't heard again within three songs where others will do.
+- **The AI DJ blends cleanly.** Two loud songs together are turned down for the moment instead of being cut off at the top (the crunch), drums and bass change over without a dip, a voice goes where the singer breathes rather than in the middle of a word, and songs in clashing keys meet on the drums alone. Blends no longer shrink until their rolls and scratches are over in a blink, and where a song's beat is lost just at its end the AI DJ leaves it a few bars sooner. Its page says what the next blend will be.
+- **The phone's own videos.** Video opens on them: folders, search, sorting, and the film you left on a deck of its own. They play in a full-screen player made for them: draw along to seek, up and down for brightness and volume, tap twice for ten seconds; subtitles (in the file, beside it, or opened by hand), sound tracks, speed, a lock, and a floating window. What the phone has no decoder for is said plainly; those formats come with the engine, the next step.
 
 ## Aurix.Studio 1.9.0
 

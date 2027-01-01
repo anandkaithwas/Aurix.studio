@@ -1,7 +1,7 @@
 package com.aurix.studio.playback.stem
 
+import kotlin.math.abs
 import kotlin.math.sqrt
-import kotlin.math.tanh
 
 /** Two songs in their layers, and how to take the one into the other: everything a hand-over on the decks needs. */
 class DeckSet(
@@ -16,8 +16,10 @@ class DeckSet(
 
 /**
  * Plays a [DeckSet]: each deck's four layers through their faders, the ending voice into an echo, the DJ's sounds, all
- * added up. Runs on the player's audio thread: it reads only what the [PcmDeckBuffer]s have ready, and makes nothing new
- * as it plays.
+ * added up. Two songs at once are often louder than there's room for: the whole mix is then turned down a little before the
+ * loud moment and let back up after it (a limiter with a look ahead of one block), never cut off at the top, which is heard
+ * as a crunch. Runs on the player's audio thread: it reads only what the [PcmDeckBuffer]s have ready, and makes nothing
+ * new as it plays.
  */
 class DeckMixer(private val set: DeckSet, /** How much louder the next song has to be here to come out as it will on its own. */ private val nextGain: Float = 1f) : AutoCloseable {
     val rate = set.rate
@@ -48,17 +50,45 @@ class DeckMixer(private val set: DeckSet, /** How much louder the next song has 
     /** Frames that came too late to be heard, on both decks. */
     val missed: Long get() = a.underflowFrames + b.underflowFrames
 
-    fun seekTo(frame: Long) { at = frame; a.seekTo(frame); b.seekTo(frame); java.util.Arrays.fill(echo, 0f) }
+    /** The block being given out and the one after it, and how far into the first it is. */
+    private var now = FloatArray(BLOCK * 2)
+    private var then = FloatArray(BLOCK * 2)
+    private var given = BLOCK
+    private var begun = false
+    /** What each of the two may be turned up to at most, and the level at the start and the end of the first. */
+    private var mostNow = 1f
+    private var mostThen = 1f
+    private var from = 1f
+    private var to = 1f
+
+    fun seekTo(frame: Long) { at = frame; a.seekTo(frame); b.seekTo(frame); java.util.Arrays.fill(echo, 0f); begun = false; given = BLOCK }
 
     /** The next [frames] frames (stereo) into [out]. */
     fun next(frames: Int, out: FloatArray) {
         var done = 0
         while (done < frames) {
-            val n = minOf(BLOCK, frames - done)
-            block(n, out, done * 2)
-            done += n
+            if (given == BLOCK) turn()
+            val n = minOf(BLOCK - given, frames - done)
+            for (i in 0 until n) {
+                val g = from + (to - from) * (given + i) / BLOCK
+                for (ch in 0..1) out[(done + i) * 2 + ch] = (now[(given + i) * 2 + ch] * g).coerceIn(-1f, 1f)
+            }
+            given += n; done += n
         }
     }
+
+    /** On to the next block. Its level starts where the last one's ended, and ends low enough for the block after it. */
+    private fun turn() {
+        if (!begun) { begun = true; block(BLOCK, then, 0); mostThen = most(then); to = mostThen }
+        val x = now; now = then; then = x
+        mostNow = mostThen
+        block(BLOCK, then, 0); mostThen = most(then)
+        from = to
+        to = minOf(mostNow, mostThen, from + BACK_UP)
+        given = 0
+    }
+
+    private fun most(x: FloatArray): Float { var p = 0f; for (v in x) p = maxOf(p, abs(v)); return if (p > 1f) 1f / p else 1f }
 
     private fun block(n: Int, out: FloatArray, o: Int) {
         a.read(n, left); b.read(n, right)
@@ -84,7 +114,7 @@ class DeckMixer(private val set: DeckSet, /** How much louder the next song has 
                 val back = echo[echoAt]
                 echo[echoAt] = left[i * Layer.WIDTH + ch] * send + back * FEEDBACK
                 echoAt = (echoAt + 1) % echo.size
-                out[o + i * 2 + ch] = soft(s + back * WET)
+                out[o + i * 2 + ch] = s + back * WET
             }
         }
         for (i in heard.indices) { val r = sqrt(sum[i] / (n * 2)); heard[i] = if (r > heard[i]) r else heard[i] * 0.9f + r * 0.1f }
@@ -92,18 +122,13 @@ class DeckMixer(private val set: DeckSet, /** How much louder the next song has 
     }
     private val peaks = FloatArray(Layer.COUNT * 2)
 
-    /** Peaks are rounded off rather than cut; everything under them is left exactly as it is. */
-    private fun soft(x: Float): Float = when {
-        x > 0.95f -> 0.95f + 0.05f * tanh((x - 0.95f) / 0.05f)
-        x < -0.95f -> -0.95f + 0.05f * tanh((x + 0.95f) / 0.05f)
-        else -> x
-    }
-
     override fun close() { a.close(); b.close() }
 
     private companion object {
         const val BLOCK = 256
         const val FEEDBACK = 0.48f
         const val WET = 0.7f
+        /** How fast it's let back up, a block: all the way from half in a third of a second. */
+        const val BACK_UP = 0.009f
     }
 }

@@ -178,4 +178,12 @@ class DjSequencerTest {
         }
         return seq
     }
+
+    @Test
+    fun anArtistIsGivenARest() {
+        val tracks = listOf("a1" to "A", "a2" to "A", "b1" to "B", "c1" to "C", "d1" to "D", "a3" to "A", "e1" to "E", "f1" to "F", "g1" to "G").map { (id, by) -> t(id, 0, artist = by) }
+        val set = DjSequencer.order(t("start", 0), tracks, DjFlow.STEADY).map { it.artist }
+        val at = set.indices.filter { set[it] == "A" }
+        assertTrue("$set", at.zipWithNext().all { (x, y) -> y - x > 3 })
+    }
 }

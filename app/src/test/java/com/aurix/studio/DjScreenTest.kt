@@ -186,9 +186,10 @@ class DjScreenTest {
         val heard = floatArrayOf(0.02f, 0.2f, 0.25f, 0.3f, 0.28f, 0.1f, 0.05f, 0f)
         show { DjScreenContent(state.value, DjScreenActions(), 0.dp, live = com.aurix.studio.ui.screens.DjLive(layers = { heard })) }
         compose.onNodeWithText(tr(R.string.dj_decks_working)).assertExists()
-        state.value = mixing.copy(decks = com.aurix.studio.playback.stem.DeckProgress(2, 2, false))
+        state.value = mixing.copy(decks = com.aurix.studio.playback.stem.DeckProgress(2, 2, false, com.aurix.studio.playback.stem.BlendPlan(mixing.current!!.id, mixing.upcoming.first().song.id, 32, true)))
         compose.waitForIdle()
         compose.onNodeWithText(tr(R.string.dj_decks_ready, 2, 2)).assertExists()
+        compose.onNodeWithText(tr(R.string.dj_plan_in_key, 32)).assertExists()
         for (l in listOf(R.string.dj_layer_vocals, R.string.dj_layer_melody, R.string.dj_layer_music, R.string.dj_layer_rhythm)) compose.onNodeWithText(tr(l)).assertExists()
         shot("layers-dark")
     }

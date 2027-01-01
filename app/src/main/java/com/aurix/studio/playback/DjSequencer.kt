@@ -42,7 +42,7 @@ data class DjTrack(val id: String, val key: MusicKey?, val bpm: Double?, val lou
 /**
  * Orders songs into a DJ set, the way a DJ picks the next record: in a key that blends (the Camelot wheel), at a
  * tempo close enough to beat-match (octave-free, so 85 and 170 BPM sit together), along an energy curve ([DjFlow]),
- * and not the same artist twice running. A greedy pass from the playing song, then the set is worked over while that makes
+ * and not the same artist twice running, nor soon after. A greedy pass from the playing song, then the set is worked over while that makes
  * it smoother overall: stretches reversed (2-opt), and single songs lifted out and put where they fit better. Pure, so
  * it's unit-tested.
  */
@@ -149,6 +149,9 @@ object DjSequencer {
         for ((k, i) in seq.withIndex()) {
             val s = step(trackOf(start, tracks, prev), tracks[i], energyOf(energy, prev), energy[i + 1], k + 1, seq.size, flow, personality, taught?.let { it[prev + 1][i] } ?: 0.0)
             sum += s * s
+            // The same voice again two or three songs on is nearly as tiring as twice running.
+            val artist = tracks[i].artist
+            if (artist != null && personality.wArtist > 0) for (back in 2..3) if (k - back >= 0 && artist.equals(tracks[seq[k - back]].artist, ignoreCase = true)) sum += personality.wArtist * personality.wArtist * if (back == 2) 0.5 else 0.25
             prev = i
         }
         return sum

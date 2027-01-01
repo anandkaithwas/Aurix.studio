@@ -68,4 +68,5 @@ jobs:
 
       - name: What the app said
         if: ${{ !cancelled() }}
-        run: adb logcat -d -v time | grep -iE 'ClassNotFound|NoSuchMethod|NoSuchField|NoClassDef|VerifyError|AbstractMethod|ExceptionInInitializer|Aurix|Prism|AndroidRuntime' | tail -150 || true
+        # Not for ever: with the emulator gone, adb waits for another one.
+        run: timeout 60 adb logcat -d -v time | grep -iE 'ClassNotFound|NoSuchMethod|NoSuchField|NoClassDef|VerifyError|AbstractMethod|ExceptionInInitializer|Aurix|Prism|AndroidRuntime' | tail -150 || true

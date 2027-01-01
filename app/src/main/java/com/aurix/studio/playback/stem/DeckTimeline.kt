@@ -46,6 +46,8 @@ class DeckTimeline private constructor(
         /** How long the next song plays on at its own speed before the player takes over: time to get in step. */
         const val OWN_MS = 7_000.0
         private const val EASE_BEATS = 16
+        /** How much sooner than asked the ending song may be left for the sake of a common beat. */
+        private val SOONER = doubleArrayOf(0.0, 8_000.0, 16_000.0).toList()
         /** Songs that can't share a beat pass each other over this many (made-up) beats of half a second. */
         private const val APART_BEATS = 16
         private const val APART_BEAT_MS = 500.0
@@ -56,10 +58,14 @@ class DeckTimeline private constructor(
          * enough before it to be mixed in under. Null when either song is too short for it.
          */
         fun of(ending: BeatClock?, leaveMs: Double, endingLengthMs: Double, next: BeatClock?, comeInMs: Double, nextLengthMs: Double, wanted: Int): DeckTimeline? {
-            val a = ending?.takeIf { it.trustOver(leaveMs - LONGEST_MS, leaveMs) >= BeatClock.TRUSTED }
             val b = next?.takeIf { it.trustOver(comeInMs, comeInMs + LONGEST_MS) >= BeatClock.TRUSTED }
-            val made = (if (a != null && b != null) together(a, leaveMs, endingLengthMs, b, comeInMs, wanted) else null)
-                ?: apart(ending, leaveMs, endingLengthMs, next, comeInMs)
+            // Where the ending song's beat isn't clear just there (a break, a held note), a little sooner may do: better a
+            // few bars less of it than two songs that only pass each other.
+            val made = (if (ending != null && b != null) SOONER.firstNotNullOfOrNull { sooner ->
+                val leave = leaveMs - sooner
+                if (ending.trustOver(leave - LONGEST_MS, leave) < BeatClock.TRUSTED) null
+                else together(ending, leave, endingLengthMs, b, comeInMs, wanted)?.takeIf { it.startMs >= 0 }
+            } else null) ?: apart(ending, leaveMs, endingLengthMs, next, comeInMs)
             return made?.takeIf { it.startMs >= 0 && it.nextAt(0.0) >= 0 && it.startMs + it.totalMs + 500 <= endingLengthMs && it.nextAt(it.totalMs) + 15_000 <= nextLengthMs }
         }
 

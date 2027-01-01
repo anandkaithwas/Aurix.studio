@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""The phone's videos on a device, through adb: made-up files of many formats are listed by folder, each is opened and must
+play on or say why not; one is come back to where it was left, and one floats. Needs ffmpeg here and the debug app there.
+Prints its pictures as `PIC name base64` lines."""
+import base64
+import io
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import xml.etree.ElementTree as ET
+
+from PIL import Image
+
+PKG = sys.argv[1] if len(sys.argv) > 1 else "com.aurix.studio"
+bad = []
+
+
+def adb(*a, t=60, raw=False):
+    try:
+        out = subprocess.run(["adb", *a], capture_output=True, timeout=t).stdout
+    except subprocess.TimeoutExpired:
+        out = b""
+    return out if raw else out.decode(errors="replace")
+
+
+def said(ok, what):
+    print(("ok: " if ok else "FAILED: ") + what, flush=True)
+    if not ok:
+        bad.append(what)
+    return ok
+
+
+def shot(name):
+    try:
+        im = Image.open(io.BytesIO(adb("exec-out", "screencap", "-p", raw=True))).convert("RGB")
+    except Exception as e:
+        return print("no picture of", name, e)
+    im.thumbnail((900, 1000))
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=70)
+    t = base64.b64encode(b.getvalue()).decode()
+    for i in range(0, len(t), 4000):
+        print(f"PIC device-{name} {t[i:i + 4000]}")
+    sys.stdout.flush()
+
+
+def nodes():
+    for _ in range(4):
+        adb("shell", "rm", "-f", "/sdcard/ui.xml")
+        adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+        x = adb("exec-out", "cat", "/sdcard/ui.xml")
+        if x.startswith("<?xml"):
+            return list(ET.fromstring(x).iter("node"))
+        time.sleep(1)
+    return []
+
+
+def words():
+    return " | ".join(n.get("text") for n in nodes() if n.get("text"))[:500]
+
+
+def tap(label, wait=25):
+    end = time.time() + wait
+    while time.time() < end:
+        for n in nodes():
+            if label in (n.get("text"), n.get("content-desc")):
+                x1, y1, x2, y2 = map(int, re.findall(r"\d+", n.get("bounds")))
+                adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+                return True
+        time.sleep(1)
+    return False
+
+
+def place():
+    """What the video's own session says: playing or not, and how far (ms)."""
+    s = adb("shell", "dumpsys", "media_session")
+    m = re.search(r"aurix-video.*?state=PlaybackState \{state=(\w+)(?:\((\d)\))?, position=(\d+)", s, re.S)
+    return ((m.group(2) or m.group(1)) in ("3", "PLAYING"), int(m.group(3))) if m else (False, -1)
+
+
+FILES = {
+    # name: how it's made, and whether every Android plays it
+    "H264 film.mp4": (["-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac"], True),
+    "Two voices.mkv": (["-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-c:s", "srt"], True),
+    "VP9 clip.webm": (["-c:v", "libvpx-vp9", "-deadline", "realtime", "-cpu-used", "8", "-c:a", "libopus"], True),
+    "HEVC film.mkv": (["-c:v", "libx265", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac"], True),
+    "Old Xvid.avi": (["-c:v", "mpeg4", "-vtag", "XVID", "-c:a", "libmp3lame"], False),
+    "MPEG2 disc.mpg": (["-c:v", "mpeg2video", "-c:a", "mp2"], False),
+    "Windows.wmv": (["-c:v", "wmv2", "-c:a", "wmav2"], False),
+}
+
+with tempfile.TemporaryDirectory() as d:
+    srt = os.path.join(d, "H264 film.srt")
+    with open(srt, "w") as f:
+        f.write("".join(f"{i + 1}\n00:{i * 2 // 60:02d}:{i * 2 % 60:02d},000 --> 00:{(i * 2 + 2) // 60:02d}:{(i * 2 + 2) % 60:02d},000\nनमस्ते, line {i + 1}\n\n" for i in range(60)))
+    adb("shell", "mkdir", "-p", "/sdcard/Movies/Formats", "/sdcard/DCIM/Camera")
+    for name, (how, _) in FILES.items():
+        out = os.path.join(d, name)
+        two = name == "Two voices.mkv"
+        src = ["-f", "lavfi", "-i", "testsrc2=size=1280x720:rate=25:duration=120", "-f", "lavfi", "-i", "sine=frequency=330:duration=120"]
+        if two:
+            src += ["-f", "lavfi", "-i", "sine=frequency=550:duration=120", "-i", srt, "-map", "0:v", "-map", "1:a", "-map", "2:a", "-map", "3:s",
+                    "-metadata:s:a:0", "language=hin", "-metadata:s:a:1", "language=eng", "-metadata:s:s:0", "language=hin"]
+        r = subprocess.run(["ffmpeg", "-v", "error", "-y", *src, *how, out], capture_output=True, text=True)
+        if r.returncode:
+            print("couldn't make", name, r.stderr[-400:])
+        else:
+            adb("push", out, f"/sdcard/Movies/Formats/{name}", t=120)
+    adb("push", srt, "/sdcard/Movies/Formats/H264 film.srt")
+    up = os.path.join(d, "VID_1.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=720x1280:rate=25:duration=40", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", up])
+    adb("push", up, "/sdcard/DCIM/Camera/VID_1.mp4")
+adb("shell", "content", "call", "--uri", "content://media", "--method", "scan_volume", "--arg", "external_primary")
+for s in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
+    adb("shell", "settings", "put", "global", s, "0")
+adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
+adb("shell", "pm", "clear", PKG)
+adb("shell", "pm", "grant", PKG, "android.permission.POST_NOTIFICATIONS")
+adb("logcat", "-b", "all", "-c")
+adb("shell", "am", "start", "-W", "-n", f"{PKG}/com.aurix.studio.MainActivity", t=120)
+tap("Continue without an account", 90)
+time.sleep(10)
+said(tap("Switch to video", 60), "the key to the video side")
+time.sleep(4)
+shot("allow")
+said("See the videos on this phone" in words(), "it asks before it looks")
+adb("shell", "pm", "grant", PKG, "android.permission.READ_MEDIA_VIDEO")
+# Granted from outside: seen as the app comes back to the front.
+adb("shell", "input", "keyevent", "KEYCODE_HOME")
+time.sleep(2)
+adb("shell", "am", "start", "-n", f"{PKG}/com.aurix.studio.MainActivity")
+time.sleep(6)
+if "Music or video?" in words():
+    tap("Video")
+    time.sleep(4)
+shot("folders")
+said(tap("Formats"), "the folder of the made-up films")
+time.sleep(3)
+tap("Name")
+time.sleep(2)
+shot("folder")
+for name, (_, must) in FILES.items():
+    title = name.rsplit(".", 1)[0]
+    for _ in range(3):
+        if tap(title, 8):
+            break
+        adb("shell", "input", "swipe", "500", "1700", "500", "1000", "300")
+    time.sleep(9)
+    playing, at = place()
+    time.sleep(3)
+    still, later = place()
+    shot(title.replace(" ", "-").lower())
+    seen = words()
+    told = next((m for m in ("can't decode", "can't be read") if m in seen), None)
+    goes = playing and (later > at or still)
+    if must:
+        said(goes and not told, f"{name} plays (from {at} to {later} ms; {seen})")
+    else:
+        said(goes or told is not None, f"{name}: " + ("plays" if goes and not told else f"says: {seen}"))
+    adb("shell", "input", "keyevent", "KEYCODE_BACK")
+    time.sleep(3)
+# Left in the middle, come back to there.
+tap("H264 film")
+time.sleep(25)
+_, left = place()
+adb("shell", "input", "keyevent", "KEYCODE_BACK")
+time.sleep(3)
+adb("shell", "input", "keyevent", "KEYCODE_BACK")
+time.sleep(3)
+shot("continue")
+said("Continue watching" in words(), "the film left last is on its deck")
+tap("H264 film")
+time.sleep(5)
+_, at = place()
+said(at >= max(left - 12_000, 10_000), f"it goes on where it was left: {left} then {at} ms")
+adb("shell", "input", "keyevent", "KEYCODE_HOME")
+time.sleep(4)
+pinned = "mode=pinned" in adb("shell", "dumpsys", "activity", "activities") or "windowingMode=pinned" in adb("shell", "dumpsys", "activity", "activities")
+shot("floating")
+said(pinned, "it floats over the launcher")
+crash = adb("logcat", "-d", "-b", "crash", "-v", "brief")
+said(PKG not in crash, "no crash" + (crash[-3000:] if PKG in crash else ""))
+print("\n".join(l for l in adb("logcat", "-d", "-s", "AurixVideos").splitlines()[-30:]))
+sys.exit(1 if bad else 0)

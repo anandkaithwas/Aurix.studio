@@ -34,11 +34,15 @@ import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
-/** How far the decks are with the songs coming up: [ready] of [of] taken apart and lined up; [working] on another. */
-data class DeckProgress(val ready: Int, val of: Int, val working: Boolean)
+/** How far the decks are with the songs coming up: [ready] of [of] taken apart and lined up; [working] on another. [next]: the blend out of the song playing. */
+data class DeckProgress(val ready: Int, val of: Int, val working: Boolean, val next: BlendPlan? = null)
+
+/** What the blend out of [fromId] into [toId] will be: over how many [beats] on one beat (null: the songs have none in common), and whether their keys go together (null: not known). */
+data class BlendPlan(val fromId: String, val toId: String, val beats: Int?, val inKey: Boolean?)
 
 /** One song into another, ready for the decks. Times are ms; [startMs] is in the ending song. */
-class DeckReady internal constructor(val fromId: String, val toId: String, val mood: DjPersonality, private val set: DeckFiles, private val offByMs: Double, /** What the DJ's skills made of these two. */ val call: DjCall = DjCall.USUAL) {
+class DeckReady internal constructor(val fromId: String, val toId: String, val mood: DjPersonality, private val set: DeckFiles, private val offByMs: Double, /** What the DJ's skills made of these two. */ val call: DjCall = DjCall.USUAL, private val inKey: Boolean? = null) {
+    val plan: BlendPlan get() = BlendPlan(fromId, toId, if (set.timeline.matched) set.timeline.beats.size - 1 else null, inKey)
     val startMs: Long = Math.round(set.timeline.startMs)
     val exactStartMs: Double get() = set.timeline.startMs
     val mixMs: Long = Math.round(set.timeline.mixMs)
@@ -159,7 +163,7 @@ class DjDecks(private val c: AppContainer, private val scope: CoroutineScope, /*
 
     private fun folder(key: String) = File(dir, Integer.toHexString(key.hashCode()))
 
-    private fun say() { _progress.value = if (wanted.isEmpty()) null else DeckProgress(wanted.count { (a, b) -> key(a.id, b.id) in made }, wanted.size, doing != null) }
+    private fun say() { _progress.value = if (wanted.isEmpty()) null else DeckProgress(wanted.count { (a, b) -> key(a.id, b.id) in made }, wanted.size, doing != null, wanted.firstOrNull()?.let { (a, b) -> made[key(a.id, b.id)]?.plan }) }
 
     private suspend fun work() {
         // What an earlier run of the app left behind.
@@ -224,14 +228,14 @@ class DjDecks(private val c: AppContainer, private val scope: CoroutineScope, /*
             val clockA = BeatClock.of(c.waves.beats(a.id), ta)
             // The mood says how it mixes; what a DJ knows of two songs like these, how long and how loudly.
             val call = DjSkillBook.ask(DjTask.LAYERS, DjScene(mood, c.settings.current.djFlow, asDeck(a.id), asDeck(b.id)))
-            val beats = call.beats(DjRecipe.beats(mood), clockA?.periodAt(leave - DeckTimeline.LONGEST_MS / 2), DeckTimeline.LONGEST_MS)
+            val beats = call.beats(DjRecipe.beats(mood), clockA?.periodAt(leave - DeckTimeline.LONGEST_MS / 2), DeckTimeline.LONGEST_MS).coerceAtLeast(DjRecipe.least(mood))
             val time = DeckTimeline.of(
                 clockA, leave, lengthA, BeatClock.of(c.waves.beats(b.id), tb),
                 (comes?.startMs ?: (tb?.firstSoundMs ?: 0L).coerceIn(0, 10_000)).toDouble(), lengthB, beats,
             ) ?: return@withContext null
             // Unknown keys count as clashing: better no two tunes at once than two that hurt.
-            val clash = (MixMoves.clash(c.mixTempo.key(a.id), c.mixTempo.key(b.id)) ?: 1.0) >= 0.5
-            val recipe = (if (time.matched) DjRecipe.of(mood, clash) else DjRecipe.apart(mood)).softer(call.sounds)
+            val apart = MixMoves.clash(c.mixTempo.key(a.id), c.mixTempo.key(b.id))
+            val clash = (apart ?: 1.0) >= 0.5
             val ending = File(into, "ending"); val next = File(into, "next")
             var rate = 0
             var offBy = 0.0
@@ -246,8 +250,29 @@ class DjDecks(private val c: AppContainer, private val scope: CoroutineScope, /*
                 offBy = stretch.offBy * 1000.0 / src.rate
             }
             into.listFiles()?.forEach { if (it != ending && it != next) it.delete() }
-            DeckReady(a.id, b.id, mood, DeckFiles(time, recipe, rate, ending, next), offBy, call)
+            val plain = if (time.matched) DjRecipe.of(mood, clash) else DjRecipe.apart(mood)
+            // Cut where the singers breathe. Without a common beat the next song starts clean as it is.
+            val recipe = plain.sung(voiceLine(ending, rate, time), if (time.matched) voiceLine(next, rate, time) else null, time.beats.size - 1, early = clash).softer(call.sounds)
+            DeckReady(a.id, b.id, mood, DeckFiles(time, recipe, rate, ending, next), offBy, call, apart?.let { it < 0.5 })
         }
+    }
+
+    /** How loud the voice in [file] is all through the mix, eight times a beat. */
+    private fun voiceLine(file: File, rate: Int, time: DeckTimeline): VoiceLine = LayerFile(file, rate).use { f ->
+        val bins = (time.beats.size - 1) * 8
+        val frames = time.framesAt(time.mixMs, rate)
+        val x = FloatArray(PIECE * Layer.WIDTH)
+        VoiceLine(FloatArray(bins) { i ->
+            var at = frames * i / bins; val end = frames * (i + 1) / bins
+            var sum = 0.0; val all = end - at
+            while (at < end) {
+                val n = minOf(PIECE.toLong(), end - at).toInt()
+                f.read(at, n, x)
+                for (k in 0 until n) { val v = x[k * Layer.WIDTH + Layer.VOCALS.ordinal * 2]; sum += v * v }
+                at += n
+            }
+            kotlin.math.sqrt(sum / all.coerceAtLeast(1)).toFloat()
+        })
     }
 
     private fun asDeck(id: String): DjDeck { val bpm = c.mixTempo.djBpm(id); return DjDeck(bpm, c.mixTempo.key(id), DjDeck.feel(c.mixTempo.djLoudness(id), bpm)) }
