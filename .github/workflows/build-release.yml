@@ -99,43 +99,14 @@ jobs:
           case "$GITHUB_REF" in refs/tags/*) test "$GITHUB_REF" = "refs/tags/v$VERSION";; esac
           ls -l dist
 
+      # The app itself, unpublished, to try on a phone: signed as every release is, so it installs over the one that's there.
+      # Not in a zip, so that a phone's browser can open it.
       - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Aurix.Studio-apk
-          path: dist/Aurix.Studio.apk
-
-      # For trying it on a phone without publishing: "Aurix.Studio Test", beside the real app (its own id, name and data). Made
-      # here and not in the build check, which has no keys: signed with the same one each time, the next copy installs over
-      # the last, whatever branch it's from. Not the build check's "Dev": old ones of those, each branch's with a key of its
-      # own, stay on a phone and turn the next away.
-      - name: Build the test copy that installs beside the app
-        if: github.event_name == 'workflow_dispatch' && !inputs.publish
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-          SIGNER: ad97c4ca8fba7b14047d11cddbf33436ca59b65719fa40116eb37e6214a7f65b
-        run: |
-          rm -f app/build/outputs/apk/release/*.apk
-          ./gradlew :app:assembleRelease -PsideBySide=trial -PsideByLabel="Aurix.Studio Test" --no-daemon
-          mkdir -p test-copy && cp app/build/outputs/apk/release/*.apk test-copy/Aurix.Studio-Test.apk
-          T=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          "$T/apksigner" sign --ks release.jks --ks-pass env:KEYSTORE_PASSWORD --ks-key-alias "$KEY_ALIAS" \
-            --key-pass env:KEY_PASSWORD test-copy/Aurix.Studio-Test.apk
-          "$T/apksigner" verify --print-certs test-copy/Aurix.Studio-Test.apk | tee test-certs.txt
-          grep -q "$SIGNER" test-certs.txt
-          "$T/aapt2" dump badging test-copy/Aurix.Studio-Test.apk | grep -E '^package|^application-label:' | tee test-badge.txt
-          grep -q "name='com.aurix.studio.trial'" test-badge.txt
-
-      - name: Upload the test copy
-        if: github.event_name == 'workflow_dispatch' && !inputs.publish
         uses: actions/upload-artifact@v7
         with:
-          path: test-copy/Aurix.Studio-Test.apk
+          path: dist/Aurix.Studio.apk
           archive: false
           if-no-files-found: error
-          retention-days: 30
 
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/') || inputs.publish
