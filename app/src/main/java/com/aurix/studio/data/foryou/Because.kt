@@ -52,6 +52,11 @@ object BecauseRules {
         return listOfNotNull(last, if (loved.isEmpty()) null else loved[Math.floorMod(turn, loved.size)])
     }
 
+    private val ASIDE = Regex("\\s*[(\\[](from|feat|ft)\\b[^)\\]]*[)\\]]", RegexOption.IGNORE_CASE)
+
+    /** A song's title as a shelf's: without the film it's from and who else is on it. */
+    fun short(title: String): String = title.replace(ASIDE, "").trim().ifEmpty { title }
+
     /** At most [each] songs of an artist, [size] in all, in the order they came. */
     fun spread(songs: List<Song>, size: Int, each: Int): List<Song> {
         val had = HashMap<String, Int>()
@@ -113,7 +118,7 @@ class Because(private val c: AppContainer) {
             val songs = BecauseRules.spread(found, SIZE, each = 3)
             if (songs.size < LEAST) continue
             had += songs.map { LocalRadio.sameSong(it) }
-            c.forYou.saveMix(id, "${seed.title} · ${seed.primaryArtist}", MadeForYou.namesLine(songs.map { it.primaryArtist }.distinct()), songs.map { it.primaryArtist }.distinct().take(4), COLORS[made.size % COLORS.size], songs)
+            c.forYou.saveMix(id, "${BecauseRules.short(seed.title)} · ${seed.primaryArtist}", MadeForYou.namesLine(songs.map { it.primaryArtist }.distinct()), songs.map { it.primaryArtist }.distinct().take(4), COLORS[made.size % COLORS.size], songs)
             made += id
             Log.i(TAG, "because of ${seed.title}: ${songs.size} songs")
         }
@@ -183,7 +188,7 @@ class Because(private val c: AppContainer) {
     private suspend fun playlistsOf(artist: String): List<PlaylistItem> = coroutineScope {
         listOf(SearchFilter.FEATURED_PLAYLISTS, SearchFilter.PLAYLISTS).map { f ->
             async(Dispatchers.IO) { runCatching { c.ytm.search(artist + SONGS, f).items }.onFailure { if (it is CancellationException) throw it }.getOrDefault(emptyList()).filterIsInstance<PlaylistItem>().filter(c.languages::suitsPlaylist) }
-        }.awaitAll().let { (featured, listeners) -> (featured.take(2) + listeners.take(4)) }
+        }.awaitAll().let { (featured, listeners) -> (featured.take(2) + listeners.take(2)) }
     }
 
     companion object {

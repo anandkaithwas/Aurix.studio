@@ -37,6 +37,12 @@ class BecauseTest {
         assertEquals("one song makes one shelf", listOf("a"), BecauseRules.seeds(listOf(play("a", 1.0)), songs, now, 0).map { it.id })
     }
 
+    @Test fun aShelfIsntNamedAfterTheFilmToo() {
+        assertEquals("Kesariya", BecauseRules.short("Kesariya (From \"Brahmastra\")"))
+        assertEquals("Chaleya (Arabic Version)", BecauseRules.short("Chaleya (Arabic Version) [feat. Someone]"))
+        assertEquals("Lover", BecauseRules.short("Lover"))
+    }
+
     @Test fun noArtistFillsAShelf() {
         val all = (1..5).map { song("a$it", "Arijit Singh") } + song("p", "Pawan Singh")
         assertEquals(listOf("a1", "a2", "p"), BecauseRules.spread(all, 10, each = 2).map { it.id })

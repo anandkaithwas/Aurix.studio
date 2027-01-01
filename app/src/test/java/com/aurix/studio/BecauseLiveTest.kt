@@ -52,7 +52,7 @@ class BecauseLiveTest {
             println("[live] Because you played ${m.title}: ${m.songs.size}")
             m.songs.forEach { println("[live]   ${it.title} - ${it.artistText}") }
         }
-        assertEquals("the last one played comes first", "${played[0].title} · ${played[0].primaryArtist}", shelves.first().title)
+        assertEquals("the last one played comes first", "${com.aurix.studio.data.foryou.BecauseRules.short(played[0].title)} · ${played[0].primaryArtist}", shelves.first().title)
         val all = shelves.flatMap { it.songs }
         assertEquals("no song twice", all.size, all.distinctBy { LocalRadio.sameSong(it) }.size)
         assertTrue("none played already", all.none { s -> played.any { it.id == s.id } })
