@@ -22,9 +22,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { how: plain, api: 34, more: '-gpu swiftshader_indirect' }
-          - { how: no-vulkan, api: 34, more: '-gpu swiftshader_indirect -feature -Vulkan' }
-          - { how: api-33, api: 33, more: '-gpu swiftshader_indirect -feature -Vulkan' }
+          - { how: guest, api: 34, more: '-gpu guest' }
+          - { how: swangle, api: 34, more: '-gpu swangle_indirect' }
+          - { how: api-31, api: 31, more: '-gpu swiftshader_indirect' }
+          - { how: older-emulator, api: 34, more: '-gpu swiftshader_indirect', emulator: 12414864 }
     env:
       ANDROID_AVD_HOME: /home/runner/avd
     steps:
@@ -52,6 +53,11 @@ jobs:
           T="$ANDROID_HOME/cmdline-tools/latest/bin"
           yes | "$T/sdkmanager" --install 'system-images;android-${{ matrix.api }};google_apis;x86_64' emulator platform-tools > /dev/null
           echo no | "$T/avdmanager" create avd -n check -k 'system-images;android-${{ matrix.api }};google_apis;x86_64' -d pixel_6 --force
+          if [ -n "${{ matrix.emulator }}" ]; then
+            curl -fsSL -o /tmp/emu.zip "https://dl.google.com/android/repository/emulator-linux_x64-${{ matrix.emulator }}.zip"
+            cp "$ANDROID_HOME/emulator/package.xml" /tmp/ && rm -rf "$ANDROID_HOME/emulator" && unzip -q /tmp/emu.zip -d "$ANDROID_HOME" && cp /tmp/package.xml "$ANDROID_HOME/emulator/"
+          fi
+          "$ANDROID_HOME/emulator/emulator" -version | head -1 || true
           nohup sh -c '"$0" "$@"; echo "the emulator ended with $?"' "$ANDROID_HOME/emulator/emulator" -avd check -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 -cores 4 ${{ matrix.more }} > emulator.log 2>&1 &
           timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -50 emulator.log; exit 1; }
 
@@ -66,7 +72,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           sudo apt-get install -y ffmpeg > /dev/null; python3 -m pip install --quiet pillow
-          timeout 1500 python3 scripts/video-check.py "$(timeout 30 adb shell pm list packages com.aurix.studio | head -1 | tr -d '\r' | sed 's/package://')"
+          timeout 1500 python3 scripts/video-check.py com.aurix.studio
 
       - name: Play an AI DJ set
         if: ${{ !cancelled() }}

@@ -125,7 +125,11 @@ adb("shell", "pm", "clear", PKG)
 adb("shell", "pm", "grant", PKG, "android.permission.POST_NOTIFICATIONS")
 adb("logcat", "-b", "all", "-c")
 adb("shell", "am", "start", "-W", "-n", f"{PKG}/com.aurix.studio.MainActivity", t=120)
-tap("Continue without an account", 90)
+if not tap("Continue without an account", 90):
+    said(False, "the app's first screen: " + words())
+    if not adb("get-state", t=20).startswith("device"):
+        print("the emulator is gone")
+        sys.exit(1)
 time.sleep(10)
 said(tap("Switch to video", 60), "the key to the video side")
 time.sleep(4)
