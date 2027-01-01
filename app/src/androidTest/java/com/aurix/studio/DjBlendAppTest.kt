@@ -32,6 +32,8 @@ class DjBlendAppTest {
     /** The next songs split into their layers and handed over on the live decks: on time, nothing missing, the player in step. */
     @Test fun theDecksMixSongsInLayers() {
         assumeTrue("live test: run with record=true", InstrumentationRegistry.getArguments().getString("record") == "true")
+        // "Music or video?" answered: the same screen as before there was one.
+        c.settings.setOpenIn(com.aurix.studio.data.prefs.OpenIn.MUSIC)
         app.startActivity(Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         c.settings.setOnboarded(true)
         Thread.sleep(5_000)
@@ -78,6 +80,8 @@ class DjBlendAppTest {
 
     private fun set(sway: Double, mostMs: Double) {
         assumeTrue("live test: run with record=true", InstrumentationRegistry.getArguments().getString("record") == "true")
+        // "Music or video?" answered: the same screen as before there was one.
+        c.settings.setOpenIn(com.aurix.studio.data.prefs.OpenIn.MUSIC)
         app.startActivity(Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         c.settings.setOnboarded(true)
         Thread.sleep(8_000)

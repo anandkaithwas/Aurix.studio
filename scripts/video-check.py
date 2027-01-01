@@ -197,12 +197,32 @@ for _ in range(3):
         break
     adb("shell", "input", "swipe", "500", "1700", "500", "1000", "300")
 time.sleep(9)
+def switched(name, way):
+    """On to [name] by its key: how long until it plays, and what the system said where it doesn't."""
+    adb("logcat", "-c")
+    key(way)
+    begun = time.time()
+    first = None
+    while time.time() - begun < 25:
+        time.sleep(1)
+        playing, at = place()
+        if playing and first is not None and at != first:
+            break
+        first = at if playing else None
+    took = time.time() - begun
+    shot(f"next-{way > 0 and 'on' or 'back'}-{name.replace(' ', '-').lower()}")
+    if not said(playing and took < 15, f"{'on' if way > 0 else 'back'} to {name} without leaving the player: after {took:.0f} s ({at} ms)"):
+        log = adb("logcat", "-d", "-v", "time")
+        print("\n".join(l[:220] for l in log.splitlines() if re.search(r"AurixVideos|ExoPlayer|MediaCodec|CCodec|BufferQueue|EGL|Codec2|native_window", l))[-9000:])
+    time.sleep(5)
+
+
 for name in ("Old Xvid", "Two voices", "VP9 clip", "Windows"):
-    key(86)
-    time.sleep(9)
-    playing, at = place()
-    shot("next-" + name.replace(" ", "-").lower())
-    said(playing and at > 1_000, f"on to {name} without leaving the player ({at} ms)")
+    switched(name, 86)
+for name in ("VP9 clip", "Two voices", "Old Xvid"):
+    switched(name, -86)
+for name in ("Two voices", "VP9 clip", "Windows"):
+    switched(name, 86)
 adb("shell", "input", "keyevent", "KEYCODE_BACK")
 time.sleep(3)
 for _ in range(2):
