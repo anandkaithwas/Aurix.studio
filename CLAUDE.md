@@ -83,7 +83,8 @@ for that reason, and a few depend on timing. Run a failed one again alone before
 - There is no Video DJ: it was removed at the owner's wish.
 - Songs play as songs: a music video in any queue plays as its song until the listener presses Video (`songsEverywhere`).
 - The app opens with "Music or video?" (`ui/ModeChooser.kt`; `behavior.openIn` remembers an answer, asked again in Tabs & mini
-  player). Not while something plays or before it's set up. The video side's home is `Routes.VIDEO_HOME`, without the music
+  player). Not while something plays or before it's set up. Nothing on it moves for longer than a few seconds: a page that
+  draws without an end takes its time from the music ("Videos and AI DJ on a device" compares the set with main's). The video side's home is `Routes.VIDEO_HOME`, without the music
   tabs. No VLC anywhere: the plan for our own player is `docs/AURIX_VIDEO_ENGINE.md`.
 - The phone's videos have a player of their own (`ui/video/VideoPlayerActivity.kt`), never the music's: nothing of the DJ or the
   equalizer touches a film. What can't be decoded is said, never hidden. Their files are never changed.

@@ -153,6 +153,7 @@ import com.aurix.studio.ui.theme.glassSource
 import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
@@ -1019,6 +1020,8 @@ private fun AurixRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                 com.aurix.studio.ui.tour.BackToWhatsNew { tour = it }
             }
         }
+        // Music begun from elsewhere (a headset, the notification) has answered it.
+        if (choosing && !welcoming) LaunchedEffect(Unit) { c.player.isPlaying.first { it }; choosing = false }
         if (choosing) com.aurix.studio.ui.ModeChooser { what, remember ->
             if (remember) c.settings.setOpenIn(what)
             if (what == com.aurix.studio.data.prefs.OpenIn.VIDEO) toVideo()

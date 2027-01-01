@@ -73,6 +73,7 @@ import kotlinx.coroutines.launch
 
 /** The room the two decks stand in, as on the welcome screen. */
 private val ROOM = Color(0xFF0B171C)
+private const val TURNS_MS = 6_000L
 private const val LEAVE_MS = 240
 /** The least a deck may be: its words and a piece of its picture. */
 private val DECK_LEAST = 168.dp
@@ -91,6 +92,9 @@ internal fun ModeChooser(onPick: (OpenIn, remember: Boolean) -> Unit) {
     val page = remember { Animatable(1f) }
     var remembered by rememberSaveable { mutableStateOf(false) }
     var picked by remember { mutableStateOf<OpenIn?>(null) }
+    // The record turns as the page comes and then rests: turning for as long as it's up, it drew without an end.
+    var resting by remember { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(Unit) { kotlinx.coroutines.delay(TURNS_MS); resting = true }
     val haptics = rememberHaptics()
     fun pick(what: OpenIn) {
         if (picked != null) return
@@ -123,7 +127,7 @@ internal fun ModeChooser(onPick: (OpenIn, remember: Boolean) -> Unit) {
                     color = Studio.INK, style = MaterialTheme.typography.headlineMedium,
                 )
                 val music: @Composable (Modifier) -> Unit = { m ->
-                    Deck(tr(R.string.mode_music), tr(R.string.mode_music_info), "mode:music", lamp, m, { pick(OpenIn.MUSIC) }) { w, h -> RecordOnDeck(w, h, lamp, turning = picked == null) }
+                    Deck(tr(R.string.mode_music), tr(R.string.mode_music_info), "mode:music", lamp, m, { pick(OpenIn.MUSIC) }) { w, h -> RecordOnDeck(w, h, lamp, turning = picked == null && !resting) }
                 }
                 val video: @Composable (Modifier) -> Unit = { m ->
                     Deck(tr(R.string.video), tr(R.string.mode_video_info), "mode:video", second, m, { pick(OpenIn.VIDEO) }) { w, h -> ScreenOnDeck(w, h, second) }
