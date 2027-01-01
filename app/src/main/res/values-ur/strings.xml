@@ -5601,4 +5601,8 @@
     <string name="ov_failed">YouTube نے جواب نہیں دیا۔ کنکشن دیکھ کر دوبارہ کوشش کریں۔</string>
     <string name="ov_none">کوئی ویڈیو نہیں ملی</string>
     <string name="ov_automatic_captions">%1$s (خودکار)</string>
+    <string name="section_because">کیونکہ آپ نے یہ سنا</string>
+    <string name="section_playlists">آپ کے لیے پلے لسٹس</string>
+    <string name="playlists_line">ان فنکاروں سے جنہیں آپ سنتے ہیں</string>
+    <string name="ov_because">کیونکہ آپ نے یہ دیکھا</string>
 </resources>

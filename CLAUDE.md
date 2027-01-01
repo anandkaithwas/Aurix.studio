@@ -90,6 +90,8 @@ for that reason, and a few depend on timing. Run a failed one again alone before
   equalizer touches a film. What can't be decoded is said, never hidden. Their files are never changed.
 - The video side's YouTube (`ui/screens/OnlineVideosScreen.kt`, `data/video/`) is all of YouTube, not only music: it opens on kinds in the
   four languages, search shows everything, and it plays in the same player. The music side's page (`YouTubeScreen.kt`) stays music.
+- "Because you played" and "Playlists for you" (`data/foryou/Because.kt`) are on Home from what was really listened to, in the four
+  languages only. Deezer and Last.fm are told a singer's name and nothing else. The video side's "Because you watched" goes by `VideoPlaces.watched`.
 - Every format plays in that one player: the phone's decoder first, then our engine's (`ui/video/engine/`, FFmpeg in
   `libaurixvideo.so`). Its library is built by `tools/video-engine/build.sh` and committed; never swap in a ready-made player.
 - Menus (`ui/components/ActionSheet.kt`) are studio panels, dark on every page, their actions pads two by two: never the

@@ -5741,4 +5741,8 @@
     <string name="ov_failed">YouTube neodpověděl. Zkontrolujte připojení a zkuste to znovu.</string>
     <string name="ov_none">Nenalezena žádná videa</string>
     <string name="ov_automatic_captions">%1$s (automaticky)</string>
+    <string name="section_because">Protože jste poslouchali</string>
+    <string name="section_playlists">Playlisty pro vás</string>
+    <string name="playlists_line">Od interpretů, které posloucháte</string>
+    <string name="ov_because">Protože jste sledovali</string>
 </resources>

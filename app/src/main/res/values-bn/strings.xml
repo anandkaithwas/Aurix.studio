@@ -5601,4 +5601,8 @@
     <string name="ov_failed">YouTube সাড়া দেয়নি। সংযোগ দেখে আবার চেষ্টা করুন।</string>
     <string name="ov_none">কোনো ভিডিও পাওয়া যায়নি</string>
     <string name="ov_automatic_captions">%1$s (স্বয়ংক্রিয়)</string>
+    <string name="section_because">আপনি এটি শুনেছেন বলে</string>
+    <string name="section_playlists">আপনার জন্য প্লেলিস্ট</string>
+    <string name="playlists_line">যে শিল্পীদের আপনি শোনেন</string>
+    <string name="ov_because">আপনি এটি দেখেছেন বলে</string>
 </resources>

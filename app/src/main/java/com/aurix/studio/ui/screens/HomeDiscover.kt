@@ -7,6 +7,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import com.aurix.studio.R
 import com.aurix.studio.data.foryou.Discover
+import com.aurix.studio.data.model.BrowseItem
+import com.aurix.studio.data.model.Song
 import com.aurix.studio.data.prefs.HomeSectionConfig
 import com.aurix.studio.data.prefs.HomeSections
 import com.aurix.studio.playback.QueueKind
@@ -14,6 +16,7 @@ import com.aurix.studio.playback.QueueSource
 import com.aurix.studio.tr
 import com.aurix.studio.ui.LocalNavigator
 import com.aurix.studio.ui.Routes
+import com.aurix.studio.ui.components.SectionHeader
 import com.aurix.studio.ui.theme.LocalContainer
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -52,4 +55,35 @@ internal fun OnThisDaySection(cfg: HomeSectionConfig, online: Boolean) {
     if (shown.isEmpty()) return
     val day = remember(today) { today.minusYears(1).format(com.aurix.studio.localDates("yMMMd")) }
     SongSection(cfg, cfg.titled(), tr(R.string.on_this_day_line, day), shown)
+}
+
+/**
+ * "Because you played": new songs from around one the listener played, a shelf each, the song over its shelf. Made in the
+ * app's scope when the section is seen, so leaving Home doesn't cut it short. [refreshes]: Home was made anew.
+ */
+@Composable
+internal fun BecauseSection(cfg: HomeSectionConfig, online: Boolean, refreshes: Int, fits: (Song) -> Boolean) {
+    val c = LocalContainer.current
+    val nav = LocalNavigator.current
+    LaunchedEffect(refreshes, online) { c.scope.launch { runCatching { c.because.refresh() } } }
+    val shelves by c.because.shelves.collectAsState()
+    shelves.forEach { mix ->
+        SongSection(
+            cfg, mix.title, cfg.titled(), mix.songs.filter(fits),
+            play = { list, i -> c.player.playTapped(list, i, QueueSource(QueueKind.PLAYLIST, mix.title, originId = mix.id)) },
+            onMore = { nav.go(Routes.mix(mix.id)) },
+        )
+    }
+}
+
+/** YouTube's playlists of the artists the listener plays; one opens as any playlist does, and plays as songs. */
+@Composable
+internal fun PlaylistsForYouSection(cfg: HomeSectionConfig, refreshes: Int, pick: LanguagePick?, open: (BrowseItem) -> Unit) {
+    val c = LocalContainer.current
+    LaunchedEffect(refreshes) { c.scope.launch { runCatching { c.because.refreshPlaylists() } } }
+    val lists by c.because.playlists.collectAsState()
+    val shown = remember(lists, pick) { if (pick == null) lists else lists.filter(pick::takes) }
+    if (shown.isEmpty()) return
+    SectionHeader(cfg.titled(), strapline = tr(R.string.playlists_line))
+    StyledItems(cfg.style, shown, open)
 }

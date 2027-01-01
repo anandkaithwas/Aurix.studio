@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.R
 import com.aurix.studio.data.local.VideoPlaces
+import com.aurix.studio.data.video.BecauseWatched
 import com.aurix.studio.data.video.OnlineVideo
 import com.aurix.studio.data.video.VideoFeed
 import com.aurix.studio.data.video.VideoKind
@@ -81,6 +82,8 @@ internal data class OnlineState(
     val suggestions: List<String> = emptyList(),
     /** Begun and not finished, the last one first. */
     val begun: List<Pair<OnlineVideo, Float>> = emptyList(),
+    /** What's like the one watched last. */
+    val because: BecauseWatched? = null,
 )
 
 internal class OnlineActions(
@@ -121,10 +124,14 @@ internal fun OnlineVideosScreen(bottomPadding: Dp, onMusic: () -> Unit, sides: @
         value = found
     }
     LaunchedEffect(Unit) { online.open() }
+    val because by online.because.collectAsState()
+    val watched by c.phoneVideos.places.watched.collectAsState()
+    // After the page's own videos, so as not to hold them up.
+    LaunchedEffect(watched, feed.videos != null) { if (feed.videos != null) online.becauseOf(watched.mapNotNull { p -> OnlineVideo.idOf(p.key)?.let { it to p.title.orEmpty() } }) }
     fun search(q: String) { text = q; focus.clearFocus(); online.search(q) }
     BackHandler(typing || feed.query != null) { if (typing) { focus.clearFocus(); text = feed.query.orEmpty() } else { text = ""; online.endSearch() } }
     OnlineVideosContent(
-        OnlineState(feed, text, typing, searches, suggestions, remember(places) { begunOnline(places) }),
+        OnlineState(feed, text, typing, searches, suggestions, remember(places) { begunOnline(places) }, because),
         OnlineActions(
             type = { text = it; if (it.isEmpty() && !typing) online.endSearch() }, typing = { typing = it }, search = ::search, forget = online::forget,
             kind = { text = ""; online.kind(it) },
@@ -178,12 +185,18 @@ internal fun OnlineVideosContent(s: OnlineState, act: OnlineActions, bottomPaddi
                 }
             }
             else -> {
-                items(videos.chunked(across), key = { "v:" + it.first().id }) { row ->
+                val rows = videos.chunked(across)
+                // Under the first rows: it comes in later, and pushes nothing under a finger away.
+                val lead = if (f.kind == VideoKind.ALL && f.query == null && s.because != null) minOf(2, rows.size) else rows.size
+                val cards: @Composable (List<OnlineVideo>) -> Unit = { row ->
                     Row(Modifier.padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                         row.forEach { v -> OnlineCard(v, Modifier.weight(1f)) { act.play(v, videos) } }
                         repeat(across - row.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
+                items(rows.take(lead), key = { "v:" + it.first().id }) { cards(it) }
+                if (lead < rows.size || rows.size == lead && f.kind == VideoKind.ALL && f.query == null) s.because?.let { b -> item(key = "because") { Because(b, act) } }
+                items(rows.drop(lead), key = { "v:" + it.first().id }) { cards(it) }
                 if (!f.ended) item(key = "more") {
                     if (f.stuck) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { AurixChip(false, act.more, tr(R.string.try_again)) }
                     else { LaunchedEffect(videos.size) { act.more() }; LoadingState() }
@@ -236,6 +249,22 @@ private fun Begun(all: List<Pair<OnlineVideo, Float>>, act: OnlineActions) {
                     Text(v.title, style = MaterialTheme.typography.bodyMedium, color = Studio.INK, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
+        }
+    }
+}
+
+/** "Because you watched": the video's title over what's like it. */
+@Composable
+private fun Because(b: BecauseWatched, act: OnlineActions) {
+    val ui = LocalUi.current
+    val scheme = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxWidth().padding(vertical = 8.dp).testTag("onlineBecause"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.padding(horizontal = 4.dp)) {
+            Text(tr(R.string.ov_because), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
+            Text(b.of, style = MaterialTheme.typography.titleLarge, color = scheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            items(b.videos, key = { it.id }) { v -> OnlineCard(v, Modifier.width(232.dp)) { act.play(v, b.videos) } }
         }
     }
 }

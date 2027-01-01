@@ -34,6 +34,7 @@ import com.aurix.studio.data.local.VideoAccess
 import com.aurix.studio.data.local.VideoPlaces
 import com.aurix.studio.data.prefs.AppSettings
 import com.aurix.studio.data.prefs.ThemeMode
+import com.aurix.studio.data.video.BecauseWatched
 import com.aurix.studio.data.video.OnlineVideo
 import com.aurix.studio.data.video.VideoFeed
 import com.aurix.studio.data.video.VideoKind
@@ -220,6 +221,15 @@ class PhoneVideosScreenTest {
     }
 
     @Test fun youTubesFrontInTheLight() = show("youtube-light", ThemeMode.LIGHT) { Tube(front.copy(begun = emptyList())) }
+
+    @Config(qualifiers = "w360dp-h1400dp-xhdpi")
+    @Test fun whatIsLikeTheVideoWatchedLastComesUnderTheFirstTwo() {
+        var played: List<OnlineVideo>? = null
+        show("youtube-because") { Tube(front.copy(begun = emptyList(), because = BecauseWatched("z", "Ganga aarti, Varanasi", online.map { it.copy(id = it.id.reversed() + "x") })), OnlineActions(play = { _, l -> played = l })) }
+        compose.onNodeWithTag("onlineBecause").assertIsDisplayed()
+        compose.onNodeWithTag("onlineVideo:aaaaaaaaaaax").performClick()
+        assertEquals(3, played?.size)
+    }
 
     @Config(qualifiers = "w320dp-h640dp-xhdpi")
     @Test fun youTubeOnASmallPhoneWithLargeText() = show("youtube-320-large-text", fontScale = 1.5f) { Tube(front) }

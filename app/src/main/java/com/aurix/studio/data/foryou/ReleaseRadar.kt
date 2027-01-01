@@ -211,6 +211,13 @@ class ReleaseRadar(private val c: AppContainer) {
                 .maxByOrNull { it.str("nb_fan")?.toLongOrNull() ?: 0L }
                 ?.str("id")
 
+        /** The artists Deezer puts beside the one of exactly that name; it's told nothing but the name. */
+        suspend fun similar(http: okhttp3.OkHttpClient, name: String): List<String> {
+            val id = artistId(http, name) ?: return emptyList()
+            return get(http, "https://api.deezer.com/artist/$id/related".toHttpUrl().newBuilder().addQueryParameter("limit", "12").build())
+                .arr("data").orEmpty().mapNotNull { (it as? JsonObject)?.str("name") }
+        }
+
         /**
          * The artist's releases' dates, by title: under its exact title ([exact], "=…"), and under its loose one
          * ([norm]) with the earliest date among editions sharing it (the original, not a later "Track by Track" or

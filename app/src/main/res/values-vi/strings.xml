@@ -5531,4 +5531,8 @@
     <string name="ov_failed">YouTube không phản hồi. Hãy kiểm tra kết nối rồi thử lại.</string>
     <string name="ov_none">Không tìm thấy video</string>
     <string name="ov_automatic_captions">%1$s (tự động)</string>
+    <string name="section_because">Vì bạn đã nghe</string>
+    <string name="section_playlists">Danh sách phát cho bạn</string>
+    <string name="playlists_line">Từ các nghệ sĩ bạn nghe</string>
+    <string name="ov_because">Vì bạn đã xem</string>
 </resources>

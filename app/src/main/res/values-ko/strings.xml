@@ -5531,4 +5531,8 @@
     <string name="ov_failed">YouTube가 응답하지 않습니다. 연결을 확인하고 다시 시도하세요.</string>
     <string name="ov_none">동영상을 찾을 수 없음</string>
     <string name="ov_automatic_captions">%1$s (자동)</string>
+    <string name="section_because">이 곡을 들으셨기에</string>
+    <string name="section_playlists">나를 위한 플레이리스트</string>
+    <string name="playlists_line">즐겨 듣는 아티스트에서</string>
+    <string name="ov_because">이 동영상을 보셨기에</string>
 </resources>

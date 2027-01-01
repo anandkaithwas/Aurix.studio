@@ -5601,4 +5601,8 @@
     <string name="ov_failed">Hindi sumagot ang YouTube. Tingnan ang koneksyon at subukang muli.</string>
     <string name="ov_none">Walang nahanap na video</string>
     <string name="ov_automatic_captions">%1$s (awtomatiko)</string>
+    <string name="section_because">Dahil pinatugtog mo ang</string>
+    <string name="section_playlists">Mga playlist para sa iyo</string>
+    <string name="playlists_line">Mula sa mga artist na pinapatugtog mo</string>
+    <string name="ov_because">Dahil pinanood mo ang</string>
 </resources>

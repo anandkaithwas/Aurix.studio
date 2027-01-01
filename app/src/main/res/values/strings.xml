@@ -5677,4 +5677,8 @@
     <string name="ov_failed">YouTube didn\'t answer. Check the connection and try again.</string>
     <string name="ov_none">No videos found</string>
     <string name="ov_automatic_captions">%1$s (automatic)</string>
+    <string name="section_because">Because you played</string>
+    <string name="section_playlists">Playlists for you</string>
+    <string name="playlists_line">From the artists you play</string>
+    <string name="ov_because">Because you watched</string>
 </resources>

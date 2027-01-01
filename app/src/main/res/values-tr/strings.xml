@@ -5601,4 +5601,8 @@
     <string name="ov_failed">YouTube yanıt vermedi. Bağlantıyı kontrol edip yeniden dene.</string>
     <string name="ov_none">Video bulunamadı</string>
     <string name="ov_automatic_captions">%1$s (otomatik)</string>
+    <string name="section_because">Bunu dinlediğin için</string>
+    <string name="section_playlists">Sana özel çalma listeleri</string>
+    <string name="playlists_line">Dinlediğin sanatçılardan</string>
+    <string name="ov_because">Bunu izlediğin için</string>
 </resources>

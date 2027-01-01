@@ -84,7 +84,7 @@ jobs:
       - name: The AI DJ's page and Home's top and the Vibes, seen in the log
         continue-on-error: true
         run: |
-          ./gradlew :app:testDebugUnitTest --tests '*DjScreenTest*' --tests '*HomeFrontTest*' --tests '*StyleStudioTest*' --tests '*ActionSheetTest*' --tests '*ModeChooserTest*' --tests '*PhoneVideosScreenTest*' --no-daemon --continue || true
+          ./gradlew :app:testDebugUnitTest --tests '*DjScreenTest*' --tests '*HomeFrontTest*' --tests '*StyleStudioTest*' --tests '*ActionSheetTest*' --tests '*ModeChooserTest*' --tests '*PhoneVideosScreenTest*' --tests '*BecauseScreenTest*' --no-daemon --continue || true
           pip install -q pillow
           python3 - <<'PY'
           import base64, glob, io, os

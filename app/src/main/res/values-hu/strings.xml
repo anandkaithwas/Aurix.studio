@@ -5601,4 +5601,8 @@
     <string name="ov_failed">A YouTube nem válaszolt. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
     <string name="ov_none">Nem található videó</string>
     <string name="ov_automatic_captions">%1$s (automatikus)</string>
+    <string name="section_because">Mert ezt hallgattad</string>
+    <string name="section_playlists">Lejátszási listák neked</string>
+    <string name="playlists_line">Az általad hallgatott előadóktól</string>
+    <string name="ov_because">Mert ezt nézted</string>
 </resources>

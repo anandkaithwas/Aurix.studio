@@ -5601,4 +5601,8 @@
     <string name="ov_failed">YouTube پاسخ نداد. اتصال را بررسی کنید و دوباره امتحان کنید.</string>
     <string name="ov_none">ویدیویی پیدا نشد</string>
     <string name="ov_automatic_captions">%1$s (خودکار)</string>
+    <string name="section_because">چون این را گوش دادید</string>
+    <string name="section_playlists">فهرست‌های پخش برای شما</string>
+    <string name="playlists_line">از هنرمندانی که گوش می‌دهید</string>
+    <string name="ov_because">چون این را تماشا کردید</string>
 </resources>

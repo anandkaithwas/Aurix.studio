@@ -5531,4 +5531,8 @@
     <string name="ov_failed">YouTube 沒有回應。請檢查連線後再試一次。</string>
     <string name="ov_none">找不到影片</string>
     <string name="ov_automatic_captions">%1$s（自動）</string>
+    <string name="section_because">因為你聽過</string>
+    <string name="section_playlists">為你推薦的播放清單</string>
+    <string name="playlists_line">來自你常聽的藝人</string>
+    <string name="ov_because">因為你看過</string>
 </resources>

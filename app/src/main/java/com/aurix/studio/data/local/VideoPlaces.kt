@@ -19,13 +19,25 @@ class VideoPlaces(context: Context) {
     /** The videos begun and not finished, and those with a subtitle file of their own (at 0), last watched first. */
     val places: StateFlow<List<Place>> = _places
 
+    private val seen = context.getSharedPreferences("videos_watched", Context.MODE_PRIVATE)
+    private val _watched = MutableStateFlow(runCatching { InnerTube.json.decodeFromString(WATCHED, seen.getString("last", null) ?: "[]") }.getOrDefault(emptyList()))
+    /** YouTube's videos really watched, finished ones too, the last one first: what more is suggested from. */
+    val watched: StateFlow<List<Place>> = _watched
+
+    private fun noteWatched(p: Place, positionMs: Long) {
+        if (_watched.value.firstOrNull()?.key == p.key || !reallyWatched(positionMs, p.durationMs)) return
+        _watched.value = (listOf(p) + _watched.value.filter { it.key != p.key }).take(WATCHED_MOST)
+        seen.edit().putString("last", InnerTube.json.encodeToString(WATCHED, _watched.value)).apply()
+    }
+
     private fun load() = prefs.all.values.mapNotNull { v -> (v as? String)?.let { runCatching { InnerTube.json.decodeFromString(Place.serializer(), it) }.getOrNull() } }.sortedByDescending { it.at }
 
     fun of(key: String): Place? = _places.value.firstOrNull { it.key == key }
 
     fun save(v: PhoneVideo, positionMs: Long, durationMs: Long) {
         val p = Place(v.key, worthKeeping(positionMs, durationMs), durationMs, System.currentTimeMillis(), of(v.key)?.subtitle)
-        put(if (v.online == null) p else p.copy(title = v.title, channel = v.channel, picture = v.picture))
+        if (v.online == null) return put(p)
+        p.copy(title = v.title, channel = v.channel, picture = v.picture).let { put(it); noteWatched(it, positionMs) }
     }
 
     /** Takes it off "Continue watching". */
@@ -47,6 +59,12 @@ class VideoPlaces(context: Context) {
 
     companion object {
         private const val MOST = 300
+        private const val WATCHED_MOST = 50
+        private val WATCHED = kotlinx.serialization.builtins.ListSerializer(Place.serializer())
+
+        /** Half a minute of it, or a third of a short one: not just looked into. */
+        fun reallyWatched(positionMs: Long, durationMs: Long): Boolean = positionMs >= if (durationMs > 0) minOf(30_000L, durationMs / 3) else 30_000L
+
         private const val BEGUN_MS = 10_000L
 
         /** The place to come back to: 0 where it has hardly begun, or only its end (the credits) is left. */

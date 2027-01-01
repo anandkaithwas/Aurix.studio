@@ -5531,4 +5531,8 @@
     <string name="ov_failed">YouTube 没有响应。请检查网络连接后重试。</string>
     <string name="ov_none">未找到视频</string>
     <string name="ov_automatic_captions">%1$s（自动）</string>
+    <string name="section_because">因为你听过</string>
+    <string name="section_playlists">为你推荐的歌单</string>
+    <string name="playlists_line">来自你常听的艺人</string>
+    <string name="ov_because">因为你看过</string>
 </resources>

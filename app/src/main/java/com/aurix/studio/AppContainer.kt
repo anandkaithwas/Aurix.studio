@@ -748,6 +748,7 @@ class AppContainer(val app: Application) {
     /** Prism's radio and Home's lists and mixes, from the listener's own music on the phone. */
     val yourMusic by lazy { com.aurix.studio.data.foryou.YourMusic(this) }
     /** New to you, Deep cuts and On this day (1.8.2): only made while they're on Home, and what tuned radios go by. */
+    val because by lazy { com.aurix.studio.data.foryou.Because(this) }
     val discover by lazy { com.aurix.studio.data.foryou.Discover(this) }
     /** The songs heard this session, for "No repeats this session" (1.8.2, #159). */
     val sessionHeard by lazy {

@@ -1565,6 +1565,9 @@ object HomeSections {
      * Discover (1.8.2): songs never played, new each Monday; songs never played by artists you love; what you played a
      * year ago today. Not on anyone's Home until added from Customize Home, so an existing or new Home stays as it was.
      */
+    /** Two shelves of new songs, each from one the listener played; and YouTube's playlists of the artists they play. */
+    const val BECAUSE = "local:because"
+    const val PLAYLISTS = "local:playlists"
     const val NEW_TO_YOU = "local:new_to_you"
     const val DEEP_CUTS = "local:deep_cuts"
     const val ON_THIS_DAY = "local:on_this_day"
@@ -1599,6 +1602,8 @@ object HomeSections {
             FORGOTTEN -> com.aurix.studio.R.string.section_forgotten_favorites
             SEASONAL -> com.aurix.studio.R.string.section_holiday_music
             NEW_TO_YOU -> com.aurix.studio.R.string.section_new_to_you
+            BECAUSE -> com.aurix.studio.R.string.section_because
+            PLAYLISTS -> com.aurix.studio.R.string.section_playlists
             DEEP_CUTS -> com.aurix.studio.R.string.section_deep_cuts
             ON_THIS_DAY -> com.aurix.studio.R.string.section_on_this_day
             else -> return s
@@ -1638,12 +1643,16 @@ object HomeSections {
         HomeSectionConfig(NEW_TO_YOU, "First Listen"),
         HomeSectionConfig(DEEP_CUTS, "Hidden Gems"),
         HomeSectionConfig(ON_THIS_DAY, "Time Machine"),
+        HomeSectionConfig(BECAUSE, "Because you played"),
+        HomeSectionConfig(PLAYLISTS, "Playlists for you"),
     )
 
     /** What a fresh install's Home shows (and what Reset goes back to): music first, the mixes as large cards. */
     val initial = listOf(
         HomeSectionConfig(MADE_FOR_YOU, "Aurix Mixes", style = SectionStyle.HERO),
         HomeSectionConfig(ON_REPEAT, "Heavy Rotation", style = SectionStyle.LIST),
+        HomeSectionConfig(BECAUSE, "Because you played"),
+        HomeSectionConfig(PLAYLISTS, "Playlists for you"),
         HomeSectionConfig(QUICK_PICKS, "Jump In", style = SectionStyle.LIST),
         HomeSectionConfig(RECENT, "Recently played"),
         HomeSectionConfig(SEASONAL, "Holiday music"),
@@ -3518,6 +3527,12 @@ class SettingsRepository(
         once("home_holiday_1_8") { HomeSections.withNewSections(it, listOf(HomeSectionConfig(HomeSections.SEASONAL, "Holiday music"))) }
         // Music first (after 1.9.0): only for a Home nobody has arranged.
         once("home_music_first") { HomeSections.musicFirst(it) }
+        once("home_because") {
+            HomeSections.withNewSections(
+                it, listOf(HomeSectionConfig(HomeSections.BECAUSE, "Because you played"), HomeSectionConfig(HomeSections.PLAYLISTS, "Playlists for you")),
+                after = if (it.any { s -> s.key == HomeSections.ON_REPEAT }) HomeSections.ON_REPEAT else HomeSections.MADE_FOR_YOU,
+            )
+        }
         keepSmartDownloads(p)
         splitLyricsOnPhone(p)
     }

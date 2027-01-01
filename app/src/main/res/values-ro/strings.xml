@@ -5671,4 +5671,8 @@
     <string name="ov_failed">YouTube nu a răspuns. Verifică conexiunea și încearcă din nou.</string>
     <string name="ov_none">Niciun videoclip găsit</string>
     <string name="ov_automatic_captions">%1$s (automat)</string>
+    <string name="section_because">Pentru că ai ascultat</string>
+    <string name="section_playlists">Playlisturi pentru tine</string>
+    <string name="playlists_line">De la artiștii pe care îi asculți</string>
+    <string name="ov_because">Pentru că ai urmărit</string>
 </resources>

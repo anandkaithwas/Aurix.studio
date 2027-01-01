@@ -599,6 +599,8 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
                         HomeSections.NEW_RELEASES -> if (online) NewReleasesSection(cfg)
                         HomeSections.SEASONAL -> if (online) HolidaySection(cfg)
                         HomeSections.NEW_TO_YOU, HomeSections.DEEP_CUTS -> DiscoverMixSection(cfg, online)
+                        HomeSections.BECAUSE -> BecauseSection(cfg, online, refreshes, fits)
+                        HomeSections.PLAYLISTS -> if (online) PlaylistsForYouSection(cfg, refreshes, pick, openItem)
                         HomeSections.ON_THIS_DAY -> OnThisDaySection(cfg, online)
                         HomeSections.GENRES -> TopGenresSection(cfg)
                         HomeSections.MOODS -> if (online) {

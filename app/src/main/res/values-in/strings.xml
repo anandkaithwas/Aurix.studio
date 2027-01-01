@@ -5531,4 +5531,8 @@
     <string name="ov_failed">YouTube tidak menjawab. Periksa koneksi dan coba lagi.</string>
     <string name="ov_none">Tidak ada video ditemukan</string>
     <string name="ov_automatic_captions">%1$s (otomatis)</string>
+    <string name="section_because">Karena Anda memutar</string>
+    <string name="section_playlists">Playlist untuk Anda</string>
+    <string name="playlists_line">Dari artis yang Anda putar</string>
+    <string name="ov_because">Karena Anda menonton</string>
 </resources>

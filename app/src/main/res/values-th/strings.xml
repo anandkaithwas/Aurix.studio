@@ -5531,4 +5531,8 @@
     <string name="ov_failed">YouTube ไม่ตอบสนอง โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="ov_none">ไม่พบวิดีโอ</string>
     <string name="ov_automatic_captions">%1$s (อัตโนมัติ)</string>
+    <string name="section_because">เพราะคุณฟัง</string>
+    <string name="section_playlists">เพลย์ลิสต์สำหรับคุณ</string>
+    <string name="playlists_line">จากศิลปินที่คุณฟัง</string>
+    <string name="ov_because">เพราะคุณดู</string>
 </resources>

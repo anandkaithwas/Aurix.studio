@@ -105,7 +105,7 @@ class HomeFrontTest {
             s(HomeSections.MADE_FOR_YOU), s(HomeSections.NEW_RELEASES), s(HomeSections.ON_REPEAT), s("${HomeSections.YT_PREFIX}mixed for you"),
         )
         assertEquals(HomeSections.initial, HomeSections.musicFirst(old))
-        assertEquals("nothing is lost", old.map { it.key }.toSet(), HomeSections.initial.map { it.key }.toSet())
+        assertEquals("nothing is lost", old.map { it.key }.toSet(), HomeSections.initial.map { it.key }.toSet() - HomeSections.BECAUSE - HomeSections.PLAYLISTS)
         for (mine in listOf(old.reversed(), old.drop(1), old.map { if (it.key == HomeSections.RECENT) it.copy(visible = false) else it })) assertEquals(mine, HomeSections.musicFirst(mine))
     }
 

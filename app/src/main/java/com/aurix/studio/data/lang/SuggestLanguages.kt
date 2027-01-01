@@ -295,6 +295,9 @@ class SuggestLanguages(private val c: AppContainer) {
         is MoodItem -> LanguageVerdict.NO
     } == LanguageVerdict.NO
 
+    /** A playlist that isn't known to be of another language. */
+    fun suitsPlaylist(item: PlaylistItem): Boolean = !on || !ofOther(item)
+
     /** The songs of [search], whose artists are [guessed] to sing in the language searched for. */
     private suspend fun songsFor(search: String): List<SongItem>? = withTimeoutOrNull(SEARCH_MS) {
         runCatching { withContext(Dispatchers.IO) { c.ytm.search(search, SearchFilter.SONGS).items } }

@@ -102,6 +102,9 @@ data class VideoFeed(
     val ended: Boolean = false,
 )
 
+/** What's like a video watched: [of] is its title. */
+data class BecauseWatched(val id: String, val of: String, val videos: List<OnlineVideo>)
+
 /** Used from the main thread, which [scope] runs on too. The video side's YouTube: what it opens on, search, and what was searched for. Kept while the app runs, so going back to it asks nothing again. */
 class OnlineVideos(private val source: VideoSource, private val scope: CoroutineScope, private val recents: Recents, private val now: () -> Long = System::currentTimeMillis) {
     /** What was searched for last, kept on the phone. */
@@ -192,7 +195,28 @@ class OnlineVideos(private val source: VideoSource, private val scope: Coroutine
 
     suspend fun suggestions(text: String): List<String> = runCatching { source.suggestions(text) }.onFailure { if (it is CancellationException) throw it }.getOrDefault(emptyList())
 
-    suspend fun extras(id: String): VideoExtras? = runCatching { source.extras(id) }.onFailure { if (it is CancellationException) throw it }.getOrNull()
+    /** Kept for the last one: the player asks as it plays, and the page right after for what's like it. */
+    private var lastExtras: Pair<String, VideoExtras>? = null
 
-    private companion object { const val FRESH_MS = 30 * 60_000L; const val RECENT = 8 }
+    suspend fun extras(id: String): VideoExtras? = lastExtras?.takeIf { it.first == id }?.second
+        ?: runCatching { source.extras(id) }.onFailure { if (it is CancellationException) throw it }.getOrNull()?.also { lastExtras = id to it }
+
+    private val _because = MutableStateFlow<BecauseWatched?>(null)
+    val because: StateFlow<BecauseWatched?> = _because
+    private var becauseJob: Job? = null
+
+    /** "Because you watched": what YouTube has like the last of [watched] (id and title, the last one first), without those watched already. */
+    fun becauseOf(watched: List<Pair<String, String>>) {
+        val (id, title) = watched.firstOrNull() ?: return
+        if (_because.value?.id == id) return
+        becauseJob?.cancel()
+        becauseJob = scope.launch {
+            val like = extras(id)?.like ?: return@launch
+            val seen = watched.map { it.first }.toSet()
+            val more = like.filter { it.id !in seen && !it.live }.distinctBy { it.id }
+            _because.value = if (more.size >= BECAUSE_LEAST) BecauseWatched(id, title, more) else null
+        }
+    }
+
+    private companion object { const val FRESH_MS = 30 * 60_000L; const val RECENT = 8; const val BECAUSE_LEAST = 3 }
 }

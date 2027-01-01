@@ -5601,4 +5601,8 @@
     <string name="ov_failed">YouTube gaf geen antwoord. Controleer de verbinding en probeer het opnieuw.</string>
     <string name="ov_none">Geen video\'s gevonden</string>
     <string name="ov_automatic_captions">%1$s (automatisch)</string>
+    <string name="section_because">Omdat je luisterde naar</string>
+    <string name="section_playlists">Playlists voor jou</string>
+    <string name="playlists_line">Van de artiesten die je draait</string>
+    <string name="ov_because">Omdat je keek naar</string>
 </resources>

@@ -5741,4 +5741,8 @@
     <string name="ov_failed">YouTube nie odpowiedział. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="ov_none">Nie znaleziono filmów</string>
     <string name="ov_automatic_captions">%1$s (automatycznie)</string>
+    <string name="section_because">Bo słuchasz</string>
+    <string name="section_playlists">Playlisty dla Ciebie</string>
+    <string name="playlists_line">Od wykonawców, których słuchasz</string>
+    <string name="ov_because">Bo oglądasz</string>
 </resources>

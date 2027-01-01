@@ -63,7 +63,7 @@ class ForYou(private val c: AppContainer) {
      * The mixes, read once per change and kept (null until the first read). Their songs are stored as JSON; decoding a
      * few hundred songs happened on the main thread every time Made for you scrolled back onto Home (1.7.4).
      */
-    val mixes: StateFlow<List<Mix>?> = c.db.mixes().allFlow().map { list -> list.filterNot { Discover.isDiscover(it.id) }.map(::toMix).sortedBy(::order) }
+    val mixes: StateFlow<List<Mix>?> = c.db.mixes().allFlow().map { list -> list.filterNot { Discover.isDiscover(it.id) || Because.isBecause(it.id) }.map(::toMix).sortedBy(::order) }
         .flowOn(Dispatchers.Default)
         .stateIn(c.scope, SharingStarted.Eagerly, null)
 
@@ -71,6 +71,18 @@ class ForYou(private val c: AppContainer) {
     val discovered: StateFlow<Map<String, Mix>> = c.db.mixes().allFlow().map { list -> list.filter { Discover.isDiscover(it.id) }.map(::toMix).associateBy { it.id } }
         .flowOn(Dispatchers.Default)
         .stateIn(c.scope, SharingStarted.Lazily, emptyMap())
+
+    /** "Because you played" ([Because]): a section of its own on Home too. */
+    val because: StateFlow<List<Mix>> = c.db.mixes().allFlow().map { list -> list.filter { Because.isBecause(it.id) }.map(::toMix).sortedBy { it.id } }
+        .flowOn(Dispatchers.Default)
+        .stateIn(c.scope, SharingStarted.Lazily, emptyList())
+
+    /** The listener as the mixes see them, for what else is made from that ([Because]); null without any history. */
+    internal class KnownListener(val plays: List<com.aurix.studio.data.db.PlayEventEntity>, val songs: Map<String, Song>, val taste: MixMaker.Taste)
+
+    internal suspend fun known(): KnownListener? = withContext(Dispatchers.IO) {
+        Listening.load(this@ForYou.c)?.let { d -> KnownListener(d.events, d.songs.filterValues(::ok), taste(d)) }
+    }
 
     suspend fun mix(id: String): Mix? = c.db.mixes().get(id)?.let(::toMix)
 
@@ -284,7 +296,7 @@ class ForYou(private val c: AppContainer) {
 
     companion object {
         /** A queue started from one of Prism's mixes (a Daily Mix, the time mix, Release Radar, a mix from your music). */
-        fun isMixId(id: String) = id.startsWith("daily:") || id == MadeForYou.TIME || id == MadeForYou.RADAR || YourMusic.isLibraryMix(id) || Discover.isDiscover(id)
+        fun isMixId(id: String) = id.startsWith("daily:") || id == MadeForYou.TIME || id == MadeForYou.RADAR || YourMusic.isLibraryMix(id) || Discover.isDiscover(id) || Because.isBecause(id)
 
         private const val TAG = "ForYou"
         private const val DAILY_DAY = "daily_day"

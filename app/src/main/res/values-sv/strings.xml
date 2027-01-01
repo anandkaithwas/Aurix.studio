@@ -5601,4 +5601,8 @@
     <string name="ov_failed">YouTube svarade inte. Kontrollera anslutningen och försök igen.</string>
     <string name="ov_none">Inga videor hittades</string>
     <string name="ov_automatic_captions">%1$s (automatiskt)</string>
+    <string name="section_because">För att du spelade</string>
+    <string name="section_playlists">Spellistor för dig</string>
+    <string name="playlists_line">Från artisterna du spelar</string>
+    <string name="ov_because">För att du tittade på</string>
 </resources>

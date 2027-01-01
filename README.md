@@ -164,7 +164,7 @@ Aurix.Studio doesn't copy artwork, fonts or code from other apps, but many of it
 
 **Sources and code**
 
-- **Music and song info:** YouTube Music. Genres from Apple's iTunes Search API and Deezer. Release dates from Deezer.
+- **Music and song info:** YouTube Music. Genres from Apple's iTunes Search API and Deezer. Release dates from Deezer. "Because you played" also asks Deezer, and Last.fm where you've connected it, which artists are like the one you played (only the artist's name is sent).
 - **Lyrics:** [Better Lyrics](https://betterlyrics.org), NetEase, KuGou, LyricsPlus, Bini, [LRCLIB](https://lrclib.net), Unison, Genius and YouTube Music. Lyrics belong to their rights holders.
 - **Animated covers:** Apple Music, Tidal and the ViVi Music canvas list.
 - **Playlist import:** handed off to [TuneMyMusic](https://www.tunemymusic.com), a separate service. Aurix.Studio shares nothing with it.

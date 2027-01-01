@@ -13,6 +13,7 @@ What changed in each release. Older releases are described on the [Releases page
 - **The phone's own videos.** Video opens on them: folders, search, sorting, and the film you left on a deck of its own. They play in a full-screen player made for them: draw along to seek, up and down for brightness and volume, tap twice for ten seconds; subtitles (in the file, beside it, or opened by hand), sound tracks, speed, a lock, and a floating window.
 - **Nearly every video format.** Our own engine reads and decodes what the phone can't: WMV, RealMedia, old AVI and DivX, DVD and MPEG files, Flash video, and Dolby Digital, DTS and TrueHD sound. The phone's own decoder still goes first, to spare the battery. A folder key opens any video file by hand.
 - **All of YouTube on the video side.** Its page opens on news, comedy, films, cricket, devotional, cooking, tech, learning, gaming, music and what's live, in Hindi, Punjabi, Bhojpuri and Haryanvi; search finds everything, with suggestions. Videos play in our own player: pick the quality (up to 4K where there is one), captions, More like this, and go on where you left off.
+- **Because you played.** Home has two shelves of new songs, each from one you listened to, and your artists' playlists from YouTube, played as songs. New songs now also come from the artists Deezer and your Last.fm account put beside the singer. The video side has "Because you watched".
 
 ## Aurix.Studio 1.9.0
 

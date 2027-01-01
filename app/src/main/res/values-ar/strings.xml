@@ -5881,4 +5881,8 @@
     <string name="ov_failed">لم يستجب YouTube. تحقق من الاتصال وحاول مجددًا.</string>
     <string name="ov_none">لم يُعثر على فيديوهات</string>
     <string name="ov_automatic_captions">%1$s (تلقائي)</string>
+    <string name="section_because">لأنك استمعت إلى</string>
+    <string name="section_playlists">قوائم تشغيل لك</string>
+    <string name="playlists_line">من الفنانين الذين تستمع إليهم</string>
+    <string name="ov_because">لأنك شاهدت</string>
 </resources>

@@ -5601,4 +5601,8 @@
     <string name="ov_failed">Το YouTube δεν απάντησε. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.</string>
     <string name="ov_none">Δεν βρέθηκαν βίντεο</string>
     <string name="ov_automatic_captions">%1$s (αυτόματα)</string>
+    <string name="section_because">Επειδή ακούσατε</string>
+    <string name="section_playlists">Λίστες για εσάς</string>
+    <string name="playlists_line">Από τους καλλιτέχνες που ακούτε</string>
+    <string name="ov_because">Επειδή παρακολουθήσατε</string>
 </resources>

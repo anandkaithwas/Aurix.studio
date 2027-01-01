@@ -15,7 +15,7 @@ Branch `fix/music-video-mode`, started 1 January 2027.
 | 2 | Videos on the phone: folders, resume, subtitles, gestures | Built |
 | 3 | The engine: every format in the same player | Built |
 | 4 | YouTube search and home for videos of every kind | Built |
-| 5 | Playlist shelf and "Because you played" | Next |
+| 5 | Playlist shelf and "Because you played" | Built |
 
 ## The phone's videos (step 2)
 
@@ -36,6 +36,14 @@ Branch `fix/music-video-mode`, started 1 January 2027.
   picks the tallest picture allowed: the setting's, or what was picked in the player, kept while the app runs.
 - After the list's last video, Next goes on with what YouTube has like it. Nothing starts by itself when a video ends.
 - YouTube refuses some networks (servers, VPNs). The player says so, with Try again.
+
+## Because you played, because you watched (step 5)
+
+- Music Home: `data/foryou/Because.kt` makes two shelves of new songs, one from the song last listened to and one from a much
+  played one by someone else, and "Playlists for you": YouTube's playlists of the artists played most, which play as songs. New
+  songs come from YouTube Music, and from the artists Deezer (and Last.fm, for who connected it) put beside the singer; those
+  are told only the singer's name. Made again as the app is opened, once an hour at most, and kept on the phone.
+- Video side: what YouTube has like the last video really watched (`VideoPlaces.watched`), under the page's first two rows.
 
 ## The engine (step 3)
 

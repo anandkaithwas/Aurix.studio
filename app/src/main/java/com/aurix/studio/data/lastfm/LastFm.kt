@@ -204,6 +204,12 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
         }
     }
 
+    /** The artists Last.fm's listeners play beside [artist]; only for who has connected their account, and only the name is sent. */
+    suspend fun similarArtists(artist: String): List<String> {
+        if (!available || _user.value == null || artist.isBlank()) return emptyList()
+        return similarIn(call(mapOf("method" to "artist.getSimilar", "artist" to artist, "autocorrect" to "1", "limit" to "12"), signed = false))
+    }
+
     // ---- The API
 
     class LastFmError(val code: Int, message: String) : IOException(tr(R.string.last_fm, message, code))
@@ -232,6 +238,10 @@ class LastFm(private val context: Context, private val http: OkHttpClient, priva
     }
 
     companion object {
+        internal fun similarIn(answer: JsonObject): List<String> =
+            ((answer["similarartists"] as? JsonObject)?.get("artist") as? kotlinx.serialization.json.JsonArray).orEmpty()
+                .mapNotNull { ((it as? JsonObject)?.get("name") as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull }
+
         private val KEY get() = BuildConfig.LASTFM_API_KEY
         private val SECRET get() = BuildConfig.LASTFM_SECRET
         private const val API = "https://ws.audioscrobbler.com/2.0/"

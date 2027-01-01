@@ -31,7 +31,8 @@ class OnlineVideosTest {
         override suspend fun search(queries: List<String>): VideoPage { asked += queries; return answer(queries) }
         override suspend fun more(next: List<Any>) = rest()
         override suspend fun suggestions(text: String) = listOf(text)
-        override suspend fun extras(id: String) = VideoExtras(emptyList(), emptyList())
+        var like: List<OnlineVideo> = emptyList(); var extrasAsked = 0
+        override suspend fun extras(id: String): VideoExtras { extrasAsked++; return VideoExtras(like, emptyList()) }
     }
 
     private class Searches(override var searches: List<String> = emptyList()) : OnlineVideos.Recents
@@ -146,6 +147,18 @@ class OnlineVideosTest {
         val at = VideoPlaces.Place("prism://watch/abc", 30_000, 60_000, 5, title = "T", channel = "C", picture = "p")
         val begun = begunOnline(listOf(at, at.copy(key = "prism://watch/seen", positionMs = 0), at.copy(key = "7:900")))
         assertEquals(listOf(OnlineVideo("abc", "T", "C", "p", 60) to 0.5f), begun)
+    }
+
+    @Test fun whatIsLikeTheLastVideoWatchedLeavesOutWhatWasSeen() {
+        source.like = listOf(v("seen"), v("b"), v("c", live = true), v("d"), v("e"))
+        videos.becauseOf(listOf("last" to "Title", "seen" to "Old"))
+        assertEquals("last" to "Title", videos.because.value?.let { it.id to it.of })
+        assertEquals(listOf("b", "d", "e"), videos.because.value?.videos?.map { it.id })
+        videos.becauseOf(listOf("last" to "Title"))
+        assertEquals("asked once", 1, source.extrasAsked)
+        source.like = listOf(v("b"))
+        videos.becauseOf(listOf("other" to "T"))
+        assertNull("too few", videos.because.value)
     }
 
     @Test fun heightsAreOfferedOnceTheTallestFirst() = assertEquals(listOf(2160, 1080, 360), VideoRules.heights(listOf(360, 1080, 1080, 0, 2160)))
