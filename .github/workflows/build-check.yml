@@ -81,6 +81,12 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      # What the real services answer today, to read by eye: told, never a reason to fail.
+      - name: Because you played, from the real services
+        continue-on-error: true
+        if: ${{ !cancelled() && steps.apk.outcome == 'success' }}
+        run: ./gradlew :app:testDebugUnitTest -PliveOnly --tests '*BecauseLiveTest*' --no-daemon
+
       - name: The AI DJ's page and Home's top and the Vibes, seen in the log
         continue-on-error: true
         run: |
