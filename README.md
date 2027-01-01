@@ -4,9 +4,9 @@
 
 # Aurix.Studio
 
-**Your music, your way.**<br>
-A free YouTube Music app for Android phones and TVs.<br>
-Lyrics that light up word by word, mixes made on your phone, and no ads or tracking.
+**Your personal AI DJ, music studio and video player.**<br>
+A free app for Android phones and TVs: YouTube Music, all of YouTube, and the videos on your phone.<br>
+No ads and no tracking.
 
 [![Latest release](https://img.shields.io/github/v/release/anandkaithwas/Aurix.studio?label=download&color=7c4dff)](../../releases/latest)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white)
@@ -16,10 +16,10 @@ Lyrics that light up word by word, mixes made on your phone, and no ads or track
 
 [What's new](../../releases/latest) · [All changes](CHANGELOG.md)
 
-
-<img src="docs/screenshots/aurix-dj.png" width="24%" alt="AI DJ at work in the queue">
-<img src="docs/screenshots/aurix-mashup.png" width="24%" alt="The mashup maker: two songs, one track">
-<img src="docs/screenshots/aurix-lock.png" width="24%" alt="The lock screen player">
+<img src="docs/screenshots/aurix-chooser.png" width="24%" alt="The first screen: Music or video?">
+<img src="docs/screenshots/aurix-dj.png" width="24%" alt="The AI DJ's console, mixing two songs">
+<img src="docs/screenshots/aurix-video-youtube.png" width="24%" alt="The video side's YouTube page">
+<img src="docs/screenshots/aurix-vibes.png" width="24%" alt="Vibes: whole looks for the app">
 
 </div>
 
@@ -46,102 +46,133 @@ The optional lock screen player needs a permission called "Display over other ap
 
 Aurix.Studio walks you through this on the setting's page. It uses the permission only to bring its player up on your lock screen, and never draws over other apps.
 
-## Aurix.Studio highlights
+## Music or video?
 
-- **AI DJ tab:** a dedicated screen for DJ mode — start a set, reshuffle it, and watch what's coming up, blended on the beat.
-- **Mashup maker:** two to ten songs become one on your phone — voices separated, tempo and key brought together, each voice laid over the other's music.
-- **Studio home:** the Listen. Remix. Mix. front door, with AI DJ, YouTube, AI Equalizer and Mashups a tap away.
-- **Regrouped settings:** four Aurix groups — Studio, Playback & controls, Your Music, App & devices.
-- **More fonts:** Inter, Montserrat, DM Sans, Space Grotesk, Sora and Playfair Display join the typefaces in Style Studio → Type Desk (all SIL OFL).
-- **Steady playback:** no more skips from a network hiccup, the right lyrics, and a lighter player.
+The app asks as it opens, and can remember your answer. A key at the top of each side takes you to the other.
+The video side is new in version 1.10.0.
 
-## What Aurix.Studio does
+| Music | Video |
+|---|---|
+| YouTube Music's songs, albums, playlists and radios | All of YouTube: news, comedy, films, cricket, devotional, cooking, learning, gaming, live and more |
+| Your own music files, and downloads for offline | The videos on your phone, by folder |
+| AI DJ, mashups, Open Mic, lyrics and equalizer | One player for nearly every format |
+
+Suggestions are in **Hindi, Punjabi, Bhojpuri and Haryanvi**. Search finds everything, in any language.
+
+## Music
 
 <table>
 <tr>
-<td width="25%"><img src="docs/screenshots/aurix-lyrics-lock.png" alt="Word-by-word lyrics on the lock screen"></td>
-<td width="25%"><img src="docs/screenshots/aurix-lyrics-look.png" alt="Lyrics with the player's look"></td>
-<td width="50%">
+<td width="30%"><img src="docs/screenshots/aurix-dj.png" alt="The AI DJ's console with two decks, tempos and keys"></td>
+<td>
 
-### Lyrics, word by word
-Lyrics from ten sources, with translations and pronunciation for languages like Korean, Japanese and Arabic. Pick from six styles, or turn the cover and lyrics into a full-screen lyric video.
+### AI DJ
+One tap starts a set. The AI DJ picks songs you like, puts them in an order that works, and mixes each into the next on the beat.
+
+- It reads each song's tempo and key, and splits songs into vocals, melody, music and rhythm to mix them in layers.
+- Five moods: Smooth, Party, Retro, Desi and Chill. Keep the energy steady, build it up or wind it down.
+- The console shows what you're really hearing, and what the next blend will be.
 
 </td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/aurix-dj.png" alt="AI DJ in the queue"></td>
-<td><img src="docs/screenshots/aurix-mashup.png" alt="The mashup maker"></td>
+<td><img src="docs/screenshots/aurix-mashup.png" alt="The mashup maker with two songs picked"></td>
 <td>
 
-### Open Mic and AI DJ
-**Open Mic** takes the singer's voice out of the song, so you can sing along to the real track. **AI DJ** has a tab of its own: it starts a set from your songs and puts them in an order where each one blends into the next.
+### Mashups
+Make two to ten songs into one, on your phone. Voices are separated, tempo and key are brought together, and each voice is laid over another song's music. Choose a reel of about 1 minute, a song of about 4, or a long mix of about 8.
 
 </td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/aurix-queue.png" alt="The queue, with AI DJ"></td>
-<td><img src="docs/screenshots/aurix-dj-start.png" alt="Starting an AI DJ set"></td>
+<td><img src="docs/screenshots/aurix-lyrics-lock.png" alt="Lyrics on the lock screen"></td>
 <td>
 
-### Mixes made on your phone
-Daily Waves, new music from your artists, and a radio that keeps playing when your queue ends. Your listening history never leaves your phone.
+### Lyrics and Open Mic
+Lyrics come from ten sources, many of them word by word, with translations and pronunciation. Sync them yourself where they're missing.
+
+**Open Mic** takes the singer's voice out of a song, so you can sing along to the real track.
 
 </td>
 </tr>
 <tr>
-<td colspan="2"><img src="docs/screenshots/aurix-pick.png" alt="Picking the songs for a mashup"></td>
+<td><img src="docs/screenshots/aurix-vibes.png" alt="The app's Vibes"></td>
 <td>
 
-### Find songs, and make mashups
-Find out what song is playing around you. Then make two to ten songs into one, each voice over another's music.
-
-</td>
-</tr>
-<tr>
-<td><img src="docs/screenshots/aurix-player-look.png" alt="Now playing, with the player's look"></td>
-<td><img src="docs/screenshots/aurix-empty.png" alt="Aurix.Studio without an account"></td>
-<td>
-
-### No account needed
-Make playlists and save albums without signing in. Or sign in to sync your likes, playlists, albums and artists with YouTube Music.
+### Vibes
+A Vibe is a whole look for the app: colors, type, background, player and lyrics. Wear one with a tap, from Night Session and Ganga Ghat to Baraat and Sawan. Find more in the Vibe Crate, or make and share your own in Style Studio.
 
 </td>
 </tr>
 </table>
 
+**Made for you, on your phone.** Aurix Mixes, Daily Waves, new songs from your artists, and "Because you played" shelves are made from your own listening. Your history stays there too; [Privacy](#privacy) says what little is sent.
+
+**No account needed.** Make playlists and save albums without signing in, or sign in to sync with YouTube Music.
+
+## Video
+
+<div align="center">
+<img src="docs/screenshots/aurix-video-player.png" width="100%" alt="The video player with its controls">
+</div>
+
+<table>
+<tr>
+<td width="30%"><img src="docs/screenshots/aurix-video-phone.png" alt="The phone's videos by folder, with Continue watching"></td>
+<td>
+
+### Videos on your phone
+Folders, search and sorting, and every video goes on where you left it. Files are never changed.
+
+### Nearly every format
+MP4, MKV and WebM, and also WMV, RealMedia, AVI, DivX, DVD and MPEG files and Flash video, with Dolby Digital, DTS and TrueHD sound. Your phone's own decoder goes first, to spare the battery. Aurix.Studio's own engine takes over where the phone can't. Copy-protected (DRM) files can't be played.
+
+### All of YouTube
+Browse by kind or search everything. Pick the quality, up to 4K where there is one, turn on captions, or see more like this.
+
+### Made for watching
+Draw along the picture to seek, up and down for brightness and volume, and tap twice to jump ten seconds. There are subtitles, sound tracks, speed, a lock and a floating window.
+
+</td>
+</tr>
+</table>
+
+## More
+
 ### Aurix.Studio on your TV
 
 Big lyrics, music videos and Open Mic, with screens made for a remote. Your phone can act as the remote too, and sign the TV in for you.
 
-### And more
+### And also
 
 | | |
 |---|---|
-| **Make it yours** | Colors, fonts, icons, backgrounds, and layouts for the player and lyrics. Save them as a Vibe, share it, or pick one from the Vibe Crate. |
 | **Lock screen player** | Turn it on to see the cover, controls and lyrics on your lock screen. |
-| **Offline** | Download songs with their lyrics and covers. Aurix.Studio can also download songs you'll likely play next, and it plays your own music files. Artist pages work offline too. |
-| **Sound** | Equalizer, headphone correction, even volume between songs, crossfades, speed and pitch, and lossless playback of your own files. |
-| **Play anywhere** | Send music to Chromecast, Google TV and other speakers and TVs on your Wi-Fi. Control Aurix.Studio from a browser, or move playback to another phone. |
+| **Offline** | Download songs with their lyrics and covers. Offline Boost can also download songs you'll likely play next, and Aurix.Studio plays your own music files. Artist pages work offline too. |
+| **Sound** | AI Equalizer, headphone correction, even volume between songs, crossfades made for each pair of songs, Beat Loop, speed and pitch, and lossless playback of your own files. |
+| **Play anywhere** | Send music to Chromecast, Google TV and other speakers and TVs on your Wi-Fi. Control Aurix.Studio from a browser, or move playback to another phone with Device Switch. |
 | **Sync Party** | Phones on the same Wi-Fi play in step, and friends can add songs to your queue. Make a shared Duo Mix playlist with a friend from a QR code. |
-| **Music videos** | Switch any song to its official video in one tap, with the lyrics still in sync. |
-| **Bring your history** | Bring in your plays from YouTube Music or Last.fm. They stay on your phone. |
-| **Connect other services** | Optional Last.fm scrobbling. |
+| **Music videos** | Switch a song to its official video in one tap, with the lyrics still in sync. |
+| **History Import** | Bring in your plays from YouTube Music or Last.fm. They stay on your phone. |
+| **Last.fm** | Optional scrobbling, and it helps find new artists for you. |
+| **Song finder** | Find out what song is playing around you. |
 | **Android Auto** | Your library, your mixes, and lyrics on the car screen. |
-| **Your language** | Aurix.Studio comes in 31 languages. They were translated by AI (Claude), so [corrections are welcome](CONTRIBUTING.md#translations). |
+| **Your language** | English and 31 translations. They were translated by AI (Claude), so [corrections are welcome](CONTRIBUTING.md#translations). |
 | **Slower phones** | Lite mode is one switch that makes Aurix.Studio much lighter to run. |
 
 
 > [!WARNING]
-> **Android Auto lyrics are for passengers and for use while parked only.** Do not read lyrics while driving. You can turn car lyrics off in Settings → Devices & connections → Android Auto, or with the lyrics button on the car's player.
+> **Android Auto lyrics are for passengers and for use while parked only.** Do not read lyrics while driving. You can turn car lyrics off in Settings → Car, or with the lyrics button on the car's player.
 
 **Aurix.Studio not in Android Auto's list?** Android Auto hides apps that don't come from the Play Store. Open Android Auto's settings, tap the version number about 10 times, then in the ⋮ menu → Developer settings turn on **Unknown sources**.
 
 ## Privacy
 
-There is no Aurix.Studio server and no tracking. Your history, recommendations, downloads and settings stay on your phone. If you sign in, your session is stored only inside the app.
+There is no Aurix.Studio server and no tracking. Your history, recommendations, downloads and settings stay on your phone, and so do your videos. If you sign in, your session is stored only inside the app. The video side uses YouTube signed out.
 
-Aurix.Studio connects directly from your phone to YouTube Music, to lyric services, and to a few music services for genres and release dates. A few features also send what they need to work:
+Aurix.Studio connects directly from your phone to YouTube and YouTube Music, to lyric services, to a few music services for genres and release dates, and to GitHub for updates and add-on files. A few features also send what they need to work:
 
+- **"Because you played"** sends a singer's name, and nothing else, to Deezer, and to Last.fm if you connected it.
 - **Song recognition** sends an audio fingerprint to Shazam, never the sound itself.
 - **Lyrics translation** and some pronunciation guides send the lyrics' text to Google Translate.
 - **Share to LRCLIB** sends lyrics you synced yourself to [LRCLIB](https://lrclib.net), only when you tap it. It shows you everything first: the song's title, artist, album, length and the lyrics. No account and nothing about you.
@@ -164,15 +195,17 @@ Aurix.Studio doesn't copy artwork, fonts or code from other apps, but many of it
 
 **Sources and code**
 
-- **Music and song info:** YouTube Music. Genres from Apple's iTunes Search API and Deezer. Release dates from Deezer. "Because you played" also asks Deezer, and Last.fm where you've connected it, which artists are like the one you played (only the artist's name is sent).
-- **Lyrics:** [Better Lyrics](https://betterlyrics.org), NetEase, KuGou, LyricsPlus, Bini, [LRCLIB](https://lrclib.net), Unison, Genius and YouTube Music. Lyrics belong to their rights holders.
+- **Music, videos and song info:** YouTube Music and YouTube. Genres from Apple's iTunes Search API and Deezer. Release dates from Deezer. "Because you played" also asks Deezer, and Last.fm where you've connected it, which artists are like the one you played (only the artist's name is sent).
+- **Lyrics:** [Better Lyrics](https://betterlyrics.org), NetEase, KuGou, QQ Music, LyricsPlus, Bini, [LRCLIB](https://lrclib.net), Unison, Genius and YouTube Music. Lyrics belong to their rights holders.
 - **Animated covers:** Apple Music, Tidal and the ViVi Music canvas list.
 - **Playlist import:** handed off to [TuneMyMusic](https://www.tunemymusic.com), a separate service. Aurix.Studio shares nothing with it.
 - **Signed-in playback:** [yt-dlp's EJS solver](https://github.com/yt-dlp/ejs) (Unlicense), with [meriyah](https://github.com/meriyah/meriyah) and [astring](https://github.com/davidbonnet/astring).
 - **Song recognition:** Shazam's service, with the fingerprint code ported from [SongRec](https://github.com/marin-m/SongRec) (GPL-3.0).
-- **Open Mic:** Deezer's [Spleeter](https://github.com/deezer/spleeter) model (MIT), converted by [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), on [ONNX Runtime](https://github.com/microsoft/onnxruntime).
+- **Video engine:** built on [FFmpeg](https://ffmpeg.org) 7.1.1 (LGPL 2.1 or later).
+- **Open Mic, AI DJ and Mashup:** voices are separated with Deezer's [Spleeter](https://github.com/deezer/spleeter) model (MIT), converted by [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), on [ONNX Runtime](https://github.com/microsoft/onnxruntime).
+- **Finding the beat in mashups:** [Beat This!](https://github.com/CPJKU/beat_this) (MIT), downloaded when needed.
 - **Headphone correction:** [AutoEq](https://github.com/jaakkopasanen/AutoEq) (MIT).
-- **Fonts:** Outfit, Manrope, Plus Jakarta Sans, Urbanist, Nunito, Fraunces, Geist Mono, Atkinson Hyperlegible Next and OpenDyslexic, all under the SIL Open Font License.
+- **Fonts:** Manrope, Urbanist, Outfit, Plus Jakarta Sans, Nunito, Fraunces, Geist Mono, Inter, Montserrat, DM Sans, Space Grotesk, Sora, Playfair Display, Atkinson Hyperlegible Next and OpenDyslexic, all under the SIL Open Font License.
 - **Libraries:** [NewPipe Extractor](https://github.com/TeamNewPipe/NewPipeExtractor), [Haze](https://github.com/chrisbanes/haze), [Coil](https://coil-kt.github.io/coil/), Media3 ExoPlayer and more. The app lists them all with their licenses in Settings → Backup & about → Open-source licenses.
 
 All trademarks belong to their owners.
