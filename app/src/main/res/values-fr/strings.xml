@@ -5653,4 +5653,5 @@
     <string name="dj_plan_in_key">Prochain mix : %1$d temps, en rythme et dans le ton</string>
     <string name="dj_plan_drums">Prochain mix : %1$d temps, passage par la batterie</string>
     <string name="dj_plan_clean">Prochain mix : un changement net, les rythmes ne collent pas</string>
+    <string name="pv_open_file">Ouvrir un fichier vidéo</string>
 </resources>

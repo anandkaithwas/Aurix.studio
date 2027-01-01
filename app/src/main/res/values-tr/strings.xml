@@ -5583,4 +5583,5 @@
     <string name="dj_plan_in_key">Sonraki geçiş: %1$d vuruş, tempoda ve tonda</string>
     <string name="dj_plan_drums">Sonraki geçiş: %1$d vuruş, davul üzerinden</string>
     <string name="dj_plan_clean">Sonraki geçiş: temiz bir değişim, ritimler uyuşmuyor</string>
+    <string name="pv_open_file">Video dosyası aç</string>
 </resources>

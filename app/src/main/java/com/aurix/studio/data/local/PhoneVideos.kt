@@ -34,13 +34,17 @@ data class PhoneVideo(
     val height: Int,
     /** Seconds. */
     val addedAt: Long,
+    /** Where it is, for one opened by hand: it's in no list of Android's. */
+    val address: String? = null,
 ) {
-    val uri: Uri get() = ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, id)
+    val uri: Uri get() = address?.let(Uri::parse) ?: ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, id)
     val title: String get() = fileName.substringBeforeLast('.', fileName).ifBlank { fileName }
     /** What its place is kept under: Android gives a deleted file's number to another one some day. */
-    val key: String get() = "$id:$size"
+    val key: String get() = address ?: "$id:$size"
     /** "1080p", by its shorter side; null where Android doesn't know. */
     val quality: String? get() = minOf(width, height).takeIf { it > 0 }?.let { "${it}p" }
+
+    companion object { fun opened(uri: Uri, name: String) = PhoneVideo(-1, name, "", 0, 0, 0, 0, 0, uri.toString()) }
 }
 
 /** One folder with videos in it. */

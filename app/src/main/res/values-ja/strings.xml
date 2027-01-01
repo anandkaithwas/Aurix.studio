@@ -5513,4 +5513,5 @@
     <string name="dj_plan_in_key">次のブレンド: %1$d拍、テンポもキーも一致</string>
     <string name="dj_plan_drums">次のブレンド: %1$d拍、ドラムでつなぐ</string>
     <string name="dj_plan_clean">次のブレンド: すっきり切り替え、ビートが合いません</string>
+    <string name="pv_open_file">動画ファイルを開く</string>
 </resources>

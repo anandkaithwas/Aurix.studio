@@ -45,7 +45,6 @@ import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.Tracks
 import androidx.media3.common.VideoSize
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
 import androidx.media3.ui.AspectRatioFrameLayout
@@ -58,6 +57,10 @@ import com.aurix.studio.data.local.SubtitleFiles
 import com.aurix.studio.data.prefs.PipMode
 import com.aurix.studio.ui.theme.AurixTheme
 import com.aurix.studio.ui.theme.LocalContainer
+import com.aurix.studio.ui.video.engine.EngineCodecs
+import com.aurix.studio.ui.video.engine.EngineRenderers
+import com.aurix.studio.ui.video.engine.FileExtractor
+import com.aurix.studio.ui.video.engine.NativeVideo
 import java.util.Locale
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -79,7 +82,7 @@ internal object VideoProblems {
         "video/mp4v-es" -> "MPEG-4 (DivX, Xvid)"; "video/mpeg2" -> "MPEG-2"; "video/wvc1" -> "VC-1"
         "audio/ac3" -> "Dolby Digital (AC-3)"; "audio/eac3", "audio/eac3-joc" -> "Dolby Digital Plus"; "audio/true-hd" -> "Dolby TrueHD"; "audio/ac4" -> "Dolby AC-4"
         "audio/vnd.dts", "audio/vnd.dts.hd", "audio/vnd.dts.hd;profile=lbr" -> "DTS"
-        else -> mime.substringAfter('/').uppercase()
+        else -> mime.substringAfter('/').removePrefix("x-aurix-").uppercase()
     }
 }
 
@@ -95,6 +98,9 @@ class VideoPlayerActivity : ComponentActivity() {
     private val c by lazy { container }
     private val videos get() = c.phoneVideos
     private lateinit var player: ExoPlayer
+    private val renderers by lazy { EngineRenderers(this) }
+    /** The file is read by our own engine, not by Media3's readers. */
+    private var byEngine = false
     private var session: MediaSession? = null
     private var view: PlayerView? = null
     private val sound by lazy { getSystemService(AUDIO_SERVICE) as AudioManager }
@@ -120,7 +126,7 @@ class VideoPlayerActivity : ComponentActivity() {
         }
         if (Build.VERSION.SDK_INT >= 28) window.attributes = window.attributes.apply { layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES }
         volumeControlStream = AudioManager.STREAM_MUSIC
-        player = ExoPlayer.Builder(this, DefaultRenderersFactory(this).setEnableDecoderFallback(true))
+        player = ExoPlayer.Builder(this, renderers)
             .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)
             .setHandleAudioBecomingNoisy(true).setWakeMode(C.WAKE_MODE_LOCAL).build()
         player.addListener(listener)
@@ -167,10 +173,12 @@ class VideoPlayerActivity : ComponentActivity() {
                 val all = videos.videos.value.orEmpty()
                 videos.playlist = all.firstOrNull { it.id == id }?.let { v -> all.filter { it.folder == v.folder } }.orEmpty()
             }
-            val v = videos.playlist.firstOrNull { it.id == id }
+            val v = videos.playlist.firstOrNull { it.id == id } ?: intent.data?.let { opened(it) }?.also { videos.playlist = listOf(it) }
             if (v == null) shown = shown.copy(problem = VideoProblem.GONE, buffering = false) else load(v)
         }
     }
+
+    private fun opened(uri: Uri) = PhoneVideo.opened(uri, fileName(uri) ?: uri.lastPathSegment.orEmpty())
 
     private fun show(v: PhoneVideo) {
         keepPlace()
@@ -181,6 +189,8 @@ class VideoPlayerActivity : ComponentActivity() {
     private suspend fun load(v: PhoneVideo) {
         video = v
         turned = false
+        byEngine = EngineCodecs.readsFirst(v.fileName) && NativeVideo.available
+        renderers.picturesByEngine = false
         val list = videos.playlist; val i = list.indexOf(v)
         shown = VideoShown(title = v.title, buffering = true, durationMs = v.durationMs, speed = shown.speed, fills = shown.fills, hasPrevious = i > 0, hasNext = i in 0 until list.size - 1, canFloat = canFloat)
         val kept = videos.places.of(v.key)
@@ -192,15 +202,13 @@ class VideoPlayerActivity : ComponentActivity() {
     private fun prepare(atMs: Long, play: Boolean) {
         val v = video ?: return
         player.trackSelectionParameters = player.trackSelectionParameters.buildUpon().clearOverrides().setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false).build()
-        player.setMediaItem(
-            MediaItem.Builder().setUri(v.uri).setMediaId(v.key).setMediaMetadata(MediaMetadata.Builder().setTitle(v.title).build())
+        val item = MediaItem.Builder().setUri(v.uri).setMediaId(v.key).setMediaMetadata(MediaMetadata.Builder().setTitle(v.title).build())
                 .setSubtitleConfigurations(subtitles.mapIndexed { i, f ->
                     MediaItem.SubtitleConfiguration.Builder(f.uri).setMimeType(SubtitleFiles.mimeOf(f.name)).setLabel(f.label ?: f.name)
                         // The first one is shown by itself: a subtitle file beside a film is there to be read.
                         .setSelectionFlags(if (i == 0) C.SELECTION_FLAG_DEFAULT else 0).build()
-                }).build(),
-            atMs,
-        )
+                }).build()
+        if (byEngine) player.setMediaSource(FileExtractor.source(this, item, v.fileName), atMs) else player.setMediaItem(item, atMs)
         player.setPlaybackSpeed(shown.speed)
         player.prepare()
         player.playWhenReady = play
@@ -235,9 +243,17 @@ class VideoPlayerActivity : ComponentActivity() {
 
         override fun onPlayerError(error: PlaybackException) {
             Log.w("AurixVideos", "can't play ${video?.fileName}: ${error.errorCodeName}", error)
+            val problem = VideoProblems.of(error.errorCode)
+            // What Media3 can't read, and what the phone can't decode after all, is the engine's: from the same place on.
+            val again = NativeVideo.available && when (problem) {
+                VideoProblem.DAMAGED -> !byEngine.also { byEngine = true }
+                VideoProblem.NO_DECODER -> !renderers.picturesByEngine.also { renderers.picturesByEngine = true }
+                VideoProblem.GONE -> false
+            }
+            if (again) { prepare(player.currentPosition, player.playWhenReady); return }
             keepPlace()
             val format = (error as? androidx.media3.exoplayer.ExoPlaybackException)?.rendererFormat
-            shown = shown.copy(problem = VideoProblems.of(error.errorCode), undecoded = format?.let { VideoProblems.name(it.sampleMimeType) }, buffering = false, playing = false)
+            shown = shown.copy(problem = problem, undecoded = format?.let { VideoProblems.name(it.sampleMimeType) }, buffering = false, playing = false)
         }
 
         override fun onTracksChanged(tracks: Tracks) {
@@ -346,6 +362,12 @@ class VideoPlayerActivity : ComponentActivity() {
         fun play(context: Context, video: PhoneVideo, list: List<PhoneVideo>) {
             context.container.phoneVideos.playlist = list
             context.startActivity(Intent(context, VideoPlayerActivity::class.java).putExtra(EXTRA_ID, video.id))
+        }
+
+        /** Opens a file picked by hand: Android doesn't count every kind of video as one (RMVB). */
+        fun open(context: Context, uri: Uri) {
+            context.container.phoneVideos.playlist = emptyList()
+            context.startActivity(Intent(context, VideoPlayerActivity::class.java).setData(uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
         }
     }
 }

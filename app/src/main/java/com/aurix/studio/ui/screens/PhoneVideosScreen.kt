@@ -129,6 +129,8 @@ internal data class PhoneVideosState(
 
 internal class PhoneVideosActions(
     val allow: () -> Unit = {},
+    /** A file picked by hand. */
+    val openFile: () -> Unit = {},
     val open: (String?) -> Unit = {},
     val search: (String) -> Unit = {},
     val sort: (VideoSort) -> Unit = {},
@@ -152,6 +154,9 @@ private fun PhoneVideosScreen(bottomPadding: Dp, onMusic: () -> Unit, sides: @Co
             context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
         }
     }
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) { if (c.player.isPlaying.value) c.player.togglePlay(); VideoPlayerActivity.open(context, uri) }
+    }
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, e -> if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) access = c.phoneVideos.access() }
@@ -165,7 +170,7 @@ private fun PhoneVideosScreen(bottomPadding: Dp, onMusic: () -> Unit, sides: @Co
     BackHandler(folder != null || query.isNotEmpty()) { if (query.isNotEmpty()) query = "" else folder = null }
     PhoneVideosContent(
         PhoneVideosState(access, videos, places, folder, query, sort),
-        PhoneVideosActions({ ask.launch(c.phoneVideos.permissions()) }, { folder = it }, { query = it }, { sort = it }) { v, list ->
+        PhoneVideosActions({ ask.launch(c.phoneVideos.permissions()) }, { runCatching { pick.launch(arrayOf("*/*")) } }, { folder = it }, { query = it }, { sort = it }) { v, list ->
             // Only one of the two is heard: the music steps back before the film starts.
             if (c.player.isPlaying.value) c.player.togglePlay()
             VideoPlayerActivity.play(context, v, list)
@@ -191,7 +196,11 @@ internal fun PhoneVideosContent(s: PhoneVideosState, act: PhoneVideosActions, bo
         bottomPadding, Modifier.testTag("videoHome"), state = states, horizontalPadding = 16.dp, spacing = 12.dp, showBack = false,
         actions = {
             if (inside) RoundAction(AurixIcons.ArrowBack, tr(R.string.back), Modifier.testTag("videoFolderBack")) { act.open(null) }
-            else RoundAction(AurixIcons.Song, tr(R.string.mode_to_music), onClick = onMusic)
+            else {
+                RoundAction(AurixIcons.Folder, tr(R.string.pv_open_file), Modifier.testTag("videoOpenFile"), onClick = act.openFile)
+                Spacer(Modifier.width(8.dp))
+                RoundAction(AurixIcons.Song, tr(R.string.mode_to_music), onClick = onMusic)
+            }
         },
     ) {
         if (!inside) item(key = "sides") { sides() }
@@ -360,11 +369,17 @@ private object VideoPictures {
 
     fun now(v: PhoneVideo): Bitmap? = kept.get(v.key)
 
+    /** By the player's own engine, for the kinds Android can't open. */
+    private fun ours(context: Context, v: PhoneVideo): Bitmap? = runCatching {
+        context.contentResolver.openFileDescriptor(v.uri, "r")?.use { f -> com.aurix.studio.ui.video.engine.StillPicture.of(f.fd, v.fileName, 512) }
+            ?.let { s -> Bitmap.createBitmap(s.width, s.height, Bitmap.Config.ARGB_8888).apply { copyPixelsFromBuffer(s.pixels) } }
+    }.getOrNull()
+
     suspend fun of(context: Context, v: PhoneVideo): Bitmap? = now(v) ?: withContext(few) {
         runCatching {
             if (Build.VERSION.SDK_INT >= 29) context.contentResolver.loadThumbnail(v.uri, Size(512, 288), null)
             else @Suppress("DEPRECATION") MediaStore.Video.Thumbnails.getThumbnail(context.contentResolver, v.id, MediaStore.Video.Thumbnails.MINI_KIND, null)
-        }.getOrNull()?.also { kept.put(v.key, it) }
+        }.getOrNull().let { it ?: ours(context, v) }?.also { kept.put(v.key, it) }
     }
 }
 

@@ -5653,4 +5653,5 @@
     <string name="dj_plan_in_key">Următorul mix: %1$d bătăi, în ritm și în ton</string>
     <string name="dj_plan_drums">Următorul mix: %1$d bătăi, trecând pe tobe</string>
     <string name="dj_plan_clean">Următorul mix: o schimbare curată, ritmurile nu se potrivesc</string>
+    <string name="pv_open_file">Deschide un fișier video</string>
 </resources>

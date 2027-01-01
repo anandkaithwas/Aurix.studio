@@ -5583,4 +5583,5 @@
     <string name="dj_plan_in_key">अगला ब्लेंड: %1$d बीट, ताल और सुर दोनों में</string>
     <string name="dj_plan_drums">अगला ब्लेंड: %1$d बीट, ड्रम के सहारे</string>
     <string name="dj_plan_clean">अगला ब्लेंड: सीधा बदलाव, बीट मेल नहीं खाते</string>
+    <string name="pv_open_file">वीडियो फ़ाइल खोलें</string>
 </resources>

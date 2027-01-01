@@ -5513,4 +5513,5 @@
     <string name="dj_plan_in_key">การผสมถัดไป: %1$d จังหวะ ตรงจังหวะและตรงคีย์</string>
     <string name="dj_plan_drums">การผสมถัดไป: %1$d จังหวะ ผ่านเสียงกลอง</string>
     <string name="dj_plan_clean">การผสมถัดไป: เปลี่ยนเพลงแบบตัดตรง จังหวะไม่เข้ากัน</string>
+    <string name="pv_open_file">เปิดไฟล์วิดีโอ</string>
 </resources>

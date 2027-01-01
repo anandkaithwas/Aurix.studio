@@ -5653,4 +5653,5 @@
     <string name="dj_plan_in_key">המיקס הבא: %1$d פעימות, בקצב ובסולם</string>
     <string name="dj_plan_drums">המיקס הבא: %1$d פעימות, מעבר דרך התופים</string>
     <string name="dj_plan_clean">המיקס הבא: מעבר נקי, הקצבים לא תואמים</string>
+    <string name="pv_open_file">פתיחת קובץ וידאו</string>
 </resources>

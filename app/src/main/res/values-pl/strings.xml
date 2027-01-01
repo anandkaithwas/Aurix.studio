@@ -5723,4 +5723,5 @@
     <string name="dj_plan_in_key">Następne przejście: %1$d uderzeń, w rytmie i tonacji</string>
     <string name="dj_plan_drums">Następne przejście: %1$d uderzeń, przez perkusję</string>
     <string name="dj_plan_clean">Następne przejście: czysta zmiana, rytmy nie pasują</string>
+    <string name="pv_open_file">Otwórz plik wideo</string>
 </resources>

@@ -5653,4 +5653,5 @@
     <string name="dj_plan_in_key">Próxima mixagem: %1$d batidas, no tempo e no tom</string>
     <string name="dj_plan_drums">Próxima mixagem: %1$d batidas, passando pela bateria</string>
     <string name="dj_plan_clean">Próxima mixagem: uma troca limpa, as batidas não combinam</string>
+    <string name="pv_open_file">Abrir um arquivo de vídeo</string>
 </resources>

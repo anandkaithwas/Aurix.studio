@@ -5513,4 +5513,5 @@
     <string name="dj_plan_in_key">다음 블렌드: %1$d비트, 박자와 키 일치</string>
     <string name="dj_plan_drums">다음 블렌드: %1$d비트, 드럼으로 연결</string>
     <string name="dj_plan_clean">다음 블렌드: 깔끔한 전환, 비트가 맞지 않음</string>
+    <string name="pv_open_file">동영상 파일 열기</string>
 </resources>

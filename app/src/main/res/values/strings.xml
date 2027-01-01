@@ -5659,4 +5659,5 @@
     <string name="dj_plan_in_key">Next blend: %1$d beats, in time and in key</string>
     <string name="dj_plan_drums">Next blend: %1$d beats, crossing on the drums</string>
     <string name="dj_plan_clean">Next blend: a clean change, the beats don\'t match</string>
+    <string name="pv_open_file">Open a video file</string>
 </resources>

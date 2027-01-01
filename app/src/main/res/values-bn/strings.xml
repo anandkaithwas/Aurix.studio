@@ -5583,4 +5583,5 @@
     <string name="dj_plan_in_key">পরের ব্লেন্ড: %1$d বিট, তাল ও সুর মিলিয়ে</string>
     <string name="dj_plan_drums">পরের ব্লেন্ড: %1$d বিট, ড্রামের উপর দিয়ে</string>
     <string name="dj_plan_clean">পরের ব্লেন্ড: সরাসরি বদল, বিট মেলে না</string>
+    <string name="pv_open_file">একটি ভিডিও ফাইল খুলুন</string>
 </resources>

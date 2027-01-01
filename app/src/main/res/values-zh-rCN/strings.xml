@@ -5513,4 +5513,5 @@
     <string name="dj_plan_in_key">下一次混音：%1$d 拍，节拍与调性一致</string>
     <string name="dj_plan_drums">下一次混音：%1$d 拍，借鼓点过渡</string>
     <string name="dj_plan_clean">下一次混音：干净切换，节拍不匹配</string>
+    <string name="pv_open_file">打开视频文件</string>
 </resources>

@@ -5583,4 +5583,5 @@
     <string name="dj_plan_in_key">Susunod na blend: %1$d beat, tugma sa tempo at key</string>
     <string name="dj_plan_drums">Susunod na blend: %1$d beat, tatawid sa drums</string>
     <string name="dj_plan_clean">Susunod na blend: malinis na lipat, hindi tugma ang mga beat</string>
+    <string name="pv_open_file">Magbukas ng video file</string>
 </resources>

@@ -5583,4 +5583,5 @@
     <string name="dj_plan_in_key">Nästa övergång: %1$d taktslag, i takt och tonart</string>
     <string name="dj_plan_drums">Nästa övergång: %1$d taktslag, över trummorna</string>
     <string name="dj_plan_clean">Nästa övergång: ett rent byte, takterna passar inte</string>
+    <string name="pv_open_file">Öppna en videofil</string>
 </resources>

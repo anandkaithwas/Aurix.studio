@@ -5723,4 +5723,5 @@
     <string name="dj_plan_in_key">Следующее сведение: %1$d долей, в ритм и в тональность</string>
     <string name="dj_plan_drums">Следующее сведение: %1$d долей, переход на ударных</string>
     <string name="dj_plan_clean">Следующее сведение: чистая смена, ритмы не совпадают</string>
+    <string name="pv_open_file">Открыть видеофайл</string>
 </resources>

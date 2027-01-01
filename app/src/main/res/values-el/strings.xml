@@ -5583,4 +5583,5 @@
     <string name="dj_plan_in_key">Επόμενη μίξη: %1$d χτύποι, σε ρυθμό και τονικότητα</string>
     <string name="dj_plan_drums">Επόμενη μίξη: %1$d χτύποι, πέρασμα στα τύμπανα</string>
     <string name="dj_plan_clean">Επόμενη μίξη: καθαρή αλλαγή, οι ρυθμοί δεν ταιριάζουν</string>
+    <string name="pv_open_file">Άνοιγμα αρχείου βίντεο</string>
 </resources>

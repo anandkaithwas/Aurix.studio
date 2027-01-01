@@ -5863,4 +5863,5 @@
     <string name="dj_plan_in_key">المزج التالي: %1$d نبضة، بتوافق الإيقاع والمقام</string>
     <string name="dj_plan_drums">المزج التالي: %1$d نبضة، عبر الطبول</string>
     <string name="dj_plan_clean">المزج التالي: انتقال مباشر، الإيقاعان لا يتطابقان</string>
+    <string name="pv_open_file">فتح ملف فيديو</string>
 </resources>

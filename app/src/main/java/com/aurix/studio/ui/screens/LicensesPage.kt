@@ -41,6 +41,8 @@ private val libraries = listOf(
     Library("EJS", "yt-dlp", tr(R.string.unlicense), "ejs", "https://github.com/yt-dlp/ejs"),
     Library(tr(R.string.meriyah_inside_ejs), tr(R.string.kflash_and_others), "ISC", "meriyah", "https://github.com/meriyah/meriyah"),
     Library(tr(R.string.astring_inside_ejs), tr(R.string.david_bonnet), "MIT", "astring", "https://github.com/davidbonnet/astring"),
+    // The video engine (tools/video-engine): its readers and decoders, unchanged, without the GPL parts.
+    Library("FFmpeg", "FFmpeg", "LGPL 2.1+", "lgpl-2.1", "https://github.com/FFmpeg/FFmpeg/tree/n7.1.1"),
     Library("jsoup", tr(R.string.jonathan_hedley), "MIT", "jsoup", "https://jsoup.org"),
     Library(tr(R.string.androidx_compose_material_3_media3_room), tr(R.string.the_android_open_source_project), tr(R.string.apache_2_0), "apache-2.0", "https://developer.android.com/jetpack/androidx"),
     Library(tr(R.string.kotlin_kotlinx_coroutines_kotlinx_serialization), tr(R.string.jetbrains), tr(R.string.apache_2_0), "apache-2.0", "https://kotlinlang.org"),

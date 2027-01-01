@@ -5723,4 +5723,5 @@
     <string name="dj_plan_in_key">Další prolnutí: %1$d dob, v tempu i tónině</string>
     <string name="dj_plan_drums">Další prolnutí: %1$d dob, přechod přes bicí</string>
     <string name="dj_plan_clean">Další prolnutí: čistý střih, rytmy nesedí</string>
+    <string name="pv_open_file">Otevřít videosoubor</string>
 </resources>

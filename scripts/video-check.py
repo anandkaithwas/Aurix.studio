@@ -91,9 +91,11 @@ FILES = {
     "Two voices.mkv": (["-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-c:s", "srt"], True),
     "VP9 clip.webm": (["-c:v", "libvpx-vp9", "-deadline", "realtime", "-cpu-used", "8", "-c:a", "libopus"], True),
     "HEVC film.mkv": (["-c:v", "libx265", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac"], True),
-    "Old Xvid.avi": (["-c:v", "mpeg4", "-vtag", "XVID", "-c:a", "libmp3lame"], False),
-    "MPEG2 disc.mpg": (["-c:v", "mpeg2video", "-c:a", "mp2"], False),
-    "Windows.wmv": (["-c:v", "wmv2", "-c:a", "wmav2"], False),
+    "Old Xvid.avi": (["-c:v", "mpeg4", "-vtag", "XVID", "-c:a", "libmp3lame"], True),
+    "MPEG2 disc.mpg": (["-c:v", "mpeg2video", "-c:a", "mp2"], True),
+    "Flash.flv": (["-c:v", "flv", "-q:v", "3", "-c:a", "libmp3lame", "-ar", "44100"], True),
+    "HD in AVI.avi": (["-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "ac3"], True),
+    "Windows.wmv": (["-c:v", "wmv2", "-c:a", "wmav2"], True),
 }
 
 with tempfile.TemporaryDirectory() as d:
@@ -113,6 +115,9 @@ with tempfile.TemporaryDirectory() as d:
             print("couldn't make", name, r.stderr[-400:])
         else:
             adb("push", out, f"/sdcard/Movies/Formats/{name}", t=120)
+    # Real's files aren't videos to Android: opened by hand, here from the app's own folder.
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=640x352:rate=25:duration=60", "-f", "lavfi", "-i", "sine=frequency=330:duration=60", "-c:v", "rv20", "-b:v", "1500k", "-c:a", "ac3", os.path.join(d, "Real.rm")])
+    adb("push", os.path.join(d, "Real.rm"), "/data/local/tmp/Real.rm")
     adb("push", srt, "/sdcard/Movies/Formats/H264 film.srt")
     up = os.path.join(d, "VID_1.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=720x1280:rate=25:duration=40", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", up])
@@ -178,6 +183,30 @@ for name, (_, must) in FILES.items():
         said(goes or told is not None, f"{name}: " + ("plays" if goes and not told else f"says: {seen}"))
     adb("shell", "input", "keyevent", "KEYCODE_BACK")
     time.sleep(3)
+# From one to the next inside the player: from the engine's decoders to the phone's and back, on one screen.
+def key(dx_dp):
+    w, h = sorted(map(int, re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size"))[-1]), reverse=True)
+    dot = int(re.findall(r"\d+", adb("shell", "wm", "density"))[-1]) / 160
+    adb("shell", "input", "tap", str(w // 2), str(h // 5))  # the controls
+    time.sleep(1.5)
+    adb("shell", "input", "tap", str(int(w / 2 + dx_dp * dot)), str(h // 2))
+
+
+for _ in range(3):
+    if tap("MPEG2 disc", 8):
+        break
+    adb("shell", "input", "swipe", "500", "1700", "500", "1000", "300")
+time.sleep(9)
+for name in ("Old Xvid", "Two voices", "VP9 clip", "Windows"):
+    key(86)
+    time.sleep(9)
+    playing, at = place()
+    shot("next-" + name.replace(" ", "-").lower())
+    said(playing and at > 1_000, f"on to {name} without leaving the player ({at} ms)")
+adb("shell", "input", "keyevent", "KEYCODE_BACK")
+time.sleep(3)
+for _ in range(2):
+    adb("shell", "input", "swipe", "500", "1000", "500", "1900", "300")
 # Left in the middle, come back to there.
 tap("H264 film")
 time.sleep(25)
@@ -199,6 +228,15 @@ time.sleep(6)
 pinned = "mode=pinned" in adb("shell", "dumpsys", "activity", "activities") or "windowingMode=pinned" in adb("shell", "dumpsys", "activity", "activities")
 shot("floating")
 said(pinned, "it floats over the launcher")
+adb("root")
+time.sleep(5)
+adb("wait-for-device")
+adb("shell", f"run-as {PKG} cp /data/local/tmp/Real.rm /data/data/{PKG}/files/Real.rm")
+adb("shell", "am", "start", "-n", f"{PKG}/com.aurix.studio.ui.video.VideoPlayerActivity", "-d", f"file:///data/data/{PKG}/files/Real.rm")
+time.sleep(12)
+playing, at = place()
+shot("real")
+said(playing and at > 1_000, f"RealMedia, opened by hand ({at} ms)")
 crash = adb("logcat", "-d", "-b", "crash", "-v", "brief")
 said(PKG not in crash, "no crash" + (crash[-3000:] if PKG in crash else ""))
 print("\n".join(l for l in adb("logcat", "-d", "-s", "AurixVideos").splitlines()[-30:]))

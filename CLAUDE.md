@@ -88,6 +88,8 @@ for that reason, and a few depend on timing. Run a failed one again alone before
   tabs. No VLC anywhere: the plan for our own player is `docs/AURIX_VIDEO_ENGINE.md`.
 - The phone's videos have a player of their own (`ui/video/VideoPlayerActivity.kt`), never the music's: nothing of the DJ or the
   equalizer touches a film. What can't be decoded is said, never hidden. Their files are never changed.
+- Every format plays in that one player: the phone's decoder first, then our engine's (`ui/video/engine/`, FFmpeg in
+  `libaurixvideo.so`). Its library is built by `tools/video-engine/build.sh` and committed; never swap in a ready-made player.
 - Menus (`ui/components/ActionSheet.kt`) are studio panels, dark on every page, their actions pads two by two: never the
   cover's frost behind words again (a white cover washed them out).
 - The app opens in other colors each time (`ui/theme/ThemeShuffle.kt`), never touching light or dark or the stored colors.

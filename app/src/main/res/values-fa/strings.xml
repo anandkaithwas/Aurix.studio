@@ -5583,4 +5583,5 @@
     <string name="dj_plan_in_key">میکس بعدی: %1$d ضرب، هماهنگ در ریتم و گام</string>
     <string name="dj_plan_drums">میکس بعدی: %1$d ضرب، گذر روی درامز</string>
     <string name="dj_plan_clean">میکس بعدی: تغییر ساده، ضرب‌ها یکی نیستند</string>
+    <string name="pv_open_file">باز کردن فایل ویدیو</string>
 </resources>
