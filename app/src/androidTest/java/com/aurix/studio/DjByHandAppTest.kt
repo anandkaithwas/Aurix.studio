@@ -87,6 +87,7 @@ class DjByHandAppTest {
         assertEquals(Move.BASS_SWAP.name, b.move)
         // The widget's keys, and a loop let go of again.
         for (looping in listOf(true, false)) {
+            Log.i(TAG, "loop ${c.player.loop.value}, playing ${c.player.isPlaying.value}, at $at, DJ ${c.dj.on.value}")
             app.sendBroadcast(Intent(com.aurix.studio.widget.Widgets.ACTION_DJ + "LOOP").setClass(app, com.aurix.studio.widget.DjWidget::class.java))
             until(15_000, "loop $looping") { (c.player.loop.value != null) == looping }
         }

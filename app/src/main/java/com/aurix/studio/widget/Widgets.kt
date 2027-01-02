@@ -87,7 +87,15 @@ class WidgetActionReceiver : BroadcastReceiver() {
             // Only for a set that plays: its keys aren't shown otherwise.
             if (!c.dj.on.value) return
             val pending = goAsync()
-            c.scope.launch(Dispatchers.Main) { try { kotlinx.coroutines.withTimeoutOrNull(8_000) { does.run(c) } } finally { pending.finish() } }
+            c.scope.launch(Dispatchers.Main) {
+                try {
+                    // There's no page to say on why it couldn't be done.
+                    kotlinx.coroutines.withTimeoutOrNull(8_000) { does.run(c) }?.let { why ->
+                        android.util.Log.i("AurixWidget", "$does: ${com.aurix.studio.tr(why)}")
+                        android.widget.Toast.makeText(context, com.aurix.studio.tr(why), android.widget.Toast.LENGTH_SHORT).show()
+                    }
+                } finally { pending.finish() }
+            }
             return
         }
         when (intent.action) {
