@@ -142,14 +142,14 @@ internal fun DjSetupContent(s: DjSetup, change: ((DjSetup) -> DjSetup) -> Unit, 
             }
         }
         item(key = "gestures") {
-            SetupGroup(tr(R.string.setup_gestures)) { Column { for (g in DjGesture.entries) Line(g.label, s.gestures[g]?.label ?: tr(R.string.nothing), "djGesture:" + g.name) { gesture = g } } }
+            SetupGroup(tr(R.string.setup_gestures)) { Column { for (g in DjGesture.entries) Line(g.label, s.gestures[g]?.label ?: tr(R.string.nothing), Modifier.testTag("djGesture:" + g.name)) { gesture = g } } }
         }
         item(key = "keys") {
             SetupGroup(tr(R.string.setup_keys)) {
                 Faint(tr(R.string.setup_keys_info))
                 Column {
                     for (a in DjAction.entries) Line(
-                        a.label, if (waiting == a) tr(R.string.setup_press) else s.keys.entries.firstOrNull { it.value == a }?.let { DjSetup.nameOf(it.key) } ?: tr(R.string.none), "djKey:" + a.name,
+                        a.label, if (waiting == a) tr(R.string.setup_press) else s.keys.entries.firstOrNull { it.value == a }?.let { DjSetup.nameOf(it.key) } ?: tr(R.string.none), Modifier.testTag("djKey:" + a.name)
                     ) { waiting = if (waiting == a) null else a }
                 }
                 waiting?.takeIf { it in s.keys.values }?.let { a -> AurixTextButton({ change { it.key(a, null) }; waiting = null }, Modifier.testTag("djKeyClear")) { Text(tr(R.string.remove) + ": " + a.label) } }
@@ -192,8 +192,8 @@ private fun PanelRow(p: DjPanel, s: DjSetup, change: ((DjSetup) -> DjSetup) -> U
     Row(Modifier.fillMaxWidth().heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(p.label, Modifier.weight(1f).alpha(if (on) 1f else 0.6f), style = MaterialTheme.typography.bodyLarge)
         if (on) {
-            Arrow(AurixIcons.ChevronUp, tr(R.string.move_up) + ": " + p.label, at > 0, "djUp:" + p.name) { change { it.move(p, -1) } }
-            Arrow(AurixIcons.ChevronDown, tr(R.string.move_down) + ": " + p.label, at < s.layout.panels.lastIndex, "djDown:" + p.name) { change { it.move(p, 1) } }
+            Arrow(AurixIcons.ChevronUp, tr(R.string.move_up) + ": " + p.label, at > 0, Modifier.testTag("djUp:" + p.name)) { change { it.move(p, -1) } }
+            Arrow(AurixIcons.ChevronDown, tr(R.string.move_down) + ": " + p.label, at < s.layout.panels.lastIndex, Modifier.testTag("djDown:" + p.name)) { change { it.move(p, 1) } }
         }
         Spacer(Modifier.size(8.dp))
         val name = p.label
@@ -202,15 +202,15 @@ private fun PanelRow(p: DjPanel, s: DjSetup, change: ((DjSetup) -> DjSetup) -> U
 }
 
 @Composable
-private fun Arrow(icon: ImageVector, name: String, enabled: Boolean, tag: String, onClick: () -> Unit) {
-    Box(Modifier.size(48.dp).testTag(tag).alpha(if (enabled) 1f else 0.3f).clip(LocalUi.current.key).clickable(enabled, role = Role.Button, onClick = onClick).semantics { contentDescription = name }, contentAlignment = Alignment.Center) {
+private fun Arrow(icon: ImageVector, name: String, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    Box(modifier.size(48.dp).alpha(if (enabled) 1f else 0.3f).clip(LocalUi.current.key).clickable(enabled, role = Role.Button, onClick = onClick).semantics { contentDescription = name }, contentAlignment = Alignment.Center) {
         Icon(icon, null, Modifier.size(22.dp))
     }
 }
 
 @Composable
-private fun Line(name: String, value: String, tag: String, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().testTag(tag).heightIn(min = 52.dp).clickable(role = Role.Button, onClick = onClick), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+private fun Line(name: String, value: String, modifier: Modifier, onClick: () -> Unit) {
+    Row(modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(role = Role.Button, onClick = onClick), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(name, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
         Text(value, Modifier.widthIn(max = 160.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End)
     }
@@ -236,6 +236,6 @@ private fun ThemeCard(t: DjTheme, picked: Boolean, modifier: Modifier, onClick: 
             drawRoundRect(Studio.LED_OFF, Offset(left, size.height * 0.84f), Size(w, 3.dp.toPx()), CornerRadius(2.dp.toPx()))
             drawRoundRect(Studio.INK, Offset(left + w * 0.3f, size.height * 0.76f), Size(6.dp.toPx(), size.height * 0.24f), CornerRadius(2.dp.toPx()))
         }
-        Text(t.label, style = MaterialTheme.typography.labelLarge, color = Studio.INK)
+        Text(tr(t.label), style = MaterialTheme.typography.labelLarge, color = Studio.INK)
     }
 }

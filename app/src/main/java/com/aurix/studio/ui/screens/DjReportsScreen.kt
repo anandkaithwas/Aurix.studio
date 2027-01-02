@@ -144,7 +144,7 @@ internal fun reportLines(s: DjSet, r: SetReport): List<String> = buildList {
 
 private fun shareReport(context: Context, s: DjSet) {
     val title = tr(R.string.dj_mix_name, dateOf(s))
-    val text = (listOf("Aurix.Studio · $title") + reportLines(s, DjScores.report(s)) + "" + s.songs.map { "${length(it.atMs)}  ${it.title} – ${it.artist}" }).joinToString("\n")
+    val text = (listOf(tr(R.string.app_name) + " · " + title) + reportLines(s, DjScores.report(s)) + "" + s.songs.map { "${length(it.atMs)}  ${it.title} – ${it.artist}" }).joinToString("\n")
     runCatching { context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), title)) }
 }
 
@@ -207,7 +207,7 @@ private fun ScorePanel(s: DjSet, r: SetReport, lamp: Color) = Panel(tr(R.string.
 @Composable
 private fun Tempos(t: List<Pair<Int, Int>>, lamp: Color) {
     val words = rememberTextMeasurer(); val small = MaterialTheme.typography.labelSmall.copy(color = Studio.QUIET)
-    val said = t.filter { it.second > 0 }.joinToString { "${it.first}–${it.first + SetReport.BPM_STEP - 1} BPM: ${it.second}" }
+    val said = t.filter { it.second > 0 }.joinToString { tr(R.string.transition_bpm, "${it.first}–${it.first + SetReport.BPM_STEP - 1}") + ": " + it.second }
     Canvas(Modifier.fillMaxWidth().height(110.dp).semantics { contentDescription = said }) {
         val foot = 18.dp.toPx(); val most = t.maxOf { it.second }; val step = size.width / maxOf(t.size, 5); val w = step * 0.72f
         // As many names as there's room for.

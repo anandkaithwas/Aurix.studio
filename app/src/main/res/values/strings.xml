@@ -5791,4 +5791,13 @@
     <string name="widget_dj_name">Aurix.Studio · AI DJ</string>
     <string name="widget_dj_desc">Mix, jump and loop from the home screen</string>
     <string name="widget_dj_open">Open AI DJ</string>
+    <!-- The console's themes have names of their own, the same in every language. -->
+    <string name="dj_theme_club" translatable="false">Club Red</string>
+    <string name="dj_theme_ice" translatable="false">Studio Ice</string>
+    <string name="dj_theme_vintage" translatable="false">Vintage Amber</string>
+    <string name="dj_theme_neon" translatable="false">Neon Night</string>
+    <string name="dj_theme_festival" translatable="false">Festival</string>
+    <string name="dj_theme_lagoon" translatable="false">Lagoon</string>
+    <string name="dj_theme_sarson" translatable="false">Sarson</string>
+    <string name="dj_theme_lava" translatable="false">Lava</string>
 </resources>

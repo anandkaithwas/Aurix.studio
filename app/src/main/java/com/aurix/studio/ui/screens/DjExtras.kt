@@ -58,11 +58,11 @@ import kotlin.math.sin
  * A theme for the console: how it's laid out and its lamps, always the same instead of another each time. By names of
  * their own, the same in every language.
  */
-internal enum class DjTheme(val label: String, val design: DjConsoleDesign, val lamps: DjConsoleLamps) {
-    CLUB("Club Red", DjConsoleDesign.BATTLE, DjConsoleLamps.CLUB), ICE("Studio Ice", DjConsoleDesign.STUDIO, DjConsoleLamps.ICE),
-    VINTAGE("Vintage Amber", DjConsoleDesign.CLASSIC, DjConsoleLamps.VINTAGE), NEON("Neon Night", DjConsoleDesign.NEON, DjConsoleLamps.ORCHID),
-    FESTIVAL("Festival", DjConsoleDesign.BATTLE, DjConsoleLamps.ULTRA), LAGOON("Lagoon", DjConsoleDesign.STUDIO, DjConsoleLamps.LAGOON),
-    MEADOW("Sarson", DjConsoleDesign.CLASSIC, DjConsoleLamps.MEADOW), LAVA("Lava", DjConsoleDesign.NEON, DjConsoleLamps.LAVA);
+internal enum class DjTheme(val label: Int, val design: DjConsoleDesign, val lamps: DjConsoleLamps) {
+    CLUB(R.string.dj_theme_club, DjConsoleDesign.BATTLE, DjConsoleLamps.CLUB), ICE(R.string.dj_theme_ice, DjConsoleDesign.STUDIO, DjConsoleLamps.ICE),
+    VINTAGE(R.string.dj_theme_vintage, DjConsoleDesign.CLASSIC, DjConsoleLamps.VINTAGE), NEON(R.string.dj_theme_neon, DjConsoleDesign.NEON, DjConsoleLamps.ORCHID),
+    FESTIVAL(R.string.dj_theme_festival, DjConsoleDesign.BATTLE, DjConsoleLamps.ULTRA), LAGOON(R.string.dj_theme_lagoon, DjConsoleDesign.STUDIO, DjConsoleLamps.LAGOON),
+    MEADOW(R.string.dj_theme_sarson, DjConsoleDesign.CLASSIC, DjConsoleLamps.MEADOW), LAVA(R.string.dj_theme_lava, DjConsoleDesign.NEON, DjConsoleLamps.LAVA);
 
     val look: DjConsoleLook get() = DjConsoleLook(design, lamps)
     companion object { fun of(name: String?): DjTheme? = entries.firstOrNull { it.name == name } }

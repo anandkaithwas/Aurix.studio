@@ -140,10 +140,10 @@ private fun StemCard(s: SongStems, playing: String?, lamps: List<androidx.compos
         }
         for ((i, x) in Stem.entries.withIndex()) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val on = playing == s.id + x.name
-            SmallKey(if (on) AurixIcons.Pause else AurixIcons.Play, tr(if (on) R.string.widget_pause else R.string.widget_play) + ": " + stemName(x), lamps[i], "stemPlay:" + x.name) { act.play(s, x) }
+            SmallKey(if (on) AurixIcons.Pause else AurixIcons.Play, tr(if (on) R.string.widget_pause else R.string.widget_play) + ": " + stemName(x), lamps[i], Modifier.testTag("stemPlay:" + x.name)) { act.play(s, x) }
             Text(stemName(x), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = Studio.INK)
-            if (android.os.Build.VERSION.SDK_INT >= 29) SmallKey(AurixIcons.Download, tr(R.string.save) + ": " + stemName(x), null, "stemSave:" + x.name) { act.save(s, x) }
-            SmallKey(AurixIcons.Share, tr(R.string.share) + ": " + stemName(x), null, "stemShare:" + x.name) { act.share(s, x) }
+            if (android.os.Build.VERSION.SDK_INT >= 29) SmallKey(AurixIcons.Download, tr(R.string.save) + ": " + stemName(x), null, Modifier.testTag("stemSave:" + x.name)) { act.save(s, x) }
+            SmallKey(AurixIcons.Share, tr(R.string.share) + ": " + stemName(x), null, Modifier.testTag("stemShare:" + x.name)) { act.share(s, x) }
         }
         if (s.rough) Text(tr(R.string.mashup_rough), style = MaterialTheme.typography.bodySmall, color = Studio.QUIET)
         PanelKey(AurixIcons.Delete, tr(R.string.delete), Modifier.testTag("stemDelete")) { act.delete(s) }
@@ -151,8 +151,8 @@ private fun StemCard(s: SongStems, playing: String?, lamps: List<androidx.compos
 }
 
 @Composable
-private fun SmallKey(icon: androidx.compose.ui.graphics.vector.ImageVector, name: String, lamp: androidx.compose.ui.graphics.Color?, tag: String, onClick: () -> Unit) {
-    Box(Modifier.size(48.dp).testTag(tag).clip(LocalUi.current.key).background(lamp ?: Studio.KEY).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = name }, contentAlignment = Alignment.Center) {
+private fun SmallKey(icon: androidx.compose.ui.graphics.vector.ImageVector, name: String, lamp: androidx.compose.ui.graphics.Color?, modifier: Modifier, onClick: () -> Unit) {
+    Box(modifier.size(48.dp).clip(LocalUi.current.key).background(lamp ?: Studio.KEY).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = name }, contentAlignment = Alignment.Center) {
         Icon(icon, null, Modifier.size(20.dp), tint = lamp?.let(Studio::inkOn) ?: Studio.INK)
     }
 }
