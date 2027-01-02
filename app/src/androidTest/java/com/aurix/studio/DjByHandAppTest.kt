@@ -75,6 +75,19 @@ class DjByHandAppTest {
         until(40_000, "the blend is over") { c.mixState.blend.value == null }
         assertEquals("the effect picked", Move.BASS_SWAP, main { PlaybackServices.mixForTest?.recentMoves?.lastOrNull() })
         assertTrue("the AI DJ has the decks again", !c.dj.hands.value.any)
+        // What was played is in the set's report.
+        val set = c.djLog.live.value
+        Log.i(TAG, "set: ${set?.songs?.map { "${it.title} ${it.bpm} ${it.key} ${it.energy}" }} ${set?.blends}")
+        Log.i(TAG, "score: ${set?.let { com.aurix.studio.data.DjScores.report(it).scores }}")
+        val b = set?.blends?.single()
+        assertEquals("the blend's songs", first to c.player.currentSong.value?.id, b?.fromId to b?.toId)
+        assertTrue("by hand", b!!.byHand)
+        assertEquals(Move.BASS_SWAP.name, b.move)
+        // The widget's keys, and a loop let go of again.
+        for (looping in listOf(true, false)) {
+            app.sendBroadcast(Intent(com.aurix.studio.widget.Widgets.ACTION_DJ + "LOOP").setClass(app, com.aurix.studio.widget.DjWidget::class.java))
+            until(15_000, "loop $looping") { (c.player.loop.value != null) == looping }
+        }
 
         main { c.mixRecorder.stop() }
         until(20_000, "the recording is kept") { c.mixRecorder.made.value.isNotEmpty() && c.mixRecorder.state.value == RecordState.Idle }

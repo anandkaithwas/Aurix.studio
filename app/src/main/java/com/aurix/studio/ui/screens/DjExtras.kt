@@ -73,7 +73,7 @@ internal fun Modifier.deckGestures(on: Set<DjGesture>, done: (DjGesture) -> Unit
     val say by rememberUpdatedState(done)
     val haptics = com.aurix.studio.ui.theme.rememberHaptics()
     fun fire(g: DjGesture) { if (g in on) { haptics.threshold(); say(g) } }
-    pointerInput(on) {
+    testTag("aiDjPlayingDeck").pointerInput(on) {
         detectTapGestures(
             onDoubleTap = if (DjGesture.DOUBLE_TAP in on) ({ fire(DjGesture.DOUBLE_TAP) }) else null,
             onLongPress = if (DjGesture.LONG_PRESS in on) ({ fire(DjGesture.LONG_PRESS) }) else null,

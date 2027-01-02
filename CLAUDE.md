@@ -124,6 +124,11 @@ for that reason, and a few depend on timing. Run a failed one again alone before
   them where they aren't clear. The AI DJ keeps its songs at one level whatever Normalize says.
 - The desk under the console (`ui/screens/DjDesk.kt`) is the AI DJ by hand: what's picked there (`playback/DjHands.kt`) is for
   the song playing only and comes before the skills; the decks made ready aren't played then, as they were made for the AI DJ's way.
+- The AI DJ's page is made of panels (`DjPanel`, `data/DjSetup.kt`): a new one goes into `DjLayout`, `DjScreen.kt` and the setup page (`DjSetupScreen.kt`). What a
+  quick control, a gesture, a keyboard's key or the widget does is a `DjAction` (`playback/DjAction.kt`): add it there, once.
+- Sets are kept by `data/DjLog.kt` (files on the phone, the last 60) and scored by `DjScores`, from what was measured only; what wasn't measured is left out, never guessed,
+  and the page says that it can't judge the sound.
+- Stem Studio (`playback/mashup/StemMaker.kt`, `ui/screens/StemScreen.kt`) uses Open Mic's voice separation; its files are never in a backup.
 - Mix recording (`record/`) is Android's playback capture of this app alone: asked for each time, kept on the phone, never in a backup.
 - A mood is more than a name: its recipe, its speed (`DjPersonality.pace`) and songs of its own (`SuggestLanguages.moodSet`).
 - The app's own Vibes (28 December 2026) are the studio and the places its music comes from: Night Session, Tape Room, Ganga

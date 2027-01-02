@@ -91,6 +91,7 @@ class WidgetRenderTest {
             com.aurix.studio.widget.WidgetStyle.AURIX to (320 to 150), com.aurix.studio.widget.WidgetStyle.STRIP to (320 to 64),
             com.aurix.studio.widget.WidgetStyle.GREEN to (320 to 64), com.aurix.studio.widget.WidgetStyle.APPLE to (320 to 150),
             com.aurix.studio.widget.WidgetStyle.DISC to (150 to 150),
+            com.aurix.studio.widget.WidgetStyle.DJ to (320 to 130),
         )
         val shots = styles.map { (style, size) ->
             val rv = kotlinx.coroutines.runBlocking { com.aurix.studio.widget.Widgets.preview(context, style, o) }

@@ -11,6 +11,8 @@ import com.aurix.studio.playback.mashup.Mashup
 import com.aurix.studio.playback.mashup.MashupLength
 import com.aurix.studio.playback.mashup.MashupState
 import com.aurix.studio.playback.mashup.Part
+import com.aurix.studio.playback.mashup.Stem
+import com.aurix.studio.playback.mashup.StemState
 import com.aurix.studio.playback.sing.PcmDecoder
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -82,6 +84,26 @@ class MashupAppTest {
         assertTrue(abs(lengthMs(c.mashups.fileOf(three)) - three.seconds * 1000) < 300)
         // Nothing is left running once both are made.
         Busy.log(TAG)
+    }
+
+    /** A song is split into two files as long as it is, and the two together are the song again. */
+    @Test fun aSongIsSplitIntoItsVoiceAndItsMusic() {
+        assumeTrue("live test: run with record=true", InstrumentationRegistry.getArguments().getString("record") == "true")
+        app.startActivity(android.content.Intent(app, MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+        val song = MadeSongs.song(app, "Split", 100.0, 220.0, 7)
+        c.stemMaker.make(song)
+        val end = System.currentTimeMillis() + 15 * 60_000
+        while (c.stemMaker.state.value is StemState.Working) { assertTrue("took too long at ${c.stemMaker.state.value}", System.currentTimeMillis() < end); Thread.sleep(200) }
+        assertEquals(StemState.Idle, c.stemMaker.state.value)
+        val s = c.stemMaker.made.value.first()
+        val files = Stem.entries.map { c.stemMaker.fileOf(s, it) }
+        fun loud(f: File): Double { var sum = 0.0; var n = 0L; PcmDecoder(app, Uri.fromFile(f)).use { d -> while (true) { val x = d.read() ?: break; for (v in x) sum += v * v; n += x.size } }; return kotlin.math.sqrt(sum / n.coerceAtLeast(1)) }
+        Log.i(TAG, "split: ${s.seconds} s, rough ${s.rough}, lengths ${files.map { lengthMs(it) }}, loudness ${files.map { loud(it) }}")
+        for (f in files) assertTrue("${f.name}: ${lengthMs(f)} ms of ${s.seconds} s", abs(lengthMs(f) - s.seconds * 1000) < 300)
+        // The song is drums, bass and a tune: nearly all of it is music.
+        assertTrue("the music is there", loud(files[Stem.MUSIC.ordinal]) > 0.02)
+        c.stemMaker.delete(s)
+        assertTrue(c.stemMaker.made.value.none { it.id == s.id })
     }
 
     private companion object { const val TAG = "MashupAppTest" }

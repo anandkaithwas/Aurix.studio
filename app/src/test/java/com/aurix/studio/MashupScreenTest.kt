@@ -32,6 +32,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -256,6 +257,19 @@ class MashupScreenTest {
         compose.onNodeWithTag("mashupFailed").assertExists()
         compose.onNodeWithTag("mashupMake").assertIsEnabled()
         shot("mashup-failed-large-text")
+    }
+
+    @Test fun aMashupIsSetByHand() {
+        val o = androidx.compose.runtime.mutableStateOf(com.aurix.studio.playback.mashup.MashupOptions())
+        show { MashupScreenContent(MashupScreenState(listOf(song(1), song(2)), options = o.value), MashupScreenActions(setOptions = { o.value = it }), 0.dp) }
+        compose.onNodeWithTag("mashupVoice:1.2").assertDoesNotExist()
+        for (t in listOf("mashupByHand", "mashupVoice:1.2", "mashupKey:-2", "mashupSpeed:1.05")) { compose.onNodeWithTag(t).performScrollTo().performClick(); compose.waitForIdle() }
+        assertEquals(com.aurix.studio.playback.mashup.MashupOptions(voice = 1.2f, up = -2, speed = 1.05f), o.value)
+        shot("mashup-by-hand")
+        compose.onNodeWithTag("mashupTurns").performScrollTo().performClick(); compose.waitForIdle()
+        compose.onNodeWithTag("mashupVoice:1.2").assertDoesNotExist()
+        compose.onNodeWithTag("mashupReset").performScrollTo().performClick(); compose.waitForIdle()
+        assertTrue(o.value.usual)
     }
 
     /** Up to ten songs: one more can be added until then, and any can be changed or taken away. */

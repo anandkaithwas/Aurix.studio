@@ -84,7 +84,7 @@ internal fun DjReportsContent(sets: List<DjSet>, share: (DjSet) -> Unit, delete:
     BackHandler(open != null) { picked = null }
     val lamp = Studio.lamp(MaterialTheme.colorScheme.primary); val second = Studio.secondLamp(MaterialTheme.colorScheme.primary)
     SubPage(
-        if (open != null) dateOf(open) else tr(R.string.report_title), bottomPadding, Modifier.testTag("djReports"), subtitle = if (open != null) moodOf(open) else tr(R.string.report_info),
+        if (open != null) DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(open.id)) else tr(R.string.report_title), bottomPadding, Modifier.testTag("djReports"), subtitle = if (open != null) listOf(DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(open.id)), moodOf(open)).filter { it.isNotEmpty() }.joinToString(" · ") else tr(R.string.report_info),
         horizontalPadding = 16.dp, spacing = ui.gap(14.dp),
     ) {
         if (open == null) {
@@ -235,7 +235,8 @@ private fun Wheel(keys: List<String>, lamp: Color, second: Color) {
             val lit = if (ring == 0) second else lamp
             drawCircle(if (c > 0) lit else Studio.WELL, r * 0.135f, at)
             if (c > 1) drawCircle(Studio.INK, r * 0.135f, at, style = Stroke(1.5.dp.toPx()))
-            val t = words.measure("$n$letter", small.copy(color = if (c > 0) Studio.inkOn(lit) else Studio.QUIET))
+            // A label in the drawing, as large as its key has room for.
+            val t = words.measure("$n$letter", small.copy(fontSize = (r * 0.115f).toSp(), color = if (c > 0) Studio.inkOn(lit) else Studio.QUIET))
             drawText(t, topLeft = at - Offset(t.size.width / 2f, t.size.height / 2f))
         }
     }
@@ -248,7 +249,7 @@ private fun BlendLine(b: SetBlend, from: SetSong?, to: SetSong?, score: Int?, la
         if (b.decks) tr(R.string.report_decks) else b.apartMs?.let { tr(R.string.report_apart, it) },
         if (from?.key != null && to?.key != null) "${from.key} → ${to.key}" else null,
         if (from?.bpm != null && to?.bpm != null) tr(R.string.transition_bpm, "${from.bpm} → ${to.bpm}") else null,
-    ).joinToString(" · ")
+    ).joinToString(" · ").replaceFirstChar { it.uppercase() }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Column(Modifier.weight(1f)) {
             Text("${from?.title.orEmpty()} → ${to?.title.orEmpty()}", style = MaterialTheme.typography.bodyMedium, color = Studio.INK, maxLines = 2, overflow = TextOverflow.Ellipsis)
