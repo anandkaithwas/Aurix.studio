@@ -11,9 +11,11 @@ before changing product behaviour. The implementation report and reference audit
 
 ## Check the branch first
 
-- `fix/reference-features` is the working branch, fast-forward merged into `main` (21 December 2026): there is one AI DJ
-  screen, `ui/screens/DjScreen.kt`, and `main` is this same Aurix line (no Spotify or Discord). `aurix-rebrand-complete`
-  is its ancestor.
+- `main` has everything (2 January 2027: `fix/music-video-mode`, `fix/ai-dj-hands` and `fix/mix-studio` are in it). Start new
+  work from it on a new `fix/…` branch. There is one AI DJ screen, `ui/screens/DjScreen.kt`. `fix/reference-features` and
+  `aurix-rebrand-complete` are older ancestors.
+- 1.10.0 isn't published: the owner wants APKs for his own testing ("Build & Release Aurix.Studio APK" with Publish not ticked:
+  the signed app under its own name, as an artifact). Never publish unless he asks for it.
 - `dev/build-env-setup` (Phase 3: lint fixes + its own CI workflow) is **not** joined into this line yet; don't cherry-pick
   from it without checking what it touches.
 - Nothing comes from Prism any more: the daily merge was taken out at the owner's wish (1 January 2027). Don't merge, fetch or
@@ -35,7 +37,7 @@ JDK 21 (17 also builds) and Android SDK 37. On Windows use `.\gradlew.bat`.
 
 The whole test run is large: run the classes near your change first. Some tests call live music services and can fail
 for that reason, and a few depend on timing. Run a failed one again alone before blaming or excusing the change:
-`scripts/rerun-failed-tests.sh` does that, and so does the "Build check" workflow (this branch and `fix/**`).
+`scripts/rerun-failed-tests.sh` does that, and so does the "Build check" workflow (on `fix/**`).
 
 ## Where things are
 
