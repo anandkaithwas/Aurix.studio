@@ -152,7 +152,9 @@ class DjLog(private val dir: File, private val scope: CoroutineScope, private va
     /** [song] plays now. [read]: what's known of a song by now (the readings often come in after it has begun). */
     fun song(song: SetSong, read: (String) -> Triple<Int?, String?, Int?>) = change(read) { s -> if (s.songs.lastOrNull()?.id == song.id) s else s.copy(songs = s.songs.filter { it.id != song.id } + song.copy(atMs = now() - s.id)) }
 
-    fun blend(b: SetBlend, read: (String) -> Triple<Int?, String?, Int?>) = change(read) { s -> s.copy(blends = s.blends + b.copy(atMs = now() - s.id)) }
+    fun blend(b: SetBlend, read: (String) -> Triple<Int?, String?, Int?>) = change(read) { s ->
+        // One begun in the set before this one isn't its own.
+        if (s.songs.none { it.id == b.fromId } || s.songs.none { it.id == b.toId }) s else s.copy(blends = s.blends + b.copy(atMs = now() - s.id)) }
 
     private fun change(read: (String) -> Triple<Int?, String?, Int?>, with: (DjSet) -> DjSet) {
         val s = _live.value?.let(with) ?: return

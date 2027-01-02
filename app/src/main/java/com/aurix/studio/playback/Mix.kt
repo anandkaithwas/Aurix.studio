@@ -1793,10 +1793,10 @@ interface LagStore {
     }
 }
 
-/** What [MixEngine] tells the player about crossfades (one per app, [com.aurix.studio.AppContainer.mixState]). */
 /** A blend as it was played: [apartMs] is how far apart the beats were, in the middle of every look at them (null: not matched, or on the decks). */
 data class BlendDone(val fromId: String, val toId: String, val move: Move?, val lengthMs: Long, val matched: Boolean, val apartMs: Int?, val decks: Boolean)
 
+/** What [MixEngine] tells the player about crossfades (one per app, [com.aurix.studio.AppContainer.mixState]). */
 class MixState {
     val mark = kotlinx.coroutines.flow.MutableStateFlow<BlendMark?>(null)
     val blend = kotlinx.coroutines.flow.MutableStateFlow<BlendNow?>(null)

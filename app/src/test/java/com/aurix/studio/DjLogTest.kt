@@ -78,7 +78,9 @@ class DjLogTest {
         log.begin("PARTY"); log.song(song("a"), read)
         assertTrue("a song alone isn't a set", log.sets.value.isEmpty())
         clock += 60_000; log.song(song("b"), read); log.blend(blend("a", "b"), read)
+        log.blend(blend("of the set before", "b"), read)
         val kept = log.sets.value.single()
+        assertEquals("one begun in another set isn't counted", 1, kept.blends.size)
         assertEquals(listOf(0L, 60_000L), kept.songs.map { it.atMs }); assertEquals(100, kept.songs[0].bpm); assertEquals(60_000, kept.lengthMs)
         until { folder.root.list().orEmpty().any { it == "10000.json" && java.io.File(folder.root, it).length() > 0 } }
         val again = DjLog(folder.root, scope) { clock }

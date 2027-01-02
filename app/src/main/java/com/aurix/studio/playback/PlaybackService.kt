@@ -1010,7 +1010,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         handsBefore = c.dj.hands.value.takeIf { it.blend } ?: handsBefore
         c.dj.letGo(mediaItem?.mediaId)
         val song = mediaItem?.toSong() ?: return
-        if (c.dj.onNow) logSong(song)
+        // (Kept only while a set is: turned off and on again in one go, as for a new queue, the AI DJ isn't on yet here.)
+        logSong(song)
         // Disliked songs are passed over when the queue reaches them on its own (tapping one still plays it), and so are
         // artists the listener doesn't want played when a radio or autoplay brought them (a playlist they picked plays as it is).
         val picked = c.queue.source.value.kind == QueueKind.RADIO || player.currentMediaItemIndex >= c.queue.autoplayStart.value.let { if (it < 0) Int.MAX_VALUE else it }

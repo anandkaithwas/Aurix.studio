@@ -80,6 +80,7 @@ class DjByHandAppTest {
         Log.i(TAG, "set: ${set?.songs?.map { "${it.title} ${it.bpm} ${it.key} ${it.energy}" }} ${set?.blends}")
         Log.i(TAG, "score: ${set?.let { com.aurix.studio.data.DjScores.report(it).scores }}")
         val b = set?.blends?.single()
+        assertEquals("a new set has a report of its own, from its first song on", first, set?.songs?.first()?.id)
         assertEquals("the blend's songs", first to c.player.currentSong.value?.id, b?.fromId to b?.toId)
         assertTrue("by hand", b!!.byHand)
         assertEquals(Move.BASS_SWAP.name, b.move)

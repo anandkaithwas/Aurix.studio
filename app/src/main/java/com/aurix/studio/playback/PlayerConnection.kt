@@ -841,6 +841,8 @@ class PlayerConnection(private val context: Context, private val c: AppContainer
 
     /** Plays [songs] as a DJ set (DJ mode on): from the first, then in the order that blends best (album/playlist menus). */
     fun playDjSet(songs: List<Song>, source: QueueSource) {
+        // One straight after another is a set of its own in the reports too.
+        if (c.dj.onNow) c.djLog.begin(c.settings.current.djPersonality.name)
         djNext = true
         playQueue(songs, 0, source)
     }
