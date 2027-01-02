@@ -72,7 +72,8 @@ class DjByHandAppTest {
         main { c.player.djTake { it.copy(move = Move.BASS_SWAP, beats = 8) } }
         assertTrue("mix now", main { c.player.djMixNow() })
         until(60_000, "the next song has come in") { c.player.currentSong.value?.id != first }
-        until(40_000, "the blend is over") { c.mixState.blend.value == null }
+        // (The song changes a moment before the blend is told of, so that nothing is told isn't yet its end.)
+        until(40_000, "the blend is over and in the set's report") { c.mixState.blend.value == null && !c.djLog.live.value?.blends.isNullOrEmpty() }
         assertEquals("the effect picked", Move.BASS_SWAP, main { PlaybackServices.mixForTest?.recentMoves?.lastOrNull() })
         assertTrue("the AI DJ has the decks again", !c.dj.hands.value.any)
         // What was played is in the set's report.
