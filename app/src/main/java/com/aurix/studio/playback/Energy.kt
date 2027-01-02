@@ -8,6 +8,9 @@ import kotlin.math.exp
  * playlists, and DJ mode / Run mode use it only once real libraries show it sorts sensibly.
  */
 object Energy {
+    /** How intense song [id] is, 1 (calm) to 10, from what was measured of it; null when it wasn't. */
+    fun level(c: com.aurix.studio.AppContainer, id: String): Int? = of(c.mixTempo.djLoudness(id), c.mixTempo.cached(id)?.confidence, null)?.let { 1 + Math.round(it * 9) }
+
     /** Loudness counts most, then the beat, then brightness. */
     private const val LOUD_WEIGHT = 0.5
     private const val BEAT_WEIGHT = 0.3

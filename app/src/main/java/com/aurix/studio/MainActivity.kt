@@ -302,6 +302,9 @@ open class MainActivity : ComponentActivity() {
     /** While casting, the volume keys turn the speaker or TV up and down (with Prism open; elsewhere, the media session does). */
     private var castVolumeKeyAt = 0L
 
+    /** A connected keyboard's shortcuts, while the AI DJ's page (or its setup) is in front; nothing else reads them then. */
+    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean = container.djSetup.pressed(event) || super.dispatchKeyEvent(event)
+
     override fun onKeyDown(keyCode: Int, event: android.view.KeyEvent): Boolean {
         val cast = container.cast
         if (cast.casting && (keyCode == android.view.KeyEvent.KEYCODE_VOLUME_UP || keyCode == android.view.KeyEvent.KEYCODE_VOLUME_DOWN)) {
@@ -779,6 +782,9 @@ private fun AurixRoot(deepLink: MutableStateFlow<Uri?>, welcoming: Boolean, onWe
                         composable(Routes.STYLE_STUDIO) { ScreenBackdrop(BackdropScreen.SETTINGS) { com.aurix.studio.ui.screens.settings.StyleStudioScreen(bottomPadding) } }
                         composable(Routes.EQ) { ScreenBackdrop(BackdropScreen.SETTINGS) { EqualizerScreen(bottomPadding) } }
                         composable(Routes.DJ) { ScreenBackdrop(BackdropScreen.HOME) { DjScreen(bottomPadding) } }
+                        composable(Routes.STEMS) { ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.StemScreen(bottomPadding) } }
+                        composable(Routes.DJ_REPORTS) { ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.DjReportsScreen(bottomPadding) } }
+                        composable(Routes.DJ_SETUP) { ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.DjSetupScreen(bottomPadding) } }
                         composable(Routes.MASHUP) { ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.MashupScreen(bottomPadding) } }
                         composable(Routes.VIDEO_HOME) {
                             ScreenBackdrop(BackdropScreen.HOME) { com.aurix.studio.ui.screens.VideoHome(bottomPadding, onMusic = { if (!navController.popBackStack(root, inclusive = false)) goRoot() }) }
@@ -1363,6 +1369,7 @@ private fun handleDeepLink(uri: Uri, nav: Navigator, c: AppContainer) {
         // A widget's cover or title: the player.
         uri.scheme == "prism" && uri.host == "player" -> nav.openPlayer()
         // Release Radar's notification.
+        uri.scheme == "prism" && uri.host == "dj" -> nav.go(Routes.DJ)
         uri.scheme == "prism" && uri.host == "releases" -> nav.go(Routes.NEW_RELEASES)
         uri.scheme == "prism" && uri.host == "blends" -> nav.go(Routes.BLENDS)
         // Bring your history's matching notification (1.8.1).

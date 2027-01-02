@@ -56,6 +56,8 @@ enum class WidgetStyle(val layout: Int, val provider: Class<out AppWidgetProvide
     DISC(R.layout.widget_disc, DiscWidget::class.java, 0.5f),
     /** A slim bar (#34) in the cover's color: the cover, the title, and previous / play / next. */
     STRIP(R.layout.widget_strip, StripWidget::class.java, 0.18f),
+    /** The song over the AI DJ's own keys: mix now, jump back, loop, jump on. */
+    DJ(R.layout.widget_dj, DjWidget::class.java, 0.18f),
 }
 
 abstract class NowPlayingWidget : AppWidgetProvider() {
@@ -71,6 +73,7 @@ class YtMusicStyleWidget : NowPlayingWidget()
 class CoverWidget : NowPlayingWidget()
 class DiscWidget : NowPlayingWidget()
 class StripWidget : NowPlayingWidget()
+class DjWidget : NowPlayingWidget()
 
 /** The widgets' buttons that go to the player (a like doesn't need it). */
 private val PLAYER_ACTIONS = setOf(Widgets.ACTION_PLAY, Widgets.ACTION_NEXT, Widgets.ACTION_PREVIOUS, RecognizeWidgets.ACTION_PLAY)
@@ -79,6 +82,14 @@ private val PLAYER_ACTIONS = setOf(Widgets.ACTION_PLAY, Widgets.ACTION_NEXT, Wid
 class WidgetActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val c = context.container
+        intent.action?.takeIf { it.startsWith(Widgets.ACTION_DJ) }?.let { name ->
+            val does = com.aurix.studio.playback.DjAction.entries.firstOrNull { it.name == name.removePrefix(Widgets.ACTION_DJ) } ?: return
+            // Only for a set that plays: its keys aren't shown otherwise.
+            if (!c.dj.on.value) return
+            val pending = goAsync()
+            c.scope.launch(Dispatchers.Main) { try { kotlinx.coroutines.withTimeoutOrNull(8_000) { does.run(c) } } finally { pending.finish() } }
+            return
+        }
         when (intent.action) {
             Widgets.ACTION_PLAY -> c.player.togglePlay()
             Widgets.ACTION_NEXT -> c.player.next()
@@ -112,11 +123,13 @@ object Widgets {
     const val ACTION_NEXT = "com.aurix.studio.widget.NEXT"
     const val ACTION_PREVIOUS = "com.aurix.studio.widget.PREVIOUS"
     const val ACTION_LIKE = "com.aurix.studio.widget.LIKE"
+    /** With a [com.aurix.studio.playback.DjAction]'s name after it. */
+    const val ACTION_DJ = "com.aurix.studio.widget.DJ."
 
     private class State(val song: Song?, val playing: Boolean, val liked: Boolean, val positionMs: Long, val durationMs: Long)
 
     /** Prism's own widgets whose play button sits in the spectrum ring, and whose progress is in split light. */
-    private val RINGED = setOf(WidgetStyle.AURIX, WidgetStyle.COVER, WidgetStyle.STRIP)
+    private val RINGED = setOf(WidgetStyle.AURIX, WidgetStyle.COVER, WidgetStyle.STRIP, WidgetStyle.DJ)
     private val SPLIT_PROGRESS = setOf(WidgetStyle.AURIX, WidgetStyle.COVER, WidgetStyle.DISC)
 
     /** Whether [style]'s play button or progress can take another color ([WidgetOptions.buttons]): Android 12+. */
@@ -295,7 +308,7 @@ object Widgets {
             }
             WidgetStyle.COVER -> square(R.id.widget_play, 44f, 10f)
             WidgetStyle.DISC -> square(R.id.widget_play, 44f, 11f)
-            WidgetStyle.STRIP -> {
+            WidgetStyle.STRIP, WidgetStyle.DJ -> {
                 square(R.id.widget_play, 44f, 10f)
                 square(R.id.widget_prev, 44f, 9f)
                 square(R.id.widget_next, 44f, 9f)
@@ -344,7 +357,7 @@ object Widgets {
                 v.setTextColor(R.id.widget_label, art?.color?.takeIf { !white }?.let { ColorUtils.blendARGB(it, Color.WHITE, 0.55f) } ?: 0xB3FFFFFF.toInt())
             }
             WidgetStyle.APPLE -> v.setInt(R.id.widget_tint, "setColorFilter", art?.color ?: 0xFF3A3A3C.toInt())
-            WidgetStyle.STRIP -> v.setInt(R.id.widget_tint, "setColorFilter", art?.color?.let { if (white) grey(it) else it } ?: 0xFF2A2A30.toInt())
+            WidgetStyle.STRIP, WidgetStyle.DJ -> v.setInt(R.id.widget_tint, "setColorFilter", art?.color?.let { if (white) grey(it) else it } ?: 0xFF2A2A30.toInt())
             else -> Unit
         }
 
@@ -356,6 +369,23 @@ object Widgets {
         v.setOnClickPendingIntent(R.id.widget_next, broadcast(ACTION_NEXT, 2))
         v.setOnClickPendingIntent(R.id.widget_prev, broadcast(ACTION_PREVIOUS, 3))
         v.setOnClickPendingIntent(R.id.widget_like, broadcast(ACTION_LIKE, 4))
+        if (style == WidgetStyle.DJ) {
+            val on = context.container.dj.on.value && s.song != null
+            val page = PendingIntent.getActivity(
+                context, 30, Intent(context, com.aurix.studio.AurixActivity::class.java).setData(Uri.parse("prism://dj")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            )
+            val keys = listOf(
+                R.id.widget_dj_mix to com.aurix.studio.playback.DjAction.MIX_NOW, R.id.widget_dj_back to com.aurix.studio.playback.DjAction.JUMP_BACK,
+                R.id.widget_dj_loop to com.aurix.studio.playback.DjAction.LOOP, R.id.widget_dj_on to com.aurix.studio.playback.DjAction.JUMP_ON,
+            )
+            keys.forEachIndexed { i, (id, does) ->
+                // Off, there's one key: to where it's started.
+                v.setViewVisibility(id, if (on || i == 0) android.view.View.VISIBLE else android.view.View.GONE)
+                v.setTextViewText(id, if (on) does.label else com.aurix.studio.tr(R.string.widget_dj_open))
+                v.setOnClickPendingIntent(id, if (on) broadcast(ACTION_DJ + does.name, 31 + i) else page)
+            }
+        }
         val open = PendingIntent.getActivity(
             context, 5,
             Intent(context, com.aurix.studio.AurixActivity::class.java).setData(Uri.parse("prism://player"))
@@ -420,7 +450,7 @@ object Widgets {
         if (o.background == WidgetBackground.DESIGN) return
         // The style's own color layers go (Prism's frost, Apple's and Strip's tint); the panel takes the new color.
         if (style == WidgetStyle.AURIX) v.setViewVisibility(R.id.widget_bg, gone)
-        if (style == WidgetStyle.APPLE || style == WidgetStyle.STRIP) v.setViewVisibility(R.id.widget_tint, gone)
+        if (style == WidgetStyle.APPLE || style == WidgetStyle.STRIP || style == WidgetStyle.DJ) v.setViewVisibility(R.id.widget_tint, gone)
         val base = when (o.background) {
             WidgetBackground.COLOR -> o.color
             WidgetBackground.COVER -> art?.color ?: 0xFF2A2A30.toInt()
@@ -449,7 +479,7 @@ object Widgets {
     private fun wallpaperColors(v: RemoteViews, style: WidgetStyle, o: WidgetOptions) {
         val gone = android.view.View.GONE
         if (style == WidgetStyle.AURIX) v.setViewVisibility(R.id.widget_bg, gone)
-        if (style == WidgetStyle.APPLE || style == WidgetStyle.STRIP) v.setViewVisibility(R.id.widget_tint, gone)
+        if (style == WidgetStyle.APPLE || style == WidgetStyle.STRIP || style == WidgetStyle.DJ) v.setViewVisibility(R.id.widget_tint, gone)
         val root = if (style == WidgetStyle.DISC) R.id.widget_open else android.R.id.background
         v.setColorStateList(root, "setBackgroundTintList", R.color.widget_wallpaper_panel)
         if (o.buttons != WidgetButtons.LIGHT || !hasButtonColor(style)) return

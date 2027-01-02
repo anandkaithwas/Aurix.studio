@@ -86,12 +86,7 @@ import kotlinx.coroutines.launch
 /** What's been read of a song: its tempo and its key on the Camelot wheel ("8A"). Null: not read, or not clear. */
 data class DjReading(val bpm: Int? = null, val key: String? = null, /** From 1, calm, to 10. */ val energy: Int? = null) {
     /** Whether the two keys go together; null when either isn't known. */
-    fun goesWith(o: DjReading): Boolean? {
-        val a = key ?: return null; val b = o.key ?: return null
-        val apart = Math.floorMod((a.dropLast(1).toIntOrNull() ?: return null) - (b.dropLast(1).toIntOrNull() ?: return null), 12)
-        // On the Camelot wheel: the same hour, or the next one on the same ring.
-        return apart == 0 || (apart == 1 || apart == 11) && a.last() == b.last()
-    }
+    fun goesWith(o: DjReading): Boolean? = com.aurix.studio.data.DjScores.keysFit(key, o.key)
 }
 
 /**
@@ -181,8 +176,10 @@ private fun Panel(s: DjScreenState, act: DjScreenActions, live: DjLive, modifier
     val other = s.onOtherDeck
     val leftSong = if (s.leftPlays) s.current else other
     val rightSong = if (s.leftPlays) other else s.current
-    val left: @Composable (Modifier) -> Unit = { Deck(leftSong, s.leftPlays || live.blending, s, live, first, false, it) }
-    val right: @Composable (Modifier) -> Unit = { Deck(rightSong, !s.leftPlays || live.blending, s, live, second, true, it) }
+    val gestures = if (s.idle) emptySet() else s.setup.gestures.keys
+    val touched: (com.aurix.studio.data.DjGesture) -> Unit = { g -> s.setup.gestures[g]?.let(act.desk.run) }
+    val left: @Composable (Modifier) -> Unit = { Deck(leftSong, s.leftPlays || live.blending, s, live, first, false, if (s.leftPlays) it.deckGestures(gestures, touched) else it) }
+    val right: @Composable (Modifier) -> Unit = { Deck(rightSong, !s.leftPlays || live.blending, s, live, second, true, if (!s.leftPlays) it.deckGestures(gestures, touched) else it) }
     Column(
         modifier.testTag("aiDjConsole:${design.name}").fillMaxWidth().clip(ui.card).background(Studio.PANEL).border(1.dp, Studio.EDGE, ui.card)
             .padding(horizontal = 12.dp, vertical = 9.dp),
@@ -285,6 +282,7 @@ internal enum class DjConsoleDesign { CLASSIC, BATTLE, STUDIO, NEON }
 internal enum class DjConsoleLamps(val first: Color?, val second: Color?) {
     ACCENT(null, null), LAGOON(Color(0xFF17D3E6), Color(0xFFFF7A3D)), ORCHID(Color(0xFFFF4FA3), Color(0xFF9BE15D)),
     ULTRA(Color(0xFF9A7BFF), Color(0xFFFFC23C)), MEADOW(Color(0xFF3DDC84), Color(0xFFFF6FB5)), LAVA(Color(0xFFFF5A4D), Color(0xFF5AC8FF)),
+    CLUB(Color(0xFFFF4747), Color(0xFFF2F4F7)), ICE(Color(0xFFDCE9F5), Color(0xFF54C7FF)), VINTAGE(Color(0xFFFFB02E), Color(0xFFF6E3C0)),
 }
 
 /** What the console looks like this time: how it's laid out, and its lamps. */

@@ -19,6 +19,20 @@ class MashupSong(val grid: BarGrid, val voice: FloatArray, val energy: FloatArra
     }
 }
 
+/**
+ * What the listener set by hand for a mashup. [voice] and [music]: how loud a voice laid over another song is, and the
+ * music under it (1: as usual). [up]: the whole of it higher or lower (semitones); [speed]: faster or slower (1: as the
+ * songs meet). [turns]: the songs take turns, nothing laid over anything.
+ */
+data class MashupOptions(val voice: Float = 1f, val music: Float = 1f, val up: Int = 0, val speed: Float = 1f, val turns: Boolean = false) {
+    val usual: Boolean get() = this == MashupOptions()
+    companion object {
+        val LEVELS = listOf(0.6f, 0.8f, 1f, 1.2f, 1.4f)
+        val UPS = listOf(-3, -2, -1, 0, 1, 2, 3)
+        val SPEEDS = listOf(0.9f, 0.95f, 1f, 1.05f, 1.1f)
+    }
+}
+
 /** What's heard in a part of the mashup. */
 enum class Part { FIRST, SECOND, SECOND_OVER_FIRST, FIRST_OVER_SECOND }
 
@@ -35,6 +49,9 @@ data class MashupBlock(val part: Part, val first: Int, val second: Int, val bars
  * or are too far apart in speed take turns instead. [ups] are how far each song's key is moved (semitones).
  */
 class MashupPlan(val songs: List<MashupSong>, val blocks: List<MashupBlock>, val layered: Boolean, val ups: List<Int>) {
+    /** As [o] has it: every part as much shorter as it's faster, every song as much higher. */
+    fun with(o: MashupOptions): MashupPlan = if (o.speed == 1f && o.up == 0) this else MashupPlan(songs, blocks.map { it.copy(barSec = it.barSec / o.speed) }, layered, ups.map { it + o.up })
+
     val seconds: Double get() = blocks.sumOf { it.seconds }
 
     /** Where each bar of the mashup starts (s), for cutting pictures on. */
@@ -51,7 +68,7 @@ class MashupPlan(val songs: List<MashupSong>, val blocks: List<MashupBlock>, val
         internal const val MOST_STRETCH = 0.10
 
         /** A plan for [a] and [b], or null when neither has enough regular bars to cut on. */
-        fun of(a: MashupSong, b: MashupSong, length: MashupLength): MashupPlan? {
+        fun of(a: MashupSong, b: MashupSong, length: MashupLength, turns: Boolean = false): MashupPlan? {
             var x = a
             var y = b
             if (x.grid.count == 0 || y.grid.count == 0) return null
@@ -59,7 +76,7 @@ class MashupPlan(val songs: List<MashupSong>, val blocks: List<MashupBlock>, val
             if (y.grid.barSec / x.grid.barSec < 1 / sqrt(2.0)) y = y.doubled() else if (y.grid.barSec / x.grid.barSec > sqrt(2.0)) x = x.doubled()
             val meet = sqrt(x.grid.barSec * y.grid.barSec)
             val stretch = maxOf(meet / x.grid.barSec, x.grid.barSec / meet) - 1
-            val layered = x.grid.sure && y.grid.sure && x.grid.beatsPerBar == y.grid.beatsPerBar && stretch <= MOST_STRETCH
+            val layered = !turns && x.grid.sure && y.grid.sure && x.grid.beatsPerBar == y.grid.beatsPerBar && stretch <= MOST_STRETCH
             val phrase = if (maxOf(x.grid.barSec, y.grid.barSec) <= 2.7) 8 else 4
             val sx = sections(x, phrase)
             val sy = sections(y, phrase)
@@ -74,10 +91,10 @@ class MashupPlan(val songs: List<MashupSong>, val blocks: List<MashupBlock>, val
         const val FEWEST_SONGS = 2
 
         /** A plan for [songs], two to [MOST_SONGS] of them; null when one of them has too few regular bars to cut on. */
-        fun of(songs: List<MashupSong>, length: MashupLength): MashupPlan? = when {
+        fun of(songs: List<MashupSong>, length: MashupLength, turns: Boolean = false): MashupPlan? = when {
             songs.size < FEWEST_SONGS || songs.size > MOST_SONGS -> null
-            songs.size == 2 -> of(songs[0], songs[1], length)
-            else -> chain(songs, length)
+            songs.size == 2 -> of(songs[0], songs[1], length, turns)
+            else -> chain(songs, length, turns)
         }
 
         /**
@@ -85,12 +102,12 @@ class MashupPlan(val songs: List<MashupSong>, val blocks: List<MashupBlock>, val
          * music, and the song that voice belongs to takes over. The speed moves from pair to pair a few bars at a time.
          * Round again with other lines where there's time for it.
          */
-        private fun chain(given: List<MashupSong>, length: MashupLength): MashupPlan? {
+        private fun chain(given: List<MashupSong>, length: MashupLength, turns: Boolean): MashupPlan? {
             if (given.any { it.grid.count == 0 }) return null
             val usual = given.map { it.grid.barSec }.sorted()[given.size / 2]
             val songs = given.map { if (it.grid.barSec < usual / sqrt(2.0)) it.doubled() else it }
             val room = length.seconds / songs.size.toDouble() / usual
-            val over = if (room >= 16) 8 else if (room >= 8) 4 else 0
+            val over = if (turns) 0 else if (room >= 16) 8 else if (room >= 8) 4 else 0
             val own = (((room - over) / 4).toInt() * 4).coerceIn(4, 16)
             val sections = songs.map { s -> sections(s, maxOf(4, over)).ifEmpty { sections(s, 4) }.ifEmpty { return null } }
             val ups = ArrayList<Int>().apply { add(0) }

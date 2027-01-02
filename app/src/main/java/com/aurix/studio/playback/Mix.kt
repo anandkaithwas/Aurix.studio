@@ -125,6 +125,8 @@ class MixEngine(
     private val blendScale: () -> Double = { 1.0 },
     /** What the listener decided themselves about the song playing and the blend out of it ([DjHands]), in DJ mode. */
     private val hands: () -> DjHands = { DjHands() },
+    /** A blend was heard to its end. */
+    private val onBlended: (BlendDone) -> Unit = {},
 ) {
     /** Wakes the loop early (a skip-blend just started: its first steps can't wait out a long idle look). */
     private val wakes = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
@@ -1433,6 +1435,11 @@ class MixEngine(
     }
 
     private fun finish() {
+        val done = plan
+        if (done != null && (phase == Phase.BLENDING || phase == Phase.SETTLING)) onBlended(BlendDone(
+            done.fromId, done.toId, done.move.takeIf { done.deck == null }, done.deck?.mixMs ?: done.lengthMs, done.deck?.matched ?: done.beats,
+            beatReadings.takeIf { done.deck == null && done.beats && it.isNotEmpty() }?.map { abs(it.errorMs) }?.sorted()?.let { Math.round(it[it.size / 2]).toInt() }, done.deck != null,
+        ))
         state.blend.value = null
         state.carrying.value = null
         state.mark.value = null
@@ -1787,6 +1794,9 @@ interface LagStore {
 }
 
 /** What [MixEngine] tells the player about crossfades (one per app, [com.aurix.studio.AppContainer.mixState]). */
+/** A blend as it was played: [apartMs] is how far apart the beats were, in the middle of every look at them (null: not matched, or on the decks). */
+data class BlendDone(val fromId: String, val toId: String, val move: Move?, val lengthMs: Long, val matched: Boolean, val apartMs: Int?, val decks: Boolean)
+
 class MixState {
     val mark = kotlinx.coroutines.flow.MutableStateFlow<BlendMark?>(null)
     val blend = kotlinx.coroutines.flow.MutableStateFlow<BlendNow?>(null)

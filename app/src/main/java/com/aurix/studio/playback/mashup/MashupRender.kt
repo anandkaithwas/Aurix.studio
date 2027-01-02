@@ -10,7 +10,7 @@ import kotlin.math.tanh
  * turned up or down as the plan says. A new part's music is in by its first beat; a voice comes in a beat early, for the
  * words before the bar, and trails a beat into the next part.
  */
-class MashupRender(private val plan: MashupPlan, sources: List<StemSource>, gains: List<Float>) {
+class MashupRender(private val plan: MashupPlan, sources: List<StemSource>, gains: List<Float>, private val options: MashupOptions = MashupOptions()) {
     constructor(plan: MashupPlan, first: StemSource, second: StemSource, firstGain: Float, secondGain: Float) : this(plan, listOf(first, second), listOf(firstGain, secondGain))
 
     /** How loud a song's music and voice are from [at] (s) on. */
@@ -149,8 +149,8 @@ class MashupRender(private val plan: MashupPlan, sources: List<StemSource>, gain
                 marks += t + b.bars * b.barSec; bars += grid.starts[from + b.bars]
                 val (music, voice) = when (b.part) {
                     Part.FIRST, Part.SECOND -> 1f to 1f
-                    Part.SECOND_OVER_FIRST -> if (isFirst) UNDER to 0f else 0f to OVER
-                    Part.FIRST_OVER_SECOND -> if (isFirst) 0f to OVER else UNDER to 0f
+                    Part.SECOND_OVER_FIRST -> if (isFirst) UNDER * options.music to 0f else 0f to OVER * options.voice
+                    Part.FIRST_OVER_SECOND -> if (isFirst) 0f to OVER * options.voice else UNDER * options.music to 0f
                 }
                 levels += Level(t, music, voice)
                 next = from + b.bars

@@ -29,8 +29,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** How intense song [id] is, 1 (calm) to 10, from what was measured of it; null when it wasn't. */
-internal fun energyOf(c: AppContainer, id: String): Int? = Energy.of(c.mixTempo.djLoudness(id), c.mixTempo.cached(id)?.confidence, null)?.let { 1 + Math.round(it * 9) }
+internal fun energyOf(c: AppContainer, id: String): Int? = Energy.level(c, id)
 
 /** How many songs make a set of [minutes], as much of each being played as the DJ's skills have it in [mood]. */
 internal fun songsFor(minutes: Int, mood: DjPersonality, flow: DjFlow): Int {
@@ -99,6 +98,8 @@ internal fun rememberDesk(c: AppContainer, current: Song?, other: Song?, revisio
         saveMix = { m -> scope.launch { saveMade(app, c.mixRecorder.fileOf(m), m.title) } },
         shareMix = { m -> shareMade(app, c.mixRecorder.fileOf(m), m.title, "audio/mp4") },
         deleteMix = { m -> if (sound.id == m.id) sound.stop(); c.mixRecorder.delete(m) },
+        run = { a -> scope.launch { said = a.run(c) } },
+        nextVisual = { c.djSetup.change { s -> s.copy(visual = com.aurix.studio.data.DjVisual.entries.let { it[(s.visual.ordinal + 1) % it.size] }) } },
     )
     return state to actions
 }

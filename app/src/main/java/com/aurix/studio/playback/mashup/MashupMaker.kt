@@ -93,12 +93,12 @@ class MashupMaker(private val c: AppContainer) {
     val needs: List<ModelStore.Model>
         get() = ModelStore.Model.singRuntime()?.takeIf { c.sing.fullEngine }?.let { listOf(it, ModelStore.Model.SING_MODEL, ModelStore.Model.BEATS) }.orEmpty().filter { !c.models.ready(it) }
 
-    fun make(songs: List<Song>, length: MashupLength) {
+    fun make(songs: List<Song>, length: MashupLength, options: MashupOptions = MashupOptions()) {
         if (job?.isActive == true || songs.size !in MashupPlan.FEWEST_SONGS..MashupPlan.MOST_SONGS) return
         _state.value = MashupState.Working(MashupStage.GETTING, 0f)
         job = scope.launch {
             _state.value = try {
-                build(songs, length)
+                build(songs, length, options)
                 MashupState.Idle
             } catch (e: CancellationException) {
                 MashupState.Idle.also { if (!isActive) return@launch }
@@ -134,7 +134,7 @@ class MashupMaker(private val c: AppContainer) {
         _state.value = MashupState.Working(stage, done.coerceIn(0f, 1f))
     }
 
-    private suspend fun build(songs: List<Song>, length: MashupLength) {
+    private suspend fun build(songs: List<Song>, length: MashupLength, options: MashupOptions) {
         val count = songs.size.toFloat()
         val work = File(c.app.cacheDir, "mashup").apply { deleteRecursively(); mkdirs() }
         val open = ArrayList<AutoCloseable>()
@@ -168,11 +168,11 @@ class MashupMaker(private val c: AppContainer) {
             at(MashupStage.MIXING, 0f)
             val sources = heard.mapIndexed { i, (file, l, _) -> PcmFileStemSource(file, l.rate, voices[i]).also { open += it } }
             val shaped = heard.mapIndexed { i, (_, l, b) -> shape(sources[i], l, b.first ?: throw Refused(tr(R.string.mashup_no_beat)), b.second) }
-            val plan = MashupPlan.of(shaped.map { it.first }, length) ?: throw Refused(tr(R.string.mashup_no_beat))
+            val plan = MashupPlan.of(shaped.map { it.first }, length, options.turns)?.with(options) ?: throw Refused(tr(R.string.mashup_no_beat))
             Log.i(TAG, "plan: ${plan.blocks.size} parts, ${plan.seconds.toInt()} s, layered ${plan.layered}, keys ${plan.ups}")
             val id = System.currentTimeMillis().toString(36)
             val out = File(work, "$id.m4a")
-            val render = MashupRender(plan, sources, shaped.map { it.second })
+            val render = MashupRender(plan, sources, shaped.map { it.second }, options)
             withContext(Dispatchers.Default) {
                 AacFile(out, MashupRender.RATE).use { aac ->
                     var frames = 0L
@@ -197,7 +197,7 @@ class MashupMaker(private val c: AppContainer) {
             }
             fun of(s: Song) = MashupOf(s.id, s.title, s.artistText, s.thumbnail)
             val rough = plan.layered && voices.any { it.meta.method == Separation.QUICK.name }
-            val m = Mashup(id, System.currentTimeMillis(), of(songs[0]), of(songs[1]), plan.seconds, plan.barStarts().toList(), parts, !plan.layered, rough, songs.drop(2).map(::of))
+            val m = Mashup(id, System.currentTimeMillis(), of(songs[0]), of(songs[1]), plan.seconds, plan.barStarts().toList(), parts, !plan.layered && !options.turns, rough, songs.drop(2).map(::of))
             withContext(Dispatchers.IO) {
                 dir.mkdirs()
                 out.copyTo(fileOf(m), overwrite = true)

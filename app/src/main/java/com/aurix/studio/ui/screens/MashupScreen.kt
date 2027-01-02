@@ -123,6 +123,8 @@ data class MashupScreenState(
     val download: String? = null,
     /** How two songs go together (null until both are picked, and for more than two). */
     val comparison: MashupComparison? = null,
+    /** What was set by hand. */
+    val options: com.aurix.studio.playback.mashup.MashupOptions = com.aurix.studio.playback.mashup.MashupOptions(),
 ) {
     val ready: Boolean get() = songs.size in MashupPlan.FEWEST_SONGS..MashupPlan.MOST_SONGS && songs.distinctBy { it.id }.size == songs.size && state !is MashupState.Working
 }
@@ -132,6 +134,7 @@ class MashupScreenActions(
     val pick: (Int) -> Unit = {},
     val remove: (Int) -> Unit = {},
     val setLength: (MashupLength) -> Unit = {},
+    val setOptions: (com.aurix.studio.playback.mashup.MashupOptions) -> Unit = {},
     val make: () -> Unit = {},
     val stop: () -> Unit = {},
     val play: (Mashup) -> Unit = {},
@@ -152,6 +155,7 @@ fun MashupScreen(bottomPadding: Dp) {
     val models by c.models.states.collectAsState()
     var songs by remember { mutableStateOf(emptyList<Song>()) }
     var length by rememberSaveable { mutableStateOf(MashupLength.SONG) }
+    var options by remember { mutableStateOf(com.aurix.studio.playback.mashup.MashupOptions()) }
     // The place a song is being picked for. The page opens on the first one's, once.
     var picking by remember { mutableStateOf<Int?>(null) }
     var opened by rememberSaveable { mutableStateOf(false) }
@@ -164,12 +168,13 @@ fun MashupScreen(bottomPadding: Dp) {
     val sound = rememberMadeSound()
     KeepAwake(state is MashupState.Working)
     MashupScreenContent(
-        MashupScreenState(songs, length, state, made, needs, comparison),
+        MashupScreenState(songs, length, state, made, needs, comparison, options),
         MashupScreenActions(
             pick = { picking = it },
             remove = { at -> songs = songs.filterIndexed { i, _ -> i != at } },
             setLength = { length = it },
-            make = { sound.stop(); c.mashups.make(songs, length) },
+            setOptions = { options = it },
+            make = { sound.stop(); c.mashups.make(songs, length, options) },
             stop = { c.mashups.stop() },
             play = { m -> if (c.player.isPlaying.value && sound.playing != m.id) c.player.togglePlay(); sound.toggle(m.id, c.mashups.fileOf(m)) },
             seek = sound::seek,
@@ -287,12 +292,43 @@ private fun Ask(s: MashupScreenState, act: MashupScreenActions) {
             for ((l, words) in listOf(MashupLength.REEL to R.string.mashup_reel, MashupLength.SONG to R.string.mashup_song, MashupLength.LONG to R.string.mashup_long))
                 AurixChip(s.length == l, { act.setLength(l) }, tr(words))
         }
+        ByHand(s.options, act.setOptions)
         (s.state as? MashupState.Failed)?.let { f ->
             Text(f.message, Modifier.testTag("mashupFailed").semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
         }
         AurixButton(act.make, Modifier.fillMaxWidth().testTag("mashupMake"), enabled = s.ready) { Named(AurixIcons.Blend, tr(R.string.mashup_make)) }
         s.download?.let { Faint(tr(R.string.mashup_download, it)) }
         Faint(tr(R.string.mashup_keep_open))
+    }
+}
+
+/** What can be set by hand: the levels of the layers, the key, the speed, and whether anything's layered at all. */
+@Composable
+private fun ByHand(o: com.aurix.studio.playback.mashup.MashupOptions, set: (com.aurix.studio.playback.mashup.MashupOptions) -> Unit) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    AurixTextButton({ open = !open }, Modifier.testTag("mashupByHand")) {
+        Text(tr(R.string.mashup_by_hand)); Spacer(Modifier.size(6.dp)); Icon(if (open) AurixIcons.ChevronUp else AurixIcons.ChevronDown, null, Modifier.size(18.dp))
+    }
+    if (!open) return
+    val options = com.aurix.studio.playback.mashup.MashupOptions
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        AurixChip(o.turns, { set(o.copy(turns = !o.turns)) }, tr(R.string.mashup_take_turns), Modifier.testTag("mashupTurns"))
+        if (!o.turns) {
+            Choice(tr(R.string.mashup_voice_level), options.LEVELS, o.voice, "mashupVoice", { "${Math.round(it * 100)}%" }) { set(o.copy(voice = it)) }
+            Choice(tr(R.string.mashup_music_level), options.LEVELS, o.music, "mashupMusic", { "${Math.round(it * 100)}%" }) { set(o.copy(music = it)) }
+        }
+        Choice(tr(R.string.key), options.UPS, o.up, "mashupKey", { if (it > 0) "+$it" else if (it < 0) "−${-it}" else "0" }) { set(o.copy(up = it)) }
+        Choice(tr(R.string.speed), options.SPEEDS, o.speed, "mashupSpeed", { "${Math.round(it * 100)}%" }) { set(o.copy(speed = it)) }
+        if (!o.usual) AurixTextButton({ set(com.aurix.studio.playback.mashup.MashupOptions()) }, Modifier.testTag("mashupReset")) { Text(tr(R.string.reset)) }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun <T> Choice(name: String, all: List<T>, now: T, tag: String, say: (T) -> String, set: (T) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(name, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { for (x in all) AurixChip(x == now, { set(x) }, say(x), Modifier.testTag("$tag:$x")) }
     }
 }
 
@@ -321,7 +357,7 @@ private fun Work(w: MashupState.Working, stop: () -> Unit) {
     }
 }
 
-private val MashupStage.words: Int get() = when (this) {
+internal val MashupStage.words: Int get() = when (this) {
     MashupStage.GETTING -> R.string.mashup_stage_getting
     MashupStage.LISTENING -> R.string.mashup_stage_listening
     MashupStage.VOICES -> R.string.mashup_stage_voices
@@ -451,7 +487,7 @@ class SongPickActions(
 
 /** Picks a song: what's been played and liked, or a search; for the second song, first those that go with the first. */
 @Composable
-private fun SongPickSheet(goesWith: Song?, taken: Set<String>, onPick: (Song) -> Unit, onDismiss: () -> Unit) {
+internal fun SongPickSheet(goesWith: Song?, taken: Set<String>, onPick: (Song) -> Unit, onDismiss: () -> Unit) {
     val c = LocalContainer.current
     val recent by c.library.recent.collectAsState(emptyList())
     val liked by c.library.likedShown.collectAsState()

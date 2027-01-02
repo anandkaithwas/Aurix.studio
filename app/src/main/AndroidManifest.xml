@@ -505,6 +505,13 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_strip_info" />
         </receiver>
         <receiver
+            android:name=".widget.DjWidget"
+            android:exported="false"
+            android:label="@string/widget_dj_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_dj_info" />
+        </receiver>
+        <receiver
             android:name=".widget.RecognizeWidget"
             android:exported="false"
             android:label="@string/widget_recognize_name">

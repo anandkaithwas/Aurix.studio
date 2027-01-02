@@ -105,6 +105,10 @@ data class DjScreenState(
     val decks: com.aurix.studio.playback.stem.DeckProgress? = null,
     /** The desk under the console: the decks' lanes, and the blend, the pads and the set by hand. */
     val desk: DjDeskState? = null,
+    /** How the listener laid the page out. */
+    val setup: com.aurix.studio.data.DjSetup = com.aurix.studio.data.DjSetup(),
+    /** The set being played, for its report so far. */
+    val set: com.aurix.studio.data.DjSet? = null,
 ) {
     /** Nothing on the decks: the console offers to start instead of its transport. */
     val idle: Boolean get() = current == null
@@ -125,6 +129,9 @@ class DjScreenActions(
     val mashup: () -> Unit = {},
     val setPersonality: (com.aurix.studio.playback.DjPersonality) -> Unit = {},
     val desk: DjDeskActions = DjDeskActions(),
+    val stems: () -> Unit = {},
+    val reports: () -> Unit = {},
+    val arrange: () -> Unit = {},
 )
 
 /** The AI DJ's own page: its console ([DjConsole]), what DJ mode is doing, and the whole set to come. */
@@ -139,7 +146,10 @@ fun DjScreen(bottomPadding: Dp) {
     val decks by c.dj.decks.collectAsState()
     // Another console each time the page is opened, and each time the app is.
     val opens by c.opens.count.collectAsState()
-    val look = remember(opens) { DjConsoleLook.next(c.app) }
+    val setup by c.djSetup.flow.collectAsState()
+    val set by c.djLog.live.collectAsState()
+    // Unless the listener picked one to stay.
+    val look = remember(opens, setup.theme) { DjTheme.of(setup.theme)?.look ?: DjConsoleLook.next(c.app) }
     val queue by player.queue.collectAsState()
     val current by player.currentSong.collectAsState()
     val playing by player.isPlaying.collectAsState()
@@ -215,8 +225,14 @@ fun DjScreen(bottomPadding: Dp) {
         placeMs = { player.position },
     )
     val (desk, deskActions) = rememberDesk(c, current, other, revision, mood, settings.djFlow, first?.songs.orEmpty(), onFailed = { start = DjStart.FAILED })
+    // A connected keyboard's shortcuts, while this page is what's in front.
+    val does by androidx.compose.runtime.rememberUpdatedState(deskActions.run)
+    androidx.compose.runtime.DisposableEffect(hidden) {
+        if (!hidden) c.djSetup.onAction = { does(it) }
+        onDispose { c.djSetup.onAction = null }
+    }
     DjScreenContent(
-        DjScreenState(on, progress, settings.djFlow, queue.size, current, playing, upcoming, first?.songs.orEmpty(), first?.title.orEmpty(), start, other, leftPlays, readings, settings.djOnCellular, settings.djPersonality, decks, desk),
+        DjScreenState(on, progress, settings.djFlow, queue.size, current, playing, upcoming, first?.songs.orEmpty(), first?.title.orEmpty(), start, other, leftPlays, readings, settings.djOnCellular, settings.djPersonality, decks, desk, setup, set),
         DjScreenActions(
             desk = deskActions,
             // Its switch starts it too: there's no other "on" with nothing queued.
@@ -229,6 +245,9 @@ fun DjScreen(bottomPadding: Dp) {
             togglePlay = { player.togglePlay() },
             next = { player.next() },
             mashup = { nav.go(Routes.MASHUP) },
+            stems = { nav.go(Routes.STEMS) },
+            reports = { nav.go(Routes.DJ_REPORTS) },
+            arrange = { nav.go(Routes.DJ_SETUP) },
             setPersonality = { p ->
                 c.settings.setDjPersonality(p)
                 // Its own songs next, while a set plays.
@@ -271,13 +290,38 @@ internal fun DjScreenContent(s: DjScreenState, act: DjScreenActions, bottomPaddi
             // From one side of the screen to the other, past the page's own margins.
             DjConsole(s, act, live, Modifier.bleed(PAGE_MARGIN), look)
         }
-        s.desk?.let { d -> item(key = "desk") { DjDesk(s, d, act.desk, live, look, Modifier.bleed(PAGE_MARGIN)) } }
-        item(key = "set") { SetControls(s, act, Modifier.padding(horizontal = 8.dp)) }
-        item(key = "make") { MakeKeys(act, Modifier.padding(horizontal = 8.dp)) }
-        if (!s.idle) item(key = "next") { Heading(tr(R.string.up_next)) }
-        if (s.idle) Unit else if (s.upcoming.isEmpty()) item(key = "end") { Quiet(tr(R.string.dj_screen_no_up_next), Modifier.padding(horizontal = 8.dp)) }
-        // Keyed by the queue's own ids: the same song can be in the queue twice.
-        else items(s.upcoming, key = { "song:" + it.uid }) { SongLine(it.song, s.readings[it.song.id]) }
+        val panels = s.setup.layout.panels.distinct()
+        // Why it couldn't start is said, with or without the panel it's usually said in.
+        if (com.aurix.studio.data.DjPanel.MOODS !in panels && s.start == DjStart.FAILED) item(key = "failed") { Quiet(tr(R.string.dj_start_failed), Modifier.testTag("aiDjFailed").padding(horizontal = 8.dp)) }
+        var i = 0
+        var desks = 0
+        while (i < panels.size) {
+            val p = panels[i]
+            if (p in DESK) {
+                // What lies next to each other lies on one desk.
+                val run = panels.drop(i).takeWhile { it in DESK }
+                i += run.size
+                val parts = deskParts(s, run)
+                val firstDesk = desks++ == 0
+                s.desk?.let { d -> if (parts.isNotEmpty()) item(key = "desk" + run.first().name) { DjDesk(s, d, act.desk, live, look, Modifier.bleed(PAGE_MARGIN), parts, says = firstDesk) } }
+                continue
+            }
+            i++
+            when (p) {
+                com.aurix.studio.data.DjPanel.REPORT -> s.set?.takeIf { it.blends.isNotEmpty() }?.let { set -> item(key = "report") { LiveReport(set, Modifier.bleed(PAGE_MARGIN), act.reports) } }
+                com.aurix.studio.data.DjPanel.MOODS -> item(key = "set") { SetControls(s, act, Modifier.padding(horizontal = 8.dp)) }
+                com.aurix.studio.data.DjPanel.NEXT -> {
+                    item(key = "make") { MakeKeys(act, Modifier.padding(horizontal = 8.dp)) }
+                    if (!s.idle) item(key = "next") { Heading(tr(R.string.up_next)) }
+                    if (s.idle) Unit else if (s.upcoming.isEmpty()) item(key = "end") { Quiet(tr(R.string.dj_screen_no_up_next), Modifier.padding(horizontal = 8.dp)) }
+                    // Keyed by the queue's own ids: the same song can be in the queue twice.
+                    else items(s.upcoming, key = { "song:" + it.uid }) { SongLine(it.song, s.readings[it.song.id]) }
+                }
+                else -> Unit
+            }
+        }
+        // Always there: it's the way to the page that puts a panel back.
+        if (com.aurix.studio.data.DjPanel.NEXT !in panels) item(key = "make") { MakeKeys(act, Modifier.padding(horizontal = 8.dp)) }
     }
 }
 
@@ -347,6 +391,9 @@ internal fun ReadOver(mobileData: Boolean, set: (Boolean) -> Unit) {
 private fun MakeKeys(act: DjScreenActions, modifier: Modifier) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         MakeKey(AurixIcons.Blend, tr(R.string.mashup_title), tr(R.string.mashup_info), "aiDjMashup", act.mashup)
+        MakeKey(AurixIcons.Mic, tr(R.string.stems_title), tr(R.string.stems_info), "aiDjStems", act.stems)
+        MakeKey(AurixIcons.Stats, tr(R.string.report_title), tr(R.string.report_info), "aiDjReports", act.reports)
+        MakeKey(AurixIcons.Customize, tr(R.string.setup_title), tr(R.string.setup_info), "aiDjSetup", act.arrange)
     }
 }
 

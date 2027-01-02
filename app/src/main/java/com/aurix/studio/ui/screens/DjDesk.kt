@@ -62,6 +62,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.aurix.studio.R
+import com.aurix.studio.data.DjPanel
 import com.aurix.studio.playback.BeatClock
 import com.aurix.studio.playback.BeatLoop
 import com.aurix.studio.playback.DjHands
@@ -119,15 +120,28 @@ class DjDeskActions(
     val saveMix: (RecordedMix) -> Unit = {},
     val shareMix: (RecordedMix) -> Unit = {},
     val deleteMix: (RecordedMix) -> Unit = {},
+    /** A quick control, a gesture or a keyboard's key. */
+    val run: (com.aurix.studio.playback.DjAction) -> Unit = {},
+    val nextVisual: () -> Unit = {},
 )
 
-private enum class DeskTab(val label: Int) { BLEND(R.string.dj_tab_blend), PADS(R.string.dj_tab_pads), SET(R.string.dj_tab_set) }
+private enum class DeskTab(val label: Int, val panel: DjPanel) { BLEND(R.string.dj_tab_blend, DjPanel.BLEND), PADS(R.string.dj_tab_pads, DjPanel.PADS), SET(R.string.dj_tab_set, DjPanel.SET) }
+
+/** The panels that lie together on the desk. */
+internal val DESK = setOf(DjPanel.LANES, DjPanel.QUICK, DjPanel.VISUAL, DjPanel.BLEND, DjPanel.PADS, DjPanel.SET)
+
+/** Those of [parts] there's something to show in now. */
+internal fun deskParts(s: DjScreenState, parts: List<DjPanel>): List<DjPanel> = when {
+    s.idle -> parts.filter { it == DjPanel.SET }
+    !s.on -> parts - DjPanel.BLEND
+    else -> parts
+}
 
 /** How long a set can be asked for (minutes). */
 private val SET_MINUTES = listOf(15, 30, 60, 120)
 
 @Composable
-internal fun DjDesk(s: DjScreenState, d: DjDeskState, act: DjDeskActions, live: DjLive, look: DjConsoleLook, modifier: Modifier = Modifier) {
+internal fun DjDesk(s: DjScreenState, d: DjDeskState, act: DjDeskActions, live: DjLive, look: DjConsoleLook, modifier: Modifier = Modifier, parts: List<DjPanel> = deskParts(s, com.aurix.studio.data.DjLayout.STANDARD.panels.filter { it in DESK }), says: Boolean = true) {
     val ui = LocalUi.current
     val accent = MaterialTheme.colorScheme.primary
     val first = remember(accent, look) { look.lamps.first?.let(Studio::lamp) ?: Studio.lamp(accent) }
@@ -139,18 +153,33 @@ internal fun DjDesk(s: DjScreenState, d: DjDeskState, act: DjDeskActions, live: 
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             if (s.idle) { SetPanel(s, d, act, first); return@Column }
-            Lanes(s, d, act, live, first, second)
-            val tabs = if (s.on) DeskTab.entries else DeskTab.entries - DeskTab.BLEND
+            val lamp = if (s.leftPlays) first else second
+            val tabs = DeskTab.entries.filter { it.panel in parts }
             var picked by rememberSaveable { mutableStateOf(DeskTab.BLEND) }
-            val tab = picked.takeIf { it in tabs } ?: tabs.first()
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                for (t in tabs) TabKey(tr(t.label), t == tab, if (s.leftPlays) first else second, Modifier.weight(1f).testTag("aiDjTab:" + t.name)) { picked = t }
-            }
-            d.said?.let { Text(tr(it), Modifier.testTag("aiDjSaid").semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium, color = Studio.HOT) }
-            when (tab) {
-                DeskTab.BLEND -> BlendPanel(s, d, act, live, if (s.leftPlays) first else second)
-                DeskTab.PADS -> PadsPanel(d, act, if (s.leftPlays) first else second)
-                DeskTab.SET -> SetPanel(s, d, act, first)
+            val tab = picked.takeIf { it in tabs } ?: tabs.firstOrNull()
+            val open = s.setup.layout.open || tabs.size < 2
+            var tabbed = false
+            val said: @Composable () -> Unit = { if (says) d.said?.let { Text(tr(it), Modifier.testTag("aiDjSaid").semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium, color = Studio.HOT) } }
+            if (tabs.isEmpty()) said()
+            for (p in parts) when (p) {
+                DjPanel.LANES -> Lanes(s, d, act, live, first, second)
+                DjPanel.QUICK -> QuickKeys(s.setup.quick, d.hands, d.loop, d.cues, d.record is RecordState.Recording, lamp, act.run)
+                DjPanel.VISUAL -> DjVisualizer(s.setup.visual, live, first, second, act.nextVisual)
+                DjPanel.BLEND, DjPanel.PADS, DjPanel.SET -> {
+                    val own = tabs.first { it.panel == p }
+                    if (!open && tabbed) continue
+                    if (!open) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        for (t in tabs) TabKey(tr(t.label), t == tab, lamp, Modifier.weight(1f).testTag("aiDjTab:" + t.name)) { picked = t }
+                    }
+                    if (!tabbed) said()
+                    tabbed = true
+                    when (if (open) own else tab!!) {
+                        DeskTab.BLEND -> BlendPanel(s, d, act, live, lamp)
+                        DeskTab.PADS -> PadsPanel(d, act, lamp)
+                        DeskTab.SET -> SetPanel(s, d, act, first)
+                    }
+                }
+                else -> Unit
             }
         }
     }
@@ -369,7 +398,7 @@ private fun SetPanel(s: DjScreenState, d: DjDeskState, act: DjDeskActions, lamp:
 
 /** How the set's energy goes, song by song, from what was measured of each. */
 @Composable
-private fun Curve(energy: List<Int>, lamp: Color) {
+internal fun Curve(energy: List<Int>, lamp: Color) {
     Canvas(Modifier.fillMaxWidth().height(56.dp).clip(LocalUi.current.smallArt).background(Studio.WELL).padding(horizontal = 12.dp, vertical = 9.dp).clearAndSetSemantics { testTag = "aiDjCurve" }) {
         fun at(i: Int) = Offset(size.width * i / (energy.size - 1), size.height * (1 - (energy[i] - 1) / 9f))
         val path = Path().apply { moveTo(at(0).x, at(0).y); for (i in 1 until energy.size) { val a = at(i - 1); val b = at(i); val m = (a.x + b.x) / 2; cubicTo(m, a.y, m, b.y, b.x, b.y) } }
@@ -424,12 +453,12 @@ private fun TabKey(text: String, picked: Boolean, lamp: Color, modifier: Modifie
 }
 
 @Composable
-private fun PadKey(text: String, lit: Boolean, lamp: Color, modifier: Modifier, onClick: () -> Unit) {
+internal fun PadKey(text: String, lit: Boolean, lamp: Color, modifier: Modifier, onClick: () -> Unit) {
     val haptics = com.aurix.studio.ui.theme.rememberHaptics()
     Box(
         modifier.heightIn(min = 48.dp).clip(LocalUi.current.key).background(if (lit) lamp else Studio.KEY).clickable(role = Role.Button) { haptics.click(); onClick() },
         contentAlignment = Alignment.Center,
-    ) { Text(text, style = MaterialTheme.typography.titleSmall, color = if (lit) Studio.inkOn(lamp) else Studio.INK, maxLines = 1) }
+    ) { Text(text, style = MaterialTheme.typography.titleSmall, color = if (lit) Studio.inkOn(lamp) else Studio.INK, textAlign = TextAlign.Center) }
 }
 
 /** A key with words on it; [lamp]: the one to press, lit. */

@@ -478,6 +478,8 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         scope.launch { c.dj.on.collect { on ->
             // Its songs are kept at one level (and a song on its own as the listener has it set).
             applyNormalization()
+            if (on) { c.djLog.begin(c.settings.current.djPersonality.name); player.currentMediaItem?.toSong()?.let(::logSong) } else c.djLog.end()
+            com.aurix.studio.widget.Widgets.refresh(this@PlaybackService)
             if (on) {
                 djAhead()
                 prefetchNext()
@@ -617,6 +619,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             djMode = { c.dj.onNow },
             djMood = { c.settings.current.djPersonality },
             hands = { c.dj.hands.value },
+            onBlended = ::logBlend,
             blendScale = { if (c.dj.onNow) c.settings.current.djPersonality.lengthScale else 1.0 },
             decks = { from, to -> djDecks.ready(from, to) },
             buildDeckTail = { shift, decks -> buildTailPlayer(shift, normalizeGainDb, decks = decks) },
@@ -1004,8 +1007,10 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         flushPlayTime(skipped = reason == Player.MEDIA_ITEM_TRANSITION_REASON_SEEK)
         applyLiveVideo()
         // What the listener decided was for the song before.
+        handsBefore = c.dj.hands.value.takeIf { it.blend } ?: handsBefore
         c.dj.letGo(mediaItem?.mediaId)
         val song = mediaItem?.toSong() ?: return
+        if (c.dj.onNow) logSong(song)
         // Disliked songs are passed over when the queue reaches them on its own (tapping one still plays it), and so are
         // artists the listener doesn't want played when a radio or autoplay brought them (a playlist they picked plays as it is).
         val picked = c.queue.source.value.kind == QueueKind.RADIO || player.currentMediaItemIndex >= c.queue.autoplayStart.value.let { if (it < 0) Int.MAX_VALUE else it }
@@ -2779,6 +2784,14 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         mix.planAgain()
         AudioDiagnostics.log("dj", "$id: mix now, asked at ${player.currentPosition} ms, from $start ms")
         return true
+    }
+
+    /** The last thing the listener decided of a blend, for the set's report. */
+    private var handsBefore: DjHands? = null
+    private fun readOf(id: String) = Triple(c.mixTempo.djBpm(id)?.let { Math.round(it).toInt() }, c.mixTempo.key(id)?.takeIf { it.sure }?.camelot, Energy.level(c, id))
+    private fun logSong(s: Song) = c.djLog.song(com.aurix.studio.data.SetSong(s.id, s.title, s.artistText, 0), ::readOf)
+    private fun logBlend(b: BlendDone) {
+        if (c.dj.onNow) c.djLog.blend(com.aurix.studio.data.SetBlend(b.fromId, b.toId, 0, b.lengthMs, b.move?.name, b.matched, b.apartMs, b.decks, handsBefore?.songId == b.fromId), ::readOf)
     }
 
     /** What's in the listener's hands has changed: the blend coming up is planned by it. */
